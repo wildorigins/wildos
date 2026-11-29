@@ -83,7 +83,7 @@ Wild OS is a free, open source operating system in three layers, and each one ha
 | **The Wild desktop** | KDE's proven engine underneath, with every screen you touch redesigned: Start, the taskbar, Settings, Files, the Store, the installer, first start and the system dialogs. Not a theme, a rebuilt interface. |
 | **Windows mode** | A genuine copy of Windows 11 Pro running out of sight. Each Windows program opens as its own normal window on your desktop. |
 
-On top sit our own apps: Write, Tables, Mail and Calendar, PDF, Capture, Notes, Remote, Music, Videos, Voice, Backup and Archive. The full story is at **[wildos.io](https://wildos.io)**.
+On top sit our own apps: Write, Tables, Mail and Calendar, PDF, Capture, Notes, Remote, Music, Videos, Voice, Backup and Archive. [Cooler](https://github.com/wildorigins/wildos-cooler), for NZXT Kraken liquid coolers, is in the Store and has its own repository. The full story is at **[wildos.io](https://wildos.io)**.
 
 ## See it
 
