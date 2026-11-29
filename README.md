@@ -83,7 +83,7 @@ Wild OS is a free, open source operating system in three layers, and each one ha
 | **The Wild desktop** | KDE's proven engine underneath, with every screen you touch redesigned: Start, the taskbar, Settings, Files, the Store, the installer, first start and the system dialogs. Not a theme, a rebuilt interface. |
 | **Windows mode** | A genuine copy of Windows 11 Pro running out of sight. Each Windows program opens as its own normal window on your desktop. |
 
-On top sit our own apps: Write, Tables, Mail and Calendar, PDF, Capture, Notes, Remote, Music, Videos, Voice, Backup and Archive. [Ganger](https://github.com/wildorigins/ganger), for running AI coding agents on your own PC, and [Cooler](https://github.com/wildorigins/cooler), for NZXT Kraken liquid coolers, are in the Store and have their own repositories. The full story is at **[wildos.io](https://wildos.io)**.
+On top sit our own apps: Write, Tables, Mail and Calendar, PDF, Capture, Notes, [Remote](https://github.com/wildorigins/remote), Music, Videos, Voice, Backup and Archive. [Ganger](https://github.com/wildorigins/ganger), for running AI coding agents on your own PC, and [Cooler](https://github.com/wildorigins/cooler), for NZXT Kraken liquid coolers, are in the Store and have their own repositories. The full story is at **[wildos.io](https://wildos.io)**.
 
 ## See it
 
@@ -236,7 +236,7 @@ The ISO is written to `out/`. The first build downloads about 3 GB of packages; 
 | Path | What's in it |
 | --- | --- |
 | `build/` | Image build: builder container, package list, chroot hooks, boot menu, patches to upstream packages |
-| `packages/` | Wild OS's own Debian packages: base system, desktop and shell, Settings, Files, Store, Mail and Calendar (`wildos-mail`), Write and Tables (`wildos-write` and `wildos-tables`, sharing `wildos-office`), Remote (`wildos-remote`), PDF (`wildos-pdf`), Capture (`wildos-capture`), Notes (`wildos-notes`), Music (`wildos-music`), Videos (`wildos-videos`), Archive (`wildos-archive`), Voice (`wildos-voice`), Backup (`wildos-backup`), Report a problem (`wildos-report`), Terminal, Task Manager, lighting, welcome, installer and Windows mode (`wildos-winmode`) |
+| `packages/` | Wild OS's own Debian packages: base system, desktop and shell, Settings, Files, Store, Mail and Calendar (`wildos-mail`), Write and Tables (`wildos-write` and `wildos-tables`, sharing `wildos-office`), [Remote](https://github.com/wildorigins/remote) (`wildos-remote`), PDF (`wildos-pdf`), Capture (`wildos-capture`), Notes (`wildos-notes`), Music (`wildos-music`), Videos (`wildos-videos`), Archive (`wildos-archive`), Voice (`wildos-voice`), Backup (`wildos-backup`), Report a problem (`wildos-report`), Terminal, Task Manager, lighting, welcome, installer and Windows mode (`wildos-winmode`) |
 | `branding/` | Logo, glyphs and wallpaper |
 | `docs/assets/` | The images on this page |
 
@@ -246,7 +246,7 @@ The ISO is written to `out/`. The first build downloads about 3 GB of packages; 
 - [x] The Wild desktop: Start, taskbar, Settings, Files, Store, welcome, light and dark
 - [x] Signed update channel with stable and beta
 - [x] Windows mode for PCs with Windows 11 Pro, with pause, save to disk, restart and shut down
-- [x] Our own apps: Mail and Calendar, Write, Tables and Remote
+- [x] Our own apps: Mail and Calendar, Write, Tables and [Remote](https://github.com/wildorigins/remote)
 - [x] More of our own apps: PDF, Capture, Notes, Music, Videos, Voice, Archive and Backup
 - [x] Restore points before updates, and a recovery screen that offers the last working version
 - [x] Problem reports you read before you send
