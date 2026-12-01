@@ -167,4 +167,13 @@ if [ "$1" = "configure" ] && [ -f /etc/fstab ] &&
     [ -d /run/systemd/system ] && systemctl daemon-reload || true
 fi
 
+# fwupd stops after five idle minutes, unless it took over half a second to
+# start, and then it stays for good. On an encrypted laptop it takes over a
+# second, and its hourly metadata check starts it again, so it sat in memory
+# all session (about 35 MB). Updates keep a changed configuration file.
+if [ "$1" = "configure" ] && [ -f /etc/fwupd/fwupd.conf ] &&
+   ! grep -q '^IdleInhibitStartupThreshold=' /etc/fwupd/fwupd.conf; then
+    sed -i '/^\[fwupd\]/a IdleInhibitStartupThreshold=0' /etc/fwupd/fwupd.conf
+fi
+
 #DEBHELPER#
