@@ -2,11 +2,11 @@
 
 // Every widget the core can place, by id: its Widget.qml under
 // qml/widgets/. The id is what the config saves, so an id never changes
-// once shipped. Phone screen and Phone wait for Phone link.
+// once shipped. Phone screen waits for the phone to stream its screen.
 
 // The order the tray lists the widgets not in use.
 var order = [
-    "clock", "weather", "calendar", "notifications", "nowplaying",
+    "clock", "weather", "calendar", "notifications", "nowplaying", "phone",
     "graphics", "processor", "memory", "temperatures", "network", "disks", "battery",
     "security", "notes", "topapps", "winmode"
 ];
@@ -32,7 +32,8 @@ var apps = {
     "nowplaying": "nowplaying/Widget.qml",
     "notes": "notes/Widget.qml",
     "security": "security/Widget.qml",
-    "winmode": "winmode/Widget.qml"
+    "winmode": "winmode/Widget.qml",
+    "phone": "phone/Widget.qml"
 };
 
 function file(id) {
