@@ -161,9 +161,28 @@ FocusScope {
     // follows it.
     readonly property var popup: flyout.Window.window
     // wildos-shell's flyoutslide effect finds the two windows by these
-    // names and slides them up as one panel. Not shown anywhere.
-    onPopupChanged: if (popup) popup.title = "Wild OS clock calendar"
+    // names and slides them in from the screen's side as one panel. Not
+    // shown anywhere. Plasma's own pop-up slide (up from the taskbar) would
+    // run on the calendar as well and send it in diagonally, so it is off.
+    onPopupChanged: {
+        if (popup) {
+            popup.title = "Wild OS clock calendar";
+            if (popup.animated !== undefined) {
+                popup.animated = false;
+            }
+        }
+    }
     readonly property bool popupShown: clock.expanded && popup !== null && popup.visible
+
+    // The card is put in place before it is shown, so it doesn't jump while
+    // it slides in.
+    property bool cardShown: false
+    onPopupShownChanged: {
+        if (popupShown) {
+            placeCard();
+        }
+        cardShown = popupShown;
+    }
 
     function placeCard(): void {
         if (!popup) {
@@ -210,11 +229,10 @@ FocusScope {
         // children, and a press on this card would otherwise close the
         // flyout before the click arrived.
         transientParent: flyout.popup
-        visible: flyout.popupShown
+        visible: flyout.cardShown
         onHeightChanged: flyout.placeCard()
         onVisibleChanged: {
             if (visible) {
-                flyout.placeCard();
                 settle.restart();
             }
         }
