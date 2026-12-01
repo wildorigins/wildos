@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Sieť</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Zadajte adresu v tvare \\computer\folder, napríklad \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Zrušiť</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Pripojiť sieťovú jednotku…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Odpojiť</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Sieťová jednotka</translation>
         </message>
     </context>
     <context>
@@ -1522,6 +1538,37 @@
                 <numerusform>%Ln priečinky</numerusform>
                 <numerusform>%Ln priečinkov</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Pripojiť sieťovú jednotku</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Zdieľaný priečinok v inom počítači alebo na úložisku NAS, zobrazený spolu s vašimi jednotkami.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Priečinok</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Zobrazí sa ako %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Zrušiť</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Pripojiť</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Názov počítača a zdieľaný priečinok, napríklad %1</translation>
         </message>
     </context>
     <context>

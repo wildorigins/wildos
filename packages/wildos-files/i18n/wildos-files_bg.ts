@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Мрежа</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Въведете адреса като \\computer\folder, например \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Отказ</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Свързване на мрежово устройство…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Прекъсване на връзката</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Мрежово устройство</translation>
         </message>
     </context>
     <context>
@@ -1519,6 +1535,37 @@
                 <numerusform>%Ln папка</numerusform>
                 <numerusform>%Ln папки</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Свързване на мрежово устройство</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Споделена папка на друг компютър или NAS, показана заедно с вашите устройства.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Папка</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Ще се показва като %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отказ</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Свързване</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Името на компютъра и споделената папка, например %1</translation>
         </message>
     </context>
     <context>

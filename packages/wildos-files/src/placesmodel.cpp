@@ -136,7 +136,8 @@ void PlacesModel::reload()
         if (drive.system) {
             continue;
         }
-        places.append({drive.name, drive.lineIcon, drive.mounted ? QUrl::fromLocalFile(drive.mountPath) : QUrl(), QStringLiteral("drive"), drive.udi, drive.removable});
+        const QUrl url = !drive.url.isEmpty() ? drive.url : drive.mounted ? QUrl::fromLocalFile(drive.mountPath) : QUrl();
+        places.append({drive.name, drive.lineIcon, url, QStringLiteral("drive"), drive.udi, drive.removable});
     }
     places.append({QCoreApplication::translate("PlacesModel", "Recycle Bin"), QStringLiteral("bin"), FolderModel::binUrl(), QStringLiteral("bin"), QString(), false});
 

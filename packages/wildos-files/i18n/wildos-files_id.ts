@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Jaringan</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Ketik alamat sebagai \\computer\folder, misalnya \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Batal</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Petakan drive jaringan…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Putuskan sambungan</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Drive jaringan</translation>
         </message>
     </context>
     <context>
@@ -1516,6 +1532,37 @@
             <translation>
                 <numerusform>%Ln folder</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Petakan drive jaringan</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Folder bersama di komputer lain atau NAS, ditampilkan bersama drive Anda.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Folder</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Akan ditampilkan sebagai %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Batal</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Petakan</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Nama komputer dan folder bersama, misalnya %1</translation>
         </message>
     </context>
     <context>

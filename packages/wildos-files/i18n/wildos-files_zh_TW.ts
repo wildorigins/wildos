@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>網路</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>請以 \\computer\folder 格式輸入位址，例如 \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>取消</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>連線網路磁碟機…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>中斷連線</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>網路磁碟機</translation>
         </message>
     </context>
     <context>
@@ -1516,6 +1532,37 @@
             <translation>
                 <numerusform>%Ln 個資料夾</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>連線網路磁碟機</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>另一部電腦或 NAS 上的共用資料夾，會與你的磁碟機列在一起。</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>資料夾</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>將顯示為 %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>連線</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>電腦名稱和共用資料夾，例如 %1</translation>
         </message>
     </context>
     <context>

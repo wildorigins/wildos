@@ -1,3 +1,11 @@
+wildos-files (0.1.34) trixie; urgency=medium
+
+  * Map network drive, in This computer's menus: a shared folder on another
+    computer or a NAS, typed as \\nas\Media, joins the drives and the
+    sidebar and opens at once. Its right-click menu has Disconnect.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 18:00:00 +0000
+
 wildos-files (0.1.33) trixie; urgency=medium
 
   * Network drives show their share and server, such as "Media (nas)",

@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Xarxa</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Escriu l'adreça com a \\computer\folder, per exemple \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Cancel·la</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Connecta una unitat de xarxa…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Desconnecta</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Unitat de xarxa</translation>
         </message>
     </context>
     <context>
@@ -1519,6 +1535,37 @@
                 <numerusform>%Ln carpeta</numerusform>
                 <numerusform>%Ln carpetes</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Connecta una unitat de xarxa</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Una carpeta compartida en un altre ordinador o en un NAS, que apareix amb les teves unitats.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Carpeta</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Es mostrarà com a %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancel·la</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Connecta</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>El nom de l'ordinador i la carpeta compartida, per exemple %1</translation>
         </message>
     </context>
     <context>

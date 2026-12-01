@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Rețea</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Scrieți adresa ca \\computer\folder, de exemplu \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Anulare</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Mapare unitate de rețea…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Deconectare</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Unitate de rețea</translation>
         </message>
     </context>
     <context>
@@ -1522,6 +1538,37 @@
                 <numerusform>%Ln foldere</numerusform>
                 <numerusform>%Ln de foldere</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Mapare unitate de rețea</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Un folder partajat pe alt computer sau pe un NAS, afișat împreună cu unitățile dvs.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Folder</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Va apărea ca %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anulare</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Mapare</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Numele computerului și folderul partajat, de exemplu %1</translation>
         </message>
     </context>
     <context>

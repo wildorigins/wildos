@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>நெட்வொர்க்</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>முகவரியை \\computer\folder என உள்ளிடவும், எடுத்துக்காட்டாக \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>ரத்துசெய்</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>நெட்வொர்க் டிரைவை மேப் செய்…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>துண்டி</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>நெட்வொர்க் டிரைவ்</translation>
         </message>
     </context>
     <context>
@@ -1519,6 +1535,37 @@
                 <numerusform>%Ln கோப்புறை</numerusform>
                 <numerusform>%Ln கோப்புறைகள்</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>நெட்வொர்க் டிரைவை மேப் செய்</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>வேறொரு கணினியில் அல்லது NAS இல் உள்ள பகிரப்பட்ட கோப்புறை, உங்கள் டிரைவ்களுடன் காட்டப்படும்.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>கோப்புறை</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>இது %1 எனக் காட்டப்படும்</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ரத்துசெய்</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>மேப் செய்</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>கணினியின் பெயரும் பகிரப்பட்ட கோப்புறையும், எடுத்துக்காட்டாக %1</translation>
         </message>
     </context>
     <context>

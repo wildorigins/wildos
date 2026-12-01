@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>నెట్‌వర్క్</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>చిరునామాను \\computer\folder లాగా టైప్ చేయండి, ఉదాహరణకు \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>రద్దు చేయి</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>నెట్‌వర్క్ డ్రైవ్‌ను మ్యాప్ చేయి…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>డిస్‌కనెక్ట్ చేయి</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>నెట్‌వర్క్ డ్రైవ్</translation>
         </message>
     </context>
     <context>
@@ -1519,6 +1535,37 @@
                 <numerusform>%Ln ఫోల్డర్</numerusform>
                 <numerusform>%Ln ఫోల్డర్‌లు</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>నెట్‌వర్క్ డ్రైవ్‌ను మ్యాప్ చేయి</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>మరొక కంప్యూటర్‌లో లేదా NAS‌లో ఉన్న షేర్ చేసిన ఫోల్డర్, మీ డ్రైవ్‌లతో పాటు చూపబడుతుంది.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>ఫోల్డర్</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>ఇది %1గా కనిపిస్తుంది</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>మ్యాప్ చేయి</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>కంప్యూటర్ పేరు మరియు షేర్ చేసిన ఫోల్డర్, ఉదాహరణకు %1</translation>
         </message>
     </context>
     <context>

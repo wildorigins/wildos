@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>شبكة</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>اكتب العنوان بالشكل \\computer\folder، مثل \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>إلغاء الأمر</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>تعيين محرك أقراص الشبكة…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>قطع الاتصال</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>محرك أقراص الشبكة</translation>
         </message>
     </context>
     <context>
@@ -1531,6 +1547,37 @@
                 <numerusform>%Ln مجلدًا</numerusform>
                 <numerusform>%Ln مجلد</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>تعيين محرك أقراص الشبكة</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>مجلد مشترك على كمبيوتر آخر أو جهاز NAS، يظهر مع محركات الأقراص لديك.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>المجلد</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>سيظهر باسم %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>إلغاء الأمر</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>تعيين</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>اسم الكمبيوتر والمجلد المشترك، مثل %1</translation>
         </message>
     </context>
     <context>

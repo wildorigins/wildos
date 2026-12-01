@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Réseau</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Saisissez l'adresse sous la forme \\computer\folder, par exemple \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Dedicated graphics card</source>
             <translation>Carte graphique dédiée</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Connecter un lecteur réseau…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Déconnecter</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Lecteur réseau</translation>
         </message>
     </context>
     <context>
@@ -1519,6 +1535,37 @@
                 <numerusform>%Ln dossier</numerusform>
                 <numerusform>%Ln dossiers</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Connecter un lecteur réseau</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Un dossier partagé sur un autre ordinateur ou un NAS, affiché avec vos lecteurs.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Dossier</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Il apparaîtra sous le nom %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuler</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Connecter</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Le nom de l'ordinateur et le dossier partagé, par exemple %1</translation>
         </message>
     </context>
     <context>

@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Võrk</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Sisesta aadress kujul \\computer\folder, näiteks \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Loobu</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Vastenda võrgudraiv…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Katkesta ühendus</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Võrgudraiv</translation>
         </message>
     </context>
     <context>
@@ -1519,6 +1535,37 @@
                 <numerusform>%Ln kaust</numerusform>
                 <numerusform>%Ln kausta</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Vastenda võrgudraiv</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Ühiskaust teises arvutis või NAS-is, mida näidatakse koos sinu draividega.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Kaust</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Seda näidatakse kui %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Loobu</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Vastenda</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Arvuti nimi ja ühiskaust, näiteks %1</translation>
         </message>
     </context>
     <context>

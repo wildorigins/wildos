@@ -889,15 +889,24 @@ QList<FolderModel::Entry> FolderModel::driveEntries() const
         e.name = drive.name;
         e.fileName = drive.name;
         e.icon = drive.themeIcon + QStringLiteral(",drive-harddisk");
-        e.url = drive.mounted ? QUrl::fromLocalFile(drive.mountPath) : QUrl();
-        e.col2 = drive.system ? QCoreApplication::translate("FolderModel", "Local disk") : drive.removable ? QCoreApplication::translate("FolderModel", "Removable drive") : QCoreApplication::translate("FolderModel", "Drive");
+        const bool network = drive.url.isValid() && !drive.url.isEmpty();
+        e.url = network ? drive.url : drive.mounted ? QUrl::fromLocalFile(drive.mountPath) : QUrl();
+        e.col2 = network ? QCoreApplication::translate("FolderModel", "Network drive")
+            : drive.system ? QCoreApplication::translate("FolderModel", "Local disk")
+            : drive.removable ? QCoreApplication::translate("FolderModel", "Removable drive")
+            : QCoreApplication::translate("FolderModel", "Drive");
         e.chip = drive.chip;
         e.removable = drive.removable;
         e.col3 = drive.free >= 0 ? Format::size(drive.free) : QString();
         e.col2Key = 0;
         e.sizeKey = drive.total;
         e.sizeText = drive.total > 0 ? Format::size(drive.total) : QString();
-        if (drive.blank) {
+        if (network) {
+            // Where it is, written the way Windows writes a share.
+            e.subtitle = drive.url.scheme() == QLatin1String("smb")
+                ? QStringLiteral("\\\\") + drive.url.host() + drive.url.path().replace(QLatin1Char('/'), QLatin1Char('\\'))
+                : drive.url.toDisplayString();
+        } else if (drive.blank) {
             e.subtitle = QCoreApplication::translate("FolderModel", "%1, needs formatting before it can be used").arg(Format::size(drive.total));
         } else if (drive.free >= 0 && drive.total > 0) {
             e.subtitle = drive.removable

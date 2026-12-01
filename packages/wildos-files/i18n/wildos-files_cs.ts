@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Síť</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Zadejte adresu ve tvaru \\computer\folder, například \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Zrušit</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Připojit síťovou jednotku…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Odpojit</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Síťová jednotka</translation>
         </message>
     </context>
     <context>
@@ -1522,6 +1538,37 @@
                 <numerusform>%Ln složky</numerusform>
                 <numerusform>%Ln složek</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Připojit síťovou jednotku</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Sdílená složka na jiném počítači nebo NAS, zobrazená mezi vašimi jednotkami.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Složka</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Zobrazí se jako %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Zrušit</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Připojit</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Název počítače a sdílená složka, například %1</translation>
         </message>
     </context>
     <context>

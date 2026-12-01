@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Netværk</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Skriv adressen som \\computer\folder, for eksempel \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Annuller</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Tilknyt netværksdrev…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Afbryd forbindelse</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Netværksdrev</translation>
         </message>
     </context>
     <context>
@@ -1519,6 +1535,37 @@
                 <numerusform>%Ln mappe</numerusform>
                 <numerusform>%Ln mapper</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Tilknyt netværksdrev</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>En delt mappe på en anden computer eller en NAS, vist sammen med dine drev.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mappe</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Den vises som %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuller</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Tilknyt</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Computerens navn og den delte mappe, for eksempel %1</translation>
         </message>
     </context>
     <context>

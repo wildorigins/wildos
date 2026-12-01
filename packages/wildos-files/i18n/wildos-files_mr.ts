@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>नेटवर्क</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>पत्ता \\computer\folder असा टाइप करा, उदा. \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>रद्द करा</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>नेटवर्क ड्राइव्ह मॅप करा…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>डिस्कनेक्ट करा</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>नेटवर्क ड्राइव्ह</translation>
         </message>
     </context>
     <context>
@@ -1519,6 +1535,37 @@
                 <numerusform>%Ln फोल्डर</numerusform>
                 <numerusform>%Ln फोल्डर्स</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>नेटवर्क ड्राइव्ह मॅप करा</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>दुसऱ्या संगणकावरील किंवा NAS वरील सामायिक फोल्डर, तुमच्या ड्राइव्हसोबत दिसते.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>फोल्डर</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>हे %1 असे दिसेल</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>रद्द करा</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>मॅप करा</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>संगणकाचे नाव आणि सामायिक फोल्डर, उदा. %1</translation>
         </message>
     </context>
     <context>

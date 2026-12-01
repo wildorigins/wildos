@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Mreža</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Upišite adresu kao \\computer\folder, na primjer \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Odustani</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Mapiraj mrežni pogon…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Prekini vezu</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Mrežni pogon</translation>
         </message>
     </context>
     <context>
@@ -1522,6 +1538,37 @@
                 <numerusform>%Ln mape</numerusform>
                 <numerusform>%Ln mapa</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Mapiraj mrežni pogon</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Zajednička mapa na drugom računalu ili NAS-u, prikazana uz vaše pogone.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mapa</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Prikazivat će se kao %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Odustani</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Mapiraj</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Naziv računala i zajednička mapa, na primjer %1</translation>
         </message>
     </context>
     <context>

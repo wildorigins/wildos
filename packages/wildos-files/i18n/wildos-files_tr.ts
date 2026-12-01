@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Ağ</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Adresi \\computer\folder biçiminde yazın, örneğin \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>İptal</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Ağ sürücüsüne bağlan…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Bağlantıyı kes</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Ağ sürücüsü</translation>
         </message>
     </context>
     <context>
@@ -1516,6 +1532,37 @@
             <translation>
                 <numerusform>%Ln klasör</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Ağ sürücüsüne bağlan</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Başka bir bilgisayarda veya NAS'ta paylaşılan, sürücülerinizle birlikte listelenen bir klasör.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Klasör</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>%1 olarak görünecek</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>İptal</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Bağlan</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Bilgisayarın adı ve paylaşılan klasör, örneğin %1</translation>
         </message>
     </context>
     <context>

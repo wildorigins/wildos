@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Мрежа</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Унесите адресу као \\computer\folder, на пример \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Откажи</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Мапирај мрежни диск…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Прекини везу</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Мрежни диск</translation>
         </message>
     </context>
     <context>
@@ -1522,6 +1538,37 @@
                 <numerusform>%Ln фасцикле</numerusform>
                 <numerusform>%Ln фасцикли</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Мапирај мрежни диск</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Дељена фасцикла на другом рачунару или NAS уређају, приказана уз ваше дискове.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Фасцикла</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Приказиваће се као %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Откажи</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Мапирај</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Име рачунара и дељена фасцикла, на пример %1</translation>
         </message>
     </context>
     <context>

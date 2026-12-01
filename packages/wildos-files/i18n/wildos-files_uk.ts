@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Мережа</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Введіть адресу у форматі \\computer\folder, наприклад \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Скасувати</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Підключити мережевий диск…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Відключити</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Мережевий диск</translation>
         </message>
     </context>
     <context>
@@ -1522,6 +1538,37 @@
                 <numerusform>%Ln папки</numerusform>
                 <numerusform>%Ln папок</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Підключити мережевий диск</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Спільна папка на іншому комп'ютері або NAS, яка показується разом із вашими дисками.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Папка</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Відображатиметься як %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Скасувати</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Підключити</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Ім'я комп'ютера та спільна папка, наприклад %1</translation>
         </message>
     </context>
     <context>

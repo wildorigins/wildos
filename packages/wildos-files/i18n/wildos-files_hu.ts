@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Hálózat</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>A címet így írja be: \\computer\folder, például \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Mégse</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Hálózati meghajtó csatlakoztatása…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Leválasztás</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Hálózati meghajtó</translation>
         </message>
     </context>
     <context>
@@ -1516,6 +1532,37 @@
             <translation>
                 <numerusform>%Ln mappa</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Hálózati meghajtó csatlakoztatása</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Egy másik számítógépen vagy NAS-on lévő megosztott mappa, amely a meghajtói között jelenik meg.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mappa</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Így fog megjelenni: %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Csatlakoztatás</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>A számítógép neve és a megosztott mappa, például %1</translation>
         </message>
     </context>
     <context>

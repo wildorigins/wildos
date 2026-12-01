@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Rete</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Digita l'indirizzo come \\computer\folder, ad esempio \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Annulla</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Connetti unità di rete…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Disconnetti</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Unità di rete</translation>
         </message>
     </context>
     <context>
@@ -1519,6 +1535,37 @@
                 <numerusform>%Ln cartella</numerusform>
                 <numerusform>%Ln cartelle</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Connetti unità di rete</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Una cartella condivisa su un altro computer o su un NAS, mostrata insieme alle tue unità.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Cartella</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Verrà mostrata come %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annulla</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Connetti</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Il nome del computer e la cartella condivisa, ad esempio %1</translation>
         </message>
     </context>
     <context>

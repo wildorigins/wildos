@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Network</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>I-type ang address bilang \\computer\folder, gaya ng \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Kanselahin</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>I-map ang network drive…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Idiskonekta</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Network drive</translation>
         </message>
     </context>
     <context>
@@ -1519,6 +1535,37 @@
                 <numerusform>%Ln folder</numerusform>
                 <numerusform>%Ln folder</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>I-map ang network drive</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Isang shared folder sa ibang computer o sa NAS, nakalista kasama ng mga drive mo.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Folder</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Lalabas ito bilang %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Kanselahin</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>I-map</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Ang pangalan ng computer at ang shared folder, gaya ng %1</translation>
         </message>
     </context>
     <context>

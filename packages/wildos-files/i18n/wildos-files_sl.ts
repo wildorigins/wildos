@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Omrežje</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Vnesite naslov v obliki \\computer\folder, na primer \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Prekliči</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Preslikaj omrežni pogon …</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Prekini povezavo</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Omrežni pogon</translation>
         </message>
     </context>
     <context>
@@ -1525,6 +1541,37 @@
                 <numerusform>%Ln mape</numerusform>
                 <numerusform>%Ln map</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Preslikaj omrežni pogon</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Mapa v skupni rabi v drugem računalniku ali na napravi NAS, prikazana skupaj z vašimi pogoni.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mapa</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Prikazan bo kot %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Prekliči</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Preslikaj</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Ime računalnika in mapa v skupni rabi, na primer %1</translation>
         </message>
     </context>
     <context>

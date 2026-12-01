@@ -6,6 +6,8 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <KConfigGroup>
+#include <KSharedConfig>
 #include <QIcon>
 #include <QUrl>
 #include <QStorageInfo>
@@ -95,6 +97,9 @@ QString shareName(const QUrl &url, const QString &mountPath)
     }
     return QFileInfo(mountPath).fileName();
 }
+
+const char networkGroup[] = "Network drives";
+const char networkKey[] = "Addresses";
 
 QString sizeName(qint64 bytes)
 {
@@ -273,6 +278,21 @@ QList<Drive> Drives::scan() const
         drives.append(drive);
     }
 
+    // Network drives the person mapped, after the drives in the PC, as
+    // File Explorer lists them.
+    for (const QUrl &url : networkDrives()) {
+        Drive drive;
+        drive.udi = networkUdi(url);
+        drive.url = url;
+        drive.mounted = true;
+        drive.name = shareName(url, QString());
+        drive.chip = QCoreApplication::translate("Drives", "Network");
+        static const bool networkIcon = QIcon::hasThemeIcon(QStringLiteral("network-server"));
+        drive.themeIcon = networkIcon ? QStringLiteral("network-server") : QStringLiteral("drive-harddisk");
+        drive.lineIcon = QStringLiteral("server");
+        drives.append(drive);
+    }
+
     for (const DriveFormat::Blank &blank : DriveFormat::blankDrives()) {
         Drive drive;
         drive.udi = blank.udi;
@@ -309,6 +329,96 @@ QList<Drive> Drives::scan() const
         drives.append(drive);
     }
     return drives;
+}
+
+QList<QUrl> Drives::networkDrives() const
+{
+    const KConfigGroup group = KSharedConfig::openConfig(QStringLiteral("wildosfilesrc"))->group(QLatin1String(networkGroup));
+    QList<QUrl> urls;
+    for (const QString &text : group.readEntry(networkKey, QStringList())) {
+        const QUrl url(text);
+        if (url.isValid() && !url.host().isEmpty() && !urls.contains(url)) {
+            urls.append(url);
+        }
+    }
+    return urls;
+}
+
+QString Drives::networkUdi(const QUrl &url)
+{
+    return QStringLiteral("network:") + url.toString();
+}
+
+QVariantMap Drives::checkNetworkAddress(const QString &text)
+{
+    QString address = text.trimmed();
+    QUrl url;
+    if (address.contains(QLatin1String("://"))) {
+        url = QUrl(address);
+    } else {
+        // \\nas\Media as Windows writes it, //nas/Media, or nas/Media.
+        address.replace(QLatin1Char('\\'), QLatin1Char('/'));
+        while (address.startsWith(QLatin1Char('/'))) {
+            address.remove(0, 1);
+        }
+        url = QUrl(QStringLiteral("smb://") + address);
+    }
+    static const QStringList schemes{QStringLiteral("smb"), QStringLiteral("sftp"), QStringLiteral("webdav"), QStringLiteral("webdavs"),
+                                     QStringLiteral("ftp")};
+    QVariantMap result{{QStringLiteral("ok"), false}};
+    if (address.isEmpty()) {
+        return result;
+    }
+    if (!url.isValid() || url.host().isEmpty() || !schemes.contains(url.scheme())) {
+        result.insert(QStringLiteral("message"),
+                      QCoreApplication::translate("Drives", "Type the address as \\\\computer\\folder, such as \\\\nas\\Media"));
+        return result;
+    }
+    while (url.path().endsWith(QLatin1Char('/')) && url.path().size() > 1) {
+        url.setPath(url.path().chopped(1));
+    }
+    result.insert(QStringLiteral("ok"), true);
+    result.insert(QStringLiteral("url"), url);
+    result.insert(QStringLiteral("name"), shareName(url, QString()));
+    return result;
+}
+
+QUrl Drives::mapNetworkDrive(const QString &text)
+{
+    const QVariantMap check = checkNetworkAddress(text);
+    if (!check.value(QStringLiteral("ok")).toBool()) {
+        return QUrl();
+    }
+    const QUrl url = check.value(QStringLiteral("url")).toUrl();
+    QList<QUrl> urls = networkDrives();
+    if (!urls.contains(url)) {
+        urls.append(url);
+        QStringList texts;
+        for (const QUrl &u : urls) {
+            texts << u.toString();
+        }
+        KConfigGroup group = KSharedConfig::openConfig(QStringLiteral("wildosfilesrc"))->group(QLatin1String(networkGroup));
+        group.writeEntry(networkKey, texts);
+        group.sync();
+        Q_EMIT changed();
+    }
+    return url;
+}
+
+void Drives::disconnectNetworkDrive(const QUrl &url)
+{
+    QList<QUrl> urls = networkDrives();
+    if (!urls.removeAll(url)) {
+        return;
+    }
+    QStringList texts;
+    for (const QUrl &u : urls) {
+        texts << u.toString();
+    }
+    KConfigGroup group = KSharedConfig::openConfig(QStringLiteral("wildosfilesrc"))->group(QLatin1String(networkGroup));
+    group.writeEntry(networkKey, texts);
+    group.sync();
+    Q_EMIT changed();
 }
 
 Drive Drives::driveFor(const QString &path) const

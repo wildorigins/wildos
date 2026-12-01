@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Tinklas</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Įveskite adresą kaip \\computer\folder, pavyzdžiui, \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Atšaukti</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Susieti tinklo diską…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Atjungti</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Tinklo diskas</translation>
         </message>
     </context>
     <context>
@@ -1522,6 +1538,37 @@
                 <numerusform>%Ln aplankai</numerusform>
                 <numerusform>%Ln aplankų</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Susieti tinklo diską</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Bendrinamas aplankas kitame kompiuteryje arba NAS, rodomas kartu su jūsų diskais.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Aplankas</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Bus rodomas kaip %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atšaukti</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Susieti</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Kompiuterio pavadinimas ir bendrinamas aplankas, pavyzdžiui, %1</translation>
         </message>
     </context>
     <context>

@@ -164,6 +164,13 @@ public:
 
     Q_INVOKABLE void answer(const QString &choice, bool applyToAll);
     Q_INVOKABLE void ejectDrive(const QString &udi);
+    // Map network drive: { ok, url, name, message } for what was typed.
+    Q_INVOKABLE QVariantMap checkNetworkDrive(const QString &text) const;
+    // Adds the share to This computer and the sidebar and returns its
+    // address to open.
+    Q_INVOKABLE QUrl mapNetworkDrive(const QString &text);
+    Q_INVOKABLE bool isNetworkDrive(const QString &udi) const;
+    Q_INVOKABLE void disconnectNetworkDrive(const QString &udi);
 
     void ask(const QVariantMap &prompt, std::function<void(const QString &, bool)> reply);
 

@@ -1091,6 +1091,28 @@ void FileOps::ejectDrive(const QString &udi)
     Drives::instance()->eject(udi);
 }
 
+QVariantMap FileOps::checkNetworkDrive(const QString &text) const
+{
+    return Drives::checkNetworkAddress(text);
+}
+
+QUrl FileOps::mapNetworkDrive(const QString &text)
+{
+    return Drives::instance()->mapNetworkDrive(text);
+}
+
+bool FileOps::isNetworkDrive(const QString &udi) const
+{
+    return udi.startsWith(QLatin1String("network:"));
+}
+
+void FileOps::disconnectNetworkDrive(const QString &udi)
+{
+    if (isNetworkDrive(udi)) {
+        Drives::instance()->disconnectNetworkDrive(QUrl(udi.mid(8)));
+    }
+}
+
 KJobUiDelegate *FileOps::delegate()
 {
     // KIO finds the question asker as a direct child of the job's delegate.

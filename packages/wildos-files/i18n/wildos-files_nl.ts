@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Netwerk</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Typ het adres als \\computer\folder, bijvoorbeeld \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Annuleren</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Netwerkverbinding maken…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Verbinding verbreken</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Netwerkstation</translation>
         </message>
     </context>
     <context>
@@ -1519,6 +1535,37 @@
                 <numerusform>%Ln map</numerusform>
                 <numerusform>%Ln mappen</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Netwerkverbinding maken</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Een gedeelde map op een andere computer of een NAS, weergegeven bij je schijven.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Map</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Wordt weergegeven als %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuleren</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Verbinden</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>De naam van de computer en de gedeelde map, bijvoorbeeld %1</translation>
         </message>
     </context>
     <context>

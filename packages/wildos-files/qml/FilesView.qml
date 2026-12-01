@@ -493,6 +493,9 @@ Item {
             entries.push({ text: qsTr("Open in Terminal"), icon: "terminal", run: () => FileOps.openTerminal(root.folder.url) });
         }
         entries.push({ text: qsTr("Open new window"), icon: "new-window", shortcut: "Ctrl+N", run: () => App.openWindow([root.folder.url]) });
+        if (folder.kind === "computer") {
+            entries.push({ text: qsTr("Map network drive…"), icon: "server", run: () => mapDriveDialog.show() });
+        }
         entries.push({ separator: true });
         entries.push({ text: qsTr("Properties"), icon: "info", shortcut: qsTr("Alt+Enter"), enabled: folder.kind !== "computer" || folder.selectedCount > 0, run: () => root.properties() });
         entries.push({ separator: true });
@@ -552,6 +555,9 @@ Item {
             const opened = driveUrl.toString().length > 0;
             entries.push({ text: qsTr("Open"), icon: "open", run: () => f.activate(at) });
             entries.push({ text: qsTr("Open in new tab"), icon: "new-tab", enabled: opened, run: () => root.newTab(driveUrl, false) });
+            if (FileOps.isNetworkDrive(udi)) {
+                entries.push({ text: qsTr("Disconnect"), icon: "eject", run: () => FileOps.disconnectNetworkDrive(udi) });
+            }
             if (udi.length > 0 && f.isRemovableAt(at)) {
                 entries.push({ text: qsTr("Eject"), icon: "eject", enabled: opened, run: () => FileOps.ejectDrive(udi) });
                 if (DriveFormat.canFormat(udi)) {
@@ -704,6 +710,9 @@ Item {
             { text: qsTr("Refresh"), icon: "refresh", shortcut: "F5", run: () => root.folder.refresh() },
             { separator: true }
         ];
+        if (f.kind === "computer") {
+            entries.push({ text: qsTr("Map network drive…"), icon: "server", run: () => mapDriveDialog.show() });
+        }
         if (f.kind === "bin") {
             entries.push({ text: qsTr("Empty Recycle Bin"), icon: "bin", enabled: FileOps.binCount > 0, run: () => FileOps.emptyBin() });
             entries.push({ text: qsTr("Restore all"), icon: "restore", enabled: f.count > 0, run: () => root.restore() });
@@ -737,6 +746,11 @@ Item {
         }
         if (place.removable && hasUrl) {
             entries.push({ text: qsTr("Eject"), icon: "eject", run: () => FileOps.ejectDrive(place.udi) });
+        }
+        if (place.kind === "drive" && FileOps.isNetworkDrive(place.udi)) {
+            const udi = place.udi;
+            entries.push({ separator: true });
+            entries.push({ text: qsTr("Disconnect"), icon: "eject", run: () => FileOps.disconnectNetworkDrive(udi) });
         }
         if (formattable) {
             entries.push({ text: qsTr("Format…"), icon: "drive", run: () => root.formatDrive(place.udi, place.name) });
@@ -1427,6 +1441,12 @@ Item {
     ShortcutDialog {
         id: shortcutDialog
         onClosed: root.focusContent()
+    }
+
+    MapDriveDialog {
+        id: mapDriveDialog
+        onClosed: root.focusContent()
+        onMapped: address => root.folder.openUrl(address)
     }
 
     OpenWithDialog {

@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Mạng</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Nhập địa chỉ theo dạng \\computer\folder, ví dụ \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Hủy</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Ánh xạ ổ đĩa mạng…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Ngắt kết nối</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Ổ đĩa mạng</translation>
         </message>
     </context>
     <context>
@@ -1516,6 +1532,37 @@
             <translation>
                 <numerusform>%Ln thư mục</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Ánh xạ ổ đĩa mạng</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Một thư mục được chia sẻ trên máy tính khác hoặc NAS, hiển thị cùng các ổ đĩa của bạn.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Thư mục</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Sẽ hiển thị là %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Hủy</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Ánh xạ</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Tên máy tính và thư mục được chia sẻ, ví dụ %1</translation>
         </message>
     </context>
     <context>

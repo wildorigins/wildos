@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>เครือข่าย</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>พิมพ์ที่อยู่ในรูปแบบ \\computer\folder เช่น \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>ยกเลิก</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>แมปไดรฟ์เครือข่าย…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>ตัดการเชื่อมต่อ</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>ไดรฟ์เครือข่าย</translation>
         </message>
     </context>
     <context>
@@ -1516,6 +1532,37 @@
             <translation>
                 <numerusform>%Ln โฟลเดอร์</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>แมปไดรฟ์เครือข่าย</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>โฟลเดอร์ที่แชร์บนคอมพิวเตอร์เครื่องอื่นหรือ NAS ซึ่งแสดงรวมกับไดรฟ์ของคุณ</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>โฟลเดอร์</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>จะแสดงเป็น %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ยกเลิก</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>แมป</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>ชื่อคอมพิวเตอร์และโฟลเดอร์ที่แชร์ เช่น %1</translation>
         </message>
     </context>
     <context>

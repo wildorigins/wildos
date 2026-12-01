@@ -274,6 +274,10 @@
             <source>Network</source>
             <translation>Δίκτυο</translation>
         </message>
+        <message>
+            <source>Type the address as \\computer\folder, such as \\nas\Media</source>
+            <translation>Πληκτρολογήστε τη διεύθυνση ως \\computer\folder, για παράδειγμα \\nas\Media</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1067,6 +1071,14 @@
             <source>Cancel</source>
             <translation>Άκυρο</translation>
         </message>
+        <message>
+            <source>Map network drive…</source>
+            <translation>Αντιστοίχιση δικτυακής μονάδας δίσκου…</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation>Αποσύνδεση</translation>
+        </message>
     </context>
     <context>
         <name>FolderModel</name>
@@ -1213,6 +1225,10 @@
         <message>
             <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
             <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Network drive</source>
+            <translation>Μονάδα δίσκου δικτύου</translation>
         </message>
     </context>
     <context>
@@ -1519,6 +1535,37 @@
                 <numerusform>%Ln φάκελος</numerusform>
                 <numerusform>%Ln φάκελοι</numerusform>
             </translation>
+        </message>
+    </context>
+    <context>
+        <name>MapDriveDialog</name>
+        <message>
+            <source>Map network drive</source>
+            <translation>Αντιστοίχιση δικτυακής μονάδας δίσκου</translation>
+        </message>
+        <message>
+            <source>A shared folder on another computer or a NAS, listed with your drives.</source>
+            <translation>Ένας κοινόχρηστος φάκελος σε άλλον υπολογιστή ή σε NAS, που εμφανίζεται μαζί με τις μονάδες σας.</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Φάκελος</translation>
+        </message>
+        <message>
+            <source>It will show as %1</source>
+            <translation>Θα εμφανίζεται ως %1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Άκυρο</translation>
+        </message>
+        <message>
+            <source>Map</source>
+            <translation>Αντιστοίχιση</translation>
+        </message>
+        <message>
+            <source>The computer's name and the shared folder, such as %1</source>
+            <translation>Το όνομα του υπολογιστή και ο κοινόχρηστος φάκελος, για παράδειγμα %1</translation>
         </message>
     </context>
     <context>

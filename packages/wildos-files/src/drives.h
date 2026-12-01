@@ -3,6 +3,8 @@
 #include <QList>
 #include <QObject>
 #include <QString>
+#include <QUrl>
+#include <QVariantMap>
 
 struct Drive {
     QString udi;
@@ -21,6 +23,9 @@ struct Drive {
     bool blank = false;
     qint64 total = 0;
     qint64 free = -1;
+    // A network drive the person mapped: the share's address, opened
+    // through KIO. Its udi is "network:" and the address.
+    QUrl url;
 };
 
 // The drives a person would recognise, labelled as ThisComputer.dc.html
@@ -41,6 +46,19 @@ public:
     void eject(const QString &udi);
     // Free space changes without any device event; this reads it again.
     void refresh() { m_dirty = true; }
+
+    // Network drives, as Windows maps them: shares on another computer or a
+    // NAS, listed with the drives until they are disconnected. Kept in
+    // wildosfilesrc.
+    QList<QUrl> networkDrives() const;
+    // What an address the person typed means: { ok, url, name, message }.
+    // Takes \\nas\Media, //nas/Media, nas/Media or smb://nas/Media.
+    static QVariantMap checkNetworkAddress(const QString &text);
+    // Adds the share and returns its address, or an empty one when the
+    // address is not one.
+    QUrl mapNetworkDrive(const QString &text);
+    void disconnectNetworkDrive(const QUrl &url);
+    static QString networkUdi(const QUrl &url);
 
 Q_SIGNALS:
     void changed();
