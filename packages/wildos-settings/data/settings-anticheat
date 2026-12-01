@@ -84,6 +84,7 @@ sign)
         "mok_certificate=$CERT" > "$CONF"
 
     failed=0
+    rm -f "$DIR/failed" "$DIR/startup"
     # Every kernel dkms built for, so the next one to start is signed too.
     for kernel in $(ls /lib/modules); do
         [ -d "/lib/modules/$kernel/build" ] || [ -d "/usr/src/linux-headers-$kernel" ] || continue
@@ -96,30 +97,65 @@ sign)
             *) step driver ;;
             esac
             log "sign: $module $version for $kernel"
-            # dkms signs while it builds and keeps what it built, so the old
-            # build has to go before the new key is used.
+            # dkms signs while it builds and won't build over a build it
+            # keeps, so the old one has to go first. A copy of it stays
+            # here until the new one is in: a driver that fails to build
+            # must leave the PC with the one that worked, not with none.
+            tree=/var/lib/dkms/$module/$version/$kernel
+            keep=$DIR/previous/$module-$version-$kernel
+            rm -rf "$keep"
+            if [ -d "$tree" ]; then
+                mkdir -p "$DIR/previous"
+                cp -a "$tree" "$keep"
+            fi
             run dkms unbuild -m "$module" -v "$version" -k "$kernel" || true
-            if ! run dkms install -m "$module" -v "$version" -k "$kernel" --force; then
+            if run dkms install -m "$module" -v "$version" -k "$kernel" --force; then
+                rebuilt=1
+            else
                 log "sign: $module $version did not build for $kernel"
                 echo "$module" >> "$DIR/failed"
+                rebuilt=0
+                if [ -d "$keep" ]; then
+                    run dkms unbuild -m "$module" -v "$version" -k "$kernel" || true
+                    rm -rf "$tree"
+                    cp -a "$keep" "$tree"
+                    # With the build already there, install only copies it
+                    # back into place.
+                    if run dkms install -m "$module" -v "$version" -k "$kernel"; then
+                        log "sign: put back the $module that was there before"
+                        rebuilt=1
+                    else
+                        log "sign: could not put back the $module that was there before"
+                    fi
+                fi
             fi
+            rm -rf "$keep"
+            case $module in
+            nvidia*) [ "$rebuilt" = 0 ] || echo "$kernel" >> "$DIR/startup" ;;
+            esac
         done
     done
+    rmdir "$DIR/previous" 2>/dev/null || true
     if [ -s "$DIR/failed" ]; then
-        rm -f "$DIR/failed"
         failed=1
     fi
+    rm -f "$DIR/failed"
 
     # NVIDIA's driver goes into the start-up image (it draws the start-up
-    # screen with it), so the image is made again with the signed copy.
-    if ls /lib/modules/*/updates/dkms/nvidia* >/dev/null 2>&1; then
+    # screen with it), so the image is made again with the signed copy, for
+    # the kernels it was built for and no others: making every installed
+    # kernel's image again takes minutes for each.
+    if [ -s "$DIR/startup" ]; then
         step startup
-        if command -v dracut >/dev/null 2>&1; then
-            run dracut --force --regenerate-all || log "sign: the start-up files did not rebuild"
-        else
-            run update-initramfs -u -k all || log "sign: the start-up files did not rebuild"
-        fi
+        for kernel in $(sort -u "$DIR/startup"); do
+            if command -v dracut >/dev/null 2>&1; then
+                run dracut --force --kver "$kernel" || log "sign: the start-up files for $kernel did not rebuild"
+            else
+                run update-initramfs -u -k "$kernel" || log "sign: the start-up files for $kernel did not rebuild"
+            fi
+        done
     fi
+    rm -f "$DIR/startup"
     log "sign: done, failed=$failed"
     step done
     [ "$failed" = 0 ] || exit 3

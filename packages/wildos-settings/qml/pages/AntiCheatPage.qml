@@ -1033,6 +1033,7 @@ PageScroll {
                         qsTr("Open the %1 or %2 tab.").arg(page.bold("Boot")).arg(page.bold("Security")),
                         qsTr("Find %1 and set it to %2.").arg(page.bold("Secure Boot")).arg(page.bold("Enabled")),
                         qsTr("If it asks, choose %1.").arg(page.bold("Restore factory keys")),
+                        qsTr("If you see %1 or %2, set it to %3 too. Wild OS needs it to start.").arg(page.bold("Microsoft UEFI CA")).arg(page.bold("Third Party CA")).arg(page.bold("Enabled")),
                         qsTr("%1. On most PCs that is F10.").arg(page.bold("Save and exit"))
                     ]
                     note: qsTr("Every make of PC words this a little differently. Take a photo of these steps before you restart.")

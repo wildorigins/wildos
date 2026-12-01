@@ -1,3 +1,12 @@
+wildos-settings (0.1.148) trixie; urgency=medium
+
+  * Anti-cheat: a driver that fails to build while signing keeps the copy
+    that worked, so the screen never comes up without its driver. Only the
+    start-up files of kernels whose NVIDIA driver changed are made again.
+    The Secure Boot steps mention the Microsoft UEFI CA setting.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 18:20:00 +0000
+
 wildos-settings (0.1.147) trixie; urgency=medium
 
   * Phone: pairing no longer needs a cable. The phone finds this computer
