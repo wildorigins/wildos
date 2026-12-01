@@ -138,6 +138,17 @@ def out(cmd):
     return subprocess.run(cmd, check=True, capture_output=True, text=True).stdout
 
 
+def walk(cmd):
+    """Run a command that reads every file in the restore points (du) in a
+    scope held to 128 MB. Each file it reads leaves the kernel's record of it
+    behind, close to a gigabyte for a full restore point, which counts as used
+    memory until something needs the room; inside the scope the kernel throws
+    those records away as it goes."""
+    if os.geteuid() == 0 and os.path.isdir("/run/systemd/system") and shutil.which("systemd-run"):
+        return ["systemd-run", "--scope", "--quiet", "--collect", "-p", "MemoryHigh=128M"] + cmd
+    return cmd
+
+
 class Lock:
     def __enter__(self):
         os.makedirs(os.path.dirname(LOCK), exist_ok=True)
@@ -667,7 +678,7 @@ def du_bytes(paths):
     if not paths:
         return 0
     try:
-        o = out(["du", "-s", "-B1", "-c", "-x"] + paths)
+        o = out(walk(["du", "-s", "-B1", "-c", "-x"] + paths))
         return int(o.strip().split("\n")[-1].split()[0])
     except (subprocess.CalledProcessError, ValueError, IndexError):
         return 0
@@ -680,7 +691,7 @@ def btrfs_exclusive(paths):
     if not paths:
         return res
     try:
-        o = out(["btrfs", "filesystem", "du", "-s", "--raw"] + paths)
+        o = out(walk(["btrfs", "filesystem", "du", "-s", "--raw"] + paths))
     except subprocess.CalledProcessError:
         return res
     for line in o.split("\n")[1:]:
