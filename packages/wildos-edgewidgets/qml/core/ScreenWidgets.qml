@@ -50,8 +50,7 @@ QtObject {
     }
 
     function stackShown(edge) {
-        const stack = edge === "top" ? topStack : edge === "bottom" ? bottomStack : edge === "left" ? leftStack : rightStack;
-        return stack.shown;
+        return EdgeConfig.enabled && !EdgeApp.editing && ids(edge).length > 0;
     }
 
     // A change waiting to be applied (below).
@@ -126,10 +125,24 @@ QtObject {
         }
     }
 
-    property StackWindow topStack: StackWindow { owner: screenWidgets; edge: "top" }
-    property StackWindow bottomStack: StackWindow { owner: screenWidgets; edge: "bottom" }
-    property StackWindow leftStack: StackWindow { owner: screenWidgets; edge: "left" }
-    property StackWindow rightStack: StackWindow { owner: screenWidgets; edge: "right" }
+    // Each edge's window is made afresh whenever it is shown, as the edit
+    // overlay is. A window kept from start-up could be placed on another
+    // display: with two screens, widgets put on one appeared on the other
+    // once editing ended.
+    component EdgeStack: Instantiator {
+        id: edgeStack
+        required property string edge
+        active: screenWidgets.stackShown(edge)
+        model: 1
+        delegate: StackWindow {
+            owner: screenWidgets
+            edge: edgeStack.edge
+        }
+    }
+    property Instantiator topStack: EdgeStack { edge: "top" }
+    property Instantiator bottomStack: EdgeStack { edge: "bottom" }
+    property Instantiator leftStack: EdgeStack { edge: "left" }
+    property Instantiator rightStack: EdgeStack { edge: "right" }
 
     property Instantiator editor: Instantiator {
         active: EdgeApp.editing && EdgeConfig.enabled
