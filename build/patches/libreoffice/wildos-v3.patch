@@ -310,7 +310,7 @@
  
  #include <utility>
  
-@@ -137,6 +146,348 @@ void SAL_CALL QtFilePicker::setTitle(const OUString& title)
+@@ -137,6 +146,361 @@ void SAL_CALL QtFilePicker::setTitle(const OUString& title)
          [this, &title]() { m_pFileDialog->setWindowTitle(toQString(title)); });
  }
  
@@ -479,6 +479,7 @@
 +    using namespace wildosportal;
 +    // Wild OS: every Open and Save goes through the desktop portal, the one
 +    // dialog all apps share, whenever the portal is running.
++    m_bPortalUsed = false;
 +    if (m_bIsFolderPicker)
 +        return false;
 +    QDBusConnection aBus = QDBusConnection::sessionBus();
@@ -629,6 +630,11 @@
 +    if (QCheckBox* pAuto = qobject_cast<QCheckBox*>(m_aCustomWidgetsMap.value(CHECKBOX_AUTOEXTENSION)))
 +        pAuto->setChecked(true);
 +
++    // The type the file is saved as: the one chosen in the dialog, else the
++    // one LibreOffice offered (the portal need not say when it is unchanged),
++    // else the only or first one. getCurrentFilter reports it; without it
++    // Export as PDF wrote the document in its own format under a .pdf name.
++    QString sChosen = sCurrent;
 +    const QVariant aFilter = m_aPortalResults.value(QStringLiteral("current_filter"));
 +    if (aFilter.canConvert<QDBusArgument>())
 +    {
@@ -638,11 +644,18 @@
 +        {
 +            if (toFilter(rNamed).name == aChosenFilter.name)
 +            {
-+                m_aCurrentFilter = rNamed;
-+                m_pFileDialog->selectNameFilter(rNamed);
++                sChosen = rNamed;
 +                break;
 +            }
 +        }
++    }
++    if (!m_aNamedFilterList.contains(sChosen) && !m_aNamedFilterList.isEmpty())
++        sChosen = m_aNamedFilterList.constFirst();
++    m_aCurrentFilter = sChosen;
++    if (!m_aNamedFilterList.isEmpty())
++    {
++        m_pFileDialog->setNameFilters(m_aNamedFilterList);
++        m_pFileDialog->selectNameFilter(sChosen);
 +    }
 +    rResult = m_aPortalUrls.isEmpty() ? QFileDialog::Rejected : QFileDialog::Accepted;
 +    return true;
@@ -659,7 +672,7 @@
  void QtFilePicker::prepareExecute()
  {
      QWidget* pTransientParent = m_pParentWidget;
-@@ -195,8 +546,12 @@ sal_Int16 SAL_CALL QtFilePicker::execute()
+@@ -195,8 +559,12 @@ sal_Int16 SAL_CALL QtFilePicker::execute()
          return ret;
      }
  
@@ -674,7 +687,7 @@
  
      if (QFileDialog::Rejected == result)
          return ExecutableDialogResults::CANCEL;
-@@ -210,6 +565,12 @@ void SAL_CALL
+@@ -210,6 +578,12 @@ void SAL_CALL
  QtFilePicker::startExecuteModal(const Reference<css::ui::dialogs::XDialogClosedListener>& xListener)
  {
      m_xClosedListener = xListener;
@@ -687,7 +700,7 @@
      prepareExecute();
      m_pFileDialog->show();
  }
-@@ -229,6 +590,7 @@ void SAL_CALL QtFilePicker::setMultiSelectionMode(sal_Bool multiSelect)
+@@ -229,6 +603,7 @@ void SAL_CALL QtFilePicker::setMultiSelectionMode(sal_Bool multiSelect)
  void SAL_CALL QtFilePicker::setDefaultName(const OUString& name)
  {
      SolarMutexGuard g;
@@ -695,7 +708,7 @@
      GetQtInstance().RunInMainThread(
          [this, &name]() { m_pFileDialog->selectFile(toQString(name)); });
  }
-@@ -263,7 +625,10 @@ uno::Sequence<OUString> SAL_CALL QtFilePicker::getSelectedFiles()
+@@ -263,7 +638,10 @@ uno::Sequence<OUString> SAL_CALL QtFilePicker::getSelectedFiles()
  {
      SolarMutexGuard g;
      QList<QUrl> urls;
@@ -707,6 +720,18 @@
  
      uno::Sequence<OUString> seq(urls.size());
      auto seqRange = asNonConstRange(seq);
+@@ -344,7 +722,10 @@ OUString SAL_CALL QtFilePicker::getCurrentFilter()
+     QString filter;
+     QtInstance& rQtInstance = GetQtInstance();
+     rQtInstance.RunInMainThread([&filter, this]() {
+-        filter = m_aTitleToFilterMap.key(m_pFileDialog->selectedNameFilter());
++        // Wild OS: after the portal's dialog, the type chosen there; the
++        // QFileDialog itself was never shown.
++        filter = m_aTitleToFilterMap.key(m_bPortalUsed ? m_aCurrentFilter
++                                                       : m_pFileDialog->selectedNameFilter());
+     });
+ 
+     if (filter.isEmpty())
 --- a/vcl/qt5/QtFrame.cxx
 +++ b/vcl/qt5/QtFrame.cxx
 @@ -986,6 +986,14 @@ void QtFrame::UpdateSettings(AllSettings& rSettings)

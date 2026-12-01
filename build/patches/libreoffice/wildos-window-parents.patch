@@ -163,7 +163,7 @@ Forwarded: not-needed
  bool QtFilePicker::execPortal(int& rResult)
  {
      using namespace wildosportal;
-@@ -400,7 +446,7 @@ bool QtFilePicker::execPortal(int& rResult)
+@@ -401,7 +447,7 @@ bool QtFilePicker::execPortal(int& rResult)
          sDesktop, QStringLiteral("/org/freedesktop/portal/desktop"),
          QStringLiteral("org.freedesktop.portal.FileChooser"),
          bSave ? QStringLiteral("SaveFile") : QStringLiteral("OpenFile"));
@@ -172,7 +172,7 @@ Forwarded: not-needed
      const QDBusMessage aReply = aBus.call(aCall);
      if (aReply.type() != QDBusMessage::ReplyMessage || aReply.arguments().isEmpty())
      {
-@@ -490,18 +536,7 @@ void QtFilePicker::portalResponse(uint nResponse, const QVariantMap& rResults)
+@@ -503,18 +549,7 @@ void QtFilePicker::portalResponse(uint nResponse, const QVariantMap& rResults)
  
  void QtFilePicker::prepareExecute()
  {
