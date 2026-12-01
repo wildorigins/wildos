@@ -8,7 +8,7 @@
             }
         ],
         "Category": "Appearance",
-        "Description": "The clock's calendar and notifications rise and fall together as one panel, as on Windows",
+        "Description": "The clock's calendar and notifications slide in from the screen edge as one panel, as on Windows",
         "EnabledByDefault": true,
         "Id": "org.wildos.flyoutslide",
         "License": "GPL-3.0-or-later",
