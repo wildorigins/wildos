@@ -1,5 +1,6 @@
 #include "service.h"
 
+#include "beacon.h"
 #include "connection.h"
 #include "crypto.h"
 #include "pairing.h"
@@ -13,6 +14,7 @@
 #include <QProcess>
 #include <QHostInfo>
 #include <QJsonDocument>
+#include <QNetworkInterface>
 #include <QSslSocket>
 #include <QTcpServer>
 #include <QTcpSocket>
@@ -334,11 +336,10 @@ void Service::onPacket(Connection *connection, const Packet &packet)
 
 QString Service::Pair(const QString &transport)
 {
-    if (transport == QLatin1String("bluetooth")) {
-        error(QStringLiteral("InvalidArgument"), QStringLiteral("Pairing over Bluetooth LE is not in this build yet; use \"usb\""));
-        return {};
-    }
-    if (transport != QLatin1String("usb")) {
+    // Pairing mode is the same whichever is asked for: the computer listens
+    // on 1717 and advertises over Bluetooth LE, and the phone dials it,
+    // found by that advertisement or as the far end of the USB link.
+    if (transport != QLatin1String("usb") && transport != QLatin1String("bluetooth")) {
         error(QStringLiteral("InvalidArgument"), QStringLiteral("transport is \"bluetooth\" or \"usb\""));
         return {};
     }
@@ -346,54 +347,124 @@ QString Service::Pair(const QString &transport)
         m_pairingTimer->start(PairingMs);
         return m_pairingId;
     }
-    m_pairingServer = new QTcpServer(this);
-    if (!m_pairingServer->listen(QHostAddress::Any, PairingPort)) {
-        error(QStringLiteral("Busy"), m_pairingServer->errorString());
-        m_pairingServer->deleteLater();
-        m_pairingServer = nullptr;
-        return {};
+    const bool dials = m_deviceType == QLatin1String("phone");
+    if (!dials) {
+        m_pairingServer = new QTcpServer(this);
+        if (!m_pairingServer->listen(QHostAddress::Any, PairingPort)) {
+            error(QStringLiteral("Busy"), m_pairingServer->errorString());
+            m_pairingServer->deleteLater();
+            m_pairingServer = nullptr;
+            return {};
+        }
     }
     m_pairingId = QUuid::createUuid().toString(QUuid::WithoutBraces);
     m_pairingOpen = true;
     m_pairingTimer->start(PairingMs);
-    const QString pairingId = m_pairingId;
-    connect(m_pairingServer, &QTcpServer::newConnection, this, [this, pairingId] {
-        while (QTcpSocket *socket = m_pairingServer ? m_pairingServer->nextPendingConnection() : nullptr) {
-            // One pairing at a time; later callers are turned away.
-            if (m_pairing) {
-                socket->abort();
-                socket->deleteLater();
-                continue;
+    if (dials) {
+        m_beaconScan = new BeaconScan(this);
+        connect(m_beaconScan, &BeaconScan::found, this, &Service::dialPairing);
+        m_usbDialTimer = new QTimer(this);
+        m_usbDialTimer->setInterval(3000);
+        connect(m_usbDialTimer, &QTimer::timeout, this, &Service::dialUsbPeer);
+        m_usbDialTimer->start();
+        QTimer::singleShot(0, this, &Service::dialUsbPeer);
+    } else {
+        m_beaconAdvert = new BeaconAdvert(PairingPort, this);
+        connect(m_pairingServer, &QTcpServer::newConnection, this, [this] {
+            while (QTcpSocket *socket = m_pairingServer ? m_pairingServer->nextPendingConnection() : nullptr) {
+                startPairing(socket, false);
             }
-            m_pairing = new Pairing(socket, false, m_store->identity(), m_deviceName, m_deviceType, this);
-            connect(m_pairing, &Pairing::codeReady, this, [this, pairingId](const QString &code, const QString &name, const QString &type) {
-                Q_EMIT PairingCode(pairingId, code, name, type);
-            });
-            connect(m_pairing, &Pairing::succeeded, this, [this, pairingId](const PairedPeer &peer) {
-                DeviceRecord record;
-                record.id = peer.id;
-                record.name = peer.name;
-                record.type = peer.type;
-                record.identityKey = peer.identityKey;
-                record.pairSecret = peer.pairSecret;
-                record.address = peer.address;
-                m_store->add(record);
-                announce(peer.id);
-                Q_EMIT PairingFinished(pairingId, peer.id, QString());
-                closePairing(QString());
-                QTimer::singleShot(500, this, &Service::dialAll);
-            });
-            connect(m_pairing, &Pairing::failed, this, [this, pairingId](const QString &reason) {
-                Q_EMIT PairingFinished(pairingId, QString(), reason);
-                if (m_pairing) {
-                    m_pairing->deleteLater();
-                }
-            });
-            m_pairing->start();
-        }
-    });
+        });
+    }
     Q_EMIT PairingChanged(true);
     return m_pairingId;
+}
+
+void Service::startPairing(QTcpSocket *socket, bool initiator)
+{
+    // One pairing at a time; later callers are turned away.
+    if (m_pairing || !m_pairingOpen) {
+        socket->abort();
+        socket->deleteLater();
+        return;
+    }
+    const QString pairingId = m_pairingId;
+    m_pairing = new Pairing(socket, initiator, m_store->identity(), m_deviceName, m_deviceType, this);
+    connect(m_pairing, &Pairing::codeReady, this, [this, pairingId](const QString &code, const QString &name, const QString &type) {
+        Q_EMIT PairingCode(pairingId, code, name, type);
+    });
+    connect(m_pairing, &Pairing::succeeded, this, [this, pairingId](const PairedPeer &peer) {
+        DeviceRecord record;
+        record.id = peer.id;
+        record.name = peer.name;
+        record.type = peer.type;
+        record.identityKey = peer.identityKey;
+        record.pairSecret = peer.pairSecret;
+        record.address = peer.address;
+        m_store->add(record);
+        announce(peer.id);
+        Q_EMIT PairingFinished(pairingId, peer.id, QString());
+        closePairing(QString());
+        QTimer::singleShot(500, this, &Service::dialAll);
+    });
+    connect(m_pairing, &Pairing::failed, this, [this, pairingId](const QString &reason) {
+        Q_EMIT PairingFinished(pairingId, QString(), reason);
+        if (m_pairing) {
+            m_pairing->deleteLater();
+        }
+    });
+    m_pairing->start();
+}
+
+// The phone opens the pairing connection to a computer in pairing mode. A
+// computer that is not listening (yet) costs nothing: the next
+// advertisement or USB retry dials again.
+void Service::dialPairing(const QHostAddress &address, quint16 port)
+{
+    const QString key = address.toString() + QLatin1Char(':') + QString::number(port);
+    if (!m_pairingOpen || m_pairing || m_pairingDials.contains(key)) {
+        return;
+    }
+    m_pairingDials.insert(key);
+    qInfo("wildos-link: dialling %s for pairing", qPrintable(key));
+    auto *socket = new QTcpSocket(this);
+    connect(socket, &QTcpSocket::connected, this, [this, socket, key] {
+        m_pairingDials.remove(key);
+        socket->disconnect(this);
+        startPairing(socket, true);
+    });
+    connect(socket, &QTcpSocket::errorOccurred, this, [this, socket, key] {
+        m_pairingDials.remove(key);
+        socket->deleteLater();
+    });
+    QTimer::singleShot(5000, socket, [socket] {
+        if (socket->state() != QAbstractSocket::ConnectedState) {
+            socket->abort();
+        }
+    });
+    socket->connectToHost(address, port);
+}
+
+// Wild OS Mobile's USB network (wildos-link-usb) is a /30 with the phone at
+// one end and the computer at the other, so the computer's address follows
+// from the phone's.
+void Service::dialUsbPeer()
+{
+    const auto interfaces = QNetworkInterface::allInterfaces();
+    for (const QNetworkInterface &interface : interfaces) {
+        if (!interface.name().startsWith(QLatin1String("usb")) || !(interface.flags() & QNetworkInterface::IsUp)) {
+            continue;
+        }
+        for (const QNetworkAddressEntry &entry : interface.addressEntries()) {
+            const QHostAddress own = entry.ip();
+            if (own.protocol() != QAbstractSocket::IPv4Protocol || entry.prefixLength() != 30) {
+                continue;
+            }
+            const quint32 network = own.toIPv4Address() & ~quint32(3);
+            const quint32 host = own.toIPv4Address() == network + 1 ? network + 2 : network + 1;
+            dialPairing(QHostAddress(host), PairingPort);
+        }
+    }
 }
 
 void Service::ConfirmPairing(const QString &pairingId, bool accept)
@@ -426,6 +497,12 @@ void Service::closePairing(const QString &reason)
         m_pairingServer->close();
         m_pairingServer->deleteLater();
         m_pairingServer = nullptr;
+    }
+    delete m_beaconAdvert;
+    delete m_beaconScan;
+    if (m_usbDialTimer) {
+        m_usbDialTimer->deleteLater();
+        m_usbDialTimer = nullptr;
     }
     m_pairingTimer->stop();
     m_pairingOpen = false;

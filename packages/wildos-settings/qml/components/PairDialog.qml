@@ -7,8 +7,8 @@ import WildOS.UI as UI
 
 // Pairing a phone (Pair-Desktop.dc): first how to start it on the phone,
 // then the six digit code both screens show, compared by the person before
-// either side trusts the other. Pairing goes over the USB cable for now;
-// Bluetooth joins it later.
+// either side trusts the other. The phone finds this computer over
+// Bluetooth and connects over the local network, or over a USB cable.
 T.Dialog {
     id: dialog
 
@@ -107,7 +107,7 @@ T.Dialog {
                 UI.Label {
                     Layout.fillWidth: true
                     text: dialog.pairState === "code" || dialog.pairState === "confirming"
-                        ? qsTr("Connected with a cable")
+                        ? qsTr("Connected")
                         : dialog.pairState === "failed" ? "" : qsTr("Waiting for your phone")
                     visible: text.length > 0
                     color: UI.Style.inkMuted
@@ -154,7 +154,7 @@ T.Dialog {
                     text: dialog.pairState === "code" ? qsTr("Check the same code is showing on your phone")
                         : dialog.pairState === "confirming" ? qsTr("Now choose Pair on your phone too")
                         : dialog.pairState === "failed" ? PhoneLink.pairingError
-                        : qsTr("Plug your phone into this computer with a cable, then on the phone open Settings > Computer and choose Pair.")
+                        : qsTr("On your phone, open Settings > Computer and choose Pair. Keep Bluetooth on and both on the same Wi-Fi, or connect them with a cable.")
                     color: UI.Style.inkMuted
                     wrapMode: Text.Wrap
                     elide: Text.ElideNone

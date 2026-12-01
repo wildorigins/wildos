@@ -14,8 +14,12 @@
 
 #include <functional>
 
+class BeaconAdvert;
+class BeaconScan;
 class Connection;
 class Pairing;
+class QHostAddress;
+class QTcpSocket;
 class QTcpServer;
 class QIODevice;
 class QSslSocket;
@@ -27,8 +31,9 @@ using DeviceList = QList<QVariantMap>;
 // /org/wildos/Link (data/org.wildos.Link.xml). Sessions listen on TCP 1716
 // and are also dialled to each paired device's last known address every
 // 30 seconds while it is not connected; there is no broadcast discovery on
-// the network. Pairing over the USB link listens on TCP 1717 only while
-// pairing mode is open, and the phone dials it.
+// the network. While pairing mode is open the computer listens on TCP 1717
+// and advertises that over Bluetooth LE (beacon.h); the phone dials it,
+// found by the advertisement or as the far end of the USB link.
 class Service : public QObject, protected QDBusContext
 {
     Q_OBJECT
@@ -137,6 +142,9 @@ private:
     void onApprovalRequest(const QString &deviceId, const Packet &packet);
     void finishApproval(const QString &reqId, const QString &decision);
     void closePairing(const QString &reason);
+    void startPairing(QTcpSocket *socket, bool initiator);
+    void dialPairing(const QHostAddress &address, quint16 port);
+    void dialUsbPeer();
     void forget(const QString &id, bool tellPeer);
     void announce(const QString &id);
 
@@ -157,6 +165,10 @@ private:
     QTcpServer *m_pairingServer = nullptr;
     QPointer<Pairing> m_pairing;
     QTimer *m_pairingTimer = nullptr;
+    QPointer<BeaconAdvert> m_beaconAdvert;
+    QPointer<BeaconScan> m_beaconScan;
+    QTimer *m_usbDialTimer = nullptr;
+    QSet<QString> m_pairingDials;
 
     struct Outgoing {
         QString deviceId;

@@ -60,6 +60,14 @@ PageScroll {
                         wrapMode: Text.Wrap
                         elide: Text.ElideNone
                     }
+                    UI.Label {
+                        Layout.fillWidth: true
+                        text: qsTr("Phone link is experimental. For now it only works with phones running Wild OS Mobile.")
+                        color: UI.Style.inkMuted
+                        size: 12
+                        wrapMode: Text.Wrap
+                        elide: Text.ElideNone
+                    }
                 }
 
                 UI.Button {

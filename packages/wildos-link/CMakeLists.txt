@@ -14,6 +14,7 @@ include(GNUInstallDirs)
 
 # The protocol and the service, shared by the daemon and wildos-link-peer.
 add_library(linkcore STATIC
+    src/beacon.cpp src/beacon.h
     src/callaudio.cpp src/callaudio.h
     src/clipboard.cpp src/clipboard.h
     src/connection.cpp src/connection.h

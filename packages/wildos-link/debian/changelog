@@ -1,3 +1,10 @@
+wildos-link (0.1.1) trixie; urgency=medium
+
+  * Pairing without a cable: the computer in pairing mode advertises over
+    Bluetooth LE and the phone finds it and connects over the network.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 16:30:00 +0000
+
 wildos-link (0.1.0) trixie; urgency=medium
 
   * First version.
