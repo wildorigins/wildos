@@ -1,3 +1,12 @@
+wildos-desktop (0.1.46) trixie; urgency=medium
+
+  * A laptop whose sound chip keeps its speakers and headphone socket in
+    separate setups no longer loses its speakers when a monitor is plugged
+    in over HDMI: the setup is chosen by whether the speakers or the
+    headphones are actually there, not by the monitor's HDMI output.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 19:00:00 +0000
+
 wildos-desktop (0.1.45) trixie; urgency=medium
 
   * Every Wild OS PC gets the phone link (experimental): Settings > Phone

@@ -28,5 +28,7 @@ files/systemd/fprintd.service.d/wildos.conf usr/lib/systemd/system/fprintd.servi
 files/systemd/user/plasma-xdg-desktop-portal-kde.service usr/lib/systemd/user/
 files/environment.d/60-wildos-kpipewire-encoder usr/lib/systemd/user-environment-generators/
 files/pipewire/50-wildos-switch-on-connect.conf usr/share/pipewire/pipewire-pulse.conf.d/
+files/wireplumber/60-wildos-plugged-profile.conf usr/share/wireplumber/wireplumber.conf.d/
+files/wireplumber/plugged-profile.lua usr/share/wireplumber/scripts/wildos/
 files/sddm-display usr/libexec/wildos/
 files/systemd/sddm.service.d/wildos-display.conf usr/lib/systemd/system/sddm.service.d/
