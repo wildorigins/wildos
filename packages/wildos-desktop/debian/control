@@ -22,6 +22,9 @@ Depends:
  wildos-protect,
 # Widgets along the screen edges (Settings > Personalisation > Widgets).
  wildos-edgewidgets,
+# Phone link, experimental: Settings > Phone and the phone widget. Its
+# service starts only when Settings > Phone is open or a phone is paired.
+ wildos-link (>= 0.1.1),
  wildos-files (>= 0.1.13),
  wildos-store,
  wildos-welcome,
