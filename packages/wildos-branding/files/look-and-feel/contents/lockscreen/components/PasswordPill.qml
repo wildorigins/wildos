@@ -18,6 +18,8 @@ FocusScope {
     property alias text: field.text
     property string placeholder: qsTr("Password")
     property bool secret: true
+    // A PIN: digits only, and the number pad on an on-screen keyboard.
+    property bool digits: false
     property bool showSubmit: true
     property bool busy: false
     property string submitLabel: qsTr("Sign in")
@@ -79,8 +81,16 @@ FocusScope {
         UI.NoPaste { enabled: pill.secret }
         placeholderText: pill.placeholder
         placeholderTextColor: UI.Style.inkOnWallpaperMuted
-        inputMethodHints: pill.secret ? (Qt.ImhHiddenText | Qt.ImhSensitiveData | Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText)
-                                      : (Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText)
+        inputMethodHints: (pill.digits ? Qt.ImhDigitsOnly : 0)
+            | (pill.secret ? (Qt.ImhHiddenText | Qt.ImhSensitiveData | Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText)
+                           : (Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText))
+        validator: pill.digits ? pinDigits : null
+        maximumLength: pill.digits ? 12 : 32767
+
+        RegularExpressionValidator {
+            id: pinDigits
+            regularExpression: /[0-9]*/
+        }
         verticalAlignment: TextInput.AlignVCenter
         Accessible.name: pill.placeholder
 

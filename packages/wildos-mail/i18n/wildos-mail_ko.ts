@@ -1552,18 +1552,6 @@
             <translation>계정 추가</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>추적기 1개 차단됨</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>추적기 %1개 차단됨</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>이번 주, 모든 메일 기준</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>위로 이동</translation>
         </message>
@@ -2390,10 +2378,6 @@
             <translation>메일을 Wild OS로 가져오세요</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>메일은 메일 공급자와 이 PC에 보관됩니다. 추적하는 그림은 차단되고 메시지 안에서는 아무것도 실행되지 않습니다.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>계정 추가</translation>
         </message>
@@ -2603,10 +2587,6 @@ Move an account up or down: Alt+Up, Alt+Down</source>
         <message>
             <source>Show all</source>
             <translation>모두 표시</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>이 PC에서 검색합니다. 어디에도 전송되지 않습니다.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3083,18 +3063,6 @@ Subject: %4</source>
             <translation>새 그룹</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>계정과 동기화됨</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>이 PC에 보관됨</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>이 PC에 저장되며 외부에는 저장되지 않습니다</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>가나다 역순 정렬</translation>
         </message>
@@ -3395,6 +3363,14 @@ Subject: %4</source>
         <message>
             <source>Copy the message's text</source>
             <translation>메시지 텍스트 복사</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4679,10 +4655,6 @@ Subject: %4</source>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud 및 기타 IMAP 계정</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>차단된 추적기</translation>
         </message>
     </context>
     <context>

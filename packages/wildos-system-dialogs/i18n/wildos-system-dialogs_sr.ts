@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 се отвара са %2 баш онако како сте их оставили.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Приступачност</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Лепљиви тастери су искључени</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Притисните Shift пет пута да бисте их поново укључили.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Безбедносне опције</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Укључити лепљиве тастере?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Лепљиви тастери вам омогућавају да тастере пречице, као што су Shift, Ctrl, Alt и Super, притискате један по један. Притиском на Shift пет пута укључују се или искључују.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Подешавања приступачности тастатуре</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Не</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Укључи</translation>
         </message>
     </context>
     <context>

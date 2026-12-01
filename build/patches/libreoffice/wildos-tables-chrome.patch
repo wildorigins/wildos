@@ -15,9 +15,98 @@ Description: Wild OS sheet tabs, headings, status bar and zoom slider
 Author: Wild OS Developers <dev@wildos.io>
 Forwarded: not-needed
 
+--- a/sc/source/ui/inc/hdrcont.hxx
++++ b/sc/source/ui/inc/hdrcont.hxx
+@@ -31,6 +31,11 @@
+ class ScTabView;
+ class SelectionEngine;
+ 
++class StyleSettings;
++
++// Wild OS: the colours the headings and the corner are drawn in.
++void ScWildOSPaperHeadings(StyleSettings& rStyle);
++
+ class ScHeaderControl : public vcl::Window
+ {
+ private:
+--- a/sc/source/ui/view/hdrcont.cxx
++++ b/sc/source/ui/view/hdrcont.cxx
+@@ -59,6 +59,16 @@ enum class HeaderPaintPass
+ 
+ }
+ 
++void ScWildOSPaperHeadings(StyleSettings& rStyle)
++{
++    if (rStyle.GetHighContrastMode())
++        return;
++    rStyle.SetFaceColor(Color(0xee, 0xf0, 0xf4));
++    rStyle.SetButtonTextColor(Color(0x4a, 0x52, 0x66));
++    rStyle.SetHighlightTextColor(Color(0x1f, 0x26, 0x33));
++    rStyle.SetShadowColor(Color(0xe3, 0xe6, 0xec));
++}
++
+ ScHeaderControl::ScHeaderControl( vcl::Window* pParent, SelectionEngine* pSelectionEngine,
+                                   SCCOLROW nNewSize, bool bNewVertical, ScTabView* pTab ) :
+             Window      ( pParent ),
+@@ -239,7 +249,9 @@ void ScHeaderControl::Paint( vcl::RenderContext& rRenderContext, const tools::Re
+     // It is important for VCL to have few calls, that is why the outer lines are
+     // grouped together
+ 
+-    const StyleSettings& rStyleSettings = rRenderContext.GetSettings().GetStyleSettings();
++    StyleSettings aPaperStyle(rRenderContext.GetSettings().GetStyleSettings());
++    ScWildOSPaperHeadings(aPaperStyle);
++    const StyleSettings& rStyleSettings = aPaperStyle;
+     bool bHighContrast = rStyleSettings.GetHighContrastMode();
+     bool bDark = rStyleSettings.GetFaceColor().IsDark();
+     // Use the same distinction for bDark as in Window::DrawSelectionBackground
+--- a/sc/source/ui/view/tabview.cxx
++++ b/sc/source/ui/view/tabview.cxx
+@@ -31,6 +31,7 @@
+ 
+ #include <pagedata.hxx>
+ #include <tabview.hxx>
++#include <hdrcont.hxx>
+ #include <tabvwsh.hxx>
+ #include <document.hxx>
+ #include <gridwin.hxx>
+@@ -90,7 +91,9 @@ ScCornerButton::~ScCornerButton()
+ 
+ void ScCornerButton::Paint(vcl::RenderContext& rRenderContext, const tools::Rectangle& rRect)
+ {
+-    const StyleSettings& rStyleSettings = rRenderContext.GetSettings().GetStyleSettings();
++    StyleSettings aPaperStyle(rRenderContext.GetSettings().GetStyleSettings());
++    ScWildOSPaperHeadings(aPaperStyle);
++    const StyleSettings& rStyleSettings = aPaperStyle;
+     SetBackground(rStyleSettings.GetFaceColor());
+ 
+     Size aSize(GetOutputSizePixel());
+@@ -112,8 +115,9 @@ void ScCornerButton::StateChanged( StateChangedType nType )
+ {
+     Window::StateChanged( nType );
+ 
+-    const StyleSettings& rStyleSettings = GetSettings().GetStyleSettings();
+-    SetBackground( rStyleSettings.GetFaceColor() );
++    StyleSettings aStyleSettings(GetSettings().GetStyleSettings());
++    ScWildOSPaperHeadings(aStyleSettings);
++    SetBackground( aStyleSettings.GetFaceColor() );
+     Invalidate();
+ }
+ 
+@@ -121,8 +125,9 @@ void ScCornerButton::DataChanged( const DataChangedEvent& rDCEvt )
+ {
+     Window::DataChanged( rDCEvt );
+ 
+-    const StyleSettings& rStyleSettings = GetSettings().GetStyleSettings();
+-    SetBackground( rStyleSettings.GetFaceColor() );
++    StyleSettings aStyleSettings(GetSettings().GetStyleSettings());
++    ScWildOSPaperHeadings(aStyleSettings);
++    SetBackground( aStyleSettings.GetFaceColor() );
+     Invalidate();
+ }
+ 
 --- a/svtools/source/control/tabbar.cxx
 +++ b/svtools/source/control/tabbar.cxx
-@@ -146,6 +146,38 @@
+@@ -150,6 +150,38 @@ public:
                                   Point(aRight, maRect.Bottom() - cMargin));
      }
  
@@ -45,18 +134,18 @@ Forwarded: not-needed
 +        }
 +        if (mbProtect)
 +        {
-+            BitmapEx aBitmap(BMP_TAB_LOCK);
++            Bitmap aBitmap(BMP_TAB_LOCK);
 +            Point aPosition = maRect.TopLeft();
 +            aPosition.AdjustX(2);
 +            aPosition.AdjustY((maRect.getOpenHeight() - aBitmap.GetSizePixel().Height()) / 2);
-+            mrRenderContext.DrawBitmapEx(aPosition, aBitmap);
++            mrRenderContext.DrawBitmap(aPosition, aBitmap);
 +        }
 +    }
 +
      void drawTab()
      {
          drawOuterFrame();
-@@ -612,7 +644,7 @@
+@@ -614,7 +646,7 @@ void TabBar::ImplInitSettings( bool bFont, bool bBackground )
      if (bFont)
      {
          vcl::Font aToolFont = rStyleSettings.GetToolFont();
@@ -65,7 +154,7 @@ Forwarded: not-needed
          ApplyControlFont(*GetOutDev(), aToolFont);
  
          // Adapt font size if window too small?
-@@ -853,6 +885,25 @@
+@@ -855,6 +887,25 @@ void TabBar::ImplEnableControls()
      mpImpl->mxButtonBox->m_xNextButton->set_sensitive(bEnableBtn);
      if (!bEnableBtn && mpImpl->mxButtonBox->m_xNextRepeater)
          mpImpl->mxButtonBox->m_xNextRepeater->Stop();
@@ -91,7 +180,7 @@ Forwarded: not-needed
  }
  
  void TabBar::SetScrollAlwaysEnabled(bool bScrollAlwaysEnabled)
-@@ -1145,7 +1196,23 @@
+@@ -1147,7 +1198,23 @@ void TabBar::MouseButtonUp(const MouseEvent& rMEvt)
  
  void TabBar::Paint(vcl::RenderContext& rRenderContext, const tools::Rectangle& rect)
  {
@@ -116,7 +205,7 @@ Forwarded: not-needed
      {
          rRenderContext.DrawNativeControl(ControlType::WindowBackground,ControlPart::Entire,rect,
                                           ControlState::ENABLED,ImplControlValue(0),OUString());
-@@ -1207,7 +1274,10 @@
+@@ -1209,7 +1276,10 @@ void TabBar::Paint(vcl::RenderContext& rRenderContext, const tools::Rectangle& r
              aDrawer.setEnabled(true);
              aDrawer.setCustomColor(pItem->maTabBgColor);
              aDrawer.mbProtect = pItem->mbProtect;
@@ -128,7 +217,7 @@ Forwarded: not-needed
  
              // currently visible sheet is drawn using a bold font
              if (bCurrent)
-@@ -1223,6 +1293,12 @@
+@@ -1225,6 +1295,12 @@ void TabBar::Paint(vcl::RenderContext& rRenderContext, const tools::Rectangle& r
                  rRenderContext.SetTextColor(pItem->maTabTextColor);
              else
                  rRenderContext.SetTextColor(aFaceTextColor);
@@ -141,7 +230,7 @@ Forwarded: not-needed
  
              // Special display of tab name depending on page bits
  
-@@ -1247,9 +1323,12 @@
+@@ -1249,9 +1325,12 @@ void TabBar::Paint(vcl::RenderContext& rRenderContext, const tools::Rectangle& r
  
              if (bCurrent)
              {
@@ -157,9 +246,94 @@ Forwarded: not-needed
                  break;
              }
  
+--- a/svx/source/stbctrls/pszctrl.cxx
++++ b/svx/source/stbctrls/pszctrl.cxx
+@@ -493,9 +493,7 @@ void SvxPosSizeStatusBarControl::Paint( const UserDrawEvent& rUsrEvt )
+     else if ( pImpl->bTable )
+     {
+         pDev->DrawRect( rRect );
+-        pDev->DrawText( Point(
+-            rRect.Left() + rRect.GetWidth() / 2 - pDev->GetTextWidth( pImpl->aStr ) / 2,
+-            aItemPos.Y() ), pImpl->aStr );
++        pDev->DrawText( Point( rRect.Left(), aItemPos.Y() ), pImpl->aStr );
+     }
+     else
+     {
+--- a/svx/source/stbctrls/zoomsliderctrl.cxx
++++ b/svx/source/stbctrls/zoomsliderctrl.cxx
+@@ -31,6 +31,7 @@
+ #include <basegfx/utils/zoomtools.hxx>
+ #include <tools/debug.hxx>
+ #include <bitmaps.hlst>
++#include <vcl/rendercontext/AntialiasingFlags.hxx>
+ #include <com/sun/star/beans/PropertyValue.hpp>
+ 
+ #include <set>
+@@ -227,8 +228,9 @@ void SvxZoomSliderControl::Paint( const UserDrawEvent& rUsrEvt )
+     tools::Rectangle           aRect = rUsrEvt.GetRect();
+     tools::Rectangle           aSlider = aRect;
+ 
+-    tools::Long nSliderHeight  = 1 * pDev->GetDPIScaleFactor();
+-    tools::Long nSnappingHeight = 2 * pDev->GetDPIScaleFactor();
++    const double fScale = pDev->GetDPIScaleFactor();
++    const tools::Long nSliderHeight = 3 * fScale;
++    const tools::Long nKnob = 11 * fScale;
+ 
+     aSlider.AdjustTop((aControlRect.GetHeight() - nSliderHeight)/2 );
+     aSlider.SetBottom( aSlider.Top() + nSliderHeight - 1 );
+@@ -236,33 +238,22 @@ void SvxZoomSliderControl::Paint( const UserDrawEvent& rUsrEvt )
+     aSlider.AdjustRight( -nSliderXOffset );
+ 
+     auto popIt = pDev->ScopedPush(vcl::PushFlags::LINECOLOR | vcl::PushFlags::FILLCOLOR);
+-
+-    const StyleSettings& rStyleSettings = Application::GetSettings().GetStyleSettings();
+-    pDev->SetLineColor( rStyleSettings.GetDarkShadowColor() );
+-    pDev->SetFillColor( rStyleSettings.GetDarkShadowColor() );
+-
+-    // draw slider
+-    pDev->DrawRect( aSlider );
+-    // shadow
+-    pDev->SetLineColor( rStyleSettings.GetShadowColor() );
+-    pDev->DrawLine(Point(aSlider.Left()+1,aSlider.Bottom()+1), Point(aSlider.Right()+1,aSlider.Bottom()+1));
+-    pDev->SetLineColor( rStyleSettings.GetDarkShadowColor() );
+-
+-    // draw snapping points:
+-    for ( const auto& rSnappingPoint : mxImpl->maSnappingPointOffsets )
+-    {
+-        tools::Long nSnapPosX = aRect.Left() + rSnappingPoint;
+-
+-        pDev->DrawRect( tools::Rectangle( nSnapPosX - 1, aSlider.Top() - nSnappingHeight,
+-                    nSnapPosX, aSlider.Bottom() + nSnappingHeight ) );
+-    }
+-
+-    // draw slider button
+-    Point aImagePoint = aRect.TopLeft();
+-    aImagePoint.AdjustX(Zoom2Offset( mxImpl->mnCurrentZoom ) );
+-    aImagePoint.AdjustX( -(mxImpl->maSliderButton.GetSizePixel().Width()/2) );
+-    aImagePoint.AdjustY((aControlRect.GetHeight() - mxImpl->maSliderButton.GetSizePixel().Height())/2 );
+-    pDev->DrawImage( aImagePoint, mxImpl->maSliderButton );
++    pDev->SetAntialiasing(pDev->GetAntialiasing() | AntialiasingFlags::Enable);
++
++    const StyleSettings& rStyleSettings = pDev->GetSettings().GetStyleSettings();
++    Color aTrack(pDev->GetBackground().GetColor());
++    aTrack.Merge(rStyleSettings.GetDialogTextColor(), 217);
++    pDev->SetLineColor();
++    pDev->SetFillColor(aTrack);
++    pDev->DrawRect(aSlider, nSliderHeight / 2 + 1, nSliderHeight / 2 + 1);
++
++    const tools::Long nKnobX = aRect.Left() + Zoom2Offset(mxImpl->mnCurrentZoom);
++    const tools::Long nKnobY = aRect.Top() + aControlRect.GetHeight() / 2;
++    pDev->SetFillColor(rStyleSettings.GetAccentColor());
++    pDev->DrawEllipse(tools::Rectangle(Point(nKnobX - nKnob / 2, nKnobY - nKnob / 2),
++                                       Size(nKnob, nKnob)));
++
++    Point aImagePoint;
+ 
+     // draw decrease button
+     aImagePoint = aRect.TopLeft();
 --- a/vcl/source/window/status.cxx
 +++ b/vcl/source/window/status.cxx
-@@ -180,31 +180,31 @@
+@@ -182,31 +182,31 @@ void StatusBar::ApplySettings(vcl::RenderContext& rRenderContext)
      ApplyControlFont(rRenderContext, rStyleSettings.GetToolFont());
  
      Color aColor;
@@ -205,7 +379,7 @@ Forwarded: not-needed
  }
  
  void StatusBar::ImplInitSettings()
-@@ -453,20 +453,7 @@
+@@ -457,20 +457,7 @@ void StatusBar::ImplDrawItem(vcl::RenderContext& rRenderContext, bool bOffScreen
      else
          rRenderContext.SetClipRegion();
  
@@ -227,7 +401,7 @@ Forwarded: not-needed
      if (!rRenderContext.ImplIsRecordLayout())
          CallEventListeners(VclEventId::StatusbarDrawItem, reinterpret_cast<void*>(pItem->mnId));
  }
-@@ -744,11 +731,6 @@
+@@ -746,11 +733,6 @@ void StatusBar::Paint(vcl::RenderContext& rRenderContext, const tools::Rectangle
              ImplDrawItem(rRenderContext, bOffscreen, i);
      }
  
@@ -239,168 +413,3 @@ Forwarded: not-needed
  }
  
  void StatusBar::Resize()
---- a/svx/source/stbctrls/zoomsliderctrl.cxx
-+++ b/svx/source/stbctrls/zoomsliderctrl.cxx
-@@ -227,8 +227,9 @@
-     tools::Rectangle           aRect = rUsrEvt.GetRect();
-     tools::Rectangle           aSlider = aRect;
- 
--    tools::Long nSliderHeight  = 1 * pDev->GetDPIScaleFactor();
--    tools::Long nSnappingHeight = 2 * pDev->GetDPIScaleFactor();
-+    const double fScale = pDev->GetDPIScaleFactor();
-+    const tools::Long nSliderHeight = 3 * fScale;
-+    const tools::Long nKnob = 11 * fScale;
- 
-     aSlider.AdjustTop((aControlRect.GetHeight() - nSliderHeight)/2 );
-     aSlider.SetBottom( aSlider.Top() + nSliderHeight - 1 );
-@@ -236,33 +237,22 @@
-     aSlider.AdjustRight( -nSliderXOffset );
- 
-     pDev->Push(vcl::PushFlags::LINECOLOR | vcl::PushFlags::FILLCOLOR);
-+    pDev->SetAntialiasing(pDev->GetAntialiasing() | AntialiasingFlags::Enable);
- 
--    const StyleSettings& rStyleSettings = Application::GetSettings().GetStyleSettings();
--    pDev->SetLineColor( rStyleSettings.GetDarkShadowColor() );
--    pDev->SetFillColor( rStyleSettings.GetDarkShadowColor() );
--
--    // draw slider
--    pDev->DrawRect( aSlider );
--    // shadow
--    pDev->SetLineColor( rStyleSettings.GetShadowColor() );
--    pDev->DrawLine(Point(aSlider.Left()+1,aSlider.Bottom()+1), Point(aSlider.Right()+1,aSlider.Bottom()+1));
--    pDev->SetLineColor( rStyleSettings.GetDarkShadowColor() );
--
--    // draw snapping points:
--    for ( const auto& rSnappingPoint : mxImpl->maSnappingPointOffsets )
--    {
--        tools::Long nSnapPosX = aRect.Left() + rSnappingPoint;
--
--        pDev->DrawRect( tools::Rectangle( nSnapPosX - 1, aSlider.Top() - nSnappingHeight,
--                    nSnapPosX, aSlider.Bottom() + nSnappingHeight ) );
--    }
--
--    // draw slider button
--    Point aImagePoint = aRect.TopLeft();
--    aImagePoint.AdjustX(Zoom2Offset( mxImpl->mnCurrentZoom ) );
--    aImagePoint.AdjustX( -(mxImpl->maSliderButton.GetSizePixel().Width()/2) );
--    aImagePoint.AdjustY((aControlRect.GetHeight() - mxImpl->maSliderButton.GetSizePixel().Height())/2 );
--    pDev->DrawImage( aImagePoint, mxImpl->maSliderButton );
-+    const StyleSettings& rStyleSettings = pDev->GetSettings().GetStyleSettings();
-+    Color aTrack(pDev->GetBackground().GetColor());
-+    aTrack.Merge(rStyleSettings.GetDialogTextColor(), 217);
-+    pDev->SetLineColor();
-+    pDev->SetFillColor(aTrack);
-+    pDev->DrawRect(aSlider, nSliderHeight / 2 + 1, nSliderHeight / 2 + 1);
-+
-+    const tools::Long nKnobX = aRect.Left() + Zoom2Offset(mxImpl->mnCurrentZoom);
-+    const tools::Long nKnobY = aRect.Top() + aControlRect.GetHeight() / 2;
-+    pDev->SetFillColor(rStyleSettings.GetAccentColor());
-+    pDev->DrawEllipse(tools::Rectangle(Point(nKnobX - nKnob / 2, nKnobY - nKnob / 2),
-+                                       Size(nKnob, nKnob)));
-+
-+    Point aImagePoint;
- 
-     // draw decrease button
-     aImagePoint = aRect.TopLeft();
---- a/sc/source/ui/inc/hdrcont.hxx
-+++ b/sc/source/ui/inc/hdrcont.hxx
-@@ -31,6 +31,11 @@
- class ScTabView;
- class SelectionEngine;
- 
-+class StyleSettings;
-+
-+// Wild OS: the colours the headings and the corner are drawn in.
-+void ScWildOSPaperHeadings(StyleSettings& rStyle);
-+
- class ScHeaderControl : public vcl::Window
- {
- private:
---- a/sc/source/ui/view/hdrcont.cxx
-+++ b/sc/source/ui/view/hdrcont.cxx
-@@ -48,6 +48,16 @@
- #define SC_HDRPAINT_TEXT        6
- #define SC_HDRPAINT_COUNT       7
- 
-+void ScWildOSPaperHeadings(StyleSettings& rStyle)
-+{
-+    if (rStyle.GetHighContrastMode())
-+        return;
-+    rStyle.SetFaceColor(Color(0xee, 0xf0, 0xf4));
-+    rStyle.SetButtonTextColor(Color(0x4a, 0x52, 0x66));
-+    rStyle.SetHighlightTextColor(Color(0x1f, 0x26, 0x33));
-+    rStyle.SetShadowColor(Color(0xe3, 0xe6, 0xec));
-+}
-+
- ScHeaderControl::ScHeaderControl( vcl::Window* pParent, SelectionEngine* pSelectionEngine,
-                                   SCCOLROW nNewSize, bool bNewVertical, ScTabView* pTab ) :
-             Window      ( pParent ),
-@@ -222,7 +232,9 @@
-     // It is important for VCL to have few calls, that is why the outer lines are
-     // grouped together
- 
--    const StyleSettings& rStyleSettings = GetSettings().GetStyleSettings();
-+    StyleSettings aPaperStyle(GetSettings().GetStyleSettings());
-+    ScWildOSPaperHeadings(aPaperStyle);
-+    const StyleSettings& rStyleSettings = aPaperStyle;
-     bool bHighContrast = rStyleSettings.GetHighContrastMode();
-     bool bDark = rStyleSettings.GetFaceColor().IsDark();
-     // Use the same distinction for bDark as in Window::DrawSelectionBackground
---- a/sc/source/ui/view/tabview.cxx
-+++ b/sc/source/ui/view/tabview.cxx
-@@ -31,6 +31,7 @@
- 
- #include <pagedata.hxx>
- #include <tabview.hxx>
-+#include <hdrcont.hxx>
- #include <tabvwsh.hxx>
- #include <document.hxx>
- #include <gridwin.hxx>
-@@ -90,7 +91,9 @@
- 
- void ScCornerButton::Paint(vcl::RenderContext& rRenderContext, const tools::Rectangle& rRect)
- {
--    const StyleSettings& rStyleSettings = rRenderContext.GetSettings().GetStyleSettings();
-+    StyleSettings aPaperStyle(rRenderContext.GetSettings().GetStyleSettings());
-+    ScWildOSPaperHeadings(aPaperStyle);
-+    const StyleSettings& rStyleSettings = aPaperStyle;
-     SetBackground(rStyleSettings.GetFaceColor());
- 
-     Size aSize(GetOutputSizePixel());
-@@ -112,8 +115,9 @@
- {
-     Window::StateChanged( nType );
- 
--    const StyleSettings& rStyleSettings = GetSettings().GetStyleSettings();
--    SetBackground( rStyleSettings.GetFaceColor() );
-+    StyleSettings aStyleSettings(GetSettings().GetStyleSettings());
-+    ScWildOSPaperHeadings(aStyleSettings);
-+    SetBackground( aStyleSettings.GetFaceColor() );
-     Invalidate();
- }
- 
-@@ -121,8 +125,9 @@
- {
-     Window::DataChanged( rDCEvt );
- 
--    const StyleSettings& rStyleSettings = GetSettings().GetStyleSettings();
--    SetBackground( rStyleSettings.GetFaceColor() );
-+    StyleSettings aStyleSettings(GetSettings().GetStyleSettings());
-+    ScWildOSPaperHeadings(aStyleSettings);
-+    SetBackground( aStyleSettings.GetFaceColor() );
-     Invalidate();
- }
- 
---- a/svx/source/stbctrls/pszctrl.cxx
-+++ b/svx/source/stbctrls/pszctrl.cxx
-@@ -491,9 +491,7 @@
-     else if ( pImpl->bTable )
-     {
-         pDev->DrawRect( rRect );
--        pDev->DrawText( Point(
--            rRect.Left() + rRect.GetWidth() / 2 - pDev->GetTextWidth( pImpl->aStr ) / 2,
--            aItemPos.Y() ), pImpl->aStr );
-+        pDev->DrawText( Point( rRect.Left(), aItemPos.Y() ), pImpl->aStr );
-     }
-     else
-     {

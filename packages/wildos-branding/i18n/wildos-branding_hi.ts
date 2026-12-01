@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>खोजें</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>ऐप्स, फ़ाइलें और सेटिंग खोजें</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>फ़ोल्डर या फ़ाइल</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>इसे बार पर छोड़ें, या यहाँ से चुनें</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>क्लिपबोर्ड इतिहास</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>आपकी हाल ही में कॉपी की गई चीज़ें</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>कैप्चर</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>अभी चल रहा है</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>क्या चल रहा है, नियंत्रणों के साथ</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>प्रोसेसर</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>उपयोग और तापमान</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>मेमोरी</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>कितनी इस्तेमाल हो रही है</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>ग्राफ़िक्स</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>नेटवर्क गति</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>अभी डाउनलोड और अपलोड</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>डिस्क</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>गतिविधि और खाली जगह</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>बैटरी</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>चार्ज और बचा हुआ समय</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>दूसरी घड़ी</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>किसी दूसरे समय क्षेत्र का शहर</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>मौसम</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>आज, जहाँ आप हैं</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>लिक्विड का तापमान, पंप और पंखे</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>बीच में जोड़ें</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>दाईं ओर जोड़ें</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>बाईं ओर जोड़ें</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>होम</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>प्रोजेक्ट</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>डेस्कटॉप</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>दस्तावेज़</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>डाउनलोड</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>चित्र</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>संगीत</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>वीडियो</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>शीर्ष बार के लिए फ़ोल्डर चुनें</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>शीर्ष बार के लिए फ़ाइल चुनें</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>जोड़ने के लिए कुछ खोजें</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>इस नाम की कोई चीज़ बार पर नहीं लग सकती।</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>फ़ोल्डर चुनें</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>इस पीसी या किसी ड्राइव का कोई भी फ़ोल्डर</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>फ़ाइल चुनें</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>यह अपने सामान्य ऐप में खुलती है</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>वापस</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>फ़ोल्डर %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>कोई विंडो चुनें, या बाकी को खाली छोड़ने के लिए Esc दबाएँ।</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>यहाँ कुछ जोड़ें</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>बाईं ओर जोड़ें</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>बीच में जोड़ें</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>दाईं ओर जोड़ें</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>बैटरी पर</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>पूरी तरह चार्ज</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>प्लग इन है, चार्ज नहीं हो रही</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>चार्ज हो रही है</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>बैटरी</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>बैटरी %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>पूरी होने में %1</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 बचा है</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>बैटरी %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>पावर सेटिंग</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>स्थिति</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>पूरी चार्ज होने में समय</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>बचा हुआ समय</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>लगभग %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>कैप्चर</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>कैप्चर (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>क्लिपबोर्ड इतिहास</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>क्लिपबोर्ड इतिहास (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>क्लिपबोर्ड</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>एन्क्रिप्टेड और लॉक</translation>
+            <source>%1 time %2</source>
+            <translation>%1 का समय %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>वापस</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>दूसरी घड़ी</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>शहर खोजें</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>इस नाम का कोई शहर नहीं मिला। देश या पास का कोई शहर आज़माएँ।</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>लिक्विड %1 डिग्री</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>लिक्विड %1 डिग्री, ग्राफ़िक्स %2 डिग्री</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>पंप</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>पंखे</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>ग्राफ़िक्स</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>लिक्विड</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>पिछले एक मिनट में लिक्विड का तापमान</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>कूलर खोलें</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>ग्राफ़िक्स %1 डिग्री</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>प्रोसेसर</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>पिछले एक मिनट में प्रोसेसर का उपयोग</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>तापमान</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>रिपोर्ट नहीं हुआ</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>सबसे ज़्यादा उपयोग</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>जाँच हो रही है</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>गति</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>डिस्क</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 खाली</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>डिस्क, %1 खाली, %2 गतिविधि</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>पिछले एक मिनट में डिस्क गतिविधि</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>पढ़ना</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>लिखना</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>खाली जगह</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%2 में से %1</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>सबसे ज़्यादा उपयोग</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>जाँच हो रही है</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>फ़ोल्डर का नाम</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>पावर विकल्प</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 मिनट</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 मिनट</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 घंटा</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 घंटे</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 मिनट</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 घं।</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 घं. %2 मिनट</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>ग्राफ़िक्स</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>ग्राफ़िक्स, इस पीसी पर रिपोर्ट नहीं हुआ</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>जाँच हो रही है</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>रिपोर्ट नहीं हुआ</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>पिछले एक मिनट में ग्राफ़िक्स का उपयोग</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>तापमान</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>सबसे ज़्यादा उपयोग</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>गति</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>इस पीसी पर रिपोर्ट नहीं हुआ</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>कोई ऐप इसका उपयोग नहीं कर रहा</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>और</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>फ़ोल्डर</translation>
         </message>
     </context>
     <context>
@@ -1030,10 +1620,6 @@
             <translation>उपयोगकर्ता नाम</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>पासवर्ड या PIN</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>पासवर्ड</translation>
         </message>
@@ -1105,13 +1691,17 @@
             <source>Power</source>
             <translation>पावर</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>इससे साइन इन करें</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>पासवर्ड या PIN</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>पासवर्ड</translation>
@@ -1147,6 +1737,14 @@
         <message>
             <source>Keyboard</source>
             <translation>कीबोर्ड</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>इससे साइन इन करें</translation>
         </message>
     </context>
     <context>
@@ -1205,6 +1803,95 @@
         <message>
             <source>Next track</source>
             <translation>अगला ट्रैक</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>शीर्षकहीन</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>अभी चल रहा है</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>अभी चल रहा है: %2 का %1</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>अभी चल रहा है: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>पिछला</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>रोकें</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>चलाएँ</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>अगला</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>मेमोरी</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>पिछले एक मिनट में उपयोग में रही मेमोरी</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>उपयोग में</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>उपलब्ध</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>सबसे ज़्यादा उपयोग</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>जाँच हो रही है</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>नेटवर्क गति, डाउनलोड %1, अपलोड %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>नेटवर्क गति</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>पिछले एक मिनट में डाउनलोड गति</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>डाउनलोड</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>अपलोड</translation>
         </message>
     </context>
     <context>
@@ -1491,6 +2178,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>फ़ोल्डर %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 अब यहाँ नहीं है</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1505,10 +2203,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>टास्क मैनेजर खोलें</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>शीर्ष बार से हटाएँ</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>शीर्ष बार संपादित करें</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>टास्क मैनेजर खोलें</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>विकल्पों के लिए राइट-क्लिक करें</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60 सेकंड पहले</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>अभी</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>ऐप्स, फ़ाइलें और सेटिंग खोजें</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>खोजें</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>खोजें (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1588,6 +2335,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>सब कुछ खोजने के लिए सभी आज़माएँ।</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>वापस</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>स्टार्ट पर वापस जाएँ</translation>
         </message>
     </context>
     <context>
@@ -1772,10 +2527,6 @@
         <message>
             <source>Shut down</source>
             <translation>शट डाउन करें</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>खोज इसी कंप्यूटर पर रहती है। आप जो टाइप करते हैं वह ऑनलाइन नहीं भेजा जाता।</translation>
         </message>
     </context>
     <context>
@@ -1977,6 +2728,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>इस पीसी पर रिपोर्ट नहीं हुआ</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>जाँच हो रही है</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>कोई ऐप खुला नहीं है</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2168,6 +2938,88 @@
         <message>
             <source>VPN settings</source>
             <translation>VPN सेटिंग</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>लंदन</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>आंशिक रूप से बादल</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>%1 का मौसम</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>%1 का मौसम, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>%1 का मौसम, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>पूरा पूर्वानुमान</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>मौसम</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>पूर्वानुमान का इंतज़ार है</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>अभी</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>आज</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>अधिकतम %1, न्यूनतम %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>आर्द्रता</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>°C में दिखाएँ</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>°F में दिखाएँ</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>किस जगह का मौसम?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>जगह खोजें</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>खोज रहे हैं</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>कोई जगह नहीं मिली। वर्तनी जाँचें, या पास का कोई बड़ा शहर आज़माएँ।</translation>
         </message>
     </context>
     <context>
@@ -3609,6 +4461,34 @@
             <source>Add to desktop</source>
             <translation>डेस्कटॉप में जोड़ें</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>शीर्ष बार से हटाएँ</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>शीर्ष बार संपादित करें</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>शीर्ष बार की सेटिंग</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>चीज़ें खिसकाने के लिए खींचें। हटाने के लिए बार से बाहर खींचें।</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>छोड़ें</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>सहेजें</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>फ़ाइल स्थान खोलें</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3643,6 +4523,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>फ़िंगरप्रिंट रीडर को छुएँ</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>वह PIN काम नहीं आया</translation>
         </message>
     </context>
 </TS>

@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 は、%2 を前回の状態のまま開きます。</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>アクセシビリティ</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>固定キー機能がオフになりました</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>もう一度オンにするには、Shift キーを 5 回押します。</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>セキュリティ オプション</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>固定キー機能をオンにしますか？</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>固定キー機能を使うと、Shift、Ctrl、Alt、Super などのショートカットのキーを 1 つずつ押せます。Shift キーを 5 回押すと、オンとオフが切り替わります。</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>キーボードのアクセシビリティ設定</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>いいえ</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>オンにする</translation>
         </message>
     </context>
     <context>

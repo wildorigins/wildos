@@ -135,6 +135,11 @@ FocusScope {
                 Layout.preferredWidth: popup.cell
                 Layout.preferredHeight: popup.cell
                 onUsed: popup.tray.expanded = false
+                // Clicking the app's menu takes the focus from this popup,
+                // which would close it and the menu with it before the
+                // click arrived; it stays open until the menu is done.
+                onMenuShown: popup.tray.menuOpen = true
+                onMenuHidden: popup.tray.menuClosed()
             }
         }
     }

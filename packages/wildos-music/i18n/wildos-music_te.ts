@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>కొత్త ప్లేలిస్ట్</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>సంగీతం ఫోల్డర్</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>మీ ఫైళ్లు, ఏదీ స్ట్రీమ్ కాదు</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>ఫైళ్లలో సంగీతం ఫోల్డర్‌ను తెరువు</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>సిద్ధం అవుతోంది</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>మీ పాటలు, ఈ PCలో</translation>
+            <source>Plays the music on this PC</source>
+            <translation>ఈ PCలోని సంగీతాన్ని ప్లే చేస్తుంది</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

@@ -1553,18 +1553,6 @@
             <translation>Добавяне на акаунт</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 блокиран тракер</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 блокирани тракера</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Тази седмица, от цялата поща</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Нагоре</translation>
         </message>
@@ -2393,10 +2381,6 @@
             <translation>Донесете пощата си във Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Пощата ви остава при доставчика ви и на този компютър. Картините, които ви проследяват, са блокирани и нищо не се изпълнява в съобщение.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Добавяне на акаунт</translation>
         </message>
@@ -2606,10 +2590,6 @@ Move an account up or down: Alt+Up, Alt+Down</source>
         <message>
             <source>Show all</source>
             <translation>Показване на всички</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Търсено на този компютър. Нищо не се изпраща никъде.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3086,18 +3066,6 @@ Subject: %4</source>
             <translation>Нова група</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Синхронизирани с акаунтите ви</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Пазени на този компютър</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Съхранява се на този компютър, никога при нас</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Сортиране от Я до А</translation>
         </message>
@@ -3398,6 +3366,14 @@ Subject: %4</source>
         <message>
             <source>Copy the message's text</source>
             <translation>Копиране на текста на съобщението</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4682,10 +4658,6 @@ Subject: %4</source>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud и други IMAP акаунти</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Блокирани тракери</translation>
         </message>
     </context>
     <context>

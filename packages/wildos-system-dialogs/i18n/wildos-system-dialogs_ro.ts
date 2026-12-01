@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 se deschide cu %2 exact cum le-ați lăsat.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Accesibilitate</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Tastele remanente sunt dezactivate</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Apăsați Shift de cinci ori pentru a le activa din nou.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Opțiuni de securitate</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Activați tastele remanente?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Tastele remanente vă permit să apăsați pe rând tastele unei comenzi rapide, cum ar fi Shift, Ctrl, Alt și Super. Apăsarea tastei Shift de cinci ori le activează sau le dezactivează.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Setări de accesibilitate pentru tastatură</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Nu</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Activare</translation>
         </message>
     </context>
     <context>

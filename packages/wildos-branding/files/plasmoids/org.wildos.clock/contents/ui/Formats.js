@@ -37,6 +37,26 @@ function dayAndMonth(when) {
     return names().toString(when, longFormat().replace(/[,.\s]*y+[.年]?/, "").trim());
 }
 
+// The day and month alone, both as two digits, in the order and with the
+// separator of the regional short date: "09/11" in the UK, "11/09" in the
+// US, "09.11" in Germany. For the clock on a rail, where a year will not
+// fit. Formats without a day and month fall back to the UK's.
+function dayMonthFormat() {
+    const parts = Qt.locale().dateFormat(Locale.ShortFormat).match(/d+|M+|y+|[^dMy]+/g) || [];
+    const day = parts.findIndex(part => part === "d" || part === "dd");
+    const month = parts.findIndex(part => part === "M" || part === "MM");
+    if (day < 0 || month < 0) {
+        return "dd/MM";
+    }
+    const between = parts.slice(Math.min(day, month) + 1, Math.max(day, month)).filter(part => !/^[dMy]/.test(part));
+    const separator = between.length > 0 ? between[0].trim() || between[0] : "/";
+    return day < month ? "dd" + separator + "MM" : "MM" + separator + "dd";
+}
+
+function dayMonth(when) {
+    return names().toString(when, dayMonthFormat());
+}
+
 // 0 for Sunday to 6 for Saturday, as Date.getDay() numbers them.
 function firstDayOfWeek() {
     return Qt.locale().firstDayOfWeek;

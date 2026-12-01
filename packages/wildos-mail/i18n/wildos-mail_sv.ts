@@ -1553,18 +1553,6 @@
             <translation>Lägg till konto</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 spårare blockerad</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 spårare blockerade</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Den här veckan, i all e-post</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Flytta upp</translation>
         </message>
@@ -2393,10 +2381,6 @@
             <translation>Ta med din e-post till Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Din e-post stannar hos din leverantör och på den här datorn. Bilder som spårar dig blockeras, och ingenting körs i ett meddelande.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Lägg till ett konto</translation>
         </message>
@@ -2606,10 +2590,6 @@ Flytta ett konto upp eller ned: Alt+Upp, Alt+Ned</translation>
         <message>
             <source>Show all</source>
             <translation>Visa alla</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Sökningen sker på den här datorn. Ingenting skickas någonstans.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3086,18 +3066,6 @@ Till: %3
             <translation>Ny grupp</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Synkade med dina konton</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Sparade på den här datorn</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Lagras på den här datorn, aldrig hos oss</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Sortera Ö till A</translation>
         </message>
@@ -3398,6 +3366,14 @@ Till: %3
         <message>
             <source>Copy the message's text</source>
             <translation>Kopiera meddelandets text</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4682,10 +4658,6 @@ Till: %3
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud och andra IMAP-konton</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Spårare blockerade</translation>
         </message>
     </context>
     <context>

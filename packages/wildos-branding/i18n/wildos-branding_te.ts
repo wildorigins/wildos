@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>శోధన</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>యాప్‌లు, ఫైళ్లు మరియు సెట్టింగ్‌లను కనుగొనండి</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>ఒక ఫోల్డర్ లేదా ఫైల్</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>బార్‌పై వదలండి, లేదా ఇక్కడ ఎంచుకోండి</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>క్లిప్‌బోర్డ్ చరిత్ర</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>మీరు చివరగా కాపీ చేసినవి</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>క్యాప్చర్</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>స్క్రీన్‌షాట్‌లు మరియు స్క్రీన్ రికార్డింగ్</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>ఇప్పుడు ప్లే అవుతోంది</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>ప్లే అవుతున్నది, నియంత్రణలతో</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>ప్రాసెసర్</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>వినియోగం మరియు ఉష్ణోగ్రత</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>మెమరీ</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>ఎంత వాడుకలో ఉంది</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>గ్రాఫిక్స్</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>నెట్‌వర్క్ వేగం</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>ప్రస్తుత డౌన్‌లోడ్ మరియు అప్‌లోడ్</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>డిస్క్</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>కార్యాచరణ మరియు ఖాళీ స్థలం</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>బ్యాటరీ</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>ఛార్జ్ మరియు మిగిలిన సమయం</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>మరో గడియారం</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>మరో టైమ్ జోన్‌లోని నగరం</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>వాతావరణం</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>ఈ రోజు మీరు ఉన్న చోట</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>కూలర్</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>ద్రవ ఉష్ణోగ్రత, పంప్ మరియు ఫ్యాన్‌లు</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>మధ్యలో జోడించు</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>కుడివైపు జోడించు</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>ఎడమవైపు జోడించు</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>హోమ్ ఫోల్డర్</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>ప్రాజెక్ట్‌లు</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>డెస్క్‌టాప్</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>పత్రాలు</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>డౌన్‌లోడ్‌లు</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>చిత్రాలు</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>సంగీతం</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>వీడియోలు</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>టాప్ బార్ కోసం ఫోల్డర్‌ను ఎంచుకోండి</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>టాప్ బార్ కోసం ఫైల్‌ను ఎంచుకోండి</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>జోడించడానికి ఏదైనా కనుగొనండి</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>ఆ పేరుతో ఏదీ బార్‌లో ఉంచలేము.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>ఫోల్డర్‌ను ఎంచుకోండి</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>ఈ PCలో లేదా డ్రైవ్‌లో ఏ ఫోల్డర్ అయినా</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>ఫైల్‌ను ఎంచుకోండి</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>దాని సాధారణ యాప్‌లో తెరుచుకుంటుంది</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>వెనుకకు</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>ఫోల్డర్ %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>ఒక విండోను ఎంచుకోండి, లేదా మిగతావి ఖాళీగా ఉంచడానికి Esc నొక్కండి.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>ఇక్కడ ఏదైనా జోడించండి</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>ఎడమవైపు జోడించు</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>మధ్యలో జోడించు</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>కుడివైపు జోడించు</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>బ్యాటరీపై</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>పూర్తిగా ఛార్జ్ అయింది</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>ప్లగ్ చేయబడింది, ఛార్జ్ కావడం లేదు</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>ఛార్జ్ అవుతోంది</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>బ్యాటరీ</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>బ్యాటరీ %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>నిండడానికి %1</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 మిగిలి ఉంది</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>బ్యాటరీ %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>పవర్ సెట్టింగ్‌లు</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>స్థితి</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>నిండడానికి పట్టే సమయం</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>మిగిలిన సమయం</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>సుమారు %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>క్యాప్చర్</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>క్యాప్చర్ (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>క్లిప్‌బోర్డ్ చరిత్ర</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>క్లిప్‌బోర్డ్ చరిత్ర (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>క్లిప్‌బోర్డ్</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>ఎన్‌క్రిప్ట్ చేయబడింది మరియు లాక్ చేయబడింది</translation>
+            <source>%1 time %2</source>
+            <translation>%1 సమయం %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>వెనుకకు</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>మరో గడియారం</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>నగరాన్ని కనుగొనండి</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>ఆ పేరుతో నగరం లేదు. దేశం పేరు లేదా సమీపంలోని నగరాన్ని ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>ద్రవం %1 డిగ్రీలు</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>ద్రవం %1 డిగ్రీలు, గ్రాఫిక్స్ %2 డిగ్రీలు</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>పంప్</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>ఫ్యాన్‌లు</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>గ్రాఫిక్స్</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>ద్రవం</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>గత ఒక నిమిషంలో ద్రవ ఉష్ణోగ్రత</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Coolerను తెరువు</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>గ్రాఫిక్స్ %1 డిగ్రీలు</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>ప్రాసెసర్</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>గత ఒక నిమిషంలో ప్రాసెసర్ వినియోగం</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>ఉష్ణోగ్రత</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>అందుబాటులో లేదు</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>ఎక్కువగా వాడుతున్నది</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>తనిఖీ చేస్తోంది</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>వేగం</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>డిస్క్</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 ఖాళీ</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>డిస్క్, %1 ఖాళీ, %2 కార్యాచరణ</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>గత ఒక నిమిషంలో డిస్క్ కార్యాచరణ</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>చదవడం</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>రాయడం</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>ఖాళీ స్థలం</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 / %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>ఎక్కువగా వాడుతున్నది</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>తనిఖీ చేస్తోంది</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>ఫోల్డర్ పేరు</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>పవర్ ఎంపికలు</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 నిమిషం</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 నిమిషాలు</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 గంట</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 గంటలు</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 నిమి</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 గం</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 గం %2 నిమి</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>గ్రాఫిక్స్</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>గ్రాఫిక్స్, ఈ PCలో అందుబాటులో లేదు</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>తనిఖీ చేస్తోంది</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>అందుబాటులో లేదు</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>గత ఒక నిమిషంలో గ్రాఫిక్స్ వినియోగం</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>ఉష్ణోగ్రత</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>ఎక్కువగా వాడుతున్నది</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>వేగం</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>ఈ PCలో అందుబాటులో లేదు</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>ఏ యాప్ దీన్ని ఉపయోగించడం లేదు</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>మరిన్ని</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>ఫోల్డర్</translation>
         </message>
     </context>
     <context>
@@ -1030,10 +1620,6 @@
             <translation>వినియోగదారు పేరు</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>పాస్‌వర్డ్ లేదా పిన్</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>పాస్‌వర్డ్</translation>
         </message>
@@ -1105,13 +1691,17 @@
             <source>Power</source>
             <translation>పవర్</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>పిన్</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>దీనితో సైన్ ఇన్ చేయండి</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>పాస్‌వర్డ్ లేదా పిన్</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>పాస్‌వర్డ్</translation>
@@ -1147,6 +1737,14 @@
         <message>
             <source>Keyboard</source>
             <translation>కీబోర్డ్</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>పిన్</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>దీనితో సైన్ ఇన్ చేయండి</translation>
         </message>
     </context>
     <context>
@@ -1205,6 +1803,95 @@
         <message>
             <source>Next track</source>
             <translation>తదుపరి ట్రాక్</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>శీర్షిక లేదు</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>ఇప్పుడు ప్లే అవుతోంది</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>ఇప్పుడు ప్లే అవుతోంది: %1, %2 ద్వారా</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>ఇప్పుడు ప్లే అవుతోంది: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>మునుపటిది</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>పాజ్ చేయి</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>ప్లే చేయి</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>తదుపరిది</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>మెమరీ</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>గత ఒక నిమిషంలో వాడుకలో ఉన్న మెమరీ</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>వాడుకలో</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>అందుబాటులో</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>ఎక్కువగా వాడుతున్నది</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>తనిఖీ చేస్తోంది</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>నెట్‌వర్క్ వేగం, డౌన్‌లోడ్ %1, అప్‌లోడ్ %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>నెట్‌వర్క్ వేగం</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>గత ఒక నిమిషంలో డౌన్‌లోడ్ వేగం</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>డౌన్‌లోడ్</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>అప్‌లోడ్</translation>
         </message>
     </context>
     <context>
@@ -1491,6 +2178,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>%1 ఫోల్డర్</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 ఇక లేదు</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1505,10 +2203,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>టాస్క్ మేనేజర్‌ను తెరువు</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>టాప్ బార్ నుండి తీసివేయి</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>టాప్ బార్‌ను సవరించు</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>టాస్క్ మేనేజర్‌ను తెరువు</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>ఎంపికల కోసం రైట్-క్లిక్ చేయండి</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60 సెకన్ల క్రితం</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>ఇప్పుడు</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>యాప్‌లు, ఫైళ్లు మరియు సెట్టింగ్‌లను శోధించండి</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>శోధన</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>శోధన (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1588,6 +2335,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>అన్నింటినీ శోధించడానికి అన్నీని ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>వెనుకకు</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>స్టార్ట్‌కు తిరిగి వెళ్ళు</translation>
         </message>
     </context>
     <context>
@@ -1772,10 +2527,6 @@
         <message>
             <source>Shut down</source>
             <translation>షట్ డౌన్</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>శోధన ఈ కంప్యూటర్‌లోనే ఉంటుంది. మీరు టైప్ చేసేది ఏదీ ఆన్‌లైన్‌లో పంపబడదు.</translation>
         </message>
     </context>
     <context>
@@ -1977,6 +2728,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>ఈ PCలో అందుబాటులో లేదు</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>తనిఖీ చేస్తోంది</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>యాప్‌లు ఏవీ తెరవబడలేదు</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2168,6 +2938,88 @@
         <message>
             <source>VPN settings</source>
             <translation>VPN సెట్టింగ్‌లు</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>లండన్</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>పాక్షికంగా మేఘావృతం</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>%1లో వాతావరణం</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>%1లో వాతావరణం, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>%1లో వాతావరణం, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>పూర్తి సూచన</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>వాతావరణం</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>సూచన కోసం వేచి ఉంది</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>ఇప్పుడు</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>ఈ రోజు</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>గరిష్ఠం %1, కనిష్ఠం %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>తేమ</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>°Cలో చూపించు</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>°Fలో చూపించు</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>ఏ ప్రదేశానికి వాతావరణం?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>ప్రదేశాన్ని కనుగొనండి</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>శోధిస్తోంది</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>ప్రదేశాలు ఏవీ కనిపించలేదు. స్పెల్లింగ్‌ను తనిఖీ చేయండి, లేదా సమీపంలోని పెద్ద పట్టణాన్ని ప్రయత్నించండి.</translation>
         </message>
     </context>
     <context>
@@ -3609,6 +4461,34 @@
             <source>Holding no memory</source>
             <translation>ఏ మెమరీని ఉంచడం లేదు</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>టాప్ బార్ నుండి తీసివేయి</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>టాప్ బార్‌ను సవరించు</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>టాప్ బార్ సెట్టింగ్‌లు</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>తరలించడానికి లాగండి. తీసివేయడానికి బార్ బయటకు లాగండి.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>విస్మరించు</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>సేవ్ చేయి</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>ఫైల్ స్థానాన్ని తెరువు</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3643,6 +4523,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>వేలిముద్ర రీడర్‌ను తాకండి</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>ఆ పిన్ పని చేయలేదు</translation>
         </message>
     </context>
 </TS>

@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>नवीन प्लेलिस्ट</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>संगीत फोल्डर</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>तुमच्या फाइल्स, काहीही स्ट्रीम केलेले नाही</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>फायलींमध्ये संगीत फोल्डर उघडा</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>तयारी सुरू आहे</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>तुमची गाणी, या PC वर</translation>
+            <source>Plays the music on this PC</source>
+            <translation>या PC वरील संगीत वाजवते</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

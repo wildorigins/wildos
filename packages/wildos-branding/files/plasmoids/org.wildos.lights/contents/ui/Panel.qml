@@ -140,10 +140,9 @@ FocusScope {
 
         UI.Label {
             visible: panel.uses.length > 0
-            text: "IN USE NOW"
+            text: "In use now"
             size: 12.5
             font.weight: 600
-            font.letterSpacing: 0.25
             color: UI.Style.inkSubtle
         }
 

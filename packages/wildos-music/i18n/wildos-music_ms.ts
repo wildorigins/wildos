@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>Senarai main baharu</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>Folder Muzik</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>Fail anda, tiada penstriman</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>Buka folder Muzik dalam Fail</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>Bersiap sedia</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>Lagu anda, pada PC ini</translation>
+            <source>Plays the music on this PC</source>
+            <translation>Memainkan muzik pada PC ini</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

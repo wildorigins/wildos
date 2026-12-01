@@ -542,12 +542,12 @@
             <translation>Προετοιμασία</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Σημειώσεις, λίστες και ιδέες</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Σημειώσεις αποθηκευμένες ως αρχεία σε αυτόν τον υπολογιστή</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Τίποτα δεν φεύγει από αυτόν τον υπολογιστή</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N για γρήγορη σημείωση</translation>
         </message>
     </context>
 </TS>

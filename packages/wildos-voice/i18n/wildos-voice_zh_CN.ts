@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>你制作的录音会显示在此处。</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>保留在此电脑上</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>录音和听写稿</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>正在准备</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>录音和听写稿</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>录音、标记和听写</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>保留在此电脑上</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>听写稿在此电脑上生成</translation>
         </message>
     </context>
 </TS>

@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Lalabas dito ang mga recording na gagawin mo.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Nananatili sa PC na ito</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Mga recording at transcript</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Naghahanda</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Mga recording at transcript</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Mag-record, magmarka at mag-transcribe</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Nananatili sa PC na ito</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Mga transcript na ginawa sa PC na ito</translation>
         </message>
     </context>
 </TS>

@@ -12,6 +12,8 @@
 #include <QSettings>
 #include <QUrl>
 #include <QUrlQuery>
+#include <QUuid>
+#include <QProcessEnvironment>
 
 #include "accounts.h"
 #include "googlesignin.h"
@@ -274,6 +276,37 @@ void stopBackground()
     }
 }
 
+// Mail's window from the background notifier. Not a child of this process:
+// that would inherit QT_QPA_PLATFORM=offscreen and open a window nobody can
+// see, which then took every later launch as the one Mail running, and it
+// would live in the notifier's unit, which ends as soon as a window opens.
+// Started as its own app unit instead, as Start starts apps.
+void openWindow(const QStringList &arguments)
+{
+    const QString unit = QStringLiteral("app-org.wildos.mail@%1.service").arg(QUuid::createUuid().toString(QUuid::Id128));
+    QStringList run{QStringLiteral("--user"), QStringLiteral("--quiet"), QStringLiteral("--collect"),
+                    QStringLiteral("--unit=") + unit};
+    // A notification's click passes on its token, so the window opens in
+    // front instead of behind what is in use.
+    const QString token = qEnvironmentVariable("XDG_ACTIVATION_TOKEN");
+    if (!token.isEmpty()) {
+        run << QStringLiteral("--setenv=XDG_ACTIVATION_TOKEN=") + token;
+        qunsetenv("XDG_ACTIVATION_TOKEN");
+    }
+    run << QStringLiteral("--") << QCoreApplication::applicationFilePath();
+    run += arguments;
+    if (QProcess::startDetached(QStringLiteral("systemd-run"), run)) {
+        return;
+    }
+    QProcess window;
+    QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+    env.remove(QStringLiteral("QT_QPA_PLATFORM"));
+    window.setProcessEnvironment(env);
+    window.setProgram(QCoreApplication::applicationFilePath());
+    window.setArguments(arguments);
+    window.startDetached();
+}
+
 // wildos-mail --background: no window; watches every account's Inbox and
 // shows the same new mail notifications as the open window, from sign-in
 // and whenever Mail's window closes, until the window opens again.
@@ -298,7 +331,7 @@ int runBackground(int argc, char *argv[])
     QObject::connect(&watcher, &QDBusServiceWatcher::serviceRegistered, &app, &QCoreApplication::quit);
     Notifier notifier;
     QObject::connect(&notifier, &Notifier::openRequested, &app, [](const QString &key) {
-        QProcess::startDetached(QCoreApplication::applicationFilePath(), {QStringLiteral("--message"), key});
+        openWindow({QStringLiteral("--message"), key});
     });
     // New mail is noticed in the Inbox view, as in the window.
     MailEngine::instance()->openFolder({}, QStringLiteral("inbox"));
@@ -404,7 +437,6 @@ QObject *showSplash(QQmlApplicationEngine *engine, bool calendar)
               {QStringLiteral("accentDeep"), QColor(QStringLiteral("#0a63d1"))},
               {QStringLiteral("status"), QCoreApplication::translate("Splash", "Opening your inbox")},
               {QStringLiteral("noteStart"), QCoreApplication::translate("Splash", "Gmail, iCloud and other IMAP accounts")},
-              {QStringLiteral("noteEnd"), QCoreApplication::translate("Splash", "Trackers blocked")},
           };
     properties.insert(QStringLiteral("showDelay"), 0);
     properties.insert(QStringLiteral("minimumTime"), 900);

@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Tìm kiếm</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Tìm ứng dụng, tệp và cài đặt</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Một thư mục hoặc tệp</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Thả vào thanh hoặc chọn tại đây</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Lịch sử bảng nhớ tạm</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Những nội dung bạn đã sao chép gần nhất</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Chụp</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Ảnh chụp màn hình và quay màn hình</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Đang phát</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Nội dung đang phát, có nút điều khiển</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Bộ xử lý</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Mức sử dụng và nhiệt độ</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Bộ nhớ</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Đang dùng bao nhiêu</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Đồ họa</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Tốc độ mạng</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Tốc độ tải xuống và tải lên hiện tại</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Ổ đĩa</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Hoạt động và dung lượng trống</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Pin</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Mức pin và thời gian còn lại</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Đồng hồ khác</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Một thành phố ở múi giờ khác</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Thời tiết</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>Hôm nay tại nơi bạn ở</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Bộ tản nhiệt</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Nhiệt độ chất lỏng, máy bơm và quạt</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Thêm vào giữa</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Thêm vào bên phải</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Thêm vào bên trái</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Thư mục cá nhân</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Dự án</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Màn hình nền</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Tài liệu</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Tải xuống</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Ảnh</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Nhạc</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Video</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Chọn một thư mục cho thanh trên cùng</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Chọn một tệp cho thanh trên cùng</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Tìm mục để thêm</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Không có mục nào với tên đó có thể đặt lên thanh.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Chọn thư mục</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Bất kỳ thư mục nào trên PC này hoặc ổ đĩa</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Chọn tệp</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>Mở bằng ứng dụng thường dùng của nó</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Quay lại</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Thư mục %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Chọn một cửa sổ, hoặc nhấn Esc để để trống phần còn lại.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Thêm mục vào đây</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Thêm vào bên trái</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Thêm vào giữa</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Thêm vào bên phải</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>Đang dùng pin</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Đã sạc đầy</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Đã cắm điện, không sạc</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Đang sạc</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Pin</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Pin %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>%1 nữa là đầy</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>Còn %1</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Pin %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Cài đặt nguồn</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Trạng thái</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Thời gian đến khi đầy</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Thời gian còn lại</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Khoảng %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Chụp</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Chụp (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Lịch sử bảng nhớ tạm</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Lịch sử bảng nhớ tạm (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Bảng nhớ tạm</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Đã mã hóa và khóa</translation>
+            <source>%1 time %2</source>
+            <translation>Giờ %1 %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Quay lại</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Đồng hồ khác</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Tìm thành phố</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Không có thành phố nào tên đó. Hãy thử tên quốc gia hoặc một thành phố gần đó.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Chất lỏng %1 độ</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Chất lỏng %1 độ, đồ họa %2 độ</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Máy bơm</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Quạt</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Đồ họa</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Chất lỏng</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Nhiệt độ chất lỏng trong phút vừa qua</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Mở Cooler</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Đồ họa %1 độ</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Bộ xử lý</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Mức sử dụng bộ xử lý trong phút vừa qua</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Nhiệt độ</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Không có báo cáo</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Dùng nhiều nhất</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Đang kiểm tra</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Tốc độ</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Ổ đĩa</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>Trống %1</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Ổ đĩa, trống %1, hoạt động %2</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Hoạt động của ổ đĩa trong phút vừa qua</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Đọc</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Ghi</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Dung lượng trống</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 trên %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Dùng nhiều nhất</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Đang kiểm tra</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Tên thư mục</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Tùy chọn nguồn</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 phút</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 phút</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 giờ</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 giờ</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 phút</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 giờ</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 giờ %2 phút</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Đồ họa</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Đồ họa, không có báo cáo trên PC này</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Đang kiểm tra</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Không có báo cáo</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Mức sử dụng đồ họa trong phút vừa qua</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Nhiệt độ</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Dùng nhiều nhất</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Tốc độ</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Không có báo cáo trên PC này</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Không có ứng dụng nào đang dùng</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Thêm</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Thư mục</translation>
         </message>
     </context>
     <context>
@@ -1029,10 +1619,6 @@
             <translation>Tên người dùng</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Mật khẩu hoặc mã PIN</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Mật khẩu</translation>
         </message>
@@ -1104,13 +1690,17 @@
             <source>Power</source>
             <translation>Nguồn</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>Mã PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Đăng nhập bằng</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Mật khẩu hoặc mã PIN</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Mật khẩu</translation>
@@ -1146,6 +1736,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Bàn phím</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>Mã PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Đăng nhập bằng</translation>
         </message>
     </context>
     <context>
@@ -1204,6 +1802,95 @@
         <message>
             <source>Next track</source>
             <translation>Bản nhạc tiếp theo</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Không có tiêu đề</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Đang phát</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Đang phát: %1 của %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Đang phát: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Trước</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Tạm dừng</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Phát</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Tiếp</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Bộ nhớ</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Bộ nhớ đang dùng trong phút vừa qua</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>Đang dùng</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Khả dụng</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Dùng nhiều nhất</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Đang kiểm tra</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Tốc độ mạng, tải xuống %1, tải lên %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Tốc độ mạng</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Tốc độ tải xuống trong phút vừa qua</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Tải xuống</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Tải lên</translation>
         </message>
     </context>
     <context>
@@ -1490,6 +2177,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>Thư mục %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 không còn nữa</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1504,10 +2202,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Mở Trình quản lý tác vụ</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Xóa khỏi thanh trên cùng</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Chỉnh sửa thanh trên cùng</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Mở Trình quản lý tác vụ</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>Bấm chuột phải để xem tùy chọn</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60 giây trước</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Bây giờ</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Tìm ứng dụng, tệp và cài đặt</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Tìm kiếm</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Tìm kiếm (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1587,6 +2334,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Hãy thử Tất cả để tìm mọi thứ.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Quay lại</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Quay lại Start</translation>
         </message>
     </context>
     <context>
@@ -1771,10 +2526,6 @@
         <message>
             <source>Shut down</source>
             <translation>Tắt máy</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>Tìm kiếm chỉ diễn ra trên máy tính này. Không có gì bạn nhập được gửi lên mạng.</translation>
         </message>
     </context>
     <context>
@@ -1975,6 +2726,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Không có báo cáo trên PC này</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Đang kiểm tra</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Không có ứng dụng nào đang mở</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2166,6 +2936,88 @@
         <message>
             <source>VPN settings</source>
             <translation>Cài đặt VPN</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>Luân Đôn</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Có mây rải rác</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>Thời tiết tại %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>Thời tiết tại %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>Thời tiết tại %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Dự báo đầy đủ</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Thời tiết</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Đang chờ dự báo</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Bây giờ</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Hôm nay</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Cao nhất %1, thấp nhất %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Độ ẩm</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Hiển thị theo °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Hiển thị theo °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Xem thời tiết ở đâu?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Tìm địa điểm</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Đang tìm kiếm</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Không tìm thấy địa điểm nào. Hãy kiểm tra chính tả hoặc thử một thị trấn lớn hơn gần đó.</translation>
         </message>
     </context>
     <context>
@@ -3607,6 +4459,34 @@
             <source>Add to desktop</source>
             <translation>Thêm vào màn hình nền</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Xóa khỏi thanh trên cùng</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Chỉnh sửa thanh trên cùng</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Cài đặt thanh trên cùng</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Kéo để di chuyển. Kéo ra khỏi thanh để xóa.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Hủy bỏ</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Lưu</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Mở vị trí tệp</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3641,6 +4521,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Hãy chạm vào trình đọc dấu vân tay</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>Mã PIN đó không đúng</translation>
         </message>
     </context>
 </TS>

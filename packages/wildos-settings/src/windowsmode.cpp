@@ -2,10 +2,12 @@
 
 #include <QClipboard>
 #include <QDBusConnection>
+#include <QDBusConnectionInterface>
 #include <QDBusInterface>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
 #include <QDBusReply>
+#include <QDBusServiceWatcher>
 #include <QFile>
 #include <QGuiApplication>
 #include <QJsonDocument>
@@ -28,9 +30,32 @@ WindowsMode::WindowsMode(QObject *parent)
     if (!installed()) {
         return;
     }
-    m_service = new QDBusInterface(service, path, service, QDBusConnection::sessionBus(), this);
-    QDBusConnection::sessionBus().connect(service, path, service, QStringLiteral("Changed"), this, SLOT(refresh()));
-    refresh();
+    QDBusConnection bus = QDBusConnection::sessionBus();
+    bus.connect(service, path, service, QStringLiteral("Changed"), this, SLOT(refresh()));
+    auto *watcher = new QDBusServiceWatcher(service, bus, QDBusServiceWatcher::WatchForRegistration, this);
+    connect(watcher, &QDBusServiceWatcher::serviceRegistered, this, &WindowsMode::refresh);
+    // Asking for the status starts the service. Until Windows mode is set
+    // up there is nothing to show but "Not set up", which an empty status
+    // shows too, so it stays asleep until it is running or set up.
+    if (setUp() || bus.interface()->isServiceRegistered(service)) {
+        refresh();
+    }
+}
+
+bool WindowsMode::setUp()
+{
+    // What the service itself checks before it quits when unused
+    // (wildos-winmode, dbusutil.exit_when_unused).
+    return QFile::exists(QStringLiteral("/var/lib/wildos/winmode/domain.xml"))
+        || QFile::exists(QStringLiteral("/var/lib/wildos/winmode/setting-up"));
+}
+
+QDBusInterface *WindowsMode::serviceInterface() const
+{
+    if (!m_service && installed()) {
+        m_service = new QDBusInterface(service, path, service, QDBusConnection::sessionBus(), const_cast<WindowsMode *>(this));
+    }
+    return m_service;
 }
 
 bool WindowsMode::installed() const
@@ -40,10 +65,10 @@ bool WindowsMode::installed() const
 
 void WindowsMode::refresh()
 {
-    if (!m_service) {
+    if (!serviceInterface()) {
         return;
     }
-    auto *watcher = new QDBusPendingCallWatcher(m_service->asyncCall(QStringLiteral("Status")), this);
+    auto *watcher = new QDBusPendingCallWatcher(serviceInterface()->asyncCall(QStringLiteral("Status")), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
         watcher->deleteLater();
         const QDBusPendingReply<QString> reply = *watcher;
@@ -54,11 +79,11 @@ void WindowsMode::refresh()
 
 QString WindowsMode::call(const QString &method, const QVariantList &args, int timeoutMs)
 {
-    if (!m_service) {
+    if (!serviceInterface()) {
         return tr("Windows mode isn't installed on this PC.");
     }
-    m_service->setTimeout(timeoutMs);
-    const QDBusMessage reply = m_service->callWithArgumentList(QDBus::Block, method, args);
+    serviceInterface()->setTimeout(timeoutMs);
+    const QDBusMessage reply = serviceInterface()->callWithArgumentList(QDBus::Block, method, args);
     if (reply.type() == QDBusMessage::ErrorMessage) {
         return tr("Windows mode didn't answer. Restart the PC, then try again.");
     }
@@ -94,7 +119,7 @@ QString WindowsMode::setOption(const QString &key, const QString &value)
 
 void WindowsMode::setProductKey(const QString &key)
 {
-    if (!m_service) {
+    if (!serviceInterface()) {
         Q_EMIT productKeyDone(tr("Windows mode isn't installed on this PC."));
         return;
     }
@@ -105,8 +130,8 @@ void WindowsMode::setProductKey(const QString &key)
     Q_EMIT activatingChanged();
     // Windows may have to start first, and activation then waits on
     // Microsoft's servers, so Settings carries on meanwhile.
-    m_service->setTimeout(900000);
-    auto *watcher = new QDBusPendingCallWatcher(m_service->asyncCall(QStringLiteral("SetProductKey"), key), this);
+    serviceInterface()->setTimeout(900000);
+    auto *watcher = new QDBusPendingCallWatcher(serviceInterface()->asyncCall(QStringLiteral("SetProductKey"), key), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
         watcher->deleteLater();
         const QDBusPendingReply<QString> reply = *watcher;
@@ -118,15 +143,15 @@ void WindowsMode::setProductKey(const QString &key)
 
 void WindowsMode::power(const QString &action)
 {
-    if (!m_service || !m_powerAction.isEmpty()) {
+    if (!serviceInterface() || !m_powerAction.isEmpty()) {
         return;
     }
     m_powerAction = action;
     Q_EMIT powerActionChanged();
     // Shutting down waits for Windows, and for the person's answer when an
     // app has unsaved work, so the call may run for a long time.
-    m_service->setTimeout(1800000);
-    auto *watcher = new QDBusPendingCallWatcher(m_service->asyncCall(QStringLiteral("Power"), action), this);
+    serviceInterface()->setTimeout(1800000);
+    auto *watcher = new QDBusPendingCallWatcher(serviceInterface()->asyncCall(QStringLiteral("Power"), action), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
         watcher->deleteLater();
         const QDBusPendingReply<QString> reply = *watcher;
@@ -167,17 +192,17 @@ void WindowsMode::endAccountActivation()
 
 QString WindowsMode::activationPassword()
 {
-    return m_service ? call(QStringLiteral("ActivationPassword")) : QString();
+    return serviceInterface() ? call(QStringLiteral("ActivationPassword")) : QString();
 }
 
 void WindowsMode::callAsync(const QString &method, int timeoutMs, void (WindowsMode::*done)(const QString &))
 {
-    if (!m_service) {
+    if (!serviceInterface()) {
         Q_EMIT(this->*done)(tr("Windows mode isn't installed on this PC."));
         return;
     }
-    m_service->setTimeout(timeoutMs);
-    auto *watcher = new QDBusPendingCallWatcher(m_service->asyncCall(method), this);
+    serviceInterface()->setTimeout(timeoutMs);
+    auto *watcher = new QDBusPendingCallWatcher(serviceInterface()->asyncCall(method), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, done] {
         watcher->deleteLater();
         const QDBusPendingReply<QString> reply = *watcher;
@@ -219,7 +244,7 @@ void WindowsMode::copySecret(const QString &text) const
 
 void WindowsMode::remove()
 {
-    if (!m_service) {
+    if (!serviceInterface()) {
         Q_EMIT removeDone(tr("Windows mode isn't installed on this PC."));
         return;
     }
@@ -230,8 +255,8 @@ void WindowsMode::remove()
     Q_EMIT removingChanged();
     // The administrator's password is asked for first, so the call waits
     // on the person as well as on Windows being deleted.
-    m_service->setTimeout(1800000);
-    auto *watcher = new QDBusPendingCallWatcher(m_service->asyncCall(QStringLiteral("Remove")), this);
+    serviceInterface()->setTimeout(1800000);
+    auto *watcher = new QDBusPendingCallWatcher(serviceInterface()->asyncCall(QStringLiteral("Remove")), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
         watcher->deleteLater();
         const QDBusPendingReply<QString> reply = *watcher;

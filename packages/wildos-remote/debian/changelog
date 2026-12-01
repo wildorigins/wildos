@@ -1,3 +1,33 @@
+wildos-remote (0.1.18) trixie; urgency=medium
+
+  * Animations use one ease out and settle on their target without
+    overshooting or springing back.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:18:44 +0000
+
+wildos-remote (0.1.17) trixie; urgency=medium
+
+  * Small labels read in sentence case with ordinary letter spacing,
+    instead of spaced-out capitals.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:13:44 +0000
+
+wildos-remote (0.1.16) trixie; urgency=medium
+
+  * The loading screen no longer repeats a privacy promise.
+  * The sidebar no longer has the No cloud sync card.
+  * Shorter notes under the host screens, the history suggestions and
+    Snippets, without repeating that they stay on this PC.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:28:07 +0000
+
+wildos-remote (0.1.15) trixie; urgency=medium
+
+  * A remote desktop is sharp at fractional display scales such as 125%
+    or 225%: it was asked for at the scale rounded up to a whole number.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 13:19:30 +0000
+
 wildos-remote (0.1.14) trixie; urgency=medium
 
   * No longer crashes when closed while a dialog is still open.

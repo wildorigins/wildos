@@ -56,6 +56,13 @@ target_link_libraries(pam_wildos_fingerprint PRIVATE pam)
 install(TARGETS pam_wildos_fingerprint LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}/security)
 
 # The lock screen takes a PIN in the password box (/etc/pam.d/kde).
+# An administrator prompt approved on the linked phone (polkit-1 only).
+add_library(pam_wildos_phone MODULE src/pam_wildos_phone.c)
+set_target_properties(pam_wildos_phone PROPERTIES PREFIX "")
+target_compile_options(pam_wildos_phone PRIVATE -Wall -Wextra)
+target_link_libraries(pam_wildos_phone PRIVATE pam)
+install(TARGETS pam_wildos_phone LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}/security)
+
 add_library(pam_wildos_pin MODULE src/pam_wildos_pin.c)
 set_target_properties(pam_wildos_pin PROPERTIES PREFIX "")
 target_compile_options(pam_wildos_pin PRIVATE -Wall -Wextra)

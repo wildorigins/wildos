@@ -749,14 +749,6 @@
             <source>Your choice how</source>
             <translation>ఎలాగో మీ ఎంపిక</translation>
         </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>మీ కోసం ఏదీ పంపబడదు</translation>
-        </message>
-        <message>
-            <source>There's no Wild OS server. You decide where it goes.</source>
-            <translation>Wild OS సర్వర్ ఏదీ లేదు. అది ఎక్కడికి వెళ్ళాలో మీరే నిర్ణయిస్తారు.</translation>
-        </message>
     </context>
     <context>
         <name>main</name>
@@ -767,10 +759,6 @@
         <message>
             <source>Tell us what went wrong</source>
             <translation>ఏం తప్పు జరిగిందో మాకు చెప్పండి</translation>
-        </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>మీ కోసం ఏదీ పంపబడదు</translation>
         </message>
     </context>
 </TS>

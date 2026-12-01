@@ -1553,18 +1553,6 @@
             <translation>Lisa konto</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 jälgija blokeeritud</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 jälgijat blokeeritud</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Sel nädalal, kogu meilis</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Liiguta üles</translation>
         </message>
@@ -2393,10 +2381,6 @@
             <translation>Too oma meil Wild OS-i</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Sinu meil jääb sinu teenusepakkuja juurde ja sellele arvutile. Sind jälgivad pildid blokeeritakse ja kirja sees ei tööta miski.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Lisa konto</translation>
         </message>
@@ -2606,10 +2590,6 @@ Liiguta kontot üles või alla: Alt+Üles, Alt+Alla</translation>
         <message>
             <source>Show all</source>
             <translation>Näita kõiki</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Otsiti sellelt arvutilt. Midagi ei saadeta kuhugi.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3086,18 +3066,6 @@ Teema: %4</translation>
             <translation>Uus rühm</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Sünkroonitud sinu kontodega</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Hoitakse sellel arvutil</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Hoitakse sellel arvutil, mitte kunagi meie juures</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Sordi Z-st A-ni</translation>
         </message>
@@ -3398,6 +3366,14 @@ Teema: %4</translation>
         <message>
             <source>Copy the message's text</source>
             <translation>Kopeeri sõnumi tekst</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4682,10 +4658,6 @@ Teema: %4</translation>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmaili, iCloudi ja muud IMAP-kontod</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Jälgijad blokeeritud</translation>
         </message>
     </context>
     <context>

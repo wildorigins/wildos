@@ -1,5 +1,6 @@
 import QtQuick
 import WildOS.UI as UI
+import org.wildos.shell as WildOS
 
 // One of the tray's own buttons on the taskbar (the arrow, safely remove,
 // keep awake): a 16 px line icon in a 32 px cell, drawn and centred exactly
@@ -14,6 +15,8 @@ MouseArea {
     property string glyph
     property bool checked: false
     readonly property bool showFocus: activeFocus && Nav.keyboard
+    // The taskbar's size: 1 at Standard, the cell and icon in proportion.
+    readonly property real s: WildOS.TaskbarStyle.scale
 
     signal activated()
 
@@ -30,11 +33,13 @@ MouseArea {
     onPressed: label.hideImmediately()
     onClicked: activated()
 
+    // On a rail the cell runs along the bar, so the hover shape turns with
+    // it: as wide as the app icons' and as tall as the cell.
     Rectangle {
         anchors.centerIn: parent
-        width: 32
-        height: 40
-        radius: UI.Style.radiusSm
+        width: Math.round((WildOS.TaskbarStyle.vertical ? 40 : 32) * button.s)
+        height: Math.round((WildOS.TaskbarStyle.vertical ? 32 : 40) * button.s)
+        radius: UI.Style.radiusSm * button.s
         color: button.pressed ? UI.Style.surfacePressed
             : button.checked ? UI.Style.surfaceSelected
             : button.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
@@ -52,7 +57,7 @@ MouseArea {
         visible: button.iconName.length > 0
         anchors.centerIn: parent
         name: button.iconName
-        size: 16
+        size: Math.round(16 * button.s)
         strokeWidth: 2
         color: UI.Style.iconInk
     }
@@ -60,8 +65,8 @@ MouseArea {
     UI.Glyph {
         visible: button.glyph.length > 0
         anchors.centerIn: parent
-        width: 16
-        height: 16
+        width: Math.round(16 * button.s)
+        height: Math.round(16 * button.s)
         path: button.glyph
         color: UI.Style.iconInk
     }

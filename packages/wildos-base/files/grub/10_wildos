@@ -71,6 +71,11 @@ entry() {
     if [ -n "$GRUB_GFXPAYLOAD_LINUX" ]; then
         echo "	set gfxpayload=$GRUB_GFXPAYLOAD_LINUX"
     fi
+    # wildos-branding's 06_wildos_menu_look sets this when the firmware's
+    # screen mode is not the screen's shape: Linux then starts in the
+    # screen's own mode, so the start-up manager and the boot screen are not
+    # stretched (a 3840x1080 screen was given 1024x768).
+    echo '	if [ -n "${wildos_gfxpayload}" ]; then set gfxpayload="${wildos_gfxpayload}"; fi'
     echo "	insmod gzio"
     printf '%s\n' "$prepare"
     echo "	linux	$dir/$kernel root=$root ro $4"
@@ -81,6 +86,10 @@ entry() {
 }
 
 args="$GRUB_CMDLINE_LINUX $GRUB_CMDLINE_LINUX_DEFAULT"
+# Settings > Keyboard keeps "wildos.numlock=1" in GRUB's environment while
+# Num Lock is to be on at sign-in, so the disk unlock prompt has it on too
+# (wildos-branding's 93wildos-numlock).
+args="$args \${wildos_numlock}"
 
 # A Btrfs root is the @ subvolume (restore points are its snapshots), as
 # Debian's own 10_linux passes it.

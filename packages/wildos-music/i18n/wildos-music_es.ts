@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>Lista de reproducción nueva</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>Carpeta Música</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>Tus archivos, sin streaming</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>Abrir la carpeta Música en Archivos</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>Preparando</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>Tus canciones, en este PC</translation>
+            <source>Plays the music on this PC</source>
+            <translation>Reproduce la música de este PC</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

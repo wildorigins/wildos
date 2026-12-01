@@ -1,3 +1,20 @@
+wildos-capture (0.1.13) trixie; urgency=medium
+
+  * The loading screen says what the app does, instead of repeating that
+    nothing leaves the PC.
+  * Scan no longer ends its options with Scans stay on this PC.
+  * Its description in the Store no longer ends with a privacy promise; the
+    Store's Tracking list covers that.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:28:07 +0000
+
+wildos-capture (0.1.12) trixie; urgency=medium
+
+  * The toolbar steps aside while you drag out an area, and moves to the
+    bottom when the area reaches under it.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 08:49:35 +0000
+
 wildos-capture (0.1.11) trixie; urgency=medium
 
   * In light mode a hover highlight fades out cleanly instead of leaving

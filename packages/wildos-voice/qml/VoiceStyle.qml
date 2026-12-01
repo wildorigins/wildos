@@ -21,8 +21,6 @@ QtObject {
     readonly property color recordText: UI.Style.contrast ? record : UI.Style.danger
     // The stop square and the record dot on the red button.
     readonly property color recordGlyph: "#ffffff"
-    // The shield on "Stays on this PC".
-    readonly property color safe: UI.Style.success
     // The list column sits on a neutral shade of the window, as in Music.
     readonly property color sideShade: UI.Style.contrast ? "#000000" : Qt.rgba(0, 0, 0, UI.Style.dark ? 0.12 : 0.06)
     // The round Mark and Pause buttons, and the icons in the list.

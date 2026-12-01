@@ -18,7 +18,9 @@ function fade(w, opacity) {
         cancel(w.wildosPeekFade);
     }
     opacity.type = Effect.Opacity;
-    opacity.curve = QEasingCurve.OutCubic;
+    // Scripted effects take only Qt's named curves; OutQuint is the nearest to
+    // Wild OS's one ease out, cubic-bezier(.22, 1, .3, 1).
+    opacity.curve = QEasingCurve.OutQuint;
     w.wildosPeekFade = animate({ window: w, duration: duration, animations: [opacity] });
 }
 

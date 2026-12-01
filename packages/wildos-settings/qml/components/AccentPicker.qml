@@ -7,10 +7,13 @@ import WildOS.UI as UI
 // discs 12px apart, the chosen one ringed in its own colour with a gap of
 // window between. Home, Personalisation and Colours all use this one picker.
 // Picking writes kdeglobals through System.setAccent, so every app follows.
+// The seventh disc is any colour: a rainbow that opens the colour picker,
+// filled with that colour once one of your own is in use.
 Row {
     id: picker
 
     property int size: 32
+    readonly property bool ownColour: !UI.Style.accents.some(a => Qt.colorEqual(a.colour, System.accent))
 
     spacing: 12
     Accessible.role: Accessible.Grouping
@@ -66,5 +69,18 @@ Row {
                 visible: swatch.hovered
             }
         }
+    }
+
+    CustomColourSwatch {
+        size: picker.size
+        colour: System.accent
+        chosen: picker.ownColour
+        onClicked: chooser.show(System.accent)
+    }
+
+    ColourPickerDialog {
+        id: chooser
+        title: qsTr("Your own accent colour")
+        onPicked: colour => System.setAccent(colour)
     }
 }

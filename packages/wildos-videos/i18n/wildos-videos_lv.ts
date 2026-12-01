@@ -20,8 +20,8 @@
             <translation>Paslēpt sarakstu</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Turpina no vietas, kur apstājāties, tikai šajā datorā</translation>
+            <source>Picks up where you left off</source>
+            <translation>Turpina no vietas, kur apstājāties</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Notiek sagatavošana</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Jūsu video šajā datorā</translation>
+            <source>Plays almost any video file</source>
+            <translation>Atskaņo gandrīz jebkuru video failu</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Nekas netiek straumēts</translation>
+            <source>Picks up where you left off</source>
+            <translation>Turpina no vietas, kur apstājāties</translation>
         </message>
     </context>
 </TS>

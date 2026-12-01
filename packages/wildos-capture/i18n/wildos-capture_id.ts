@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Beri tanda, lalu simpan atau bagikan</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Tangkapan layar dan rekaman layar</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Tidak ada yang keluar dari PC ini</translation>
+            <source>Saves to Pictures</source>
+            <translation>Menyimpan ke Gambar</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Batal</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Hasil pindaian tetap di PC ini.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

@@ -29,7 +29,19 @@ ContainmentItem {
         return null;
     }
 
+    // Plasma's own "add widgets" picks the screen for the widget list from
+    // QCursor::pos(), which on Wayland is only the pointer's place inside a
+    // window, so with two screens the list (and what is added from it) went
+    // to the other one. The desktop view of this screen opens it here
+    // instead, for this desktop.
     function addWidgets() {
+        for (let item = root.parent; item; item = item.parent) {
+            if (typeof item.toggleWidgetExplorer === "function") {
+                Plasmoid.containment.corona.editMode = true;
+                item.toggleWidgetExplorer(Plasmoid);
+                return;
+            }
+        }
         const action = Plasmoid.internalAction("add widgets");
         if (action) {
             action.trigger();
@@ -69,6 +81,9 @@ ContainmentItem {
         defaultItemHeight: cellHeight * 6
 
         appletContainerComponent: ContainmentLayoutManager.BasicAppletContainer {
+            // ConfigOverlay.qml and ActionButton.qml, copied from Plasma,
+            // reach their container by this id.
+            id: appletContainer
             visible: root.widgetsAllowed
             editModeCondition: Plasmoid.immutable || !root.widgetsAllowed
                 ? ContainmentLayoutManager.ItemContainer.Locked

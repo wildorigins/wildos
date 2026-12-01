@@ -117,8 +117,8 @@ QObject *makeSplash(QQmlEngine *engine)
         {QStringLiteral("accent"), QColor(QStringLiteral("#8d9ab6"))},
         {QStringLiteral("accentDeep"), QColor(QStringLiteral("#3b4459"))},
         {QStringLiteral("status"), QCoreApplication::translate("main", "Getting ready")},
-        {QStringLiteral("noteStart"), QCoreApplication::translate("main", "Encrypted, on your own drive")},
-        {QStringLiteral("noteEnd"), QCoreApplication::translate("main", "Nothing leaves this PC")},
+        {QStringLiteral("noteStart"), QCoreApplication::translate("main", "Backs up to your own drive")},
+        {QStringLiteral("noteEnd"), QCoreApplication::translate("main", "Encrypted")},
         {QStringLiteral("showDelay"), 0},
         {QStringLiteral("minimumTime"), 900},
     };

@@ -390,8 +390,8 @@
             <translation>Κλείσιμο</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>ΟΙ ΥΠΟΓΡΑΦΕΣ ΣΑΣ</translation>
+            <source>Your signatures</source>
+            <translation>Οι υπογραφές σας</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Διαβάστε, συμπληρώστε και υπογράψτε</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Τίποτα δεν φεύγει από αυτόν τον υπολογιστή</translation>
+            <source>The original stays as it is</source>
+            <translation>Το πρωτότυπο παραμένει όπως είναι</translation>
         </message>
     </context>
 </TS>

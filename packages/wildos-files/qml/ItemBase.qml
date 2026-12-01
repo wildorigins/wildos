@@ -96,7 +96,7 @@ Item {
             proxy.Drag.imageSourceSize = moving > 1 ? Qt.size(64, 64) : Qt.size(48, 48);
             proxy.Drag.imageSource = moving > 1
                 ? "image://dragicon/" + moving + "/" + encodeURIComponent(String(UI.Style.accent)) + "/" + encodeURIComponent(String(UI.Style.textOnAccent)) + "/" + encodeURIComponent(entry.iconName)
-                : "image://icon/" + encodeURIComponent(entry.iconName);
+                : "image://icon/" + App.iconRevision + "/" + encodeURIComponent(entry.iconName);
         }
         onReleased: m => {
             if (pendingSingle && !drag.active && m.button === Qt.LeftButton) {

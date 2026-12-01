@@ -1,14 +1,13 @@
-diff -ruN a/libfprint/drivers/goodix53x5/device/base.c b/libfprint/drivers/goodix53x5/device/base.c
---- a/libfprint/drivers/goodix53x5/device/base.c	2026-11-15 22:03:58.000000000 +0000
-+++ b/libfprint/drivers/goodix53x5/device/base.c	2026-11-15 22:05:03.830002900 +0000
-@@ -354,6 +354,118 @@
+--- a/libfprint/drivers/goodix53x5/device/base.c
++++ b/libfprint/drivers/goodix53x5/device/base.c
+@@ -354,6 +354,125 @@
  #include "device/persistence.h"
  #include "device/transport.h"
  
 +#include <time.h>
 +
-+/* Kept until fprintd stops (a reboot): it is only the fallback for a finger
-+ * already down at open, and drift is corrected by the in-session refreshes. */
++/* Kept in memory until fprintd stops (a reboot). Drift is corrected by the
++ * in-session refreshes, which still capture a fresh reference. */
 +#define GOODIX_KEPT_REFERENCE_MAX_AGE_US G_MAXINT64
 +
 +static gint64
@@ -51,13 +50,15 @@ diff -ruN a/libfprint/drivers/goodix53x5/device/base.c b/libfprint/drivers/goodi
 +  memcpy (self->kept_drift_anchor, self->profile9_fdt.drift_anchor,
 +          sizeof (self->kept_drift_anchor));
 +  self->kept_drift_anchor_empty = self->profile9_fdt.drift_anchor_empty;
++  goodix_kept_reference_store_disk (dev);
 +}
 +
-+/* Reference acquisition at open needs an empty sensor. When a finger is
-+ * already there, use the reference kept from the last session instead of
-+ * waiting for the finger to lift and touch again. Used once: the next open
-+ * acquires a fresh one, and drift inside the session is handled by the
-+ * usual false-down and invalid-base refreshes. */
++/* Reference acquisition at open needs an empty sensor and takes about
++ * 0.6 s. Every open after the first uses the reference kept from the last
++ * session instead, so a touch is read straight away and a finger already
++ * down never has to lift and touch again. The session hands it back at a
++ * clean close; drift is handled by the usual false-down and invalid-base
++ * refreshes, which capture a fresh one. */
 +static gboolean
 +goodix_kept_reference_restore (FpDevice *dev)
 +{
@@ -68,7 +69,12 @@ diff -ruN a/libfprint/drivers/goodix53x5/device/base.c b/libfprint/drivers/goodi
 +  gint64 now = goodix_boottime_us ();
 +
 +  if (!self->kept_reference)
-+    return FALSE;
++    {
++      /* The first open after a restart: the one kept on disk. */
++      if (!goodix_kept_reference_load_disk (dev))
++        return FALSE;
++      self->kept_reference_at_us = now;
++    }
 +  if (now == 0 || now < self->kept_reference_at_us ||
 +      now - self->kept_reference_at_us > GOODIX_KEPT_REFERENCE_MAX_AGE_US)
 +    {
@@ -113,18 +119,17 @@ diff -ruN a/libfprint/drivers/goodix53x5/device/base.c b/libfprint/drivers/goodi
 +  self->profile9_fdt.base_valid = TRUE;
 +  self->profile9_fdt.event.pending = FALSE;
 +  self->profile9_fdt.initial_recovery_pending = FALSE;
-+  fp_info ("Finger on the sensor at open: using the reference kept from the last session");
++  fp_info ("Using the reference kept from the last session");
 +  return TRUE;
 +}
 +
  void
  goodix_milan_generation_retain_process (FpDevice *dev)
  {
-@@ -554,6 +666,14 @@
-       fpi_ssm_mark_completed (ssm);
+@@ -555,6 +674,14 @@
        return;
      }
-+
+ 
 +  if (goodix_kept_reference_restore (dev))
 +    {
 +      data->leave_powered = TRUE;
@@ -132,12 +137,26 @@ diff -ruN a/libfprint/drivers/goodix53x5/device/base.c b/libfprint/drivers/goodi
 +      fpi_ssm_mark_completed (ssm);
 +      return;
 +    }
- 
++
    goodix_milan_generation_retain_process (dev);
    memset (&self->profile9_fdt.event, 0, sizeof (self->profile9_fdt.event));
-diff -ruN a/libfprint/drivers/goodix53x5/device/base.h b/libfprint/drivers/goodix53x5/device/base.h
---- a/libfprint/drivers/goodix53x5/device/base.h	2026-11-15 22:03:58.000000000 +0000
-+++ b/libfprint/drivers/goodix53x5/device/base.h	2026-11-15 22:04:40.307169600 +0000
+   if (fdt_tx_on)
+@@ -716,6 +843,13 @@
+       break;
+ 
+     case GOODIX_BASE_FDT_TX_ON_BEFORE:
++      if (!data->forced_refresh && goodix_kept_reference_restore (dev))
++        {
++          data->leave_powered = TRUE;
++          goodix_base_timing_done (self, dev, "kept_reference");
++          fpi_ssm_mark_completed (ssm);
++          return;
++        }
+       data->attempt.stage = GOODIX_MILAN_BASE_STAGE_FDT_TX_ON_BEFORE;
+       goodix_cmd_fdt_manual_result (ssm, dev, TRUE,
+                                     self->profile9_fdt.base_manual,
+--- a/libfprint/drivers/goodix53x5/device/base.h
++++ b/libfprint/drivers/goodix53x5/device/base.h
 @@ -174,6 +174,8 @@
  void goodix_milan_generation_free (GoodixMilanGeneration *generation);
  void goodix_milan_generation_invalidate (GoodixMilanGeneration **generation);
@@ -147,26 +166,157 @@ diff -ruN a/libfprint/drivers/goodix53x5/device/base.h b/libfprint/drivers/goodi
  guint64 goodix_milan_generation_note_use (GoodixMilanGeneration *generation);
  void goodix_milan_generation_note_identify_prelude (GoodixMilanGeneration *generation);
  
-diff -ruN a/libfprint/drivers/goodix53x5/device/session.c b/libfprint/drivers/goodix53x5/device/session.c
---- a/libfprint/drivers/goodix53x5/device/session.c	2026-11-15 22:03:58.000000000 +0000
-+++ b/libfprint/drivers/goodix53x5/device/session.c	2026-11-15 22:05:14.794084300 +0000
-@@ -1101,6 +1101,7 @@
+--- a/libfprint/drivers/goodix53x5/device/persistence.c
++++ b/libfprint/drivers/goodix53x5/device/persistence.c
+@@ -543,6 +543,115 @@
+                  sizeof (digest)) == 0;
+ }
+ 
++/* Wild OS: the empty-sensor reference kept between sessions (base.c), also
++ * kept on disk so the first open after a restart needs no empty sensor.
++ * Keyed by the same sensor identity as the preprocessing state. */
++#define GOODIX_KEPT_PREFIX "goodix53x5-kept-"
++static const guint8 goodix_kept_magic[16] = { 'w', 'i', 'l', 'd', 'o', 's', '-', 'k', 'e', 'p', 't', '-', 'v', '1', 0, 0 };
++#define GOODIX_KEPT_SIZE (sizeof (goodix_kept_magic) + GOODIX_SENSOR_PIXELS * sizeof (guint16) +                           3 * GOODIX_FDT_BASE_LEN + GOODIX_PROFILE9_FDT_AREA_COUNT * sizeof (guint16) + 1)
++
++void
++goodix_kept_reference_store_disk (FpDevice *dev)
++{
++  FpiDeviceGoodix53x5 *self = FPI_DEVICE_GOODIX53X5 (dev);
++  g_autofree guint8 *contents = NULL;
++  g_autofree gchar *path = NULL;
++  g_autoptr(GChecksum) checksum = NULL;
++  g_autoptr(GError) error = NULL;
++  guint8 digest[32];
++  gsize digest_size = sizeof (digest);
++  guint8 *at;
++
++  if (!self->milan_persistence_identity_valid || !self->kept_reference)
++    return;
++  contents = g_malloc0 (GOODIX_KEPT_SIZE);
++  at = contents;
++  memcpy (at, goodix_kept_magic, sizeof (goodix_kept_magic));
++  at += sizeof (goodix_kept_magic);
++  memcpy (at, self->kept_reference, GOODIX_SENSOR_PIXELS * sizeof (guint16));
++  at += GOODIX_SENSOR_PIXELS * sizeof (guint16);
++  memcpy (at, self->kept_base_down, GOODIX_FDT_BASE_LEN);
++  at += GOODIX_FDT_BASE_LEN;
++  memcpy (at, self->kept_base_up, GOODIX_FDT_BASE_LEN);
++  at += GOODIX_FDT_BASE_LEN;
++  memcpy (at, self->kept_base_manual, GOODIX_FDT_BASE_LEN);
++  at += GOODIX_FDT_BASE_LEN;
++  memcpy (at, self->kept_drift_anchor, GOODIX_PROFILE9_FDT_AREA_COUNT * sizeof (guint16));
++  at += GOODIX_PROFILE9_FDT_AREA_COUNT * sizeof (guint16);
++  *at = self->kept_drift_anchor_empty ? 1 : 0;
++
++  checksum = g_checksum_new (G_CHECKSUM_SHA256);
++  g_checksum_update (checksum, contents, GOODIX_KEPT_SIZE);
++  g_checksum_get_digest (checksum, digest, &digest_size);
++  if (self->kept_disk_known && memcmp (digest, self->kept_disk_digest, sizeof (digest)) == 0)
++    return;
++  path = goodix_milan_state_path (GOODIX_KEPT_PREFIX, self->milan_persistence_identity);
++  if (!goodix_milan_state_write (path, contents, GOODIX_KEPT_SIZE, &error))
++    {
++      fp_warn ("Kept reference not saved: %s", error->message);
++      return;
++    }
++  memcpy (self->kept_disk_digest, digest, sizeof (digest));
++  self->kept_disk_known = TRUE;
++}
++
++gboolean
++goodix_kept_reference_load_disk (FpDevice *dev)
++{
++  FpiDeviceGoodix53x5 *self = FPI_DEVICE_GOODIX53X5 (dev);
++  g_autofree guint8 *contents = NULL;
++  g_autofree gchar *path = NULL;
++  g_autoptr(GChecksum) checksum = NULL;
++  g_autoptr(GError) error = NULL;
++  gsize digest_size = sizeof (self->kept_disk_digest);
++  const guint8 *at;
++
++  if (!self->milan_persistence_identity_valid)
++    return FALSE;
++  path = goodix_milan_state_path (GOODIX_KEPT_PREFIX, self->milan_persistence_identity);
++  if (!g_file_test (path, G_FILE_TEST_EXISTS))
++    return FALSE;
++  if (!goodix_milan_state_read (path, GOODIX_KEPT_SIZE, &contents, &error) ||
++      memcmp (contents, goodix_kept_magic, sizeof (goodix_kept_magic)) != 0)
++    {
++      fp_warn ("Kept reference on disk not used: %s", error ? error->message : "unknown format");
++      return FALSE;
++    }
++  at = contents + sizeof (goodix_kept_magic);
++  g_free (self->kept_reference);
++  self->kept_reference = g_memdup2 (at, GOODIX_SENSOR_PIXELS * sizeof (guint16));
++  at += GOODIX_SENSOR_PIXELS * sizeof (guint16);
++  memcpy (self->kept_base_down, at, GOODIX_FDT_BASE_LEN);
++  at += GOODIX_FDT_BASE_LEN;
++  memcpy (self->kept_base_up, at, GOODIX_FDT_BASE_LEN);
++  at += GOODIX_FDT_BASE_LEN;
++  memcpy (self->kept_base_manual, at, GOODIX_FDT_BASE_LEN);
++  at += GOODIX_FDT_BASE_LEN;
++  memcpy (self->kept_drift_anchor, at, GOODIX_PROFILE9_FDT_AREA_COUNT * sizeof (guint16));
++  at += GOODIX_PROFILE9_FDT_AREA_COUNT * sizeof (guint16);
++  self->kept_drift_anchor_empty = *at != 0;
++
++  checksum = g_checksum_new (G_CHECKSUM_SHA256);
++  g_checksum_update (checksum, contents, GOODIX_KEPT_SIZE);
++  g_checksum_get_digest (checksum, self->kept_disk_digest, &digest_size);
++  self->kept_disk_known = TRUE;
++  fp_info ("Loaded the reference kept from before the restart");
++  return TRUE;
++}
++
++void
++goodix_kept_reference_forget_disk (FpDevice *dev)
++{
++  FpiDeviceGoodix53x5 *self = FPI_DEVICE_GOODIX53X5 (dev);
++  g_autofree gchar *path = NULL;
++
++  self->kept_disk_known = FALSE;
++  if (!self->milan_persistence_identity_valid)
++    return;
++  path = goodix_milan_state_path (GOODIX_KEPT_PREFIX, self->milan_persistence_identity);
++  g_unlink (path);
++}
++
+ void
+ goodix_milan_persistence_prepare (FpDevice *dev)
+ {
+--- a/libfprint/drivers/goodix53x5/device/persistence.h
++++ b/libfprint/drivers/goodix53x5/device/persistence.h
+@@ -14,6 +14,9 @@
+ #include "milan/runtime.h"
+ 
+ void goodix_milan_persistence_prepare (FpDevice *dev);
++void goodix_kept_reference_store_disk (FpDevice *dev);
++gboolean goodix_kept_reference_load_disk (FpDevice *dev);
++void goodix_kept_reference_forget_disk (FpDevice *dev);
+ void goodix_milan_persistence_clear (FpDevice *dev);
+ GoodixMilanSetupSave *goodix_milan_persistence_restore (FpDevice              *dev,
+                                                         GoodixMilanGeneration *generation);
+--- a/libfprint/drivers/goodix53x5/device/session.c
++++ b/libfprint/drivers/goodix53x5/device/session.c
+@@ -1101,6 +1101,8 @@
         * A completion winning idle cancellation may have just appended it. */
        goodix_transport_invalidate (dev);
        self->open_ref_powered = FALSE;
 +      goodix_kept_reference_clear (dev);
++      goodix_kept_reference_forget_disk (dev);
        goodix_milan_generation_retain_process (dev);
        g_clear_pointer (&self->hardware_reference, g_free);
        self->hardware_refresh_pending = FALSE;
-@@ -1192,6 +1193,7 @@
+@@ -1192,6 +1194,8 @@
  
    fp_info ("Reinitializing hardware session");
    self->action_epoch++;
 +  goodix_kept_reference_clear (dev);
++  goodix_kept_reference_forget_disk (dev);
    goodix_milan_generation_retain_process (dev);
    g_clear_pointer (&self->hardware_reference, g_free);
    self->hardware_refresh_pending = FALSE;
-@@ -1289,6 +1291,7 @@
+@@ -1289,6 +1293,7 @@
  #endif
    g_clear_pointer (&self->captured_raw_image, g_free);
    g_clear_pointer (&self->pending_persistence_state, g_free);
@@ -174,10 +324,9 @@ diff -ruN a/libfprint/drivers/goodix53x5/device/session.c b/libfprint/drivers/go
    goodix_milan_generation_retain_process (dev);
    g_clear_pointer (&self->hardware_reference, g_free);
    self->hardware_refresh_pending = FALSE;
-diff -ruN a/libfprint/drivers/goodix53x5/driver-private.h b/libfprint/drivers/goodix53x5/driver-private.h
---- a/libfprint/drivers/goodix53x5/driver-private.h	2026-11-15 22:03:58.000000000 +0000
-+++ b/libfprint/drivers/goodix53x5/driver-private.h	2026-11-15 22:04:38.972179900 +0000
-@@ -153,6 +153,16 @@
+--- a/libfprint/drivers/goodix53x5/driver-private.h
++++ b/libfprint/drivers/goodix53x5/driver-private.h
+@@ -153,6 +153,20 @@
    guint16 *hardware_reference;
    guint64  hardware_reference_id;
    gboolean hardware_refresh_pending;
@@ -191,12 +340,15 @@ diff -ruN a/libfprint/drivers/goodix53x5/driver-private.h b/libfprint/drivers/go
 +  guint8   kept_base_manual[GOODIX_FDT_BASE_LEN];
 +  guint16  kept_drift_anchor[GOODIX_PROFILE9_FDT_AREA_COUNT];
 +  gboolean kept_drift_anchor_empty;
++  /* The same, last written to /var/lib/fprint (its SHA-256), so a clean
++   * close only writes when it changed. */
++  guint8   kept_disk_digest[32];
++  gboolean kept_disk_known;
    /* Installed hardware callback/count outlive an individual read attempt. */
    guint    capture_unread;
    gboolean captured_enroll_allowed;
-diff -ruN a/libfprint/drivers/goodix53x5/goodix53x5.c b/libfprint/drivers/goodix53x5/goodix53x5.c
---- a/libfprint/drivers/goodix53x5/goodix53x5.c	2026-11-15 22:03:58.000000000 +0000
-+++ b/libfprint/drivers/goodix53x5/goodix53x5.c	2026-11-15 22:05:14.794084300 +0000
+--- a/libfprint/drivers/goodix53x5/goodix53x5.c
++++ b/libfprint/drivers/goodix53x5/goodix53x5.c
 @@ -152,6 +152,7 @@
      goodix_family (self)->link.discard (self);
    if (goodix_family (self)->channel.discard)

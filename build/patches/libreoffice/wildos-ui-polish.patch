@@ -16,11 +16,65 @@ Description: Write and Tables closer to the design boards
  The sidebar's strip holds only its decks, without the settings button,
  and split window edges are a hairline with a quiet arrow for the fade
  button instead of a grey rule and a white block.
+ A font the computer lacks reads in italics in the font box, without the
+ warning colour LibreOffice 26.8 adds: nearly every Word file names
+ Calibri or Cambria, which are drawn with Carlito and Caladea.
+ Left and Right light up for a paragraph aligned to its start or end, as
+ 26.8 imports most documents, since the ribbon has no Start and End.
 Author: Wild OS Developers <dev@wildos.io>
 Forwarded: not-needed
+--- a/sd/source/ui/view/drtxtob.cxx
++++ b/sd/source/ui/view/drtxtob.cxx
+@@ -608,6 +608,14 @@ void TextObjectBar::GetAttrStateImpl(const ViewShell& rViewShell, ::sd::View* pV
+             default:
+             break;
+         }
++        // Wild OS: the ribbon has Left and Right only, so a paragraph aligned
++        // to its start or end lights the side that is.
++        if (eAdj == SvxAdjust::ParaStart || eAdj == SvxAdjust::ParaEnd)
++        {
++            const bool bRTL = aAttrSet.Get( EE_PARA_WRITINGDIR ).GetValue() == SvxFrameDirection::Horizontal_RL_TB;
++            rSet.Put( SfxBoolItem( SID_ATTR_PARA_ADJUST_LEFT, (eAdj == SvxAdjust::ParaStart) != bRTL ) );
++            rSet.Put( SfxBoolItem( SID_ATTR_PARA_ADJUST_RIGHT, (eAdj == SvxAdjust::ParaEnd) != bRTL ) );
++        }
+ 
+         if(pTextObjectBar)
+         {
+--- a/sd/source/ui/view/drviewsf.cxx
++++ b/sd/source/ui/view/drviewsf.cxx
+@@ -59,6 +59,7 @@
+ #include <editeng/escapementitem.hxx>
+ #include <editeng/numitem.hxx>
+ #include <editeng/adjustitem.hxx>
++#include <editeng/frmdiritem.hxx>
+ #include <editeng/urlfieldhelper.hxx>
+ #include <svx/nbdtmgfact.hxx>
+ #include <svx/nbdtmg.hxx>
+@@ -287,7 +288,10 @@ void DrawViewShell::GetAttrState( SfxItemSet& rSet )
+                 mpDrawView->GetAttributes( aAttrs );
+ 
+                 SvxAdjust eAdj = aAttrs.Get( EE_PARA_JUST ).GetAdjust();
+-                if ( eAdj == SvxAdjust::Left)
++                // Wild OS: a paragraph aligned to its start lights Left (or
++                // Right in right-to-left text), the ribbon having no Start.
++                const bool bRTL = aAttrs.Get( EE_PARA_WRITINGDIR ).GetValue() == SvxFrameDirection::Horizontal_RL_TB;
++                if ( eAdj == SvxAdjust::Left || eAdj == (bRTL ? SvxAdjust::ParaEnd : SvxAdjust::ParaStart))
+                 {
+                     rSet.Put( SfxBoolItem( SID_ATTR_PARA_ADJUST_LEFT, true ) );
+                 }
+@@ -319,7 +323,8 @@ void DrawViewShell::GetAttrState( SfxItemSet& rSet )
+                 mpDrawView->GetAttributes( aAttrs );
+ 
+                 SvxAdjust eAdj = aAttrs.Get( EE_PARA_JUST ).GetAdjust();
+-                if ( eAdj == SvxAdjust::Right)
++                const bool bRTL = aAttrs.Get( EE_PARA_WRITINGDIR ).GetValue() == SvxFrameDirection::Horizontal_RL_TB;
++                if ( eAdj == SvxAdjust::Right || eAdj == (bRTL ? SvxAdjust::ParaStart : SvxAdjust::ParaEnd))
+                 {
+                     rSet.Put( SfxBoolItem( SID_ATTR_PARA_ADJUST_RIGHT, true ) );
+                 }
 --- a/sfx2/source/sidebar/TabBar.cxx
 +++ b/sfx2/source/sidebar/TabBar.cxx
-@@ -69,6 +69,8 @@
+@@ -73,6 +73,8 @@ TabBar::TabBar(vcl::Window* pParentWindow,
      // transferred to its final home (where the old parent is a GtkWindow to
      // support loading the accelerators in the menu for Gtk3)
      mxMenuButton = mxAuxBuilder->weld_menu_button(u"menubutton"_ustr);
@@ -31,133 +85,129 @@ Forwarded: not-needed
      aPopupMenuSignalConnectFunction(*mxMainMenu, *mxSubMenu);
 --- a/svtools/source/control/ctrlbox.cxx
 +++ b/svtools/source/control/ctrlbox.cxx
-@@ -1348,10 +1348,15 @@
+@@ -1377,10 +1377,15 @@ OUString FontSizeBox::format_number(int nValue) const
          const SvtSysLocale aSysLocale;
          const LocaleDataWrapper& rLocaleData = aSysLocale.GetLocaleData();
-         sRet = rLocaleData.getNum(nValue, nDecimalDigits, true, false);
--        if (eUnit != FieldUnit::NONE && eUnit != FieldUnit::DEGREE)
+         sRet = rLocaleData.getNum(nValue, m_nDecimalDigits, true, false);
+-        if (m_eUnit != FieldUnit::NONE && m_eUnit != FieldUnit::DEGREE)
 -            sRet += " ";
--        assert(eUnit != FieldUnit::PERCENT);
--        sRet += weld::MetricSpinButton::MetricToString(eUnit);
+-        assert(m_eUnit != FieldUnit::PERCENT);
+-        sRet += weld::MetricSpinButton::MetricToString(m_eUnit);
 +        // Wild OS: font sizes read as plain points ("11"), as on the boards
 +        // and in Word; a typed "11 pt" is still understood.
-+        if (eUnit != FieldUnit::POINT)
++        if (m_eUnit != FieldUnit::POINT)
 +        {
-+            if (eUnit != FieldUnit::NONE && eUnit != FieldUnit::DEGREE)
++            if (m_eUnit != FieldUnit::NONE && m_eUnit != FieldUnit::DEGREE)
 +                sRet += " ";
-+            assert(eUnit != FieldUnit::PERCENT);
-+            sRet += weld::MetricSpinButton::MetricToString(eUnit);
++            assert(m_eUnit != FieldUnit::PERCENT);
++            sRet += weld::MetricSpinButton::MetricToString(m_eUnit);
 +        }
      }
  
-     if (bRelativeMode && bPtRelative && (0 <= nValue) && !sRet.isEmpty())
+     if (m_bRelativeMode && m_bPtRelative && (0 <= nValue) && !sRet.isEmpty())
 --- a/svx/inc/tbxcolorupdate.hxx
 +++ b/svx/inc/tbxcolorupdate.hxx
-@@ -32,6 +32,9 @@
+@@ -33,6 +33,10 @@
  #include <com/sun/star/frame/XFrame.hpp>
  
- class ToolBox;
+ class VirtualDevice;
++class ToolBox;
 +
 +// Wild OS: defined in vcl's toolbox2.cxx.
 +namespace vcl::wildos { VCL_DLLPUBLIC bool ToolBoxHasNoArrows(const ToolBox& rToolBox); }
- class VirtualDevice;
  
  namespace weld
-@@ -91,6 +94,8 @@
-         virtual bool RecordVirtualDevice() const = 0;
-         virtual vcl::ImageType GetImageSize() const = 0;
-         virtual Size GetItemSize(const Size& rImageSize) const = 0;
-+        // Wild OS: the icon alone, without the current colour's bar.
-+        virtual bool IsPlainIcon() const { return false; }
-     };
- 
-     class VclToolboxButtonColorUpdater final : public ToolboxButtonColorUpdaterBase
-@@ -115,6 +120,7 @@
-         }
-         virtual vcl::ImageType GetImageSize() const override;
-         virtual Size GetItemSize(const Size& rImageSize) const override;
-+        virtual bool IsPlainIcon() const override;
-     };
- 
-     class ToolboxButtonColorUpdater final : public ToolboxButtonColorUpdaterBase
---- a/svx/source/inc/StylesPreviewWindow.hxx
-+++ b/svx/source/inc/StylesPreviewWindow.hxx
-@@ -141,6 +141,7 @@
- 
- private:
-     void UpdateStylesList();
-+    void SetCardsWidth();
-     void UpdateSelection();
-     bool Command(const CommandEvent& rEvent);
- };
---- a/svx/source/tbxctrls/StylesPreviewWindow.cxx
-+++ b/svx/source/tbxctrls/StylesPreviewWindow.cxx
-@@ -478,6 +478,15 @@
-     RequestStylesListUpdate();
- }
- 
-+// An icon view widens its entries to the image and 5 px either side on
-+// every new image, which left 10 px between the cards and pushed the last
-+// one past the gallery's edge; the boards have 6 px.
-+void StylesPreviewWindow_Base::SetCardsWidth()
-+{
-+    m_xStylesView->set_item_width(StyleItemController::CARD_WIDTH
-+                                  + StyleItemController::CARD_GAP);
-+}
-+
- IMPL_LINK(StylesPreviewWindow_Base, Selected, weld::IconView&, rIconView, void)
  {
-     OUString sStyleName = rIconView.get_selected_text();
-@@ -710,6 +719,7 @@
-             m_xStylesView->set_image(m_nCurrentCard, GetCard(m_aAllStyles[m_nCurrentCard], false));
-         if (nCurrent >= 0)
-             m_xStylesView->set_image(nCurrent, GetCard(m_aAllStyles[nCurrent], true));
-+            SetCardsWidth();
-         m_nCurrentCard = nCurrent;
-         return;
-     }
-@@ -844,6 +854,8 @@
-         VclPtr<VirtualDevice> pImg = bNeedInsertPreview ? GetCachedPreview(rStyle) : nullptr;
-         m_xStylesView->append(rStyle.first, rStyle.second, pImg);
-     }
-+    if (m_bCards)
-+        SetCardsWidth();
-     m_xStylesView->thaw();
- }
+@@ -87,6 +91,8 @@ protected:
+     virtual bool RecordVirtualDevice() const = 0;
+     virtual vcl::ImageType GetImageSize() const = 0;
+     virtual Size GetItemSize(const Size& rImageSize) const = 0;
++    // Wild OS: the icon alone, without the current colour's bar.
++    virtual bool IsPlainIcon() const { return false; }
+ };
  
+ class VclToolboxButtonColorUpdater final : public ToolboxButtonColorUpdaterBase
+@@ -108,6 +114,7 @@ private:
+     virtual bool RecordVirtualDevice() const override { return true; }
+     virtual vcl::ImageType GetImageSize() const override;
+     virtual Size GetItemSize(const Size& rImageSize) const override;
++    virtual bool IsPlainIcon() const override;
+ };
+ 
+ class ToolboxButtonColorUpdater final : public ToolboxButtonColorUpdaterBase
+--- a/svx/source/tbxctrls/tbcontrl.cxx
++++ b/svx/source/tbxctrls/tbcontrl.cxx
+@@ -1785,7 +1785,12 @@ void SvxFontNameBox_Base::CheckAndMarkUnknownFont()
+         {
+             font.SetItalic( ITALIC_NORMAL );
+             m_xWidget->set_entry_font(font);
+-            m_xWidget->set_entry_message_type(weld::EntryMessageType::Warning);
++            // Wild OS: a missing font reads in italics, with its tooltip, but
++            // without the warning colour, which would mark nearly every Word
++            // file: Calibri and Cambria are drawn with their twins Carlito
++            // and Caladea.
++            if (comphelper::LibreOfficeKit::isActive())
++                m_xWidget->set_entry_message_type(weld::EntryMessageType::Warning);
+             m_xWidget->set_tooltip_text(SvxResId(RID_SVXSTR_CHARFONTNAME_NOTAVAILABLE));
+         }
+     }
 --- a/svx/source/tbxctrls/tbxcolorupdate.cxx
 +++ b/svx/source/tbxctrls/tbxcolorupdate.cxx
-@@ -264,6 +264,15 @@
-             pVirDev->EnableOutput(false);
-         }
- 
-+        if (IsPlainIcon())
-+        {
-+            pVirDev->DrawImage(Point(0, 0), aImage);
-+            maCurColor = aColor;
-+            mbWasHiContrastMode = Application::GetSettings().GetStyleSettings().GetHighContrastMode();
-+            SetImage(pVirDev.get());
-+            return;
-+        }
-+
-         if (maBmpSize.Width() == maBmpSize.Height())
-             // tdf#84985 align color bar with icon bottom edge; integer arithmetic e.g. 26 - 26/4 <> 26 * 3/4
-             maUpdRect = tools::Rectangle(Point( 0, maBmpSize.Height() - maBmpSize.Height() / 4), Size(maBmpSize.Width(), maBmpSize.Height() / 4));
-@@ -310,6 +319,11 @@
-         SetImage(pVirDev.get());
+@@ -263,6 +263,15 @@ void ToolboxButtonColorUpdaterBase::Update(const Color& rColor, bool bForceUpdat
+         pVirDev->EnableOutput(false);
      }
  
-+    bool VclToolboxButtonColorUpdater::IsPlainIcon() const
++    if (IsPlainIcon())
 +    {
-+        return mpTbx && vcl::wildos::ToolBoxHasNoArrows(*mpTbx);
++        pVirDev->DrawImage(Point(0, 0), aImage);
++        maCurColor = aColor;
++        mbWasHiContrastMode = Application::GetSettings().GetStyleSettings().GetHighContrastMode();
++        SetImage(pVirDev.get());
++        return;
 +    }
 +
-     OUString ToolboxButtonColorUpdaterBase::GetCurrentColorName() const
-     {
-         OUString sColorName = GetQuickHelpText();
+     tools::Rectangle aUpdateRect;
+     if (aItemSize.Width() == aItemSize.Height())
+         // tdf#84985 align color bar with icon bottom edge; integer arithmetic e.g. 26 - 26/4 <> 26 * 3/4
+@@ -313,6 +322,11 @@ void ToolboxButtonColorUpdaterBase::Update(const Color& rColor, bool bForceUpdat
+     SetImage(pVirDev.get());
+ }
+ 
++bool VclToolboxButtonColorUpdater::IsPlainIcon() const
++{
++    return mpTbx && vcl::wildos::ToolBoxHasNoArrows(*mpTbx);
++}
++
+ OUString ToolboxButtonColorUpdaterBase::GetCurrentColorName() const
+ {
+     OUString sColorName = GetQuickHelpText();
+--- a/sw/source/uibase/shells/txtattr.cxx
++++ b/sw/source/uibase/shells/txtattr.cxx
+@@ -588,7 +588,10 @@ void SwTextShell::GetAttrState(SfxItemSet &rSet)
+                     nSlot = 0;
+                 }
+                 else
+-                    bFlag = SvxAdjust::Left == eAdjust;
++                    // Wild OS: the ribbon has Left and Right only, so a paragraph
++                    // aligned to its start or end lights the side that is.
++                    bFlag = SvxAdjust::Left == eAdjust
++                            || eAdjust == (rSh.IsInRightToLeftText() ? SvxAdjust::ParaEnd : SvxAdjust::ParaStart);
+                 break;
+             case SID_ATTR_PARA_ADJUST_RIGHT:
+                 if (!bAdjustGood)
+@@ -597,7 +600,8 @@ void SwTextShell::GetAttrState(SfxItemSet &rSet)
+                     nSlot = 0;
+                 }
+                 else
+-                    bFlag = SvxAdjust::Right == eAdjust;
++                    bFlag = SvxAdjust::Right == eAdjust
++                            || eAdjust == (rSh.IsInRightToLeftText() ? SvxAdjust::ParaStart : SvxAdjust::ParaEnd);
+                 break;
+             case SID_ATTR_PARA_ADJUST_CENTER:
+                 if (!bAdjustGood)
 --- a/vcl/source/control/tabctrl.cxx
 +++ b/vcl/source/control/tabctrl.cxx
-@@ -2348,12 +2348,14 @@
+@@ -2326,12 +2326,14 @@ Color lcl_mix(const Color& a, const Color& b, double f)
      return aColor;
  }
  
@@ -175,7 +225,7 @@ Forwarded: not-needed
                              : lcl_mix(rWindow, rStyle.GetDialogTextColor(), 0.035);
  }
  
-@@ -2394,7 +2396,7 @@
+@@ -2372,7 +2374,7 @@ protected:
      vcl::Font LabelFont(double fScale, FontWeight eWeight) const
      {
          // The tab labels' font, so File reads at the size of the tabs.
@@ -184,7 +234,7 @@ Forwarded: not-needed
          aFont.SetFontHeight(aFont.GetFontHeight() * fScale);
          aFont.SetWeight(eWeight);
          aFont.SetTransparent(true);
-@@ -2505,7 +2507,7 @@
+@@ -2483,7 +2485,7 @@ public:
          aHandle.append(basegfx::B2DPoint(fX + 6.5, fY + 6.5));
          rRenderContext.DrawPolyLine(aHandle, 1.4);
  
@@ -193,7 +243,7 @@ Forwarded: not-needed
          rRenderContext.SetTextColor(aQuiet);
          rRenderContext.DrawText(
              tools::Rectangle(Point(31, 0), Size(aSize.Width() - 41, aSize.Height())), GetText(),
-@@ -2571,8 +2573,11 @@
+@@ -2549,8 +2551,11 @@ void lcl_wildosStyleLabels(vcl::Window* pParent, const Color& rColor)
      {
          if (pChild->GetType() == WindowType::FIXEDTEXT)
          {
@@ -207,7 +257,7 @@ Forwarded: not-needed
          }
          else
              lcl_wildosStyleLabels(pChild, rColor);
-@@ -2788,6 +2793,7 @@
+@@ -2766,6 +2771,7 @@ void NotebookbarTabControlBase::Paint(vcl::RenderContext& rRenderContext, const
      HideFocus();
      // Lays the tabs out first if they need it.
      ImplGetTabRect(TAB_PAGERECT);
@@ -217,7 +267,7 @@ Forwarded: not-needed
      const Color& rWindow = rStyle.GetDialogColor();
 --- a/vcl/source/window/splitwin.cxx
 +++ b/vcl/source/window/splitwin.cxx
-@@ -185,10 +185,14 @@
+@@ -186,10 +186,14 @@ void SplitWindow::ImplDrawBorder(vcl::RenderContext& rRenderContext)
      case WindowAlign::Left:
          break;
      default:
@@ -233,7 +283,7 @@ Forwarded: not-needed
  }
  
  void SplitWindow::ImplDrawBorderLine(vcl::RenderContext& rRenderContext)
-@@ -1473,12 +1477,8 @@
+@@ -1476,12 +1480,8 @@ void SplitWindow::ImplDrawGrip(vcl::RenderContext& rRenderContext, const tools::
      }
      else
      {
@@ -249,7 +299,7 @@ Forwarded: not-needed
      AntialiasingFlags nAA = rRenderContext.GetAntialiasing();
 --- a/vcl/source/window/toolbox2.cxx
 +++ b/vcl/source/window/toolbox2.cxx
-@@ -874,6 +874,17 @@
+@@ -881,6 +881,17 @@ bool ToolBox::ImplHasExternalMenubutton() const
      return bRet;
  }
  

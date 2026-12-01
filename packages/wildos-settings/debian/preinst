@@ -17,10 +17,17 @@ if [ "$1" = "install" ] || [ "$1" = "upgrade" ]; then
     done
     # Steam's controller rules are kept out of udev's folders and linked in
     # only while Steam and 32-bit apps are on (settings-32bit).
-    mkdir -p /usr/share/wildos/steam-devices
+    mkdir -p /usr/share/wildos/steam-devices /usr/share/wildos/steam-devices/valve
     for rule in 60-steam-input.rules 60-steam-vr.rules; do
         dpkg-divert --package wildos-settings --add --rename \
             --divert "/usr/share/wildos/steam-devices/$rule" "/usr/lib/udev/rules.d/$rule" >/dev/null
+        # Valve's own Steam package (steam-launcher) ships the same rules
+        # under /lib. That is the same folder here, but dpkg matches paths
+        # as written, so without a diversion of their own they would be in
+        # udev whether 32-bit apps are on or not. Done after the line above,
+        # so the rename only ever finds Valve's copy.
+        dpkg-divert --package wildos-settings --add --rename \
+            --divert "/usr/share/wildos/steam-devices/valve/$rule" "/lib/udev/rules.d/$rule" >/dev/null
     done
     # The on-screen keyboard's language key (data/maliit/LanguageKey.qml).
     key=/usr/lib/$(maliit_triplet)/maliit/keyboard2/qml/keys/LanguageKey.qml

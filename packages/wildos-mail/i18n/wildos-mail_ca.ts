@@ -1553,18 +1553,6 @@
             <translation>Afegeix un compte</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 rastrejador bloquejat</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 rastrejadors bloquejats</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Aquesta setmana, en tot el correu</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Mou amunt</translation>
         </message>
@@ -2393,10 +2381,6 @@
             <translation>Porta el teu correu a Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>El teu correu es queda amb el teu proveïdor i en aquest PC. Les imatges que et rastregen es bloquegen, i no s'executa res dins d'un missatge.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Afegeix un compte</translation>
         </message>
@@ -2606,10 +2590,6 @@ Mou un compte amunt o avall: Alt+Amunt, Alt+Avall</translation>
         <message>
             <source>Show all</source>
             <translation>Mostra-ho tot</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Cercat en aquest PC. No s'envia res enlloc.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3086,18 +3066,6 @@ Assumpte: %4</translation>
             <translation>Grup nou</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Sincronitzat amb els teus comptes</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Es desa en aquest PC</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Desat en aquest PC, mai amb nosaltres</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Ordena de Z a A</translation>
         </message>
@@ -3398,6 +3366,14 @@ Assumpte: %4</translation>
         <message>
             <source>Copy the message's text</source>
             <translation>Copia el text del missatge</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4682,10 +4658,6 @@ Assumpte: %4</translation>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud i altres comptes IMAP</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Rastrejadors bloquejats</translation>
         </message>
     </context>
     <context>

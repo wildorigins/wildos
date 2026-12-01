@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Nustatymai</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Niekas nepalieka šio kompiuterio</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Atsarginės kopijos įrašomos į jūsų diską</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Ruošiama</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Šifruota, jūsų diske</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Kuria atsargines kopijas jūsų diske</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Niekas nepalieka šio kompiuterio</translation>
+            <source>Encrypted</source>
+            <translation>Šifruota</translation>
         </message>
     </context>
 </TS>

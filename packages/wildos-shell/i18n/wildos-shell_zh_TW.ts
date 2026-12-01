@@ -21,6 +21,17 @@
         </message>
     </context>
     <context>
+        <name>KeyboardName</name>
+        <message>
+            <source>Vietnamese (Telex)</source>
+            <translation>越南文 (Telex)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (VNI)</source>
+            <translation>越南文 (VNI)</translation>
+        </message>
+    </context>
+    <context>
         <name>Panel</name>
         <message>
             <source>Show the desktop</source>
@@ -37,6 +48,45 @@
         <message>
             <source>Taskbar settings</source>
             <translation>工作列設定</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>工作列大小</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>位置</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>底部</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>頂部</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>左側</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>右側</translation>
+        </message>
+    </context>
+    <context>
+        <name>TaskbarStyle</name>
+        <message>
+            <source>Small</source>
+            <translation>小</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>大</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>標準</translation>
         </message>
     </context>
     <context>

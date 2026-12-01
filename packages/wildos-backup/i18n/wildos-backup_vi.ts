@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Cài đặt</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Không có gì rời khỏi PC này</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Bản sao lưu được lưu vào ổ đĩa của riêng bạn</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Đang chuẩn bị</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Được mã hóa, trên ổ đĩa của riêng bạn</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Sao lưu vào ổ đĩa của riêng bạn</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Không có gì rời khỏi PC này</translation>
+            <source>Encrypted</source>
+            <translation>Được mã hóa</translation>
         </message>
     </context>
 </TS>

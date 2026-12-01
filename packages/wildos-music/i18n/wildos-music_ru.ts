@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>Новый плейлист</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>Папка «Музыка»</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>Ваши файлы, без потоковой передачи</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>Открыть папку «Музыка» в «Файлах»</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>Подготовка</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>Ваши песни, на этом компьютере</translation>
+            <source>Plays the music on this PC</source>
+            <translation>Воспроизводит музыку с этого компьютера</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

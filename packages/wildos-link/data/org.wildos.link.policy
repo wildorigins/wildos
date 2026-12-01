@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Wild OS</vendor>
+  <vendor_url>https://wildos.io</vendor_url>
+
+  <!-- A phone that can approve admin prompts and sign-ins is a key to the
+       account, so adding one asks for the admin password every time. -->
+  <action id="org.wildos.link.approver-add">
+    <description>Let your phone approve administrator actions</description>
+    <message>Your phone will be able to approve administrator actions with your fingerprint.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/wildos/wildos-link-approvers-add</annotate>
+  </action>
+
+  <!-- Taking that away again never needs a password. -->
+  <action id="org.wildos.link.approver-remove">
+    <description>Stop your phone approving administrator actions</description>
+    <message>Your phone will no longer approve administrator actions.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/wildos/wildos-link-approvers-remove</annotate>
+  </action>
+</policyconfig>

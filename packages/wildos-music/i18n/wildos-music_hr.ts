@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>Novi popis za reprodukciju</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>Mapa Glazba</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>Vaše datoteke, ništa se ne strujava</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>Otvori mapu Glazba u Datotekama</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>Priprema</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>Vaše pjesme, na ovom računalu</translation>
+            <source>Plays the music on this PC</source>
+            <translation>Reproducira glazbu s ovog računala</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

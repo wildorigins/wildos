@@ -1,4 +1,5 @@
 import QtQuick
+import WildOS.UI as UI
 
 // A grid that moves with the arrow keys and hands focus to its neighbours
 // when the selection runs off the top or bottom edge. With `reorder` its
@@ -50,6 +51,9 @@ GridView {
     }
 
     function dragMove(x: real, y: real): void {
+        if (landing) {
+            return;
+        }
         dragAt = Qt.point(x, y);
         const over = indexAt(x, y);
         if (over < 0 || over >= shownCount) {
@@ -71,7 +75,60 @@ GridView {
         }
     }
 
+    // Let go onto an item, the dragged icon first flies into its place in
+    // the folder and shrinks there, as on iOS; the two become a folder
+    // when it lands.
+    property bool landing: false
+    property int landFrom: -1
+    property int landOnto: -1
+
     function dragEnd(drop: bool): void {
+        if (landing) {
+            return;
+        }
+        const target = drop && dragFrom >= 0 && dragOnto >= 0 ? itemAtIndex(dragOnto) : null;
+        if (target && target.landingPoint && UI.Style.motionNormal > 0) {
+            const at = target.landingPoint();
+            landFrom = dragFrom;
+            landOnto = dragOnto;
+            landing = true;
+            floating.x = floating.x;
+            floating.y = floating.y;
+            landX.to = at.x - floating.width / 2;
+            landY.to = at.y - floating.height / 2;
+            land.start();
+            return;
+        }
+        finishDrag(drop);
+    }
+
+    function finishLanding(): void {
+        const from = landFrom;
+        const onto = landOnto;
+        landing = false;
+        landFrom = -1;
+        landOnto = -1;
+        dragFrom = -1;
+        dragTo = -1;
+        dragOnto = -1;
+        dragIcon = "";
+        floating.scale = 1;
+        floating.opacity = 0.85;
+        floating.x = Qt.binding(() => grid.dragAt.x - floating.width / 2);
+        floating.y = Qt.binding(() => grid.dragAt.y - floating.height / 2);
+        merged(from, onto);
+    }
+
+    ParallelAnimation {
+        id: land
+        NumberAnimation { id: landX; target: floating; property: "x"; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
+        NumberAnimation { id: landY; target: floating; property: "y"; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
+        NumberAnimation { target: floating; property: "scale"; to: 16 / 42; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
+        NumberAnimation { target: floating; property: "opacity"; to: 1; duration: UI.Style.motionNormal }
+        onFinished: grid.finishLanding()
+    }
+
+    function finishDrag(drop: bool): void {
         const from = dragFrom;
         const to = dragTo;
         const onto = dragOnto;
@@ -94,6 +151,7 @@ GridView {
 
     // What is being dragged, under the pointer.
     AppIcon {
+        id: floating
         visible: grid.dragFrom >= 0
         x: grid.dragAt.x - width / 2
         y: grid.dragAt.y - height / 2

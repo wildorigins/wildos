@@ -1,3 +1,49 @@
+wildos-desktop (0.1.44) trixie; urgency=medium
+
+  * Groundwork for something new.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 17:00:00 +0000
+
+wildos-desktop (0.1.43) trixie; urgency=medium
+
+  * Brings in widgets along the screen edges.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 14:00:00 +0000
+
+wildos-desktop (0.1.42) trixie; urgency=medium
+
+  * After a Lockdown your fingerprint opens nothing until your password is typed.
+  * Brings in Protect this PC.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 12:00:00 +0000
+
+wildos-desktop (0.1.41) trixie; urgency=medium
+
+  * The fingerprint reader keeps working on the lock screen however long
+    the PC has been locked; it gave up after 30 seconds.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 14:40:32 +0000
+
+wildos-desktop (0.1.40) trixie; urgency=medium
+
+  * The sign-in screen uses the same display scale as the desktop, so it
+    is no longer smaller than the lock screen on high-resolution screens.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 10:22:56 +0000
+
+wildos-desktop (0.1.39) trixie; urgency=medium
+
+  * fastfetch comes with Wild OS.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 08:40:12 +0000
+
+wildos-desktop (0.1.38) trixie; urgency=medium
+
+  * Sound moves to a Bluetooth or USB speaker or headset as soon as it
+    connects, as on Windows.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 07:51:25 +0000
+
 wildos-desktop (0.1.37) trixie; urgency=medium
 
   * PDFs opened in Brave open in Wild OS PDF, the default PDF app.

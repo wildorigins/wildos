@@ -1177,14 +1177,6 @@ Keep everything you do.</source>
             <translation>앱 또는 이전에 사용하던 Windows 앱 검색</translation>
         </message>
         <message>
-            <source>No account needed</source>
-            <translation>계정이 필요 없습니다</translation>
-        </message>
-        <message>
-            <source>The Store never asks who you are. Flathub sees your IP address when you download, like any website.</source>
-            <translation>Store는 사용자가 누구인지 묻지 않습니다. Flathub는 다른 웹 사이트처럼 다운로드할 때 IP 주소를 볼 수 있습니다.</translation>
-        </message>
-        <message>
             <source>Uninstall %1?</source>
             <translation>%1을(를) 제거하시겠습니까?</translation>
         </message>
@@ -1754,8 +1746,8 @@ Keep everything you do.</source>
     <context>
         <name>WildOSPage</name>
         <message>
-            <source>The apps we make. They come with Wild OS, cost nothing and need no account.</source>
-            <translation>우리가 만든 앱입니다. Wild OS에 포함되어 있고 무료이며 계정이 필요 없습니다.</translation>
+            <source>The apps we make. They come with Wild OS.</source>
+            <translation>우리가 만든 앱입니다. Wild OS에 포함되어 있습니다.</translation>
         </message>
         <message>
             <source>Reinstall all</source>

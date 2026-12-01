@@ -1,3 +1,5 @@
+#include <KWindowSystem>
+
 #include <QCommandLineParser>
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
@@ -31,6 +33,14 @@ public:
 public Q_SLOTS:
     Q_SCRIPTABLE void show(const QString &page)
     {
+        show(page, QString());
+    }
+
+    // token: the second launch's XDG activation token, so the window that
+    // is already open comes to the front on Wayland instead of only
+    // marking its taskbar button.
+    Q_SCRIPTABLE void show(const QString &page, const QString &token)
+    {
         const auto roots = m_engine->rootObjects();
         if (roots.isEmpty()) {
             return;
@@ -45,7 +55,14 @@ public Q_SLOTS:
             }
             window->show();
             window->raise();
-            window->requestActivate();
+            if (KWindowSystem::isPlatformWayland()) {
+                if (!token.isEmpty()) {
+                    KWindowSystem::setCurrentXdgActivationToken(token);
+                }
+                KWindowSystem::activateWindow(window);
+            } else {
+                window->requestActivate();
+            }
         }
     }
 
@@ -68,7 +85,7 @@ int main(int argc, char *argv[])
     parser.addHelpOption();
     parser.addVersionOption();
     QCommandLineOption pageOption(QStringLiteral("page"),
-                                  QStringLiteral("Open on this page: processes, performance, startup, windowsapps, services or settings."),
+                                  QStringLiteral("Open on this page: processes, performance, startup, windowsapps, services or settings. performance/<resource> (cpu, memory, gpu, network, disk-system) picks the resource."),
                                   QStringLiteral("page"));
     parser.addOption(pageOption);
     parser.process(app);
@@ -77,7 +94,7 @@ int main(int argc, char *argv[])
     QDBusConnection bus = QDBusConnection::sessionBus();
     if (bus.isConnected() && bus.interface()->isServiceRegistered(serviceName)) {
         auto message = QDBusMessage::createMethodCall(serviceName, objectPath, serviceName, QStringLiteral("show"));
-        message << page;
+        message << page << QString::fromUtf8(qgetenv("XDG_ACTIVATION_TOKEN"));
         bus.call(message, QDBus::Block, 5000);
         return 0;
     }

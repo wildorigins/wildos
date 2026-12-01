@@ -110,6 +110,28 @@ QString describe(const QDateTime &when, const QDateTime &now)
     return QCoreApplication::translate("Prompts", "%1 at %2").arg(names.toString(when.date(), QStringLiteral("dddd")), time);
 }
 
+KConfigGroup keyboardAccess()
+{
+    // Settings and the lock screen change this file too, so nothing cached
+    // is trusted.
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kaccessrc"), KConfig::NoGlobals);
+    config->reparseConfiguration();
+    return config->group(QStringLiteral("Keyboard"));
+}
+
+// As Settings' sticky keys switch does it (AccessCore::setStickyKeys): KWin
+// follows the file as it changes, and kaccess, started again, rereads it
+// for X11 apps under Xwayland.
+void setStickyKeys(bool on)
+{
+    KConfigGroup group = keyboardAccess();
+    group.writeEntry("StickyKeys", on, KConfig::Notify);
+    group.sync();
+    if (!QStandardPaths::findExecutable(QStringLiteral("kaccess")).isEmpty()) {
+        QProcess::startDetached(QStringLiteral("kaccess"), {});
+    }
+}
+
 // Plasma's restart path first, so open apps get the chance to save. It is
 // started by D-Bus on demand, so it is called rather than looked for, and
 // its reply (which only comes once every app has closed) is not waited on.
@@ -335,6 +357,42 @@ void Prompts::turnOn32bit()
         Q_EMIT infoChanged();
     });
     process->start(QStringLiteral("pkexec"), {compat32Helper, QStringLiteral("on")});
+}
+
+void Prompts::stickyKeysShortcut()
+{
+    if (keyboardAccess().readEntry("StickyKeys", false)) {
+        setStickyKeys(false);
+        auto message = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.Notifications"), QStringLiteral("/org/freedesktop/Notifications"),
+                                                      QStringLiteral("org.freedesktop.Notifications"), QStringLiteral("Notify"));
+        message << tr("Accessibility") << uint(0) << QStringLiteral("preferences-desktop-accessibility") << tr("Sticky keys are off")
+                << tr("Press Shift five times to turn them on again.") << QStringList() << QVariantMap() << int(5000);
+        QDBusConnection::sessionBus().asyncCall(message);
+        return;
+    }
+    // Another prompt on screen matters more; pressing Shift five times
+    // again asks once it has gone.
+    if (!m_showing.isEmpty()) {
+        return;
+    }
+    m_info.clear();
+    show(QStringLiteral("stickykeys"));
+}
+
+void Prompts::turnOnStickyKeys()
+{
+    if (!m_demo) {
+        setStickyKeys(true);
+    }
+    dismiss();
+}
+
+void Prompts::openKeyboardSettings()
+{
+    if (!m_demo) {
+        QProcess::startDetached(QStringLiteral("wildos-settings"), {QStringLiteral("--page"), QStringLiteral("accessibility")});
+    }
+    dismiss();
 }
 
 void Prompts::readBattery()
@@ -836,5 +894,8 @@ void Prompts::demo(const QString &kind)
         m_info = {{QStringLiteral("appName"), QStringLiteral("Steam")}, {QStringLiteral("iconName"), QStringLiteral("steam")},
                   {QStringLiteral("mode"), mode.isEmpty() ? QStringLiteral("off") : mode}};
         show(QStringLiteral("compat32"));
+    } else if (kind == QLatin1String("stickykeys")) {
+        m_info.clear();
+        show(kind);
     }
 }

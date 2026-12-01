@@ -10,7 +10,7 @@ Forwarded: not-needed
 
 --- a/framework/source/loadenv/loadenv.cxx
 +++ b/framework/source/loadenv/loadenv.cxx
-@@ -1138,12 +1138,10 @@
+@@ -1138,12 +1138,10 @@ bool LoadEnv::impl_loadContent()
                  {"Parent", uno::Any(xWindow)}
              }));
              xHandler->initialize(aArguments);

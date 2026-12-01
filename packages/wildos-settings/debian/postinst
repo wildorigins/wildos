@@ -45,4 +45,11 @@ if [ "$1" = "configure" ]; then
     fi
 fi
 
+# Steam's controller rules came, went or changed hands (Valve's Steam
+# package taking over from Debian's steam-devices): link whichever copy is
+# there now, so the links in udev's folder never point at a removed file.
+if [ "$1" = "triggered" ]; then
+    /usr/libexec/wildos/settings-32bit devices || true
+fi
+
 #DEBHELPER#

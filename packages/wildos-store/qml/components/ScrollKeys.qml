@@ -98,6 +98,6 @@ Item {
         target: keys.view
         property: "contentY"
         duration: UI.Style.motionNormal
-        easing.type: UI.Style.easeEnter
+        easing: UI.Style.easeOut
     }
 }

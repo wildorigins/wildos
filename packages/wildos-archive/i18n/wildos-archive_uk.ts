@@ -829,8 +829,8 @@
             <translation>Відкрийте архів або створіть новий</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>Тут відкриваються архіви ZIP, 7z, RAR, TAR і GZ. Нічого не залишає цей ПК.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>Тут відкриваються архіви ZIP, 7z, RAR, TAR і GZ.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>Архіви ZIP, 7z, RAR, TAR і GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Нічого не залишає цей ПК</translation>
+            <source>Read only until you extract</source>
+            <translation>Лише для читання, доки не видобудете</translation>
         </message>
     </context>
 </TS>

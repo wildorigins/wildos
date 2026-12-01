@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Haku</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Etsi sovelluksia, tiedostoja ja asetuksia</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Kansio tai tiedosto</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Pudota palkkiin tai valitse tästä</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Leikepöydän historia</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Viimeksi kopioidut kohteet</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Kaappaus</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Kuvakaappaukset ja näytön tallennus</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Nyt soi</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Mitä soi, hallintapainikkeineen</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Suoritin</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Käyttö ja lämpötila</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Muisti</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Kuinka paljon on käytössä</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafiikka</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Verkon nopeus</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Lataus ja lähetys juuri nyt</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Levy</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Toiminta ja vapaa tila</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Akku</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Varaus ja jäljellä oleva aika</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Toinen kello</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Kaupunki toisella aikavyöhykkeellä</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Sää</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>Tänään siellä, missä olet</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Jäähdytin</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Nesteen lämpötila, pumppu ja tuulettimet</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Lisää keskelle</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Lisää oikealle</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Lisää vasemmalle</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Koti</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Projektit</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Työpöytä</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Asiakirjat</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Lataukset</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Kuvat</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Musiikki</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Videot</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Valitse kansio yläpalkkiin</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Valitse tiedosto yläpalkkiin</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Etsi lisättävää</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Tämän nimistä kohdetta ei voi lisätä palkkiin.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Valitse kansio</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Mikä tahansa kansio tässä tietokoneessa tai asemalla</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Valitse tiedosto</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>Se avautuu tavallisessa sovelluksessaan</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Takaisin</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Kansio %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Valitse ikkuna tai jätä loput tyhjiksi painamalla Esc-näppäintä.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Lisää jotain tähän</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Lisää vasemmalle</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Lisää keskelle</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Lisää oikealle</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>Akkuvirralla</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Täyteen ladattu</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Kytketty, ei lataa</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Latautuu</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Akku</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Akku %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>%1 täyteen</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 jäljellä</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Akku %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Virta-asetukset</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Tila</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Aika täyteen lataukseen</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Jäljellä oleva aika</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Noin %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Kaappaus</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Kaappaus (Win+Vaihto+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Leikepöydän historia</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Leikepöydän historia (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Leikepöytä</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Salattu ja lukittu</translation>
+            <source>%1 time %2</source>
+            <translation>%1, aika %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Takaisin</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Toinen kello</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Etsi kaupunki</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Tämän nimistä kaupunkia ei löytynyt. Kokeile maata tai lähellä olevaa kaupunkia.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Neste %1 astetta</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Neste %1 astetta, grafiikka %2 astetta</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Pumppu</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Tuulettimet</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafiikka</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Neste</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Nesteen lämpötila viimeisen minuutin ajalta</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Avaa Jäähdytys</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Grafiikka %1 astetta</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Suoritin</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Suorittimen käyttö viimeisen minuutin ajalta</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Lämpötila</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Ei tietoa</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Eniten käyttää</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Tarkistetaan</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Nopeus</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Levy</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 vapaana</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Levy, %1 vapaana, toimintaa %2</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Levyn toiminta viimeisen minuutin ajalta</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Luku</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Kirjoitus</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Vapaa tila</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 / %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Eniten käyttää</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Tarkistetaan</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Kansion nimi</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Virranhallinta</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1 %</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 Gt</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 Tt</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 Mt</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 rpm</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>Gt/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>Mt/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>kt/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 minuutti</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 minuuttia</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 tunti</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 tuntia</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 min</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 h</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 h %2 min</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafiikka</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Grafiikka, ei tietoa tästä tietokoneesta</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Tarkistetaan</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Ei tietoa</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Grafiikan käyttö viimeisen minuutin ajalta</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Lämpötila</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Eniten käyttää</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Nopeus</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Ei tietoa tästä tietokoneesta</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Mikään sovellus ei käytä sitä</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Lisää</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Kansio</translation>
         </message>
     </context>
     <context>
@@ -1030,10 +1620,6 @@
             <translation>Käyttäjätunnus</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Salasana tai PIN-koodi</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Salasana</translation>
         </message>
@@ -1105,13 +1691,17 @@
             <source>Power</source>
             <translation>Virta</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN-koodi</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Kirjaudu käyttäen</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Salasana tai PIN-koodi</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Salasana</translation>
@@ -1147,6 +1737,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Näppäimistö</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN-koodi</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Kirjaudu käyttäen</translation>
         </message>
     </context>
     <context>
@@ -1205,6 +1803,95 @@
         <message>
             <source>Next track</source>
             <translation>Seuraava kappale</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Nimetön</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Nyt soi</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Nyt soi: %1, esittäjä %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Nyt soi: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Edellinen</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Keskeytä</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Toista</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Seuraava</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Muisti</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Muistin käyttö viimeisen minuutin ajalta</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>Käytössä</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Käytettävissä</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Eniten käyttää</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Tarkistetaan</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Verkon nopeus, lataus %1, lähetys %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Verkon nopeus</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Latausnopeus viimeisen minuutin ajalta</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Lataus</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Lähetys</translation>
         </message>
     </context>
     <context>
@@ -1491,6 +2178,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>Kansio %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>Kohdetta %1 ei enää ole</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1505,10 +2203,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Avaa Tehtävienhallinta</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Poista yläpalkista</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Muokkaa yläpalkkia</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Avaa Tehtävienhallinta</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>Näytä asetukset napsauttamalla hiiren kakkospainikkeella</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60 sekuntia sitten</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Nyt</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Hae sovelluksia, tiedostoja ja asetuksia</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Haku</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Haku (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1588,6 +2335,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Hae kaikesta valitsemalla Kaikki.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Takaisin</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Takaisin Aloitus-valikkoon</translation>
         </message>
     </context>
     <context>
@@ -1772,10 +2527,6 @@
         <message>
             <source>Shut down</source>
             <translation>Sammuta</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>Haku pysyy tässä tietokoneessa. Mitään kirjoittamaasi ei lähetetä verkkoon.</translation>
         </message>
     </context>
     <context>
@@ -1977,6 +2728,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Ei tietoa tästä tietokoneesta</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Tarkistetaan</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Ei avoimia sovelluksia</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2168,6 +2938,88 @@
         <message>
             <source>VPN settings</source>
             <translation>VPN-asetukset</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>Lontoo</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Puolipilvistä</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>Sää: %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>Sää: %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>Sää: %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Koko ennuste</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Sää</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Odotetaan ennustetta</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Nyt</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Tänään</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Ylin %1, alin %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Ilmankosteus</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Näytä yksikössä °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Näytä yksikössä °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Minkä paikan sää?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Etsi paikka</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Haetaan</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Paikkoja ei löytynyt. Tarkista kirjoitusasu tai kokeile lähellä olevaa suurempaa kaupunkia.</translation>
         </message>
     </context>
     <context>
@@ -3609,6 +4461,34 @@
             <source>Holding no memory</source>
             <translation>Ei varattua muistia</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Poista yläpalkista</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Muokkaa yläpalkkia</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Yläpalkin asetukset</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Siirrä vetämällä. Poista vetämällä pois palkista.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Hylkää</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Tallenna</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Avaa tiedoston sijainti</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3643,6 +4523,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Kosketa sormenjälkilukijaa</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>Tämä PIN-koodi ei toiminut</translation>
         </message>
     </context>
 </TS>

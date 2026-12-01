@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>만든 녹음이 여기에 표시됩니다.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>이 PC에만 보관됩니다</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>녹음 및 대본</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>준비 중</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>녹음 및 대본</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>녹음, 표시, 받아쓰기</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>이 PC에만 보관됩니다</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>이 PC에서 만든 대본</translation>
         </message>
     </context>
 </TS>

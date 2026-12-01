@@ -14,7 +14,7 @@
     <p>
       It makes new ZIP and 7z archives too. An archive you open is never
       changed: adding files makes a new archive. Extracting never writes
-      outside the folder you chose. Nothing is sent anywhere.
+      outside the folder you chose.
     </p>
   </description>
   <launchable type="desktop-id">org.wildos.archive.desktop</launchable>

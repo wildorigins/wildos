@@ -27,7 +27,7 @@ ContainmentLayoutManager.ConfigOverlayWithHandles {
             from: 1
             to: 0
             duration: Kirigami.Units.longDuration
-            easing.type: Easing.InOutQuad
+            easing.type: Easing.BezierSpline; easing.bezierCurve: [0.22, 1, 0.3, 1, 1, 1]
         }
         ScriptAction {
             script: {
@@ -74,7 +74,7 @@ ContainmentLayoutManager.ConfigOverlayWithHandles {
             Behavior on x {
                 NumberAnimation {
                     duration: Kirigami.Units.longDuration
-                    easing.type: Easing.InOutQuad
+                    easing.type: Easing.BezierSpline; easing.bezierCurve: [0.22, 1, 0.3, 1, 1, 1]
                 }
             }
         }

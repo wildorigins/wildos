@@ -542,12 +542,12 @@
             <translation>Đang chuẩn bị</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Ghi chú, danh sách và ý tưởng</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Ghi chú được lưu dưới dạng tệp trên PC này</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Không có gì rời khỏi PC này</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N để ghi chú nhanh</translation>
         </message>
     </context>
 </TS>

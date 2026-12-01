@@ -911,8 +911,8 @@
             <translation>Nesenie</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Ekrāni ir no jūsu pēdējās sesijas beigām un tiek glabāti tikai šajā datorā</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Ekrāni ir no jūsu pēdējās sesijas beigām</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Atkārtoti savienot</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab, lai pieņemtu, turpiniet rakstīt, lai ignorētu. Vēsture paliek šajā datorā</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab, lai pieņemtu, turpiniet rakstīt, lai ignorētu</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Zināmie resursdatori</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Nav mākoņa sinhronizācijas</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Resursdatori un atslēgas atrodas tikai šajā datorā. Paroles tiek glabātas jūsu atslēgu piekariņā, un tikai tad, ja to atzīmējat.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Iestatījumi</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Jauns fragments</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Komandas, ko palaižat bieži, ir gatavas termināļa sānu panelī un tiek piedāvātas, kamēr rakstāt. Tās paliek šajā datorā.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Komandas, ko palaižat bieži, ir gatavas termināļa sānu panelī un tiek piedāvātas, kamēr rakstāt.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminālis un attālā darbvirsma vienā</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Nav mākoņa sinhronizācijas</translation>
         </message>
     </context>
     <context>

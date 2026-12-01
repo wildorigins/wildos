@@ -20,8 +20,8 @@
             <translation>Ocultar a lista</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Continua de onde você parou, somente neste PC</translation>
+            <source>Picks up where you left off</source>
+            <translation>Continua de onde você parou</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Preparando</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Seus vídeos, neste PC</translation>
+            <source>Plays almost any video file</source>
+            <translation>Reproduz quase qualquer arquivo de vídeo</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Nada transmitido</translation>
+            <source>Picks up where you left off</source>
+            <translation>Continua de onde você parou</translation>
         </message>
     </context>
 </TS>

@@ -542,12 +542,12 @@
             <translation>Gör redo</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Anteckningar, listor och idéer</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Anteckningar sparade som filer på den här datorn</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Ingenting lämnar den här datorn</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N för en snabbanteckning</translation>
         </message>
     </context>
 </TS>

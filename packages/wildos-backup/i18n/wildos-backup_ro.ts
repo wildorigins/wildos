@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Setări</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nimic nu părăsește acest PC</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Copiile de rezervă merg pe unitatea dvs.</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Se pregătește</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Criptate, pe propria unitate</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Face copii de rezervă pe propria unitate</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nimic nu părăsește acest PC</translation>
+            <source>Encrypted</source>
+            <translation>Criptate</translation>
         </message>
     </context>
 </TS>

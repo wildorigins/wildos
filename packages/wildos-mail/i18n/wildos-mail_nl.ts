@@ -1553,18 +1553,6 @@
             <translation>Account toevoegen</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 tracker geblokkeerd</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 trackers geblokkeerd</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Deze week, in alle e-mail</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Omhoog</translation>
         </message>
@@ -2393,10 +2381,6 @@
             <translation>Breng je e-mail naar Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Je e-mail blijft bij je provider en op deze pc. Afbeeldingen die je volgen worden geblokkeerd en in een bericht wordt niets uitgevoerd.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Een account toevoegen</translation>
         </message>
@@ -2606,10 +2590,6 @@ Een account omhoog of omlaag verplaatsen: Alt+Omhoog, Alt+Omlaag</translation>
         <message>
             <source>Show all</source>
             <translation>Alles weergeven</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Doorzocht op deze pc. Er wordt niets naar buiten verzonden.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3086,18 +3066,6 @@ Onderwerp: %4</translation>
             <translation>Nieuwe groep</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Gesynchroniseerd met je accounts</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Bewaard op deze pc</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Opgeslagen op deze pc, nooit bij ons</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Sorteren van Z tot A</translation>
         </message>
@@ -3398,6 +3366,14 @@ Onderwerp: %4</translation>
         <message>
             <source>Copy the message's text</source>
             <translation>Tekst van het bericht kopiëren</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4682,10 +4658,6 @@ Onderwerp: %4</translation>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud en andere IMAP-accounts</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Trackers geblokkeerd</translation>
         </message>
     </context>
     <context>

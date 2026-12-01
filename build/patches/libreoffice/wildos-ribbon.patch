@@ -20,7 +20,7 @@ Forwarded: not-needed
 
 --- a/include/vcl/tabctrl.hxx
 +++ b/include/vcl/tabctrl.hxx
-@@ -174,6 +174,7 @@
+@@ -172,6 +172,7 @@ public:
  };
  
  class NotebookBar;
@@ -28,7 +28,7 @@ Forwarded: not-needed
  
  class UNLESS_MERGELIBS(VCL_DLLPUBLIC) NotebookbarTabControlBase : public TabControl,
                                              public NotebookbarContextControl
-@@ -191,11 +192,37 @@
+@@ -189,11 +190,37 @@ public:
  
      virtual Size        calculateRequisition() const override;
  
@@ -66,11 +66,241 @@ Forwarded: not-needed
      bool bLastContextWasSupported;
      vcl::EnumContext::Context eLastContext;
      Link<NotebookBar*,void> m_aIconClickHdl;
+--- a/sfx2/inc/commandpopup/CommandPopup.hxx
++++ b/sfx2/inc/commandpopup/CommandPopup.hxx
+@@ -100,7 +100,8 @@ private:
+     void dispatchCommandAndClose(OUString const& rCommand);
+ 
+ public:
+-    CommandListBox(weld::Window* pParent, css::uno::Reference<css::frame::XFrame> const& xFrame);
++    CommandListBox(weld::Window* pParent, css::uno::Reference<css::frame::XFrame> const& xFrame,
++                   const tools::Rectangle& rAnchor = tools::Rectangle());
+     void connect_closed(const Link<weld::Popover&, void>& rLink)
+     {
+         mxPopover->connect_closed(rLink);
+@@ -113,7 +114,8 @@ private:
+     std::unique_ptr<CommandListBox> mpListBox;
+ 
+ public:
+-    void showPopup(weld::Window* pParent, css::uno::Reference<css::frame::XFrame> const& xFrame);
++    void showPopup(weld::Window* pParent, css::uno::Reference<css::frame::XFrame> const& xFrame,
++                   const tools::Rectangle& rAnchor = tools::Rectangle());
+     DECL_LINK(PopupModeEnd, weld::Popover&, void);
+ };
+ 
+--- a/sfx2/inc/notebookbar/NotebookbarTabControl.hxx
++++ b/sfx2/inc/notebookbar/NotebookbarTabControl.hxx
+@@ -16,6 +16,7 @@
+ 
+ namespace com::sun::star::uno { class XComponentContext; }
+ class ChangedUIEventListener;
++class CommandPopupHandler;
+ 
+ class NotebookbarTabControl final : public NotebookbarTabControlBase
+ {
+@@ -42,6 +43,11 @@ private:
+     void ArrowStops( sal_uInt16 nCode );
+ 
+     DECL_LINK(OpenNotebookbarPopupMenu, NotebookBar*, void);
++    DECL_LINK(OpenWildOSFileMenu, vcl::Window&, void);
++    DECL_LINK(OpenWildOSSearch, vcl::Window&, void);
++
++    std::unique_ptr<CommandPopupHandler> m_pCommandPopup;
++    css::uno::Reference<css::frame::XFrame> GetWildOSFrame() const;
+ 
+     rtl::Reference<ChangedUIEventListener> m_pListener;
+     css::uno::Reference<css::frame::XFrame> m_xFrame;
+--- a/sfx2/source/commandpopup/CommandPopup.cxx
++++ b/sfx2/source/commandpopup/CommandPopup.cxx
+@@ -186,7 +186,8 @@ OUString MenuContentHandler::toLower(OUString const& rString)
+     return m_xCharacterClassification->toLower(rString, 0, rString.getLength(), rLocale);
+ }
+ 
+-CommandListBox::CommandListBox(weld::Window* pParent, uno::Reference<frame::XFrame> const& xFrame)
++CommandListBox::CommandListBox(weld::Window* pParent, uno::Reference<frame::XFrame> const& xFrame,
++                               const tools::Rectangle& rAnchor)
+     : mxBuilder(Application::CreateBuilder(pParent, u"sfx/ui/commandpopup.ui"_ustr))
+     , mxPopover(mxBuilder->weld_popover(u"CommandPopup"_ustr))
+     , mpEntry(mxBuilder->weld_entry(u"command_entry"_ustr))
+@@ -204,8 +205,11 @@ CommandListBox::CommandListBox(weld::Window* pParent, uno::Reference<frame::XFra
+     tools::Long nWidth = std::max(tools::Long(400), aFrameSize.Width() / 3);
+     mpCommandTreeView->set_size_request(nWidth, 400);
+ 
+-    // Set the location of the pop-over window
++    // Set the location of the pop-over window. From a search field it opens
++    // over the field, its entry in the field's place.
+     tools::Rectangle aRect(Point(aFrameSize.Width() / 2, 0), Size(0, 0));
++    if (!rAnchor.IsEmpty())
++        aRect = tools::Rectangle(rAnchor.TopLeft(), Size(rAnchor.GetWidth(), 0));
+     mxPopover->popup_at_rect(pParent, aRect);
+     mpEntry->grab_focus();
+ }
+@@ -290,9 +294,10 @@ void CommandListBox::dispatchCommandAndClose(OUString const& rCommand)
+ }
+ 
+ void CommandPopupHandler::showPopup(weld::Window* pParent,
+-                                    css::uno::Reference<css::frame::XFrame> const& xFrame)
++                                    css::uno::Reference<css::frame::XFrame> const& xFrame,
++                                    const tools::Rectangle& rAnchor)
+ {
+-    auto pCommandListBox = std::make_unique<CommandListBox>(pParent, xFrame);
++    auto pCommandListBox = std::make_unique<CommandListBox>(pParent, xFrame, rAnchor);
+     pCommandListBox->connect_closed(LINK(this, CommandPopupHandler, PopupModeEnd));
+     mpListBox = std::move(pCommandListBox);
+ }
+--- a/sfx2/source/notebookbar/NotebookbarTabControl.cxx
++++ b/sfx2/source/notebookbar/NotebookbarTabControl.cxx
+@@ -39,6 +39,8 @@
+ #include <sidebar/SidebarToolBox.hxx>
+ #include <toolkit/awt/vclxmenu.hxx>
+ #include <cppuhelper/implbase.hxx>
++#include <commandpopup/CommandPopup.hxx>
++#include <vcl/weld/weldutils.hxx>
+ 
+ #define ICON_SIZE 25
+ constexpr OUString TOOLBAR_STR = u"private:resource/toolbar/notebookbarshortcuts"_ustr;
+@@ -155,12 +157,65 @@ NotebookbarTabControl::NotebookbarTabControl( Window* pParent )
+ , m_bInitialized( false )
+ , m_bInvalidate( true )
+ {
++    SetWildOSFileHdl(LINK(this, NotebookbarTabControl, OpenWildOSFileMenu));
++    SetWildOSSearchHdl(LINK(this, NotebookbarTabControl, OpenWildOSSearch));
+ }
+ 
+ NotebookbarTabControl::~NotebookbarTabControl()
+ {
+ }
+ 
++// The ribbon is built before its window's view frame is current, so the
++// frame is looked up when File or the search field is used: the window
++// they are in is the active one then.
++css::uno::Reference<css::frame::XFrame> NotebookbarTabControl::GetWildOSFrame() const
++{
++    if (SfxViewFrame* pViewFrm = SfxViewFrame::Current())
++        return pViewFrm->GetFrame().GetFrameInterface();
++    return m_xFrame;
++}
++
++IMPL_LINK(NotebookbarTabControl, OpenWildOSFileMenu, vcl::Window&, rButton, void)
++{
++    const Reference<XFrame> xFrame(GetWildOSFrame());
++    if (!xFrame.is())
++        return;
++
++    Sequence<Any> aArgs {
++        Any(comphelper::makePropertyValue(u"Value"_ustr, GetWildOSFileMenu())),
++        Any(comphelper::makePropertyValue(u"Frame"_ustr, xFrame)) };
++
++    const Reference<XComponentContext>& xContext = comphelper::getProcessComponentContext();
++    Reference<XPopupMenuController> xPopupController(
++        xContext->getServiceManager()->createInstanceWithArgumentsAndContext(
++        u"com.sun.star.comp.framework.ResourceMenuController"_ustr, aArgs, xContext), UNO_QUERY);
++    if (!xPopupController.is())
++        return;
++
++    rtl::Reference<VCLXPopupMenu> xPopupMenu = new VCLXPopupMenu();
++    xPopupController->setPopupMenu(xPopupMenu);
++    // Under the button, 4 px down, lined up with its left edge.
++    xPopupMenu->execute(rButton.GetComponentInterface(),
++                        css::awt::Rectangle(0, rButton.GetSizePixel().Height() + 4, 1, 1),
++                        css::awt::PopupMenuDirection::EXECUTE_DOWN);
++
++    Reference<css::lang::XComponent> xComponent(xPopupController, UNO_QUERY);
++    if (xComponent.is())
++        xComponent->dispose();
++}
++
++IMPL_LINK(NotebookbarTabControl, OpenWildOSSearch, vcl::Window&, rField, void)
++{
++    const Reference<XFrame> xFrame(GetWildOSFrame());
++    if (!xFrame.is())
++        return;
++    tools::Rectangle aRect(Point(0, 0), rField.GetSizePixel());
++    weld::Window* pParent = weld::GetPopupParent(rField, aRect);
++    if (!m_pCommandPopup)
++        m_pCommandPopup.reset(new CommandPopupHandler);
++    m_pCommandPopup->showPopup(pParent, xFrame, aRect);
++}
++
+ void NotebookbarTabControl::ArrowStops( sal_uInt16 nCode )
+ {
+     ToolBox* pToolBox( GetToolBox() );
+@@ -266,6 +321,13 @@ bool NotebookbarTabControl::EventNotify( NotifyEvent& rNEvt )
+ void NotebookbarTabControl::StateChanged(StateChangedType nStateChange)
+ {
+     SfxViewFrame* pViewFrm = SfxViewFrame::Current();
++    // Wild OS: File and the search field stand where the shortcuts and the
++    // menu button would.
++    if (IsWildOS())
++    {
++        NotebookbarTabControlBase::StateChanged(nStateChange);
++        return;
++    }
+     if (!m_bInitialized && pViewFrm)
+     {
+         VclPtr<ShortcutsToolBox> pShortcuts = VclPtr<ShortcutsToolBox>::Create( this );
+--- a/vcl/inc/toolbox.h
++++ b/vcl/inc/toolbox.h
+@@ -122,6 +122,9 @@ struct ImplToolBoxPrivateData
+ 
+     // called when dropdown items are clicked
+     Link<ToolBox *, void> maDropdownClickHdl;
++    // Wild OS: the .ui's wildos-no-arrows. Items lose their drop-down
++    // arrows and menus, and a click runs the command itself.
++    bool mbWildOSNoArrows = false;
+     Timer   maDropdownTimer { "vcl::ToolBox mpData->maDropdownTimer" }; // for opening dropdown items on "long click"
+ 
+     // large or small buttons ?
+--- a/vcl/source/control/PriorityMergedHBox.cxx
++++ b/vcl/source/control/PriorityMergedHBox.cxx
+@@ -57,6 +57,34 @@ void PriorityMergedHBox::Resize()
+     }
+ 
+     tools::Long nWidth = GetSizePixel().Width();
++
++    // When every child fits, the >> button is not needed, and neither is
++    // the room otherwise kept for it.
++    tools::Long nAllWidth = 0;
++    int nChildren = 0;
++    for (int i = 0; i < GetChildCount(); i++)
++    {
++        vcl::Window* pWindow = GetChild(i);
++        if (pWindow == m_pButton.get() || pWindow->GetParent() != this)
++            continue;
++        nAllWidth += getLayoutRequisition(*pWindow).Width() + pWindow->get_padding() * 2;
++        ++nChildren;
++    }
++    if (nChildren)
++        nAllWidth += (nChildren - 1) * get_spacing();
++    if (nAllWidth <= nWidth)
++    {
++        for (int i = 0; i < GetChildCount(); i++)
++        {
++            vcl::Window* pWindow = GetChild(i);
++            if (pWindow != m_pButton.get() && pWindow->GetParent() == this)
++                pWindow->Show();
++        }
++        m_pButton->Hide();
++        VclHBox::Resize();
++        return;
++    }
++
+     tools::Long nCurrentWidth = VclHBox::calculateRequisition().getWidth() + BUTTON_WIDTH;
+ 
+     // Hide lower priority controls
 --- a/vcl/source/control/tabctrl.cxx
 +++ b/vcl/source/control/tabctrl.cxx
-@@ -38,8 +38,14 @@
- #include <tools/json_writer.hxx>
+@@ -30,6 +30,7 @@
+ #include <vcl/tabctrl.hxx>
+ #include <vcl/tabpage.hxx>
+ #include <vcl/themecolors.hxx>
++#include <vcl/rendercontext/AntialiasingFlags.hxx>
+ #include <vcl/toolbox.hxx>
+ #include <vcl/toolkit/button.hxx>
+ #include <vcl/menu.hxx>
+@@ -39,8 +40,14 @@
  
+ #include <bitmaps.hlst>
  #include <svdata.hxx>
 +#include <IPrioritable.hxx>
  #include <window.h>
@@ -83,7 +313,7 @@ Forwarded: not-needed
  #include <deque>
  #include <unordered_map>
  #include <vector>
-@@ -576,6 +582,17 @@
+@@ -577,6 +584,17 @@ tools::Rectangle TabControl::ImplGetTabRect( sal_uInt16 nItemPos, tools::Long nW
          if (aRect.IsEmpty())
              return aRect;
  
@@ -101,7 +331,7 @@ Forwarded: not-needed
          // with show-tabs of true (the usual) the page rect is from under the
          // visible tab to the bottom of the TabControl, otherwise it extends
          // from the top of the TabControl
-@@ -2260,6 +2277,8 @@
+@@ -2237,6 +2255,8 @@ void NotebookbarTabControlBase::SetContext( vcl::EnumContext::Context eContext )
  
  void NotebookbarTabControlBase::dispose()
  {
@@ -110,7 +340,7 @@ Forwarded: not-needed
      m_pShortcuts.disposeAndClear();
      m_pOpenMenu.disposeAndClear();
      TabControl::dispose();
-@@ -2306,12 +2325,375 @@
+@@ -2283,12 +2303,375 @@ void NotebookbarTabControlBase::ImplActivateTabPage( bool bNext )
      SelectTabPage( TabControl::GetPageId( nCurPos ) );
  }
  
@@ -486,7 +716,7 @@ Forwarded: not-needed
      if (!m_pOpenMenu || m_pOpenMenu->isDisposed())
          return false;
  
-@@ -2390,7 +2772,88 @@
+@@ -2367,7 +2750,88 @@ bool NotebookbarTabControlBase::ImplPlaceTabs( tools::Long nWidth )
  
  Size NotebookbarTabControlBase::calculateRequisition() const
  {
@@ -576,58 +806,9 @@ Forwarded: not-needed
  }
  
  Control* NotebookbarTabControlBase::GetOpenMenu()
---- a/vcl/source/control/PriorityMergedHBox.cxx
-+++ b/vcl/source/control/PriorityMergedHBox.cxx
-@@ -57,6 +57,34 @@
-     }
- 
-     tools::Long nWidth = GetSizePixel().Width();
-+
-+    // When every child fits, the >> button is not needed, and neither is
-+    // the room otherwise kept for it.
-+    tools::Long nAllWidth = 0;
-+    int nChildren = 0;
-+    for (int i = 0; i < GetChildCount(); i++)
-+    {
-+        vcl::Window* pWindow = GetChild(i);
-+        if (pWindow == m_pButton.get() || pWindow->GetParent() != this)
-+            continue;
-+        nAllWidth += getLayoutRequisition(*pWindow).Width() + pWindow->get_padding() * 2;
-+        ++nChildren;
-+    }
-+    if (nChildren)
-+        nAllWidth += (nChildren - 1) * get_spacing();
-+    if (nAllWidth <= nWidth)
-+    {
-+        for (int i = 0; i < GetChildCount(); i++)
-+        {
-+            vcl::Window* pWindow = GetChild(i);
-+            if (pWindow != m_pButton.get() && pWindow->GetParent() == this)
-+                pWindow->Show();
-+        }
-+        m_pButton->Hide();
-+        VclHBox::Resize();
-+        return;
-+    }
-+
-     tools::Long nCurrentWidth = VclHBox::calculateRequisition().getWidth() + BUTTON_WIDTH;
- 
-     // Hide lower priority controls
---- a/vcl/inc/toolbox.h
-+++ b/vcl/inc/toolbox.h
-@@ -125,6 +125,9 @@
- 
-     // called when dropdown items are clicked
-     Link<ToolBox *, void> maDropdownClickHdl;
-+    // Wild OS: the .ui's wildos-no-arrows. Items lose their drop-down
-+    // arrows and menus, and a click runs the command itself.
-+    bool mbWildOSNoArrows = false;
-     Timer   maDropdownTimer { "vcl::ToolBox mpData->maDropdownTimer" }; // for opening dropdown items on "long click"
- 
-     // large or small buttons ?
 --- a/vcl/source/window/toolbox2.cxx
 +++ b/vcl/source/window/toolbox2.cxx
-@@ -877,6 +877,8 @@
+@@ -884,6 +884,8 @@ bool ToolBox::ImplHasExternalMenubutton() const
  void ToolBox::SetItemBits( ToolBoxItemId nItemId, ToolBoxItemBits nBits )
  {
      ImplToolItems::size_type nPos = GetItemPos( nItemId );
@@ -638,7 +819,7 @@ Forwarded: not-needed
      {
 --- a/vcl/source/window/window2.cxx
 +++ b/vcl/source/window/window2.cxx
-@@ -42,6 +42,8 @@
+@@ -43,6 +43,8 @@
  #include <salgdi.hxx>
  #include <salframe.hxx>
  #include <scrwnd.hxx>
@@ -647,7 +828,7 @@ Forwarded: not-needed
  
  #include <com/sun/star/accessibility/AccessibleRelation.hpp>
  #include <com/sun/star/accessibility/AccessibleRole.hpp>
-@@ -1601,6 +1603,11 @@
+@@ -1607,6 +1609,11 @@ bool Window::set_property(const OUString &rKey, const OUString &rValue)
      }
      else if (rKey == "height-request")
          set_height_request(rValue.toInt32());
@@ -659,176 +840,3 @@ Forwarded: not-needed
      else if (rKey == "width-request")
          set_width_request(rValue.toInt32());
      else if (rKey == "hexpand")
---- a/sfx2/inc/notebookbar/NotebookbarTabControl.hxx
-+++ b/sfx2/inc/notebookbar/NotebookbarTabControl.hxx
-@@ -16,6 +16,7 @@
- namespace com::sun::star::ui { class XUIConfigurationListener; }
- namespace com::sun::star::uno { class XComponentContext; }
- class ChangedUIEventListener;
-+class CommandPopupHandler;
- 
- class NotebookbarTabControl final : public NotebookbarTabControlBase
- {
-@@ -39,6 +40,11 @@
-     void ArrowStops( sal_uInt16 nCode );
- 
-     DECL_LINK(OpenNotebookbarPopupMenu, NotebookBar*, void);
-+    DECL_LINK(OpenWildOSFileMenu, vcl::Window&, void);
-+    DECL_LINK(OpenWildOSSearch, vcl::Window&, void);
-+
-+    std::unique_ptr<CommandPopupHandler> m_pCommandPopup;
-+    css::uno::Reference<css::frame::XFrame> GetWildOSFrame() const;
- 
-     rtl::Reference<ChangedUIEventListener> m_pListener;
-     css::uno::Reference<css::frame::XFrame> m_xFrame;
---- a/sfx2/source/notebookbar/NotebookbarTabControl.cxx
-+++ b/sfx2/source/notebookbar/NotebookbarTabControl.cxx
-@@ -37,6 +37,8 @@
- #include <sidebar/SidebarToolBox.hxx>
- #include <toolkit/awt/vclxmenu.hxx>
- #include <cppuhelper/implbase.hxx>
-+#include <commandpopup/CommandPopup.hxx>
-+#include <vcl/weldutils.hxx>
- 
- #define ICON_SIZE 25
- constexpr OUString TOOLBAR_STR = u"private:resource/toolbar/notebookbarshortcuts"_ustr;
-@@ -153,12 +155,65 @@
- , m_bInitialized( false )
- , m_bInvalidate( true )
- {
-+    SetWildOSFileHdl(LINK(this, NotebookbarTabControl, OpenWildOSFileMenu));
-+    SetWildOSSearchHdl(LINK(this, NotebookbarTabControl, OpenWildOSSearch));
- }
- 
- NotebookbarTabControl::~NotebookbarTabControl()
- {
- }
- 
-+// The ribbon is built before its window's view frame is current, so the
-+// frame is looked up when File or the search field is used: the window
-+// they are in is the active one then.
-+css::uno::Reference<css::frame::XFrame> NotebookbarTabControl::GetWildOSFrame() const
-+{
-+    if (SfxViewFrame* pViewFrm = SfxViewFrame::Current())
-+        return pViewFrm->GetFrame().GetFrameInterface();
-+    return m_xFrame;
-+}
-+
-+IMPL_LINK(NotebookbarTabControl, OpenWildOSFileMenu, vcl::Window&, rButton, void)
-+{
-+    const Reference<XFrame> xFrame(GetWildOSFrame());
-+    if (!xFrame.is())
-+        return;
-+
-+    Sequence<Any> aArgs {
-+        Any(comphelper::makePropertyValue(u"Value"_ustr, GetWildOSFileMenu())),
-+        Any(comphelper::makePropertyValue(u"Frame"_ustr, xFrame)) };
-+
-+    const Reference<XComponentContext>& xContext = comphelper::getProcessComponentContext();
-+    Reference<XPopupMenuController> xPopupController(
-+        xContext->getServiceManager()->createInstanceWithArgumentsAndContext(
-+        u"com.sun.star.comp.framework.ResourceMenuController"_ustr, aArgs, xContext), UNO_QUERY);
-+    if (!xPopupController.is())
-+        return;
-+
-+    rtl::Reference<VCLXPopupMenu> xPopupMenu = new VCLXPopupMenu();
-+    xPopupController->setPopupMenu(xPopupMenu);
-+    // Under the button, 4 px down, lined up with its left edge.
-+    xPopupMenu->execute(rButton.GetComponentInterface(),
-+                        css::awt::Rectangle(0, rButton.GetSizePixel().Height() + 4, 1, 1),
-+                        css::awt::PopupMenuDirection::EXECUTE_DOWN);
-+
-+    Reference<css::lang::XComponent> xComponent(xPopupController, UNO_QUERY);
-+    if (xComponent.is())
-+        xComponent->dispose();
-+}
-+
-+IMPL_LINK(NotebookbarTabControl, OpenWildOSSearch, vcl::Window&, rField, void)
-+{
-+    const Reference<XFrame> xFrame(GetWildOSFrame());
-+    if (!xFrame.is())
-+        return;
-+    tools::Rectangle aRect(Point(0, 0), rField.GetSizePixel());
-+    weld::Window* pParent = weld::GetPopupParent(rField, aRect);
-+    if (!m_pCommandPopup)
-+        m_pCommandPopup.reset(new CommandPopupHandler);
-+    m_pCommandPopup->showPopup(pParent, xFrame, aRect);
-+}
-+
- void NotebookbarTabControl::ArrowStops( sal_uInt16 nCode )
- {
-     ToolBox* pToolBox( GetToolBox() );
-@@ -240,6 +295,13 @@
- void NotebookbarTabControl::StateChanged(StateChangedType nStateChange)
- {
-     SfxViewFrame* pViewFrm = SfxViewFrame::Current();
-+    // Wild OS: File and the search field stand where the shortcuts and the
-+    // menu button would.
-+    if (IsWildOS())
-+    {
-+        NotebookbarTabControlBase::StateChanged(nStateChange);
-+        return;
-+    }
-     if (!m_bInitialized && pViewFrm)
-     {
-         VclPtr<ShortcutsToolBox> pShortcuts = VclPtr<ShortcutsToolBox>::Create( this );
---- a/sfx2/inc/commandpopup/CommandPopup.hxx
-+++ b/sfx2/inc/commandpopup/CommandPopup.hxx
-@@ -95,7 +95,8 @@
-     void dispatchCommandAndClose(OUString const& rCommand);
- 
- public:
--    CommandListBox(weld::Window* pParent, css::uno::Reference<css::frame::XFrame> const& xFrame);
-+    CommandListBox(weld::Window* pParent, css::uno::Reference<css::frame::XFrame> const& xFrame,
-+                   const tools::Rectangle& rAnchor = tools::Rectangle());
-     void connect_closed(const Link<weld::Popover&, void>& rLink)
-     {
-         mxPopover->connect_closed(rLink);
-@@ -108,7 +109,8 @@
-     std::unique_ptr<CommandListBox> mpListBox;
- 
- public:
--    void showPopup(weld::Window* pParent, css::uno::Reference<css::frame::XFrame> const& xFrame);
-+    void showPopup(weld::Window* pParent, css::uno::Reference<css::frame::XFrame> const& xFrame,
-+                   const tools::Rectangle& rAnchor = tools::Rectangle());
-     DECL_LINK(PopupModeEnd, weld::Popover&, void);
- };
- 
---- a/sfx2/source/commandpopup/CommandPopup.cxx
-+++ b/sfx2/source/commandpopup/CommandPopup.cxx
-@@ -187,7 +187,8 @@
-     return m_xCharacterClassification->toLower(rString, 0, rString.getLength(), rLocale);
- }
- 
--CommandListBox::CommandListBox(weld::Window* pParent, uno::Reference<frame::XFrame> const& xFrame)
-+CommandListBox::CommandListBox(weld::Window* pParent, uno::Reference<frame::XFrame> const& xFrame,
-+                               const tools::Rectangle& rAnchor)
-     : mxBuilder(Application::CreateBuilder(pParent, u"sfx/ui/commandpopup.ui"_ustr))
-     , mxPopover(mxBuilder->weld_popover(u"CommandPopup"_ustr))
-     , mpEntry(mxBuilder->weld_entry(u"command_entry"_ustr))
-@@ -205,8 +206,11 @@
-     tools::Long nWidth = std::max(tools::Long(400), aFrameSize.Width() / 3);
-     mpCommandTreeView->set_size_request(nWidth, 400);
- 
--    // Set the location of the pop-over window
-+    // Set the location of the pop-over window. From a search field it opens
-+    // over the field, its entry in the field's place.
-     tools::Rectangle aRect(Point(aFrameSize.Width() / 2, 0), Size(0, 0));
-+    if (!rAnchor.IsEmpty())
-+        aRect = tools::Rectangle(rAnchor.TopLeft(), Size(rAnchor.GetWidth(), 0));
-     mxPopover->popup_at_rect(pParent, aRect);
-     mpEntry->grab_focus();
- }
-@@ -286,9 +290,10 @@
- }
- 
- void CommandPopupHandler::showPopup(weld::Window* pParent,
--                                    css::uno::Reference<css::frame::XFrame> const& xFrame)
-+                                    css::uno::Reference<css::frame::XFrame> const& xFrame,
-+                                    const tools::Rectangle& rAnchor)
- {
--    auto pCommandListBox = std::make_unique<CommandListBox>(pParent, xFrame);
-+    auto pCommandListBox = std::make_unique<CommandListBox>(pParent, xFrame, rAnchor);
-     pCommandListBox->connect_closed(LINK(this, CommandPopupHandler, PopupModeEnd));
-     mpListBox = std::move(pCommandListBox);
- }

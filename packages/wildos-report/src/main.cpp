@@ -77,7 +77,6 @@ QObject *makeSplash(QQmlEngine *engine)
         {QStringLiteral("accentDeep"), QColor(QStringLiteral("#e5604f"))},
         {QStringLiteral("status"), QCoreApplication::translate("main", "Getting ready")},
         {QStringLiteral("noteStart"), QCoreApplication::translate("main", "Tell us what went wrong")},
-        {QStringLiteral("noteEnd"), QCoreApplication::translate("main", "Nothing is sent for you")},
         {QStringLiteral("showDelay"), 0},
         {QStringLiteral("minimumTime"), 700},
     };

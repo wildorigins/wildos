@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 sa otvorí s položkami %2 presne tak, ako ste ich nechali.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Zjednodušenie ovládania</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Prilepovacie klávesy sú vypnuté</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Ak ich chcete znova zapnúť, stlačte päťkrát Shift.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Možnosti zabezpečenia</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Zapnúť prilepovacie klávesy?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Prilepovacie klávesy umožňujú stláčať klávesy skratky, napríklad Shift, Ctrl, Alt a Super, po jednom. Päťnásobné stlačenie klávesu Shift ich zapne alebo vypne.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Nastavenia zjednodušenia ovládania klávesnice</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Nie</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Zapnúť</translation>
         </message>
     </context>
     <context>

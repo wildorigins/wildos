@@ -36,3 +36,4 @@ files/sounds/wildos usr/share/sounds/
 icons/apps/fluent-ui-system-icons.txt usr/share/wildos-branding/licences/
 files/cursor/white.theme usr/share/wildos/cursor/
 files/xdg-share/taskmanagerrulesrc usr/share/wildos/xdg/
+files/fastfetch/wildos.txt usr/share/wildos/fastfetch/

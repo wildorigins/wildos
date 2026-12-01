@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Các bản ghi âm bạn tạo sẽ xuất hiện ở đây.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Chỉ lưu trên PC này</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Bản ghi âm và bản chép lời</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Đang chuẩn bị</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Bản ghi âm và bản chép lời</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Ghi âm, đánh dấu và chép lời</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Chỉ lưu trên PC này</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Bản chép lời được tạo trên PC này</translation>
         </message>
     </context>
 </TS>

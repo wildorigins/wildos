@@ -12,6 +12,10 @@
 namespace
 {
 const QString helper = QStringLiteral("/usr/libexec/wildos/settings-graphics-driver");
+const QString buildFile = QStringLiteral("/var/lib/wildos/graphics-driver/build");
+// The same list as BRANCHES in settings-graphics-driver: each series' newest
+// release was built for Wild OS's kernel before it was offered.
+const QStringList seriesOffered{QStringLiteral("620"), QStringLiteral("615"), QStringLiteral("610"), QStringLiteral("595")};
 
 QByteArray readFile(const QString &path)
 {
@@ -66,6 +70,56 @@ bool Graphics::nvidiaInstalled() const
     return QFile::exists(QStringLiteral("/var/lib/dpkg/info/nvidia-driver.list"));
 }
 
+QString Graphics::nvidiaBuild() const
+{
+    if (!nvidiaInstalled()) {
+        return {};
+    }
+    // Installed before Settings kept a note: Debian's was the only one.
+    const QByteArray note = readFile(buildFile);
+    return note.startsWith("nvidia") ? QStringLiteral("nvidia") : QStringLiteral("debian");
+}
+
+QString Graphics::nvidiaSeries() const
+{
+    if (nvidiaBuild() != QLatin1String("nvidia")) {
+        return {};
+    }
+    return QString::fromUtf8(readFile(buildFile)).section(QLatin1Char(' '), 1, 1);
+}
+
+QString Graphics::nvidiaVersion() const
+{
+    if (!nvidiaInstalled()) {
+        return {};
+    }
+    QProcess dpkg;
+    dpkg.start(QStringLiteral("dpkg-query"), {QStringLiteral("-W"), QStringLiteral("-f=${Version}"), QStringLiteral("nvidia-driver")});
+    if (!dpkg.waitForFinished(3000)) {
+        return {};
+    }
+    // 620.70.10-1 or 550.163.01-6: the upstream part.
+    return QString::fromUtf8(dpkg.readAllStandardOutput()).section(QLatin1Char(':'), -1).section(QLatin1Char('-'), 0, 0);
+}
+
+// NVIDIA's open kernel module, which its own build uses, drives Turing (GTX
+// 16, RTX 20) and every card since; Turing's PCI device numbers start at
+// 0x1e00.
+bool Graphics::canUseNvidiaBuild() const
+{
+    if (m_device.isEmpty()) {
+        return false;
+    }
+    bool ok = false;
+    const uint device = QString::fromLatin1(readFile(m_device + QStringLiteral("/device"))).toUInt(&ok, 16);
+    return ok && device >= 0x1e00;
+}
+
+QStringList Graphics::nvidiaSeriesList() const
+{
+    return seriesOffered;
+}
+
 // The firmware's SecureBoot variable: four bytes of attributes, then 1 for on.
 bool Graphics::secureBoot() const
 {
@@ -79,9 +133,18 @@ bool Graphics::restartNeeded() const
     return nvidiaInstalled() ? running != QLatin1String("nvidia") : running == QLatin1String("nvidia");
 }
 
-void Graphics::useDriver(const QString &driver)
+void Graphics::useDriver(const QString &driver, const QString &series)
 {
-    if (m_process || (driver != QLatin1String("nvidia") && driver != QLatin1String("open"))) {
+    if (m_process) {
+        return;
+    }
+    QStringList arguments{helper, driver};
+    if (driver == QLatin1String("nvidia-own")) {
+        if (!seriesOffered.contains(series) || !canUseNvidiaBuild()) {
+            return;
+        }
+        arguments << series;
+    } else if (driver != QLatin1String("nvidia") && driver != QLatin1String("open")) {
         return;
     }
     m_error.clear();
@@ -103,6 +166,8 @@ void Graphics::useDriver(const QString &driver)
             m_error = tr("Nothing was changed because the password was not given.");
         } else if (code == 4) {
             m_error = tr("Debian's NVIDIA driver doesn't support this graphics card, so it keeps the open driver.");
+        } else if (code == 7) {
+            m_error = tr("NVIDIA's own build needs a GeForce GTX 16 or RTX 20 series card or newer, so the driver was not changed.");
         } else if (code == 5) {
             m_error = tr("NVIDIA's driver could not be installed whole on this PC, so the open driver was kept.");
         } else if (code != 0) {
@@ -113,7 +178,7 @@ void Graphics::useDriver(const QString &driver)
         m_step.clear();
         Q_EMIT changed();
     });
-    m_process->start(QStringLiteral("pkexec"), {helper, driver});
+    m_process->start(QStringLiteral("pkexec"), arguments);
     Q_EMIT changed();
 }
 

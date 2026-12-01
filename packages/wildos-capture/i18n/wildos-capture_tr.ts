@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>İşaretleyin, sonra kaydedin ya da paylaşın</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Ekran görüntüleri ve ekran kayıtları</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Hiçbir şey bu bilgisayardan çıkmaz</translation>
+            <source>Saves to Pictures</source>
+            <translation>Resimler'e kaydeder</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>İptal</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Taramalar bu bilgisayarda kalır.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

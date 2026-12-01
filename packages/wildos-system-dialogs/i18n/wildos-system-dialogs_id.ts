@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 terbuka dengan %2 persis seperti yang Anda tinggalkan.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Aksesibilitas</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Tombol lengket nonaktif</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Tekan Shift lima kali untuk mengaktifkannya lagi.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Opsi keamanan</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Aktifkan tombol lengket?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Tombol lengket memungkinkan Anda menekan tombol pintasan, seperti Shift, Ctrl, Alt, dan Super, satu per satu. Menekan Shift lima kali akan mengaktifkan atau menonaktifkannya.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Pengaturan aksesibilitas keyboard</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Tidak</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Aktifkan</translation>
         </message>
     </context>
     <context>

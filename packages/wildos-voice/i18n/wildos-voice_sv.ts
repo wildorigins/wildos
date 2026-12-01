@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Inspelningar du gör visas här.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Stannar på den här datorn</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Inspelningar och utskrifter</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Gör redo</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Inspelningar och utskrifter</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Spela in, markera och skriv ut</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Stannar på den här datorn</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Utskrifter gjorda på den här datorn</translation>
         </message>
     </context>
 </TS>

@@ -1372,9 +1372,5 @@
             <source>Screen, pump and fans</source>
             <translation>الشاشة والمضخة والمراوح</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>لا شيء يغادر هذا الكمبيوتر</translation>
-        </message>
     </context>
 </TS>

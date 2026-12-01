@@ -390,8 +390,8 @@
             <translation>Închidere</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>SEMNĂTURILE DVS.</translation>
+            <source>Your signatures</source>
+            <translation>Semnăturile dvs.</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Citiți, completați și semnați</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nimic nu părăsește acest PC</translation>
+            <source>The original stays as it is</source>
+            <translation>Originalul rămâne neschimbat</translation>
         </message>
     </context>
 </TS>

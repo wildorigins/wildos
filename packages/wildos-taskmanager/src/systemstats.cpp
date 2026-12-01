@@ -202,10 +202,34 @@ KSysGuard::Sensor *SystemStats::sensor(const QString &id)
 QVariant SystemStats::sensorValue(const QString &id) const
 {
     const KSysGuard::Sensor *s = m_sensors.value(id);
-    if (!s || s->status() != KSysGuard::Sensor::Status::Ready) {
+    if (s && s->status() == KSysGuard::Sensor::Status::Ready) {
+        return s->value();
+    }
+    // An NVIDIA card ksystemstats cannot read (no nvidia-smi) is read
+    // from its driver's library instead; an unknown figure stays empty.
+    if (!m_nvmlReading.valid || !id.startsWith(QLatin1String("gpu/gpu0/"))) {
         return {};
     }
-    return s->value();
+    const QStringView key = QStringView(id).mid(9);
+    const auto known = [](auto value) {
+        return value > 0 ? QVariant(value) : QVariant();
+    };
+    if (key == u"usage") {
+        return m_nvmlReading.usage;
+    } else if (key == u"usedVram") {
+        return known(m_nvmlReading.usedVram);
+    } else if (key == u"totalVram") {
+        return known(m_nvmlReading.totalVram);
+    } else if (key == u"temperature") {
+        return known(m_nvmlReading.temperature);
+    } else if (key == u"coreFrequency") {
+        return known(m_nvmlReading.clock);
+    } else if (key == u"power") {
+        return known(m_nvmlReading.power);
+    } else if (key == u"name" && !m_nvmlReading.name.isEmpty()) {
+        return m_nvmlReading.name;
+    }
+    return {};
 }
 
 void SystemStats::setInterval(int ms)
@@ -330,6 +354,9 @@ void SystemStats::readHardware()
         m_hasGpu = true;
         m_gpuCard = card;
         m_gpuDriver = QFileInfo(device + QStringLiteral("/driver")).symLinkTarget().section(QLatin1Char('/'), -1);
+        if (m_gpuDriver == QLatin1String("nvidia")) {
+            m_nvml = std::make_unique<Nvml>();
+        }
         const QString slot = QFileInfo(device).symLinkTarget().section(QLatin1Char('/'), -1);
         for (const QByteArray &line : readFile(QStringLiteral("/run/udev/data/+pci:") + slot).split('\n')) {
             if (line.startsWith("E:ID_MODEL_FROM_DATABASE=")) {
@@ -646,7 +673,17 @@ void SystemStats::sampleGpu(double seconds)
     // Per-process use from each DRM client's fdinfo: nanoseconds each
     // engine spent on it. Every other tick, as walking every fd costs more
     // than the rest of a sample.
-    if ((m_gpuTick++ % 2) == 0) {
+    if (m_nvml) {
+        m_nvmlReading = m_nvml->read();
+    }
+    // NVIDIA's driver gives the kernel no per-app figures; its library has
+    // them.
+    if (m_nvmlReading.valid) {
+        if ((m_gpuTick++ % 2) == 0) {
+            Processes::instance()->setGpuUsage(m_nvml->processes());
+        }
+        m_gpu = sensorValue(QStringLiteral("gpu/gpu0/usage")).toDouble();
+    } else if ((m_gpuTick++ % 2) == 0) {
         QHash<QString, QHash<QString, quint64>> clients;
         QHash<qint64, double> perPid;
         double busiest = 0;

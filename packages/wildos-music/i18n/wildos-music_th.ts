@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>เพลย์ลิสต์ใหม่</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>โฟลเดอร์เพลง</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>ไฟล์ของคุณ ไม่มีการสตรีม</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>เปิดโฟลเดอร์เพลงในไฟล์</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>กำลังเตรียมพร้อม</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>เพลงของคุณ ในพีซีเครื่องนี้</translation>
+            <source>Plays the music on this PC</source>
+            <translation>เล่นเพลงในพีซีเครื่องนี้</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

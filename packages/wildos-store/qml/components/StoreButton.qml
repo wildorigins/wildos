@@ -162,9 +162,8 @@ T.AbstractButton {
                 property: "scale"
                 from: 0.72
                 to: 1
-                duration: 420
-                easing.type: Easing.OutBack
-                easing.overshoot: 2.4
+                duration: 300
+                easing: UI.Style.easeOut
             }
 
             Rectangle {

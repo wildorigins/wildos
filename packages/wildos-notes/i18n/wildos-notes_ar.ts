@@ -542,12 +542,12 @@
             <translation>جارٍ التجهيز</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>ملاحظات وقوائم وأفكار</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>ملاحظات محفوظة كملفات على هذا الكمبيوتر</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>لا شيء يغادر هذا الكمبيوتر</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N لملاحظة سريعة</translation>
         </message>
     </context>
 </TS>

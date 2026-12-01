@@ -204,6 +204,27 @@ bool System::pinSignIn(const QString &userName) const
     return hours <= 0;
 }
 
+int System::pinLength(const QString &userName) const
+{
+    QString name = userName;
+    if (name.isEmpty()) {
+        const struct passwd *account = ::getpwuid(::getuid());
+        if (!account || !account->pw_name) {
+            return 0;
+        }
+        name = QString::fromLocal8Bit(account->pw_name);
+    }
+    if (name == QLatin1String(".") || name == QLatin1String("..") || name.contains(QLatin1Char('/'))) {
+        return 0;
+    }
+    QFile file(QStringLiteral("/var/lib/wildos/pin/") + name + QStringLiteral(".length"));
+    if (!file.open(QIODevice::ReadOnly)) {
+        return 0;
+    }
+    const int digits = file.read(8).trimmed().toInt();
+    return digits >= 4 && digits <= 12 ? digits : 0;
+}
+
 bool System::fingerprintAllowed(const QString &userName) const
 {
     int hours = 0;
@@ -310,4 +331,48 @@ bool System::addToDesktop(const QString &target) const
     // app is removed. The desktop opens it without asking because the file
     // it leads to sits in an applications folder, which KDE trusts.
     return QFile::link(source, path);
+}
+
+QString System::programFile(const QString &target) const
+{
+    QString program = programOf(target);
+    const QString desktopFile = desktopFileOf(target);
+    if (program.isEmpty() && !desktopFile.isEmpty()) {
+        const KDesktopFile entry(desktopFile);
+        QStringList words = QProcess::splitCommand(entry.desktopGroup().readEntry("Exec"));
+        // "env NAME=value program ...", as some launchers start their app.
+        if (!words.isEmpty() && QFileInfo(words.first()).fileName() == QLatin1String("env")) {
+            words.removeFirst();
+            while (!words.isEmpty() && (words.first().contains(QLatin1Char('=')) || words.first().startsWith(QLatin1Char('-')))) {
+                words.removeFirst();
+            }
+        }
+        if (words.isEmpty()) {
+            return {};
+        }
+        // Store apps run through Flatpak, and a shell line has no one file
+        // that is the app; showing flatpak or sh would mislead.
+        static const QStringList runners = {QStringLiteral("flatpak"), QStringLiteral("sh"), QStringLiteral("bash"), QStringLiteral("dash")};
+        if (runners.contains(QFileInfo(words.first()).fileName())) {
+            return {};
+        }
+        program = words.first().startsWith(QLatin1Char('/')) ? words.first() : QStandardPaths::findExecutable(words.first());
+    }
+    if (program.isEmpty()) {
+        return {};
+    }
+    // /usr/bin often holds only a link to where the app really lives.
+    const QString real = QFileInfo(program).canonicalFilePath();
+    return QFileInfo(real).isFile() ? real : QString();
+}
+
+bool System::showInFolder(const QString &path) const
+{
+    if (!QFileInfo::exists(path)) {
+        return false;
+    }
+    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.FileManager1"), QStringLiteral("/org/freedesktop/FileManager1"),
+                                                       QStringLiteral("org.freedesktop.FileManager1"), QStringLiteral("ShowItems"));
+    call << QStringList{QUrl::fromLocalFile(path).toString()} << QString();
+    return QDBusConnection::sessionBus().send(call);
 }

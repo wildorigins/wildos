@@ -113,10 +113,9 @@ RecoveryDialog {
 
         UI.Label {
             Layout.fillWidth: true
-            text: qsTr("WHAT TO ALLOW")
+            text: qsTr("What to allow")
             size: 12.5
             font.weight: UI.Style.weightBold
-            font.letterSpacing: 0.25
             color: UI.Style.inkSubtle
         }
 
@@ -188,10 +187,9 @@ RecoveryDialog {
 
     UI.Label {
         Layout.fillWidth: true
-        text: qsTr("WHO CAN CONNECT")
+        text: qsTr("Who can connect")
         size: 12.5
         font.weight: UI.Style.weightBold
-        font.letterSpacing: 0.25
         color: UI.Style.inkSubtle
     }
 
@@ -254,10 +252,9 @@ RecoveryDialog {
 
         UI.Label {
             Layout.fillWidth: true
-            text: qsTr("FOR HOW LONG")
+            text: qsTr("For how long")
             size: 12.5
             font.weight: UI.Style.weightBold
-            font.letterSpacing: 0.25
             color: UI.Style.inkSubtle
         }
 

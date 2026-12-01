@@ -1,10 +1,17 @@
 #include "notifier.h"
 
+#include <algorithm>
+
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
+#include <QDir>
+#include <QFile>
+#include <QSaveFile>
+#include <QSet>
 #include <QSettings>
+#include <QStandardPaths>
 
 #include "composer.h"
 #include "mailengine.h"
@@ -14,6 +21,61 @@ namespace
 {
 const QString service = QStringLiteral("org.freedesktop.Notifications");
 const QString path = QStringLiteral("/org/freedesktop/Notifications");
+// NotificationClosed's reason for a pop-up that timed out. It is still in
+// the notification list, where it can be clicked later.
+constexpr uint closedExpired = 1;
+
+// Which message each notification is about, shared by the window and the
+// background notifier: a notification the background sent is still clicked
+// after the window has opened and the background has quit.
+QString keysFile()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/wildos-mail-notifications");
+}
+}
+
+QHash<uint, QString> Notifier::readKeys()
+{
+    QHash<uint, QString> keys;
+    QFile file(keysFile());
+    if (file.open(QIODevice::ReadOnly)) {
+        while (!file.atEnd()) {
+            const QString line = QString::fromUtf8(file.readLine()).trimmed();
+            const qsizetype space = line.indexOf(QLatin1Char(' '));
+            bool ok = false;
+            const uint id = line.left(space).toUInt(&ok);
+            if (space > 0 && ok) {
+                keys.insert(id, line.mid(space + 1));
+            }
+        }
+    }
+    return keys;
+}
+
+void Notifier::writeKeys(const QHash<uint, QString> &keys)
+{
+    QSaveFile file(keysFile());
+    if (!file.open(QIODevice::WriteOnly)) {
+        return;
+    }
+    // Timed-out notifications stay listed until cleared, which tells no one;
+    // the newest 200 are plenty.
+    QList<uint> ids = keys.keys();
+    std::sort(ids.begin(), ids.end());
+    const QSet<uint> kept(ids.cend() - std::min<qsizetype>(ids.size(), 200), ids.cend());
+    for (auto it = keys.cbegin(); it != keys.cend(); ++it) {
+        if (!kept.contains(it.key())) {
+            continue;
+        }
+        file.write(QString::number(it.key()).toUtf8() + ' ' + it.value().toUtf8() + '\n');
+    }
+    file.commit();
+}
+
+QString Notifier::keyFor(uint id) const
+{
+    const QString key = m_keys.value(id);
+    return key.isEmpty() ? readKeys().value(id) : key;
 }
 
 Notifier::Notifier(QObject *parent)
@@ -32,6 +94,9 @@ Notifier::Notifier(QObject *parent)
     bus.connect(service, path, service, QStringLiteral("ActionInvoked"), this, SLOT(onAction(uint, QString)));
     bus.connect(service, path, service, QStringLiteral("NotificationReplied"), this, SLOT(onReplied(uint, QString)));
     bus.connect(service, path, service, QStringLiteral("NotificationClosed"), this, SLOT(onClosed(uint, uint)));
+    // Sent just before the action: lets the window come forward on Wayland,
+    // which otherwise refuses an app that does not have the focus.
+    bus.connect(service, path, service, QStringLiteral("ActivationToken"), this, SLOT(onToken(uint, QString)));
 }
 
 void Notifier::onNewMail(const QString &key, const QString &from, const QString &subject, const QString &preview)
@@ -60,6 +125,9 @@ void Notifier::onNewMail(const QString &key, const QString &from, const QString 
         QDBusPendingReply<uint> reply = *watcher;
         if (!reply.isError()) {
             m_keys.insert(reply.value(), key);
+            QHash<uint, QString> shared = readKeys();
+            shared.insert(reply.value(), key);
+            writeKeys(shared);
         }
         watcher->deleteLater();
     });
@@ -67,11 +135,17 @@ void Notifier::onNewMail(const QString &key, const QString &from, const QString 
 
 void Notifier::onAction(uint id, const QString &action)
 {
-    const QString key = m_keys.value(id);
+    const QString key = keyFor(id);
     if (key.isEmpty()) {
         return;
     }
+    const QString token = m_tokens.take(id);
     if (action == QLatin1String("default")) {
+        // Qt's Wayland window takes the token from here when it asks to be
+        // brought forward, and a window started for it inherits it.
+        if (!token.isEmpty()) {
+            qputenv("XDG_ACTIVATION_TOKEN", token.toUtf8());
+        }
         Q_EMIT openRequested(key);
     } else if (action == QLatin1String("read")) {
         MailEngine::instance()->setRead(key, true);
@@ -80,17 +154,32 @@ void Notifier::onAction(uint id, const QString &action)
     }
 }
 
+void Notifier::onToken(uint id, const QString &token)
+{
+    if (!keyFor(id).isEmpty()) {
+        m_tokens.insert(id, token);
+    }
+}
+
 void Notifier::onReplied(uint id, const QString &text)
 {
-    const QString key = m_keys.value(id);
+    const QString key = keyFor(id);
     if (!key.isEmpty() && !text.trimmed().isEmpty()) {
         quickReply(key, text);
     }
 }
 
-void Notifier::onClosed(uint id, uint)
+void Notifier::onClosed(uint id, uint reason)
 {
+    if (reason == closedExpired) {
+        return;
+    }
     m_keys.remove(id);
+    m_tokens.remove(id);
+    QHash<uint, QString> shared = readKeys();
+    if (shared.remove(id)) {
+        writeKeys(shared);
+    }
 }
 
 // A reply typed in the notification goes out as an ordinary reply, with the

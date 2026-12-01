@@ -137,10 +137,46 @@
         </message>
     </context>
     <context>
+        <name>AcBackLink</name>
+        <message>
+            <source>Back to Anti-cheat</source>
+            <translation>Bumalik sa Anti-cheat</translation>
+        </message>
+    </context>
+    <context>
+        <name>AcBlueScreen</name>
+        <message>
+            <source>A picture of the blue screen, with Enroll MOK chosen</source>
+            <translation>Larawan ng asul na screen, na napili ang Enroll MOK</translation>
+        </message>
+    </context>
+    <context>
+        <name>AcFirmwarePicture</name>
+        <message>
+            <source>A picture of a firmware settings screen</source>
+            <translation>Larawan ng screen ng mga setting ng firmware</translation>
+        </message>
+    </context>
+    <context>
+        <name>AcRow</name>
+        <message>
+            <source>Fix</source>
+            <translation>Ayusin</translation>
+        </message>
+        <message>
+            <source>Fix %1</source>
+            <translation>Ayusin ang %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AccentPicker</name>
         <message>
             <source>Accent colour</source>
             <translation>Accent color</translation>
+        </message>
+        <message>
+            <source>Your own accent colour</source>
+            <translation>Sarili mong accent color</translation>
         </message>
     </context>
     <context>
@@ -455,6 +491,14 @@
             <source>Not available while a typing method such as Vietnamese (Telex) is in your keyboards</source>
             <translation>Hindi available habang may paraan ng pag-type gaya ng Vietnamese (Telex) sa iyong mga keyboard</translation>
         </message>
+        <message>
+            <source>Keyboard shortcut for sticky keys</source>
+            <translation>Keyboard shortcut para sa sticky keys</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn sticky keys on or off</source>
+            <translation>Pindutin ang Shift nang limang beses para i-on o i-off ang sticky keys</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -655,14 +699,6 @@
             <translation>Walang binago</translation>
         </message>
         <message>
-            <source>%1 of %2 switched on</source>
-            <translation>%1 sa %2 ang naka-on</translation>
-        </message>
-        <message>
-            <source>Extra protection for people who want it. None of it is needed for everyday use.</source>
-            <translation>Dagdag na proteksyon para sa mga taong gusto nito. Hindi kailangan ang alinman dito sa pang-araw-araw na paggamit.</translation>
-        </message>
-        <message>
             <source>Reset to defaults</source>
             <translation>I-reset sa mga default</translation>
         </message>
@@ -685,14 +721,6 @@
         <message>
             <source>Notifications show that something arrived, never what it says.</source>
             <translation>Ipinapakita ng mga notification na may dumating, pero hindi kailanman kung ano ang sinasabi nito.</translation>
-        </message>
-        <message>
-            <source>Fingerprint needs your password sometimes</source>
-            <translation>Minsan kailangan ng fingerprint ang iyong password</translation>
-        </message>
-        <message>
-            <source>Always after a restart, and again after this long.</source>
-            <translation>Palagi pagkatapos ng restart, at muli pagkalipas ng ganito katagal.</translation>
         </message>
         <message>
             <source>How long the fingerprint works before the password is needed</source>
@@ -933,6 +961,890 @@
         <message>
             <source>Cancel</source>
             <translation>Kanselahin</translation>
+        </message>
+        <message>
+            <source>Fingerprint and PIN need your password sometimes</source>
+            <translation>Kailangan minsan ng fingerprint at PIN ang password mo</translation>
+        </message>
+        <message>
+            <source>The fingerprint needs the password after a restart and again after this long. The sign-in screen also asks for the password instead of the PIN; the lock screen still takes it.</source>
+            <translation>Kailangan ng fingerprint ang password pagkatapos mag-restart at muli pagkalipas ng ganitong tagal. Password din ang hinihingi ng sign-in screen sa halip na PIN; tinatanggap pa rin ito ng lock screen.</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation type="unfinished">Wala</translation>
+        </message>
+        <message>
+            <source>Weak</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Fair</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strong</source>
+            <translation type="unfinished">Malakas</translation>
+        </message>
+        <message>
+            <source>Very strong</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk isn't encrypted, so anyone who takes this PC can read everything on it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk opens by itself when the PC is switched on. Adding a PIN means it doesn't.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk is encrypted and opens with a password. While the PC is asleep, though, the key stays in memory, so only the lock screen stands in the way. A few minutes of set-up closes that gap.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot is off, so someone with this PC could change how it starts and catch your password the next time you type it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk opens with a password alone. A YubiKey or the TPM chip with a PIN limits guessing, so a short PIN is enough and a copied disk is no use.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A PC left asleep keeps its key in memory. Letting it go cold after a while means a lost PC soon needs your PIN again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a second YubiKey and keep it somewhere safe, in case you lose the first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC has everything Protect this PC can set up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How strong is this PC?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If someone else got hold of it while it was switched off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start guided set-up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Test going cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What each level means</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>AntiCheat</name>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Hinihintay ang iyong password</translation>
+        </message>
+        <message>
+            <source>Making a key for this PC</source>
+            <translation>Gumagawa ng key para sa PC na ito</translation>
+        </message>
+        <message>
+            <source>Signing the NVIDIA driver. This takes a few minutes.</source>
+            <translation>Sina-sign ang driver ng NVIDIA. Ilang minuto ito.</translation>
+        </message>
+        <message>
+            <source>Signing the drivers built on this PC</source>
+            <translation>Sina-sign ang mga driver na binuo sa PC na ito</translation>
+        </message>
+        <message>
+            <source>Updating the start-up files</source>
+            <translation>Ina-update ang mga start-up file</translation>
+        </message>
+        <message>
+            <source>Asking the firmware to trust the key</source>
+            <translation>Hinihiling sa firmware na pagkatiwalaan ang key</translation>
+        </message>
+        <message>
+            <source>Nothing was changed because the password was not given.</source>
+            <translation>Walang binago dahil hindi naibigay ang password.</translation>
+        </message>
+        <message>
+            <source>A driver did not build again with the new key. The ones that did are signed; try again, or see /var/log/wildos/anticheat.log.</source>
+            <translation>May driver na hindi nabuo ulit gamit ang bagong key. Naka-sign na ang mga nabuo; subukan ulit, o tingnan ang /var/log/wildos/anticheat.log.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Hindi nahiling sa firmware na pagkatiwalaan ang key. Subukan ulit pagkatapos mag-restart.</translation>
+        </message>
+        <message>
+            <source>The drivers could not be signed. See /var/log/wildos/anticheat.log.</source>
+            <translation>Hindi na-sign ang mga driver. Tingnan ang /var/log/wildos/anticheat.log.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AntiCheatPage</name>
+        <message>
+            <source>Turn on for anti-cheat</source>
+            <translation>I-on para sa anti-cheat</translation>
+        </message>
+        <message>
+            <source>Sign the graphics driver</source>
+            <translation>I-sign ang graphics driver</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC</source>
+            <translation>I-sign ang mga driver na binuo sa PC na ito</translation>
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation>Secure Boot</translation>
+        </message>
+        <message>
+            <source>IOMMU</source>
+            <translation>IOMMU</translation>
+        </message>
+        <message>
+            <source>TPM 2.0</source>
+            <translation>TPM 2.0</translation>
+        </message>
+        <message>
+            <source>Unsigned drivers</source>
+            <translation>Mga driver na hindi naka-sign</translation>
+        </message>
+        <message>
+            <source>The drivers were not signed</source>
+            <translation>Hindi na-sign ang mga driver</translation>
+        </message>
+        <message>
+            <source>The key was not queued</source>
+            <translation>Hindi naipila ang key</translation>
+        </message>
+        <message>
+            <source>The PC did not restart</source>
+            <translation>Hindi nag-restart ang PC</translation>
+        </message>
+        <message>
+            <source>Wild OS was installed in legacy BIOS mode, which has no Secure Boot. The PC itself supports it.</source>
+            <translation>Na-install ang Wild OS sa legacy BIOS mode, na walang Secure Boot. Sinusuportahan ito ng PC mismo.</translation>
+        </message>
+        <message>
+            <source>Only lets trusted software start the PC.</source>
+            <translation>Pinapayagan lang ang pinagkakatiwalaang software na mag-start ng PC.</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Sinusuri</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Naka-on</translation>
+        </message>
+        <message>
+            <source>Not with this install</source>
+            <translation>Hindi sa install na ito</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Naka-off</translation>
+        </message>
+        <message>
+            <source>No TPM 2.0 chip was found. A few desktop motherboards take one as an add-on module. Laptops do not.</source>
+            <translation>Walang nakitang TPM 2.0 chip. May ilang desktop motherboard na puwedeng lagyan nito bilang add-on module. Hindi puwede sa laptop.</translation>
+        </message>
+        <message>
+            <source>A security chip that proves how the PC started.</source>
+            <translation>Isang security chip na nagpapatunay kung paano nag-start ang PC.</translation>
+        </message>
+        <message>
+            <source>Not in this PC</source>
+            <translation>Wala sa PC na ito</translation>
+        </message>
+        <message>
+            <source>This processor was made before IOMMU existed. Only a newer processor has it.</source>
+            <translation>Ginawa ang processor na ito bago pa nagkaroon ng IOMMU. Mas bagong processor lang ang mayroon nito.</translation>
+        </message>
+        <message>
+            <source>Wild OS keeps it off on this PC, because this model does not wake from sleep with it on.</source>
+            <translation>Pinapanatili itong naka-off ng Wild OS sa PC na ito, dahil hindi nagigising mula sa sleep ang modelong ito kapag naka-on ito.</translation>
+        </message>
+        <message>
+            <source>Stops devices reading memory they should not. Called VT-d on Intel and AMD-Vi on AMD.</source>
+            <translation>Pinipigilan ang mga device na magbasa ng memory na hindi dapat. Tinatawag na VT-d sa Intel at AMD-Vi sa AMD.</translation>
+        </message>
+        <message>
+            <source>Kernel lockdown</source>
+            <translation>Kernel lockdown</translation>
+        </message>
+        <message>
+            <source>Stops the running system being changed. It turns on by itself with Secure Boot.</source>
+            <translation>Pinipigilang mabago ang tumatakbong system. Kusa itong nag-o-on kasama ng Secure Boot.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, but the start-up settings turn lockdown off.</source>
+            <translation>Naka-on ang Secure Boot, pero ina-off ng mga setting sa start-up ang lockdown.</translation>
+        </message>
+        <message>
+            <source>Turns on by itself once Secure Boot is on. Nothing to do here.</source>
+            <translation>Kusang nag-o-on kapag naka-on na ang Secure Boot. Walang kailangang gawin dito.</translation>
+        </message>
+        <message>
+            <source>Turns on by itself once Secure Boot is on.</source>
+            <translation>Kusang nag-o-on kapag naka-on na ang Secure Boot.</translation>
+        </message>
+        <message>
+            <source>Follows Secure Boot</source>
+            <translation>Sumusunod sa Secure Boot</translation>
+        </message>
+        <message>
+            <source>Signed drivers</source>
+            <translation>Mga naka-sign na driver</translation>
+        </message>
+        <message>
+            <source>Every driver has to be signed by someone the PC trusts.</source>
+            <translation>Kailangang naka-sign ang bawat driver ng isang pinagkakatiwalaan ng PC.</translation>
+        </message>
+        <message>
+            <source>Every driver on this PC is signed, including the NVIDIA driver.</source>
+            <translation>Naka-sign ang bawat driver sa PC na ito, kasama ang driver ng NVIDIA.</translation>
+        </message>
+        <message>
+            <source>Every driver on this PC is signed.</source>
+            <translation>Naka-sign ang bawat driver sa PC na ito.</translation>
+        </message>
+        <message>
+            <source>The NVIDIA driver on this PC is not signed yet. Do this one first.</source>
+            <translation>Hindi pa naka-sign ang driver ng NVIDIA sa PC na ito. Unahin ito.</translation>
+        </message>
+        <message>
+            <source>Drivers built on this PC are not signed yet. Do this one first.</source>
+            <translation>Hindi pa naka-sign ang mga driver na binuo sa PC na ito. Unahin ito.</translation>
+        </message>
+        <message>
+            <source>Some drivers added to this PC are not signed.</source>
+            <translation>May ilang driver na idinagdag sa PC na ito na hindi naka-sign.</translation>
+        </message>
+        <message>
+            <source>After the restart, approve the key on the blue screen with your code: %1</source>
+            <translation>Pagkatapos ng restart, aprubahan ang key sa asul na screen gamit ang iyong code: %1</translation>
+        </message>
+        <message>
+            <source>After the restart, approve the key on the blue screen with the code you chose.</source>
+            <translation>Pagkatapos ng restart, aprubahan ang key sa asul na screen gamit ang code na pinili mo.</translation>
+        </message>
+        <message>
+            <source>After restart</source>
+            <translation>Pagkatapos ng restart</translation>
+        </message>
+        <message>
+            <source>All signed</source>
+            <translation>Lahat naka-sign</translation>
+        </message>
+        <message>
+            <source>1 not signed</source>
+            <translation>1 ang hindi naka-sign</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n not signed</source>
+            <translation>
+                <numerusform>%n ang hindi naka-sign</numerusform>
+                <numerusform>%n ang hindi naka-sign</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 thing to fix before these games will start</source>
+            <translation>1 bagay na aayusin bago mag-start ang mga larong ito</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n things to fix before these games will start</source>
+            <translation>
+                <numerusform>%n bagay na aayusin bago mag-start ang mga larong ito</numerusform>
+                <numerusform>%n bagay na aayusin bago mag-start ang mga larong ito</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>One is the graphics driver. Two are switches in your PC's firmware.</source>
+            <translation>Ang isa ay ang graphics driver. Ang dalawa ay mga switch sa firmware ng iyong PC.</translation>
+        </message>
+        <message>
+            <source>One is a driver on this PC. Two are switches in your PC's firmware.</source>
+            <translation>Ang isa ay driver sa PC na ito. Ang dalawa ay mga switch sa firmware ng iyong PC.</translation>
+        </message>
+        <message>
+            <source>One is the graphics driver. Three are switches in your PC's firmware.</source>
+            <translation>Ang isa ay ang graphics driver. Ang tatlo ay mga switch sa firmware ng iyong PC.</translation>
+        </message>
+        <message>
+            <source>One is a driver on this PC. Three are switches in your PC's firmware.</source>
+            <translation>Ang isa ay driver sa PC na ito. Ang tatlo ay mga switch sa firmware ng iyong PC.</translation>
+        </message>
+        <message>
+            <source>One is the graphics driver. The other is a switch in your PC's firmware.</source>
+            <translation>Ang isa ay ang graphics driver. Ang isa pa ay switch sa firmware ng iyong PC.</translation>
+        </message>
+        <message>
+            <source>One is a driver on this PC. The other is a switch in your PC's firmware.</source>
+            <translation>Ang isa ay driver sa PC na ito. Ang isa pa ay switch sa firmware ng iyong PC.</translation>
+        </message>
+        <message>
+            <source>The graphics driver needs signing.</source>
+            <translation>Kailangang i-sign ang graphics driver.</translation>
+        </message>
+        <message>
+            <source>A driver on this PC is not signed.</source>
+            <translation>May driver sa PC na ito na hindi naka-sign.</translation>
+        </message>
+        <message>
+            <source>Both are switches in your PC's firmware, and one visit sorts them.</source>
+            <translation>Pareho silang switch sa firmware ng iyong PC, at maaayos ang dalawa sa isang pasok.</translation>
+        </message>
+        <message>
+            <source>All three are switches in your PC's firmware, and one visit sorts them.</source>
+            <translation>Lahat ng tatlo ay switch sa firmware ng iyong PC, at maaayos lahat sa isang pasok.</translation>
+        </message>
+        <message>
+            <source>It is a switch in your PC's firmware.</source>
+            <translation>Switch ito sa firmware ng iyong PC.</translation>
+        </message>
+        <message>
+            <source>Anti-cheat checks on this PC</source>
+            <translation>Mga anti-cheat check sa PC na ito</translation>
+        </message>
+        <message>
+            <source>Unsigned driver: %1</source>
+            <translation>Hindi naka-sign na driver: %1</translation>
+        </message>
+        <message>
+            <source>Processor: %1</source>
+            <translation>Processor: %1</translation>
+        </message>
+        <message>
+            <source>Kernel: %1</source>
+            <translation>Kernel: %1</translation>
+        </message>
+        <message>
+            <source>The graphics driver is signed.</source>
+            <translation>Naka-sign ang graphics driver.</translation>
+        </message>
+        <message>
+            <source>The drivers built on this PC are signed.</source>
+            <translation>Naka-sign ang mga driver na binuo sa PC na ito.</translation>
+        </message>
+        <message>
+            <source>Your key was approved and the NVIDIA driver now loads with Secure Boot.</source>
+            <translation>Naaprubahan ang iyong key at naglo-load na ang driver ng NVIDIA kasama ang Secure Boot.</translation>
+        </message>
+        <message>
+            <source>Your key was approved, so they load with Secure Boot.</source>
+            <translation>Naaprubahan ang iyong key, kaya naglo-load sila kasama ang Secure Boot.</translation>
+        </message>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Hindi naaprubahan ang key.</translation>
+        </message>
+        <message>
+            <source>The blue screen was skipped or timed out, so nothing has changed.</source>
+            <translation>Nalaktawan o nag-time out ang asul na screen, kaya walang nagbago.</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Subukan ulit</translation>
+        </message>
+        <message>
+            <source>Checking your PC</source>
+            <translation>Sinusuri ang iyong PC</translation>
+        </message>
+        <message>
+            <source>Your PC can run games with Easy Anti-Cheat</source>
+            <translation>Kaya ng iyong PC na magpatakbo ng mga larong may Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Restart to finish signing the graphics driver</source>
+            <translation>Mag-restart para tapusin ang pag-sign sa graphics driver</translation>
+        </message>
+        <message>
+            <source>Restart to finish signing the drivers built on this PC</source>
+            <translation>Mag-restart para tapusin ang pag-sign sa mga driver na binuo sa PC na ito</translation>
+        </message>
+        <message>
+            <source>This PC can't run games with Easy Anti-Cheat</source>
+            <translation>Hindi kaya ng PC na ito na magpatakbo ng mga larong may Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Wild OS would need installing again to run these games</source>
+            <translation>Kailangang i-install ulit ang Wild OS para patakbuhin ang mga larong ito</translation>
+        </message>
+        <message>
+            <source>Looking at how this PC starts up. This takes a few seconds.</source>
+            <translation>Tinitingnan kung paano nag-i-start ang PC na ito. Ilang segundo ito.</translation>
+        </message>
+        <message>
+            <source>All five checks pass. There is nothing else to do.</source>
+            <translation>Pasado ang lahat ng limang check. Wala nang kailangang gawin.</translation>
+        </message>
+        <message>
+            <source>A blue screen appears at start-up. Choose Enroll MOK and type your code. Then Wild OS starts as usual.</source>
+            <translation>May lalabas na asul na screen sa start-up. Piliin ang Enroll MOK at i-type ang iyong code. Pagkatapos, magsisimula ang Wild OS gaya ng dati.</translation>
+        </message>
+        <message>
+            <source>It is missing hardware these games need. Nothing in settings can change that.</source>
+            <translation>Kulang ito sa hardware na kailangan ng mga larong ito. Walang setting na makakapagbago nito.</translation>
+        </message>
+        <message>
+            <source>Your PC is up to it. Wild OS was installed the older way, called legacy BIOS, and that way has no Secure Boot.</source>
+            <translation>Kaya ito ng iyong PC. Na-install ang Wild OS sa lumang paraan, na tinatawag na legacy BIOS, at walang Secure Boot ang paraang iyon.</translation>
+        </message>
+        <message>
+            <source>Check again</source>
+            <translation>Suriin ulit</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Mamaya</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>I-restart ngayon</translation>
+        </message>
+        <message>
+            <source>What this PC is missing</source>
+            <translation>Ano ang kulang sa PC na ito</translation>
+        </message>
+        <message>
+            <source>The other checks</source>
+            <translation>Ang iba pang check</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>Nakopya</translation>
+        </message>
+        <message>
+            <source>Copy what was found</source>
+            <translation>Kopyahin ang nakita</translation>
+        </message>
+        <message>
+            <source>If you want to change it</source>
+            <translation>Kung gusto mo itong baguhin</translation>
+        </message>
+        <message>
+            <source>Back up your files. Backup can do this to another drive.</source>
+            <translation>I-back up ang iyong mga file. Magagawa ito ng Backup sa ibang drive.</translation>
+        </message>
+        <message>
+            <source>In your PC's firmware settings, set the boot mode to %1 and turn %2 or %3 off.</source>
+            <translation>Sa mga setting ng firmware ng iyong PC, itakda ang boot mode sa %1 at i-off ang %2 o %3.</translation>
+        </message>
+        <message>
+            <source>Install Wild OS again from the USB stick, then come back to this page.</source>
+            <translation>I-install ulit ang Wild OS mula sa USB stick, pagkatapos ay bumalik sa page na ito.</translation>
+        </message>
+        <message>
+            <source>Nothing else about Wild OS needs this. It is only for these games.</source>
+            <translation>Wala nang ibang bahagi ng Wild OS ang nangangailangan nito. Para lang ito sa mga larong ito.</translation>
+        </message>
+        <message>
+            <source>Open Backup</source>
+            <translation>Buksan ang Backup</translation>
+        </message>
+        <message>
+            <source>This is a rule of the anti-cheat, not of Wild OS. Everything else works as normal, and so do games that use other anti-cheat or none.</source>
+            <translation>Patakaran ito ng anti-cheat, hindi ng Wild OS. Gumagana gaya ng dati ang lahat ng iba pa, pati ang mga larong gumagamit ng ibang anti-cheat o walang anti-cheat.</translation>
+        </message>
+        <message>
+            <source>Secure Boot and IOMMU are next, once the driver is signed.</source>
+            <translation>Susunod ang Secure Boot at IOMMU, kapag naka-sign na ang driver.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is next, once the driver is signed.</source>
+            <translation>Susunod ang Secure Boot, kapag naka-sign na ang driver.</translation>
+        </message>
+        <message>
+            <source>IOMMU is next, once the driver is signed.</source>
+            <translation>Susunod ang IOMMU, kapag naka-sign na ang driver.</translation>
+        </message>
+        <message>
+            <source>Used by games with Easy Anti-Cheat for Linux, version 2. Turning these on changes nothing else about how your PC runs.</source>
+            <translation>Ginagamit ng mga larong may Easy Anti-Cheat para sa Linux, version 2. Walang ibang nagbabago sa takbo ng iyong PC kapag in-on ang mga ito.</translation>
+        </message>
+        <message>
+            <source>Pick a code, restart, and approve it on a blue screen.</source>
+            <translation>Pumili ng code, mag-restart, at aprubahan ito sa isang asul na screen.</translation>
+        </message>
+        <message>
+            <source>Turn on the switches in your PC's firmware</source>
+            <translation>I-on ang mga switch sa firmware ng iyong PC</translation>
+        </message>
+        <message>
+            <source>Turn on Secure Boot and IOMMU</source>
+            <translation>I-on ang Secure Boot at IOMMU</translation>
+        </message>
+        <message>
+            <source>Turn on Secure Boot</source>
+            <translation>I-on ang Secure Boot</translation>
+        </message>
+        <message>
+            <source>Turn on IOMMU</source>
+            <translation>I-on ang IOMMU</translation>
+        </message>
+        <message>
+            <source>One visit to your PC's firmware settings, with the steps to follow.</source>
+            <translation>Isang pasok sa mga setting ng firmware ng iyong PC, kasama ang mga hakbang na susundin.</translation>
+        </message>
+        <message>
+            <source>First restart</source>
+            <translation>Unang restart</translation>
+        </message>
+        <message>
+            <source>Second restart</source>
+            <translation>Ikalawang restart</translation>
+        </message>
+        <message>
+            <source>Check</source>
+            <translation>Suriin</translation>
+        </message>
+        <message>
+            <source>Wild OS looks again and tells you the games will start.</source>
+            <translation>Titingin ulit ang Wild OS at sasabihin sa iyo na magsisimula na ang mga laro.</translation>
+        </message>
+        <message>
+            <source>Wild OS does these in the order that keeps your screen working. There are two restarts, and it brings you back here after each.</source>
+            <translation>Ginagawa ito ng Wild OS sa pagkakasunod na nagpapanatiling gumagana ang iyong screen. Dalawang beses itong magre-restart, at ibabalik ka nito rito pagkatapos ng bawat isa.</translation>
+        </message>
+        <message>
+            <source>Wild OS does this in the order that keeps your screen working. There is one restart, and it brings you back here after it.</source>
+            <translation>Ginagawa ito ng Wild OS sa pagkakasunod na nagpapanatiling gumagana ang iyong screen. Isang beses itong magre-restart, at ibabalik ka nito rito pagkatapos.</translation>
+        </message>
+        <message>
+            <source>Windows on this PC uses BitLocker. It may ask for its recovery key once after step %1.</source>
+            <translation>Gumagamit ng BitLocker ang Windows sa PC na ito. Maaari nitong hingin ang recovery key nito nang isang beses pagkatapos ng hakbang %1.</translation>
+        </message>
+        <message>
+            <source>How to find it</source>
+            <translation>Paano ito hanapin</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Hindi ngayon</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Simulan</translation>
+        </message>
+        <message>
+            <source>Set up signing</source>
+            <translation>I-set up ang pag-sign</translation>
+        </message>
+        <message>
+            <source>Your code</source>
+            <translation>Ang iyong code</translation>
+        </message>
+        <message>
+            <source>The blue screen</source>
+            <translation>Ang asul na screen</translation>
+        </message>
+        <message>
+            <source>Secure Boot only loads drivers it trusts. Wild OS can sign the NVIDIA driver with a key made for this PC.</source>
+            <translation>Naglo-load lang ang Secure Boot ng mga driver na pinagkakatiwalaan nito. Kayang i-sign ng Wild OS ang driver ng NVIDIA gamit ang key na ginawa para sa PC na ito.</translation>
+        </message>
+        <message>
+            <source>Secure Boot only loads drivers it trusts. Wild OS can sign the drivers built on this PC with a key made for it.</source>
+            <translation>Naglo-load lang ang Secure Boot ng mga driver na pinagkakatiwalaan nito. Kayang i-sign ng Wild OS ang mga driver na binuo sa PC na ito gamit ang key na ginawa para dito.</translation>
+        </message>
+        <message>
+            <source>You approve that key once, on a blue screen that appears the next time the PC starts. The next two steps get you ready for it.</source>
+            <translation>Isang beses mo lang aaprubahan ang key na iyon, sa isang asul na screen na lalabas sa susunod na pag-start ng PC. Ihahanda ka ng susunod na dalawang hakbang para dito.</translation>
+        </message>
+        <message>
+            <source>Asks for your password</source>
+            <translation>Hihingin ang iyong password</translation>
+        </message>
+        <message>
+            <source>Or skip signing</source>
+            <translation>O laktawan ang pag-sign</translation>
+        </message>
+        <message>
+            <source>Use the open driver instead</source>
+            <translation>Gamitin na lang ang open driver</translation>
+        </message>
+        <message>
+            <source>It is already signed, so there is nothing to approve. Games run slower on it.</source>
+            <translation>Naka-sign na ito, kaya walang kailangang aprubahan. Mas mabagal ang mga laro rito.</translation>
+        </message>
+        <message>
+            <source>Graphics driver</source>
+            <translation>Graphics driver</translation>
+        </message>
+        <message>
+            <source>Your one-time code</source>
+            <translation>Ang iyong one-time code</translation>
+        </message>
+        <message>
+            <source>Eight digits</source>
+            <translation>Walong digit</translation>
+        </message>
+        <message>
+            <source>Your own code</source>
+            <translation>Sarili mong code</translation>
+        </message>
+        <message>
+            <source>Write it down or take a photo. You will type it on the blue screen, where nothing shows as you type.</source>
+            <translation>Isulat ito o kunan ng litrato. Ita-type mo ito sa asul na screen, kung saan walang lumalabas habang nagta-type ka.</translation>
+        </message>
+        <message>
+            <source>It works once. After the restart Wild OS forgets it.</source>
+            <translation>Isang beses lang ito gumagana. Pagkatapos ng restart, kakalimutan na ito ng Wild OS.</translation>
+        </message>
+        <message>
+            <source>Choose my own code</source>
+            <translation>Pumili ng sarili kong code</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Bumalik</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Susunod</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Ano ang gagawin sa asul na screen</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Kapag lumabas ang asul na screen, %1. Maghihintay ito ng 10 segundo, pagkatapos ay magpapatuloy nang wala ka.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>pindutin ang anumang key</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Piliin ang %1, pagkatapos ang %2, pagkatapos ang %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>I-type ang iyong code, %1, at pindutin ang Enter. Walang lumalabas habang nagta-type ka.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Piliin ang %1. Pagkatapos, magsisimula ang Wild OS gaya ng dati.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Gamitin ang mga arrow key at Enter. Hindi gumagana roon ang mouse. Kunan muna ng litrato ang page na ito.</translation>
+        </message>
+        <message>
+            <source>If you miss it, nothing breaks. Wild OS starts as normal and you can try again from here.</source>
+            <translation>Kung makaligtaan mo ito, walang masisira. Normal na magsisimula ang Wild OS at puwede kang sumubok ulit mula rito.</translation>
+        </message>
+        <message>
+            <source>Restart later</source>
+            <translation>Mag-restart mamaya</translation>
+        </message>
+        <message>
+            <source>This PC has a TPM 2.0 chip, but it is turned off in the firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.</source>
+            <translation>May TPM 2.0 chip ang PC na ito, pero naka-off ito sa firmware, ang screen ng mga setting na nauuna bago ang Wild OS. Kayang mag-restart ng Wild OS diretso roon.</translation>
+        </message>
+        <message>
+            <source>IOMMU is a switch in your PC's firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.</source>
+            <translation>Ang IOMMU ay isang switch sa firmware ng iyong PC, ang screen ng mga setting na nauuna bago ang Wild OS. Kayang mag-restart ng Wild OS diretso roon.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is a switch in your PC's firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.</source>
+            <translation>Ang Secure Boot ay isang switch sa firmware ng iyong PC, ang screen ng mga setting na nauuna bago ang Wild OS. Kayang mag-restart ng Wild OS diretso roon.</translation>
+        </message>
+        <message>
+            <source>What to look for</source>
+            <translation>Ano ang hahanapin</translation>
+        </message>
+        <message>
+            <source>Open the %1 or %2 tab.</source>
+            <translation>Buksan ang tab na %1 o %2.</translation>
+        </message>
+        <message>
+            <source>This PC has an Intel processor, so find %1. It may be under %2.</source>
+            <translation>May Intel processor ang PC na ito, kaya hanapin ang %1. Maaaring nasa ilalim ito ng %2.</translation>
+        </message>
+        <message>
+            <source>This PC has an AMD processor, so find %1 or %2.</source>
+            <translation>May AMD processor ang PC na ito, kaya hanapin ang %1 o %2.</translation>
+        </message>
+        <message>
+            <source>Set it to %1.</source>
+            <translation>Itakda ito sa %1.</translation>
+        </message>
+        <message>
+            <source>%1. On most PCs that is F10.</source>
+            <translation>%1. Sa karamihan ng PC, F10 iyon.</translation>
+        </message>
+        <message>
+            <source>This PC has an Intel processor, so find %1.</source>
+            <translation>May Intel processor ang PC na ito, kaya hanapin ang %1.</translation>
+        </message>
+        <message>
+            <source>Find %1 and set it to %2.</source>
+            <translation>Hanapin ang %1 at itakda ito sa %2.</translation>
+        </message>
+        <message>
+            <source>If it asks, choose %1.</source>
+            <translation>Kung magtanong ito, piliin ang %1.</translation>
+        </message>
+        <message>
+            <source>Every make of PC words this a little differently. Take a photo of these steps before you restart.</source>
+            <translation>Medyo iba-iba ang pagkakasulat nito sa bawat brand ng PC. Kunan ng litrato ang mga hakbang na ito bago ka mag-restart.</translation>
+        </message>
+        <message>
+            <source>On an AMD PC</source>
+            <translation>Sa AMD na PC</translation>
+        </message>
+        <message>
+            <source>On an Intel PC</source>
+            <translation>Sa Intel na PC</translation>
+        </message>
+        <message>
+            <source>Look for %1 or %2.</source>
+            <translation>Hanapin ang %1 o %2.</translation>
+        </message>
+        <message>
+            <source>Look for %1.</source>
+            <translation>Hanapin ang %1.</translation>
+        </message>
+        <message>
+            <source>Look for %1 or %2. It is sometimes on the same page as %3.</source>
+            <translation>Hanapin ang %1 o %2. Minsan nasa parehong page ito ng %3.</translation>
+        </message>
+        <message>
+            <source>Sign the graphics driver first.</source>
+            <translation>I-sign muna ang graphics driver.</translation>
+        </message>
+        <message>
+            <source>With Secure Boot on and the NVIDIA driver unsigned, the screen falls back to the basic driver.</source>
+            <translation>Kapag naka-on ang Secure Boot at hindi naka-sign ang driver ng NVIDIA, babalik ang screen sa basic na driver.</translation>
+        </message>
+        <message>
+            <source>Sign the driver</source>
+            <translation>I-sign ang driver</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC first.</source>
+            <translation>I-sign muna ang mga driver na binuo sa PC na ito.</translation>
+        </message>
+        <message>
+            <source>With Secure Boot on, drivers that are not signed do not load.</source>
+            <translation>Kapag naka-on ang Secure Boot, hindi naglo-load ang mga driver na hindi naka-sign.</translation>
+        </message>
+        <message>
+            <source>Sign the drivers</source>
+            <translation>I-sign ang mga driver</translation>
+        </message>
+        <message>
+            <source>This PC has no Secure Boot keys yet.</source>
+            <translation>Wala pang Secure Boot key ang PC na ito.</translation>
+        </message>
+        <message>
+            <source>Choose Restore factory keys before turning Secure Boot on, or it will not switch on.</source>
+            <translation>Piliin ang Restore factory keys bago i-on ang Secure Boot, kung hindi ay hindi ito mag-o-on.</translation>
+        </message>
+        <message>
+            <source>Windows on this PC uses BitLocker. After this change, Windows may ask for its recovery key once.</source>
+            <translation>Gumagamit ng BitLocker ang Windows sa PC na ito. Pagkatapos ng pagbabagong ito, maaaring hingin ng Windows ang recovery key nito nang isang beses.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is off too. You can turn both on in the same visit.</source>
+            <translation>Naka-off din ang Secure Boot. Puwede mong i-on ang dalawa sa iisang pasok.</translation>
+        </message>
+        <message>
+            <source>Show the Secure Boot steps</source>
+            <translation>Ipakita ang mga hakbang para sa Secure Boot</translation>
+        </message>
+        <message>
+            <source>Do not choose Clear.</source>
+            <translation>Huwag piliin ang Clear.</translation>
+        </message>
+        <message>
+            <source>Clearing the security chip can lock an encrypted disk. Only turn it on.</source>
+            <translation>Puwedeng ma-lock ang naka-encrypt na disk kapag ni-clear ang security chip. I-on lang ito.</translation>
+        </message>
+        <message>
+            <source>This PC can't restart straight into its firmware settings. As it starts, press the key it shows for setup, often F2, F10 or Delete.</source>
+            <translation>Hindi kayang mag-restart ng PC na ito diretso sa mga setting ng firmware nito. Habang nagsisimula ito, pindutin ang key na ipinapakita nito para sa setup, kadalasan F2, F10 o Delete.</translation>
+        </message>
+        <message>
+            <source>Show these steps again after the restart</source>
+            <translation>Ipakita ulit ang mga hakbang na ito pagkatapos ng restart</translation>
+        </message>
+        <message>
+            <source>Do it later</source>
+            <translation>Gawin mamaya</translation>
+        </message>
+        <message>
+            <source>Restart into firmware settings</source>
+            <translation>Mag-restart sa mga setting ng firmware</translation>
+        </message>
+        <message>
+            <source>These drivers are not signed, and they did not come with Wild OS. Games with Easy Anti-Cheat will not start while any of them is loaded.</source>
+            <translation>Hindi naka-sign ang mga driver na ito, at hindi sila kasama ng Wild OS. Hindi magsisimula ang mga larong may Easy Anti-Cheat habang naka-load ang alinman sa kanila.</translation>
+        </message>
+        <message>
+            <source>A virtual camera, added by a screen recording app.</source>
+            <translation>Isang virtual camera, idinagdag ng app na pang-record ng screen.</translation>
+        </message>
+        <message>
+            <source>Runs virtual machines for VirtualBox.</source>
+            <translation>Nagpapatakbo ng mga virtual machine para sa VirtualBox.</translation>
+        </message>
+        <message>
+            <source>Runs virtual machines.</source>
+            <translation>Nagpapatakbo ng mga virtual machine.</translation>
+        </message>
+        <message>
+            <source>A driver for a Wi-Fi adapter.</source>
+            <translation>Driver para sa isang Wi-Fi adapter.</translation>
+        </message>
+        <message>
+            <source>A driver added to this PC.</source>
+            <translation>Driver na idinagdag sa PC na ito.</translation>
+        </message>
+        <message>
+            <source>Loaded</source>
+            <translation>Naka-load</translation>
+        </message>
+        <message>
+            <source>How to remove</source>
+            <translation>Paano alisin</translation>
+        </message>
+        <message>
+            <source>Wild OS can't sign these for you. Remove the ones you do not need, or ask whoever makes them for a signed version.</source>
+            <translation>Hindi kayang i-sign ng Wild OS ang mga ito para sa iyo. Alisin ang mga hindi mo kailangan, o humingi ng naka-sign na bersyon sa gumawa nito.</translation>
+        </message>
+        <message>
+            <source>Every driver loaded now is signed.</source>
+            <translation>Naka-sign ang bawat driver na naka-load ngayon.</translation>
+        </message>
+        <message>
+            <source>Removing %1</source>
+            <translation>Inaalis ang %1</translation>
+        </message>
+        <message>
+            <source>%1 came with the package %2. Uninstall the app that added it, in Installed apps, and it goes too.</source>
+            <translation>Kasama ang %1 sa package na %2. I-uninstall ang app na nagdagdag nito, sa Mga naka-install na app, at mawawala rin ito.</translation>
+        </message>
+        <message>
+            <source>%1 was not installed from a package, so it has to be removed the way it was added.</source>
+            <translation>Hindi na-install ang %1 mula sa isang package, kaya kailangan itong alisin sa paraang idinagdag ito.</translation>
+        </message>
+        <message>
+            <source>Open Installed apps</source>
+            <translation>Buksan ang Mga naka-install na app</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Isara</translation>
         </message>
     </context>
     <context>
@@ -1828,6 +2740,32 @@
         </message>
     </context>
     <context>
+        <name>CategoryPage</name>
+        <message>
+            <source>Ready</source>
+            <translation>Handa</translation>
+        </message>
+        <message>
+            <source>Not available on this PC</source>
+            <translation>Hindi available sa PC na ito</translation>
+        </message>
+        <message>
+            <source>Restart to finish</source>
+            <translation>Mag-restart para tapusin</translation>
+        </message>
+        <message>
+            <source>1 thing to fix</source>
+            <translation>1 bagay na aayusin</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n things to fix</source>
+            <translation>
+                <numerusform>%n bagay na aayusin</numerusform>
+                <numerusform>%n bagay na aayusin</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
         <name>Clock</name>
         <message>
             <source>Nothing was changed. An administrator password is needed for this.</source>
@@ -1847,6 +2785,57 @@
         </message>
     </context>
     <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Gamitin ang kulay na ito</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Pumili ng kulay</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Kanselahin</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Shade</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Hue</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Hex code</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Pula</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Berde</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Asul</translation>
+        </message>
+    </context>
+    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -1859,6 +2848,14 @@
         <message>
             <source>Your own colour</source>
             <translation>Sarili mong kulay</translation>
+        </message>
+        <message>
+            <source>Folder colour</source>
+            <translation>Kulay ng folder</translation>
+        </message>
+        <message>
+            <source>For folders in Files and on the desktop.</source>
+            <translation>Para sa mga folder sa Files at sa desktop.</translation>
         </message>
     </context>
     <context>
@@ -1882,6 +2879,13 @@
         <message>
             <source>The setting could not be changed.</source>
             <translation>Hindi mabago ang setting.</translation>
+        </message>
+    </context>
+    <context>
+        <name>CustomColourSwatch</name>
+        <message>
+            <source>Your own colour</source>
+            <translation>Sarili mong kulay</translation>
         </message>
     </context>
     <context>
@@ -3106,6 +4110,77 @@
         </message>
     </context>
     <context>
+        <name>EdgeWidgetsPage</name>
+        <message>
+            <source>Show widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Clock, weather, your calendar and live readings in stacks along the edges of the screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">Naka-on</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">Naka-off</translation>
+        </message>
+        <message>
+            <source>Choose widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Drag widgets onto any edge, move them between edges or take them away. You can also right-click the desktop and choose Edit widgets.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Edit widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Look and place</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Style</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cards sit on a backing plate like the rest of Wild OS; bare widgets sit straight on the wallpaper</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cards</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bare</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows and widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows can go over the widgets, or stop at them so the widgets always show</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows cover them</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows stop at them</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Readings come from this PC and Wild OS's own apps. Only Weather goes online, to fetch the forecast for the place you type.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
         <name>FileSearch</name>
         <message>
             <source>Your home folder</source>
@@ -3491,8 +4566,8 @@
             <translation>Walang sumubok kumonekta ngayon.</translation>
         </message>
         <message>
-            <source>Kept on this PC for 7 days, then deleted. Nothing is sent anywhere.</source>
-            <translation>Itinatago sa PC na ito sa loob ng 7 araw, pagkatapos ay dine-delete. Walang ipinapadala kahit saan.</translation>
+            <source>Kept for 7 days, then deleted.</source>
+            <translation>Itinatago sa loob ng 7 araw, pagkatapos ay dine-delete.</translation>
         </message>
         <message>
             <source>Clear the list</source>
@@ -3518,8 +4593,8 @@
             <translation>Makakakonekta ang ibang device sa anumang naghihintay sa PC na ito sa port na ibibigay mo. Payagan lang ang port na ginagamit ng app na pinagkakatiwalaan mo.</translation>
         </message>
         <message>
-            <source>WHAT TO ALLOW</source>
-            <translation>ANG PAPAYAGAN</translation>
+            <source>What to allow</source>
+            <translation>Ang papayagan</translation>
         </message>
         <message>
             <source>An app</source>
@@ -3558,8 +4633,8 @@
             <translation>TCP at UDP.</translation>
         </message>
         <message>
-            <source>WHO CAN CONNECT</source>
-            <translation>SINO ANG MAKAKAKONEKTA</translation>
+            <source>Who can connect</source>
+            <translation>Sino ang makakakonekta</translation>
         </message>
         <message>
             <source>Devices on this network</source>
@@ -3592,10 +4667,6 @@
         <message>
             <source>Only works if your router is set up to pass it on.</source>
             <translation>Gumagana lang kung naka-set up ang iyong router para ipasa ito.</translation>
-        </message>
-        <message>
-            <source>FOR HOW LONG</source>
-            <translation>GAANO KATAGAL</translation>
         </message>
         <message>
             <source>For how long</source>
@@ -3879,6 +4950,57 @@
         <message>
             <source>See what was blocked</source>
             <translation>Tingnan ang na-block</translation>
+        </message>
+    </context>
+    <context>
+        <name>FolderColourPicker</name>
+        <message>
+            <source>Yellow</source>
+            <translation>Dilaw</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Kahel</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Pula</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Rosas</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Lila</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Asul</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Teal</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Berde</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Abo</translation>
+        </message>
+        <message>
+            <source>Folder colour</source>
+            <translation>Kulay ng folder</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Sarili mong kulay</translation>
+        </message>
+        <message>
+            <source>Your own folder colour</source>
+            <translation>Sarili mong kulay ng folder</translation>
         </message>
     </context>
     <context>
@@ -4672,12 +5794,12 @@
             <translation>Babalik ang PC sa dati noong %1. Aabutin ito ng ilang minuto at magre-restart nang isang beses.</translation>
         </message>
         <message>
-            <source>GOES BACK</source>
-            <translation>BABALIK</translation>
+            <source>Goes back</source>
+            <translation>Babalik</translation>
         </message>
         <message>
-            <source>STAYS AS IT IS</source>
-            <translation>MANANATILI KUNG ANO ITO</translation>
+            <source>Stays as it is</source>
+            <translation>Mananatili kung ano ito</translation>
         </message>
         <message>
             <source>Your files, Mail, Calendar and Notes</source>
@@ -4738,6 +5860,10 @@
             <source>The driver could not be changed. Check the internet connection and try again.</source>
             <translation>Hindi mabago ang driver. Tingnan ang koneksyon sa internet at subukan ulit.</translation>
         </message>
+        <message>
+            <source>NVIDIA's own build needs a GeForce GTX 16 or RTX 20 series card or newer, so the driver was not changed.</source>
+            <translation>Kailangan ng sariling build ng NVIDIA ang GeForce GTX 16 o RTX 20 series na card o mas bago, kaya hindi binago ang driver.</translation>
+        </message>
     </context>
     <context>
         <name>GraphicsDriverPage</name>
@@ -4778,14 +5904,6 @@
             <translation>Kasama sa Wild OS at gumagana sa bawat NVIDIA card. Maayos para sa pang-araw-araw na gamit, mas mabagal sa mga laro at 3D.</translation>
         </message>
         <message>
-            <source>NVIDIA's driver</source>
-            <translation>Driver ng NVIDIA</translation>
-        </message>
-        <message>
-            <source>Much faster in games and 3D. Made by NVIDIA, closed source, installed from Debian. Supports GeForce GTX 900 series cards up to RTX 40 series; RTX 50 cards keep the open driver for now.</source>
-            <translation>Mas mabilis nang malaki sa mga laro at 3D. Gawa ng NVIDIA, closed source, ini-install mula sa Debian. Sinusuportahan ang mga GeForce GTX 900 series card hanggang RTX 40 series; pinapanatili muna ng mga RTX 50 card ang open driver.</translation>
-        </message>
-        <message>
             <source>Install NVIDIA's driver</source>
             <translation>I-install ang driver ng NVIDIA</translation>
         </message>
@@ -4824,6 +5942,54 @@
         <message>
             <source>Restart now</source>
             <translation>I-restart ngayon</translation>
+        </message>
+        <message>
+            <source>Using NVIDIA's driver %1, built by NVIDIA</source>
+            <translation>Ginagamit ang driver ng NVIDIA na %1, binuo ng NVIDIA</translation>
+        </message>
+        <message>
+            <source>Using NVIDIA's driver %1, built by Debian</source>
+            <translation>Ginagamit ang driver ng NVIDIA na %1, binuo ng Debian</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver, built by Debian</source>
+            <translation>Driver ng NVIDIA, binuo ng Debian</translation>
+        </message>
+        <message>
+            <source>Much faster in games and 3D. Made by NVIDIA, closed source, version 550 as Debian ships it. Supports GeForce GTX 900 series cards up to RTX 40 series; RTX 50 cards keep the open driver for now.</source>
+            <translation>Mas mabilis sa mga laro at 3D. Gawa ng NVIDIA, closed source, bersyon 550 gaya ng ibinibigay ng Debian. Sinusuportahan ang mga GeForce card mula GTX 900 series hanggang RTX 40 series; nananatili muna sa open driver ang mga RTX 50 card.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver, built by NVIDIA</source>
+            <translation>Driver ng NVIDIA, binuo ng NVIDIA</translation>
+        </message>
+        <message>
+            <source>NVIDIA's newest drivers, straight from NVIDIA, with HDR and variable refresh rate on the desktop. Choose the version below; updates within it come with Wild OS's.</source>
+            <translation>Ang pinakabagong mga driver ng NVIDIA, direkta mula sa NVIDIA, may HDR at variable refresh rate sa desktop. Piliin ang bersyon sa ibaba; dumarating ang mga update nito kasabay ng sa Wild OS.</translation>
+        </message>
+        <message>
+            <source>Needs a GeForce GTX 16 or RTX 20 series card or newer, so this card can't use it.</source>
+            <translation>Kailangan ng GeForce GTX 16 o RTX 20 series na card o mas bago, kaya hindi ito magagamit ng card na ito.</translation>
+        </message>
+        <message>
+            <source>Version</source>
+            <translation>Bersyon</translation>
+        </message>
+        <message>
+            <source>The newest is best for recent games and cards. An older one is there if a game or app misbehaves with it.</source>
+            <translation>Ang pinakabago ang pinakamainam para sa mga bagong laro at card. May mas luma kung may laro o app na hindi maayos dito.</translation>
+        </message>
+        <message>
+            <source>%1 (newest)</source>
+            <translation>%1 (pinakabago)</translation>
+        </message>
+        <message>
+            <source>Change to version %1</source>
+            <translation>Lumipat sa bersyon %1</translation>
+        </message>
+        <message>
+            <source>Install NVIDIA's driver, version %1</source>
+            <translation>I-install ang driver ng NVIDIA, bersyon %1</translation>
         </message>
     </context>
     <context>
@@ -4872,8 +6038,8 @@
             <translation>Ang puwede mong gawin</translation>
         </message>
         <message>
-            <source>TECHNICAL DETAIL</source>
-            <translation>TEKNIKAL NA DETALYE</translation>
+            <source>Technical detail</source>
+            <translation>Teknikal na detalye</translation>
         </message>
         <message>
             <source>Copied</source>
@@ -5059,8 +6225,8 @@
             <translation>Magpakita ng %1 pa</translation>
         </message>
         <message>
-            <source>Kept on this PC for 30 days, then deleted. Nothing is sent anywhere.</source>
-            <translation>Itinatago sa PC na ito sa loob ng 30 araw, pagkatapos ay dine-delete. Walang ipinapadala kahit saan.</translation>
+            <source>Kept for 30 days, then deleted.</source>
+            <translation>Itinatago sa loob ng 30 araw, pagkatapos ay dine-delete.</translation>
         </message>
         <message>
             <source>Save as a file</source>
@@ -9075,6 +10241,18 @@
             <source>%1 seconds</source>
             <translation>%1 segundo</translation>
         </message>
+        <message>
+            <source>Show notification banners</source>
+            <translation>Ipakita ang mga banner ng notification</translation>
+        </message>
+        <message>
+            <source>Top right</source>
+            <translation>Kanang itaas</translation>
+        </message>
+        <message>
+            <source>Bottom right</source>
+            <translation>Kanang ibaba</translation>
+        </message>
     </context>
     <context>
         <name>OldAppCompatibilityPage</name>
@@ -9918,6 +11096,109 @@
             <source>The languages the on-screen keyboard types in</source>
             <translation>Ang mga wika kung saan nagta-type ang on-screen keyboard</translation>
         </message>
+        <message>
+            <source>Top bar</source>
+            <translation>Top bar</translation>
+        </message>
+        <message>
+            <source>Shortcuts, what is playing and live readings along the top</source>
+            <translation>Mga shortcut, kung ano ang tumutugtog, at mga live na reading sa itaas</translation>
+        </message>
+        <message>
+            <source>Gaming</source>
+            <translation>Paglalaro</translation>
+        </message>
+        <message>
+            <source>Steam and games</source>
+            <translation>Steam at mga laro</translation>
+        </message>
+        <message>
+            <source>Phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Link your phone for notifications, texts, calls and files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Clock, weather and live readings along the edges of the screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam, Windows games, GameMode and the performance overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anti-cheat</source>
+            <translation>Anti-cheat</translation>
+        </message>
+        <message>
+            <source>Whether this PC can run games with Easy Anti-Cheat</source>
+            <translation>Kung kaya ng PC na ito na magpatakbo ng mga larong may Easy Anti-Cheat</translation>
+        </message>
+    </context>
+    <context>
+        <name>PairDialog</name>
+        <message>
+            <source>Pair with %1?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not paired</source>
+            <translation type="unfinished">Hindi naka-pair</translation>
+        </message>
+        <message>
+            <source>Pair a phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected with a cable</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waiting for your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Code %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check the same code is showing on your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Now choose Pair on your phone too</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug your phone into this computer with a cable, then on the phone open Settings &gt; Computer and choose Pair.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pairing stays between these two devices. Nothing goes through the internet, and you can unpair from either side.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Close</source>
+            <translation type="unfinished">Isara</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Kanselahin</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation type="unfinished">Subukan ulit</translation>
+        </message>
+        <message>
+            <source>Codes match, pair</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>PasswordCheck</name>
@@ -10132,16 +11413,200 @@
             <translation>Posisyon ng taskbar</translation>
         </message>
         <message>
-            <source>Along the bottom of the screen like Windows, or along the top</source>
-            <translation>Sa ibaba ng screen gaya ng Windows, o sa itaas</translation>
-        </message>
-        <message>
             <source>Bottom</source>
             <translation>Ibaba</translation>
         </message>
         <message>
             <source>Top</source>
             <translation>Itaas</translation>
+        </message>
+        <message>
+            <source>Along the bottom of the screen like Windows, along the top, or upright on the left or right</source>
+            <translation>Sa ibaba ng screen gaya ng Windows, sa itaas, o patayo sa kaliwa o kanan</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <comment>taskbar on the left edge of the screen</comment>
+            <translation>Kaliwa</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <comment>taskbar on the right edge of the screen</comment>
+            <translation>Kanan</translation>
+        </message>
+    </context>
+    <context>
+        <name>PhoneLink</name>
+        <message>
+            <source>Pairing was turned down on one of the screens.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The phone could not prove who it is, so it was not paired. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No phone answered in two minutes. Try again when your phone is ready.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The connection to the phone dropped before pairing finished. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pairing could not start: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The answer did not reach the phone link.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The phone could not be unpaired. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That setting could not be changed. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your phone is not connected, so it could not ring.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The files did not go. Check your phone is in reach with Files and photos on.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Some files did not go. Check your phone is in reach and send those again.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>PhonePage</name>
+        <message>
+            <source>That did not work</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Link your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>See your phone's notifications, texts and calls here, share the clipboard and files, and use it as a hotspot. It works with Wild OS Mobile, straight between the two, with no account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pair a phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected nearby</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not connected</source>
+            <translation type="unfinished">Hindi nakakonekta</translation>
+        </message>
+        <message>
+            <source>%1%</source>
+            <translation type="unfinished">%1%</translation>
+        </message>
+        <message>
+            <source>Wild OS Mobile</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ring phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Unpair</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Notifications</source>
+            <translation type="unfinished">Mga Notification</translation>
+        </message>
+        <message>
+            <source>Phone notifications show here, and you can reply from them</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Calls and texts</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Answer calls with this computer's speakers and mic, and send texts</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Shared clipboard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Copy on one, paste on the other. Passwords and codes stay put unless you tap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Files and photos</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New photos and downloads from your phone appear in Files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Instant hotspot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your phone shows in the network list. No password needed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">Naka-on</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">Naka-off</translation>
+        </message>
+        <message>
+            <source>Security</source>
+            <translation type="unfinished">Seguridad</translation>
+        </message>
+        <message>
+            <source>Approve with your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Admin prompts and sudo can ask for your fingerprint on the phone. Your password always works too.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send to %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Unpair %1?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This computer and the phone forget each other, on both sides. You can pair them again at any time.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Kanselahin</translation>
         </message>
     </context>
     <context>
@@ -10810,6 +12275,10 @@
             <source>Wild OS couldn't download it. Check you're online, then try again.</source>
             <translation>Hindi ito na-download ng Wild OS. Tiyaking online ka, pagkatapos ay subukan ulit.</translation>
         </message>
+        <message>
+            <source>Wild OS couldn't download its driver. Check you're online, then try again.</source>
+            <translation>Hindi ma-download ng Wild OS ang driver nito. Tiyaking online ka, saka subukang muli.</translation>
+        </message>
     </context>
     <context>
         <name>PrintersAdvancedPage</name>
@@ -10996,6 +12465,10 @@
         <message>
             <source>Get driver</source>
             <translation>Kunin ang driver</translation>
+        </message>
+        <message>
+            <source>Wild OS downloads this driver when you add the printer</source>
+            <translation>Dina-download ng Wild OS ang driver na ito kapag idinagdag mo ang printer</translation>
         </message>
     </context>
     <context>
@@ -11543,66 +13016,6 @@
             <source>Restart now</source>
             <translation>I-restart ngayon</translation>
         </message>
-        <message>
-            <source>Compatibility</source>
-            <translation>Compatibility</translation>
-        </message>
-        <message>
-            <source>Learn more</source>
-            <translation>Matuto pa</translation>
-        </message>
-        <message>
-            <source>Learn more about Steam and 32-bit apps</source>
-            <translation>Matuto pa tungkol sa Steam at mga 32-bit na app</translation>
-        </message>
-        <message>
-            <source>Steam and 32-bit apps</source>
-            <translation>Steam at mga 32-bit na app</translation>
-        </message>
-        <message>
-            <source>Off at Strict and Maximum protection, which keep the 32-bit part of the system out.</source>
-            <translation>Naka-off sa Strict at Maximum na proteksyon, na hindi isinasama ang 32-bit na bahagi ng system.</translation>
-        </message>
-        <message>
-            <source>Turning it on. This can take a minute or two…</source>
-            <translation>Ino-on ito. Maaaring tumagal ito nang isa o dalawang minuto…</translation>
-        </message>
-        <message>
-            <source>Turning it off. This can take a minute or two…</source>
-            <translation>Ino-off ito. Maaaring tumagal ito nang isa o dalawang minuto…</translation>
-        </message>
-        <message>
-            <source>On. Steam, older games and game controllers work, and your protection is a little lower while it is.</source>
-            <translation>Naka-on. Gumagana ang Steam, mga lumang laro at game controller, at bahagyang bumababa ang proteksyon mo habang naka-on ito.</translation>
-        </message>
-        <message>
-            <source>Off for security. Steam and many older games are 32-bit and need this on, and it also turns on Steam's game controller support. Turning it on lowers your protection a little and needs a restart.</source>
-            <translation>Naka-off para sa seguridad. 32-bit ang Steam at maraming lumang laro at kailangan nila ito, at ino-on din nito ang suporta sa game controller ng Steam. Bahagyang binababa ng pag-on nito ang proteksyon mo at kailangan ng pag-restart.</translation>
-        </message>
-        <message>
-            <source>Strict and Maximum protection keep this off</source>
-            <translation>Pinananatiling naka-off ito ng Strict at Maximum na proteksyon</translation>
-        </message>
-        <message>
-            <source>Show a performance overlay in games</source>
-            <translation>Magpakita ng performance overlay sa mga laro</translation>
-        </message>
-        <message>
-            <source>Turning it off…</source>
-            <translation>Ino-off…</translation>
-        </message>
-        <message>
-            <source>Downloading the overlay…</source>
-            <translation>Dina-download ang overlay…</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
-            <translation>Frame rate, frame time, at load at temperatura ng processor at graphics. I-install muna ang Steam mula sa Store.</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
-            <translation>Frame rate, frame time, at load at temperatura ng processor at graphics, sa mga laro ng Vulkan at Proton. Itinatago ito ng Kaliwang Shift+F12.</translation>
-        </message>
     </context>
     <context>
         <name>Processor</name>
@@ -11617,6 +13030,1975 @@
         <message>
             <source>The setting could not be changed.</source>
             <translation>Hindi mabago ang setting.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectApplyingPage</name>
+        <message>
+            <source>Finishing up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Putting it all in place</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You can keep working while this runs. Nothing is lost if the power goes off part way: each change only takes effect once it's been checked.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep cold and test</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Magpatuloy</translation>
+        </message>
+        <message>
+            <source>Secure Boot on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey linked to the disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Backup YubiKey linked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN sealed to Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New recovery key made and checked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery key checked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown and lockdown password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold after %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Skipped</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Setting up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waiting</source>
+            <translation type="unfinished">Naghihintay</translation>
+        </message>
+        <message>
+            <source>Didn't work</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Testing cold sleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Test next</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">Tapos na</translation>
+        </message>
+        <message>
+            <source>The PC will go cold once to check everything works: it wipes the key from memory and sleeps. Wake it, and it asks for %1. That's exactly what waking after the cut-off looks like from now on.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectCheckPage</name>
+        <message>
+            <source>Here is where this PC stands</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>We looked at the hardware and settings that decide how well your files are protected. Green is already done. Blue is something this set-up will take care of.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">Disk encryption</translation>
+        </message>
+        <message>
+            <source>Ready</source>
+            <translation type="unfinished">Handa</translation>
+        </message>
+        <message>
+            <source>On. %1 with a slow, memory-hard password key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On. %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">Naka-off</translation>
+        </message>
+        <message>
+            <source>Off. Anyone who takes this PC can read what's on it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Security chip (TPM 2.0)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Found, made by %1, ready to use</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Found, ready to use</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not ready</source>
+            <translation type="unfinished">Hindi pa handa</translation>
+        </message>
+        <message>
+            <source>Found, but it isn't ready to use. It may be switched off in the firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not found</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not found, so TPM plus PIN isn't offered</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation type="unfinished">Secure Boot</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">Naka-on</translation>
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switched off in this PC's firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation type="unfinished">Hindi available</translation>
+        </message>
+        <message>
+            <source>This PC started the old way (legacy BIOS), which has no Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Security key</source>
+            <translation type="unfinished">Security key</translation>
+        </message>
+        <message>
+            <source>%1 plugged in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 keys plugged in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug in later</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>None plugged in. A YubiKey 5 or any FIDO2 key works</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep</source>
+            <translation type="unfinished">Sleep</translation>
+        </message>
+        <message>
+            <source>Goes cold by hibernating to the encrypted disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold by wiping the key from memory</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Fingerprint reader</source>
+            <translation type="unfinished">Fingerprint reader</translation>
+        </message>
+        <message>
+            <source>Found. Never used to open the disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation type="unfinished">Graphics</translation>
+        </message>
+        <message>
+            <source>Check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>NVIDIA's own driver needs Wild OS's key in the firmware before Secure Boot goes on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>NVIDIA, with its own driver running</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>NVIDIA, on the open driver</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Heads up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up has changed since the chip last checked it, so the next start may ask for your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Checked in 1 second. Nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message numerus="yes">
+            <source>Checked in %n seconds. Nothing was changed.</source>
+            <translation type="unfinished">
+                <numerusform />
+                <numerusform />
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectDonePage</name>
+        <message>
+            <source>None</source>
+            <translation type="unfinished">Wala</translation>
+        </message>
+        <message>
+            <source>Weak</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Fair</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strong</source>
+            <translation type="unfinished">Malakas</translation>
+        </message>
+        <message>
+            <source>Very strong</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>All done</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC now has peak protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your protection is set up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC is now ready to travel</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC now has everyday protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Here's what that means in practice, including the one thing no setting can promise.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">Tapos na</translation>
+        </message>
+        <message>
+            <source>Print a summary</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Takes it while switched off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation type="unfinished">Nahinto</translation>
+        </message>
+        <message>
+            <source>Not stopped</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The disk isn't encrypted</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1, or %2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Takes it while asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped after %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key stays in memory while it sleeps</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Takes it while it's on and locked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped by Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lock screen only</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown, with Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key is in memory behind the lock screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Changes start-up files while you're away</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot and the security chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation type="unfinished">Secure Boot</translation>
+        </message>
+        <message>
+            <source>Secure Boot is off</source>
+            <translation type="unfinished">Naka-off ang Secure Boot</translation>
+        </message>
+        <message>
+            <source>Copies the disk to guess the password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Slowed down</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk password still opens it. Each guess is slow, so a long password holds</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forces you to use your fingerprint</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped after Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Only your memory opens it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forces you to give up a password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No software can. In the UK a court can order it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reads the memory chips of a sleeping PC in a lab</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Very hard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What's open stays in memory while asleep. Switching off clears it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strength: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If someone %1: %2. %3.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You can change any part of this in Settings &gt; Privacy and security &gt; Advanced protection.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If someone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Result</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Because of</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep the key off the laptop</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On your keys, not in the bag the laptop lives in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery key in two places</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Paper, away from the PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Practise Lockdown once</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ctrl+Alt+End, so it's second nature</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectEncryptionPage</name>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">Disk encryption</translation>
+        </message>
+        <message>
+            <source>The foundation everything else builds on. Your disk was encrypted when Wild OS was installed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The foundation everything else builds on. This PC's disk isn't encrypted.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Already on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not encrypted</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing to do here</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Status</source>
+            <translation type="unfinished">Status</translation>
+        </message>
+        <message>
+            <source>On, for Wild OS and everything you save</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cipher</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Password to key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1, slow and memory-hard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Swap and hibernate</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Swap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Inside the encrypted disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>In memory only, never written to disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A thief who takes the PC while it's switched off and reads the disk in another computer</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone pulling the drive out to copy your files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Selling or recycling the PC without wiping it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Every file is scrambled with a key that only your unlock method can open. Without it, the disk is random noise. There is no known shortcut for AES-256, including with quantum computers.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectHomePage</name>
+        <message>
+            <source>Just a home PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Just a home PC: are you sure?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That's a fair choice for a desktop that never leaves the house. Here's exactly what changes, so it's a decision and not a surprise.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep encryption on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">Tapos na</translation>
+        </message>
+        <message>
+            <source>Turn encryption off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You keep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lock screen, password and fingerprint sign-in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Panic key, firewall and everything else in Wild OS</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Starts straight to the desktop, no disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You give up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who takes the PC can read every file on it by plugging the drive into another computer</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Saved passwords in your browser and app sign-ins can be lifted the same way</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Selling or recycling the PC means wiping it properly first</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>I understand anyone with this PC in their hands could read my files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC's disk isn't encrypted,</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>so there's nothing to turn off. The lock screen, panic key and firewall stay as they are.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turning encryption off isn't available yet.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Until it is, the disk stays encrypted. Day to day that costs nothing but typing your password at start-up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turning encryption off has started.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It runs in the background, and you can keep using the PC while it does.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turning encryption off takes a while</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>and runs in the background. Turning it back on later means encrypting the disk in place, which this set-up can't do yet.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectInfoPanel</name>
+        <message>
+            <source>What this protects you from</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How it works</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectLockdownPage</name>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>One move that makes the PC need your memory again, for the moments when there's no time to switch off.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Works on the desktop and the lock screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown with Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How it goes cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep my apps open</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleeps with the key wiped. Back where you were once you unlock</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Hibernate</source>
+            <translation type="unfinished">Hibernate</translation>
+        </message>
+        <message>
+            <source>Saves everything to the encrypted disk and powers off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A long password that is the only way back after a lockdown. Your everyday PIN stays short.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Change</source>
+            <translation type="unfinished">Baguhin</translation>
+        </message>
+        <message>
+            <source>Set password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown password, at least 12 characters</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Kanselahin</translation>
+        </message>
+        <message>
+            <source>When you trigger it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Locks the screen and clears the clipboard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cuts Wi-Fi, network and Bluetooth</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turns off fingerprint and security keys</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Saves your apps to the encrypted disk and powers off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wipes the key from memory and sleeps</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waking needs your lockdown password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waking needs %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone grabbing the laptop while it's open in front of you</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Being made to unlock with your finger: after Lockdown, only your memory opens it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It takes the PC from warm, where the key is in memory, to cold in about two seconds.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectNeedsPage</name>
+        <message>
+            <source>Just a home PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A desktop that stays in the house, with nothing on it you would worry about.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing added at start-up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lock screen and panic key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Firewall and sign-in stay as they are</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Most people. Your files, photos and accounts stay private if the PC is stolen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">Disk encryption</translation>
+        </message>
+        <message>
+            <source>Lockdown with Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold after 3 hours asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On the move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Laptops that travel, work machines, anything with client or company data.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything in Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot and TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold after 1 hour asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Peak protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Journalists, people at real risk, or anyone who just wants the strongest set-up there is.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything in On the move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey plus PIN to start</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold after 15 minutes asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What does this PC need protecting from?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encryption only matters when someone else has your PC in their hands. How likely that is, and who they might be, decides how far to go. You can change this any time.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Rather pick each setting yourself?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose settings one by one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 changes nothing on this PC unless you ask it to turn disk encryption off. The lock screen, panic key and firewall stay as they are.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Working out what %1 needs on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything is already in place.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes, with no restart.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes and one restart.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 sets up %2 things. We check this PC first and only ask you for the parts a computer can't do for you, like plugging in a key or choosing a PIN.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPC</name>
+        <message>
+            <source>The administrator password wasn't given, so nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Protect this PC didn't answer, so nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPage</name>
+        <message>
+            <source>Step %1 of 10</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Magpatuloy</translation>
+        </message>
+        <message>
+            <source>Skip this step</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Back</source>
+            <translation type="unfinished">Bumalik</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectPinBoxes</name>
+        <message>
+            <source>Start-up PIN</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPlanPage</name>
+        <message>
+            <source>Your plan for %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything below is switched on for %1. Turn off anything you don't want, and we'll explain what that leaves open before you move on.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start</source>
+            <translation type="unfinished">Start</translation>
+        </message>
+        <message>
+            <source>Nothing left to set up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes, 1 restart. Save your work first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes, no restarts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep disk encryption on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">Disk encryption</translation>
+        </message>
+        <message>
+            <source>Turn on Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open the disk with a YubiKey plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Also tie the disk to this PC's chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open the disk with this PC's chip plus a PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold after %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Already done. Stops anyone reading a PC they took switched off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stops start-up files being swapped while you're away</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Needs the key and your memory together, not just one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN as your second way in, if the key is lost</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A short PIN, checked by the chip, and only on this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The way back in if everything else is lost. On paper, never sent anywhere</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>One gesture throws the key out of memory and blocks fingerprint</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A sleeping laptop stops being an easy target</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing to do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation type="unfinished">Hindi available</translation>
+        </message>
+        <message>
+            <source>No TPM chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Already done</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 restart, %1 min</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation type="unfinished">%1 min</translation>
+        </message>
+        <message>
+            <source>To turn encryption off, choose Just a home PC in Your needs.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encrypting a disk in place isn't available yet.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC has no TPM chip.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC started the old way (legacy BIOS), which has no Secure Boot.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Working out the plan for this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without Secure Boot, someone with this PC could change how it starts and catch your password the next time you type it. TPM plus PIN needs it too.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without a YubiKey, a copied disk can be guessed at for as long as someone likes, so your password has to be long.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without TPM plus PIN, there's no short PIN that only works on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without checking your recovery key, you won't know it still works until the day you need it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without Lockdown, a PC taken while it's on is only behind the lock screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without cold sleep, a sleeping laptop keeps its key in memory for as long as it sleeps.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPrint</name>
+        <message>
+            <source>Print</source>
+            <translation type="unfinished">I-print</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectRail</name>
+        <message>
+            <source>Protect this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You can stop at any point. Nothing changes until you confirm each step.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectRecoveryPage</name>
+        <message>
+            <source>Check you still have your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The way back in if everything else is lost. Wild OS made it when it was installed and showed it once. It isn't kept anywhere on this PC, so only your copy counts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>I've saved it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Magpatuloy</translation>
+        </message>
+        <message>
+            <source>Type your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Six groups of five letters and numbers, from your copy. Capitals and dashes are added for you.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>XXXXX-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That key opens the disk. Keep your copy where it is.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That key doesn't open the disk. Check each group against your copy, or make a new key below.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lost it, or has someone else seen it?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Make a new one. The old key stops working once the new one has opened the disk.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Make a new recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk password or current recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Needed to add the new key to the disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Make key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Kanselahin</translation>
+        </message>
+        <message>
+            <source>Your new recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Print</source>
+            <translation type="unfinished">I-print</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Hide QR</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show as QR</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check you have it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Losing your YubiKey and forgetting your PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A motherboard repair that wipes the security chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Being locked out after too many wrong PINs</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forgetting your PIN and your password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forgetting your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>30 characters, 150 random bits, too many combinations to guess, quantum computers included. It opens the disk on its own. It's made on this PC, shown once, and never sent anywhere.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who finds it can open your disk. Write it down and keep it away from the PC, ideally in two places. If you lose it and your key, nobody can get your files back, us included.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who finds it can open your disk. Write it down and keep it away from the PC, ideally in two places. If you lose it and forget your password, nobody can get your files back, us included.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>For: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectSecureBootPage</name>
+        <message>
+            <source>Boot Configuration &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Security &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Advanced &gt; Secure Boot Configuration</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Boot &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Boot &gt; Secure Boot (set a supervisor password first)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Settings &gt; Security &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turn on Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Makes sure only Wild OS's own start-up files can run, so nobody can quietly swap them while you're away.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Magpatuloy</translation>
+        </message>
+        <message>
+            <source>I've switched it on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot still reads as off. Restart into the firmware and switch it on, or skip this step.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done for you</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS start-up files are signed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">Tapos na</translation>
+        </message>
+        <message>
+            <source>Wild OS key added to this PC's firmware list</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch Secure Boot on in the firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your turn</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation type="unfinished">Hindi available</translation>
+        </message>
+        <message>
+            <source>One thing we can't do from here</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC can't use Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It started the old way (legacy BIOS), which has no Secure Boot. Skip this step; everything else still works.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC restarts straight away. Save anything open first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation type="unfinished">I-restart ngayon</translation>
+        </message>
+        <message>
+            <source>Restart into firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Kanselahin</translation>
+        </message>
+        <message>
+            <source>Where to find it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone changing the start-up files while the PC is out of your sight, so the next time you type your password, they get a copy of it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Malware that hides below Wild OS and loads before it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>When the PC starts, the firmware checks every start-up file carries a trusted signature before running it. A changed file has no valid signature, so it never runs. It also lets the security chip check start-up later in this set-up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Rare and targeted, but it's the one attack that beats a strong password. Without Secure Boot, the TPM step later is not offered.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>PC makers only let you switch Secure Boot on in the firmware screen. We'll restart straight into it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On this PC (%1) it's under %2.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On this PC it's under %1.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It's usually under Security or Boot, and called Secure Boot. Some PCs need a firmware password set before it can be changed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch it on, choose Save and Exit, then open Protect this PC again to carry on.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectSleepPage</name>
+        <message>
+            <source>15 minutes</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>15 min</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>30 minutes</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>30 min</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation type="unfinished">1 oras</translation>
+        </message>
+        <message>
+            <source>3 hours</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Never</source>
+            <translation type="unfinished">Hindi kailanman</translation>
+        </message>
+        <message>
+            <source>Sleep that turns cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Most laptops are taken asleep, not switched off. This makes a sleeping laptop just as hard to get into as one that's off.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>After sleeping for</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lid closed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Key in memory</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Key wiped, unlock needed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set up for you</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wake alarm set for the time you choose</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Critical battery shuts down instead of sleeping on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The most common case: a laptop taken from a bag, a car or a hotel room while asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reading the key out of memory from a sleeping PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep as normal, so a quick break costs nothing. Once the laptop has been asleep for the time you choose, it wakes for a moment, wipes the key from memory and goes back to sleep.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waking after the cut-off takes a few seconds longer and asks for %1. Your apps are still where you left them.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectTpmPage</name>
+        <message>
+            <source>Step 6 of 10, part 2 of 2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Step 6 of 10</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your second way in: TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open the disk with TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If your YubiKey is lost or at home, this PC's own security chip and a PIN still let you in, and only on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC's own security chip and a short PIN open the disk, and only on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Magpatuloy</translation>
+        </message>
+        <message>
+            <source>Change PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN needs Secure Boot on, so this PC can't use it yet. Turn on Secure Boot first, then come back to this step, or carry on without it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your start-up PIN is set and opened the disk when checked.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose a start-up PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>6 to 20 digits. It can be short because the chip, not the disk, checks it. Don't reuse your phone PIN.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Letters allowed too, if you'd rather</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wrong tries</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The chip makes you wait longer after each one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Opens only if</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot is on, with the same keys as today</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>After an update</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keeps working, nothing to redo</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Taking the drive out and guessing the PIN on another computer: the disk won't open anywhere but here</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Endless guessing on this PC: the chip counts wrong tries and locks out</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up files changed while you were away: the chip spots it and keeps the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The security chip on the motherboard holds a copy of the disk key. It hands it over only when the PIN is right and start-up matches what Secure Boot allows.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Never used without a PIN. A chip with no PIN opens the disk for whoever switches the PC on.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectUnlockField</name>
+        <message>
+            <source>Your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The password you type when this PC starts</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectUnlockPage</name>
+        <message>
+            <source>How should the disk open at start-up?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This is what someone would need to get past if they took your PC while it was switched off. Fingerprint is never used here: it can be taken from you.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Password</source>
+            <translation type="unfinished">Password</translation>
+        </message>
+        <message>
+            <source>Strong with 5 or 6 random words</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Works on any PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Only as strong as the password. A copied disk can be guessed at forever</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strong</source>
+            <translation type="unfinished">Malakas</translation>
+        </message>
+        <message>
+            <source>A short PIN is safe: the chip locks out after a few wrong tries</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Only opens on this PC, and only if start-up wasn't changed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Very strong</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Needs the key in your hand and the PIN in your head</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key locks itself after 8 wrong PINs</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not on this PC: no TPM chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not offered: the security chip with no PIN (Windows' default). It opens the disk for anyone who switches the PC on.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 uses all three, in this order.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The YubiKey is how you start the PC day to day. TPM plus PIN is your way in if the key is lost or left at home. Your password still works after both, as the long way in.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey first, then your password.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The YubiKey is how you start the PC day to day. Your password still works if the key is lost or left at home.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>PIN first, then your password.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up asks for your PIN, checked by this PC's chip. Your password still works if the chip won't open the disk.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Password only.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up keeps asking for your disk password, as it does now.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectWindow</name>
+        <message>
+            <source>Just a home PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On the move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Peak protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your needs</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your plan</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation type="unfinished">Secure Boot</translation>
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">Disk encryption</translation>
+        </message>
+        <message>
+            <source>Start-up unlock</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery</source>
+            <translation type="unfinished">Recovery</translation>
+        </message>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Protect this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>your YubiKey and PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>your start-up PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation type="unfinished">1 oras</translation>
+        </message>
+        <message>
+            <source>3 hours</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation type="unfinished">%1 minuto</translation>
+        </message>
+        <message>
+            <source>Unknown</source>
+            <translation type="unfinished">Hindi alam</translation>
+        </message>
+        <message>
+            <source>The administrator password wasn't given, so nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectYubiKeyPage</name>
+        <message>
+            <source>Step 6 of 10, part 1 of 2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Step 6 of 10</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a backup YubiKey</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set up your YubiKey</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Two parts together: a key you carry and a PIN only you know. Either one alone opens nothing.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Magpatuloy</translation>
+        </message>
+        <message>
+            <source>Link the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug in your backup key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug in your key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type the key's PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Touch the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a backup key (recommended)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 found</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 keys found. Leave only the one to link plugged in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Unplug the first key, then plug in the backup one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Any USB port. A YubiKey 5 or any FIDO2 key works</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Kept on the key itself, so it works on any PC. A new key with no PIN takes this one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key flashes. Touch it to link it to this disk, then once more to check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A second key kept somewhere safe, in case this one is lost</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check again</source>
+            <translation type="unfinished">Suriin ulit</translation>
+        </message>
+        <message>
+            <source>Key PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a backup key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Touch your key now</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waiting for the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A thief who has the PC and has watched you type your PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone who has stolen your key but doesn't know the PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Guessing on another computer: the key itself counts wrong PINs and locks after 8</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The disk key is sealed with a secret that never leaves the YubiKey. At start-up the PC asks the key to unseal it, and the key only answers after the right PIN and a touch from a real finger.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep the backup key and recovery key apart from the PC. If someone takes the laptop and its bag, the key in the bag goes with it.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -12234,8 +15616,8 @@
             <translation>Kailangan ng hindi bababa sa 4 GB na memory, dahil tumatakbo ang Wild OS mula sa memory habang binubura ang disk.</translation>
         </message>
         <message>
-            <source>REMOVED</source>
-            <translation>INALIS</translation>
+            <source>Removed</source>
+            <translation>Inalis</translation>
         </message>
         <message>
             <source>Apps you installed. A list goes on your Desktop so you can get them back.</source>
@@ -12254,8 +15636,8 @@
             <translation>Ang password ng disk at recovery key; pipili ka ng bago</translation>
         </message>
         <message>
-            <source>KEPT</source>
-            <translation>PINANANATILI</translation>
+            <source>Kept</source>
+            <translation>Pinananatili</translation>
         </message>
         <message>
             <source>Your home folder</source>
@@ -13350,6 +16732,10 @@
             <source>Password hint (optional)</source>
             <translation>Hint sa password (opsyonal)</translation>
         </message>
+        <message>
+            <source>Unlocks the lock screen. The sign-in screen asks for your password while Advanced protection's "Fingerprint and PIN need your password sometimes" is on.</source>
+            <translation>Ina-unlock ang lock screen. Password ang hinihingi ng sign-in screen habang naka-on ang "Kailangan minsan ng fingerprint at PIN ang password mo" sa Advanced protection.</translation>
+        </message>
     </context>
     <context>
         <name>SlowBounceKeysPage</name>
@@ -13815,6 +17201,132 @@
         </message>
     </context>
     <context>
+        <name>SteamGamesPage</name>
+        <message>
+            <source>Steam and 32-bit games</source>
+            <translation>Steam at mga 32-bit na laro</translation>
+        </message>
+        <message>
+            <source>GameMode</source>
+            <translation>GameMode</translation>
+        </message>
+        <message>
+            <source>Full processor speed while a game runs</source>
+            <translation>Buong bilis ng processor habang tumatakbo ang laro</translation>
+        </message>
+        <message>
+            <source>On. In Steam, right-click a game, choose Properties and add gamemoderun %command% to its launch options. A few games turn it on by themselves.</source>
+            <translation>Naka-on. Sa Steam, i-right-click ang laro, piliin ang Properties at idagdag ang gamemoderun %command% sa launch options nito. May ilang larong kusang nag-o-on nito.</translation>
+        </message>
+        <message>
+            <source>Comes with Steam and 32-bit apps. Turn that on above to use it.</source>
+            <translation>Kasama ng Steam at mga 32-bit na app. I-on iyon sa itaas para magamit ito.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Naka-on</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Naka-off</translation>
+        </message>
+        <message>
+            <source>Off. Games run at the processor's usual speed.</source>
+            <translation>Naka-off. Tumatakbo ang mga laro sa karaniwang bilis ng processor.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SteamGamingSection</name>
+        <message>
+            <source>Compatibility</source>
+            <translation>Compatibility</translation>
+        </message>
+        <message>
+            <source>Learn more</source>
+            <translation>Matuto pa</translation>
+        </message>
+        <message>
+            <source>Learn more about Steam and 32-bit apps</source>
+            <translation>Matuto pa tungkol sa Steam at mga 32-bit na app</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps</source>
+            <translation>Steam at mga 32-bit na app</translation>
+        </message>
+        <message>
+            <source>Off at Strict and Maximum protection, which keep the 32-bit part of the system out.</source>
+            <translation>Naka-off sa Strict at Maximum na proteksyon, na hindi isinasama ang 32-bit na bahagi ng system.</translation>
+        </message>
+        <message>
+            <source>Turning it on. This can take a minute or two…</source>
+            <translation>Ino-on ito. Maaaring tumagal ito nang isa o dalawang minuto…</translation>
+        </message>
+        <message>
+            <source>Turning it off. This can take a minute or two…</source>
+            <translation>Ino-off ito. Maaaring tumagal ito nang isa o dalawang minuto…</translation>
+        </message>
+        <message>
+            <source>Restart to finish turning it on.</source>
+            <translation>I-restart para matapos ang pag-on nito.</translation>
+        </message>
+        <message>
+            <source>Restart to finish turning it off.</source>
+            <translation>I-restart para matapos ang pag-off nito.</translation>
+        </message>
+        <message>
+            <source>On. Steam, older games and game controllers work, and your protection is a little lower while it is.</source>
+            <translation>Naka-on. Gumagana ang Steam, mga lumang laro at game controller, at bahagyang bumababa ang proteksyon mo habang naka-on ito.</translation>
+        </message>
+        <message>
+            <source>Off for security. Steam and many older games are 32-bit and need this on, and it also turns on Steam's game controller support. Turning it on lowers your protection a little and needs a restart.</source>
+            <translation>Naka-off para sa seguridad. 32-bit ang Steam at maraming lumang laro at kailangan nila ito, at ino-on din nito ang suporta sa game controller ng Steam. Bahagyang binababa ng pag-on nito ang proteksyon mo at kailangan ng pag-restart.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Naka-on</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Naka-off</translation>
+        </message>
+        <message>
+            <source>Strict and Maximum protection keep this off</source>
+            <translation>Pinananatiling naka-off ito ng Strict at Maximum na proteksyon</translation>
+        </message>
+        <message>
+            <source>Show a performance overlay in games</source>
+            <translation>Magpakita ng performance overlay sa mga laro</translation>
+        </message>
+        <message>
+            <source>Turning it off…</source>
+            <translation>Ino-off…</translation>
+        </message>
+        <message>
+            <source>Downloading the overlay…</source>
+            <translation>Dina-download ang overlay…</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
+            <translation>Frame rate, frame time, at load at temperatura ng processor at graphics. I-install muna ang Steam mula sa Store.</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
+            <translation>Frame rate, frame time, at load at temperatura ng processor at graphics, sa mga laro ng Vulkan at Proton. Itinatago ito ng Kaliwang Shift+F12.</translation>
+        </message>
+        <message>
+            <source>Restart to apply</source>
+            <translation>I-restart para ipatupad</translation>
+        </message>
+        <message>
+            <source>Open apps are asked to save first.</source>
+            <translation>Hihilingan munang mag-save ang mga nakabukas na app.</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>I-restart ngayon</translation>
+        </message>
+    </context>
+    <context>
         <name>StoragePage</name>
         <message>
             <source>%1 used of %2</source>
@@ -14097,6 +17609,110 @@
             <source>Move the pointer to the top of the screen to show it</source>
             <translation>Ilipat ang pointer sa itaas ng screen para ipakita ito</translation>
         </message>
+        <message>
+            <source>App grid</source>
+            <translation>Grid ng mga app</translation>
+        </message>
+        <message>
+            <source>Wild OS logo</source>
+            <translation>Logo ng Wild OS</translation>
+        </message>
+        <message>
+            <source>Start button</source>
+            <translation>Start button</translation>
+        </message>
+        <message>
+            <source>How tall the taskbar is. Icons, the tray and the clock scale with it.</source>
+            <translation>Kung gaano kataas ang taskbar. Sumasabay ang laki ng mga icon, ng tray at ng orasan.</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>Laki ng taskbar</translation>
+        </message>
+        <message>
+            <source>Small</source>
+            <translation>Maliit</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Standard</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>Malaki</translation>
+        </message>
+        <message>
+            <source>Resize by dragging its top edge</source>
+            <translation>Baguhin ang laki sa pag-drag ng itaas na gilid</translation>
+        </message>
+        <message>
+            <source>Drag the taskbar's edge up or down and it settles on the nearest size</source>
+            <translation>I-drag pataas o pababa ang gilid ng taskbar at lalapat ito sa pinakamalapit na laki</translation>
+        </message>
+        <message>
+            <source>Go smaller when it fills up</source>
+            <translation>Paliitin kapag napuno</translation>
+        </message>
+        <message>
+            <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
+            <translation>Kapag naubusan ng puwang ang mga bukas na app, bababa ng isang laki ang taskbar hanggang magkasya ulit ang mga ito</translation>
+        </message>
+        <message>
+            <source>%1 px</source>
+            <translation>%1 px</translation>
+        </message>
+        <message>
+            <source>Windows stop beside it</source>
+            <translation>Humihinto sa tabi nito ang mga window</translation>
+        </message>
+        <message>
+            <source>Move the pointer to the left edge of the screen to show it</source>
+            <translation>Ilipat ang pointer sa kaliwang gilid ng screen para ipakita ito</translation>
+        </message>
+        <message>
+            <source>Move the pointer to the right edge of the screen to show it</source>
+            <translation>Ilipat ang pointer sa kanang gilid ng screen para ipakita ito</translation>
+        </message>
+        <message>
+            <source>Size and position</source>
+            <translation>Laki at posisyon</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Posisyon</translation>
+        </message>
+        <message>
+            <source>On the left or right it shows icons only and windows get the full height of the screen</source>
+            <translation>Sa kaliwa o kanan, mga icon lang ang ipinapakita nito at nakukuha ng mga window ang buong taas ng screen</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Ibaba</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Itaas</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Kaliwa</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Kanan</translation>
+        </message>
+        <message>
+            <source>How wide the taskbar is. Icons, the tray and the clock scale with it.</source>
+            <translation>Kung gaano kalapad ang taskbar. Sumasabay ang laki ng mga icon, ng tray at ng orasan.</translation>
+        </message>
+        <message>
+            <source>Resize by dragging its inner edge</source>
+            <translation>Baguhin ang laki sa pag-drag ng panloob na gilid</translation>
+        </message>
+        <message>
+            <source>Drag the taskbar's edge left or right and it settles on the nearest size</source>
+            <translation>I-drag pakaliwa o pakanan ang gilid ng taskbar at lalapat ito sa pinakamalapit na laki</translation>
+        </message>
     </context>
     <context>
         <name>TextSizeBox</name>
@@ -14366,6 +17982,137 @@
         <message>
             <source>Add a layout and switch between them</source>
             <translation>Magdagdag ng layout at lumipat sa pagitan ng mga ito</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarPage</name>
+        <message>
+            <source>Display %1, %2</source>
+            <translation>Display %1, %2</translation>
+        </message>
+        <message>
+            <source>Display %1</source>
+            <translation>Display %1</translation>
+        </message>
+        <message>
+            <source>%1 (main display)</source>
+            <translation>%1 (pangunahing display)</translation>
+        </message>
+        <message>
+            <source>Show the top bar</source>
+            <translation>Ipakita ang top bar</translation>
+        </message>
+        <message>
+            <source>A second bar for shortcuts, what is playing and live readings. The taskbar stays as it is.</source>
+            <translation>Pangalawang bar para sa mga shortcut, kung ano ang tumutugtog, at mga live na reading. Hindi nagbabago ang taskbar.</translation>
+        </message>
+        <message>
+            <source>What is on it</source>
+            <translation>Ano ang nasa loob</translation>
+        </message>
+        <message>
+            <source>Add, remove and move things between the left, middle and right.</source>
+            <translation>Magdagdag, mag-alis, at maglipat ng mga item sa kaliwa, gitna, at kanan.</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>I-edit ang top bar</translation>
+        </message>
+        <message>
+            <source>Size and position</source>
+            <translation>Laki at posisyon</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Laki</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Standard</translation>
+        </message>
+        <message>
+            <source>Names beside icons</source>
+            <translation>Mga pangalan sa tabi ng mga icon</translation>
+        </message>
+        <message>
+            <source>Compact</source>
+            <translation>Compact</translation>
+        </message>
+        <message>
+            <source>Slimmer, icons and numbers only</source>
+            <translation>Mas manipis, mga icon at numero lang</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Kung saan ito nakalagay</translation>
+        </message>
+        <message>
+            <source>Pick a display, then where its bar goes. On the left or right it stands upright and shows icons only.</source>
+            <translation>Pumili ng display, tapos kung saan ilalagay ang bar nito. Sa kaliwa o kanan, patayo ito at mga icon lang ang ipinapakita.</translation>
+        </message>
+        <message>
+            <source>On the left or right it stands upright and shows icons only.</source>
+            <translation>Sa kaliwa o kanan, patayo ito at mga icon lang ang ipinapakita.</translation>
+        </message>
+        <message>
+            <source>Display</source>
+            <translation>Display</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Itaas</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Kaliwa</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Kanan</translation>
+        </message>
+        <message>
+            <source>Hide until the pointer touches the edge</source>
+            <translation>Itago hanggang sa mahawakan ng pointer ang gilid</translation>
+        </message>
+        <message>
+            <source>Windows can then use the full height of the screen.</source>
+            <translation>Magagamit na ng mga window ang buong taas ng screen.</translation>
+        </message>
+        <message>
+            <source>Other displays</source>
+            <translation>Iba pang display</translation>
+        </message>
+        <message>
+            <source>Each display can have its own bar, in its own place, with its own layout.</source>
+            <translation>Puwedeng magkaroon ng sariling bar ang bawat display, sa sariling lugar, na may sariling layout.</translation>
+        </message>
+        <message>
+            <source>Same as the main display</source>
+            <translation>Kapareho ng pangunahing display</translation>
+        </message>
+        <message>
+            <source>Each display with its own bar</source>
+            <translation>Bawat display ay may sariling bar</translation>
+        </message>
+        <message>
+            <source>Look</source>
+            <translation>Hitsura</translation>
+        </message>
+        <message>
+            <source>Glass</source>
+            <translation>Glass</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>Clear</translation>
+        </message>
+        <message>
+            <source>Glass is see-through and blurred. Clear lets the wallpaper through. Taskbar uses the taskbar's colour.</source>
+            <translation>Ang Glass ay malinaw at malabo ang likod. Hinahayaan ng Clear na makita ang wallpaper. Ginagamit ng Taskbar ang kulay ng taskbar.</translation>
+        </message>
+        <message>
+            <source>Taskbar</source>
+            <translation>Taskbar</translation>
         </message>
     </context>
     <context>
@@ -14714,6 +18461,10 @@
     </context>
     <context>
         <name>UpdatePage</name>
+        <message>
+            <source>%1, build %2.</source>
+            <translation>%1, build %2.</translation>
+        </message>
         <message>
             <source>Last checked %1.</source>
             <translation>Huling sinuri: %1.</translation>
@@ -15137,6 +18888,10 @@
         <message>
             <source>Close</source>
             <translation>Isara</translation>
+        </message>
+        <message>
+            <source>Check again</source>
+            <translation>Suriin ulit</translation>
         </message>
     </context>
     <context>
@@ -15591,6 +19346,159 @@
         <message>
             <source>Cancel</source>
             <translation>Kanselahin</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsGames</name>
+        <message>
+            <source>Windows drive</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Drive</source>
+            <translation type="unfinished">Drive</translation>
+        </message>
+        <message>
+            <source>%1 (%2 GB)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The setting could not be changed.</source>
+            <translation type="unfinished">Hindi mabago ang setting.</translation>
+        </message>
+        <message>
+            <source>Install Steam from the Store and open it once first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The download did not match what Wild OS expects, so it was not used. Try again later.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS Proton could not be downloaded. Check you're online and try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows left this drive hibernated, because Fast Startup is on. In Windows, open Control Panel, Power Options, "Choose what the power buttons do", untick "Turn on fast startup" and shut down. Then try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows did not shut down cleanly last time. Start Windows, shut it down normally, then try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing was changed because the password was not given.</source>
+            <translation type="unfinished">Walang binago dahil hindi ibinigay ang password.</translation>
+        </message>
+        <message>
+            <source>The drive could not be set up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The drive could not be changed.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>WindowsGamesSection</name>
+        <message>
+            <source>Windows games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS Proton</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Install Steam from the Store and open it once first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Setting it up…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Downloading… %1%</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed. Mods load, games start with a current Microsoft C++ runtime, and HDR works on an HDR screen, with nothing to type in Steam.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Runs Windows games the way they run on Windows: mods load, HDR works on an HDR screen, and known problems are fixed for you. A %1 MB download.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation type="unfinished">Na-install</translation>
+        </message>
+        <message>
+            <source>Install</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Use it for every Windows game</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam picks this up once you close it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam runs every Windows game with Wild OS Proton unless you choose another in a game's Properties.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">Naka-on</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">Naka-off</translation>
+        </message>
+        <message>
+            <source>Use Wild OS Proton for every Windows game</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>HDR in games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>While HDR is on in Display, games that support it can use it. Turn HDR on in the game's own settings too.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Games installed in Windows</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam plays the games on these drives without copying them, with their Windows settings and saves. Games you install or remove in Windows show up here the next time you sign in.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not used for games.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No Steam games installed on it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message numerus="yes">
+            <source>%n game(s) in Steam</source>
+            <translation type="unfinished">
+                <numerusform />
+                <numerusform />
+            </translation>
+        </message>
+        <message>
+            <source>Stop using</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Use for games</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

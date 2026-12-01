@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Οι εγγραφές που κάνετε εμφανίζονται εδώ.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Μένει σε αυτόν τον υπολογιστή</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Εγγραφές και απομαγνητοφωνήσεις</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Προετοιμασία</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Εγγραφές και απομαγνητοφωνήσεις</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Ηχογραφήστε, σημειώστε και απομαγνητοφωνήστε</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Μένει σε αυτόν τον υπολογιστή</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Απομαγνητοφωνήσεις που δημιουργούνται σε αυτόν τον υπολογιστή</translation>
         </message>
     </context>
 </TS>

@@ -1,0 +1,76 @@
+#!/bin/sh
+# Lets browsers installed from Flathub show their notifications under the
+# browser's own name and icon, and be listed in Settings > System >
+# Notifications > Notifications from apps.
+#
+# Chromium-based browsers name themselves after their Debian package
+# ("vivaldi-stable") whatever Flatpak tells them, so the desktop found no
+# app of that name and showed a plain bell. A hidden entry of that name,
+# pointing at the Flathub app, lets it find the browser. It is only there
+# while the Flathub browser is installed and the browser is not also
+# installed the usual way, whose own entry it would otherwise hide.
+#
+# Before 0.1.117 this set CHROME_DESKTOP and TMPDIR for each browser
+# instead, which Vivaldi turned out to ignore; those settings are taken
+# back here when they are still the ones Wild OS wrote.
+#
+# Runs at every sign-in.
+
+set -u
+command -v flatpak >/dev/null 2>&1 || exit 0
+
+installed=$(flatpak list --app --columns=application 2>/dev/null) || exit 0
+runtime=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+data=${XDG_DATA_HOME:-$HOME/.local/share}
+apps=$data/applications
+overrides=$data/flatpak/overrides
+
+# The name each browser gives itself, and its Flathub app.
+for pair in vivaldi-stable:com.vivaldi.Vivaldi google-chrome:com.google.Chrome microsoft-edge:com.microsoft.Edge \
+    brave-browser:com.brave.Browser; do
+    name=${pair%%:*}
+    app=${pair#*:}
+    alias=$apps/$name.desktop
+
+    if grep -qs "^CHROME_DESKTOP=$app.desktop\$" "$overrides/$app"; then
+        flatpak override --user --unset-env=CHROME_DESKTOP "$app" 2>/dev/null
+    fi
+    if grep -qs "^TMPDIR=$runtime/app/$app\$" "$overrides/$app"; then
+        flatpak override --user --unset-env=TMPDIR "$app" 2>/dev/null
+    fi
+
+    native=no
+    for dir in /usr/share/applications /usr/local/share/applications; do
+        [ -e "$dir/$name.desktop" ] && native=yes
+    done
+    if [ "$native" = yes ] || ! printf '%s\n' "$installed" | grep -qx "$app"; then
+        # Only ever removes an entry Wild OS made.
+        grep -qs '^X-WildOS-NotificationAlias=' "$alias" && rm -f "$alias"
+        continue
+    fi
+    [ -e "$alias" ] && ! grep -qs '^X-WildOS-NotificationAlias=' "$alias" && continue
+
+    # The browser's own name and icon, from the entry Flatpak exports.
+    source=""
+    for dir in "$data/flatpak/exports/share/applications" /var/lib/flatpak/exports/share/applications; do
+        [ -e "$dir/$app.desktop" ] && source=$dir/$app.desktop && break
+    done
+    label=$(sed -n 's/^Name=//p' "$source" 2>/dev/null | head -n 1)
+    [ -n "$label" ] || label=$app
+    mkdir -p "$apps" || continue
+    cat > "$alias.new" <<ENTRY || continue
+[Desktop Entry]
+Type=Application
+Name=$label
+Icon=$app
+Exec=flatpak run $app %U
+NoDisplay=true
+X-WildOS-NotificationAlias=$app
+ENTRY
+    if cmp -s "$alias.new" "$alias"; then
+        rm -f "$alias.new"
+    else
+        mv -f "$alias.new" "$alias"
+    fi
+done
+exit 0

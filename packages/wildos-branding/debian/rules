@@ -47,13 +47,16 @@ execute_after_dh_install:
 	ln -sf .face.icon debian/wildos-branding/etc/skel/.face
 	# The logo is the W with a spark on its square tile, one drawing at every
 	# size: "wildos" is the app icon. The Start and Task view buttons use the
-	# design system's interface glyphs, each with a light-mode variant.
+	# design system's interface glyphs, each with a light-mode variant; the
+	# bare W is the Start button's other look, chosen in Settings > Taskbar.
 	install -Dm644 $(LOGO)/wild-os-icon.svg \
 		debian/wildos-branding/usr/share/icons/hicolor/scalable/apps/wildos.svg
 	install -Dm644 $(LOGO)/start-glyph.svg \
 		debian/wildos-branding/usr/share/icons/hicolor/scalable/apps/wildos-start.svg
 	install -Dm644 $(LOGO)/start-glyph-light.svg \
 		debian/wildos-branding/usr/share/icons/hicolor/scalable/apps/wildos-start-light.svg
+	install -Dm644 $(LOGO)/start-logo.svg 		debian/wildos-branding/usr/share/icons/hicolor/scalable/apps/wildos-start-logo.svg
+	install -Dm644 $(LOGO)/start-logo-light.svg 		debian/wildos-branding/usr/share/icons/hicolor/scalable/apps/wildos-start-logo-light.svg
 	install -Dm644 $(LOGO)/task-view-glyph.svg \
 		debian/wildos-branding/usr/share/icons/hicolor/scalable/apps/wildos-task-view.svg
 	install -Dm644 $(LOGO)/task-view-glyph-light.svg \
@@ -76,7 +79,15 @@ execute_after_dh_install:
 	# The yellow and sea glass pointers Settings > Accessibility offers,
 	# recoloured from the Breeze Light this is built against so they keep
 	# Breeze's shapes and sizes.
-	python3 tools/cursor-colours.py /usr/share/icons/Breeze_Light debian/wildos-branding/usr/share/icons
+	# Windows' resize pointers over Breeze Light's (diverted in preinst),
+	# and the coloured pointers made from Breeze with them in, so every
+	# colour has the same arrows.
+	python3 tools/resize-cursors.py debian/wildos-branding/usr/share/icons/Breeze_Light
+	rm -rf debian/breeze-light
+	cp -a /usr/share/icons/Breeze_Light debian/breeze-light
+	python3 tools/resize-cursors.py debian/breeze-light
+	python3 tools/cursor-colours.py debian/breeze-light debian/wildos-branding/usr/share/icons
+	rm -rf debian/breeze-light
 	# The start-up animation and disk unlock screen, every frame drawn from
 	# the logo masters and Albert Sans at each screen scale (see the tool for why).
 	python3 tools/render-boot-assets.py debian/wildos-branding/usr/share/plymouth/themes/wildos \

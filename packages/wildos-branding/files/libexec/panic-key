@@ -53,6 +53,11 @@ panic() {
         printf 'networking=%s\nbluetooth=%s\n' "$networking" "$bluetooth" > "$cut"
         systemctl --user start --no-block wildos-panic-offer.service
     fi
+
+    # Lockdown, when Protect this PC has it on: the finger and security keys
+    # stop opening anything, and the PC goes cold (its disk key wiped). It
+    # answers without a password and does nothing when Lockdown is off.
+    busctl --system call org.wildos.Protect /org/wildos/Protect org.wildos.Protect1 Lockdown >/dev/null 2>&1 || true
 }
 
 switch() {

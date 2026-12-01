@@ -1177,14 +1177,6 @@ Säilytä kaikki, mitä teet.</translation>
             <translation>Hae sovelluksia tai aiemmin käyttämääsi Windows-sovellusta</translation>
         </message>
         <message>
-            <source>No account needed</source>
-            <translation>Tiliä ei tarvita</translation>
-        </message>
-        <message>
-            <source>The Store never asks who you are. Flathub sees your IP address when you download, like any website.</source>
-            <translation>Store ei koskaan kysy, kuka olet. Flathub näkee IP-osoitteesi, kun lataat, kuten mikä tahansa verkkosivusto.</translation>
-        </message>
-        <message>
             <source>Uninstall %1?</source>
             <translation>Poistetaanko %1?</translation>
         </message>
@@ -1754,8 +1746,8 @@ Säilytä kaikki, mitä teet.</translation>
     <context>
         <name>WildOSPage</name>
         <message>
-            <source>The apps we make. They come with Wild OS, cost nothing and need no account.</source>
-            <translation>Tekemämme sovellukset. Ne tulevat Wild OS:n mukana, ovat ilmaisia eivätkä vaadi tiliä.</translation>
+            <source>The apps we make. They come with Wild OS.</source>
+            <translation>Tekemämme sovellukset. Ne tulevat Wild OS:n mukana.</translation>
         </message>
         <message>
             <source>Reinstall all</source>

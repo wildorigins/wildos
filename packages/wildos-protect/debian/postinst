@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+# shim sets a new SbatLevel the first time it starts, which changes Secure
+# Boot's state under a TPM key: the same warning as a dbx update.
+if [ "$1" = triggered ]; then
+    /usr/libexec/wildos/wildos-protectd --relock || true
+fi
+
+#DEBHELPER#

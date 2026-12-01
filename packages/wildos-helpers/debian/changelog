@@ -1,0 +1,8 @@
+wildos-helpers (0.1.0) trixie; urgency=medium
+
+  * USB lock, Advanced protection in the session, shutdown guard and the
+    camera and microphone lights as small C++ programs in place of Python.
+  * The camera and microphone lights show apps that record through
+    PulseAudio, such as browsers.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 08:49:02 +0000

@@ -20,8 +20,8 @@
             <translation>பட்டியலை மறை</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>நீங்கள் விட்ட இடத்திலிருந்து தொடரும், இந்தக் கணினியில் மட்டும்</translation>
+            <source>Picks up where you left off</source>
+            <translation>நீங்கள் விட்ட இடத்திலிருந்து தொடரும்</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>தயாராகிறது</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>உங்கள் வீடியோக்கள், இந்தக் கணினியில்</translation>
+            <source>Plays almost any video file</source>
+            <translation>ஏறக்குறைய எந்த வீடியோ கோப்பையும் இயக்கும்</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>எதுவும் ஸ்ட்ரீம் செய்யப்படவில்லை</translation>
+            <source>Picks up where you left off</source>
+            <translation>நீங்கள் விட்ட இடத்திலிருந்து தொடரும்</translation>
         </message>
     </context>
 </TS>

@@ -17,14 +17,57 @@ depends() {
     return 0
 }
 
+# NVIDIA's own driver (Settings > Graphics driver writes this file) gives no
+# framebuffer, and an NVIDIA card's firmware can hand a wide screen a mode of
+# another shape (an RTX 3090 gives a 3840x1080 screen 1024x768), so the
+# manager would be drawn stretched. Its modules go in here, and the manager
+# loads them only when it is about to show, then sets the screen's own mode.
+nvidia_own() {
+    [[ -e /etc/modprobe.d/60-wildos-nvidia.conf ]]
+}
+
 installkernel() {
     # FAT to look for other systems' boot loaders, NTFS for a Windows on a
     # PC without UEFI, and the keyboards the choice is made with.
     hostonly='' instmods vfat nls_cp437 nls_ascii nls_utf8 ntfs3 evdev hid_generic usbhid xhci_pci xhci_hcd ehci_pci
+    if nvidia_own; then
+        hostonly='' instmods nvidia nvidia-modeset nvidia-drm || true
+    fi
+}
+
+# The GSP firmware NVIDIA's module asks for is about 100 MB for every card
+# family; only this card's family is kept. Turing (device IDs below 0x2200)
+# uses the tu10x files, everything newer the ga10x ones.
+nvidia_firmware() {
+    local mod dev family=ga10x f
+    mod=$(find "$initdir/lib/modules/$kernel" "$initdir/usr/lib/modules/$kernel" \
+        -name 'nvidia-drm.ko*' -print -quit 2>/dev/null)
+    [[ $mod ]] || return 0
+    for dev in /sys/bus/pci/devices/*; do
+        [[ $(cat "$dev/vendor" 2>/dev/null) == 0x10de ]] || continue
+        [[ $(cat "$dev/class" 2>/dev/null) == 0x03* ]] || continue
+        (( $(cat "$dev/device") < 0x2200 )) && family=tu10x
+        break
+    done
+    for f in $(modinfo -k "$kernel" -F firmware nvidia 2>/dev/null); do
+        [[ $f == *"_$family"* ]] || continue
+        for dir in /lib/firmware /usr/lib/firmware; do
+            [[ -e $dir/$f ]] && inst_simple "$dir/$f" && break
+        done
+    done
+    for f in $(find "$initdir/lib/firmware/nvidia" "$initdir/usr/lib/firmware/nvidia" \
+        -name '*.bin*' ! -name "*_$family*" 2>/dev/null); do
+        rm -f "$f"
+    done
+    echo nvidia-drm > "$initdir/etc/wildos-startup-gpu"
 }
 
 install() {
     inst_simple /usr/lib/wildos/startup-manager
+    if nvidia_own; then
+        inst_multiple modprobe
+        nvidia_firmware
+    fi
     inst_multiple -o cryptsetup
     local f
     for f in /usr/share/wildos-startup/*.png /usr/share/wildos-startup/i18n/*.tsv \

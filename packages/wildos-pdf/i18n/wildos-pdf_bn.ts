@@ -390,7 +390,7 @@
             <translation>বন্ধ করুন</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
+            <source>Your signatures</source>
             <translation>আপনার স্বাক্ষর</translation>
         </message>
         <message>
@@ -527,8 +527,8 @@
             <translation>পড়ুন, পূরণ করুন ও স্বাক্ষর করুন</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>কিছুই এই পিসি থেকে বাইরে যায় না</translation>
+            <source>The original stays as it is</source>
+            <translation>মূল ফাইল যেমন আছে তেমনই থাকবে</translation>
         </message>
     </context>
 </TS>

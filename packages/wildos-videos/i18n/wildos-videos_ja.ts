@@ -20,8 +20,8 @@
             <translation>一覧を隠す</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>続きから再生します (この PC のみ)</translation>
+            <source>Picks up where you left off</source>
+            <translation>続きから再生します</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>準備しています</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>この PC のビデオ</translation>
+            <source>Plays almost any video file</source>
+            <translation>ほとんどのビデオ ファイルを再生できます</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>ストリーミングはありません</translation>
+            <source>Picks up where you left off</source>
+            <translation>続きから再生します</translation>
         </message>
     </context>
 </TS>

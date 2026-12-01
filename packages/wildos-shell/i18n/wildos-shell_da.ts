@@ -21,6 +21,17 @@
         </message>
     </context>
     <context>
+        <name>KeyboardName</name>
+        <message>
+            <source>Vietnamese (Telex)</source>
+            <translation>Vietnamesisk (Telex)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (VNI)</source>
+            <translation>Vietnamesisk (VNI)</translation>
+        </message>
+    </context>
+    <context>
         <name>Panel</name>
         <message>
             <source>Show the desktop</source>
@@ -37,6 +48,45 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Proceslinjeindstillinger</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>Proceslinjens størrelse</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Placering</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Nederst</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Øverst</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Venstre</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Højre</translation>
+        </message>
+    </context>
+    <context>
+        <name>TaskbarStyle</name>
+        <message>
+            <source>Small</source>
+            <translation>Lille</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>Stor</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Standard</translation>
         </message>
     </context>
     <context>

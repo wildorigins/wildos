@@ -390,7 +390,7 @@
             <translation>إغلاق</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
+            <source>Your signatures</source>
             <translation>توقيعاتك</translation>
         </message>
         <message>
@@ -527,8 +527,8 @@
             <translation>قراءة وملء وتوقيع</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>لا شيء يغادر هذا الكمبيوتر</translation>
+            <source>The original stays as it is</source>
+            <translation>يبقى الأصل كما هو</translation>
         </message>
     </context>
 </TS>

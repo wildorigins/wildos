@@ -29,7 +29,7 @@ T.ProgressBar {
             radius: control.barHeight / 2
             color: control.warning ? Style.warning : Style.accent
             Behavior on width {
-                NumberAnimation { duration: Style.motionNormal; easing.type: Easing.OutCubic }
+                NumberAnimation { duration: Style.motionNormal; easing: Style.easeOut }
             }
         }
 

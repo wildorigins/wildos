@@ -542,12 +542,12 @@
             <translation>Priprema</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Bilješke, popisi i ideje</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Bilješke spremljene kao datoteke na ovom računalu</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Ništa ne napušta ovo računalo</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N za brzu bilješku</translation>
         </message>
     </context>
 </TS>

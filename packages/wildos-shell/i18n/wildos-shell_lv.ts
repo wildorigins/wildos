@@ -21,6 +21,17 @@
         </message>
     </context>
     <context>
+        <name>KeyboardName</name>
+        <message>
+            <source>Vietnamese (Telex)</source>
+            <translation>Vjetnamiešu (Telex)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (VNI)</source>
+            <translation>Vjetnamiešu (VNI)</translation>
+        </message>
+    </context>
+    <context>
         <name>Panel</name>
         <message>
             <source>Show the desktop</source>
@@ -37,6 +48,45 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Uzdevumjoslas iestatījumi</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>Uzdevumjoslas izmērs</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Novietojums</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Apakšā</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Augšā</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Pa kreisi</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Pa labi</translation>
+        </message>
+    </context>
+    <context>
+        <name>TaskbarStyle</name>
+        <message>
+            <source>Small</source>
+            <translation>Mazs</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>Liels</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Standarta</translation>
         </message>
     </context>
     <context>

@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Pievienojiet atzīmes, pēc tam saglabājiet vai kopīgojiet</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Ekrānuzņēmumi un ekrāna ieraksti</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nekas neiziet no šī datora</translation>
+            <source>Saves to Pictures</source>
+            <translation>Saglabā mapē Attēli</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Atcelt</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Skenējumi paliek šajā datorā.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

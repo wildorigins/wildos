@@ -1,3 +1,34 @@
+wildos-cooler (0.1.14) trixie; urgency=medium
+
+  * The loading screen no longer repeats a privacy promise.
+  * Its description in the Store no longer ends with a privacy promise; the
+    Store's Tracking list covers that.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:28:07 +0000
+
+wildos-cooler (0.1.13) trixie; urgency=medium
+
+  * The cooler's screen no longer goes dark when Wild OS updates Cooler or
+    restarts its service while the W is showing.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 18:24:47 +0000
+
+wildos-cooler (0.1.12) trixie; urgency=medium
+
+  * Before signing in, when locked and after shutting down, the cooler's
+    screen plays the Wild OS W with its light lapping the outline, kept in
+    the cooler's own memory, instead of the maker's liquid screen.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 17:46:01 +0000
+
+wildos-cooler (0.1.11) trixie; urgency=medium
+
+  * The cooler's screen shows its own liquid temperature from shutdown
+    until the faces start again after signing in, instead of freezing on
+    the last face of the session before.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 16:08:04 +0000
+
 wildos-cooler (0.1.10) trixie; urgency=medium
 
   * No longer crashes when closed while a dialog is still open.

@@ -69,7 +69,8 @@ FocusScope {
 
     // Without this Plasma centres the popup on the Start button, which is left
     // of centre in the taskbar group (the anchor is the button itself only
-    // with the taskbar aligned left). If the window type ever lacks a visual
+    // with the taskbar aligned left or on a rail at the left or right, where
+    // Plasma opens Start beside the bar). If the window type ever lacks a visual
     // parent the popup simply stays centred on the button.
     function centrePopup(): void {
         const popupWindow = menu.Window.window;
@@ -306,8 +307,7 @@ FocusScope {
             if (home.folderOpen) {
                 home.closeFolder();
             } else if (searching) {
-                searchBox.clear();
-                searchBox.input.forceActiveFocus();
+                launcher.close();
             } else if (view === "apps" && allApps.picking) {
                 allApps.picking = false;
             } else if (view === "apps") {
@@ -356,11 +356,13 @@ FocusScope {
 
     Item {
         id: content
+        // An open folder dims the rest of Start, footer included.
+        z: home.folderOpen ? 3 : 0
         anchors.fill: parent
         anchors.leftMargin: menu.border + Style.padSide - menu.edgeLeft
         anchors.rightMargin: menu.border + Style.padSide - menu.edgeRight
         anchors.topMargin: menu.border + Style.padTop - menu.edgeTop
-        anchors.bottomMargin: menu.border + (menu.searching ? 46 : Style.footerHeight) - menu.edgeBottom
+        anchors.bottomMargin: menu.border + (menu.searching ? 0 : Style.footerHeight) - menu.edgeBottom
 
         SearchBox {
             id: searchBox
@@ -389,7 +391,9 @@ FocusScope {
             }
             onMoveUp: footer.userButton.forceActiveFocus(Qt.BacktabFocusReason)
             onEscapePressed: {
-                if (menu.view === "apps" && allApps.picking) {
+                if (menu.searching) {
+                    menu.launcher.close();
+                } else if (menu.view === "apps" && allApps.picking) {
                     allApps.picking = false;
                 } else if (menu.view === "apps") {
                     menu.showHome();
@@ -402,6 +406,7 @@ FocusScope {
 
         HomeView {
             id: home
+            z: folderOpen ? 3 : 0
             anchors.top: searchBox.bottom
             anchors.topMargin: Style.sectionGap
             anchors.left: parent.left
@@ -449,7 +454,7 @@ FocusScope {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
-            anchors.bottomMargin: 18
+            anchors.bottomMargin: Style.padTop
             visible: menu.searching
             // Results rise into place as the first letters go in.
             transform: UI.Reveal {
@@ -459,12 +464,16 @@ FocusScope {
             launcher: menu.launcher
             onLeaveUp: menu.focusSearch()
             onMenuRequested: (entries, item, x, y) => menu.showMenu(entries, item, x, y)
+            onBackRequested: {
+                searchBox.clear();
+                searchBox.input.forceActiveFocus();
+            }
         }
     }
 
 
-    // The footer and the privacy strip run edge to edge across the glass, so
-    // they reach out over the theme's frame margins.
+    // The footer runs edge to edge across the glass, so it reaches out over
+    // the theme's frame margins.
     Footer {
         id: footer
         anchors.left: parent.left
@@ -495,39 +504,6 @@ FocusScope {
         BottomBand {
             anchors.fill: parent
             z: -1
-        }
-    }
-
-    BottomBand {
-        id: privacyStrip
-        anchors.left: parent.left
-        anchors.leftMargin: menu.border - menu.edgeLeft
-        anchors.right: parent.right
-        anchors.rightMargin: menu.border - menu.edgeRight
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: menu.border - menu.edgeBottom
-        height: 46
-        visible: menu.searching
-
-        Row {
-            x: 28
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 10
-
-            UI.Icon {
-                anchors.verticalCenter: parent.verticalCenter
-                name: "lock"
-                size: 15
-                strokeWidth: 2
-                color: UI.Style.accent
-            }
-
-            UI.Label {
-                anchors.verticalCenter: parent.verticalCenter
-                size: 12
-                color: UI.Style.inkStatus
-                text: qsTr("Search stays on this computer. Nothing you type is sent online.")
-            }
         }
     }
 

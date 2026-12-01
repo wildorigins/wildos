@@ -64,8 +64,8 @@ QObject *makeSplash(QQmlEngine *engine)
         {QStringLiteral("accent"), QColor(QStringLiteral("#9edc4a"))},
         {QStringLiteral("accentDeep"), QColor(QStringLiteral("#3f8f12"))},
         {QStringLiteral("status"), QCoreApplication::translate("main", "Getting ready")},
-        {QStringLiteral("noteStart"), QCoreApplication::translate("main", "Recordings and transcripts")},
-        {QStringLiteral("noteEnd"), QCoreApplication::translate("main", "Stays on this PC")},
+        {QStringLiteral("noteStart"), QCoreApplication::translate("main", "Record, mark and transcribe")},
+        {QStringLiteral("noteEnd"), QCoreApplication::translate("main", "Transcripts made on this PC")},
         {QStringLiteral("showDelay"), 0},
         {QStringLiteral("minimumTime"), 900},
     };

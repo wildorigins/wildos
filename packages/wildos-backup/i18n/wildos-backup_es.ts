@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Configuración</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nada sale de este equipo</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Las copias de seguridad van a tu propia unidad</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Preparando</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Cifrada, en tu propia unidad</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Hace copias de seguridad en tu propia unidad</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nada sale de este equipo</translation>
+            <source>Encrypted</source>
+            <translation>Cifrada</translation>
         </message>
     </context>
 </TS>

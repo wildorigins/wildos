@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>표시한 다음 저장하거나 공유하세요</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>스크린샷 및 화면 녹화</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>어떤 것도 이 PC 밖으로 나가지 않습니다</translation>
+            <source>Saves to Pictures</source>
+            <translation>사진에 저장</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>취소</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>스캔한 파일은 이 PC에 남습니다.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

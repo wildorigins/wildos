@@ -1554,18 +1554,6 @@
             <translation>Додај налог</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 пратилац блокиран</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>Блокираних пратилаца: %1</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Ове недеље, у свој пошти</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Помери нагоре</translation>
         </message>
@@ -2396,10 +2384,6 @@
             <translation>Пренесите своју пошту на Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Ваша пошта остаје код вашег провајдера и на овом рачунару. Слике које вас прате су блокиране, а ништа се не покреће унутар поруке.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Додај налог</translation>
         </message>
@@ -2609,10 +2593,6 @@ Move an account up or down: Alt+Up, Alt+Down</source>
         <message>
             <source>Show all</source>
             <translation>Прикажи све</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Претражено на овом рачунару. Ништа се не шаље нигде.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3089,18 +3069,6 @@ Subject: %4</source>
             <translation>Нова група</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Синхронизовано са вашим налозима</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Чува се на овом рачунару</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Чува се на овом рачунару, никад код нас</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Сортирај од Ш до А</translation>
         </message>
@@ -3401,6 +3369,14 @@ Subject: %4</source>
         <message>
             <source>Copy the message's text</source>
             <translation>Копирај текст поруке</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4685,10 +4661,6 @@ Subject: %4</source>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud и други IMAP налози</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Блокирани пратиоци</translation>
         </message>
     </context>
     <context>

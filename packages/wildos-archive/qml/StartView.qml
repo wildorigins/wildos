@@ -36,7 +36,7 @@ Item {
         UI.Label {
             Layout.alignment: Qt.AlignHCenter
             Layout.topMargin: 6
-            text: qsTr("ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.")
+            text: qsTr("ZIP, 7z, RAR, TAR and GZ archives open here.")
             size: 13
             color: UI.Style.inkMuted
         }

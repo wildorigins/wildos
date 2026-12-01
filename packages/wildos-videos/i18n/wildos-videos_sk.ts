@@ -20,8 +20,8 @@
             <translation>Skryť zoznam</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Pokračuje tam, kde ste skončili, iba v tomto počítači</translation>
+            <source>Picks up where you left off</source>
+            <translation>Pokračuje tam, kde ste skončili</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Pripravuje sa</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Vaše videá v tomto počítači</translation>
+            <source>Plays almost any video file</source>
+            <translation>Prehrá takmer akýkoľvek videosúbor</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Nič sa neprenáša</translation>
+            <source>Picks up where you left off</source>
+            <translation>Pokračuje tam, kde ste skončili</translation>
         </message>
     </context>
 </TS>

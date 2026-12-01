@@ -286,7 +286,7 @@ UI.AppWindow {
         border.color: UI.Style.borderOnWallpaper
         z: 10
         Behavior on y {
-            NumberAnimation { duration: UI.Style.motionNormal; easing.type: UI.Style.easeEnter }
+            NumberAnimation { duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
         }
         HoverHandler {
             onHoveredChanged: if (hovered) window.hoverTop = true; else if (!window.pinned) leaveTimer.restart()

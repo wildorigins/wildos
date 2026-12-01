@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>搜尋</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>尋找應用程式、檔案和設定</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>資料夾或檔案</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>拖放到列上，或在此選擇</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>剪貼簿歷程記錄</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>你最近複製的內容</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>擷取</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>螢幕擷取畫面和螢幕錄製</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>正在播放</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>正在播放的內容，附帶控制項</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>處理器</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>使用率和溫度</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>記憶體</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>已使用多少</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>顯示卡</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>網路速度</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>目前的下載和上傳速度</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>磁碟</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>活動和可用空間</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>電池</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>電量和剩餘時間</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>另一個時鐘</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>位於其他時區的城市</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>天氣</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>你所在地今天的天氣</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>散熱器</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>液體溫度、水泵和風扇</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>新增到中間</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>新增到右側</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>新增到左側</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>主資料夾</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>專案</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>桌面</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>文件</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>下載</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>圖片</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>音樂</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>影片</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>為頂部列選擇一個資料夾</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>為頂部列選擇一個檔案</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>尋找要新增的內容</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>沒有可放到列上的同名項目。</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>選擇資料夾</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>此電腦或磁碟機上的任何資料夾</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>選擇檔案</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>在其慣用的應用程式中開啟</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>返回</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>資料夾 %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>選擇一個視窗，或按 Esc 讓其餘部分保持空白。</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>在此新增內容</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>新增到左側</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>新增到中間</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>新增到右側</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>使用電池</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>已充飽電</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>已插入電源，未在充電</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>充電中</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>電池</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>電池 %1，%2，%3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>距離充飽還需 %1</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>剩餘 %1</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>電池 %1，%2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>電源設定</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>狀態</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>充飽所需時間</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>剩餘時間</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>約 %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>擷取</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>擷取 (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>剪貼簿歷程記錄</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>剪貼簿歷程記錄 (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>剪貼簿</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>已加密並鎖定</translation>
+            <source>%1 time %2</source>
+            <translation>%1時間 %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>返回</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>另一個時鐘</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>尋找城市</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>沒有同名城市。請嘗試輸入國家或附近的城市。</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>液體 %1 度</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>液體 %1 度，顯示卡 %2 度</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>水泵</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>風扇</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>顯示卡</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>液體</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>過去一分鐘的液體溫度</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>開啟 Cooler</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>顯示卡 %1 度</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>處理器</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>過去一分鐘的處理器使用率</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>溫度</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>未回報</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>佔用最多</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>正在檢查</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>速度</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>磁碟</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>可用 %1</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>磁碟，可用 %1，活動 %2</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>過去一分鐘的磁碟活動</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>讀取</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>寫入</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>可用空間</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 / %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>佔用最多</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>正在檢查</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>資料夾名稱</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>電源選項</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 分鐘</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 分鐘</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 小時</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 小時</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 分鐘</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 小時</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 小時 %2 分鐘</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>顯示卡</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>顯示卡，此電腦未回報</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>正在檢查</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>未回報</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>過去一分鐘的顯示卡使用率</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>溫度</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>佔用最多</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>速度</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>此電腦未回報</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>沒有應用程式在使用</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>更多</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>資料夾</translation>
         </message>
     </context>
     <context>
@@ -1029,10 +1619,6 @@
             <translation>使用者名稱</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>密碼或 PIN</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>密碼</translation>
         </message>
@@ -1104,13 +1690,17 @@
             <source>Power</source>
             <translation>電源</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>登入方式</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>密碼或 PIN</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>密碼</translation>
@@ -1146,6 +1736,14 @@
         <message>
             <source>Keyboard</source>
             <translation>鍵盤</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>登入方式</translation>
         </message>
     </context>
     <context>
@@ -1204,6 +1802,95 @@
         <message>
             <source>Next track</source>
             <translation>下一首</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>無標題</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>正在播放</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>正在播放：%2 的 %1</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>正在播放：%1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>上一首</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>暫停</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>播放</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>下一首</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>記憶體</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>過去一分鐘的記憶體使用量</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>使用中</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>可用</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>佔用最多</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>正在檢查</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>網路速度，下載 %1，上傳 %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>網路速度</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>過去一分鐘的下載速度</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>下載</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>上傳</translation>
         </message>
     </context>
     <context>
@@ -1490,6 +2177,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>%1 資料夾</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 已不存在</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1504,10 +2202,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>開啟工作管理員</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>從頂部列移除</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>編輯頂部列</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>開啟工作管理員</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>按一下滑鼠右鍵以查看選項</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60 秒前</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>現在</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>搜尋應用程式、檔案和設定</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>搜尋</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>搜尋 (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1587,6 +2334,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>請試試「全部」來搜尋所有內容。</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>返回</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>返回「開始」</translation>
         </message>
     </context>
     <context>
@@ -1771,10 +2526,6 @@
         <message>
             <source>Shut down</source>
             <translation>關機</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>搜尋只在這部電腦上進行。您輸入的任何內容都不會傳送到網路上。</translation>
         </message>
     </context>
     <context>
@@ -1975,6 +2726,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>此電腦未回報</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>正在檢查</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>沒有開啟的應用程式</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2166,6 +2936,88 @@
         <message>
             <source>VPN settings</source>
             <translation>VPN 設定</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>倫敦</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>局部多雲</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>%1 的天氣</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>%1 的天氣，%2，%3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>%1 的天氣，%2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>完整預報</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>天氣</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>正在等待預報</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>現在</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>今天</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>最高 %1，最低 %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>濕度</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>以 °C 顯示</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>以 °F 顯示</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>要查看哪個地方的天氣？</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>尋找地點</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>正在搜尋</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>找不到地點。請檢查拼字，或嘗試附近較大的城鎮。</translation>
         </message>
     </context>
     <context>
@@ -3607,6 +4459,34 @@
             <source>Add to desktop</source>
             <translation>新增到桌面</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>從頂部列移除</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>編輯頂部列</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>頂部列設定</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>拖曳以移動項目。拖出列外即可移除。</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>捨棄</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>儲存</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>開啟檔案位置</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3641,6 +4521,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>請觸碰指紋讀取器</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>PIN 不正確</translation>
         </message>
     </context>
 </TS>

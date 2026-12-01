@@ -47,13 +47,50 @@ native_mode() {
     done
 }
 mode=$(native_mode 2>/dev/null || true)
+native=$mode
 if [ -n "$mode" ]; then
     width=${mode%x*}
     height=${mode#*x}
     if [ "$height" -gt 1600 ] && [ $((width % 2)) -eq 0 ] && [ $((height % 2)) -eq 0 ]; then
         mode="$((width / 2))x$((height / 2)),$mode"
     fi
+    # Wider than 19:10 (21:9, 32:9): every mode in GRUB_GFXMODE is 16:9 or
+    # 16:10, which such a screen stretches across its width. When its own
+    # mode isn't one the firmware offers (a 3840x1080 screen on an RTX 3090
+    # got 1920x1080, drawn twice as wide), the firmware's own choice comes
+    # next, before any of those.
+    if [ $((width * 10)) -gt $((height * 19)) ]; then
+        mode="$mode,auto"
+    fi
     GRUB_GFXMODE="$mode,${GRUB_GFXMODE:-auto}"
+fi
+
+# Linux keeps the firmware's screen mode (GRUB_GFXPAYLOAD_LINUX=keep), so
+# nothing flashes between the maker's logo and the Wild OS screen. Some
+# firmware picks a mode of another shape (an RTX 3090 gives a 3840x1080
+# screen 1024x768), which the screen stretches, and the start-up manager and
+# the boot screen with it. The mode the firmware chose at this start is
+# still known (efi-framebuffer); when its shape is more than 2% off the
+# screen's, every Wild OS entry (10_wildos) asks for the screen's own mode,
+# keeping the firmware's when the firmware doesn't offer it. Once asked for,
+# that mode is what efi-framebuffer shows at the next start, so the menu
+# written last time decides too while the screen is the same one.
+fw=/sys/bus/platform/devices/efi-framebuffer.0
+if [ -n "$native" ] && grep -qx "set wildos_gfxpayload=$native,keep" /boot/grub/grub.cfg 2>/dev/null; then
+    echo "set wildos_gfxpayload=$native,keep"
+    echo "export wildos_gfxpayload"
+elif [ -n "$native" ] && [ -r "$fw/width" ] && [ -r "$fw/height" ]; then
+    fw_w=$(cat "$fw/width")
+    fw_h=$(cat "$fw/height")
+    w=${native%x*}
+    h=${native#*x}
+    if [ "$fw_h" -gt 0 ] && [ "$h" -gt 0 ]; then
+        off=$(( (fw_w * h * 100) / (w * fw_h) ))
+        if [ "$off" -lt 98 ] || [ "$off" -gt 102 ]; then
+            echo "set wildos_gfxpayload=$native,keep"
+            echo "export wildos_gfxpayload"
+        fi
+    fi
 fi
 
 # GRUB's script has no || or &&, so the two reasons set one flag.

@@ -137,10 +137,46 @@
         </message>
     </context>
     <context>
+        <name>AcBackLink</name>
+        <message>
+            <source>Back to Anti-cheat</source>
+            <translation>Назад к разделу «Античит»</translation>
+        </message>
+    </context>
+    <context>
+        <name>AcBlueScreen</name>
+        <message>
+            <source>A picture of the blue screen, with Enroll MOK chosen</source>
+            <translation>Изображение синего меню с выбранным пунктом Enroll MOK</translation>
+        </message>
+    </context>
+    <context>
+        <name>AcFirmwarePicture</name>
+        <message>
+            <source>A picture of a firmware settings screen</source>
+            <translation>Изображение экрана настроек микропрограммы</translation>
+        </message>
+    </context>
+    <context>
+        <name>AcRow</name>
+        <message>
+            <source>Fix</source>
+            <translation>Исправить</translation>
+        </message>
+        <message>
+            <source>Fix %1</source>
+            <translation>Исправить %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AccentPicker</name>
         <message>
             <source>Accent colour</source>
             <translation>Цвет выделения</translation>
+        </message>
+        <message>
+            <source>Your own accent colour</source>
+            <translation>Свой цвет выделения</translation>
         </message>
     </context>
     <context>
@@ -455,6 +491,14 @@
             <source>Not available while a typing method such as Vietnamese (Telex) is in your keyboards</source>
             <translation>Недоступно, пока в списке клавиатур есть метод ввода, например вьетнамский (Telex)</translation>
         </message>
+        <message>
+            <source>Keyboard shortcut for sticky keys</source>
+            <translation>Сочетание клавиш для залипания клавиш</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn sticky keys on or off</source>
+            <translation>Нажмите Shift пять раз, чтобы включить или выключить залипание клавиш</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -655,14 +699,6 @@
             <translation>Ничего не изменено</translation>
         </message>
         <message>
-            <source>%1 of %2 switched on</source>
-            <translation>Включено: %1 из %2</translation>
-        </message>
-        <message>
-            <source>Extra protection for people who want it. None of it is needed for everyday use.</source>
-            <translation>Дополнительная защита для тех, кому она нужна. Для повседневной работы она не требуется.</translation>
-        </message>
-        <message>
             <source>Reset to defaults</source>
             <translation>Сбросить на значения по умолчанию</translation>
         </message>
@@ -685,14 +721,6 @@
         <message>
             <source>Notifications show that something arrived, never what it says.</source>
             <translation>Уведомления показывают, что что-то пришло, но не показывают содержимое.</translation>
-        </message>
-        <message>
-            <source>Fingerprint needs your password sometimes</source>
-            <translation>Для отпечатка иногда нужен пароль</translation>
-        </message>
-        <message>
-            <source>Always after a restart, and again after this long.</source>
-            <translation>Всегда после перезагрузки и снова через указанное время.</translation>
         </message>
         <message>
             <source>How long the fingerprint works before the password is needed</source>
@@ -933,6 +961,892 @@
         <message>
             <source>Cancel</source>
             <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>Fingerprint and PIN need your password sometimes</source>
+            <translation>Отпечатку и PIN-коду иногда нужен пароль</translation>
+        </message>
+        <message>
+            <source>The fingerprint needs the password after a restart and again after this long. The sign-in screen also asks for the password instead of the PIN; the lock screen still takes it.</source>
+            <translation>Отпечатку нужен пароль после перезапуска и снова по прошествии этого времени. Экран входа тоже просит пароль вместо PIN-кода; экран блокировки по-прежнему его принимает.</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation type="unfinished">Нет</translation>
+        </message>
+        <message>
+            <source>Weak</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Fair</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strong</source>
+            <translation type="unfinished">Сильное</translation>
+        </message>
+        <message>
+            <source>Very strong</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk isn't encrypted, so anyone who takes this PC can read everything on it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk opens by itself when the PC is switched on. Adding a PIN means it doesn't.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk is encrypted and opens with a password. While the PC is asleep, though, the key stays in memory, so only the lock screen stands in the way. A few minutes of set-up closes that gap.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot is off, so someone with this PC could change how it starts and catch your password the next time you type it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk opens with a password alone. A YubiKey or the TPM chip with a PIN limits guessing, so a short PIN is enough and a copied disk is no use.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A PC left asleep keeps its key in memory. Letting it go cold after a while means a lost PC soon needs your PIN again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a second YubiKey and keep it somewhere safe, in case you lose the first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC has everything Protect this PC can set up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How strong is this PC?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If someone else got hold of it while it was switched off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start guided set-up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Test going cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What each level means</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>AntiCheat</name>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Ожидание пароля</translation>
+        </message>
+        <message>
+            <source>Making a key for this PC</source>
+            <translation>Создание ключа для этого ПК</translation>
+        </message>
+        <message>
+            <source>Signing the NVIDIA driver. This takes a few minutes.</source>
+            <translation>Подпись драйвера NVIDIA. Это займёт несколько минут.</translation>
+        </message>
+        <message>
+            <source>Signing the drivers built on this PC</source>
+            <translation>Подпись драйверов, собранных на этом ПК</translation>
+        </message>
+        <message>
+            <source>Updating the start-up files</source>
+            <translation>Обновление файлов загрузки</translation>
+        </message>
+        <message>
+            <source>Asking the firmware to trust the key</source>
+            <translation>Запрос к микропрограмме на доверие ключу</translation>
+        </message>
+        <message>
+            <source>Nothing was changed because the password was not given.</source>
+            <translation>Ничего не изменено, так как пароль не был введён.</translation>
+        </message>
+        <message>
+            <source>A driver did not build again with the new key. The ones that did are signed; try again, or see /var/log/wildos/anticheat.log.</source>
+            <translation>Один драйвер не удалось пересобрать с новым ключом. Остальные подписаны; повторите попытку или см. /var/log/wildos/anticheat.log.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Не удалось попросить микропрограмму доверять ключу. Повторите попытку после перезагрузки.</translation>
+        </message>
+        <message>
+            <source>The drivers could not be signed. See /var/log/wildos/anticheat.log.</source>
+            <translation>Не удалось подписать драйверы. См. /var/log/wildos/anticheat.log.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AntiCheatPage</name>
+        <message>
+            <source>Turn on for anti-cheat</source>
+            <translation>Включить для античита</translation>
+        </message>
+        <message>
+            <source>Sign the graphics driver</source>
+            <translation>Подписать графический драйвер</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC</source>
+            <translation>Подписать драйверы, собранные на этом ПК</translation>
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation>Безопасная загрузка</translation>
+        </message>
+        <message>
+            <source>IOMMU</source>
+            <translation>IOMMU</translation>
+        </message>
+        <message>
+            <source>TPM 2.0</source>
+            <translation>TPM 2.0</translation>
+        </message>
+        <message>
+            <source>Unsigned drivers</source>
+            <translation>Неподписанные драйверы</translation>
+        </message>
+        <message>
+            <source>The drivers were not signed</source>
+            <translation>Драйверы не были подписаны</translation>
+        </message>
+        <message>
+            <source>The key was not queued</source>
+            <translation>Ключ не был поставлен в очередь</translation>
+        </message>
+        <message>
+            <source>The PC did not restart</source>
+            <translation>ПК не перезагрузился</translation>
+        </message>
+        <message>
+            <source>Wild OS was installed in legacy BIOS mode, which has no Secure Boot. The PC itself supports it.</source>
+            <translation>Wild OS установлена в режиме legacy BIOS, в котором нет безопасной загрузки. Сам ПК её поддерживает.</translation>
+        </message>
+        <message>
+            <source>Only lets trusted software start the PC.</source>
+            <translation>Позволяет запускать ПК только доверенному ПО.</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Проверка</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Вкл.</translation>
+        </message>
+        <message>
+            <source>Not with this install</source>
+            <translation>Не с этой установкой</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Выкл.</translation>
+        </message>
+        <message>
+            <source>No TPM 2.0 chip was found. A few desktop motherboards take one as an add-on module. Laptops do not.</source>
+            <translation>Чип TPM 2.0 не найден. К некоторым настольным материнским платам его можно добавить отдельным модулем. К ноутбукам нельзя.</translation>
+        </message>
+        <message>
+            <source>A security chip that proves how the PC started.</source>
+            <translation>Защитный чип, который подтверждает, как был запущен ПК.</translation>
+        </message>
+        <message>
+            <source>Not in this PC</source>
+            <translation>Нет в этом ПК</translation>
+        </message>
+        <message>
+            <source>This processor was made before IOMMU existed. Only a newer processor has it.</source>
+            <translation>Этот процессор выпущен до появления IOMMU. Он есть только у более новых процессоров.</translation>
+        </message>
+        <message>
+            <source>Wild OS keeps it off on this PC, because this model does not wake from sleep with it on.</source>
+            <translation>Wild OS отключает его на этом ПК, потому что эта модель не выходит из спящего режима, когда он включён.</translation>
+        </message>
+        <message>
+            <source>Stops devices reading memory they should not. Called VT-d on Intel and AMD-Vi on AMD.</source>
+            <translation>Не даёт устройствам читать память, к которой у них не должно быть доступа. У Intel называется VT-d, у AMD называется AMD-Vi.</translation>
+        </message>
+        <message>
+            <source>Kernel lockdown</source>
+            <translation>Блокировка ядра</translation>
+        </message>
+        <message>
+            <source>Stops the running system being changed. It turns on by itself with Secure Boot.</source>
+            <translation>Не даёт изменять работающую систему. Включается сама вместе с безопасной загрузкой.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, but the start-up settings turn lockdown off.</source>
+            <translation>Безопасная загрузка включена, но параметры загрузки отключают блокировку.</translation>
+        </message>
+        <message>
+            <source>Turns on by itself once Secure Boot is on. Nothing to do here.</source>
+            <translation>Включается сама, когда включена безопасная загрузка. Здесь ничего делать не нужно.</translation>
+        </message>
+        <message>
+            <source>Turns on by itself once Secure Boot is on.</source>
+            <translation>Включается сама, когда включена безопасная загрузка.</translation>
+        </message>
+        <message>
+            <source>Follows Secure Boot</source>
+            <translation>Зависит от безопасной загрузки</translation>
+        </message>
+        <message>
+            <source>Signed drivers</source>
+            <translation>Подписанные драйверы</translation>
+        </message>
+        <message>
+            <source>Every driver has to be signed by someone the PC trusts.</source>
+            <translation>Каждый драйвер должен быть подписан тем, кому доверяет ПК.</translation>
+        </message>
+        <message>
+            <source>Every driver on this PC is signed, including the NVIDIA driver.</source>
+            <translation>Все драйверы на этом ПК подписаны, включая драйвер NVIDIA.</translation>
+        </message>
+        <message>
+            <source>Every driver on this PC is signed.</source>
+            <translation>Все драйверы на этом ПК подписаны.</translation>
+        </message>
+        <message>
+            <source>The NVIDIA driver on this PC is not signed yet. Do this one first.</source>
+            <translation>Драйвер NVIDIA на этом ПК ещё не подписан. Начните с него.</translation>
+        </message>
+        <message>
+            <source>Drivers built on this PC are not signed yet. Do this one first.</source>
+            <translation>Драйверы, собранные на этом ПК, ещё не подписаны. Начните с них.</translation>
+        </message>
+        <message>
+            <source>Some drivers added to this PC are not signed.</source>
+            <translation>Некоторые драйверы, добавленные на этот ПК, не подписаны.</translation>
+        </message>
+        <message>
+            <source>After the restart, approve the key on the blue screen with your code: %1</source>
+            <translation>После перезагрузки подтвердите ключ в синем меню с помощью кода: %1</translation>
+        </message>
+        <message>
+            <source>After the restart, approve the key on the blue screen with the code you chose.</source>
+            <translation>После перезагрузки подтвердите ключ в синем меню с помощью выбранного вами кода.</translation>
+        </message>
+        <message>
+            <source>After restart</source>
+            <translation>После перезагрузки</translation>
+        </message>
+        <message>
+            <source>All signed</source>
+            <translation>Все подписаны</translation>
+        </message>
+        <message>
+            <source>1 not signed</source>
+            <translation>Не подписан: 1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n not signed</source>
+            <translation>
+                <numerusform>Не подписан: %n</numerusform>
+                <numerusform>Не подписаны: %n</numerusform>
+                <numerusform>Не подписаны: %n</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 thing to fix before these games will start</source>
+            <translation>Нужно исправить 1 пункт, чтобы эти игры запускались</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n things to fix before these games will start</source>
+            <translation>
+                <numerusform>Нужно исправить %n пункт, чтобы эти игры запускались</numerusform>
+                <numerusform>Нужно исправить %n пункта, чтобы эти игры запускались</numerusform>
+                <numerusform>Нужно исправить %n пунктов, чтобы эти игры запускались</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>One is the graphics driver. Two are switches in your PC's firmware.</source>
+            <translation>Один пункт: графический драйвер. Ещё два: переключатели в микропрограмме вашего ПК.</translation>
+        </message>
+        <message>
+            <source>One is a driver on this PC. Two are switches in your PC's firmware.</source>
+            <translation>Один пункт: драйвер на этом ПК. Ещё два: переключатели в микропрограмме вашего ПК.</translation>
+        </message>
+        <message>
+            <source>One is the graphics driver. Three are switches in your PC's firmware.</source>
+            <translation>Один пункт: графический драйвер. Ещё три: переключатели в микропрограмме вашего ПК.</translation>
+        </message>
+        <message>
+            <source>One is a driver on this PC. Three are switches in your PC's firmware.</source>
+            <translation>Один пункт: драйвер на этом ПК. Ещё три: переключатели в микропрограмме вашего ПК.</translation>
+        </message>
+        <message>
+            <source>One is the graphics driver. The other is a switch in your PC's firmware.</source>
+            <translation>Один пункт: графический драйвер. Второй: переключатель в микропрограмме вашего ПК.</translation>
+        </message>
+        <message>
+            <source>One is a driver on this PC. The other is a switch in your PC's firmware.</source>
+            <translation>Один пункт: драйвер на этом ПК. Второй: переключатель в микропрограмме вашего ПК.</translation>
+        </message>
+        <message>
+            <source>The graphics driver needs signing.</source>
+            <translation>Графический драйвер нужно подписать.</translation>
+        </message>
+        <message>
+            <source>A driver on this PC is not signed.</source>
+            <translation>Драйвер на этом ПК не подписан.</translation>
+        </message>
+        <message>
+            <source>Both are switches in your PC's firmware, and one visit sorts them.</source>
+            <translation>Оба пункта это переключатели в микропрограмме вашего ПК, их можно исправить за один заход.</translation>
+        </message>
+        <message>
+            <source>All three are switches in your PC's firmware, and one visit sorts them.</source>
+            <translation>Все три пункта это переключатели в микропрограмме вашего ПК, их можно исправить за один заход.</translation>
+        </message>
+        <message>
+            <source>It is a switch in your PC's firmware.</source>
+            <translation>Это переключатель в микропрограмме вашего ПК.</translation>
+        </message>
+        <message>
+            <source>Anti-cheat checks on this PC</source>
+            <translation>Проверки античита на этом ПК</translation>
+        </message>
+        <message>
+            <source>Unsigned driver: %1</source>
+            <translation>Неподписанный драйвер: %1</translation>
+        </message>
+        <message>
+            <source>Processor: %1</source>
+            <translation>Процессор: %1</translation>
+        </message>
+        <message>
+            <source>Kernel: %1</source>
+            <translation>Ядро: %1</translation>
+        </message>
+        <message>
+            <source>The graphics driver is signed.</source>
+            <translation>Графический драйвер подписан.</translation>
+        </message>
+        <message>
+            <source>The drivers built on this PC are signed.</source>
+            <translation>Драйверы, собранные на этом ПК, подписаны.</translation>
+        </message>
+        <message>
+            <source>Your key was approved and the NVIDIA driver now loads with Secure Boot.</source>
+            <translation>Ваш ключ подтверждён, и драйвер NVIDIA теперь работает с безопасной загрузкой.</translation>
+        </message>
+        <message>
+            <source>Your key was approved, so they load with Secure Boot.</source>
+            <translation>Ваш ключ подтверждён, поэтому они работают с безопасной загрузкой.</translation>
+        </message>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Ключ не подтверждён.</translation>
+        </message>
+        <message>
+            <source>The blue screen was skipped or timed out, so nothing has changed.</source>
+            <translation>Синее меню было пропущено или закрылось по таймауту, поэтому ничего не изменилось.</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Повторить</translation>
+        </message>
+        <message>
+            <source>Checking your PC</source>
+            <translation>Проверка вашего ПК</translation>
+        </message>
+        <message>
+            <source>Your PC can run games with Easy Anti-Cheat</source>
+            <translation>Ваш ПК может запускать игры с Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Restart to finish signing the graphics driver</source>
+            <translation>Перезагрузите ПК, чтобы завершить подпись графического драйвера</translation>
+        </message>
+        <message>
+            <source>Restart to finish signing the drivers built on this PC</source>
+            <translation>Перезагрузите ПК, чтобы завершить подпись драйверов, собранных на нём</translation>
+        </message>
+        <message>
+            <source>This PC can't run games with Easy Anti-Cheat</source>
+            <translation>Этот ПК не может запускать игры с Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Wild OS would need installing again to run these games</source>
+            <translation>Чтобы запускать эти игры, Wild OS нужно установить заново</translation>
+        </message>
+        <message>
+            <source>Looking at how this PC starts up. This takes a few seconds.</source>
+            <translation>Проверяем, как запускается этот ПК. Это займёт несколько секунд.</translation>
+        </message>
+        <message>
+            <source>All five checks pass. There is nothing else to do.</source>
+            <translation>Все пять проверок пройдены. Больше ничего делать не нужно.</translation>
+        </message>
+        <message>
+            <source>A blue screen appears at start-up. Choose Enroll MOK and type your code. Then Wild OS starts as usual.</source>
+            <translation>При запуске появится синее меню. Выберите Enroll MOK и введите свой код. Затем Wild OS запустится как обычно.</translation>
+        </message>
+        <message>
+            <source>It is missing hardware these games need. Nothing in settings can change that.</source>
+            <translation>В нём нет оборудования, которое нужно этим играм. Никакие настройки этого не изменят.</translation>
+        </message>
+        <message>
+            <source>Your PC is up to it. Wild OS was installed the older way, called legacy BIOS, and that way has no Secure Boot.</source>
+            <translation>Ваш ПК для этого подходит. Wild OS была установлена старым способом, legacy BIOS, а в нём нет безопасной загрузки.</translation>
+        </message>
+        <message>
+            <source>Check again</source>
+            <translation>Проверить снова</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Позже</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Перезагрузить сейчас</translation>
+        </message>
+        <message>
+            <source>What this PC is missing</source>
+            <translation>Чего не хватает этому ПК</translation>
+        </message>
+        <message>
+            <source>The other checks</source>
+            <translation>Остальные проверки</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>Скопировано</translation>
+        </message>
+        <message>
+            <source>Copy what was found</source>
+            <translation>Скопировать результаты</translation>
+        </message>
+        <message>
+            <source>If you want to change it</source>
+            <translation>Если вы хотите это изменить</translation>
+        </message>
+        <message>
+            <source>Back up your files. Backup can do this to another drive.</source>
+            <translation>Сделайте резервную копию файлов. «Резервное копирование» может сохранить их на другой диск.</translation>
+        </message>
+        <message>
+            <source>In your PC's firmware settings, set the boot mode to %1 and turn %2 or %3 off.</source>
+            <translation>В настройках микропрограммы ПК выберите режим загрузки %1 и отключите %2 или %3.</translation>
+        </message>
+        <message>
+            <source>Install Wild OS again from the USB stick, then come back to this page.</source>
+            <translation>Установите Wild OS заново с USB-накопителя, затем вернитесь на эту страницу.</translation>
+        </message>
+        <message>
+            <source>Nothing else about Wild OS needs this. It is only for these games.</source>
+            <translation>Больше ничему в Wild OS это не нужно. Это только для этих игр.</translation>
+        </message>
+        <message>
+            <source>Open Backup</source>
+            <translation>Открыть «Резервное копирование»</translation>
+        </message>
+        <message>
+            <source>This is a rule of the anti-cheat, not of Wild OS. Everything else works as normal, and so do games that use other anti-cheat or none.</source>
+            <translation>Это правило античита, а не Wild OS. Всё остальное работает как обычно, как и игры с другим античитом или без него.</translation>
+        </message>
+        <message>
+            <source>Secure Boot and IOMMU are next, once the driver is signed.</source>
+            <translation>Безопасная загрузка и IOMMU будут следующими, когда драйвер будет подписан.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is next, once the driver is signed.</source>
+            <translation>Безопасная загрузка будет следующей, когда драйвер будет подписан.</translation>
+        </message>
+        <message>
+            <source>IOMMU is next, once the driver is signed.</source>
+            <translation>IOMMU будет следующим, когда драйвер будет подписан.</translation>
+        </message>
+        <message>
+            <source>Used by games with Easy Anti-Cheat for Linux, version 2. Turning these on changes nothing else about how your PC runs.</source>
+            <translation>Используются играми с Easy Anti-Cheat для Linux версии 2. Их включение больше никак не влияет на работу ПК.</translation>
+        </message>
+        <message>
+            <source>Pick a code, restart, and approve it on a blue screen.</source>
+            <translation>Выберите код, перезагрузите ПК и подтвердите его в синем меню.</translation>
+        </message>
+        <message>
+            <source>Turn on the switches in your PC's firmware</source>
+            <translation>Включить переключатели в микропрограмме ПК</translation>
+        </message>
+        <message>
+            <source>Turn on Secure Boot and IOMMU</source>
+            <translation>Включить безопасную загрузку и IOMMU</translation>
+        </message>
+        <message>
+            <source>Turn on Secure Boot</source>
+            <translation>Включить безопасную загрузку</translation>
+        </message>
+        <message>
+            <source>Turn on IOMMU</source>
+            <translation>Включить IOMMU</translation>
+        </message>
+        <message>
+            <source>One visit to your PC's firmware settings, with the steps to follow.</source>
+            <translation>Один заход в настройки микропрограммы ПК, с пошаговой инструкцией.</translation>
+        </message>
+        <message>
+            <source>First restart</source>
+            <translation>Первая перезагрузка</translation>
+        </message>
+        <message>
+            <source>Second restart</source>
+            <translation>Вторая перезагрузка</translation>
+        </message>
+        <message>
+            <source>Check</source>
+            <translation>Проверка</translation>
+        </message>
+        <message>
+            <source>Wild OS looks again and tells you the games will start.</source>
+            <translation>Wild OS проверит снова и сообщит, что игры запустятся.</translation>
+        </message>
+        <message>
+            <source>Wild OS does these in the order that keeps your screen working. There are two restarts, and it brings you back here after each.</source>
+            <translation>Wild OS делает это в порядке, при котором экран продолжает работать. Будет две перезагрузки, и после каждой вы вернётесь сюда.</translation>
+        </message>
+        <message>
+            <source>Wild OS does this in the order that keeps your screen working. There is one restart, and it brings you back here after it.</source>
+            <translation>Wild OS делает это в порядке, при котором экран продолжает работать. Будет одна перезагрузка, и после неё вы вернётесь сюда.</translation>
+        </message>
+        <message>
+            <source>Windows on this PC uses BitLocker. It may ask for its recovery key once after step %1.</source>
+            <translation>Windows на этом ПК использует BitLocker. После шага %1 она может один раз запросить ключ восстановления.</translation>
+        </message>
+        <message>
+            <source>How to find it</source>
+            <translation>Как его найти</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Не сейчас</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Начать</translation>
+        </message>
+        <message>
+            <source>Set up signing</source>
+            <translation>Настроить подпись</translation>
+        </message>
+        <message>
+            <source>Your code</source>
+            <translation>Ваш код</translation>
+        </message>
+        <message>
+            <source>The blue screen</source>
+            <translation>Синее меню</translation>
+        </message>
+        <message>
+            <source>Secure Boot only loads drivers it trusts. Wild OS can sign the NVIDIA driver with a key made for this PC.</source>
+            <translation>Безопасная загрузка допускает только доверенные драйверы. Wild OS может подписать драйвер NVIDIA ключом, созданным для этого ПК.</translation>
+        </message>
+        <message>
+            <source>Secure Boot only loads drivers it trusts. Wild OS can sign the drivers built on this PC with a key made for it.</source>
+            <translation>Безопасная загрузка допускает только доверенные драйверы. Wild OS может подписать драйверы, собранные на этом ПК, ключом, созданным для него.</translation>
+        </message>
+        <message>
+            <source>You approve that key once, on a blue screen that appears the next time the PC starts. The next two steps get you ready for it.</source>
+            <translation>Вы подтверждаете этот ключ один раз в синем меню, которое появится при следующем запуске ПК. Следующие два шага подготовят вас к этому.</translation>
+        </message>
+        <message>
+            <source>Asks for your password</source>
+            <translation>Запросит пароль</translation>
+        </message>
+        <message>
+            <source>Or skip signing</source>
+            <translation>Или пропустите подпись</translation>
+        </message>
+        <message>
+            <source>Use the open driver instead</source>
+            <translation>Использовать открытый драйвер</translation>
+        </message>
+        <message>
+            <source>It is already signed, so there is nothing to approve. Games run slower on it.</source>
+            <translation>Он уже подписан, поэтому подтверждать ничего не нужно. Игры на нём работают медленнее.</translation>
+        </message>
+        <message>
+            <source>Graphics driver</source>
+            <translation>Графический драйвер</translation>
+        </message>
+        <message>
+            <source>Your one-time code</source>
+            <translation>Ваш одноразовый код</translation>
+        </message>
+        <message>
+            <source>Eight digits</source>
+            <translation>Восемь цифр</translation>
+        </message>
+        <message>
+            <source>Your own code</source>
+            <translation>Свой код</translation>
+        </message>
+        <message>
+            <source>Write it down or take a photo. You will type it on the blue screen, where nothing shows as you type.</source>
+            <translation>Запишите его или сфотографируйте. Вы будете вводить его в синем меню, где вводимые символы не отображаются.</translation>
+        </message>
+        <message>
+            <source>It works once. After the restart Wild OS forgets it.</source>
+            <translation>Он действует один раз. После перезагрузки Wild OS его забудет.</translation>
+        </message>
+        <message>
+            <source>Choose my own code</source>
+            <translation>Выбрать свой код</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Назад</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Далее</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Что делать в синем меню</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Когда появится синее меню, %1. Оно ждёт 10 секунд, а затем продолжает без вас.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>нажмите любую клавишу</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Выберите %1, затем %2, затем %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Введите свой код %1 и нажмите Enter. Вводимые символы не отображаются.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Выберите %1. Затем Wild OS запустится как обычно.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Используйте клавиши со стрелками и Enter. Мышь там не работает. Сначала сфотографируйте эту страницу.</translation>
+        </message>
+        <message>
+            <source>If you miss it, nothing breaks. Wild OS starts as normal and you can try again from here.</source>
+            <translation>Если вы его пропустите, ничего не сломается. Wild OS запустится как обычно, и вы сможете повторить попытку отсюда.</translation>
+        </message>
+        <message>
+            <source>Restart later</source>
+            <translation>Перезагрузить позже</translation>
+        </message>
+        <message>
+            <source>This PC has a TPM 2.0 chip, but it is turned off in the firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.</source>
+            <translation>В этом ПК есть чип TPM 2.0, но он отключён в микропрограмме, на экране настроек, который появляется до Wild OS. Wild OS может перезагрузить ПК сразу в него.</translation>
+        </message>
+        <message>
+            <source>IOMMU is a switch in your PC's firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.</source>
+            <translation>IOMMU это переключатель в микропрограмме ПК, на экране настроек, который появляется до Wild OS. Wild OS может перезагрузить ПК сразу в него.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is a switch in your PC's firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.</source>
+            <translation>Безопасная загрузка это переключатель в микропрограмме ПК, на экране настроек, который появляется до Wild OS. Wild OS может перезагрузить ПК сразу в него.</translation>
+        </message>
+        <message>
+            <source>What to look for</source>
+            <translation>Что искать</translation>
+        </message>
+        <message>
+            <source>Open the %1 or %2 tab.</source>
+            <translation>Откройте вкладку %1 или %2.</translation>
+        </message>
+        <message>
+            <source>This PC has an Intel processor, so find %1. It may be under %2.</source>
+            <translation>В этом ПК процессор Intel, поэтому найдите %1. Он может быть в разделе %2.</translation>
+        </message>
+        <message>
+            <source>This PC has an AMD processor, so find %1 or %2.</source>
+            <translation>В этом ПК процессор AMD, поэтому найдите %1 или %2.</translation>
+        </message>
+        <message>
+            <source>Set it to %1.</source>
+            <translation>Установите значение %1.</translation>
+        </message>
+        <message>
+            <source>%1. On most PCs that is F10.</source>
+            <translation>%1. На большинстве ПК это F10.</translation>
+        </message>
+        <message>
+            <source>This PC has an Intel processor, so find %1.</source>
+            <translation>В этом ПК процессор Intel, поэтому найдите %1.</translation>
+        </message>
+        <message>
+            <source>Find %1 and set it to %2.</source>
+            <translation>Найдите %1 и установите значение %2.</translation>
+        </message>
+        <message>
+            <source>If it asks, choose %1.</source>
+            <translation>Если появится запрос, выберите %1.</translation>
+        </message>
+        <message>
+            <source>Every make of PC words this a little differently. Take a photo of these steps before you restart.</source>
+            <translation>Каждый производитель ПК называет это немного по-своему. Сфотографируйте эти шаги перед перезагрузкой.</translation>
+        </message>
+        <message>
+            <source>On an AMD PC</source>
+            <translation>На ПК с AMD</translation>
+        </message>
+        <message>
+            <source>On an Intel PC</source>
+            <translation>На ПК с Intel</translation>
+        </message>
+        <message>
+            <source>Look for %1 or %2.</source>
+            <translation>Ищите %1 или %2.</translation>
+        </message>
+        <message>
+            <source>Look for %1.</source>
+            <translation>Ищите %1.</translation>
+        </message>
+        <message>
+            <source>Look for %1 or %2. It is sometimes on the same page as %3.</source>
+            <translation>Ищите %1 или %2. Иногда это на той же странице, что и %3.</translation>
+        </message>
+        <message>
+            <source>Sign the graphics driver first.</source>
+            <translation>Сначала подпишите графический драйвер.</translation>
+        </message>
+        <message>
+            <source>With Secure Boot on and the NVIDIA driver unsigned, the screen falls back to the basic driver.</source>
+            <translation>Если безопасная загрузка включена, а драйвер NVIDIA не подписан, экран переключится на базовый драйвер.</translation>
+        </message>
+        <message>
+            <source>Sign the driver</source>
+            <translation>Подписать драйвер</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC first.</source>
+            <translation>Сначала подпишите драйверы, собранные на этом ПК.</translation>
+        </message>
+        <message>
+            <source>With Secure Boot on, drivers that are not signed do not load.</source>
+            <translation>Когда безопасная загрузка включена, неподписанные драйверы не загружаются.</translation>
+        </message>
+        <message>
+            <source>Sign the drivers</source>
+            <translation>Подписать драйверы</translation>
+        </message>
+        <message>
+            <source>This PC has no Secure Boot keys yet.</source>
+            <translation>На этом ПК ещё нет ключей безопасной загрузки.</translation>
+        </message>
+        <message>
+            <source>Choose Restore factory keys before turning Secure Boot on, or it will not switch on.</source>
+            <translation>Перед включением безопасной загрузки выберите Restore factory keys, иначе она не включится.</translation>
+        </message>
+        <message>
+            <source>Windows on this PC uses BitLocker. After this change, Windows may ask for its recovery key once.</source>
+            <translation>Windows на этом ПК использует BitLocker. После этого изменения Windows может один раз запросить ключ восстановления.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is off too. You can turn both on in the same visit.</source>
+            <translation>Безопасная загрузка тоже выключена. Оба параметра можно включить за один заход.</translation>
+        </message>
+        <message>
+            <source>Show the Secure Boot steps</source>
+            <translation>Показать шаги для безопасной загрузки</translation>
+        </message>
+        <message>
+            <source>Do not choose Clear.</source>
+            <translation>Не выбирайте Clear.</translation>
+        </message>
+        <message>
+            <source>Clearing the security chip can lock an encrypted disk. Only turn it on.</source>
+            <translation>Очистка защитного чипа может заблокировать зашифрованный диск. Только включите его.</translation>
+        </message>
+        <message>
+            <source>This PC can't restart straight into its firmware settings. As it starts, press the key it shows for setup, often F2, F10 or Delete.</source>
+            <translation>Этот ПК не может перезагрузиться сразу в настройки микропрограммы. Во время запуска нажмите клавишу входа в настройки, которую он покажет, чаще всего F2, F10 или Delete.</translation>
+        </message>
+        <message>
+            <source>Show these steps again after the restart</source>
+            <translation>Показать эти шаги снова после перезагрузки</translation>
+        </message>
+        <message>
+            <source>Do it later</source>
+            <translation>Сделать позже</translation>
+        </message>
+        <message>
+            <source>Restart into firmware settings</source>
+            <translation>Перезагрузить в настройки микропрограммы</translation>
+        </message>
+        <message>
+            <source>These drivers are not signed, and they did not come with Wild OS. Games with Easy Anti-Cheat will not start while any of them is loaded.</source>
+            <translation>Эти драйверы не подписаны и не входят в Wild OS. Игры с Easy Anti-Cheat не запустятся, пока загружен хотя бы один из них.</translation>
+        </message>
+        <message>
+            <source>A virtual camera, added by a screen recording app.</source>
+            <translation>Виртуальная камера, добавленная программой для записи экрана.</translation>
+        </message>
+        <message>
+            <source>Runs virtual machines for VirtualBox.</source>
+            <translation>Запускает виртуальные машины VirtualBox.</translation>
+        </message>
+        <message>
+            <source>Runs virtual machines.</source>
+            <translation>Запускает виртуальные машины.</translation>
+        </message>
+        <message>
+            <source>A driver for a Wi-Fi adapter.</source>
+            <translation>Драйвер адаптера Wi-Fi.</translation>
+        </message>
+        <message>
+            <source>A driver added to this PC.</source>
+            <translation>Драйвер, добавленный на этот ПК.</translation>
+        </message>
+        <message>
+            <source>Loaded</source>
+            <translation>Загружен</translation>
+        </message>
+        <message>
+            <source>How to remove</source>
+            <translation>Как удалить</translation>
+        </message>
+        <message>
+            <source>Wild OS can't sign these for you. Remove the ones you do not need, or ask whoever makes them for a signed version.</source>
+            <translation>Wild OS не может подписать их за вас. Удалите ненужные или попросите их разработчика о подписанной версии.</translation>
+        </message>
+        <message>
+            <source>Every driver loaded now is signed.</source>
+            <translation>Все загруженные сейчас драйверы подписаны.</translation>
+        </message>
+        <message>
+            <source>Removing %1</source>
+            <translation>Удаление %1</translation>
+        </message>
+        <message>
+            <source>%1 came with the package %2. Uninstall the app that added it, in Installed apps, and it goes too.</source>
+            <translation>%1 установлен вместе с пакетом %2. Удалите добавившее его приложение в разделе «Установленные приложения», и он тоже исчезнет.</translation>
+        </message>
+        <message>
+            <source>%1 was not installed from a package, so it has to be removed the way it was added.</source>
+            <translation>%1 установлен не из пакета, поэтому удалить его нужно тем же способом, каким он был добавлен.</translation>
+        </message>
+        <message>
+            <source>Open Installed apps</source>
+            <translation>Открыть «Установленные приложения»</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Закрыть</translation>
         </message>
     </context>
     <context>
@@ -1828,6 +2742,33 @@
         </message>
     </context>
     <context>
+        <name>CategoryPage</name>
+        <message>
+            <source>Ready</source>
+            <translation>Готово</translation>
+        </message>
+        <message>
+            <source>Not available on this PC</source>
+            <translation>Недоступно на этом ПК</translation>
+        </message>
+        <message>
+            <source>Restart to finish</source>
+            <translation>Перезагрузите, чтобы завершить</translation>
+        </message>
+        <message>
+            <source>1 thing to fix</source>
+            <translation>Нужно исправить 1 пункт</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n things to fix</source>
+            <translation>
+                <numerusform>Нужно исправить %n пункт</numerusform>
+                <numerusform>Нужно исправить %n пункта</numerusform>
+                <numerusform>Нужно исправить %n пунктов</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
         <name>Clock</name>
         <message>
             <source>Nothing was changed. An administrator password is needed for this.</source>
@@ -1847,6 +2788,57 @@
         </message>
     </context>
     <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Использовать этот цвет</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Выберите цвет</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Оттенок</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Тон</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Шестнадцатеричный код</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Красный</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Зелёный</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Синий</translation>
+        </message>
+    </context>
+    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -1859,6 +2851,14 @@
         <message>
             <source>Your own colour</source>
             <translation>Свой цвет</translation>
+        </message>
+        <message>
+            <source>Folder colour</source>
+            <translation>Цвет папок</translation>
+        </message>
+        <message>
+            <source>For folders in Files and on the desktop.</source>
+            <translation>Для папок в «Файлах» и на рабочем столе.</translation>
         </message>
     </context>
     <context>
@@ -1882,6 +2882,13 @@
         <message>
             <source>The setting could not be changed.</source>
             <translation>Не удалось изменить параметр.</translation>
+        </message>
+    </context>
+    <context>
+        <name>CustomColourSwatch</name>
+        <message>
+            <source>Your own colour</source>
+            <translation>Свой цвет</translation>
         </message>
     </context>
     <context>
@@ -3106,6 +4113,77 @@
         </message>
     </context>
     <context>
+        <name>EdgeWidgetsPage</name>
+        <message>
+            <source>Show widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Clock, weather, your calendar and live readings in stacks along the edges of the screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">Вкл.</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">Откл.</translation>
+        </message>
+        <message>
+            <source>Choose widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Drag widgets onto any edge, move them between edges or take them away. You can also right-click the desktop and choose Edit widgets.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Edit widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Look and place</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Style</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cards sit on a backing plate like the rest of Wild OS; bare widgets sit straight on the wallpaper</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cards</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bare</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows and widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows can go over the widgets, or stop at them so the widgets always show</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows cover them</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows stop at them</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Readings come from this PC and Wild OS's own apps. Only Weather goes online, to fetch the forecast for the place you type.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
         <name>FileSearch</name>
         <message>
             <source>Your home folder</source>
@@ -3491,8 +4569,8 @@
             <translation>Сегодня никто не пытался подключиться.</translation>
         </message>
         <message>
-            <source>Kept on this PC for 7 days, then deleted. Nothing is sent anywhere.</source>
-            <translation>Хранится на этом компьютере 7 дней, затем удаляется. Ничего никуда не отправляется.</translation>
+            <source>Kept for 7 days, then deleted.</source>
+            <translation>Хранится 7 дней, затем удаляется.</translation>
         </message>
         <message>
             <source>Clear the list</source>
@@ -3518,8 +4596,8 @@
             <translation>Другие устройства смогут подключаться ко всему, что на этом компьютере ожидает подключений на указанном порту. Разрешайте только порт, который использует приложение, которому вы доверяете.</translation>
         </message>
         <message>
-            <source>WHAT TO ALLOW</source>
-            <translation>ЧТО РАЗРЕШИТЬ</translation>
+            <source>What to allow</source>
+            <translation>Что разрешить</translation>
         </message>
         <message>
             <source>An app</source>
@@ -3558,8 +4636,8 @@
             <translation>TCP и UDP.</translation>
         </message>
         <message>
-            <source>WHO CAN CONNECT</source>
-            <translation>КТО МОЖЕТ ПОДКЛЮЧАТЬСЯ</translation>
+            <source>Who can connect</source>
+            <translation>Кто может подключаться</translation>
         </message>
         <message>
             <source>Devices on this network</source>
@@ -3592,10 +4670,6 @@
         <message>
             <source>Only works if your router is set up to pass it on.</source>
             <translation>Работает, только если маршрутизатор настроен на передачу подключений.</translation>
-        </message>
-        <message>
-            <source>FOR HOW LONG</source>
-            <translation>НА КАКОЕ ВРЕМЯ</translation>
         </message>
         <message>
             <source>For how long</source>
@@ -3879,6 +4953,57 @@
         <message>
             <source>See what was blocked</source>
             <translation>Показать, что было заблокировано</translation>
+        </message>
+    </context>
+    <context>
+        <name>FolderColourPicker</name>
+        <message>
+            <source>Yellow</source>
+            <translation>Жёлтый</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Оранжевый</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Красный</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Розовый</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Фиолетовый</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Синий</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Бирюзовый</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Зелёный</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Серый</translation>
+        </message>
+        <message>
+            <source>Folder colour</source>
+            <translation>Цвет папок</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Свой цвет</translation>
+        </message>
+        <message>
+            <source>Your own folder colour</source>
+            <translation>Свой цвет папок</translation>
         </message>
     </context>
     <context>
@@ -4673,12 +5798,12 @@
             <translation>Компьютер вернётся в состояние, в котором он был %1. Это займёт несколько минут, компьютер перезагрузится один раз.</translation>
         </message>
         <message>
-            <source>GOES BACK</source>
-            <translation>ВЕРНЁТСЯ</translation>
+            <source>Goes back</source>
+            <translation>Вернётся</translation>
         </message>
         <message>
-            <source>STAYS AS IT IS</source>
-            <translation>ОСТАНЕТСЯ КАК ЕСТЬ</translation>
+            <source>Stays as it is</source>
+            <translation>Останется как есть</translation>
         </message>
         <message>
             <source>Your files, Mail, Calendar and Notes</source>
@@ -4739,6 +5864,10 @@
             <source>The driver could not be changed. Check the internet connection and try again.</source>
             <translation>Не удалось изменить драйвер. Проверьте подключение к интернету и повторите попытку.</translation>
         </message>
+        <message>
+            <source>NVIDIA's own build needs a GeForce GTX 16 or RTX 20 series card or newer, so the driver was not changed.</source>
+            <translation>Собственной сборке NVIDIA нужна видеокарта GeForce серии GTX 16 или RTX 20 либо новее, поэтому драйвер не изменён.</translation>
+        </message>
     </context>
     <context>
         <name>GraphicsDriverPage</name>
@@ -4779,14 +5908,6 @@
             <translation>Входит в Wild OS и работает на каждой видеокарте NVIDIA. Подходит для повседневной работы, медленнее в играх и 3D.</translation>
         </message>
         <message>
-            <source>NVIDIA's driver</source>
-            <translation>Драйвер NVIDIA</translation>
-        </message>
-        <message>
-            <source>Much faster in games and 3D. Made by NVIDIA, closed source, installed from Debian. Supports GeForce GTX 900 series cards up to RTX 40 series; RTX 50 cards keep the open driver for now.</source>
-            <translation>Значительно быстрее в играх и 3D. Разработан NVIDIA, закрытый исходный код, устанавливается из Debian. Поддерживает видеокарты от GeForce GTX 900 до RTX 40, а для карт RTX 50 пока остаётся открытый драйвер.</translation>
-        </message>
-        <message>
             <source>Install NVIDIA's driver</source>
             <translation>Установить драйвер NVIDIA</translation>
         </message>
@@ -4825,6 +5946,54 @@
         <message>
             <source>Restart now</source>
             <translation>Перезагрузить сейчас</translation>
+        </message>
+        <message>
+            <source>Using NVIDIA's driver %1, built by NVIDIA</source>
+            <translation>Используется драйвер NVIDIA %1, собранный NVIDIA</translation>
+        </message>
+        <message>
+            <source>Using NVIDIA's driver %1, built by Debian</source>
+            <translation>Используется драйвер NVIDIA %1, собранный Debian</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver, built by Debian</source>
+            <translation>Драйвер NVIDIA, собранный Debian</translation>
+        </message>
+        <message>
+            <source>Much faster in games and 3D. Made by NVIDIA, closed source, version 550 as Debian ships it. Supports GeForce GTX 900 series cards up to RTX 40 series; RTX 50 cards keep the open driver for now.</source>
+            <translation>Намного быстрее в играх и 3D. Создан NVIDIA, с закрытым кодом, версия 550 в том виде, в каком её поставляет Debian. Поддерживает видеокарты GeForce от серии GTX 900 до серии RTX 40; карты RTX 50 пока остаются на открытом драйвере.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver, built by NVIDIA</source>
+            <translation>Драйвер NVIDIA, собранный NVIDIA</translation>
+        </message>
+        <message>
+            <source>NVIDIA's newest drivers, straight from NVIDIA, with HDR and variable refresh rate on the desktop. Choose the version below; updates within it come with Wild OS's.</source>
+            <translation>Новейшие драйверы NVIDIA напрямую от NVIDIA, с HDR и переменной частотой обновления на рабочем столе. Выберите версию ниже; её обновления приходят вместе с обновлениями Wild OS.</translation>
+        </message>
+        <message>
+            <source>Needs a GeForce GTX 16 or RTX 20 series card or newer, so this card can't use it.</source>
+            <translation>Нужна видеокарта GeForce серии GTX 16 или RTX 20 либо новее, поэтому эта карта не может его использовать.</translation>
+        </message>
+        <message>
+            <source>Version</source>
+            <translation>Версия</translation>
+        </message>
+        <message>
+            <source>The newest is best for recent games and cards. An older one is there if a game or app misbehaves with it.</source>
+            <translation>Новейшая лучше всего подходит для свежих игр и видеокарт. Более старая есть на случай, если игра или приложение работает с ней плохо.</translation>
+        </message>
+        <message>
+            <source>%1 (newest)</source>
+            <translation>%1 (новейшая)</translation>
+        </message>
+        <message>
+            <source>Change to version %1</source>
+            <translation>Перейти на версию %1</translation>
+        </message>
+        <message>
+            <source>Install NVIDIA's driver, version %1</source>
+            <translation>Установить драйвер NVIDIA, версия %1</translation>
         </message>
     </context>
     <context>
@@ -4873,8 +6042,8 @@
             <translation>Что вы можете сделать</translation>
         </message>
         <message>
-            <source>TECHNICAL DETAIL</source>
-            <translation>ТЕХНИЧЕСКИЕ СВЕДЕНИЯ</translation>
+            <source>Technical detail</source>
+            <translation>Технические сведения</translation>
         </message>
         <message>
             <source>Copied</source>
@@ -5060,8 +6229,8 @@
             <translation>Показать ещё %1</translation>
         </message>
         <message>
-            <source>Kept on this PC for 30 days, then deleted. Nothing is sent anywhere.</source>
-            <translation>Хранится на этом компьютере 30 дней, затем удаляется. Ничего никуда не отправляется.</translation>
+            <source>Kept for 30 days, then deleted.</source>
+            <translation>Хранится 30 дней, затем удаляется.</translation>
         </message>
         <message>
             <source>Save as a file</source>
@@ -9080,6 +10249,18 @@
             <source>%1 seconds</source>
             <translation>%1 с</translation>
         </message>
+        <message>
+            <source>Show notification banners</source>
+            <translation>Показывать баннеры уведомлений</translation>
+        </message>
+        <message>
+            <source>Top right</source>
+            <translation>Справа вверху</translation>
+        </message>
+        <message>
+            <source>Bottom right</source>
+            <translation>Справа внизу</translation>
+        </message>
     </context>
     <context>
         <name>OldAppCompatibilityPage</name>
@@ -9923,6 +11104,109 @@
             <source>The languages the on-screen keyboard types in</source>
             <translation>Языки, на которых печатает экранная клавиатура</translation>
         </message>
+        <message>
+            <source>Top bar</source>
+            <translation>Верхняя панель</translation>
+        </message>
+        <message>
+            <source>Shortcuts, what is playing and live readings along the top</source>
+            <translation>Ярлыки, что сейчас играет и показатели в реальном времени</translation>
+        </message>
+        <message>
+            <source>Gaming</source>
+            <translation>Игры</translation>
+        </message>
+        <message>
+            <source>Steam and games</source>
+            <translation>Steam и игры</translation>
+        </message>
+        <message>
+            <source>Phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Link your phone for notifications, texts, calls and files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Clock, weather and live readings along the edges of the screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam, Windows games, GameMode and the performance overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anti-cheat</source>
+            <translation>Античит</translation>
+        </message>
+        <message>
+            <source>Whether this PC can run games with Easy Anti-Cheat</source>
+            <translation>Может ли этот ПК запускать игры с Easy Anti-Cheat</translation>
+        </message>
+    </context>
+    <context>
+        <name>PairDialog</name>
+        <message>
+            <source>Pair with %1?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not paired</source>
+            <translation type="unfinished">Не сопряжено</translation>
+        </message>
+        <message>
+            <source>Pair a phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected with a cable</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waiting for your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Code %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check the same code is showing on your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Now choose Pair on your phone too</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug your phone into this computer with a cable, then on the phone open Settings &gt; Computer and choose Pair.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pairing stays between these two devices. Nothing goes through the internet, and you can unpair from either side.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Close</source>
+            <translation type="unfinished">Закрыть</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Отмена</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation type="unfinished">Повторить</translation>
+        </message>
+        <message>
+            <source>Codes match, pair</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>PasswordCheck</name>
@@ -10137,16 +11421,200 @@
             <translation>Расположение панели задач</translation>
         </message>
         <message>
-            <source>Along the bottom of the screen like Windows, or along the top</source>
-            <translation>Внизу экрана, как в Windows, или вверху</translation>
-        </message>
-        <message>
             <source>Bottom</source>
             <translation>Внизу</translation>
         </message>
         <message>
             <source>Top</source>
             <translation>Вверху</translation>
+        </message>
+        <message>
+            <source>Along the bottom of the screen like Windows, along the top, or upright on the left or right</source>
+            <translation>Вдоль нижнего края экрана, как в Windows, вдоль верхнего или вертикально слева или справа</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <comment>taskbar on the left edge of the screen</comment>
+            <translation>Слева</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <comment>taskbar on the right edge of the screen</comment>
+            <translation>Справа</translation>
+        </message>
+    </context>
+    <context>
+        <name>PhoneLink</name>
+        <message>
+            <source>Pairing was turned down on one of the screens.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The phone could not prove who it is, so it was not paired. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No phone answered in two minutes. Try again when your phone is ready.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The connection to the phone dropped before pairing finished. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pairing could not start: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The answer did not reach the phone link.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The phone could not be unpaired. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That setting could not be changed. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your phone is not connected, so it could not ring.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The files did not go. Check your phone is in reach with Files and photos on.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Some files did not go. Check your phone is in reach and send those again.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>PhonePage</name>
+        <message>
+            <source>That did not work</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Link your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>See your phone's notifications, texts and calls here, share the clipboard and files, and use it as a hotspot. It works with Wild OS Mobile, straight between the two, with no account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pair a phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected nearby</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not connected</source>
+            <translation type="unfinished">Нет подключения</translation>
+        </message>
+        <message>
+            <source>%1%</source>
+            <translation type="unfinished">%1%</translation>
+        </message>
+        <message>
+            <source>Wild OS Mobile</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ring phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Unpair</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Notifications</source>
+            <translation type="unfinished">Уведомления</translation>
+        </message>
+        <message>
+            <source>Phone notifications show here, and you can reply from them</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Calls and texts</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Answer calls with this computer's speakers and mic, and send texts</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Shared clipboard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Copy on one, paste on the other. Passwords and codes stay put unless you tap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Files and photos</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New photos and downloads from your phone appear in Files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Instant hotspot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your phone shows in the network list. No password needed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">Вкл.</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">Откл.</translation>
+        </message>
+        <message>
+            <source>Security</source>
+            <translation type="unfinished">Безопасность</translation>
+        </message>
+        <message>
+            <source>Approve with your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Admin prompts and sudo can ask for your fingerprint on the phone. Your password always works too.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send to %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Unpair %1?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This computer and the phone forget each other, on both sides. You can pair them again at any time.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Отмена</translation>
         </message>
     </context>
     <context>
@@ -10819,6 +12287,10 @@
             <source>Wild OS couldn't download it. Check you're online, then try again.</source>
             <translation>Wild OS не удалось скачать его. Проверьте, что вы в сети, и повторите попытку.</translation>
         </message>
+        <message>
+            <source>Wild OS couldn't download its driver. Check you're online, then try again.</source>
+            <translation>Wild OS не удалось скачать драйвер. Проверьте подключение к интернету и повторите попытку.</translation>
+        </message>
     </context>
     <context>
         <name>PrintersAdvancedPage</name>
@@ -11005,6 +12477,10 @@
         <message>
             <source>Get driver</source>
             <translation>Получить драйвер</translation>
+        </message>
+        <message>
+            <source>Wild OS downloads this driver when you add the printer</source>
+            <translation>Wild OS скачает этот драйвер, когда вы добавите принтер</translation>
         </message>
     </context>
     <context>
@@ -11552,66 +13028,6 @@
             <source>Restart now</source>
             <translation>Перезагрузить сейчас</translation>
         </message>
-        <message>
-            <source>Compatibility</source>
-            <translation>Совместимость</translation>
-        </message>
-        <message>
-            <source>Learn more</source>
-            <translation>Подробнее</translation>
-        </message>
-        <message>
-            <source>Learn more about Steam and 32-bit apps</source>
-            <translation>Подробнее о Steam и 32-разрядных приложениях</translation>
-        </message>
-        <message>
-            <source>Steam and 32-bit apps</source>
-            <translation>Steam и 32-разрядные приложения</translation>
-        </message>
-        <message>
-            <source>Off at Strict and Maximum protection, which keep the 32-bit part of the system out.</source>
-            <translation>Отключено на Строгом и Максимальном уровнях защиты, которые не допускают 32-разрядную часть системы.</translation>
-        </message>
-        <message>
-            <source>Turning it on. This can take a minute or two…</source>
-            <translation>Включение. Это может занять минуту или две…</translation>
-        </message>
-        <message>
-            <source>Turning it off. This can take a minute or two…</source>
-            <translation>Отключение. Это может занять минуту или две…</translation>
-        </message>
-        <message>
-            <source>On. Steam, older games and game controllers work, and your protection is a little lower while it is.</source>
-            <translation>Включено. Steam, старые игры и игровые контроллеры работают, а ваша защита при этом немного ниже.</translation>
-        </message>
-        <message>
-            <source>Off for security. Steam and many older games are 32-bit and need this on, and it also turns on Steam's game controller support. Turning it on lowers your protection a little and needs a restart.</source>
-            <translation>Отключено ради безопасности. Steam и многие старые игры 32-разрядные, и им это нужно включить; это также включает поддержку игровых контроллеров Steam. Включение немного снижает вашу защиту и требует перезагрузки.</translation>
-        </message>
-        <message>
-            <source>Strict and Maximum protection keep this off</source>
-            <translation>На Строгом и Максимальном уровнях защиты это остаётся отключённым</translation>
-        </message>
-        <message>
-            <source>Show a performance overlay in games</source>
-            <translation>Показывать индикатор производительности в играх</translation>
-        </message>
-        <message>
-            <source>Turning it off…</source>
-            <translation>Выключение…</translation>
-        </message>
-        <message>
-            <source>Downloading the overlay…</source>
-            <translation>Загрузка индикатора…</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
-            <translation>Частота кадров, время кадра, нагрузка и температура процессора и графики. Сначала установите Steam из Store.</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
-            <translation>Частота кадров, время кадра, нагрузка и температура процессора и графики в играх на Vulkan и Proton. Left Shift+F12 скрывает его.</translation>
-        </message>
     </context>
     <context>
         <name>Processor</name>
@@ -11626,6 +13042,1976 @@
         <message>
             <source>The setting could not be changed.</source>
             <translation>Не удалось изменить параметр.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectApplyingPage</name>
+        <message>
+            <source>Finishing up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Putting it all in place</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You can keep working while this runs. Nothing is lost if the power goes off part way: each change only takes effect once it's been checked.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep cold and test</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Продолжить</translation>
+        </message>
+        <message>
+            <source>Secure Boot on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey linked to the disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Backup YubiKey linked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN sealed to Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New recovery key made and checked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery key checked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown and lockdown password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold after %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Skipped</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Setting up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waiting</source>
+            <translation type="unfinished">Ожидание</translation>
+        </message>
+        <message>
+            <source>Didn't work</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Testing cold sleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Test next</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">Готово</translation>
+        </message>
+        <message>
+            <source>The PC will go cold once to check everything works: it wipes the key from memory and sleeps. Wake it, and it asks for %1. That's exactly what waking after the cut-off looks like from now on.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectCheckPage</name>
+        <message>
+            <source>Here is where this PC stands</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>We looked at the hardware and settings that decide how well your files are protected. Green is already done. Blue is something this set-up will take care of.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">Шифрование диска</translation>
+        </message>
+        <message>
+            <source>Ready</source>
+            <translation type="unfinished">Готово</translation>
+        </message>
+        <message>
+            <source>On. %1 with a slow, memory-hard password key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On. %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">Откл.</translation>
+        </message>
+        <message>
+            <source>Off. Anyone who takes this PC can read what's on it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Security chip (TPM 2.0)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Found, made by %1, ready to use</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Found, ready to use</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not ready</source>
+            <translation type="unfinished">Не готово</translation>
+        </message>
+        <message>
+            <source>Found, but it isn't ready to use. It may be switched off in the firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not found</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not found, so TPM plus PIN isn't offered</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation type="unfinished">Безопасная загрузка</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">Вкл.</translation>
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switched off in this PC's firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation type="unfinished">Недоступно</translation>
+        </message>
+        <message>
+            <source>This PC started the old way (legacy BIOS), which has no Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Security key</source>
+            <translation type="unfinished">Ключ безопасности</translation>
+        </message>
+        <message>
+            <source>%1 plugged in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 keys plugged in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug in later</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>None plugged in. A YubiKey 5 or any FIDO2 key works</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep</source>
+            <translation type="unfinished">Спящий режим</translation>
+        </message>
+        <message>
+            <source>Goes cold by hibernating to the encrypted disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold by wiping the key from memory</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Fingerprint reader</source>
+            <translation type="unfinished">Сканер отпечатков пальцев</translation>
+        </message>
+        <message>
+            <source>Found. Never used to open the disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation type="unfinished">Графика</translation>
+        </message>
+        <message>
+            <source>Check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>NVIDIA's own driver needs Wild OS's key in the firmware before Secure Boot goes on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>NVIDIA, with its own driver running</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>NVIDIA, on the open driver</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Heads up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up has changed since the chip last checked it, so the next start may ask for your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Checked in 1 second. Nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message numerus="yes">
+            <source>Checked in %n seconds. Nothing was changed.</source>
+            <translation type="unfinished">
+                <numerusform />
+                <numerusform />
+                <numerusform />
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectDonePage</name>
+        <message>
+            <source>None</source>
+            <translation type="unfinished">Нет</translation>
+        </message>
+        <message>
+            <source>Weak</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Fair</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strong</source>
+            <translation type="unfinished">Сильное</translation>
+        </message>
+        <message>
+            <source>Very strong</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>All done</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC now has peak protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your protection is set up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC is now ready to travel</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC now has everyday protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Here's what that means in practice, including the one thing no setting can promise.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">Готово</translation>
+        </message>
+        <message>
+            <source>Print a summary</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Takes it while switched off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation type="unfinished">Остановлено</translation>
+        </message>
+        <message>
+            <source>Not stopped</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The disk isn't encrypted</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1, or %2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Takes it while asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped after %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key stays in memory while it sleeps</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Takes it while it's on and locked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped by Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lock screen only</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown, with Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key is in memory behind the lock screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Changes start-up files while you're away</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot and the security chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation type="unfinished">Безопасная загрузка</translation>
+        </message>
+        <message>
+            <source>Secure Boot is off</source>
+            <translation type="unfinished">Безопасная загрузка отключена</translation>
+        </message>
+        <message>
+            <source>Copies the disk to guess the password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Slowed down</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk password still opens it. Each guess is slow, so a long password holds</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forces you to use your fingerprint</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped after Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Only your memory opens it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forces you to give up a password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No software can. In the UK a court can order it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reads the memory chips of a sleeping PC in a lab</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Very hard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What's open stays in memory while asleep. Switching off clears it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strength: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If someone %1: %2. %3.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You can change any part of this in Settings &gt; Privacy and security &gt; Advanced protection.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If someone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Result</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Because of</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep the key off the laptop</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On your keys, not in the bag the laptop lives in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery key in two places</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Paper, away from the PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Practise Lockdown once</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ctrl+Alt+End, so it's second nature</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectEncryptionPage</name>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">Шифрование диска</translation>
+        </message>
+        <message>
+            <source>The foundation everything else builds on. Your disk was encrypted when Wild OS was installed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The foundation everything else builds on. This PC's disk isn't encrypted.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Already on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not encrypted</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing to do here</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Status</source>
+            <translation type="unfinished">Состояние</translation>
+        </message>
+        <message>
+            <source>On, for Wild OS and everything you save</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cipher</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Password to key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1, slow and memory-hard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Swap and hibernate</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Swap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Inside the encrypted disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>In memory only, never written to disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A thief who takes the PC while it's switched off and reads the disk in another computer</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone pulling the drive out to copy your files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Selling or recycling the PC without wiping it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Every file is scrambled with a key that only your unlock method can open. Without it, the disk is random noise. There is no known shortcut for AES-256, including with quantum computers.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectHomePage</name>
+        <message>
+            <source>Just a home PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Just a home PC: are you sure?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That's a fair choice for a desktop that never leaves the house. Here's exactly what changes, so it's a decision and not a surprise.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep encryption on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">Готово</translation>
+        </message>
+        <message>
+            <source>Turn encryption off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You keep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lock screen, password and fingerprint sign-in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Panic key, firewall and everything else in Wild OS</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Starts straight to the desktop, no disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You give up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who takes the PC can read every file on it by plugging the drive into another computer</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Saved passwords in your browser and app sign-ins can be lifted the same way</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Selling or recycling the PC means wiping it properly first</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>I understand anyone with this PC in their hands could read my files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC's disk isn't encrypted,</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>so there's nothing to turn off. The lock screen, panic key and firewall stay as they are.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turning encryption off isn't available yet.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Until it is, the disk stays encrypted. Day to day that costs nothing but typing your password at start-up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turning encryption off has started.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It runs in the background, and you can keep using the PC while it does.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turning encryption off takes a while</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>and runs in the background. Turning it back on later means encrypting the disk in place, which this set-up can't do yet.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectInfoPanel</name>
+        <message>
+            <source>What this protects you from</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How it works</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectLockdownPage</name>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>One move that makes the PC need your memory again, for the moments when there's no time to switch off.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Works on the desktop and the lock screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown with Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How it goes cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep my apps open</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleeps with the key wiped. Back where you were once you unlock</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Hibernate</source>
+            <translation type="unfinished">Гибернация</translation>
+        </message>
+        <message>
+            <source>Saves everything to the encrypted disk and powers off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A long password that is the only way back after a lockdown. Your everyday PIN stays short.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Change</source>
+            <translation type="unfinished">Изменить</translation>
+        </message>
+        <message>
+            <source>Set password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown password, at least 12 characters</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Отмена</translation>
+        </message>
+        <message>
+            <source>When you trigger it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Locks the screen and clears the clipboard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cuts Wi-Fi, network and Bluetooth</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turns off fingerprint and security keys</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Saves your apps to the encrypted disk and powers off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wipes the key from memory and sleeps</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waking needs your lockdown password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waking needs %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone grabbing the laptop while it's open in front of you</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Being made to unlock with your finger: after Lockdown, only your memory opens it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It takes the PC from warm, where the key is in memory, to cold in about two seconds.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectNeedsPage</name>
+        <message>
+            <source>Just a home PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A desktop that stays in the house, with nothing on it you would worry about.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing added at start-up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lock screen and panic key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Firewall and sign-in stay as they are</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Most people. Your files, photos and accounts stay private if the PC is stolen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">Шифрование диска</translation>
+        </message>
+        <message>
+            <source>Lockdown with Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold after 3 hours asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On the move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Laptops that travel, work machines, anything with client or company data.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything in Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot and TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold after 1 hour asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Peak protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Journalists, people at real risk, or anyone who just wants the strongest set-up there is.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything in On the move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey plus PIN to start</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold after 15 minutes asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What does this PC need protecting from?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encryption only matters when someone else has your PC in their hands. How likely that is, and who they might be, decides how far to go. You can change this any time.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Rather pick each setting yourself?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose settings one by one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 changes nothing on this PC unless you ask it to turn disk encryption off. The lock screen, panic key and firewall stay as they are.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Working out what %1 needs on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything is already in place.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes, with no restart.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes and one restart.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 sets up %2 things. We check this PC first and only ask you for the parts a computer can't do for you, like plugging in a key or choosing a PIN.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPC</name>
+        <message>
+            <source>The administrator password wasn't given, so nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Protect this PC didn't answer, so nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPage</name>
+        <message>
+            <source>Step %1 of 10</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Продолжить</translation>
+        </message>
+        <message>
+            <source>Skip this step</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Back</source>
+            <translation type="unfinished">Назад</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectPinBoxes</name>
+        <message>
+            <source>Start-up PIN</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPlanPage</name>
+        <message>
+            <source>Your plan for %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything below is switched on for %1. Turn off anything you don't want, and we'll explain what that leaves open before you move on.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start</source>
+            <translation type="unfinished">Запуск</translation>
+        </message>
+        <message>
+            <source>Nothing left to set up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes, 1 restart. Save your work first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes, no restarts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep disk encryption on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">Шифрование диска</translation>
+        </message>
+        <message>
+            <source>Turn on Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open the disk with a YubiKey plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Also tie the disk to this PC's chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open the disk with this PC's chip plus a PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold after %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Already done. Stops anyone reading a PC they took switched off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stops start-up files being swapped while you're away</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Needs the key and your memory together, not just one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN as your second way in, if the key is lost</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A short PIN, checked by the chip, and only on this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The way back in if everything else is lost. On paper, never sent anywhere</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>One gesture throws the key out of memory and blocks fingerprint</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A sleeping laptop stops being an easy target</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing to do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation type="unfinished">Недоступно</translation>
+        </message>
+        <message>
+            <source>No TPM chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Already done</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 restart, %1 min</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation type="unfinished">%1 мин</translation>
+        </message>
+        <message>
+            <source>To turn encryption off, choose Just a home PC in Your needs.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encrypting a disk in place isn't available yet.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC has no TPM chip.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC started the old way (legacy BIOS), which has no Secure Boot.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Working out the plan for this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without Secure Boot, someone with this PC could change how it starts and catch your password the next time you type it. TPM plus PIN needs it too.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without a YubiKey, a copied disk can be guessed at for as long as someone likes, so your password has to be long.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without TPM plus PIN, there's no short PIN that only works on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without checking your recovery key, you won't know it still works until the day you need it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without Lockdown, a PC taken while it's on is only behind the lock screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without cold sleep, a sleeping laptop keeps its key in memory for as long as it sleeps.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPrint</name>
+        <message>
+            <source>Print</source>
+            <translation type="unfinished">Печать</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectRail</name>
+        <message>
+            <source>Protect this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You can stop at any point. Nothing changes until you confirm each step.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectRecoveryPage</name>
+        <message>
+            <source>Check you still have your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The way back in if everything else is lost. Wild OS made it when it was installed and showed it once. It isn't kept anywhere on this PC, so only your copy counts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>I've saved it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Продолжить</translation>
+        </message>
+        <message>
+            <source>Type your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Six groups of five letters and numbers, from your copy. Capitals and dashes are added for you.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>XXXXX-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That key opens the disk. Keep your copy where it is.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That key doesn't open the disk. Check each group against your copy, or make a new key below.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lost it, or has someone else seen it?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Make a new one. The old key stops working once the new one has opened the disk.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Make a new recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk password or current recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Needed to add the new key to the disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Make key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Отмена</translation>
+        </message>
+        <message>
+            <source>Your new recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Print</source>
+            <translation type="unfinished">Печать</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Hide QR</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show as QR</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check you have it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Losing your YubiKey and forgetting your PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A motherboard repair that wipes the security chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Being locked out after too many wrong PINs</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forgetting your PIN and your password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forgetting your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>30 characters, 150 random bits, too many combinations to guess, quantum computers included. It opens the disk on its own. It's made on this PC, shown once, and never sent anywhere.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who finds it can open your disk. Write it down and keep it away from the PC, ideally in two places. If you lose it and your key, nobody can get your files back, us included.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who finds it can open your disk. Write it down and keep it away from the PC, ideally in two places. If you lose it and forget your password, nobody can get your files back, us included.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>For: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectSecureBootPage</name>
+        <message>
+            <source>Boot Configuration &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Security &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Advanced &gt; Secure Boot Configuration</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Boot &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Boot &gt; Secure Boot (set a supervisor password first)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Settings &gt; Security &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turn on Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Makes sure only Wild OS's own start-up files can run, so nobody can quietly swap them while you're away.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Продолжить</translation>
+        </message>
+        <message>
+            <source>I've switched it on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot still reads as off. Restart into the firmware and switch it on, or skip this step.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done for you</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS start-up files are signed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">Готово</translation>
+        </message>
+        <message>
+            <source>Wild OS key added to this PC's firmware list</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch Secure Boot on in the firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your turn</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation type="unfinished">Недоступно</translation>
+        </message>
+        <message>
+            <source>One thing we can't do from here</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC can't use Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It started the old way (legacy BIOS), which has no Secure Boot. Skip this step; everything else still works.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC restarts straight away. Save anything open first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation type="unfinished">Перезагрузить сейчас</translation>
+        </message>
+        <message>
+            <source>Restart into firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Отмена</translation>
+        </message>
+        <message>
+            <source>Where to find it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone changing the start-up files while the PC is out of your sight, so the next time you type your password, they get a copy of it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Malware that hides below Wild OS and loads before it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>When the PC starts, the firmware checks every start-up file carries a trusted signature before running it. A changed file has no valid signature, so it never runs. It also lets the security chip check start-up later in this set-up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Rare and targeted, but it's the one attack that beats a strong password. Without Secure Boot, the TPM step later is not offered.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>PC makers only let you switch Secure Boot on in the firmware screen. We'll restart straight into it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On this PC (%1) it's under %2.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On this PC it's under %1.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It's usually under Security or Boot, and called Secure Boot. Some PCs need a firmware password set before it can be changed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch it on, choose Save and Exit, then open Protect this PC again to carry on.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectSleepPage</name>
+        <message>
+            <source>15 minutes</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>15 min</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>30 minutes</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>30 min</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation type="unfinished">1 ч</translation>
+        </message>
+        <message>
+            <source>3 hours</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Never</source>
+            <translation type="unfinished">Никогда</translation>
+        </message>
+        <message>
+            <source>Sleep that turns cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Most laptops are taken asleep, not switched off. This makes a sleeping laptop just as hard to get into as one that's off.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>After sleeping for</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lid closed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Key in memory</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Key wiped, unlock needed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set up for you</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wake alarm set for the time you choose</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Critical battery shuts down instead of sleeping on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The most common case: a laptop taken from a bag, a car or a hotel room while asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reading the key out of memory from a sleeping PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep as normal, so a quick break costs nothing. Once the laptop has been asleep for the time you choose, it wakes for a moment, wipes the key from memory and goes back to sleep.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waking after the cut-off takes a few seconds longer and asks for %1. Your apps are still where you left them.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectTpmPage</name>
+        <message>
+            <source>Step 6 of 10, part 2 of 2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Step 6 of 10</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your second way in: TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open the disk with TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If your YubiKey is lost or at home, this PC's own security chip and a PIN still let you in, and only on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC's own security chip and a short PIN open the disk, and only on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Продолжить</translation>
+        </message>
+        <message>
+            <source>Change PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN needs Secure Boot on, so this PC can't use it yet. Turn on Secure Boot first, then come back to this step, or carry on without it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your start-up PIN is set and opened the disk when checked.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose a start-up PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>6 to 20 digits. It can be short because the chip, not the disk, checks it. Don't reuse your phone PIN.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Letters allowed too, if you'd rather</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wrong tries</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The chip makes you wait longer after each one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Opens only if</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot is on, with the same keys as today</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>After an update</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keeps working, nothing to redo</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Taking the drive out and guessing the PIN on another computer: the disk won't open anywhere but here</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Endless guessing on this PC: the chip counts wrong tries and locks out</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up files changed while you were away: the chip spots it and keeps the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The security chip on the motherboard holds a copy of the disk key. It hands it over only when the PIN is right and start-up matches what Secure Boot allows.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Never used without a PIN. A chip with no PIN opens the disk for whoever switches the PC on.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectUnlockField</name>
+        <message>
+            <source>Your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The password you type when this PC starts</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectUnlockPage</name>
+        <message>
+            <source>How should the disk open at start-up?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This is what someone would need to get past if they took your PC while it was switched off. Fingerprint is never used here: it can be taken from you.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Password</source>
+            <translation type="unfinished">Пароль</translation>
+        </message>
+        <message>
+            <source>Strong with 5 or 6 random words</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Works on any PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Only as strong as the password. A copied disk can be guessed at forever</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strong</source>
+            <translation type="unfinished">Сильное</translation>
+        </message>
+        <message>
+            <source>A short PIN is safe: the chip locks out after a few wrong tries</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Only opens on this PC, and only if start-up wasn't changed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Very strong</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Needs the key in your hand and the PIN in your head</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key locks itself after 8 wrong PINs</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not on this PC: no TPM chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not offered: the security chip with no PIN (Windows' default). It opens the disk for anyone who switches the PC on.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 uses all three, in this order.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The YubiKey is how you start the PC day to day. TPM plus PIN is your way in if the key is lost or left at home. Your password still works after both, as the long way in.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey first, then your password.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The YubiKey is how you start the PC day to day. Your password still works if the key is lost or left at home.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>PIN first, then your password.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up asks for your PIN, checked by this PC's chip. Your password still works if the chip won't open the disk.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Password only.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up keeps asking for your disk password, as it does now.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectWindow</name>
+        <message>
+            <source>Just a home PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On the move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Peak protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your needs</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your plan</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation type="unfinished">Безопасная загрузка</translation>
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">Шифрование диска</translation>
+        </message>
+        <message>
+            <source>Start-up unlock</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery</source>
+            <translation type="unfinished">Восстановление</translation>
+        </message>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Protect this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>your YubiKey and PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>your start-up PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation type="unfinished">1 ч</translation>
+        </message>
+        <message>
+            <source>3 hours</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation type="unfinished">%1 мин</translation>
+        </message>
+        <message>
+            <source>Unknown</source>
+            <translation type="unfinished">Неизвестно</translation>
+        </message>
+        <message>
+            <source>The administrator password wasn't given, so nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectYubiKeyPage</name>
+        <message>
+            <source>Step 6 of 10, part 1 of 2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Step 6 of 10</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a backup YubiKey</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set up your YubiKey</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Two parts together: a key you carry and a PIN only you know. Either one alone opens nothing.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Продолжить</translation>
+        </message>
+        <message>
+            <source>Link the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug in your backup key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug in your key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type the key's PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Touch the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a backup key (recommended)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 found</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 keys found. Leave only the one to link plugged in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Unplug the first key, then plug in the backup one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Any USB port. A YubiKey 5 or any FIDO2 key works</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Kept on the key itself, so it works on any PC. A new key with no PIN takes this one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key flashes. Touch it to link it to this disk, then once more to check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A second key kept somewhere safe, in case this one is lost</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check again</source>
+            <translation type="unfinished">Проверить снова</translation>
+        </message>
+        <message>
+            <source>Key PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a backup key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Touch your key now</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waiting for the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A thief who has the PC and has watched you type your PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone who has stolen your key but doesn't know the PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Guessing on another computer: the key itself counts wrong PINs and locks after 8</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The disk key is sealed with a secret that never leaves the YubiKey. At start-up the PC asks the key to unseal it, and the key only answers after the right PIN and a touch from a real finger.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep the backup key and recovery key apart from the PC. If someone takes the laptop and its bag, the key in the bag goes with it.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -12243,8 +15629,8 @@
             <translation>Требуется не менее 4 ГБ памяти, потому что Wild OS работает из памяти, пока диск стирается.</translation>
         </message>
         <message>
-            <source>REMOVED</source>
-            <translation>УДАЛЯЕТСЯ</translation>
+            <source>Removed</source>
+            <translation>Удаляется</translation>
         </message>
         <message>
             <source>Apps you installed. A list goes on your Desktop so you can get them back.</source>
@@ -12263,8 +15649,8 @@
             <translation>Пароль диска и ключ восстановления; вы выберете новые</translation>
         </message>
         <message>
-            <source>KEPT</source>
-            <translation>СОХРАНЯЕТСЯ</translation>
+            <source>Kept</source>
+            <translation>Сохраняется</translation>
         </message>
         <message>
             <source>Your home folder</source>
@@ -13359,6 +16745,10 @@
             <source>Password hint (optional)</source>
             <translation>Подсказка для пароля (необязательно)</translation>
         </message>
+        <message>
+            <source>Unlocks the lock screen. The sign-in screen asks for your password while Advanced protection's "Fingerprint and PIN need your password sometimes" is on.</source>
+            <translation>Снимает блокировку экрана. Экран входа просит пароль, пока в Расширенной защите включено «Отпечатку и PIN-коду иногда нужен пароль».</translation>
+        </message>
     </context>
     <context>
         <name>SlowBounceKeysPage</name>
@@ -13824,6 +17214,132 @@
         </message>
     </context>
     <context>
+        <name>SteamGamesPage</name>
+        <message>
+            <source>Steam and 32-bit games</source>
+            <translation>Steam и 32-битные игры</translation>
+        </message>
+        <message>
+            <source>GameMode</source>
+            <translation>GameMode</translation>
+        </message>
+        <message>
+            <source>Full processor speed while a game runs</source>
+            <translation>Полная скорость процессора во время игры</translation>
+        </message>
+        <message>
+            <source>On. In Steam, right-click a game, choose Properties and add gamemoderun %command% to its launch options. A few games turn it on by themselves.</source>
+            <translation>Включено. В Steam щёлкните игру правой кнопкой, выберите Properties и добавьте gamemoderun %command% в параметры запуска. Некоторые игры включают его сами.</translation>
+        </message>
+        <message>
+            <source>Comes with Steam and 32-bit apps. Turn that on above to use it.</source>
+            <translation>Входит в Steam и 32-битные приложения. Чтобы им пользоваться, включите их выше.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Вкл.</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Откл.</translation>
+        </message>
+        <message>
+            <source>Off. Games run at the processor's usual speed.</source>
+            <translation>Выключено. Игры работают на обычной скорости процессора.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SteamGamingSection</name>
+        <message>
+            <source>Compatibility</source>
+            <translation>Совместимость</translation>
+        </message>
+        <message>
+            <source>Learn more</source>
+            <translation>Подробнее</translation>
+        </message>
+        <message>
+            <source>Learn more about Steam and 32-bit apps</source>
+            <translation>Подробнее о Steam и 32-разрядных приложениях</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps</source>
+            <translation>Steam и 32-разрядные приложения</translation>
+        </message>
+        <message>
+            <source>Off at Strict and Maximum protection, which keep the 32-bit part of the system out.</source>
+            <translation>Отключено на Строгом и Максимальном уровнях защиты, которые не допускают 32-разрядную часть системы.</translation>
+        </message>
+        <message>
+            <source>Turning it on. This can take a minute or two…</source>
+            <translation>Включение. Это может занять минуту или две…</translation>
+        </message>
+        <message>
+            <source>Turning it off. This can take a minute or two…</source>
+            <translation>Отключение. Это может занять минуту или две…</translation>
+        </message>
+        <message>
+            <source>Restart to finish turning it on.</source>
+            <translation>Перезагрузите, чтобы завершить включение.</translation>
+        </message>
+        <message>
+            <source>Restart to finish turning it off.</source>
+            <translation>Перезагрузите, чтобы завершить выключение.</translation>
+        </message>
+        <message>
+            <source>On. Steam, older games and game controllers work, and your protection is a little lower while it is.</source>
+            <translation>Включено. Steam, старые игры и игровые контроллеры работают, а ваша защита при этом немного ниже.</translation>
+        </message>
+        <message>
+            <source>Off for security. Steam and many older games are 32-bit and need this on, and it also turns on Steam's game controller support. Turning it on lowers your protection a little and needs a restart.</source>
+            <translation>Отключено ради безопасности. Steam и многие старые игры 32-разрядные, и им это нужно включить; это также включает поддержку игровых контроллеров Steam. Включение немного снижает вашу защиту и требует перезагрузки.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Вкл.</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Откл.</translation>
+        </message>
+        <message>
+            <source>Strict and Maximum protection keep this off</source>
+            <translation>На Строгом и Максимальном уровнях защиты это остаётся отключённым</translation>
+        </message>
+        <message>
+            <source>Show a performance overlay in games</source>
+            <translation>Показывать индикатор производительности в играх</translation>
+        </message>
+        <message>
+            <source>Turning it off…</source>
+            <translation>Выключение…</translation>
+        </message>
+        <message>
+            <source>Downloading the overlay…</source>
+            <translation>Загрузка индикатора…</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
+            <translation>Частота кадров, время кадра, нагрузка и температура процессора и графики. Сначала установите Steam из Store.</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
+            <translation>Частота кадров, время кадра, нагрузка и температура процессора и графики в играх на Vulkan и Proton. Left Shift+F12 скрывает его.</translation>
+        </message>
+        <message>
+            <source>Restart to apply</source>
+            <translation>Перезагрузить для применения</translation>
+        </message>
+        <message>
+            <source>Open apps are asked to save first.</source>
+            <translation>Открытым приложениям предлагается сначала сохранить данные.</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Перезагрузить сейчас</translation>
+        </message>
+    </context>
+    <context>
         <name>StoragePage</name>
         <message>
             <source>%1 used of %2</source>
@@ -14106,6 +17622,110 @@
             <source>Move the pointer to the top of the screen to show it</source>
             <translation>Переместите указатель к верхнему краю экрана, чтобы показать её</translation>
         </message>
+        <message>
+            <source>App grid</source>
+            <translation>Сетка приложений</translation>
+        </message>
+        <message>
+            <source>Wild OS logo</source>
+            <translation>Логотип Wild OS</translation>
+        </message>
+        <message>
+            <source>Start button</source>
+            <translation>Кнопка «Пуск»</translation>
+        </message>
+        <message>
+            <source>How tall the taskbar is. Icons, the tray and the clock scale with it.</source>
+            <translation>Высота панели задач. Значки, область уведомлений и часы масштабируются вместе с ней.</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>Размер панели задач</translation>
+        </message>
+        <message>
+            <source>Small</source>
+            <translation>Маленький</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Стандартный</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>Большой</translation>
+        </message>
+        <message>
+            <source>Resize by dragging its top edge</source>
+            <translation>Менять размер перетаскиванием верхнего края</translation>
+        </message>
+        <message>
+            <source>Drag the taskbar's edge up or down and it settles on the nearest size</source>
+            <translation>Перетащите край панели задач вверх или вниз, и она встанет на ближайший размер</translation>
+        </message>
+        <message>
+            <source>Go smaller when it fills up</source>
+            <translation>Уменьшать, когда она заполнена</translation>
+        </message>
+        <message>
+            <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
+            <translation>Если открытым приложениям не хватает места, панель задач уменьшается на один размер, пока они снова не поместятся</translation>
+        </message>
+        <message>
+            <source>%1 px</source>
+            <translation>%1 px</translation>
+        </message>
+        <message>
+            <source>Windows stop beside it</source>
+            <translation>Окна останавливаются рядом с ней</translation>
+        </message>
+        <message>
+            <source>Move the pointer to the left edge of the screen to show it</source>
+            <translation>Переместите указатель к левому краю экрана, чтобы показать её</translation>
+        </message>
+        <message>
+            <source>Move the pointer to the right edge of the screen to show it</source>
+            <translation>Переместите указатель к правому краю экрана, чтобы показать её</translation>
+        </message>
+        <message>
+            <source>Size and position</source>
+            <translation>Размер и расположение</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Расположение</translation>
+        </message>
+        <message>
+            <source>On the left or right it shows icons only and windows get the full height of the screen</source>
+            <translation>Слева или справа на ней видны только значки, а окна занимают всю высоту экрана</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Внизу</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Вверху</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Слева</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Справа</translation>
+        </message>
+        <message>
+            <source>How wide the taskbar is. Icons, the tray and the clock scale with it.</source>
+            <translation>Ширина панели задач. Значки, область уведомлений и часы масштабируются вместе с ней.</translation>
+        </message>
+        <message>
+            <source>Resize by dragging its inner edge</source>
+            <translation>Менять размер перетаскиванием внутреннего края</translation>
+        </message>
+        <message>
+            <source>Drag the taskbar's edge left or right and it settles on the nearest size</source>
+            <translation>Перетащите край панели задач влево или вправо, и она встанет на ближайший размер</translation>
+        </message>
     </context>
     <context>
         <name>TextSizeBox</name>
@@ -14375,6 +17995,137 @@
         <message>
             <source>Add a layout and switch between them</source>
             <translation>Добавьте раскладку и переключайтесь между ними</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarPage</name>
+        <message>
+            <source>Display %1, %2</source>
+            <translation>Дисплей %1, %2</translation>
+        </message>
+        <message>
+            <source>Display %1</source>
+            <translation>Дисплей %1</translation>
+        </message>
+        <message>
+            <source>%1 (main display)</source>
+            <translation>%1 (основной дисплей)</translation>
+        </message>
+        <message>
+            <source>Show the top bar</source>
+            <translation>Показывать верхнюю панель</translation>
+        </message>
+        <message>
+            <source>A second bar for shortcuts, what is playing and live readings. The taskbar stays as it is.</source>
+            <translation>Вторая панель с ярлыками, воспроизводимым и показателями в реальном времени. Панель задач остаётся как есть.</translation>
+        </message>
+        <message>
+            <source>What is on it</source>
+            <translation>Что на ней</translation>
+        </message>
+        <message>
+            <source>Add, remove and move things between the left, middle and right.</source>
+            <translation>Добавляйте, удаляйте и перемещайте элементы между левой, средней и правой частью.</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Изменить верхнюю панель</translation>
+        </message>
+        <message>
+            <source>Size and position</source>
+            <translation>Размер и положение</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Размер</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Стандартная</translation>
+        </message>
+        <message>
+            <source>Names beside icons</source>
+            <translation>Названия рядом со значками</translation>
+        </message>
+        <message>
+            <source>Compact</source>
+            <translation>Компактная</translation>
+        </message>
+        <message>
+            <source>Slimmer, icons and numbers only</source>
+            <translation>Уже, только значки и числа</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Расположение</translation>
+        </message>
+        <message>
+            <source>Pick a display, then where its bar goes. On the left or right it stands upright and shows icons only.</source>
+            <translation>Выберите дисплей, затем место для его панели. Слева или справа она стоит вертикально и показывает только значки.</translation>
+        </message>
+        <message>
+            <source>On the left or right it stands upright and shows icons only.</source>
+            <translation>Слева или справа она стоит вертикально и показывает только значки.</translation>
+        </message>
+        <message>
+            <source>Display</source>
+            <translation>Дисплей</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Вверху</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Слева</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Справа</translation>
+        </message>
+        <message>
+            <source>Hide until the pointer touches the edge</source>
+            <translation>Скрывать, пока указатель не коснётся края</translation>
+        </message>
+        <message>
+            <source>Windows can then use the full height of the screen.</source>
+            <translation>Тогда окна смогут занимать всю высоту экрана.</translation>
+        </message>
+        <message>
+            <source>Other displays</source>
+            <translation>Другие дисплеи</translation>
+        </message>
+        <message>
+            <source>Each display can have its own bar, in its own place, with its own layout.</source>
+            <translation>У каждого дисплея может быть своя панель, в своём месте и с собственным набором элементов.</translation>
+        </message>
+        <message>
+            <source>Same as the main display</source>
+            <translation>Как на основном дисплее</translation>
+        </message>
+        <message>
+            <source>Each display with its own bar</source>
+            <translation>Своя панель на каждом дисплее</translation>
+        </message>
+        <message>
+            <source>Look</source>
+            <translation>Оформление</translation>
+        </message>
+        <message>
+            <source>Glass</source>
+            <translation>Стекло</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>Прозрачная</translation>
+        </message>
+        <message>
+            <source>Glass is see-through and blurred. Clear lets the wallpaper through. Taskbar uses the taskbar's colour.</source>
+            <translation>«Стекло» полупрозрачное и размытое. «Прозрачная» пропускает обои. «Панель задач» берёт цвет панели задач.</translation>
+        </message>
+        <message>
+            <source>Taskbar</source>
+            <translation>Панель задач</translation>
         </message>
     </context>
     <context>
@@ -14723,6 +18474,10 @@
     </context>
     <context>
         <name>UpdatePage</name>
+        <message>
+            <source>%1, build %2.</source>
+            <translation>%1, сборка %2.</translation>
+        </message>
         <message>
             <source>Last checked %1.</source>
             <translation>Последняя проверка: %1.</translation>
@@ -15146,6 +18901,10 @@
         <message>
             <source>Close</source>
             <translation>Закрыть</translation>
+        </message>
+        <message>
+            <source>Check again</source>
+            <translation>Проверить снова</translation>
         </message>
     </context>
     <context>
@@ -15600,6 +19359,160 @@
         <message>
             <source>Cancel</source>
             <translation>Отмена</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsGames</name>
+        <message>
+            <source>Windows drive</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Drive</source>
+            <translation type="unfinished">Накопитель</translation>
+        </message>
+        <message>
+            <source>%1 (%2 GB)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The setting could not be changed.</source>
+            <translation type="unfinished">Не удалось изменить параметр.</translation>
+        </message>
+        <message>
+            <source>Install Steam from the Store and open it once first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The download did not match what Wild OS expects, so it was not used. Try again later.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS Proton could not be downloaded. Check you're online and try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows left this drive hibernated, because Fast Startup is on. In Windows, open Control Panel, Power Options, "Choose what the power buttons do", untick "Turn on fast startup" and shut down. Then try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows did not shut down cleanly last time. Start Windows, shut it down normally, then try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing was changed because the password was not given.</source>
+            <translation type="unfinished">Ничего не изменено, так как пароль не был введён.</translation>
+        </message>
+        <message>
+            <source>The drive could not be set up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The drive could not be changed.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>WindowsGamesSection</name>
+        <message>
+            <source>Windows games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS Proton</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Install Steam from the Store and open it once first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Setting it up…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Downloading… %1%</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed. Mods load, games start with a current Microsoft C++ runtime, and HDR works on an HDR screen, with nothing to type in Steam.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Runs Windows games the way they run on Windows: mods load, HDR works on an HDR screen, and known problems are fixed for you. A %1 MB download.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation type="unfinished">Установлено</translation>
+        </message>
+        <message>
+            <source>Install</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Use it for every Windows game</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam picks this up once you close it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam runs every Windows game with Wild OS Proton unless you choose another in a game's Properties.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">Вкл.</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">Откл.</translation>
+        </message>
+        <message>
+            <source>Use Wild OS Proton for every Windows game</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>HDR in games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>While HDR is on in Display, games that support it can use it. Turn HDR on in the game's own settings too.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Games installed in Windows</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam plays the games on these drives without copying them, with their Windows settings and saves. Games you install or remove in Windows show up here the next time you sign in.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not used for games.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No Steam games installed on it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message numerus="yes">
+            <source>%n game(s) in Steam</source>
+            <translation type="unfinished">
+                <numerusform />
+                <numerusform />
+                <numerusform />
+            </translation>
+        </message>
+        <message>
+            <source>Stop using</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Use for games</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

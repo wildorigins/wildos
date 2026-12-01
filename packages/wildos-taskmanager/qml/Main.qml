@@ -37,9 +37,21 @@ UI.AppWindow {
     title: qsTr("Task Manager")
     deep: true
 
+    // "performance/<resource>" opens Performance on that resource ("cpu",
+    // "memory", "gpu"...), as the top bar's readings ask for.
+    property string performanceResource: ""
+
     function showPage(id) {
-        const known = pages.some(p => p.id === id) || id === "settings";
-        currentPage = known ? id : "processes";
+        const parts = String(id).split("/");
+        const known = pages.some(p => p.id === parts[0]) || parts[0] === "settings";
+        if (known && parts[0] === "performance" && parts.length > 1
+                && (["cpu", "memory", "gpu", "network", "disk-system"].includes(parts[1]) || SystemStats.resourceIds.indexOf(parts[1]) >= 0)) {
+            performanceResource = parts[1];
+            if (performanceLoader.item) {
+                performanceLoader.item.current = parts[1];
+            }
+        }
+        currentPage = known ? parts[0] : "processes";
         searchField.text = "";
     }
 
@@ -241,10 +253,12 @@ UI.AppWindow {
             }
 
             Loader {
+                id: performanceLoader
                 anchors.fill: parent
                 active: window.currentPage === "performance"
                 visible: active
                 sourceComponent: PerformancePage {
+                    current: window.performanceResource.length > 0 ? window.performanceResource : "cpu"
                     onMessage: text => window.toast(text)
                     onRunTask: runDialog.open()
                 }

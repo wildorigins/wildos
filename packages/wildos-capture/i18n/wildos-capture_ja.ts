@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>書き込みをしてから、保存または共有します</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>スクリーンショットと画面録画</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>データが PC の外に出ることはありません</translation>
+            <source>Saves to Pictures</source>
+            <translation>ピクチャに保存</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>キャンセル</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>スキャンしたデータはこの PC から出ません。</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

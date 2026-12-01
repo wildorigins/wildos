@@ -542,12 +542,12 @@
             <translation>సిద్ధం అవుతోంది</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>నోట్‌లు, జాబితాలు మరియు ఆలోచనలు</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>ఈ PCలో ఫైళ్లుగా ఉంచబడే గమనికలు</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>ఏదీ ఈ PC నుండి బయటకు వెళ్లదు</translation>
+            <source>Super+N for a quick note</source>
+            <translation>త్వరిత నోట్ కోసం Super+N</translation>
         </message>
     </context>
 </TS>

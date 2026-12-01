@@ -911,8 +911,8 @@
             <translation>Recents</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Les pantalles són del final de l'última sessió i només es conserven en aquest PC</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Les pantalles són del final de l'última sessió</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Torna a connectar</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab per acceptar, continua escrivint per ignorar. L'historial es queda en aquest PC</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab per acceptar, continua escrivint per ignorar</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Amfitrions coneguts</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Sense sincronització al núvol</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Els amfitrions i les claus només són en aquest PC. Les contrasenyes van al clauer, i només si ho marques.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Configuració</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Fragment nou</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Ordres que executes sovint, a punt al tauler lateral del terminal i suggerides mentre escrius. Es queden en aquest PC.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Ordres que executes sovint, a punt al tauler lateral del terminal i suggerides mentre escrius.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminal i escriptori remot en un</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Sense sincronització al núvol</translation>
         </message>
     </context>
     <context>

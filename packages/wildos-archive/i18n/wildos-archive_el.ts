@@ -829,8 +829,8 @@
             <translation>Ανοίξτε ένα αρχείο συμπίεσης ή δημιουργήστε νέο</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>Εδώ ανοίγουν αρχεία συμπίεσης ZIP, 7z, RAR, TAR και GZ. Τίποτα δεν φεύγει από αυτόν τον υπολογιστή.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>Εδώ ανοίγουν αρχεία συμπίεσης ZIP, 7z, RAR, TAR και GZ.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR και GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Τίποτα δεν φεύγει από αυτόν τον υπολογιστή</translation>
+            <source>Read only until you extract</source>
+            <translation>Μόνο για ανάγνωση μέχρι να κάνετε εξαγωγή</translation>
         </message>
     </context>
 </TS>

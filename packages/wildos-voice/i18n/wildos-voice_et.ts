@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Sinu tehtud salvestised ilmuvad siia.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Jääb sellesse arvutisse</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Salvestised ja transkriptsioonid</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Ettevalmistamine</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Salvestised ja transkriptsioonid</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Salvesta, märgi ja transkribeeri</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Jääb sellesse arvutisse</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Transkriptsioonid tehakse selles arvutis</translation>
         </message>
     </context>
 </TS>

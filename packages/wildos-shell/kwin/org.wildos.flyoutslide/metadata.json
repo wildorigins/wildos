@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "dev@wildos.io",
+                "Name": "Wild OS"
+            }
+        ],
+        "Category": "Appearance",
+        "Description": "The clock's calendar and notifications rise and fall together as one panel, as on Windows",
+        "EnabledByDefault": true,
+        "Id": "org.wildos.flyoutslide",
+        "License": "GPL-3.0-or-later",
+        "Name": "Clock flyout slide",
+        "Version": "0.1.0",
+        "Website": "https://wildos.io"
+    },
+    "X-KDE-Ordering": 40,
+    "X-Plasma-API": "javascript"
+}

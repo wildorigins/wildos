@@ -245,7 +245,9 @@ public:
     // Fluent draws its small action and panel glyphs in one colour per
     // variant, so the Wild OS icons come as a light and a dark theme on the
     // matching Fluent one and swap with the scheme. High contrast is dark.
-    // Icons someone picked themselves are left alone.
+    // Icons someone picked themselves are left alone. A folder colour from
+    // Settings > Colours is a small theme named after the light or dark one
+    // (WildOS-blue, WildOS-dark-blue), and keeps its colour across the swap.
     Q_SLOT void matchIcons()
     {
         if (m_iconing) {
@@ -254,9 +256,20 @@ public:
         KSharedConfigPtr globals = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
         globals->reparseConfiguration();
         const bool light = schemeIsLight(globals) && globals->group(QStringLiteral("General")).readEntry("ColorScheme") != contrastScheme;
-        const QString wanted = light ? lightIcons : darkIcons;
         const QString current = globals->group(QStringLiteral("Icons")).readEntry("Theme", darkIcons);
-        if (current == wanted || (current != darkIcons && current != lightIcons)) {
+        QString folders;
+        if (current.startsWith(darkIcons)) {
+            folders = current.mid(darkIcons.size());
+        } else if (current.startsWith(lightIcons)) {
+            folders = current.mid(lightIcons.size());
+        } else {
+            return;
+        }
+        if (!folders.isEmpty() && !folders.startsWith(QLatin1Char('-'))) {
+            return;
+        }
+        const QString wanted = (light ? lightIcons : darkIcons) + folders;
+        if (current == wanted) {
             return;
         }
         // plasma-changeicons also clears the icon cache and tells every

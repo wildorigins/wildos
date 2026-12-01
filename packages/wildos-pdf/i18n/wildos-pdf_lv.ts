@@ -390,8 +390,8 @@
             <translation>Aizvērt</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>JŪSU PARAKSTI</translation>
+            <source>Your signatures</source>
+            <translation>Jūsu paraksti</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Lasiet, aizpildiet un parakstiet</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nekas neiziet no šī datora</translation>
+            <source>The original stays as it is</source>
+            <translation>Oriģināls paliek nemainīts</translation>
         </message>
     </context>
 </TS>

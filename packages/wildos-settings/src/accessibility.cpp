@@ -72,6 +72,7 @@ void Accessibility::refresh()
     m_visibleBell = AccessCore::visibleBell();
     m_onScreenKeyboard = AccessCore::onScreenKeyboard();
     m_stickyKeys = AccessCore::stickyKeys();
+    m_stickyShortcut = AccessCore::stickyShortcut();
     m_slowKeys = AccessCore::slowKeys();
     m_slowKeysDelay = AccessCore::slowKeysDelay();
     m_bounceKeys = AccessCore::bounceKeys();
@@ -265,6 +266,13 @@ void Accessibility::setStickyKeys(bool on)
 {
     AccessCore::setStickyKeys(on);
     m_stickyKeys = on;
+    Q_EMIT changed();
+}
+
+void Accessibility::setStickyShortcut(bool on)
+{
+    AccessCore::setStickyShortcut(on);
+    m_stickyShortcut = on;
     Q_EMIT changed();
 }
 

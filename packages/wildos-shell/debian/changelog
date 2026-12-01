@@ -1,3 +1,165 @@
+wildos-shell (0.1.55) trixie; urgency=medium
+
+  * Animations use one ease out and settle on their target without
+    overshooting or springing back.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:18:44 +0000
+
+wildos-shell (0.1.54) trixie; urgency=medium
+
+  * Groundwork for something new.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 17:00:00 +0000
+
+wildos-shell (0.1.53) trixie; urgency=medium
+
+  * With the taskbar on the left or right, Windows mode's chip sits under
+    Task view, so Start is first on the bar.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 13:34:02 +0000
+
+wildos-shell (0.1.52) trixie; urgency=medium
+
+  * On the left or right the taskbar keeps a gap at its top and bottom in
+    proportion to its size, as the bottom bar does at its ends.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 13:00:00 +0000
+
+wildos-shell (0.1.51) trixie; urgency=medium
+
+  * KWin tells plasmashell when an auto-hiding taskbar slides in or out
+    (org.wildos.taskbarreveal), so notification banners can move with it.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 11:45:00 +0000
+
+wildos-shell (0.1.50) trixie; urgency=medium
+
+  * The taskbar menu's Where it sits in every language.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 23:20:00 +0000
+
+wildos-shell (0.1.49) trixie; urgency=medium
+
+  * The taskbar can stand on the left or right of the screen as a narrow
+    rail of icons, at any of the three sizes. Its right-click menu has
+    Where it sits; it fades out and back in at the new edge on every
+    display, its inner edge drags to resize, the show desktop corner is
+    at its foot, and pop-ups open beside it, 14 px off the bar and the
+    screen edges. The clock's flyout slides in from the bar's side.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 23:00:00 +0000
+
+wildos-shell (0.1.48) trixie; urgency=medium
+
+  * The taskbar comes in three sizes, Small (40 px), Standard (52 px) and
+    Large (64 px), and moves between them over 260 ms with a slight
+    overshoot. Its right-click menu lists the sizes, and dragging its top
+    edge resizes it, settling on the nearest size. Maximised and snapped
+    windows take up or give back the room, on every display, docked or
+    floating. It can also drop a size while open apps don't fit.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 22:00:00 +0000
+
+wildos-shell (0.1.47) trixie; urgency=medium
+
+  * The clock's calendar and notifications rise and fall together as one
+    panel, as on Windows, instead of each sliding from its own place (a
+    KWin effect, flyoutslide).
+  * Window edges resize as on Windows: 7 px outside every edge plus the
+    1 px frame, now the top edge too, with 20 px corners. Double-clicking
+    the top edge makes the window full height as well as the bottom.
+  * Windows glide into place when they snap to a layout zone, a half or a
+    quarter, or move to another screen, instead of jumping (a KWin effect,
+    snapglide).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 20:53:44 +0000
+
+wildos-shell (0.1.46) trixie; urgency=medium
+
+  * Double-clicking a window's bottom edge makes it the full height of the
+    screen and keeps its width, as on Windows; again puts it back (a KWin
+    plugin that only watches the pointer).
+  * The resize band outside a window's sides and bottom is 12 px, up from 8,
+    so the edge is easier to catch.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 19:57:26 +0000
+
+wildos-shell (0.1.45) trixie; urgency=medium
+
+  * Pressing Shift five times asks to turn on sticky keys, or turns them
+    off when they are on, as on Windows (a KWin plugin that only watches
+    the keys).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 13:44:40 +0000
+
+wildos-shell (0.1.44) trixie; urgency=medium
+
+  * KeyboardName: the name of the keyboard Win+Space chose, Vietnamese
+    (Telex) or (VNI) where Lotus sits on a US layout.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 12:24:30 +0000
+
+wildos-shell (0.1.43) trixie; urgency=medium
+
+  * The top bar accepts a Taskbar look.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 07:57:55 +0000
+
+wildos-shell (0.1.42) trixie; urgency=medium
+
+  * Task Manager and Taskbar settings, from the taskbar's right-click
+    menu, open in front instead of only lighting up their taskbar button.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 18:29:48 +0000
+
+wildos-shell (0.1.41) trixie; urgency=medium
+
+  * Start and the other popups no longer rebuild their window after being
+    closed for half a minute, which left some icons undrawn.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 15:54:57 +0000
+
+wildos-shell (0.1.40) trixie; urgency=medium
+
+  * Disk space and activity for the top bar read directly, as ksystemstats
+    reports nothing for an encrypted system drive.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 12:53:54 +0000
+
+wildos-shell (0.1.39) trixie; urgency=medium
+
+  * Graphics use for cards ksystemstats has no sensors for, Intel's built-in
+    graphics among them, read from what the driver reports for each app.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 12:16:05 +0000
+
+wildos-shell (0.1.38) trixie; urgency=medium
+
+  * Start, quick settings, the calendar and other popups give back their
+    graphics memory half a minute after they close, about 100 MB on a
+    4K screen.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 10:24:11 +0000
+
+wildos-shell (0.1.37) trixie; urgency=medium
+
+  * The top bar reads an NVIDIA card through its driver's own library, so
+    graphics use, temperature and speed show without nvidia-smi.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 14:33:16 +0000
+
+wildos-shell (0.1.36) trixie; urgency=medium
+
+  * The top bar casts its soft shadow on the desktop, red in Overclock.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 10:37:24 +0000
+
+wildos-shell (0.1.35) trixie; urgency=medium
+
+  * Supports the new top bar: its panel, settings and the blur behind it.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 10:11:45 +0000
+
 wildos-shell (0.1.34) trixie; urgency=medium
 
   * The arrows on the taskbar's Network Speed widget are drawn thick and

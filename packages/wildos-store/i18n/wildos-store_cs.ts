@@ -1177,14 +1177,6 @@ Zachovejte vše, co děláte.</translation>
             <translation>Hledejte aplikace nebo aplikaci pro Windows, kterou jste dříve používali</translation>
         </message>
         <message>
-            <source>No account needed</source>
-            <translation>Není potřeba žádný účet</translation>
-        </message>
-        <message>
-            <source>The Store never asks who you are. Flathub sees your IP address when you download, like any website.</source>
-            <translation>Store se nikdy neptá, kdo jste. Flathub při stahování vidí vaši IP adresu, jako každý web.</translation>
-        </message>
-        <message>
             <source>Uninstall %1?</source>
             <translation>Odinstalovat %1?</translation>
         </message>
@@ -1754,8 +1746,8 @@ Zachovejte vše, co děláte.</translation>
     <context>
         <name>WildOSPage</name>
         <message>
-            <source>The apps we make. They come with Wild OS, cost nothing and need no account.</source>
-            <translation>Aplikace, které vyrábíme. Jsou součástí Wild OS, jsou zdarma a nepotřebují účet.</translation>
+            <source>The apps we make. They come with Wild OS.</source>
+            <translation>Aplikace, které vyrábíme. Jsou součástí Wild OS.</translation>
         </message>
         <message>
             <source>Reinstall all</source>

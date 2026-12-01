@@ -96,3 +96,8 @@ void DialogsService::HideWindowsStarting()
 {
     Q_EMIT windowsStartingDone();
 }
+
+void DialogsService::StickyKeysShortcut()
+{
+    Q_EMIT stickyKeysShortcutRequested();
+}

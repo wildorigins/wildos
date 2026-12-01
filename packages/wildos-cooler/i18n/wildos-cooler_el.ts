@@ -1364,9 +1364,5 @@
             <source>Screen, pump and fans</source>
             <translation>Οθόνη, αντλία και ανεμιστήρες</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Τίποτα δεν φεύγει από αυτόν τον υπολογιστή</translation>
-        </message>
     </context>
 </TS>

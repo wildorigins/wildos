@@ -93,7 +93,7 @@ T.ComboBox {
         strokeWidth: 2.2
         rotation: control.popup.visible ? 180 : 0
         Behavior on rotation {
-            NumberAnimation { duration: Style.motionFast; easing.type: Style.easeStandard }
+            NumberAnimation { duration: Style.motionFast; easing: Style.easeOut }
         }
     }
 
@@ -199,7 +199,7 @@ T.ComboBox {
         }
 
         enter: Transition {
-            NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Style.motionFast; easing.type: Easing.OutCubic }
+            NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Style.motionFast; easing: Style.easeOut }
         }
         exit: Transition {
             NumberAnimation { property: "opacity"; from: 1; to: 0; duration: Style.motionFast; easing.type: Style.easeExit }

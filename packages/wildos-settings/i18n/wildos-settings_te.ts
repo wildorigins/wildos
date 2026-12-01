@@ -137,10 +137,46 @@
         </message>
     </context>
     <context>
+        <name>AcBackLink</name>
+        <message>
+            <source>Back to Anti-cheat</source>
+            <translation>యాంటీ-చీట్‌కు తిరిగి వెళ్లు</translation>
+        </message>
+    </context>
+    <context>
+        <name>AcBlueScreen</name>
+        <message>
+            <source>A picture of the blue screen, with Enroll MOK chosen</source>
+            <translation>Enroll MOK ఎంచుకున్న నీలి స్క్రీన్ చిత్రం</translation>
+        </message>
+    </context>
+    <context>
+        <name>AcFirmwarePicture</name>
+        <message>
+            <source>A picture of a firmware settings screen</source>
+            <translation>ఫర్మ్‌వేర్ సెట్టింగ్‌ల స్క్రీన్ చిత్రం</translation>
+        </message>
+    </context>
+    <context>
+        <name>AcRow</name>
+        <message>
+            <source>Fix</source>
+            <translation>సరిచేయి</translation>
+        </message>
+        <message>
+            <source>Fix %1</source>
+            <translation>%1ని సరిచేయి</translation>
+        </message>
+    </context>
+    <context>
         <name>AccentPicker</name>
         <message>
             <source>Accent colour</source>
             <translation>యాక్సెంట్ రంగు</translation>
+        </message>
+        <message>
+            <source>Your own accent colour</source>
+            <translation>మీ స్వంత యాక్సెంట్ రంగు</translation>
         </message>
     </context>
     <context>
@@ -455,6 +491,14 @@
             <source>Not available while a typing method such as Vietnamese (Telex) is in your keyboards</source>
             <translation>వియత్నామీస్ (Telex) వంటి టైపింగ్ పద్ధతి మీ కీబోర్డ్‌లలో ఉన్నప్పుడు అందుబాటులో ఉండదు</translation>
         </message>
+        <message>
+            <source>Keyboard shortcut for sticky keys</source>
+            <translation>స్టిక్కీ కీల కోసం కీబోర్డ్ షార్ట్‌కట్</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn sticky keys on or off</source>
+            <translation>స్టిక్కీ కీలను ఆన్ లేదా ఆఫ్ చేయడానికి Shiftను ఐదుసార్లు నొక్కండి</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -655,14 +699,6 @@
             <translation>ఏదీ మార్చబడలేదు</translation>
         </message>
         <message>
-            <source>%1 of %2 switched on</source>
-            <translation>%2లో %1 ఆన్ చేయబడ్డాయి</translation>
-        </message>
-        <message>
-            <source>Extra protection for people who want it. None of it is needed for everyday use.</source>
-            <translation>కోరుకునే వారి కోసం అదనపు రక్షణ. రోజువారీ వినియోగానికి వీటిలో ఏదీ అవసరం లేదు.</translation>
-        </message>
-        <message>
             <source>Reset to defaults</source>
             <translation>డిఫాల్ట్‌లకు రీసెట్ చేయి</translation>
         </message>
@@ -685,14 +721,6 @@
         <message>
             <source>Notifications show that something arrived, never what it says.</source>
             <translation>నోటిఫికేషన్‌లు ఏదో వచ్చిందని చూపిస్తాయి, అది ఏం చెబుతుందో ఎప్పుడూ చూపించవు.</translation>
-        </message>
-        <message>
-            <source>Fingerprint needs your password sometimes</source>
-            <translation>వేలిముద్రకు కొన్నిసార్లు మీ పాస్‌వర్డ్ అవసరం</translation>
-        </message>
-        <message>
-            <source>Always after a restart, and again after this long.</source>
-            <translation>పునఃప్రారంభం తర్వాత ఎల్లప్పుడూ, మరియు ఈ వ్యవధి తర్వాత మళ్ళీ.</translation>
         </message>
         <message>
             <source>How long the fingerprint works before the password is needed</source>
@@ -933,6 +961,890 @@
         <message>
             <source>Cancel</source>
             <translation>రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Fingerprint and PIN need your password sometimes</source>
+            <translation>వేలిముద్ర, PIN కు అప్పుడప్పుడు మీ పాస్‌వర్డ్ కావాలి</translation>
+        </message>
+        <message>
+            <source>The fingerprint needs the password after a restart and again after this long. The sign-in screen also asks for the password instead of the PIN; the lock screen still takes it.</source>
+            <translation>రీస్టార్ట్ తర్వాత, మళ్లీ ఇంత సమయం తర్వాత వేలిముద్రకు పాస్‌వర్డ్ కావాలి. సైన్-ఇన్ స్క్రీన్ కూడా PIN కు బదులు పాస్‌వర్డ్ అడుగుతుంది; లాక్ స్క్రీన్ ఇంకా PIN ను తీసుకుంటుంది.</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Weak</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Fair</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strong</source>
+            <translation type="unfinished">బలమైన</translation>
+        </message>
+        <message>
+            <source>Very strong</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk isn't encrypted, so anyone who takes this PC can read everything on it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk opens by itself when the PC is switched on. Adding a PIN means it doesn't.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk is encrypted and opens with a password. While the PC is asleep, though, the key stays in memory, so only the lock screen stands in the way. A few minutes of set-up closes that gap.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot is off, so someone with this PC could change how it starts and catch your password the next time you type it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk opens with a password alone. A YubiKey or the TPM chip with a PIN limits guessing, so a short PIN is enough and a copied disk is no use.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A PC left asleep keeps its key in memory. Letting it go cold after a while means a lost PC soon needs your PIN again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a second YubiKey and keep it somewhere safe, in case you lose the first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC has everything Protect this PC can set up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How strong is this PC?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If someone else got hold of it while it was switched off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start guided set-up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Test going cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What each level means</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>AntiCheat</name>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>మీ పాస్‌వర్డ్ కోసం వేచి ఉంది</translation>
+        </message>
+        <message>
+            <source>Making a key for this PC</source>
+            <translation>ఈ PC కోసం కీని తయారు చేస్తోంది</translation>
+        </message>
+        <message>
+            <source>Signing the NVIDIA driver. This takes a few minutes.</source>
+            <translation>NVIDIA డ్రైవర్‌పై సంతకం చేస్తోంది. దీనికి కొన్ని నిమిషాలు పడుతుంది.</translation>
+        </message>
+        <message>
+            <source>Signing the drivers built on this PC</source>
+            <translation>ఈ PCలో నిర్మించిన డ్రైవర్‌లపై సంతకం చేస్తోంది</translation>
+        </message>
+        <message>
+            <source>Updating the start-up files</source>
+            <translation>స్టార్ట్-అప్ ఫైల్‌లను అప్‌డేట్ చేస్తోంది</translation>
+        </message>
+        <message>
+            <source>Asking the firmware to trust the key</source>
+            <translation>కీని నమ్మమని ఫర్మ్‌వేర్‌ను అడుగుతోంది</translation>
+        </message>
+        <message>
+            <source>Nothing was changed because the password was not given.</source>
+            <translation>పాస్‌వర్డ్ ఇవ్వనందున ఏదీ మార్చబడలేదు.</translation>
+        </message>
+        <message>
+            <source>A driver did not build again with the new key. The ones that did are signed; try again, or see /var/log/wildos/anticheat.log.</source>
+            <translation>ఒక డ్రైవర్ కొత్త కీతో మళ్లీ నిర్మించబడలేదు. నిర్మించబడిన వాటిపై సంతకం అయింది; మళ్లీ ప్రయత్నించండి, లేదా /var/log/wildos/anticheat.log చూడండి.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>కీని నమ్మమని ఫర్మ్‌వేర్‌ను అడగలేకపోయింది. పునఃప్రారంభించిన తర్వాత మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>The drivers could not be signed. See /var/log/wildos/anticheat.log.</source>
+            <translation>డ్రైవర్‌లపై సంతకం చేయలేకపోయింది. /var/log/wildos/anticheat.log చూడండి.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AntiCheatPage</name>
+        <message>
+            <source>Turn on for anti-cheat</source>
+            <translation>యాంటీ-చీట్ కోసం ఆన్ చేయి</translation>
+        </message>
+        <message>
+            <source>Sign the graphics driver</source>
+            <translation>గ్రాఫిక్స్ డ్రైవర్‌పై సంతకం చేయి</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC</source>
+            <translation>ఈ PCలో నిర్మించిన డ్రైవర్‌లపై సంతకం చేయి</translation>
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation>సెక్యూర్ బూట్</translation>
+        </message>
+        <message>
+            <source>IOMMU</source>
+            <translation>IOMMU</translation>
+        </message>
+        <message>
+            <source>TPM 2.0</source>
+            <translation>TPM 2.0</translation>
+        </message>
+        <message>
+            <source>Unsigned drivers</source>
+            <translation>సంతకం లేని డ్రైవర్‌లు</translation>
+        </message>
+        <message>
+            <source>The drivers were not signed</source>
+            <translation>డ్రైవర్‌లపై సంతకం కాలేదు</translation>
+        </message>
+        <message>
+            <source>The key was not queued</source>
+            <translation>కీ క్యూలో చేరలేదు</translation>
+        </message>
+        <message>
+            <source>The PC did not restart</source>
+            <translation>PC పునఃప్రారంభం కాలేదు</translation>
+        </message>
+        <message>
+            <source>Wild OS was installed in legacy BIOS mode, which has no Secure Boot. The PC itself supports it.</source>
+            <translation>Wild OS పాత legacy BIOS మోడ్‌లో ఇన్‌స్టాల్ చేయబడింది, దానిలో సెక్యూర్ బూట్ లేదు. PCకి మాత్రం దానికి మద్దతు ఉంది.</translation>
+        </message>
+        <message>
+            <source>Only lets trusted software start the PC.</source>
+            <translation>నమ్మకమైన సాఫ్ట్‌వేర్ మాత్రమే PCని ప్రారంభించేలా చేస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>తనిఖీ చేస్తోంది</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>ఆన్</translation>
+        </message>
+        <message>
+            <source>Not with this install</source>
+            <translation>ఈ ఇన్‌స్టాల్‌తో కాదు</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>ఆఫ్</translation>
+        </message>
+        <message>
+            <source>No TPM 2.0 chip was found. A few desktop motherboards take one as an add-on module. Laptops do not.</source>
+            <translation>TPM 2.0 చిప్ కనబడలేదు. కొన్ని డెస్క్‌టాప్ మదర్‌బోర్డులకు దాన్ని అదనపు మాడ్యూల్‌గా జోడించవచ్చు. ల్యాప్‌టాప్‌లకు కుదరదు.</translation>
+        </message>
+        <message>
+            <source>A security chip that proves how the PC started.</source>
+            <translation>PC ఎలా ప్రారంభమైందో నిరూపించే భద్రతా చిప్.</translation>
+        </message>
+        <message>
+            <source>Not in this PC</source>
+            <translation>ఈ PCలో లేదు</translation>
+        </message>
+        <message>
+            <source>This processor was made before IOMMU existed. Only a newer processor has it.</source>
+            <translation>ఈ ప్రాసెసర్ IOMMU రాకముందే తయారైంది. కొత్త ప్రాసెసర్‌లో మాత్రమే అది ఉంటుంది.</translation>
+        </message>
+        <message>
+            <source>Wild OS keeps it off on this PC, because this model does not wake from sleep with it on.</source>
+            <translation>Wild OS ఈ PCలో దాన్ని ఆఫ్‌లో ఉంచుతుంది, ఎందుకంటే అది ఆన్‌లో ఉంటే ఈ మోడల్ స్లీప్ నుండి మేల్కొనదు.</translation>
+        </message>
+        <message>
+            <source>Stops devices reading memory they should not. Called VT-d on Intel and AMD-Vi on AMD.</source>
+            <translation>పరికరాలు చదవకూడని మెమరీని చదవకుండా ఆపుతుంది. Intelలో VT-d అని, AMDలో AMD-Vi అని అంటారు.</translation>
+        </message>
+        <message>
+            <source>Kernel lockdown</source>
+            <translation>Kernel lockdown</translation>
+        </message>
+        <message>
+            <source>Stops the running system being changed. It turns on by itself with Secure Boot.</source>
+            <translation>నడుస్తున్న సిస్టమ్‌ను మార్చకుండా ఆపుతుంది. సెక్యూర్ బూట్‌తో పాటు ఇది దానంతట అదే ఆన్ అవుతుంది.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, but the start-up settings turn lockdown off.</source>
+            <translation>సెక్యూర్ బూట్ ఆన్‌లో ఉంది, కానీ స్టార్ట్-అప్ సెట్టింగ్‌లు lockdownను ఆఫ్ చేస్తున్నాయి.</translation>
+        </message>
+        <message>
+            <source>Turns on by itself once Secure Boot is on. Nothing to do here.</source>
+            <translation>సెక్యూర్ బూట్ ఆన్ అయ్యాక దానంతట అదే ఆన్ అవుతుంది. ఇక్కడ చేయాల్సింది ఏమీ లేదు.</translation>
+        </message>
+        <message>
+            <source>Turns on by itself once Secure Boot is on.</source>
+            <translation>సెక్యూర్ బూట్ ఆన్ అయ్యాక దానంతట అదే ఆన్ అవుతుంది.</translation>
+        </message>
+        <message>
+            <source>Follows Secure Boot</source>
+            <translation>సెక్యూర్ బూట్‌ను అనుసరిస్తుంది</translation>
+        </message>
+        <message>
+            <source>Signed drivers</source>
+            <translation>సంతకం ఉన్న డ్రైవర్‌లు</translation>
+        </message>
+        <message>
+            <source>Every driver has to be signed by someone the PC trusts.</source>
+            <translation>ప్రతి డ్రైవర్‌పై PC నమ్మే ఎవరైనా సంతకం చేసి ఉండాలి.</translation>
+        </message>
+        <message>
+            <source>Every driver on this PC is signed, including the NVIDIA driver.</source>
+            <translation>ఈ PCలోని ప్రతి డ్రైవర్‌పై సంతకం ఉంది, NVIDIA డ్రైవర్‌తో సహా.</translation>
+        </message>
+        <message>
+            <source>Every driver on this PC is signed.</source>
+            <translation>ఈ PCలోని ప్రతి డ్రైవర్‌పై సంతకం ఉంది.</translation>
+        </message>
+        <message>
+            <source>The NVIDIA driver on this PC is not signed yet. Do this one first.</source>
+            <translation>ఈ PCలోని NVIDIA డ్రైవర్‌పై ఇంకా సంతకం కాలేదు. ముందు దీన్ని చేయండి.</translation>
+        </message>
+        <message>
+            <source>Drivers built on this PC are not signed yet. Do this one first.</source>
+            <translation>ఈ PCలో నిర్మించిన డ్రైవర్‌లపై ఇంకా సంతకం కాలేదు. ముందు దీన్ని చేయండి.</translation>
+        </message>
+        <message>
+            <source>Some drivers added to this PC are not signed.</source>
+            <translation>ఈ PCకి జోడించిన కొన్ని డ్రైవర్‌లపై సంతకం లేదు.</translation>
+        </message>
+        <message>
+            <source>After the restart, approve the key on the blue screen with your code: %1</source>
+            <translation>పునఃప్రారంభం తర్వాత, నీలి స్క్రీన్‌పై మీ కోడ్‌తో కీని ఆమోదించండి: %1</translation>
+        </message>
+        <message>
+            <source>After the restart, approve the key on the blue screen with the code you chose.</source>
+            <translation>పునఃప్రారంభం తర్వాత, నీలి స్క్రీన్‌పై మీరు ఎంచుకున్న కోడ్‌తో కీని ఆమోదించండి.</translation>
+        </message>
+        <message>
+            <source>After restart</source>
+            <translation>పునఃప్రారంభం తర్వాత</translation>
+        </message>
+        <message>
+            <source>All signed</source>
+            <translation>అన్నిటిపై సంతకం ఉంది</translation>
+        </message>
+        <message>
+            <source>1 not signed</source>
+            <translation>1 పై సంతకం లేదు</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n not signed</source>
+            <translation>
+                <numerusform>%n పై సంతకం లేదు</numerusform>
+                <numerusform>%n పై సంతకం లేదు</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 thing to fix before these games will start</source>
+            <translation>ఈ గేమ్‌లు ప్రారంభమయ్యే ముందు సరిచేయాల్సినది 1 ఉంది</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n things to fix before these games will start</source>
+            <translation>
+                <numerusform>ఈ గేమ్‌లు ప్రారంభమయ్యే ముందు సరిచేయాల్సినది %n ఉంది</numerusform>
+                <numerusform>ఈ గేమ్‌లు ప్రారంభమయ్యే ముందు సరిచేయాల్సినవి %n ఉన్నాయి</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>One is the graphics driver. Two are switches in your PC's firmware.</source>
+            <translation>ఒకటి గ్రాఫిక్స్ డ్రైవర్. రెండు మీ PC ఫర్మ్‌వేర్‌లోని స్విచ్‌లు.</translation>
+        </message>
+        <message>
+            <source>One is a driver on this PC. Two are switches in your PC's firmware.</source>
+            <translation>ఒకటి ఈ PCలోని డ్రైవర్. రెండు మీ PC ఫర్మ్‌వేర్‌లోని స్విచ్‌లు.</translation>
+        </message>
+        <message>
+            <source>One is the graphics driver. Three are switches in your PC's firmware.</source>
+            <translation>ఒకటి గ్రాఫిక్స్ డ్రైవర్. మూడు మీ PC ఫర్మ్‌వేర్‌లోని స్విచ్‌లు.</translation>
+        </message>
+        <message>
+            <source>One is a driver on this PC. Three are switches in your PC's firmware.</source>
+            <translation>ఒకటి ఈ PCలోని డ్రైవర్. మూడు మీ PC ఫర్మ్‌వేర్‌లోని స్విచ్‌లు.</translation>
+        </message>
+        <message>
+            <source>One is the graphics driver. The other is a switch in your PC's firmware.</source>
+            <translation>ఒకటి గ్రాఫిక్స్ డ్రైవర్. మరొకటి మీ PC ఫర్మ్‌వేర్‌లోని స్విచ్.</translation>
+        </message>
+        <message>
+            <source>One is a driver on this PC. The other is a switch in your PC's firmware.</source>
+            <translation>ఒకటి ఈ PCలోని డ్రైవర్. మరొకటి మీ PC ఫర్మ్‌వేర్‌లోని స్విచ్.</translation>
+        </message>
+        <message>
+            <source>The graphics driver needs signing.</source>
+            <translation>గ్రాఫిక్స్ డ్రైవర్‌పై సంతకం చేయాలి.</translation>
+        </message>
+        <message>
+            <source>A driver on this PC is not signed.</source>
+            <translation>ఈ PCలోని ఒక డ్రైవర్‌పై సంతకం లేదు.</translation>
+        </message>
+        <message>
+            <source>Both are switches in your PC's firmware, and one visit sorts them.</source>
+            <translation>రెండూ మీ PC ఫర్మ్‌వేర్‌లోని స్విచ్‌లు, ఒక్కసారి వెళ్తే రెండూ సరవుతాయి.</translation>
+        </message>
+        <message>
+            <source>All three are switches in your PC's firmware, and one visit sorts them.</source>
+            <translation>మూడూ మీ PC ఫర్మ్‌వేర్‌లోని స్విచ్‌లు, ఒక్కసారి వెళ్తే అన్నీ సరవుతాయి.</translation>
+        </message>
+        <message>
+            <source>It is a switch in your PC's firmware.</source>
+            <translation>ఇది మీ PC ఫర్మ్‌వేర్‌లోని ఒక స్విచ్.</translation>
+        </message>
+        <message>
+            <source>Anti-cheat checks on this PC</source>
+            <translation>ఈ PCలో యాంటీ-చీట్ తనిఖీలు</translation>
+        </message>
+        <message>
+            <source>Unsigned driver: %1</source>
+            <translation>సంతకం లేని డ్రైవర్: %1</translation>
+        </message>
+        <message>
+            <source>Processor: %1</source>
+            <translation>ప్రాసెసర్: %1</translation>
+        </message>
+        <message>
+            <source>Kernel: %1</source>
+            <translation>కెర్నల్: %1</translation>
+        </message>
+        <message>
+            <source>The graphics driver is signed.</source>
+            <translation>గ్రాఫిక్స్ డ్రైవర్‌పై సంతకం ఉంది.</translation>
+        </message>
+        <message>
+            <source>The drivers built on this PC are signed.</source>
+            <translation>ఈ PCలో నిర్మించిన డ్రైవర్‌లపై సంతకం ఉంది.</translation>
+        </message>
+        <message>
+            <source>Your key was approved and the NVIDIA driver now loads with Secure Boot.</source>
+            <translation>మీ కీ ఆమోదించబడింది, NVIDIA డ్రైవర్ ఇప్పుడు సెక్యూర్ బూట్‌తో లోడ్ అవుతుంది.</translation>
+        </message>
+        <message>
+            <source>Your key was approved, so they load with Secure Boot.</source>
+            <translation>మీ కీ ఆమోదించబడింది, కాబట్టి అవి సెక్యూర్ బూట్‌తో లోడ్ అవుతాయి.</translation>
+        </message>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>కీ ఆమోదించబడలేదు.</translation>
+        </message>
+        <message>
+            <source>The blue screen was skipped or timed out, so nothing has changed.</source>
+            <translation>నీలి స్క్రీన్ దాటవేయబడింది లేదా సమయం ముగిసింది, కాబట్టి ఏదీ మారలేదు.</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>మళ్లీ ప్రయత్నించు</translation>
+        </message>
+        <message>
+            <source>Checking your PC</source>
+            <translation>మీ PCని తనిఖీ చేస్తోంది</translation>
+        </message>
+        <message>
+            <source>Your PC can run games with Easy Anti-Cheat</source>
+            <translation>మీ PC Easy Anti-Cheat ఉన్న గేమ్‌లను నడపగలదు</translation>
+        </message>
+        <message>
+            <source>Restart to finish signing the graphics driver</source>
+            <translation>గ్రాఫిక్స్ డ్రైవర్ సంతకాన్ని పూర్తి చేయడానికి పునఃప్రారంభించండి</translation>
+        </message>
+        <message>
+            <source>Restart to finish signing the drivers built on this PC</source>
+            <translation>ఈ PCలో నిర్మించిన డ్రైవర్‌ల సంతకాన్ని పూర్తి చేయడానికి పునఃప్రారంభించండి</translation>
+        </message>
+        <message>
+            <source>This PC can't run games with Easy Anti-Cheat</source>
+            <translation>ఈ PC Easy Anti-Cheat ఉన్న గేమ్‌లను నడపలేదు</translation>
+        </message>
+        <message>
+            <source>Wild OS would need installing again to run these games</source>
+            <translation>ఈ గేమ్‌లను నడపడానికి Wild OSను మళ్లీ ఇన్‌స్టాల్ చేయాలి</translation>
+        </message>
+        <message>
+            <source>Looking at how this PC starts up. This takes a few seconds.</source>
+            <translation>ఈ PC ఎలా ప్రారంభమవుతుందో చూస్తోంది. దీనికి కొన్ని సెకన్లు పడుతుంది.</translation>
+        </message>
+        <message>
+            <source>All five checks pass. There is nothing else to do.</source>
+            <translation>ఐదు తనిఖీలూ పాస్ అయ్యాయి. ఇంకేమీ చేయాల్సిన అవసరం లేదు.</translation>
+        </message>
+        <message>
+            <source>A blue screen appears at start-up. Choose Enroll MOK and type your code. Then Wild OS starts as usual.</source>
+            <translation>స్టార్ట్-అప్‌లో ఒక నీలి స్క్రీన్ కనిపిస్తుంది. Enroll MOK ఎంచుకుని మీ కోడ్ టైప్ చేయండి. తర్వాత Wild OS మామూలుగా ప్రారంభమవుతుంది.</translation>
+        </message>
+        <message>
+            <source>It is missing hardware these games need. Nothing in settings can change that.</source>
+            <translation>ఈ గేమ్‌లకు కావాల్సిన హార్డ్‌వేర్ దీనిలో లేదు. ఏ సెట్టింగ్ కూడా దాన్ని మార్చలేదు.</translation>
+        </message>
+        <message>
+            <source>Your PC is up to it. Wild OS was installed the older way, called legacy BIOS, and that way has no Secure Boot.</source>
+            <translation>మీ PCకి ఆ సామర్థ్యం ఉంది. Wild OS పాత పద్ధతిలో, అంటే legacy BIOSతో ఇన్‌స్టాల్ చేయబడింది, ఆ పద్ధతిలో సెక్యూర్ బూట్ లేదు.</translation>
+        </message>
+        <message>
+            <source>Check again</source>
+            <translation>మళ్లీ తనిఖీ చేయి</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>తర్వాత</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>ఇప్పుడే పునఃప్రారంభించండి</translation>
+        </message>
+        <message>
+            <source>What this PC is missing</source>
+            <translation>ఈ PCలో ఏమి లేదు</translation>
+        </message>
+        <message>
+            <source>The other checks</source>
+            <translation>ఇతర తనిఖీలు</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>కాపీ చేయబడింది</translation>
+        </message>
+        <message>
+            <source>Copy what was found</source>
+            <translation>కనుగొన్నది కాపీ చేయి</translation>
+        </message>
+        <message>
+            <source>If you want to change it</source>
+            <translation>మీరు దీన్ని మార్చాలనుకుంటే</translation>
+        </message>
+        <message>
+            <source>Back up your files. Backup can do this to another drive.</source>
+            <translation>మీ ఫైల్‌లను బ్యాకప్ చేయండి. బ్యాకప్ దీన్ని మరో డ్రైవ్‌కు చేయగలదు.</translation>
+        </message>
+        <message>
+            <source>In your PC's firmware settings, set the boot mode to %1 and turn %2 or %3 off.</source>
+            <translation>మీ PC ఫర్మ్‌వేర్ సెట్టింగ్‌లలో, బూట్ మోడ్‌ను %1కి సెట్ చేసి %2 లేదా %3ని ఆఫ్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>Install Wild OS again from the USB stick, then come back to this page.</source>
+            <translation>USB స్టిక్ నుండి Wild OSను మళ్లీ ఇన్‌స్టాల్ చేసి, ఈ పేజీకి తిరిగి రండి.</translation>
+        </message>
+        <message>
+            <source>Nothing else about Wild OS needs this. It is only for these games.</source>
+            <translation>Wild OSలో మరేదానికీ ఇది అవసరం లేదు. ఇది ఈ గేమ్‌ల కోసం మాత్రమే.</translation>
+        </message>
+        <message>
+            <source>Open Backup</source>
+            <translation>బ్యాకప్‌ను తెరువు</translation>
+        </message>
+        <message>
+            <source>This is a rule of the anti-cheat, not of Wild OS. Everything else works as normal, and so do games that use other anti-cheat or none.</source>
+            <translation>ఇది యాంటీ-చీట్ నియమం, Wild OSది కాదు. మిగతావన్నీ మామూలుగా పని చేస్తాయి, వేరే యాంటీ-చీట్ వాడే లేదా అసలు వాడని గేమ్‌లు కూడా.</translation>
+        </message>
+        <message>
+            <source>Secure Boot and IOMMU are next, once the driver is signed.</source>
+            <translation>డ్రైవర్‌పై సంతకం అయ్యాక, తర్వాత సెక్యూర్ బూట్ మరియు IOMMU.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is next, once the driver is signed.</source>
+            <translation>డ్రైవర్‌పై సంతకం అయ్యాక, తర్వాత సెక్యూర్ బూట్.</translation>
+        </message>
+        <message>
+            <source>IOMMU is next, once the driver is signed.</source>
+            <translation>డ్రైవర్‌పై సంతకం అయ్యాక, తర్వాత IOMMU.</translation>
+        </message>
+        <message>
+            <source>Used by games with Easy Anti-Cheat for Linux, version 2. Turning these on changes nothing else about how your PC runs.</source>
+            <translation>Linux కోసం Easy Anti-Cheat, వెర్షన్ 2, ఉన్న గేమ్‌లు వీటిని వాడతాయి. వీటిని ఆన్ చేయడం వల్ల మీ PC నడిచే విధానంలో మరేదీ మారదు.</translation>
+        </message>
+        <message>
+            <source>Pick a code, restart, and approve it on a blue screen.</source>
+            <translation>ఒక కోడ్ ఎంచుకోండి, పునఃప్రారంభించండి, నీలి స్క్రీన్‌పై దాన్ని ఆమోదించండి.</translation>
+        </message>
+        <message>
+            <source>Turn on the switches in your PC's firmware</source>
+            <translation>మీ PC ఫర్మ్‌వేర్‌లోని స్విచ్‌లను ఆన్ చేయి</translation>
+        </message>
+        <message>
+            <source>Turn on Secure Boot and IOMMU</source>
+            <translation>సెక్యూర్ బూట్ మరియు IOMMUను ఆన్ చేయి</translation>
+        </message>
+        <message>
+            <source>Turn on Secure Boot</source>
+            <translation>సెక్యూర్ బూట్‌ను ఆన్ చేయి</translation>
+        </message>
+        <message>
+            <source>Turn on IOMMU</source>
+            <translation>IOMMUను ఆన్ చేయి</translation>
+        </message>
+        <message>
+            <source>One visit to your PC's firmware settings, with the steps to follow.</source>
+            <translation>మీ PC ఫర్మ్‌వేర్ సెట్టింగ్‌లకు ఒక్కసారి వెళ్లడం, అనుసరించాల్సిన దశలతో.</translation>
+        </message>
+        <message>
+            <source>First restart</source>
+            <translation>మొదటి పునఃప్రారంభం</translation>
+        </message>
+        <message>
+            <source>Second restart</source>
+            <translation>రెండవ పునఃప్రారంభం</translation>
+        </message>
+        <message>
+            <source>Check</source>
+            <translation>తనిఖీ</translation>
+        </message>
+        <message>
+            <source>Wild OS looks again and tells you the games will start.</source>
+            <translation>Wild OS మళ్లీ చూసి, గేమ్‌లు ప్రారంభమవుతాయని మీకు చెబుతుంది.</translation>
+        </message>
+        <message>
+            <source>Wild OS does these in the order that keeps your screen working. There are two restarts, and it brings you back here after each.</source>
+            <translation>మీ స్క్రీన్ పని చేస్తూ ఉండే క్రమంలో Wild OS వీటిని చేస్తుంది. రెండు పునఃప్రారంభాలు ఉంటాయి, ప్రతిదాని తర్వాత మిమ్మల్ని ఇక్కడికి తిరిగి తెస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Wild OS does this in the order that keeps your screen working. There is one restart, and it brings you back here after it.</source>
+            <translation>మీ స్క్రీన్ పని చేస్తూ ఉండే క్రమంలో Wild OS దీన్ని చేస్తుంది. ఒక పునఃప్రారంభం ఉంటుంది, దాని తర్వాత మిమ్మల్ని ఇక్కడికి తిరిగి తెస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Windows on this PC uses BitLocker. It may ask for its recovery key once after step %1.</source>
+            <translation>ఈ PCలోని Windows BitLockerను వాడుతుంది. దశ %1 తర్వాత అది ఒకసారి రికవరీ కీని అడగవచ్చు.</translation>
+        </message>
+        <message>
+            <source>How to find it</source>
+            <translation>దాన్ని ఎలా కనుగొనాలి</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>ఇప్పుడు కాదు</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>ప్రారంభించు</translation>
+        </message>
+        <message>
+            <source>Set up signing</source>
+            <translation>సంతకాన్ని సెటప్ చేయి</translation>
+        </message>
+        <message>
+            <source>Your code</source>
+            <translation>మీ కోడ్</translation>
+        </message>
+        <message>
+            <source>The blue screen</source>
+            <translation>నీలి స్క్రీన్</translation>
+        </message>
+        <message>
+            <source>Secure Boot only loads drivers it trusts. Wild OS can sign the NVIDIA driver with a key made for this PC.</source>
+            <translation>సెక్యూర్ బూట్ తాను నమ్మే డ్రైవర్‌లను మాత్రమే లోడ్ చేస్తుంది. ఈ PC కోసం తయారు చేసిన కీతో Wild OS NVIDIA డ్రైవర్‌పై సంతకం చేయగలదు.</translation>
+        </message>
+        <message>
+            <source>Secure Boot only loads drivers it trusts. Wild OS can sign the drivers built on this PC with a key made for it.</source>
+            <translation>సెక్యూర్ బూట్ తాను నమ్మే డ్రైవర్‌లను మాత్రమే లోడ్ చేస్తుంది. ఈ PC కోసం తయారు చేసిన కీతో Wild OS ఇక్కడ నిర్మించిన డ్రైవర్‌లపై సంతకం చేయగలదు.</translation>
+        </message>
+        <message>
+            <source>You approve that key once, on a blue screen that appears the next time the PC starts. The next two steps get you ready for it.</source>
+            <translation>తదుపరిసారి PC ప్రారంభమైనప్పుడు కనిపించే నీలి స్క్రీన్‌పై, ఆ కీని మీరు ఒకసారి ఆమోదిస్తారు. తదుపరి రెండు దశలు మిమ్మల్ని దానికి సిద్ధం చేస్తాయి.</translation>
+        </message>
+        <message>
+            <source>Asks for your password</source>
+            <translation>మీ పాస్‌వర్డ్ అడుగుతుంది</translation>
+        </message>
+        <message>
+            <source>Or skip signing</source>
+            <translation>లేదా సంతకాన్ని దాటవేయి</translation>
+        </message>
+        <message>
+            <source>Use the open driver instead</source>
+            <translation>దానికి బదులుగా ఓపెన్ డ్రైవర్‌ను ఉపయోగించు</translation>
+        </message>
+        <message>
+            <source>It is already signed, so there is nothing to approve. Games run slower on it.</source>
+            <translation>దీనిపై ఇప్పటికే సంతకం ఉంది, కాబట్టి ఆమోదించాల్సింది ఏమీ లేదు. దీనితో గేమ్‌లు నెమ్మదిగా నడుస్తాయి.</translation>
+        </message>
+        <message>
+            <source>Graphics driver</source>
+            <translation>గ్రాఫిక్స్ డ్రైవర్</translation>
+        </message>
+        <message>
+            <source>Your one-time code</source>
+            <translation>మీ ఒక్కసారి కోడ్</translation>
+        </message>
+        <message>
+            <source>Eight digits</source>
+            <translation>ఎనిమిది అంకెలు</translation>
+        </message>
+        <message>
+            <source>Your own code</source>
+            <translation>మీ సొంత కోడ్</translation>
+        </message>
+        <message>
+            <source>Write it down or take a photo. You will type it on the blue screen, where nothing shows as you type.</source>
+            <translation>దీన్ని రాసుకోండి లేదా ఫోటో తీయండి. మీరు దీన్ని నీలి స్క్రీన్‌పై టైప్ చేస్తారు, అక్కడ టైప్ చేసేటప్పుడు ఏదీ కనిపించదు.</translation>
+        </message>
+        <message>
+            <source>It works once. After the restart Wild OS forgets it.</source>
+            <translation>ఇది ఒక్కసారి మాత్రమే పని చేస్తుంది. పునఃప్రారంభం తర్వాత Wild OS దీన్ని మర్చిపోతుంది.</translation>
+        </message>
+        <message>
+            <source>Choose my own code</source>
+            <translation>నా సొంత కోడ్ ఎంచుకో</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>వెనుకకు</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>తదుపరిది</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>నీలి స్క్రీన్‌పై ఏమి చేయాలి</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>నీలి స్క్రీన్ కనిపించినప్పుడు, %1. అది 10 సెకన్లు వేచి ఉండి, తర్వాత మీరు లేకుండానే కొనసాగుతుంది.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>ఏదైనా కీని నొక్కండి</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>%1, తర్వాత %2, తర్వాత %3 ఎంచుకోండి.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>మీ కోడ్ %1ని టైప్ చేసి Enter నొక్కండి. టైప్ చేసేటప్పుడు ఏదీ కనిపించదు.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>%1 ఎంచుకోండి. తర్వాత Wild OS మామూలుగా ప్రారంభమవుతుంది.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>బాణం కీలు మరియు Enter వాడండి. అక్కడ మౌస్ పని చేయదు. ముందుగా ఈ పేజీని ఫోటో తీయండి.</translation>
+        </message>
+        <message>
+            <source>If you miss it, nothing breaks. Wild OS starts as normal and you can try again from here.</source>
+            <translation>మీరు మిస్ అయినా ఏదీ పాడవదు. Wild OS మామూలుగా ప్రారంభమవుతుంది, మీరు ఇక్కడి నుండి మళ్లీ ప్రయత్నించవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Restart later</source>
+            <translation>తర్వాత పునఃప్రారంభించు</translation>
+        </message>
+        <message>
+            <source>This PC has a TPM 2.0 chip, but it is turned off in the firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.</source>
+            <translation>ఈ PCలో TPM 2.0 చిప్ ఉంది, కానీ అది ఫర్మ్‌వేర్‌లో ఆఫ్ చేయబడింది, అంటే Wild OS కంటే ముందు వచ్చే సెట్టింగ్‌ల స్క్రీన్‌లో. Wild OS నేరుగా అక్కడికి పునఃప్రారంభించగలదు.</translation>
+        </message>
+        <message>
+            <source>IOMMU is a switch in your PC's firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.</source>
+            <translation>IOMMU మీ PC ఫర్మ్‌వేర్‌లోని ఒక స్విచ్, అంటే Wild OS కంటే ముందు వచ్చే సెట్టింగ్‌ల స్క్రీన్. Wild OS నేరుగా అక్కడికి పునఃప్రారంభించగలదు.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is a switch in your PC's firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.</source>
+            <translation>సెక్యూర్ బూట్ మీ PC ఫర్మ్‌వేర్‌లోని ఒక స్విచ్, అంటే Wild OS కంటే ముందు వచ్చే సెట్టింగ్‌ల స్క్రీన్. Wild OS నేరుగా అక్కడికి పునఃప్రారంభించగలదు.</translation>
+        </message>
+        <message>
+            <source>What to look for</source>
+            <translation>ఏమి వెతకాలి</translation>
+        </message>
+        <message>
+            <source>Open the %1 or %2 tab.</source>
+            <translation>%1 లేదా %2 ట్యాబ్‌ను తెరవండి.</translation>
+        </message>
+        <message>
+            <source>This PC has an Intel processor, so find %1. It may be under %2.</source>
+            <translation>ఈ PCలో Intel ప్రాసెసర్ ఉంది, కాబట్టి %1ని కనుగొనండి. అది %2 కింద ఉండవచ్చు.</translation>
+        </message>
+        <message>
+            <source>This PC has an AMD processor, so find %1 or %2.</source>
+            <translation>ఈ PCలో AMD ప్రాసెసర్ ఉంది, కాబట్టి %1 లేదా %2ని కనుగొనండి.</translation>
+        </message>
+        <message>
+            <source>Set it to %1.</source>
+            <translation>దాన్ని %1కి సెట్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>%1. On most PCs that is F10.</source>
+            <translation>%1. చాలా PCలలో అది F10.</translation>
+        </message>
+        <message>
+            <source>This PC has an Intel processor, so find %1.</source>
+            <translation>ఈ PCలో Intel ప్రాసెసర్ ఉంది, కాబట్టి %1ని కనుగొనండి.</translation>
+        </message>
+        <message>
+            <source>Find %1 and set it to %2.</source>
+            <translation>%1ని కనుగొని దాన్ని %2కి సెట్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>If it asks, choose %1.</source>
+            <translation>అడిగితే, %1 ఎంచుకోండి.</translation>
+        </message>
+        <message>
+            <source>Every make of PC words this a little differently. Take a photo of these steps before you restart.</source>
+            <translation>ప్రతి PC కంపెనీ దీన్ని కొంచెం వేరుగా రాస్తుంది. పునఃప్రారంభించే ముందు ఈ దశలను ఫోటో తీయండి.</translation>
+        </message>
+        <message>
+            <source>On an AMD PC</source>
+            <translation>AMD PCలో</translation>
+        </message>
+        <message>
+            <source>On an Intel PC</source>
+            <translation>Intel PCలో</translation>
+        </message>
+        <message>
+            <source>Look for %1 or %2.</source>
+            <translation>%1 లేదా %2 కోసం చూడండి.</translation>
+        </message>
+        <message>
+            <source>Look for %1.</source>
+            <translation>%1 కోసం చూడండి.</translation>
+        </message>
+        <message>
+            <source>Look for %1 or %2. It is sometimes on the same page as %3.</source>
+            <translation>%1 లేదా %2 కోసం చూడండి. అది కొన్నిసార్లు %3 ఉన్న పేజీలోనే ఉంటుంది.</translation>
+        </message>
+        <message>
+            <source>Sign the graphics driver first.</source>
+            <translation>ముందు గ్రాఫిక్స్ డ్రైవర్‌పై సంతకం చేయండి.</translation>
+        </message>
+        <message>
+            <source>With Secure Boot on and the NVIDIA driver unsigned, the screen falls back to the basic driver.</source>
+            <translation>సెక్యూర్ బూట్ ఆన్‌లో ఉండి NVIDIA డ్రైవర్‌పై సంతకం లేకపోతే, స్క్రీన్ ప్రాథమిక డ్రైవర్‌కు మారుతుంది.</translation>
+        </message>
+        <message>
+            <source>Sign the driver</source>
+            <translation>డ్రైవర్‌పై సంతకం చేయి</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC first.</source>
+            <translation>ముందు ఈ PCలో నిర్మించిన డ్రైవర్‌లపై సంతకం చేయండి.</translation>
+        </message>
+        <message>
+            <source>With Secure Boot on, drivers that are not signed do not load.</source>
+            <translation>సెక్యూర్ బూట్ ఆన్‌లో ఉంటే, సంతకం లేని డ్రైవర్‌లు లోడ్ కావు.</translation>
+        </message>
+        <message>
+            <source>Sign the drivers</source>
+            <translation>డ్రైవర్‌లపై సంతకం చేయి</translation>
+        </message>
+        <message>
+            <source>This PC has no Secure Boot keys yet.</source>
+            <translation>ఈ PCలో ఇంకా సెక్యూర్ బూట్ కీలు లేవు.</translation>
+        </message>
+        <message>
+            <source>Choose Restore factory keys before turning Secure Boot on, or it will not switch on.</source>
+            <translation>సెక్యూర్ బూట్‌ను ఆన్ చేసే ముందు Restore factory keys ఎంచుకోండి, లేకపోతే అది ఆన్ కాదు.</translation>
+        </message>
+        <message>
+            <source>Windows on this PC uses BitLocker. After this change, Windows may ask for its recovery key once.</source>
+            <translation>ఈ PCలోని Windows BitLockerను వాడుతుంది. ఈ మార్పు తర్వాత, Windows ఒకసారి రికవరీ కీని అడగవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is off too. You can turn both on in the same visit.</source>
+            <translation>సెక్యూర్ బూట్ కూడా ఆఫ్‌లో ఉంది. ఒకే సారి వెళ్లి రెండింటినీ ఆన్ చేయవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Show the Secure Boot steps</source>
+            <translation>సెక్యూర్ బూట్ దశలను చూపించు</translation>
+        </message>
+        <message>
+            <source>Do not choose Clear.</source>
+            <translation>Clear ఎంచుకోవద్దు.</translation>
+        </message>
+        <message>
+            <source>Clearing the security chip can lock an encrypted disk. Only turn it on.</source>
+            <translation>భద్రతా చిప్‌ను క్లియర్ చేస్తే ఎన్‌క్రిప్ట్ చేసిన డిస్క్ లాక్ అవ్వవచ్చు. దాన్ని ఆన్ మాత్రమే చేయండి.</translation>
+        </message>
+        <message>
+            <source>This PC can't restart straight into its firmware settings. As it starts, press the key it shows for setup, often F2, F10 or Delete.</source>
+            <translation>ఈ PC నేరుగా తన ఫర్మ్‌వేర్ సెట్టింగ్‌లలోకి పునఃప్రారంభించలేదు. అది ప్రారంభమవుతున్నప్పుడు, setup కోసం చూపించే కీని నొక్కండి, సాధారణంగా F2, F10 లేదా Delete.</translation>
+        </message>
+        <message>
+            <source>Show these steps again after the restart</source>
+            <translation>పునఃప్రారంభం తర్వాత ఈ దశలను మళ్లీ చూపించు</translation>
+        </message>
+        <message>
+            <source>Do it later</source>
+            <translation>తర్వాత చేయి</translation>
+        </message>
+        <message>
+            <source>Restart into firmware settings</source>
+            <translation>ఫర్మ్‌వేర్ సెట్టింగ్‌లలోకి పునఃప్రారంభించు</translation>
+        </message>
+        <message>
+            <source>These drivers are not signed, and they did not come with Wild OS. Games with Easy Anti-Cheat will not start while any of them is loaded.</source>
+            <translation>ఈ డ్రైవర్‌లపై సంతకం లేదు, ఇవి Wild OSతో రాలేదు. వీటిలో ఏదైనా లోడ్ అయి ఉన్నంత వరకు Easy Anti-Cheat ఉన్న గేమ్‌లు ప్రారంభం కావు.</translation>
+        </message>
+        <message>
+            <source>A virtual camera, added by a screen recording app.</source>
+            <translation>స్క్రీన్ రికార్డింగ్ యాప్ జోడించిన వర్చువల్ కెమెరా.</translation>
+        </message>
+        <message>
+            <source>Runs virtual machines for VirtualBox.</source>
+            <translation>VirtualBox కోసం వర్చువల్ మెషీన్‌లను నడుపుతుంది.</translation>
+        </message>
+        <message>
+            <source>Runs virtual machines.</source>
+            <translation>వర్చువల్ మెషీన్‌లను నడుపుతుంది.</translation>
+        </message>
+        <message>
+            <source>A driver for a Wi-Fi adapter.</source>
+            <translation>Wi-Fi అడాప్టర్ కోసం డ్రైవర్.</translation>
+        </message>
+        <message>
+            <source>A driver added to this PC.</source>
+            <translation>ఈ PCకి జోడించిన డ్రైవర్.</translation>
+        </message>
+        <message>
+            <source>Loaded</source>
+            <translation>లోడ్ అయింది</translation>
+        </message>
+        <message>
+            <source>How to remove</source>
+            <translation>ఎలా తీసివేయాలి</translation>
+        </message>
+        <message>
+            <source>Wild OS can't sign these for you. Remove the ones you do not need, or ask whoever makes them for a signed version.</source>
+            <translation>Wild OS మీ కోసం వీటిపై సంతకం చేయలేదు. మీకు అవసరం లేనివి తీసివేయండి, లేదా వాటిని తయారు చేసేవారిని సంతకం ఉన్న వెర్షన్ అడగండి.</translation>
+        </message>
+        <message>
+            <source>Every driver loaded now is signed.</source>
+            <translation>ఇప్పుడు లోడ్ అయిన ప్రతి డ్రైవర్‌పై సంతకం ఉంది.</translation>
+        </message>
+        <message>
+            <source>Removing %1</source>
+            <translation>%1ని తీసివేస్తోంది</translation>
+        </message>
+        <message>
+            <source>%1 came with the package %2. Uninstall the app that added it, in Installed apps, and it goes too.</source>
+            <translation>%1, %2 ప్యాకేజీతో వచ్చింది. దాన్ని జోడించిన యాప్‌ను ఇన్‌స్టాల్ చేసిన యాప్‌లులో అన్‌ఇన్‌స్టాల్ చేస్తే, ఇది కూడా పోతుంది.</translation>
+        </message>
+        <message>
+            <source>%1 was not installed from a package, so it has to be removed the way it was added.</source>
+            <translation>%1 ప్యాకేజీ నుండి ఇన్‌స్టాల్ చేయబడలేదు, కాబట్టి దాన్ని జోడించిన విధంగానే తీసివేయాలి.</translation>
+        </message>
+        <message>
+            <source>Open Installed apps</source>
+            <translation>ఇన్‌స్టాల్ చేసిన యాప్‌లను తెరువు</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>మూసివేయి</translation>
         </message>
     </context>
     <context>
@@ -1828,6 +2740,32 @@
         </message>
     </context>
     <context>
+        <name>CategoryPage</name>
+        <message>
+            <source>Ready</source>
+            <translation>సిద్ధంగా ఉంది</translation>
+        </message>
+        <message>
+            <source>Not available on this PC</source>
+            <translation>ఈ PCలో అందుబాటులో లేదు</translation>
+        </message>
+        <message>
+            <source>Restart to finish</source>
+            <translation>పూర్తి చేయడానికి పునఃప్రారంభించండి</translation>
+        </message>
+        <message>
+            <source>1 thing to fix</source>
+            <translation>సరిచేయాల్సినది 1</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n things to fix</source>
+            <translation>
+                <numerusform>సరిచేయాల్సినది %n</numerusform>
+                <numerusform>సరిచేయాల్సినవి %n</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
         <name>Clock</name>
         <message>
             <source>Nothing was changed. An administrator password is needed for this.</source>
@@ -1847,6 +2785,57 @@
         </message>
     </context>
     <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>ఈ రంగును ఉపయోగించు</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>రంగును ఎంచుకోండి</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>ఛాయ</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>వర్ణం</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>హెక్స్ కోడ్</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>ఎరుపు</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>ఆకుపచ్చ</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>నీలం</translation>
+        </message>
+    </context>
+    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -1859,6 +2848,14 @@
         <message>
             <source>Your own colour</source>
             <translation>మీ స్వంత రంగు</translation>
+        </message>
+        <message>
+            <source>Folder colour</source>
+            <translation>ఫోల్డర్ రంగు</translation>
+        </message>
+        <message>
+            <source>For folders in Files and on the desktop.</source>
+            <translation>ఫైల్స్‌లో మరియు డెస్క్‌టాప్‌లో ఉన్న ఫోల్డర్‌ల కోసం.</translation>
         </message>
     </context>
     <context>
@@ -1882,6 +2879,13 @@
         <message>
             <source>The setting could not be changed.</source>
             <translation>సెట్టింగ్‌ను మార్చలేకపోయాం.</translation>
+        </message>
+    </context>
+    <context>
+        <name>CustomColourSwatch</name>
+        <message>
+            <source>Your own colour</source>
+            <translation>మీ స్వంత రంగు</translation>
         </message>
     </context>
     <context>
@@ -3106,6 +4110,77 @@
         </message>
     </context>
     <context>
+        <name>EdgeWidgetsPage</name>
+        <message>
+            <source>Show widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Clock, weather, your calendar and live readings in stacks along the edges of the screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">ఆన్</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">ఆఫ్</translation>
+        </message>
+        <message>
+            <source>Choose widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Drag widgets onto any edge, move them between edges or take them away. You can also right-click the desktop and choose Edit widgets.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Edit widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Look and place</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Style</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cards sit on a backing plate like the rest of Wild OS; bare widgets sit straight on the wallpaper</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cards</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bare</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows and widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows can go over the widgets, or stop at them so the widgets always show</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows cover them</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows stop at them</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Readings come from this PC and Wild OS's own apps. Only Weather goes online, to fetch the forecast for the place you type.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
         <name>FileSearch</name>
         <message>
             <source>Your home folder</source>
@@ -3491,8 +4566,8 @@
             <translation>ఈ రోజు ఏదీ కనెక్ట్ అవ్వడానికి ప్రయత్నించలేదు.</translation>
         </message>
         <message>
-            <source>Kept on this PC for 7 days, then deleted. Nothing is sent anywhere.</source>
-            <translation>ఈ PCలో 7 రోజులు ఉంచబడి, ఆపై తొలగించబడుతుంది. ఏదీ ఎక్కడికీ పంపబడదు.</translation>
+            <source>Kept for 7 days, then deleted.</source>
+            <translation>7 రోజులు ఉంచబడి, ఆపై తొలగించబడుతుంది.</translation>
         </message>
         <message>
             <source>Clear the list</source>
@@ -3518,7 +4593,7 @@
             <translation>మీరు ఇచ్చే పోర్ట్‌లో ఈ PCలో ఏది వేచి ఉన్నా దానికి ఇతర పరికరాలు కనెక్ట్ అవ్వగలవు. మీరు విశ్వసించే యాప్ ఉపయోగించే పోర్ట్‌ను మాత్రమే అనుమతించండి.</translation>
         </message>
         <message>
-            <source>WHAT TO ALLOW</source>
+            <source>What to allow</source>
             <translation>ఏమి అనుమతించాలి</translation>
         </message>
         <message>
@@ -3558,7 +4633,7 @@
             <translation>TCP మరియు UDP.</translation>
         </message>
         <message>
-            <source>WHO CAN CONNECT</source>
+            <source>Who can connect</source>
             <translation>ఎవరు కనెక్ట్ అవ్వవచ్చు</translation>
         </message>
         <message>
@@ -3592,10 +4667,6 @@
         <message>
             <source>Only works if your router is set up to pass it on.</source>
             <translation>మీ రౌటర్ దాన్ని ముందుకు పంపేలా సెటప్ చేసి ఉంటేనే పని చేస్తుంది.</translation>
-        </message>
-        <message>
-            <source>FOR HOW LONG</source>
-            <translation>ఎంతసేపు</translation>
         </message>
         <message>
             <source>For how long</source>
@@ -3879,6 +4950,57 @@
         <message>
             <source>See what was blocked</source>
             <translation>ఏమి బ్లాక్ చేయబడిందో చూడు</translation>
+        </message>
+    </context>
+    <context>
+        <name>FolderColourPicker</name>
+        <message>
+            <source>Yellow</source>
+            <translation>పసుపు</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>నారింజ</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>ఎరుపు</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>గులాబీ</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>ఊదా</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>నీలం</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>నీలి ఆకుపచ్చ</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>ఆకుపచ్చ</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>బూడిద</translation>
+        </message>
+        <message>
+            <source>Folder colour</source>
+            <translation>ఫోల్డర్ రంగు</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>మీ స్వంత రంగు</translation>
+        </message>
+        <message>
+            <source>Your own folder colour</source>
+            <translation>మీ స్వంత ఫోల్డర్ రంగు</translation>
         </message>
     </context>
     <context>
@@ -4672,11 +5794,11 @@
             <translation>PC %1 నాటి స్థితికి తిరిగి వెళ్తుంది. దీనికి కొన్ని నిమిషాలు పడుతుంది మరియు ఒకసారి పునఃప్రారంభమవుతుంది.</translation>
         </message>
         <message>
-            <source>GOES BACK</source>
+            <source>Goes back</source>
             <translation>వెనక్కి వెళ్ళేవి</translation>
         </message>
         <message>
-            <source>STAYS AS IT IS</source>
+            <source>Stays as it is</source>
             <translation>అలాగే ఉండేవి</translation>
         </message>
         <message>
@@ -4738,6 +5860,10 @@
             <source>The driver could not be changed. Check the internet connection and try again.</source>
             <translation>డ్రైవర్‌ను మార్చలేకపోయాం. ఇంటర్నెట్ కనెక్షన్‌ను తనిఖీ చేసి మళ్ళీ ప్రయత్నించండి.</translation>
         </message>
+        <message>
+            <source>NVIDIA's own build needs a GeForce GTX 16 or RTX 20 series card or newer, so the driver was not changed.</source>
+            <translation>NVIDIA సొంత బిల్డ్‌కు GeForce GTX 16 లేదా RTX 20 సిరీస్ లేదా అంతకంటే కొత్త కార్డ్ అవసరం, కాబట్టి డ్రైవర్ మార్చబడలేదు.</translation>
+        </message>
     </context>
     <context>
         <name>GraphicsDriverPage</name>
@@ -4778,14 +5904,6 @@
             <translation>Wild OSతో వస్తుంది మరియు ప్రతి NVIDIA కార్డ్‌లో పని చేస్తుంది. రోజువారీ వినియోగానికి సరిపోతుంది, గేమ్‌లు మరియు 3Dలో నెమ్మదిగా ఉంటుంది.</translation>
         </message>
         <message>
-            <source>NVIDIA's driver</source>
-            <translation>NVIDIA డ్రైవర్</translation>
-        </message>
-        <message>
-            <source>Much faster in games and 3D. Made by NVIDIA, closed source, installed from Debian. Supports GeForce GTX 900 series cards up to RTX 40 series; RTX 50 cards keep the open driver for now.</source>
-            <translation>గేమ్‌లు మరియు 3Dలో చాలా వేగంగా ఉంటుంది. NVIDIA తయారు చేసింది, క్లోజ్డ్ సోర్స్, Debian నుండి ఇన్‌స్టాల్ చేయబడింది. GeForce GTX 900 సిరీస్ నుండి RTX 40 సిరీస్ వరకు కార్డ్‌లకు మద్దతు ఇస్తుంది; RTX 50 కార్డ్‌లు ప్రస్తుతానికి ఓపెన్ డ్రైవర్‌ను ఉంచుకుంటాయి.</translation>
-        </message>
-        <message>
             <source>Install NVIDIA's driver</source>
             <translation>NVIDIA డ్రైవర్‌ను ఇన్‌స్టాల్ చేయి</translation>
         </message>
@@ -4824,6 +5942,54 @@
         <message>
             <source>Restart now</source>
             <translation>ఇప్పుడే పునఃప్రారంభించండి</translation>
+        </message>
+        <message>
+            <source>Using NVIDIA's driver %1, built by NVIDIA</source>
+            <translation>NVIDIA డ్రైవర్ %1 వాడుకలో ఉంది, NVIDIA నిర్మించినది</translation>
+        </message>
+        <message>
+            <source>Using NVIDIA's driver %1, built by Debian</source>
+            <translation>NVIDIA డ్రైవర్ %1 వాడుకలో ఉంది, Debian నిర్మించినది</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver, built by Debian</source>
+            <translation>NVIDIA డ్రైవర్, Debian నిర్మించినది</translation>
+        </message>
+        <message>
+            <source>Much faster in games and 3D. Made by NVIDIA, closed source, version 550 as Debian ships it. Supports GeForce GTX 900 series cards up to RTX 40 series; RTX 50 cards keep the open driver for now.</source>
+            <translation>గేమ్‌లు మరియు 3Dలో చాలా వేగంగా ఉంటుంది. NVIDIA తయారు చేసినది, క్లోజ్డ్ సోర్స్, Debian అందించే వెర్షన్ 550. GeForce GTX 900 సిరీస్ నుండి RTX 40 సిరీస్ వరకు కార్డ్‌లకు మద్దతు ఇస్తుంది; RTX 50 కార్డ్‌లు ప్రస్తుతానికి ఓపెన్ డ్రైవర్‌తోనే ఉంటాయి.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver, built by NVIDIA</source>
+            <translation>NVIDIA డ్రైవర్, NVIDIA నిర్మించినది</translation>
+        </message>
+        <message>
+            <source>NVIDIA's newest drivers, straight from NVIDIA, with HDR and variable refresh rate on the desktop. Choose the version below; updates within it come with Wild OS's.</source>
+            <translation>NVIDIA యొక్క సరికొత్త డ్రైవర్‌లు, నేరుగా NVIDIA నుండి, డెస్క్‌టాప్‌పై HDR మరియు వేరియబుల్ రిఫ్రెష్ రేట్‌తో. కింద వెర్షన్‌ను ఎంచుకోండి; దాని అప్‌డేట్‌లు Wild OS అప్‌డేట్‌లతో పాటు వస్తాయి.</translation>
+        </message>
+        <message>
+            <source>Needs a GeForce GTX 16 or RTX 20 series card or newer, so this card can't use it.</source>
+            <translation>GeForce GTX 16 లేదా RTX 20 సిరీస్ లేదా అంతకంటే కొత్త కార్డ్ అవసరం, కాబట్టి ఈ కార్డ్ దీన్ని ఉపయోగించలేదు.</translation>
+        </message>
+        <message>
+            <source>Version</source>
+            <translation>వెర్షన్</translation>
+        </message>
+        <message>
+            <source>The newest is best for recent games and cards. An older one is there if a game or app misbehaves with it.</source>
+            <translation>కొత్త గేమ్‌లు మరియు కార్డ్‌లకు సరికొత్తది ఉత్తమం. ఏదైనా గేమ్ లేదా యాప్ దానితో సరిగా పనిచేయకపోతే పాతది కూడా ఉంది.</translation>
+        </message>
+        <message>
+            <source>%1 (newest)</source>
+            <translation>%1 (సరికొత్తది)</translation>
+        </message>
+        <message>
+            <source>Change to version %1</source>
+            <translation>వెర్షన్ %1కి మార్చు</translation>
+        </message>
+        <message>
+            <source>Install NVIDIA's driver, version %1</source>
+            <translation>NVIDIA డ్రైవర్‌ను ఇన్‌స్టాల్ చేయి, వెర్షన్ %1</translation>
         </message>
     </context>
     <context>
@@ -4872,7 +6038,7 @@
             <translation>మీరు ఏం చేయవచ్చు</translation>
         </message>
         <message>
-            <source>TECHNICAL DETAIL</source>
+            <source>Technical detail</source>
             <translation>సాంకేతిక వివరాలు</translation>
         </message>
         <message>
@@ -5059,8 +6225,8 @@
             <translation>మరో %1 చూపించు</translation>
         </message>
         <message>
-            <source>Kept on this PC for 30 days, then deleted. Nothing is sent anywhere.</source>
-            <translation>ఈ PCలో 30 రోజులు ఉంచబడి, ఆపై తొలగించబడుతుంది. ఏదీ ఎక్కడికీ పంపబడదు.</translation>
+            <source>Kept for 30 days, then deleted.</source>
+            <translation>30 రోజులు ఉంచబడి, ఆపై తొలగించబడుతుంది.</translation>
         </message>
         <message>
             <source>Save as a file</source>
@@ -9075,6 +10241,18 @@
             <source>%1 seconds</source>
             <translation>%1 సెకన్లు</translation>
         </message>
+        <message>
+            <source>Show notification banners</source>
+            <translation>నోటిఫికేషన్ బ్యానర్‌లను చూపించు</translation>
+        </message>
+        <message>
+            <source>Top right</source>
+            <translation>పైన కుడివైపు</translation>
+        </message>
+        <message>
+            <source>Bottom right</source>
+            <translation>కింద కుడివైపు</translation>
+        </message>
     </context>
     <context>
         <name>OldAppCompatibilityPage</name>
@@ -9918,6 +11096,109 @@
             <source>The languages the on-screen keyboard types in</source>
             <translation>ఆన్-స్క్రీన్ కీబోర్డ్ టైప్ చేసే భాషలు</translation>
         </message>
+        <message>
+            <source>Top bar</source>
+            <translation>టాప్ బార్</translation>
+        </message>
+        <message>
+            <source>Shortcuts, what is playing and live readings along the top</source>
+            <translation>పైన షార్ట్‌కట్‌లు, ప్లే అవుతున్నది మరియు ప్రత్యక్ష రీడింగ్‌లు</translation>
+        </message>
+        <message>
+            <source>Gaming</source>
+            <translation>గేమింగ్</translation>
+        </message>
+        <message>
+            <source>Steam and games</source>
+            <translation>Steam మరియు గేమ్‌లు</translation>
+        </message>
+        <message>
+            <source>Phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Link your phone for notifications, texts, calls and files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Clock, weather and live readings along the edges of the screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam, Windows games, GameMode and the performance overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anti-cheat</source>
+            <translation>యాంటీ-చీట్</translation>
+        </message>
+        <message>
+            <source>Whether this PC can run games with Easy Anti-Cheat</source>
+            <translation>ఈ PC Easy Anti-Cheat ఉన్న గేమ్‌లను నడపగలదా</translation>
+        </message>
+    </context>
+    <context>
+        <name>PairDialog</name>
+        <message>
+            <source>Pair with %1?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not paired</source>
+            <translation type="unfinished">పెయిర్ చేయలేదు</translation>
+        </message>
+        <message>
+            <source>Pair a phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected with a cable</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waiting for your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Code %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check the same code is showing on your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Now choose Pair on your phone too</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug your phone into this computer with a cable, then on the phone open Settings &gt; Computer and choose Pair.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pairing stays between these two devices. Nothing goes through the internet, and you can unpair from either side.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Close</source>
+            <translation type="unfinished">మూసివేయి</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation type="unfinished">మళ్లీ ప్రయత్నించు</translation>
+        </message>
+        <message>
+            <source>Codes match, pair</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>PasswordCheck</name>
@@ -10132,16 +11413,200 @@
             <translation>టాస్క్‌బార్ స్థానం</translation>
         </message>
         <message>
-            <source>Along the bottom of the screen like Windows, or along the top</source>
-            <translation>Windows లాగా స్క్రీన్ అడుగున, లేదా పైన</translation>
-        </message>
-        <message>
             <source>Bottom</source>
             <translation>అడుగున</translation>
         </message>
         <message>
             <source>Top</source>
             <translation>పైన</translation>
+        </message>
+        <message>
+            <source>Along the bottom of the screen like Windows, along the top, or upright on the left or right</source>
+            <translation>Windows లాగా స్క్రీన్ దిగువన, పైన, లేదా ఎడమ లేదా కుడి వైపున నిలువుగా</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <comment>taskbar on the left edge of the screen</comment>
+            <translation>ఎడమ</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <comment>taskbar on the right edge of the screen</comment>
+            <translation>కుడి</translation>
+        </message>
+    </context>
+    <context>
+        <name>PhoneLink</name>
+        <message>
+            <source>Pairing was turned down on one of the screens.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The phone could not prove who it is, so it was not paired. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No phone answered in two minutes. Try again when your phone is ready.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The connection to the phone dropped before pairing finished. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pairing could not start: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The answer did not reach the phone link.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The phone could not be unpaired. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That setting could not be changed. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your phone is not connected, so it could not ring.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The files did not go. Check your phone is in reach with Files and photos on.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Some files did not go. Check your phone is in reach and send those again.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>PhonePage</name>
+        <message>
+            <source>That did not work</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Link your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>See your phone's notifications, texts and calls here, share the clipboard and files, and use it as a hotspot. It works with Wild OS Mobile, straight between the two, with no account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pair a phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected nearby</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not connected</source>
+            <translation type="unfinished">కనెక్ట్ కాలేదు</translation>
+        </message>
+        <message>
+            <source>%1%</source>
+            <translation type="unfinished">%1%</translation>
+        </message>
+        <message>
+            <source>Wild OS Mobile</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ring phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Unpair</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Notifications</source>
+            <translation type="unfinished">నోటిఫికేషన్‌లు</translation>
+        </message>
+        <message>
+            <source>Phone notifications show here, and you can reply from them</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Calls and texts</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Answer calls with this computer's speakers and mic, and send texts</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Shared clipboard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Copy on one, paste on the other. Passwords and codes stay put unless you tap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Files and photos</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New photos and downloads from your phone appear in Files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Instant hotspot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your phone shows in the network list. No password needed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">ఆన్</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">ఆఫ్</translation>
+        </message>
+        <message>
+            <source>Security</source>
+            <translation type="unfinished">భద్రత</translation>
+        </message>
+        <message>
+            <source>Approve with your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Admin prompts and sudo can ask for your fingerprint on the phone. Your password always works too.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send to %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Unpair %1?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This computer and the phone forget each other, on both sides. You can pair them again at any time.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">రద్దు చేయి</translation>
         </message>
     </context>
     <context>
@@ -10810,6 +12275,10 @@
             <source>Wild OS couldn't download it. Check you're online, then try again.</source>
             <translation>Wild OS దాన్ని డౌన్‌లోడ్ చేయలేకపోయింది. మీరు ఆన్‌లైన్‌లో ఉన్నారో లేదో తనిఖీ చేసి, మళ్ళీ ప్రయత్నించండి.</translation>
         </message>
+        <message>
+            <source>Wild OS couldn't download its driver. Check you're online, then try again.</source>
+            <translation>Wild OS దాని డ్రైవర్‌ను డౌన్‌లోడ్ చేయలేకపోయింది. మీరు ఆన్‌లైన్‌లో ఉన్నారో చూసి, మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
     </context>
     <context>
         <name>PrintersAdvancedPage</name>
@@ -10996,6 +12465,10 @@
         <message>
             <source>Get driver</source>
             <translation>డ్రైవర్‌ను పొందండి</translation>
+        </message>
+        <message>
+            <source>Wild OS downloads this driver when you add the printer</source>
+            <translation>ప్రింటర్‌ను జోడించినప్పుడు Wild OS ఈ డ్రైవర్‌ను డౌన్‌లోడ్ చేస్తుంది</translation>
         </message>
     </context>
     <context>
@@ -11543,66 +13016,6 @@
             <source>Restart now</source>
             <translation>ఇప్పుడే పునఃప్రారంభించండి</translation>
         </message>
-        <message>
-            <source>Compatibility</source>
-            <translation>అనుకూలత</translation>
-        </message>
-        <message>
-            <source>Learn more</source>
-            <translation>మరింత తెలుసుకోండి</translation>
-        </message>
-        <message>
-            <source>Learn more about Steam and 32-bit apps</source>
-            <translation>Steam మరియు 32-బిట్ యాప్‌ల గురించి మరింత తెలుసుకోండి</translation>
-        </message>
-        <message>
-            <source>Steam and 32-bit apps</source>
-            <translation>Steam మరియు 32-బిట్ యాప్‌లు</translation>
-        </message>
-        <message>
-            <source>Off at Strict and Maximum protection, which keep the 32-bit part of the system out.</source>
-            <translation>కఠినమైన మరియు గరిష్ఠ రక్షణలో ఆఫ్‌లో ఉంటుంది, అవి సిస్టమ్‌లోని 32-బిట్ భాగాన్ని దూరంగా ఉంచుతాయి.</translation>
-        </message>
-        <message>
-            <source>Turning it on. This can take a minute or two…</source>
-            <translation>ఆన్ చేస్తోంది. దీనికి ఒకటి లేదా రెండు నిమిషాలు పట్టవచ్చు…</translation>
-        </message>
-        <message>
-            <source>Turning it off. This can take a minute or two…</source>
-            <translation>ఆఫ్ చేస్తోంది. దీనికి ఒకటి లేదా రెండు నిమిషాలు పట్టవచ్చు…</translation>
-        </message>
-        <message>
-            <source>On. Steam, older games and game controllers work, and your protection is a little lower while it is.</source>
-            <translation>ఆన్. Steam, పాత గేమ్‌లు మరియు గేమ్ కంట్రోలర్‌లు పని చేస్తాయి మరియు ఇది ఆన్‌లో ఉన్నంతవరకు మీ రక్షణ కొంచెం తక్కువగా ఉంటుంది.</translation>
-        </message>
-        <message>
-            <source>Off for security. Steam and many older games are 32-bit and need this on, and it also turns on Steam's game controller support. Turning it on lowers your protection a little and needs a restart.</source>
-            <translation>భద్రత కోసం ఆఫ్. Steam మరియు చాలా పాత గేమ్‌లు 32-బిట్ కాబట్టి దీన్ని ఆన్ చేయాలి, ఇది Steam గేమ్ కంట్రోలర్ మద్దతును కూడా ఆన్ చేస్తుంది. ఆన్ చేస్తే మీ రక్షణ కొంచెం తగ్గుతుంది మరియు పునఃప్రారంభం అవసరం.</translation>
-        </message>
-        <message>
-            <source>Strict and Maximum protection keep this off</source>
-            <translation>కఠినమైన మరియు గరిష్ఠ రక్షణ దీన్ని ఆఫ్‌లో ఉంచుతాయి</translation>
-        </message>
-        <message>
-            <source>Show a performance overlay in games</source>
-            <translation>గేమ్‌లలో పనితీరు ఓవర్‌లే చూపించు</translation>
-        </message>
-        <message>
-            <source>Turning it off…</source>
-            <translation>ఆఫ్ చేస్తోంది…</translation>
-        </message>
-        <message>
-            <source>Downloading the overlay…</source>
-            <translation>ఓవర్‌లేను డౌన్‌లోడ్ చేస్తోంది…</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
-            <translation>ఫ్రేమ్ రేట్, ఫ్రేమ్ సమయం, మరియు ప్రాసెసర్ మరియు గ్రాఫిక్స్ లోడ్ మరియు ఉష్ణోగ్రత. ముందుగా Store నుండి Steam ఇన్‌స్టాల్ చేయండి.</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
-            <translation>Vulkan మరియు Proton గేమ్‌లలో ఫ్రేమ్ రేట్, ఫ్రేమ్ సమయం, మరియు ప్రాసెసర్ మరియు గ్రాఫిక్స్ లోడ్ మరియు ఉష్ణోగ్రత. ఎడమ Shift+F12 దీన్ని దాచిపెడుతుంది.</translation>
-        </message>
     </context>
     <context>
         <name>Processor</name>
@@ -11617,6 +13030,1975 @@
         <message>
             <source>The setting could not be changed.</source>
             <translation>సెట్టింగ్‌ను మార్చలేకపోయాం.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectApplyingPage</name>
+        <message>
+            <source>Finishing up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Putting it all in place</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You can keep working while this runs. Nothing is lost if the power goes off part way: each change only takes effect once it's been checked.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep cold and test</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">కొనసాగించు</translation>
+        </message>
+        <message>
+            <source>Secure Boot on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey linked to the disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Backup YubiKey linked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN sealed to Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New recovery key made and checked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery key checked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown and lockdown password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold after %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Skipped</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Setting up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waiting</source>
+            <translation type="unfinished">వేచి ఉంది</translation>
+        </message>
+        <message>
+            <source>Didn't work</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Testing cold sleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Test next</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">పూర్తయింది</translation>
+        </message>
+        <message>
+            <source>The PC will go cold once to check everything works: it wipes the key from memory and sleeps. Wake it, and it asks for %1. That's exactly what waking after the cut-off looks like from now on.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectCheckPage</name>
+        <message>
+            <source>Here is where this PC stands</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>We looked at the hardware and settings that decide how well your files are protected. Green is already done. Blue is something this set-up will take care of.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">డిస్క్ ఎన్‌క్రిప్షన్</translation>
+        </message>
+        <message>
+            <source>Ready</source>
+            <translation type="unfinished">సిద్ధంగా ఉంది</translation>
+        </message>
+        <message>
+            <source>On. %1 with a slow, memory-hard password key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On. %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">ఆఫ్</translation>
+        </message>
+        <message>
+            <source>Off. Anyone who takes this PC can read what's on it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Security chip (TPM 2.0)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Found, made by %1, ready to use</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Found, ready to use</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not ready</source>
+            <translation type="unfinished">సిద్ధంగా లేదు</translation>
+        </message>
+        <message>
+            <source>Found, but it isn't ready to use. It may be switched off in the firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not found</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not found, so TPM plus PIN isn't offered</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation type="unfinished">సెక్యూర్ బూట్</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">ఆన్</translation>
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switched off in this PC's firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation type="unfinished">అందుబాటులో లేదు</translation>
+        </message>
+        <message>
+            <source>This PC started the old way (legacy BIOS), which has no Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Security key</source>
+            <translation type="unfinished">సెక్యూరిటీ కీ</translation>
+        </message>
+        <message>
+            <source>%1 plugged in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 keys plugged in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug in later</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>None plugged in. A YubiKey 5 or any FIDO2 key works</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep</source>
+            <translation type="unfinished">నిద్ర</translation>
+        </message>
+        <message>
+            <source>Goes cold by hibernating to the encrypted disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold by wiping the key from memory</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Fingerprint reader</source>
+            <translation type="unfinished">వేలిముద్ర రీడర్</translation>
+        </message>
+        <message>
+            <source>Found. Never used to open the disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation type="unfinished">గ్రాఫిక్స్</translation>
+        </message>
+        <message>
+            <source>Check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>NVIDIA's own driver needs Wild OS's key in the firmware before Secure Boot goes on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>NVIDIA, with its own driver running</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>NVIDIA, on the open driver</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Heads up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up has changed since the chip last checked it, so the next start may ask for your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Checked in 1 second. Nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message numerus="yes">
+            <source>Checked in %n seconds. Nothing was changed.</source>
+            <translation type="unfinished">
+                <numerusform />
+                <numerusform />
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectDonePage</name>
+        <message>
+            <source>None</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Weak</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Fair</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strong</source>
+            <translation type="unfinished">బలమైన</translation>
+        </message>
+        <message>
+            <source>Very strong</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>All done</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC now has peak protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your protection is set up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC is now ready to travel</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC now has everyday protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Here's what that means in practice, including the one thing no setting can promise.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">పూర్తయింది</translation>
+        </message>
+        <message>
+            <source>Print a summary</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Takes it while switched off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation type="unfinished">ఆగిపోయింది</translation>
+        </message>
+        <message>
+            <source>Not stopped</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The disk isn't encrypted</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1, or %2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Takes it while asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped after %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key stays in memory while it sleeps</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Takes it while it's on and locked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped by Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lock screen only</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown, with Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key is in memory behind the lock screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Changes start-up files while you're away</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot and the security chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation type="unfinished">సెక్యూర్ బూట్</translation>
+        </message>
+        <message>
+            <source>Secure Boot is off</source>
+            <translation type="unfinished">సెక్యూర్ బూట్ ఆఫ్‌లో ఉంది</translation>
+        </message>
+        <message>
+            <source>Copies the disk to guess the password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Slowed down</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk password still opens it. Each guess is slow, so a long password holds</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forces you to use your fingerprint</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped after Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Only your memory opens it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forces you to give up a password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No software can. In the UK a court can order it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reads the memory chips of a sleeping PC in a lab</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Very hard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What's open stays in memory while asleep. Switching off clears it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strength: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If someone %1: %2. %3.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You can change any part of this in Settings &gt; Privacy and security &gt; Advanced protection.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If someone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Result</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Because of</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep the key off the laptop</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On your keys, not in the bag the laptop lives in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery key in two places</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Paper, away from the PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Practise Lockdown once</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ctrl+Alt+End, so it's second nature</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectEncryptionPage</name>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">డిస్క్ ఎన్‌క్రిప్షన్</translation>
+        </message>
+        <message>
+            <source>The foundation everything else builds on. Your disk was encrypted when Wild OS was installed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The foundation everything else builds on. This PC's disk isn't encrypted.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Already on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not encrypted</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing to do here</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Status</source>
+            <translation type="unfinished">స్థితి</translation>
+        </message>
+        <message>
+            <source>On, for Wild OS and everything you save</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cipher</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Password to key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1, slow and memory-hard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Swap and hibernate</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Swap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Inside the encrypted disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>In memory only, never written to disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A thief who takes the PC while it's switched off and reads the disk in another computer</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone pulling the drive out to copy your files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Selling or recycling the PC without wiping it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Every file is scrambled with a key that only your unlock method can open. Without it, the disk is random noise. There is no known shortcut for AES-256, including with quantum computers.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectHomePage</name>
+        <message>
+            <source>Just a home PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Just a home PC: are you sure?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That's a fair choice for a desktop that never leaves the house. Here's exactly what changes, so it's a decision and not a surprise.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep encryption on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">పూర్తయింది</translation>
+        </message>
+        <message>
+            <source>Turn encryption off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You keep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lock screen, password and fingerprint sign-in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Panic key, firewall and everything else in Wild OS</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Starts straight to the desktop, no disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You give up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who takes the PC can read every file on it by plugging the drive into another computer</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Saved passwords in your browser and app sign-ins can be lifted the same way</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Selling or recycling the PC means wiping it properly first</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>I understand anyone with this PC in their hands could read my files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC's disk isn't encrypted,</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>so there's nothing to turn off. The lock screen, panic key and firewall stay as they are.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turning encryption off isn't available yet.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Until it is, the disk stays encrypted. Day to day that costs nothing but typing your password at start-up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turning encryption off has started.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It runs in the background, and you can keep using the PC while it does.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turning encryption off takes a while</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>and runs in the background. Turning it back on later means encrypting the disk in place, which this set-up can't do yet.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectInfoPanel</name>
+        <message>
+            <source>What this protects you from</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How it works</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectLockdownPage</name>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>One move that makes the PC need your memory again, for the moments when there's no time to switch off.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Works on the desktop and the lock screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown with Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How it goes cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep my apps open</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleeps with the key wiped. Back where you were once you unlock</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Hibernate</source>
+            <translation type="unfinished">హైబర్నేట్</translation>
+        </message>
+        <message>
+            <source>Saves everything to the encrypted disk and powers off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A long password that is the only way back after a lockdown. Your everyday PIN stays short.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Change</source>
+            <translation type="unfinished">మార్చు</translation>
+        </message>
+        <message>
+            <source>Set password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown password, at least 12 characters</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>When you trigger it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Locks the screen and clears the clipboard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cuts Wi-Fi, network and Bluetooth</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turns off fingerprint and security keys</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Saves your apps to the encrypted disk and powers off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wipes the key from memory and sleeps</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waking needs your lockdown password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waking needs %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone grabbing the laptop while it's open in front of you</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Being made to unlock with your finger: after Lockdown, only your memory opens it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It takes the PC from warm, where the key is in memory, to cold in about two seconds.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectNeedsPage</name>
+        <message>
+            <source>Just a home PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A desktop that stays in the house, with nothing on it you would worry about.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing added at start-up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lock screen and panic key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Firewall and sign-in stay as they are</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Most people. Your files, photos and accounts stay private if the PC is stolen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">డిస్క్ ఎన్‌క్రిప్షన్</translation>
+        </message>
+        <message>
+            <source>Lockdown with Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold after 3 hours asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On the move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Laptops that travel, work machines, anything with client or company data.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything in Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot and TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold after 1 hour asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Peak protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Journalists, people at real risk, or anyone who just wants the strongest set-up there is.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything in On the move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey plus PIN to start</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold after 15 minutes asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What does this PC need protecting from?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encryption only matters when someone else has your PC in their hands. How likely that is, and who they might be, decides how far to go. You can change this any time.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Rather pick each setting yourself?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose settings one by one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 changes nothing on this PC unless you ask it to turn disk encryption off. The lock screen, panic key and firewall stay as they are.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Working out what %1 needs on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything is already in place.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes, with no restart.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes and one restart.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 sets up %2 things. We check this PC first and only ask you for the parts a computer can't do for you, like plugging in a key or choosing a PIN.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPC</name>
+        <message>
+            <source>The administrator password wasn't given, so nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Protect this PC didn't answer, so nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPage</name>
+        <message>
+            <source>Step %1 of 10</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">కొనసాగించు</translation>
+        </message>
+        <message>
+            <source>Skip this step</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Back</source>
+            <translation type="unfinished">వెనుకకు</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectPinBoxes</name>
+        <message>
+            <source>Start-up PIN</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPlanPage</name>
+        <message>
+            <source>Your plan for %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything below is switched on for %1. Turn off anything you don't want, and we'll explain what that leaves open before you move on.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start</source>
+            <translation type="unfinished">ప్రారంభించు</translation>
+        </message>
+        <message>
+            <source>Nothing left to set up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes, 1 restart. Save your work first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes, no restarts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep disk encryption on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">డిస్క్ ఎన్‌క్రిప్షన్</translation>
+        </message>
+        <message>
+            <source>Turn on Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open the disk with a YubiKey plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Also tie the disk to this PC's chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open the disk with this PC's chip plus a PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold after %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Already done. Stops anyone reading a PC they took switched off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stops start-up files being swapped while you're away</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Needs the key and your memory together, not just one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN as your second way in, if the key is lost</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A short PIN, checked by the chip, and only on this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The way back in if everything else is lost. On paper, never sent anywhere</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>One gesture throws the key out of memory and blocks fingerprint</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A sleeping laptop stops being an easy target</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing to do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation type="unfinished">అందుబాటులో లేదు</translation>
+        </message>
+        <message>
+            <source>No TPM chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Already done</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 restart, %1 min</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation type="unfinished">%1 నిమి</translation>
+        </message>
+        <message>
+            <source>To turn encryption off, choose Just a home PC in Your needs.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encrypting a disk in place isn't available yet.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC has no TPM chip.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC started the old way (legacy BIOS), which has no Secure Boot.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Working out the plan for this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without Secure Boot, someone with this PC could change how it starts and catch your password the next time you type it. TPM plus PIN needs it too.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without a YubiKey, a copied disk can be guessed at for as long as someone likes, so your password has to be long.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without TPM plus PIN, there's no short PIN that only works on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without checking your recovery key, you won't know it still works until the day you need it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without Lockdown, a PC taken while it's on is only behind the lock screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without cold sleep, a sleeping laptop keeps its key in memory for as long as it sleeps.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPrint</name>
+        <message>
+            <source>Print</source>
+            <translation type="unfinished">ప్రింట్ చేయి</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectRail</name>
+        <message>
+            <source>Protect this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You can stop at any point. Nothing changes until you confirm each step.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectRecoveryPage</name>
+        <message>
+            <source>Check you still have your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The way back in if everything else is lost. Wild OS made it when it was installed and showed it once. It isn't kept anywhere on this PC, so only your copy counts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>I've saved it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">కొనసాగించు</translation>
+        </message>
+        <message>
+            <source>Type your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Six groups of five letters and numbers, from your copy. Capitals and dashes are added for you.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>XXXXX-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That key opens the disk. Keep your copy where it is.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That key doesn't open the disk. Check each group against your copy, or make a new key below.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lost it, or has someone else seen it?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Make a new one. The old key stops working once the new one has opened the disk.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Make a new recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk password or current recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Needed to add the new key to the disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Make key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Your new recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Print</source>
+            <translation type="unfinished">ప్రింట్ చేయి</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Hide QR</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show as QR</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check you have it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Losing your YubiKey and forgetting your PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A motherboard repair that wipes the security chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Being locked out after too many wrong PINs</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forgetting your PIN and your password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forgetting your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>30 characters, 150 random bits, too many combinations to guess, quantum computers included. It opens the disk on its own. It's made on this PC, shown once, and never sent anywhere.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who finds it can open your disk. Write it down and keep it away from the PC, ideally in two places. If you lose it and your key, nobody can get your files back, us included.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who finds it can open your disk. Write it down and keep it away from the PC, ideally in two places. If you lose it and forget your password, nobody can get your files back, us included.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>For: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectSecureBootPage</name>
+        <message>
+            <source>Boot Configuration &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Security &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Advanced &gt; Secure Boot Configuration</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Boot &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Boot &gt; Secure Boot (set a supervisor password first)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Settings &gt; Security &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turn on Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Makes sure only Wild OS's own start-up files can run, so nobody can quietly swap them while you're away.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">కొనసాగించు</translation>
+        </message>
+        <message>
+            <source>I've switched it on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot still reads as off. Restart into the firmware and switch it on, or skip this step.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done for you</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS start-up files are signed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">పూర్తయింది</translation>
+        </message>
+        <message>
+            <source>Wild OS key added to this PC's firmware list</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch Secure Boot on in the firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your turn</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation type="unfinished">అందుబాటులో లేదు</translation>
+        </message>
+        <message>
+            <source>One thing we can't do from here</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC can't use Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It started the old way (legacy BIOS), which has no Secure Boot. Skip this step; everything else still works.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC restarts straight away. Save anything open first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation type="unfinished">ఇప్పుడే పునఃప్రారంభించండి</translation>
+        </message>
+        <message>
+            <source>Restart into firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Where to find it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone changing the start-up files while the PC is out of your sight, so the next time you type your password, they get a copy of it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Malware that hides below Wild OS and loads before it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>When the PC starts, the firmware checks every start-up file carries a trusted signature before running it. A changed file has no valid signature, so it never runs. It also lets the security chip check start-up later in this set-up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Rare and targeted, but it's the one attack that beats a strong password. Without Secure Boot, the TPM step later is not offered.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>PC makers only let you switch Secure Boot on in the firmware screen. We'll restart straight into it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On this PC (%1) it's under %2.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On this PC it's under %1.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It's usually under Security or Boot, and called Secure Boot. Some PCs need a firmware password set before it can be changed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch it on, choose Save and Exit, then open Protect this PC again to carry on.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectSleepPage</name>
+        <message>
+            <source>15 minutes</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>15 min</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>30 minutes</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>30 min</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation type="unfinished">1 గంట</translation>
+        </message>
+        <message>
+            <source>3 hours</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Never</source>
+            <translation type="unfinished">ఎప్పుడూ కాదు</translation>
+        </message>
+        <message>
+            <source>Sleep that turns cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Most laptops are taken asleep, not switched off. This makes a sleeping laptop just as hard to get into as one that's off.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>After sleeping for</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lid closed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Key in memory</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Key wiped, unlock needed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set up for you</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wake alarm set for the time you choose</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Critical battery shuts down instead of sleeping on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The most common case: a laptop taken from a bag, a car or a hotel room while asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reading the key out of memory from a sleeping PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep as normal, so a quick break costs nothing. Once the laptop has been asleep for the time you choose, it wakes for a moment, wipes the key from memory and goes back to sleep.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waking after the cut-off takes a few seconds longer and asks for %1. Your apps are still where you left them.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectTpmPage</name>
+        <message>
+            <source>Step 6 of 10, part 2 of 2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Step 6 of 10</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your second way in: TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open the disk with TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If your YubiKey is lost or at home, this PC's own security chip and a PIN still let you in, and only on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC's own security chip and a short PIN open the disk, and only on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">కొనసాగించు</translation>
+        </message>
+        <message>
+            <source>Change PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN needs Secure Boot on, so this PC can't use it yet. Turn on Secure Boot first, then come back to this step, or carry on without it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your start-up PIN is set and opened the disk when checked.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose a start-up PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>6 to 20 digits. It can be short because the chip, not the disk, checks it. Don't reuse your phone PIN.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Letters allowed too, if you'd rather</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wrong tries</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The chip makes you wait longer after each one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Opens only if</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot is on, with the same keys as today</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>After an update</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keeps working, nothing to redo</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Taking the drive out and guessing the PIN on another computer: the disk won't open anywhere but here</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Endless guessing on this PC: the chip counts wrong tries and locks out</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up files changed while you were away: the chip spots it and keeps the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The security chip on the motherboard holds a copy of the disk key. It hands it over only when the PIN is right and start-up matches what Secure Boot allows.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Never used without a PIN. A chip with no PIN opens the disk for whoever switches the PC on.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectUnlockField</name>
+        <message>
+            <source>Your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The password you type when this PC starts</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectUnlockPage</name>
+        <message>
+            <source>How should the disk open at start-up?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This is what someone would need to get past if they took your PC while it was switched off. Fingerprint is never used here: it can be taken from you.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Password</source>
+            <translation type="unfinished">పాస్‌వర్డ్</translation>
+        </message>
+        <message>
+            <source>Strong with 5 or 6 random words</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Works on any PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Only as strong as the password. A copied disk can be guessed at forever</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strong</source>
+            <translation type="unfinished">బలమైన</translation>
+        </message>
+        <message>
+            <source>A short PIN is safe: the chip locks out after a few wrong tries</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Only opens on this PC, and only if start-up wasn't changed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Very strong</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Needs the key in your hand and the PIN in your head</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key locks itself after 8 wrong PINs</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not on this PC: no TPM chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not offered: the security chip with no PIN (Windows' default). It opens the disk for anyone who switches the PC on.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 uses all three, in this order.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The YubiKey is how you start the PC day to day. TPM plus PIN is your way in if the key is lost or left at home. Your password still works after both, as the long way in.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey first, then your password.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The YubiKey is how you start the PC day to day. Your password still works if the key is lost or left at home.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>PIN first, then your password.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up asks for your PIN, checked by this PC's chip. Your password still works if the chip won't open the disk.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Password only.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up keeps asking for your disk password, as it does now.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectWindow</name>
+        <message>
+            <source>Just a home PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On the move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Peak protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your needs</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your plan</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation type="unfinished">సెక్యూర్ బూట్</translation>
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">డిస్క్ ఎన్‌క్రిప్షన్</translation>
+        </message>
+        <message>
+            <source>Start-up unlock</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery</source>
+            <translation type="unfinished">రికవరీ</translation>
+        </message>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Protect this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>your YubiKey and PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>your start-up PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation type="unfinished">1 గంట</translation>
+        </message>
+        <message>
+            <source>3 hours</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation type="unfinished">%1 నిమిషాలు</translation>
+        </message>
+        <message>
+            <source>Unknown</source>
+            <translation type="unfinished">తెలియదు</translation>
+        </message>
+        <message>
+            <source>The administrator password wasn't given, so nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectYubiKeyPage</name>
+        <message>
+            <source>Step 6 of 10, part 1 of 2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Step 6 of 10</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a backup YubiKey</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set up your YubiKey</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Two parts together: a key you carry and a PIN only you know. Either one alone opens nothing.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">కొనసాగించు</translation>
+        </message>
+        <message>
+            <source>Link the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug in your backup key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug in your key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type the key's PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Touch the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a backup key (recommended)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 found</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 keys found. Leave only the one to link plugged in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Unplug the first key, then plug in the backup one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Any USB port. A YubiKey 5 or any FIDO2 key works</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Kept on the key itself, so it works on any PC. A new key with no PIN takes this one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key flashes. Touch it to link it to this disk, then once more to check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A second key kept somewhere safe, in case this one is lost</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check again</source>
+            <translation type="unfinished">మళ్లీ తనిఖీ చేయి</translation>
+        </message>
+        <message>
+            <source>Key PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a backup key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Touch your key now</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waiting for the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A thief who has the PC and has watched you type your PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone who has stolen your key but doesn't know the PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Guessing on another computer: the key itself counts wrong PINs and locks after 8</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The disk key is sealed with a secret that never leaves the YubiKey. At start-up the PC asks the key to unseal it, and the key only answers after the right PIN and a touch from a real finger.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep the backup key and recovery key apart from the PC. If someone takes the laptop and its bag, the key in the bag goes with it.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -12234,7 +15616,7 @@
             <translation>కనీసం 4 GB మెమరీ అవసరం, ఎందుకంటే డిస్క్ తుడిచివేయబడుతున్నప్పుడు Wild OS మెమరీ నుండి నడుస్తుంది.</translation>
         </message>
         <message>
-            <source>REMOVED</source>
+            <source>Removed</source>
             <translation>తీసివేయబడేవి</translation>
         </message>
         <message>
@@ -12254,7 +15636,7 @@
             <translation>డిస్క్ పాస్‌వర్డ్ మరియు రికవరీ కీ; మీరు కొత్తవి ఎంచుకుంటారు</translation>
         </message>
         <message>
-            <source>KEPT</source>
+            <source>Kept</source>
             <translation>ఉంచబడేవి</translation>
         </message>
         <message>
@@ -13350,6 +16732,10 @@
             <source>Password hint (optional)</source>
             <translation>పాస్‌వర్డ్ సూచన (ఐచ్ఛికం)</translation>
         </message>
+        <message>
+            <source>Unlocks the lock screen. The sign-in screen asks for your password while Advanced protection's "Fingerprint and PIN need your password sometimes" is on.</source>
+            <translation>లాక్ స్క్రీన్‌ను అన్‌లాక్ చేస్తుంది. అధునాతన రక్షణలో "వేలిముద్ర, PIN కు అప్పుడప్పుడు మీ పాస్‌వర్డ్ కావాలి" ఆన్‌లో ఉన్నంతవరకు సైన్-ఇన్ స్క్రీన్ మీ పాస్‌వర్డ్ అడుగుతుంది.</translation>
+        </message>
     </context>
     <context>
         <name>SlowBounceKeysPage</name>
@@ -13815,6 +17201,132 @@
         </message>
     </context>
     <context>
+        <name>SteamGamesPage</name>
+        <message>
+            <source>Steam and 32-bit games</source>
+            <translation>Steam మరియు 32-బిట్ గేమ్‌లు</translation>
+        </message>
+        <message>
+            <source>GameMode</source>
+            <translation>GameMode</translation>
+        </message>
+        <message>
+            <source>Full processor speed while a game runs</source>
+            <translation>గేమ్ నడుస్తున్నప్పుడు ప్రాసెసర్ పూర్తి వేగం</translation>
+        </message>
+        <message>
+            <source>On. In Steam, right-click a game, choose Properties and add gamemoderun %command% to its launch options. A few games turn it on by themselves.</source>
+            <translation>ఆన్. Steamలో గేమ్‌పై రైట్-క్లిక్ చేసి Properties ఎంచుకుని, దాని లాంచ్ ఎంపికలలో gamemoderun %command% జోడించండి. కొన్ని గేమ్‌లు దీన్ని తామే ఆన్ చేస్తాయి.</translation>
+        </message>
+        <message>
+            <source>Comes with Steam and 32-bit apps. Turn that on above to use it.</source>
+            <translation>Steam మరియు 32-బిట్ యాప్‌లతో వస్తుంది. ఉపయోగించడానికి పైన దాన్ని ఆన్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>ఆన్</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>ఆఫ్</translation>
+        </message>
+        <message>
+            <source>Off. Games run at the processor's usual speed.</source>
+            <translation>ఆఫ్. గేమ్‌లు ప్రాసెసర్ సాధారణ వేగంతో నడుస్తాయి.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SteamGamingSection</name>
+        <message>
+            <source>Compatibility</source>
+            <translation>అనుకూలత</translation>
+        </message>
+        <message>
+            <source>Learn more</source>
+            <translation>మరింత తెలుసుకోండి</translation>
+        </message>
+        <message>
+            <source>Learn more about Steam and 32-bit apps</source>
+            <translation>Steam మరియు 32-బిట్ యాప్‌ల గురించి మరింత తెలుసుకోండి</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps</source>
+            <translation>Steam మరియు 32-బిట్ యాప్‌లు</translation>
+        </message>
+        <message>
+            <source>Off at Strict and Maximum protection, which keep the 32-bit part of the system out.</source>
+            <translation>కఠినమైన మరియు గరిష్ఠ రక్షణలో ఆఫ్‌లో ఉంటుంది, అవి సిస్టమ్‌లోని 32-బిట్ భాగాన్ని దూరంగా ఉంచుతాయి.</translation>
+        </message>
+        <message>
+            <source>Turning it on. This can take a minute or two…</source>
+            <translation>ఆన్ చేస్తోంది. దీనికి ఒకటి లేదా రెండు నిమిషాలు పట్టవచ్చు…</translation>
+        </message>
+        <message>
+            <source>Turning it off. This can take a minute or two…</source>
+            <translation>ఆఫ్ చేస్తోంది. దీనికి ఒకటి లేదా రెండు నిమిషాలు పట్టవచ్చు…</translation>
+        </message>
+        <message>
+            <source>Restart to finish turning it on.</source>
+            <translation>ఆన్ చేయడం పూర్తి చేయడానికి పునఃప్రారంభించండి.</translation>
+        </message>
+        <message>
+            <source>Restart to finish turning it off.</source>
+            <translation>ఆఫ్ చేయడం పూర్తి చేయడానికి పునఃప్రారంభించండి.</translation>
+        </message>
+        <message>
+            <source>On. Steam, older games and game controllers work, and your protection is a little lower while it is.</source>
+            <translation>ఆన్. Steam, పాత గేమ్‌లు మరియు గేమ్ కంట్రోలర్‌లు పని చేస్తాయి మరియు ఇది ఆన్‌లో ఉన్నంతవరకు మీ రక్షణ కొంచెం తక్కువగా ఉంటుంది.</translation>
+        </message>
+        <message>
+            <source>Off for security. Steam and many older games are 32-bit and need this on, and it also turns on Steam's game controller support. Turning it on lowers your protection a little and needs a restart.</source>
+            <translation>భద్రత కోసం ఆఫ్. Steam మరియు చాలా పాత గేమ్‌లు 32-బిట్ కాబట్టి దీన్ని ఆన్ చేయాలి, ఇది Steam గేమ్ కంట్రోలర్ మద్దతును కూడా ఆన్ చేస్తుంది. ఆన్ చేస్తే మీ రక్షణ కొంచెం తగ్గుతుంది మరియు పునఃప్రారంభం అవసరం.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>ఆన్</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>ఆఫ్</translation>
+        </message>
+        <message>
+            <source>Strict and Maximum protection keep this off</source>
+            <translation>కఠినమైన మరియు గరిష్ఠ రక్షణ దీన్ని ఆఫ్‌లో ఉంచుతాయి</translation>
+        </message>
+        <message>
+            <source>Show a performance overlay in games</source>
+            <translation>గేమ్‌లలో పనితీరు ఓవర్‌లే చూపించు</translation>
+        </message>
+        <message>
+            <source>Turning it off…</source>
+            <translation>ఆఫ్ చేస్తోంది…</translation>
+        </message>
+        <message>
+            <source>Downloading the overlay…</source>
+            <translation>ఓవర్‌లేను డౌన్‌లోడ్ చేస్తోంది…</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
+            <translation>ఫ్రేమ్ రేట్, ఫ్రేమ్ సమయం, మరియు ప్రాసెసర్ మరియు గ్రాఫిక్స్ లోడ్ మరియు ఉష్ణోగ్రత. ముందుగా Store నుండి Steam ఇన్‌స్టాల్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
+            <translation>Vulkan మరియు Proton గేమ్‌లలో ఫ్రేమ్ రేట్, ఫ్రేమ్ సమయం, మరియు ప్రాసెసర్ మరియు గ్రాఫిక్స్ లోడ్ మరియు ఉష్ణోగ్రత. ఎడమ Shift+F12 దీన్ని దాచిపెడుతుంది.</translation>
+        </message>
+        <message>
+            <source>Restart to apply</source>
+            <translation>వర్తింపజేయడానికి పునఃప్రారంభించండి</translation>
+        </message>
+        <message>
+            <source>Open apps are asked to save first.</source>
+            <translation>తెరిచి ఉన్న యాప్‌లను ముందుగా సేవ్ చేయమని అడుగుతారు.</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>ఇప్పుడే పునఃప్రారంభించండి</translation>
+        </message>
+    </context>
+    <context>
         <name>StoragePage</name>
         <message>
             <source>%1 used of %2</source>
@@ -14097,6 +17609,110 @@
             <source>Move the pointer to the top of the screen to show it</source>
             <translation>దాన్ని చూపించడానికి పాయింటర్‌ను స్క్రీన్ పైభాగానికి తరలించండి</translation>
         </message>
+        <message>
+            <source>App grid</source>
+            <translation>యాప్ గ్రిడ్</translation>
+        </message>
+        <message>
+            <source>Wild OS logo</source>
+            <translation>Wild OS లోగో</translation>
+        </message>
+        <message>
+            <source>Start button</source>
+            <translation>ప్రారంభ బటన్</translation>
+        </message>
+        <message>
+            <source>How tall the taskbar is. Icons, the tray and the clock scale with it.</source>
+            <translation>టాస్క్‌బార్ ఎత్తు. ఐకాన్‌లు, ట్రే మరియు గడియారం దానితో పాటు పరిమాణం మారుతాయి.</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>టాస్క్‌బార్ పరిమాణం</translation>
+        </message>
+        <message>
+            <source>Small</source>
+            <translation>చిన్నది</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>ప్రామాణికం</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>పెద్దది</translation>
+        </message>
+        <message>
+            <source>Resize by dragging its top edge</source>
+            <translation>పై అంచును లాగి పరిమాణం మార్చు</translation>
+        </message>
+        <message>
+            <source>Drag the taskbar's edge up or down and it settles on the nearest size</source>
+            <translation>టాస్క్‌బార్ అంచును పైకి లేదా కిందికి లాగండి, అది దగ్గరి పరిమాణంలో స్థిరపడుతుంది</translation>
+        </message>
+        <message>
+            <source>Go smaller when it fills up</source>
+            <translation>నిండినప్పుడు చిన్నదిగా చేయి</translation>
+        </message>
+        <message>
+            <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
+            <translation>తెరిచిన యాప్‌లకు చోటు సరిపోకపోతే, అవి మళ్లీ సరిపోయే వరకు టాస్క్‌బార్ ఒక పరిమాణం తగ్గుతుంది</translation>
+        </message>
+        <message>
+            <source>%1 px</source>
+            <translation>%1 px</translation>
+        </message>
+        <message>
+            <source>Windows stop beside it</source>
+            <translation>విండోలు దాని పక్కన ఆగుతాయి</translation>
+        </message>
+        <message>
+            <source>Move the pointer to the left edge of the screen to show it</source>
+            <translation>దాన్ని చూపించడానికి పాయింటర్‌ను స్క్రీన్ ఎడమ అంచుకు తరలించండి</translation>
+        </message>
+        <message>
+            <source>Move the pointer to the right edge of the screen to show it</source>
+            <translation>దాన్ని చూపించడానికి పాయింటర్‌ను స్క్రీన్ కుడి అంచుకు తరలించండి</translation>
+        </message>
+        <message>
+            <source>Size and position</source>
+            <translation>పరిమాణం మరియు స్థానం</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>స్థానం</translation>
+        </message>
+        <message>
+            <source>On the left or right it shows icons only and windows get the full height of the screen</source>
+            <translation>ఎడమ లేదా కుడి వైపున అది ఐకాన్‌లను మాత్రమే చూపిస్తుంది, విండోలకు స్క్రీన్ పూర్తి ఎత్తు లభిస్తుంది</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>అడుగున</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>పైన</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>ఎడమ</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>కుడి</translation>
+        </message>
+        <message>
+            <source>How wide the taskbar is. Icons, the tray and the clock scale with it.</source>
+            <translation>టాస్క్‌బార్ వెడల్పు. ఐకాన్‌లు, ట్రే మరియు గడియారం దానితో పాటు పరిమాణం మారుతాయి.</translation>
+        </message>
+        <message>
+            <source>Resize by dragging its inner edge</source>
+            <translation>లోపలి అంచును లాగి పరిమాణం మార్చు</translation>
+        </message>
+        <message>
+            <source>Drag the taskbar's edge left or right and it settles on the nearest size</source>
+            <translation>టాస్క్‌బార్ అంచును ఎడమకు లేదా కుడికి లాగండి, అది దగ్గరి పరిమాణంలో స్థిరపడుతుంది</translation>
+        </message>
     </context>
     <context>
         <name>TextSizeBox</name>
@@ -14366,6 +17982,137 @@
         <message>
             <source>Add a layout and switch between them</source>
             <translation>లేఅవుట్‌ను జోడించి వాటి మధ్య మారండి</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarPage</name>
+        <message>
+            <source>Display %1, %2</source>
+            <translation>డిస్‌ప్లే %1, %2</translation>
+        </message>
+        <message>
+            <source>Display %1</source>
+            <translation>డిస్‌ప్లే %1</translation>
+        </message>
+        <message>
+            <source>%1 (main display)</source>
+            <translation>%1 (ప్రధాన డిస్‌ప్లే)</translation>
+        </message>
+        <message>
+            <source>Show the top bar</source>
+            <translation>టాప్ బార్‌ను చూపించు</translation>
+        </message>
+        <message>
+            <source>A second bar for shortcuts, what is playing and live readings. The taskbar stays as it is.</source>
+            <translation>షార్ట్‌కట్‌లు, ప్లే అవుతున్నది మరియు ప్రత్యక్ష రీడింగ్‌ల కోసం రెండవ బార్. టాస్క్‌బార్ యథాతథంగా ఉంటుంది.</translation>
+        </message>
+        <message>
+            <source>What is on it</source>
+            <translation>ఇందులో ఏముంది</translation>
+        </message>
+        <message>
+            <source>Add, remove and move things between the left, middle and right.</source>
+            <translation>ఎడమ, మధ్య, కుడి భాగాల మధ్య అంశాలను జోడించండి, తీసివేయండి, తరలించండి.</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>టాప్ బార్‌ను సవరించు</translation>
+        </message>
+        <message>
+            <source>Size and position</source>
+            <translation>పరిమాణం మరియు స్థానం</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>పరిమాణం</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>ప్రామాణికం</translation>
+        </message>
+        <message>
+            <source>Names beside icons</source>
+            <translation>ఐకాన్‌ల పక్కన పేర్లు</translation>
+        </message>
+        <message>
+            <source>Compact</source>
+            <translation>కాంపాక్ట్</translation>
+        </message>
+        <message>
+            <source>Slimmer, icons and numbers only</source>
+            <translation>సన్నగా, ఐకాన్‌లు మరియు సంఖ్యలు మాత్రమే</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>ఎక్కడ ఉంటుంది</translation>
+        </message>
+        <message>
+            <source>Pick a display, then where its bar goes. On the left or right it stands upright and shows icons only.</source>
+            <translation>ఒక డిస్‌ప్లేను ఎంచుకుని, దాని బార్ ఎక్కడ ఉండాలో ఎంచుకోండి. ఎడమ లేదా కుడి వైపు ఉంటే అది నిలువుగా ఉండి ఐకాన్‌లను మాత్రమే చూపుతుంది.</translation>
+        </message>
+        <message>
+            <source>On the left or right it stands upright and shows icons only.</source>
+            <translation>ఎడమ లేదా కుడి వైపు ఉంటే అది నిలువుగా ఉండి ఐకాన్‌లను మాత్రమే చూపుతుంది.</translation>
+        </message>
+        <message>
+            <source>Display</source>
+            <translation>డిస్‌ప్లే</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>పైన</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>ఎడమ</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>కుడి</translation>
+        </message>
+        <message>
+            <source>Hide until the pointer touches the edge</source>
+            <translation>పాయింటర్ అంచును తాకే వరకు దాచు</translation>
+        </message>
+        <message>
+            <source>Windows can then use the full height of the screen.</source>
+            <translation>అప్పుడు విండోలు స్క్రీన్ మొత్తం ఎత్తును ఉపయోగించగలవు.</translation>
+        </message>
+        <message>
+            <source>Other displays</source>
+            <translation>ఇతర డిస్‌ప్లేలు</translation>
+        </message>
+        <message>
+            <source>Each display can have its own bar, in its own place, with its own layout.</source>
+            <translation>ప్రతి డిస్‌ప్లేకు దాని స్వంత బార్, స్వంత స్థానం, స్వంత లేఅవుట్ ఉండవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Same as the main display</source>
+            <translation>ప్రధాన డిస్‌ప్లే లాగానే</translation>
+        </message>
+        <message>
+            <source>Each display with its own bar</source>
+            <translation>ప్రతి డిస్‌ప్లేకు దాని స్వంత బార్</translation>
+        </message>
+        <message>
+            <source>Look</source>
+            <translation>రూపం</translation>
+        </message>
+        <message>
+            <source>Glass</source>
+            <translation>గ్లాస్</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>పారదర్శకం</translation>
+        </message>
+        <message>
+            <source>Glass is see-through and blurred. Clear lets the wallpaper through. Taskbar uses the taskbar's colour.</source>
+            <translation>గ్లాస్ పారదర్శకంగా, మసకగా ఉంటుంది. పారదర్శకం వాల్‌పేపర్‌ను కనిపించనిస్తుంది. టాస్క్‌బార్ టాస్క్‌బార్ రంగును వాడుతుంది.</translation>
+        </message>
+        <message>
+            <source>Taskbar</source>
+            <translation>టాస్క్‌బార్</translation>
         </message>
     </context>
     <context>
@@ -14714,6 +18461,10 @@
     </context>
     <context>
         <name>UpdatePage</name>
+        <message>
+            <source>%1, build %2.</source>
+            <translation>%1, బిల్డ్ %2.</translation>
+        </message>
         <message>
             <source>Last checked %1.</source>
             <translation>చివరిగా తనిఖీ చేసింది %1.</translation>
@@ -15137,6 +18888,10 @@
         <message>
             <source>Close</source>
             <translation>మూసివేయి</translation>
+        </message>
+        <message>
+            <source>Check again</source>
+            <translation>మళ్లీ తనిఖీ చేయి</translation>
         </message>
     </context>
     <context>
@@ -15591,6 +19346,159 @@
         <message>
             <source>Cancel</source>
             <translation>రద్దు చేయి</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsGames</name>
+        <message>
+            <source>Windows drive</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Drive</source>
+            <translation type="unfinished">డ్రైవ్</translation>
+        </message>
+        <message>
+            <source>%1 (%2 GB)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The setting could not be changed.</source>
+            <translation type="unfinished">సెట్టింగ్‌ను మార్చలేకపోయాం.</translation>
+        </message>
+        <message>
+            <source>Install Steam from the Store and open it once first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The download did not match what Wild OS expects, so it was not used. Try again later.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS Proton could not be downloaded. Check you're online and try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows left this drive hibernated, because Fast Startup is on. In Windows, open Control Panel, Power Options, "Choose what the power buttons do", untick "Turn on fast startup" and shut down. Then try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows did not shut down cleanly last time. Start Windows, shut it down normally, then try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing was changed because the password was not given.</source>
+            <translation type="unfinished">పాస్‌వర్డ్ ఇవ్వనందున ఏదీ మార్చబడలేదు.</translation>
+        </message>
+        <message>
+            <source>The drive could not be set up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The drive could not be changed.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>WindowsGamesSection</name>
+        <message>
+            <source>Windows games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS Proton</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Install Steam from the Store and open it once first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Setting it up…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Downloading… %1%</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed. Mods load, games start with a current Microsoft C++ runtime, and HDR works on an HDR screen, with nothing to type in Steam.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Runs Windows games the way they run on Windows: mods load, HDR works on an HDR screen, and known problems are fixed for you. A %1 MB download.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation type="unfinished">ఇన్‌స్టాల్ చేయబడింది</translation>
+        </message>
+        <message>
+            <source>Install</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Use it for every Windows game</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam picks this up once you close it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam runs every Windows game with Wild OS Proton unless you choose another in a game's Properties.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">ఆన్</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">ఆఫ్</translation>
+        </message>
+        <message>
+            <source>Use Wild OS Proton for every Windows game</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>HDR in games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>While HDR is on in Display, games that support it can use it. Turn HDR on in the game's own settings too.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Games installed in Windows</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam plays the games on these drives without copying them, with their Windows settings and saves. Games you install or remove in Windows show up here the next time you sign in.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not used for games.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No Steam games installed on it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message numerus="yes">
+            <source>%n game(s) in Steam</source>
+            <translation type="unfinished">
+                <numerusform />
+                <numerusform />
+            </translation>
+        </message>
+        <message>
+            <source>Stop using</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Use for games</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

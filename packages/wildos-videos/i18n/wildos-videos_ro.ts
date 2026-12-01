@@ -20,8 +20,8 @@
             <translation>Ascundere listă</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Reia de unde ați rămas, doar pe acest PC</translation>
+            <source>Picks up where you left off</source>
+            <translation>Reia de unde ați rămas</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Se pregătește</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Videoclipurile dvs., de pe acest PC</translation>
+            <source>Plays almost any video file</source>
+            <translation>Redă aproape orice fișier video</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Nimic în flux</translation>
+            <source>Picks up where you left off</source>
+            <translation>Reia de unde ați rămas</translation>
         </message>
     </context>
 </TS>

@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.wildos.EdgeWidgets
+Exec=/usr/bin/wildos-edgewidgets
+SystemdService=wildos-edgewidgets.service

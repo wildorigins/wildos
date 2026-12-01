@@ -137,10 +137,46 @@
         </message>
     </context>
     <context>
+        <name>AcBackLink</name>
+        <message>
+            <source>Back to Anti-cheat</source>
+            <translation>Vissza az Anti-cheat oldalra</translation>
+        </message>
+    </context>
+    <context>
+        <name>AcBlueScreen</name>
+        <message>
+            <source>A picture of the blue screen, with Enroll MOK chosen</source>
+            <translation>A kék indítóképernyő képe, kiválasztott Enroll MOK menüponttal</translation>
+        </message>
+    </context>
+    <context>
+        <name>AcFirmwarePicture</name>
+        <message>
+            <source>A picture of a firmware settings screen</source>
+            <translation>Egy firmware-beállítási képernyő képe</translation>
+        </message>
+    </context>
+    <context>
+        <name>AcRow</name>
+        <message>
+            <source>Fix</source>
+            <translation>Javítás</translation>
+        </message>
+        <message>
+            <source>Fix %1</source>
+            <translation>Javítás: %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AccentPicker</name>
         <message>
             <source>Accent colour</source>
             <translation>Kiemelő szín</translation>
+        </message>
+        <message>
+            <source>Your own accent colour</source>
+            <translation>Saját kiemelő szín</translation>
         </message>
     </context>
     <context>
@@ -455,6 +491,14 @@
             <source>Not available while a typing method such as Vietnamese (Telex) is in your keyboards</source>
             <translation>Nem érhető el, amíg egy beviteli mód, például a Vietnámi (Telex), szerepel a billentyűzetei között</translation>
         </message>
+        <message>
+            <source>Keyboard shortcut for sticky keys</source>
+            <translation>Billentyűparancs a ragadós billentyűkhöz</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn sticky keys on or off</source>
+            <translation>A Shift ötszöri lenyomásával be- vagy kikapcsolhatja a ragadós billentyűket</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -655,14 +699,6 @@
             <translation>Semmi nem változott</translation>
         </message>
         <message>
-            <source>%1 of %2 switched on</source>
-            <translation>%1 / %2 bekapcsolva</translation>
-        </message>
-        <message>
-            <source>Extra protection for people who want it. None of it is needed for everyday use.</source>
-            <translation>Extra védelem azoknak, akik igénylik. Mindennapi használathoz egyikre sincs szükség.</translation>
-        </message>
-        <message>
             <source>Reset to defaults</source>
             <translation>Alapértékek visszaállítása</translation>
         </message>
@@ -685,14 +721,6 @@
         <message>
             <source>Notifications show that something arrived, never what it says.</source>
             <translation>Az értesítések csak azt jelzik, hogy valami érkezett, azt nem, hogy mit tartalmaz.</translation>
-        </message>
-        <message>
-            <source>Fingerprint needs your password sometimes</source>
-            <translation>Az ujjlenyomathoz néha jelszó kell</translation>
-        </message>
-        <message>
-            <source>Always after a restart, and again after this long.</source>
-            <translation>Mindig újraindítás után, és ennyi idő elteltével újra.</translation>
         </message>
         <message>
             <source>How long the fingerprint works before the password is needed</source>
@@ -933,6 +961,888 @@
         <message>
             <source>Cancel</source>
             <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>Fingerprint and PIN need your password sometimes</source>
+            <translation>Az ujjlenyomat és a PIN-kód néha a jelszót kéri</translation>
+        </message>
+        <message>
+            <source>The fingerprint needs the password after a restart and again after this long. The sign-in screen also asks for the password instead of the PIN; the lock screen still takes it.</source>
+            <translation>Az ujjlenyomat újraindítás után és ennyi idő elteltével ismét a jelszót kéri. A bejelentkezési képernyő is a jelszót kéri a PIN-kód helyett; a zárolási képernyő továbbra is elfogadja.</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation type="unfinished">Nincs</translation>
+        </message>
+        <message>
+            <source>Weak</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Fair</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strong</source>
+            <translation type="unfinished">Erős</translation>
+        </message>
+        <message>
+            <source>Very strong</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk isn't encrypted, so anyone who takes this PC can read everything on it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk opens by itself when the PC is switched on. Adding a PIN means it doesn't.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk is encrypted and opens with a password. While the PC is asleep, though, the key stays in memory, so only the lock screen stands in the way. A few minutes of set-up closes that gap.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot is off, so someone with this PC could change how it starts and catch your password the next time you type it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk opens with a password alone. A YubiKey or the TPM chip with a PIN limits guessing, so a short PIN is enough and a copied disk is no use.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A PC left asleep keeps its key in memory. Letting it go cold after a while means a lost PC soon needs your PIN again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a second YubiKey and keep it somewhere safe, in case you lose the first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC has everything Protect this PC can set up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How strong is this PC?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If someone else got hold of it while it was switched off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start guided set-up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Test going cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What each level means</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>AntiCheat</name>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Várakozás a jelszóra</translation>
+        </message>
+        <message>
+            <source>Making a key for this PC</source>
+            <translation>Kulcs készítése ehhez a számítógéphez</translation>
+        </message>
+        <message>
+            <source>Signing the NVIDIA driver. This takes a few minutes.</source>
+            <translation>Az NVIDIA illesztőprogram aláírása. Ez néhány percig tart.</translation>
+        </message>
+        <message>
+            <source>Signing the drivers built on this PC</source>
+            <translation>A számítógépen készült illesztőprogramok aláírása</translation>
+        </message>
+        <message>
+            <source>Updating the start-up files</source>
+            <translation>Az indítófájlok frissítése</translation>
+        </message>
+        <message>
+            <source>Asking the firmware to trust the key</source>
+            <translation>A firmware megkérése, hogy fogadja el a kulcsot</translation>
+        </message>
+        <message>
+            <source>Nothing was changed because the password was not given.</source>
+            <translation>Semmi sem változott, mert a jelszó nem lett megadva.</translation>
+        </message>
+        <message>
+            <source>A driver did not build again with the new key. The ones that did are signed; try again, or see /var/log/wildos/anticheat.log.</source>
+            <translation>Egy illesztőprogram nem készült el újra az új kulccsal. Amelyek elkészültek, azok alá vannak írva. Próbálja újra, vagy nézze meg: /var/log/wildos/anticheat.log.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Nem sikerült megkérni a firmware-t, hogy fogadja el a kulcsot. Próbálja újra egy újraindítás után.</translation>
+        </message>
+        <message>
+            <source>The drivers could not be signed. See /var/log/wildos/anticheat.log.</source>
+            <translation>Az illesztőprogramokat nem sikerült aláírni. Nézze meg: /var/log/wildos/anticheat.log.</translation>
+        </message>
+    </context>
+    <context>
+        <name>AntiCheatPage</name>
+        <message>
+            <source>Turn on for anti-cheat</source>
+            <translation>Bekapcsolás az anti-cheathez</translation>
+        </message>
+        <message>
+            <source>Sign the graphics driver</source>
+            <translation>A grafikus illesztőprogram aláírása</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC</source>
+            <translation>A számítógépen készült illesztőprogramok aláírása</translation>
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation>Biztonságos rendszerindítás</translation>
+        </message>
+        <message>
+            <source>IOMMU</source>
+            <translation>IOMMU</translation>
+        </message>
+        <message>
+            <source>TPM 2.0</source>
+            <translation>TPM 2.0</translation>
+        </message>
+        <message>
+            <source>Unsigned drivers</source>
+            <translation>Aláíratlan illesztőprogramok</translation>
+        </message>
+        <message>
+            <source>The drivers were not signed</source>
+            <translation>Az illesztőprogramok nem lettek aláírva</translation>
+        </message>
+        <message>
+            <source>The key was not queued</source>
+            <translation>A kulcs nem került sorba</translation>
+        </message>
+        <message>
+            <source>The PC did not restart</source>
+            <translation>A számítógép nem indult újra</translation>
+        </message>
+        <message>
+            <source>Wild OS was installed in legacy BIOS mode, which has no Secure Boot. The PC itself supports it.</source>
+            <translation>A Wild OS legacy BIOS módban lett telepítve, amelyben nincs biztonságos rendszerindítás. Maga a számítógép támogatja.</translation>
+        </message>
+        <message>
+            <source>Only lets trusted software start the PC.</source>
+            <translation>Csak megbízható szoftver indíthatja el a számítógépet.</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Ellenőrzés</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Be</translation>
+        </message>
+        <message>
+            <source>Not with this install</source>
+            <translation>Ezzel a telepítéssel nem</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Ki</translation>
+        </message>
+        <message>
+            <source>No TPM 2.0 chip was found. A few desktop motherboards take one as an add-on module. Laptops do not.</source>
+            <translation>Nem található TPM 2.0 chip. Néhány asztali alaplapba bővítőmodulként utólag beszerelhető. Laptopokba nem.</translation>
+        </message>
+        <message>
+            <source>A security chip that proves how the PC started.</source>
+            <translation>Biztonsági chip, amely igazolja, hogyan indult el a számítógép.</translation>
+        </message>
+        <message>
+            <source>Not in this PC</source>
+            <translation>Nincs ebben a számítógépben</translation>
+        </message>
+        <message>
+            <source>This processor was made before IOMMU existed. Only a newer processor has it.</source>
+            <translation>Ez a processzor még az IOMMU megjelenése előtt készült. Csak egy újabb processzorban van meg.</translation>
+        </message>
+        <message>
+            <source>Wild OS keeps it off on this PC, because this model does not wake from sleep with it on.</source>
+            <translation>A Wild OS ezen a számítógépen kikapcsolva tartja, mert ez a modell bekapcsolt IOMMU mellett nem ébred fel alvó állapotból.</translation>
+        </message>
+        <message>
+            <source>Stops devices reading memory they should not. Called VT-d on Intel and AMD-Vi on AMD.</source>
+            <translation>Megakadályozza, hogy az eszközök olyan memóriát olvassanak, amelyet nem kellene. Intelnél VT-d, AMD-nél AMD-Vi a neve.</translation>
+        </message>
+        <message>
+            <source>Kernel lockdown</source>
+            <translation>Kernelzárolás</translation>
+        </message>
+        <message>
+            <source>Stops the running system being changed. It turns on by itself with Secure Boot.</source>
+            <translation>Megakadályozza a futó rendszer módosítását. A biztonságos rendszerindítással együtt magától bekapcsol.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, but the start-up settings turn lockdown off.</source>
+            <translation>A biztonságos rendszerindítás be van kapcsolva, de az indítási beállítások kikapcsolják a zárolást.</translation>
+        </message>
+        <message>
+            <source>Turns on by itself once Secure Boot is on. Nothing to do here.</source>
+            <translation>Magától bekapcsol, amint a biztonságos rendszerindítás be van kapcsolva. Itt nincs teendő.</translation>
+        </message>
+        <message>
+            <source>Turns on by itself once Secure Boot is on.</source>
+            <translation>Magától bekapcsol, amint a biztonságos rendszerindítás be van kapcsolva.</translation>
+        </message>
+        <message>
+            <source>Follows Secure Boot</source>
+            <translation>A biztonságos rendszerindításhoz igazodik</translation>
+        </message>
+        <message>
+            <source>Signed drivers</source>
+            <translation>Aláírt illesztőprogramok</translation>
+        </message>
+        <message>
+            <source>Every driver has to be signed by someone the PC trusts.</source>
+            <translation>Minden illesztőprogramot olyannak kell aláírnia, akiben a számítógép megbízik.</translation>
+        </message>
+        <message>
+            <source>Every driver on this PC is signed, including the NVIDIA driver.</source>
+            <translation>A számítógépen minden illesztőprogram alá van írva, az NVIDIA illesztőprogram is.</translation>
+        </message>
+        <message>
+            <source>Every driver on this PC is signed.</source>
+            <translation>A számítógépen minden illesztőprogram alá van írva.</translation>
+        </message>
+        <message>
+            <source>The NVIDIA driver on this PC is not signed yet. Do this one first.</source>
+            <translation>A számítógépen lévő NVIDIA illesztőprogram még nincs aláírva. Ezzel kezdje.</translation>
+        </message>
+        <message>
+            <source>Drivers built on this PC are not signed yet. Do this one first.</source>
+            <translation>A számítógépen készült illesztőprogramok még nincsenek aláírva. Ezzel kezdje.</translation>
+        </message>
+        <message>
+            <source>Some drivers added to this PC are not signed.</source>
+            <translation>A számítógéphez hozzáadott néhány illesztőprogram nincs aláírva.</translation>
+        </message>
+        <message>
+            <source>After the restart, approve the key on the blue screen with your code: %1</source>
+            <translation>Az újraindítás után hagyja jóvá a kulcsot a kék indítóképernyőn ezzel a kóddal: %1</translation>
+        </message>
+        <message>
+            <source>After the restart, approve the key on the blue screen with the code you chose.</source>
+            <translation>Az újraindítás után hagyja jóvá a kulcsot a kék indítóképernyőn a választott kóddal.</translation>
+        </message>
+        <message>
+            <source>After restart</source>
+            <translation>Újraindítás után</translation>
+        </message>
+        <message>
+            <source>All signed</source>
+            <translation>Mind aláírva</translation>
+        </message>
+        <message>
+            <source>1 not signed</source>
+            <translation>1 nincs aláírva</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n not signed</source>
+            <translation>
+                <numerusform>%n nincs aláírva</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 thing to fix before these games will start</source>
+            <translation>1 dolgot kell javítani, mielőtt ezek a játékok elindulnak</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n things to fix before these games will start</source>
+            <translation>
+                <numerusform>%n dolgot kell javítani, mielőtt ezek a játékok elindulnak</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>One is the graphics driver. Two are switches in your PC's firmware.</source>
+            <translation>Az egyik a grafikus illesztőprogram. Kettő kapcsoló a számítógép firmware-ében.</translation>
+        </message>
+        <message>
+            <source>One is a driver on this PC. Two are switches in your PC's firmware.</source>
+            <translation>Az egyik egy illesztőprogram ezen a számítógépen. Kettő kapcsoló a számítógép firmware-ében.</translation>
+        </message>
+        <message>
+            <source>One is the graphics driver. Three are switches in your PC's firmware.</source>
+            <translation>Az egyik a grafikus illesztőprogram. Három kapcsoló a számítógép firmware-ében.</translation>
+        </message>
+        <message>
+            <source>One is a driver on this PC. Three are switches in your PC's firmware.</source>
+            <translation>Az egyik egy illesztőprogram ezen a számítógépen. Három kapcsoló a számítógép firmware-ében.</translation>
+        </message>
+        <message>
+            <source>One is the graphics driver. The other is a switch in your PC's firmware.</source>
+            <translation>Az egyik a grafikus illesztőprogram. A másik egy kapcsoló a számítógép firmware-ében.</translation>
+        </message>
+        <message>
+            <source>One is a driver on this PC. The other is a switch in your PC's firmware.</source>
+            <translation>Az egyik egy illesztőprogram ezen a számítógépen. A másik egy kapcsoló a számítógép firmware-ében.</translation>
+        </message>
+        <message>
+            <source>The graphics driver needs signing.</source>
+            <translation>A grafikus illesztőprogramot alá kell írni.</translation>
+        </message>
+        <message>
+            <source>A driver on this PC is not signed.</source>
+            <translation>A számítógépen egy illesztőprogram nincs aláírva.</translation>
+        </message>
+        <message>
+            <source>Both are switches in your PC's firmware, and one visit sorts them.</source>
+            <translation>Mindkettő kapcsoló a számítógép firmware-ében, és egy látogatással elintézhetők.</translation>
+        </message>
+        <message>
+            <source>All three are switches in your PC's firmware, and one visit sorts them.</source>
+            <translation>Mindhárom kapcsoló a számítógép firmware-ében, és egy látogatással elintézhetők.</translation>
+        </message>
+        <message>
+            <source>It is a switch in your PC's firmware.</source>
+            <translation>Ez egy kapcsoló a számítógép firmware-ében.</translation>
+        </message>
+        <message>
+            <source>Anti-cheat checks on this PC</source>
+            <translation>Anti-cheat ellenőrzések ezen a számítógépen</translation>
+        </message>
+        <message>
+            <source>Unsigned driver: %1</source>
+            <translation>Aláíratlan illesztőprogram: %1</translation>
+        </message>
+        <message>
+            <source>Processor: %1</source>
+            <translation>Processzor: %1</translation>
+        </message>
+        <message>
+            <source>Kernel: %1</source>
+            <translation>Kernel: %1</translation>
+        </message>
+        <message>
+            <source>The graphics driver is signed.</source>
+            <translation>A grafikus illesztőprogram alá van írva.</translation>
+        </message>
+        <message>
+            <source>The drivers built on this PC are signed.</source>
+            <translation>A számítógépen készült illesztőprogramok alá vannak írva.</translation>
+        </message>
+        <message>
+            <source>Your key was approved and the NVIDIA driver now loads with Secure Boot.</source>
+            <translation>A kulcsát jóváhagyta, és az NVIDIA illesztőprogram most már biztonságos rendszerindítással is betöltődik.</translation>
+        </message>
+        <message>
+            <source>Your key was approved, so they load with Secure Boot.</source>
+            <translation>A kulcsát jóváhagyta, így biztonságos rendszerindítással is betöltődnek.</translation>
+        </message>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>A kulcs nem lett jóváhagyva.</translation>
+        </message>
+        <message>
+            <source>The blue screen was skipped or timed out, so nothing has changed.</source>
+            <translation>A kék indítóképernyőt kihagyta, vagy lejárt az ideje, így semmi sem változott.</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Próbálja újra</translation>
+        </message>
+        <message>
+            <source>Checking your PC</source>
+            <translation>A számítógép ellenőrzése</translation>
+        </message>
+        <message>
+            <source>Your PC can run games with Easy Anti-Cheat</source>
+            <translation>A számítógépe tud Easy Anti-Cheatet használó játékokat futtatni</translation>
+        </message>
+        <message>
+            <source>Restart to finish signing the graphics driver</source>
+            <translation>Indítsa újra a grafikus illesztőprogram aláírásának befejezéséhez</translation>
+        </message>
+        <message>
+            <source>Restart to finish signing the drivers built on this PC</source>
+            <translation>Indítsa újra a számítógépen készült illesztőprogramok aláírásának befejezéséhez</translation>
+        </message>
+        <message>
+            <source>This PC can't run games with Easy Anti-Cheat</source>
+            <translation>Ez a számítógép nem tud Easy Anti-Cheatet használó játékokat futtatni</translation>
+        </message>
+        <message>
+            <source>Wild OS would need installing again to run these games</source>
+            <translation>A Wild OS-t újra kellene telepíteni ezeknek a játékoknak a futtatásához</translation>
+        </message>
+        <message>
+            <source>Looking at how this PC starts up. This takes a few seconds.</source>
+            <translation>A számítógép indulásának vizsgálata. Ez néhány másodpercig tart.</translation>
+        </message>
+        <message>
+            <source>All five checks pass. There is nothing else to do.</source>
+            <translation>Mind az öt ellenőrzés sikeres. Nincs más teendő.</translation>
+        </message>
+        <message>
+            <source>A blue screen appears at start-up. Choose Enroll MOK and type your code. Then Wild OS starts as usual.</source>
+            <translation>Indításkor megjelenik egy kék képernyő. Válassza az Enroll MOK lehetőséget, és írja be a kódját. Utána a Wild OS a szokásos módon elindul.</translation>
+        </message>
+        <message>
+            <source>It is missing hardware these games need. Nothing in settings can change that.</source>
+            <translation>Hiányzik belőle olyan hardver, amelyre ezeknek a játékoknak szükségük van. Ezen semmilyen beállítás nem változtat.</translation>
+        </message>
+        <message>
+            <source>Your PC is up to it. Wild OS was installed the older way, called legacy BIOS, and that way has no Secure Boot.</source>
+            <translation>A számítógépe alkalmas rá. A Wild OS a régebbi módon, úgynevezett legacy BIOS módban lett telepítve, és abban nincs biztonságos rendszerindítás.</translation>
+        </message>
+        <message>
+            <source>Check again</source>
+            <translation>Ellenőrzés újra</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Később</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Újraindítás most</translation>
+        </message>
+        <message>
+            <source>What this PC is missing</source>
+            <translation>Ami ebből a számítógépből hiányzik</translation>
+        </message>
+        <message>
+            <source>The other checks</source>
+            <translation>A többi ellenőrzés</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>Kimásolva</translation>
+        </message>
+        <message>
+            <source>Copy what was found</source>
+            <translation>Az eredmények másolása</translation>
+        </message>
+        <message>
+            <source>If you want to change it</source>
+            <translation>Ha módosítani szeretné</translation>
+        </message>
+        <message>
+            <source>Back up your files. Backup can do this to another drive.</source>
+            <translation>Mentse a fájljait. A Biztonsági mentés ezt egy másik meghajtóra is elvégzi.</translation>
+        </message>
+        <message>
+            <source>In your PC's firmware settings, set the boot mode to %1 and turn %2 or %3 off.</source>
+            <translation>A számítógép firmware-beállításaiban állítsa a rendszerindítási módot erre: %1, és kapcsolja ki ezt: %2 vagy %3.</translation>
+        </message>
+        <message>
+            <source>Install Wild OS again from the USB stick, then come back to this page.</source>
+            <translation>Telepítse újra a Wild OS-t az USB-meghajtóról, majd térjen vissza erre az oldalra.</translation>
+        </message>
+        <message>
+            <source>Nothing else about Wild OS needs this. It is only for these games.</source>
+            <translation>A Wild OS-ben semmi másnak nincs erre szüksége. Csak ezekhez a játékokhoz kell.</translation>
+        </message>
+        <message>
+            <source>Open Backup</source>
+            <translation>Biztonsági mentés megnyitása</translation>
+        </message>
+        <message>
+            <source>This is a rule of the anti-cheat, not of Wild OS. Everything else works as normal, and so do games that use other anti-cheat or none.</source>
+            <translation>Ez az anti-cheat szabálya, nem a Wild OS-é. Minden más a megszokott módon működik, és azok a játékok is, amelyek más anti-cheatet használnak, vagy egyet sem.</translation>
+        </message>
+        <message>
+            <source>Secure Boot and IOMMU are next, once the driver is signed.</source>
+            <translation>A biztonságos rendszerindítás és az IOMMU következik, amint az illesztőprogram alá van írva.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is next, once the driver is signed.</source>
+            <translation>A biztonságos rendszerindítás következik, amint az illesztőprogram alá van írva.</translation>
+        </message>
+        <message>
+            <source>IOMMU is next, once the driver is signed.</source>
+            <translation>Az IOMMU következik, amint az illesztőprogram alá van írva.</translation>
+        </message>
+        <message>
+            <source>Used by games with Easy Anti-Cheat for Linux, version 2. Turning these on changes nothing else about how your PC runs.</source>
+            <translation>Az Easy Anti-Cheat for Linux 2-es verzióját használó játékok igénylik. A bekapcsolásuk semmi mást nem változtat a számítógép működésén.</translation>
+        </message>
+        <message>
+            <source>Pick a code, restart, and approve it on a blue screen.</source>
+            <translation>Válasszon egy kódot, indítsa újra a gépet, és hagyja jóvá a kódot egy kék képernyőn.</translation>
+        </message>
+        <message>
+            <source>Turn on the switches in your PC's firmware</source>
+            <translation>Kapcsolja be a kapcsolókat a számítógép firmware-ében</translation>
+        </message>
+        <message>
+            <source>Turn on Secure Boot and IOMMU</source>
+            <translation>A biztonságos rendszerindítás és az IOMMU bekapcsolása</translation>
+        </message>
+        <message>
+            <source>Turn on Secure Boot</source>
+            <translation>A biztonságos rendszerindítás bekapcsolása</translation>
+        </message>
+        <message>
+            <source>Turn on IOMMU</source>
+            <translation>Az IOMMU bekapcsolása</translation>
+        </message>
+        <message>
+            <source>One visit to your PC's firmware settings, with the steps to follow.</source>
+            <translation>Egy látogatás a számítógép firmware-beállításaiban, a követendő lépésekkel.</translation>
+        </message>
+        <message>
+            <source>First restart</source>
+            <translation>Első újraindítás</translation>
+        </message>
+        <message>
+            <source>Second restart</source>
+            <translation>Második újraindítás</translation>
+        </message>
+        <message>
+            <source>Check</source>
+            <translation>Ellenőrzés</translation>
+        </message>
+        <message>
+            <source>Wild OS looks again and tells you the games will start.</source>
+            <translation>A Wild OS újra megnézi, és jelzi, hogy a játékok elindulnak.</translation>
+        </message>
+        <message>
+            <source>Wild OS does these in the order that keeps your screen working. There are two restarts, and it brings you back here after each.</source>
+            <translation>A Wild OS ezeket olyan sorrendben végzi el, hogy a kijelzője működőképes maradjon. Két újraindítás lesz, és mindegyik után visszahozza ide.</translation>
+        </message>
+        <message>
+            <source>Wild OS does this in the order that keeps your screen working. There is one restart, and it brings you back here after it.</source>
+            <translation>A Wild OS ezt olyan sorrendben végzi el, hogy a kijelzője működőképes maradjon. Egy újraindítás lesz, és utána visszahozza ide.</translation>
+        </message>
+        <message>
+            <source>Windows on this PC uses BitLocker. It may ask for its recovery key once after step %1.</source>
+            <translation>A számítógépen lévő Windows BitLockert használ. A(z) %1. lépés után egyszer kérheti a helyreállítási kulcsát.</translation>
+        </message>
+        <message>
+            <source>How to find it</source>
+            <translation>Hogyan találja meg</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Most nem</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Indítás</translation>
+        </message>
+        <message>
+            <source>Set up signing</source>
+            <translation>Aláírás beállítása</translation>
+        </message>
+        <message>
+            <source>Your code</source>
+            <translation>Az Ön kódja</translation>
+        </message>
+        <message>
+            <source>The blue screen</source>
+            <translation>A kék indítóképernyő</translation>
+        </message>
+        <message>
+            <source>Secure Boot only loads drivers it trusts. Wild OS can sign the NVIDIA driver with a key made for this PC.</source>
+            <translation>A biztonságos rendszerindítás csak megbízható illesztőprogramokat tölt be. A Wild OS alá tudja írni az NVIDIA illesztőprogramot egy ehhez a számítógéphez készített kulccsal.</translation>
+        </message>
+        <message>
+            <source>Secure Boot only loads drivers it trusts. Wild OS can sign the drivers built on this PC with a key made for it.</source>
+            <translation>A biztonságos rendszerindítás csak megbízható illesztőprogramokat tölt be. A Wild OS alá tudja írni a számítógépen készült illesztőprogramokat egy kifejezetten ehhez a géphez készített kulccsal.</translation>
+        </message>
+        <message>
+            <source>You approve that key once, on a blue screen that appears the next time the PC starts. The next two steps get you ready for it.</source>
+            <translation>Ezt a kulcsot egyszer kell jóváhagynia, egy kék képernyőn, amely a számítógép következő indításakor jelenik meg. A következő két lépés felkészíti erre.</translation>
+        </message>
+        <message>
+            <source>Asks for your password</source>
+            <translation>Kéri a jelszavát</translation>
+        </message>
+        <message>
+            <source>Or skip signing</source>
+            <translation>Vagy hagyja ki az aláírást</translation>
+        </message>
+        <message>
+            <source>Use the open driver instead</source>
+            <translation>Használja inkább a nyílt illesztőprogramot</translation>
+        </message>
+        <message>
+            <source>It is already signed, so there is nothing to approve. Games run slower on it.</source>
+            <translation>Ez már alá van írva, így nincs mit jóváhagyni. A játékok lassabban futnak vele.</translation>
+        </message>
+        <message>
+            <source>Graphics driver</source>
+            <translation>Grafikus illesztőprogram</translation>
+        </message>
+        <message>
+            <source>Your one-time code</source>
+            <translation>Az egyszer használatos kódja</translation>
+        </message>
+        <message>
+            <source>Eight digits</source>
+            <translation>Nyolc számjegy</translation>
+        </message>
+        <message>
+            <source>Your own code</source>
+            <translation>Saját kód</translation>
+        </message>
+        <message>
+            <source>Write it down or take a photo. You will type it on the blue screen, where nothing shows as you type.</source>
+            <translation>Írja fel, vagy fényképezze le. A kék képernyőn fogja beírni, ahol gépelés közben semmi sem látszik.</translation>
+        </message>
+        <message>
+            <source>It works once. After the restart Wild OS forgets it.</source>
+            <translation>Egyszer működik. Az újraindítás után a Wild OS elfelejti.</translation>
+        </message>
+        <message>
+            <source>Choose my own code</source>
+            <translation>Saját kódot választok</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Vissza</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Következő</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Teendők a kék képernyőn</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Amikor megjelenik a kék képernyő, %1. 10 másodpercig vár, aztán ön nélkül folytatja.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>nyomjon meg egy tetszőleges billentyűt</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Válassza ezt: %1, majd ezt: %2, majd ezt: %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Írja be a kódját (%1), és nyomja meg az Entert. Gépelés közben semmi sem látszik.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>Válassza ezt: %1. A Wild OS ezután a szokásos módon elindul.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Használja a nyílbillentyűket és az Entert. Az egér ott nem működik. Előbb fényképezze le ezt az oldalt.</translation>
+        </message>
+        <message>
+            <source>If you miss it, nothing breaks. Wild OS starts as normal and you can try again from here.</source>
+            <translation>Ha lemarad róla, semmi baj. A Wild OS a megszokott módon elindul, és innen újra megpróbálhatja.</translation>
+        </message>
+        <message>
+            <source>Restart later</source>
+            <translation>Újraindítás később</translation>
+        </message>
+        <message>
+            <source>This PC has a TPM 2.0 chip, but it is turned off in the firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.</source>
+            <translation>Ebben a számítógépben van TPM 2.0 chip, de ki van kapcsolva a firmware-ben, abban a beállítóképernyőben, amely a Wild OS előtt jelenik meg. A Wild OS egyenesen oda tud újraindulni.</translation>
+        </message>
+        <message>
+            <source>IOMMU is a switch in your PC's firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.</source>
+            <translation>Az IOMMU egy kapcsoló a számítógép firmware-ében, abban a beállítóképernyőben, amely a Wild OS előtt jelenik meg. A Wild OS egyenesen oda tud újraindulni.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is a switch in your PC's firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.</source>
+            <translation>A biztonságos rendszerindítás egy kapcsoló a számítógép firmware-ében, abban a beállítóképernyőben, amely a Wild OS előtt jelenik meg. A Wild OS egyenesen oda tud újraindulni.</translation>
+        </message>
+        <message>
+            <source>What to look for</source>
+            <translation>Mit keressen</translation>
+        </message>
+        <message>
+            <source>Open the %1 or %2 tab.</source>
+            <translation>Nyissa meg ezt a lapot: %1 vagy %2.</translation>
+        </message>
+        <message>
+            <source>This PC has an Intel processor, so find %1. It may be under %2.</source>
+            <translation>Ebben a számítógépben Intel processzor van, ezért keresse meg ezt: %1. Lehet, hogy itt található: %2.</translation>
+        </message>
+        <message>
+            <source>This PC has an AMD processor, so find %1 or %2.</source>
+            <translation>Ebben a számítógépben AMD processzor van, ezért keresse meg ezt: %1 vagy %2.</translation>
+        </message>
+        <message>
+            <source>Set it to %1.</source>
+            <translation>Állítsa erre: %1.</translation>
+        </message>
+        <message>
+            <source>%1. On most PCs that is F10.</source>
+            <translation>%1. A legtöbb számítógépen ez az F10.</translation>
+        </message>
+        <message>
+            <source>This PC has an Intel processor, so find %1.</source>
+            <translation>Ebben a számítógépben Intel processzor van, ezért keresse meg ezt: %1.</translation>
+        </message>
+        <message>
+            <source>Find %1 and set it to %2.</source>
+            <translation>Keresse meg ezt: %1, és állítsa erre: %2.</translation>
+        </message>
+        <message>
+            <source>If it asks, choose %1.</source>
+            <translation>Ha rákérdez, válassza ezt: %1.</translation>
+        </message>
+        <message>
+            <source>Every make of PC words this a little differently. Take a photo of these steps before you restart.</source>
+            <translation>Minden gyártó kicsit másképp fogalmaz. Az újraindítás előtt fényképezze le ezeket a lépéseket.</translation>
+        </message>
+        <message>
+            <source>On an AMD PC</source>
+            <translation>AMD-s számítógépen</translation>
+        </message>
+        <message>
+            <source>On an Intel PC</source>
+            <translation>Intel-es számítógépen</translation>
+        </message>
+        <message>
+            <source>Look for %1 or %2.</source>
+            <translation>Keresse ezt: %1 vagy %2.</translation>
+        </message>
+        <message>
+            <source>Look for %1.</source>
+            <translation>Keresse ezt: %1.</translation>
+        </message>
+        <message>
+            <source>Look for %1 or %2. It is sometimes on the same page as %3.</source>
+            <translation>Keresse ezt: %1 vagy %2. Néha ugyanazon az oldalon van, mint ez: %3.</translation>
+        </message>
+        <message>
+            <source>Sign the graphics driver first.</source>
+            <translation>Először írja alá a grafikus illesztőprogramot.</translation>
+        </message>
+        <message>
+            <source>With Secure Boot on and the NVIDIA driver unsigned, the screen falls back to the basic driver.</source>
+            <translation>Bekapcsolt biztonságos rendszerindítás és aláíratlan NVIDIA illesztőprogram mellett a kijelző az alap illesztőprogramra vált vissza.</translation>
+        </message>
+        <message>
+            <source>Sign the driver</source>
+            <translation>Az illesztőprogram aláírása</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC first.</source>
+            <translation>Először írja alá a számítógépen készült illesztőprogramokat.</translation>
+        </message>
+        <message>
+            <source>With Secure Boot on, drivers that are not signed do not load.</source>
+            <translation>Bekapcsolt biztonságos rendszerindítás mellett az aláíratlan illesztőprogramok nem töltődnek be.</translation>
+        </message>
+        <message>
+            <source>Sign the drivers</source>
+            <translation>Az illesztőprogramok aláírása</translation>
+        </message>
+        <message>
+            <source>This PC has no Secure Boot keys yet.</source>
+            <translation>Ebben a számítógépben még nincsenek kulcsok a biztonságos rendszerindításhoz.</translation>
+        </message>
+        <message>
+            <source>Choose Restore factory keys before turning Secure Boot on, or it will not switch on.</source>
+            <translation>A biztonságos rendszerindítás bekapcsolása előtt válassza a Restore factory keys lehetőséget, különben nem kapcsol be.</translation>
+        </message>
+        <message>
+            <source>Windows on this PC uses BitLocker. After this change, Windows may ask for its recovery key once.</source>
+            <translation>A számítógépen lévő Windows BitLockert használ. E módosítás után a Windows egyszer kérheti a helyreállítási kulcsát.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is off too. You can turn both on in the same visit.</source>
+            <translation>A biztonságos rendszerindítás is ki van kapcsolva. Ugyanazzal a látogatással mindkettőt bekapcsolhatja.</translation>
+        </message>
+        <message>
+            <source>Show the Secure Boot steps</source>
+            <translation>A biztonságos rendszerindítás lépéseinek megjelenítése</translation>
+        </message>
+        <message>
+            <source>Do not choose Clear.</source>
+            <translation>Ne válassza a Clear lehetőséget.</translation>
+        </message>
+        <message>
+            <source>Clearing the security chip can lock an encrypted disk. Only turn it on.</source>
+            <translation>A biztonsági chip törlése zárolhat egy titkosított lemezt. Csak kapcsolja be.</translation>
+        </message>
+        <message>
+            <source>This PC can't restart straight into its firmware settings. As it starts, press the key it shows for setup, often F2, F10 or Delete.</source>
+            <translation>Ez a számítógép nem tud egyenesen a firmware-beállításokba újraindulni. Indulás közben nyomja meg a beállításhoz kiírt billentyűt, gyakran F2, F10 vagy Delete.</translation>
+        </message>
+        <message>
+            <source>Show these steps again after the restart</source>
+            <translation>Ezek a lépések jelenjenek meg újra az újraindítás után</translation>
+        </message>
+        <message>
+            <source>Do it later</source>
+            <translation>Később teszem meg</translation>
+        </message>
+        <message>
+            <source>Restart into firmware settings</source>
+            <translation>Újraindítás a firmware-beállításokba</translation>
+        </message>
+        <message>
+            <source>These drivers are not signed, and they did not come with Wild OS. Games with Easy Anti-Cheat will not start while any of them is loaded.</source>
+            <translation>Ezek az illesztőprogramok nincsenek aláírva, és nem a Wild OS része. Az Easy Anti-Cheatet használó játékok nem indulnak el, amíg bármelyikük be van töltve.</translation>
+        </message>
+        <message>
+            <source>A virtual camera, added by a screen recording app.</source>
+            <translation>Virtuális kamera, amelyet egy képernyőfelvevő alkalmazás adott hozzá.</translation>
+        </message>
+        <message>
+            <source>Runs virtual machines for VirtualBox.</source>
+            <translation>Virtuális gépeket futtat a VirtualBoxhoz.</translation>
+        </message>
+        <message>
+            <source>Runs virtual machines.</source>
+            <translation>Virtuális gépeket futtat.</translation>
+        </message>
+        <message>
+            <source>A driver for a Wi-Fi adapter.</source>
+            <translation>Illesztőprogram egy Wi-Fi adapterhez.</translation>
+        </message>
+        <message>
+            <source>A driver added to this PC.</source>
+            <translation>A számítógéphez hozzáadott illesztőprogram.</translation>
+        </message>
+        <message>
+            <source>Loaded</source>
+            <translation>Betöltve</translation>
+        </message>
+        <message>
+            <source>How to remove</source>
+            <translation>Eltávolítás módja</translation>
+        </message>
+        <message>
+            <source>Wild OS can't sign these for you. Remove the ones you do not need, or ask whoever makes them for a signed version.</source>
+            <translation>A Wild OS nem tudja aláírni ezeket. Távolítsa el, amelyekre nincs szüksége, vagy kérjen aláírt változatot a készítőjüktől.</translation>
+        </message>
+        <message>
+            <source>Every driver loaded now is signed.</source>
+            <translation>Minden most betöltött illesztőprogram alá van írva.</translation>
+        </message>
+        <message>
+            <source>Removing %1</source>
+            <translation>Eltávolítás: %1</translation>
+        </message>
+        <message>
+            <source>%1 came with the package %2. Uninstall the app that added it, in Installed apps, and it goes too.</source>
+            <translation>A(z) %1 a(z) %2 csomaggal érkezett. Távolítsa el az alkalmazást, amely hozzáadta, a Telepített alkalmazások között, és ez is vele megy.</translation>
+        </message>
+        <message>
+            <source>%1 was not installed from a package, so it has to be removed the way it was added.</source>
+            <translation>A(z) %1 nem csomagból lett telepítve, ezért úgy kell eltávolítani, ahogyan hozzáadták.</translation>
+        </message>
+        <message>
+            <source>Open Installed apps</source>
+            <translation>Telepített alkalmazások megnyitása</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Bezárás</translation>
         </message>
     </context>
     <context>
@@ -1828,6 +2738,31 @@
         </message>
     </context>
     <context>
+        <name>CategoryPage</name>
+        <message>
+            <source>Ready</source>
+            <translation>Kész</translation>
+        </message>
+        <message>
+            <source>Not available on this PC</source>
+            <translation>Nem érhető el ezen a számítógépen</translation>
+        </message>
+        <message>
+            <source>Restart to finish</source>
+            <translation>Újraindítás a befejezéshez</translation>
+        </message>
+        <message>
+            <source>1 thing to fix</source>
+            <translation>1 javítandó dolog</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n things to fix</source>
+            <translation>
+                <numerusform>%n javítandó dolog</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
         <name>Clock</name>
         <message>
             <source>Nothing was changed. An administrator password is needed for this.</source>
@@ -1847,6 +2782,57 @@
         </message>
     </context>
     <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Szín használata</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Szín kiválasztása</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Tónus</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Színárnyalat</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Hexadecimális kód</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Piros</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Zöld</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Kék</translation>
+        </message>
+    </context>
+    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -1859,6 +2845,14 @@
         <message>
             <source>Your own colour</source>
             <translation>Saját szín</translation>
+        </message>
+        <message>
+            <source>Folder colour</source>
+            <translation>Mappák színe</translation>
+        </message>
+        <message>
+            <source>For folders in Files and on the desktop.</source>
+            <translation>A Fájlok mappáihoz és az asztalon lévő mappákhoz.</translation>
         </message>
     </context>
     <context>
@@ -1882,6 +2876,13 @@
         <message>
             <source>The setting could not be changed.</source>
             <translation>A beállítás nem módosítható.</translation>
+        </message>
+    </context>
+    <context>
+        <name>CustomColourSwatch</name>
+        <message>
+            <source>Your own colour</source>
+            <translation>Saját szín</translation>
         </message>
     </context>
     <context>
@@ -3106,6 +4107,77 @@
         </message>
     </context>
     <context>
+        <name>EdgeWidgetsPage</name>
+        <message>
+            <source>Show widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Clock, weather, your calendar and live readings in stacks along the edges of the screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">Be</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">Ki</translation>
+        </message>
+        <message>
+            <source>Choose widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Drag widgets onto any edge, move them between edges or take them away. You can also right-click the desktop and choose Edit widgets.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Edit widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Look and place</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Style</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cards sit on a backing plate like the rest of Wild OS; bare widgets sit straight on the wallpaper</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cards</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bare</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows and widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows can go over the widgets, or stop at them so the widgets always show</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows cover them</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows stop at them</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Readings come from this PC and Wild OS's own apps. Only Weather goes online, to fetch the forecast for the place you type.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
         <name>FileSearch</name>
         <message>
             <source>Your home folder</source>
@@ -3491,8 +4563,8 @@
             <translation>Ma semmi nem próbált csatlakozni.</translation>
         </message>
         <message>
-            <source>Kept on this PC for 7 days, then deleted. Nothing is sent anywhere.</source>
-            <translation>7 napig a számítógépen marad, majd törlődik. Semmi nem kerül elküldésre.</translation>
+            <source>Kept for 7 days, then deleted.</source>
+            <translation>7 napig megmarad, majd törlődik.</translation>
         </message>
         <message>
             <source>Clear the list</source>
@@ -3518,8 +4590,8 @@
             <translation>Más eszközök bármihez csatlakozhatnak a számítógépen, ami a megadott porton vár. Csak olyan portot engedélyezzen, amelyet megbízható alkalmazás használ.</translation>
         </message>
         <message>
-            <source>WHAT TO ALLOW</source>
-            <translation>MIT ENGEDÉLYEZ</translation>
+            <source>What to allow</source>
+            <translation>Mit engedélyez</translation>
         </message>
         <message>
             <source>An app</source>
@@ -3558,8 +4630,8 @@
             <translation>TCP és UDP.</translation>
         </message>
         <message>
-            <source>WHO CAN CONNECT</source>
-            <translation>KI CSATLAKOZHAT</translation>
+            <source>Who can connect</source>
+            <translation>Ki csatlakozhat</translation>
         </message>
         <message>
             <source>Devices on this network</source>
@@ -3592,10 +4664,6 @@
         <message>
             <source>Only works if your router is set up to pass it on.</source>
             <translation>Csak akkor működik, ha az útválasztó be van állítva a továbbítására.</translation>
-        </message>
-        <message>
-            <source>FOR HOW LONG</source>
-            <translation>MENNYI IDEIG</translation>
         </message>
         <message>
             <source>For how long</source>
@@ -3879,6 +4947,57 @@
         <message>
             <source>See what was blocked</source>
             <translation>A blokkolt elemek megtekintése</translation>
+        </message>
+    </context>
+    <context>
+        <name>FolderColourPicker</name>
+        <message>
+            <source>Yellow</source>
+            <translation>Sárga</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Narancs</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Piros</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Rózsaszín</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Lila</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Kék</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Kékeszöld</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Zöld</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Szürke</translation>
+        </message>
+        <message>
+            <source>Folder colour</source>
+            <translation>Mappák színe</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Saját szín</translation>
+        </message>
+        <message>
+            <source>Your own folder colour</source>
+            <translation>Saját mappaszín</translation>
         </message>
     </context>
     <context>
@@ -4671,12 +5790,12 @@
             <translation>A számítógép visszaáll arra az állapotra, amilyen %1 volt. Néhány percig tart, és egyszer újraindul.</translation>
         </message>
         <message>
-            <source>GOES BACK</source>
-            <translation>VISSZAÁLL</translation>
+            <source>Goes back</source>
+            <translation>Visszaáll</translation>
         </message>
         <message>
-            <source>STAYS AS IT IS</source>
-            <translation>VÁLTOZATLAN MARAD</translation>
+            <source>Stays as it is</source>
+            <translation>Változatlan marad</translation>
         </message>
         <message>
             <source>Your files, Mail, Calendar and Notes</source>
@@ -4737,6 +5856,10 @@
             <source>The driver could not be changed. Check the internet connection and try again.</source>
             <translation>Az illesztőprogram nem módosítható. Ellenőrizze az internetkapcsolatot, és próbálja újra.</translation>
         </message>
+        <message>
+            <source>NVIDIA's own build needs a GeForce GTX 16 or RTX 20 series card or newer, so the driver was not changed.</source>
+            <translation>Az NVIDIA saját változatához GeForce GTX 16 vagy RTX 20 sorozatú vagy újabb kártya kell, ezért az illesztőprogram nem változott.</translation>
+        </message>
     </context>
     <context>
         <name>GraphicsDriverPage</name>
@@ -4777,14 +5900,6 @@
             <translation>A Wild OS-szel érkezik, és minden NVIDIA-kártyán működik. Mindennapi használatra megfelelő, játékokban és 3D-ben lassabb.</translation>
         </message>
         <message>
-            <source>NVIDIA's driver</source>
-            <translation>Az NVIDIA illesztőprogramja</translation>
-        </message>
-        <message>
-            <source>Much faster in games and 3D. Made by NVIDIA, closed source, installed from Debian. Supports GeForce GTX 900 series cards up to RTX 40 series; RTX 50 cards keep the open driver for now.</source>
-            <translation>Sokkal gyorsabb játékokban és 3D-ben. Az NVIDIA készítette, zárt forráskódú, a Debianból települ. Támogatja a GeForce GTX 900-as sorozattól az RTX 40-es sorozatig terjedő kártyákat; az RTX 50-es kártyák egyelőre a nyílt illesztőprogramot használják.</translation>
-        </message>
-        <message>
             <source>Install NVIDIA's driver</source>
             <translation>Az NVIDIA illesztőprogramjának telepítése</translation>
         </message>
@@ -4823,6 +5938,54 @@
         <message>
             <source>Restart now</source>
             <translation>Újraindítás most</translation>
+        </message>
+        <message>
+            <source>Using NVIDIA's driver %1, built by NVIDIA</source>
+            <translation>Az NVIDIA %1 illesztőprogramja van használatban, az NVIDIA fordításában</translation>
+        </message>
+        <message>
+            <source>Using NVIDIA's driver %1, built by Debian</source>
+            <translation>Az NVIDIA %1 illesztőprogramja van használatban, a Debian fordításában</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver, built by Debian</source>
+            <translation>Az NVIDIA illesztőprogramja, a Debian fordításában</translation>
+        </message>
+        <message>
+            <source>Much faster in games and 3D. Made by NVIDIA, closed source, version 550 as Debian ships it. Supports GeForce GTX 900 series cards up to RTX 40 series; RTX 50 cards keep the open driver for now.</source>
+            <translation>Sokkal gyorsabb játékokban és 3D-ben. Az NVIDIA készítette, zárt forráskódú, 550-es verzió, ahogy a Debian szállítja. A GeForce kártyákat a GTX 900 sorozattól az RTX 40 sorozatig támogatja; az RTX 50 kártyák egyelőre a nyílt illesztőprogramnál maradnak.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver, built by NVIDIA</source>
+            <translation>Az NVIDIA illesztőprogramja, az NVIDIA fordításában</translation>
+        </message>
+        <message>
+            <source>NVIDIA's newest drivers, straight from NVIDIA, with HDR and variable refresh rate on the desktop. Choose the version below; updates within it come with Wild OS's.</source>
+            <translation>Az NVIDIA legújabb illesztőprogramjai közvetlenül az NVIDIA-tól, HDR-rel és változó frissítési gyakorisággal az asztalon. Válassza ki alább a verziót; a frissítései a Wild OS frissítéseivel érkeznek.</translation>
+        </message>
+        <message>
+            <source>Needs a GeForce GTX 16 or RTX 20 series card or newer, so this card can't use it.</source>
+            <translation>GeForce GTX 16 vagy RTX 20 sorozatú vagy újabb kártya kell hozzá, ezért ez a kártya nem tudja használni.</translation>
+        </message>
+        <message>
+            <source>Version</source>
+            <translation>Verzió</translation>
+        </message>
+        <message>
+            <source>The newest is best for recent games and cards. An older one is there if a game or app misbehaves with it.</source>
+            <translation>A legújabb a legjobb az új játékokhoz és kártyákhoz. Van egy régebbi is arra az esetre, ha egy játék vagy alkalmazás rosszul működik vele.</translation>
+        </message>
+        <message>
+            <source>%1 (newest)</source>
+            <translation>%1 (legújabb)</translation>
+        </message>
+        <message>
+            <source>Change to version %1</source>
+            <translation>Váltás erre a verzióra: %1</translation>
+        </message>
+        <message>
+            <source>Install NVIDIA's driver, version %1</source>
+            <translation>Az NVIDIA illesztőprogramjának telepítése, verzió: %1</translation>
         </message>
     </context>
     <context>
@@ -4871,8 +6034,8 @@
             <translation>Mit tehet</translation>
         </message>
         <message>
-            <source>TECHNICAL DETAIL</source>
-            <translation>MŰSZAKI RÉSZLETEK</translation>
+            <source>Technical detail</source>
+            <translation>Műszaki részletek</translation>
         </message>
         <message>
             <source>Copied</source>
@@ -5058,8 +6221,8 @@
             <translation>Még %1 megjelenítése</translation>
         </message>
         <message>
-            <source>Kept on this PC for 30 days, then deleted. Nothing is sent anywhere.</source>
-            <translation>30 napig a számítógépen marad, majd törlődik. Semmi nem kerül elküldésre.</translation>
+            <source>Kept for 30 days, then deleted.</source>
+            <translation>30 napig megmarad, majd törlődik.</translation>
         </message>
         <message>
             <source>Save as a file</source>
@@ -9070,6 +10233,18 @@
             <source>%1 seconds</source>
             <translation>%1 másodperc</translation>
         </message>
+        <message>
+            <source>Show notification banners</source>
+            <translation>Értesítési szalagcímek megjelenítése</translation>
+        </message>
+        <message>
+            <source>Top right</source>
+            <translation>Jobbra fent</translation>
+        </message>
+        <message>
+            <source>Bottom right</source>
+            <translation>Jobbra lent</translation>
+        </message>
     </context>
     <context>
         <name>OldAppCompatibilityPage</name>
@@ -9913,6 +11088,109 @@
             <source>The languages the on-screen keyboard types in</source>
             <translation>A nyelvek, amelyeken a képernyő-billentyűzet ír</translation>
         </message>
+        <message>
+            <source>Top bar</source>
+            <translation>Felső sáv</translation>
+        </message>
+        <message>
+            <source>Shortcuts, what is playing and live readings along the top</source>
+            <translation>Parancsikonok, az éppen játszott tartalom és élő adatok a képernyő tetején</translation>
+        </message>
+        <message>
+            <source>Gaming</source>
+            <translation>Játék</translation>
+        </message>
+        <message>
+            <source>Steam and games</source>
+            <translation>Steam és játékok</translation>
+        </message>
+        <message>
+            <source>Phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Link your phone for notifications, texts, calls and files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Clock, weather and live readings along the edges of the screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam, Windows games, GameMode and the performance overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anti-cheat</source>
+            <translation>Anti-cheat</translation>
+        </message>
+        <message>
+            <source>Whether this PC can run games with Easy Anti-Cheat</source>
+            <translation>Tud-e ez a számítógép Easy Anti-Cheatet használó játékokat futtatni</translation>
+        </message>
+    </context>
+    <context>
+        <name>PairDialog</name>
+        <message>
+            <source>Pair with %1?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not paired</source>
+            <translation type="unfinished">Nincs párosítva</translation>
+        </message>
+        <message>
+            <source>Pair a phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected with a cable</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waiting for your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Code %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check the same code is showing on your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Now choose Pair on your phone too</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug your phone into this computer with a cable, then on the phone open Settings &gt; Computer and choose Pair.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pairing stays between these two devices. Nothing goes through the internet, and you can unpair from either side.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Close</source>
+            <translation type="unfinished">Bezárás</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Mégse</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation type="unfinished">Próbálja újra</translation>
+        </message>
+        <message>
+            <source>Codes match, pair</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>PasswordCheck</name>
@@ -10127,16 +11405,200 @@
             <translation>A tálca helye</translation>
         </message>
         <message>
-            <source>Along the bottom of the screen like Windows, or along the top</source>
-            <translation>A képernyő alján, mint a Windowsban, vagy a tetején</translation>
-        </message>
-        <message>
             <source>Bottom</source>
             <translation>Alul</translation>
         </message>
         <message>
             <source>Top</source>
             <translation>Felül</translation>
+        </message>
+        <message>
+            <source>Along the bottom of the screen like Windows, along the top, or upright on the left or right</source>
+            <translation>A képernyő alján, mint a Windowsban, a tetején, vagy függőlegesen bal vagy jobb oldalon</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <comment>taskbar on the left edge of the screen</comment>
+            <translation>Balra</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <comment>taskbar on the right edge of the screen</comment>
+            <translation>Jobbra</translation>
+        </message>
+    </context>
+    <context>
+        <name>PhoneLink</name>
+        <message>
+            <source>Pairing was turned down on one of the screens.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The phone could not prove who it is, so it was not paired. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No phone answered in two minutes. Try again when your phone is ready.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The connection to the phone dropped before pairing finished. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pairing could not start: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The answer did not reach the phone link.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The phone could not be unpaired. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That setting could not be changed. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your phone is not connected, so it could not ring.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The files did not go. Check your phone is in reach with Files and photos on.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Some files did not go. Check your phone is in reach and send those again.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>PhonePage</name>
+        <message>
+            <source>That did not work</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Link your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>See your phone's notifications, texts and calls here, share the clipboard and files, and use it as a hotspot. It works with Wild OS Mobile, straight between the two, with no account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pair a phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected nearby</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not connected</source>
+            <translation type="unfinished">Nincs csatlakoztatva</translation>
+        </message>
+        <message>
+            <source>%1%</source>
+            <translation type="unfinished">%1%</translation>
+        </message>
+        <message>
+            <source>Wild OS Mobile</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ring phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Unpair</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Notifications</source>
+            <translation type="unfinished">Értesítések</translation>
+        </message>
+        <message>
+            <source>Phone notifications show here, and you can reply from them</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Calls and texts</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Answer calls with this computer's speakers and mic, and send texts</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Shared clipboard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Copy on one, paste on the other. Passwords and codes stay put unless you tap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Files and photos</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New photos and downloads from your phone appear in Files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Instant hotspot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your phone shows in the network list. No password needed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">Be</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">Ki</translation>
+        </message>
+        <message>
+            <source>Security</source>
+            <translation type="unfinished">Biztonság</translation>
+        </message>
+        <message>
+            <source>Approve with your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Admin prompts and sudo can ask for your fingerprint on the phone. Your password always works too.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send to %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Unpair %1?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This computer and the phone forget each other, on both sides. You can pair them again at any time.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Mégse</translation>
         </message>
     </context>
     <context>
@@ -10801,6 +12263,10 @@
             <source>Wild OS couldn't download it. Check you're online, then try again.</source>
             <translation>A Wild OS nem tudta letölteni. Ellenőrizze, hogy online van-e, majd próbálja újra.</translation>
         </message>
+        <message>
+            <source>Wild OS couldn't download its driver. Check you're online, then try again.</source>
+            <translation>A Wild OS nem tudta letölteni az illesztőprogramját. Ellenőrizze, hogy van-e internetkapcsolat, majd próbálja újra.</translation>
+        </message>
     </context>
     <context>
         <name>PrintersAdvancedPage</name>
@@ -10987,6 +12453,10 @@
         <message>
             <source>Get driver</source>
             <translation>Illesztőprogram beszerzése</translation>
+        </message>
+        <message>
+            <source>Wild OS downloads this driver when you add the printer</source>
+            <translation>A Wild OS a nyomtató hozzáadásakor tölti le ezt az illesztőprogramot</translation>
         </message>
     </context>
     <context>
@@ -11534,66 +13004,6 @@
             <source>Restart now</source>
             <translation>Újraindítás most</translation>
         </message>
-        <message>
-            <source>Compatibility</source>
-            <translation>Kompatibilitás</translation>
-        </message>
-        <message>
-            <source>Learn more</source>
-            <translation>További információ</translation>
-        </message>
-        <message>
-            <source>Learn more about Steam and 32-bit apps</source>
-            <translation>További információ a Steamről és a 32 bites alkalmazásokról</translation>
-        </message>
-        <message>
-            <source>Steam and 32-bit apps</source>
-            <translation>Steam és 32 bites alkalmazások</translation>
-        </message>
-        <message>
-            <source>Off at Strict and Maximum protection, which keep the 32-bit part of the system out.</source>
-            <translation>Szigorú és Maximális védelemnél kikapcsolva, mert ezek a rendszer 32 bites részét kizárják.</translation>
-        </message>
-        <message>
-            <source>Turning it on. This can take a minute or two…</source>
-            <translation>Bekapcsolás folyamatban. Ez egy-két percig is eltarthat…</translation>
-        </message>
-        <message>
-            <source>Turning it off. This can take a minute or two…</source>
-            <translation>Kikapcsolás folyamatban. Ez egy-két percig is eltarthat…</translation>
-        </message>
-        <message>
-            <source>On. Steam, older games and game controllers work, and your protection is a little lower while it is.</source>
-            <translation>Bekapcsolva. A Steam, a régebbi játékok és a játékvezérlők működnek, a védelem pedig kissé alacsonyabb, amíg be van kapcsolva.</translation>
-        </message>
-        <message>
-            <source>Off for security. Steam and many older games are 32-bit and need this on, and it also turns on Steam's game controller support. Turning it on lowers your protection a little and needs a restart.</source>
-            <translation>Biztonsági okból kikapcsolva. A Steam és sok régebbi játék 32 bites, és ehhez szükség van erre, továbbá bekapcsolja a Steam játékvezérlő-támogatását is. Bekapcsolása kissé csökkenti a védelmet, és újraindítást igényel.</translation>
-        </message>
-        <message>
-            <source>Strict and Maximum protection keep this off</source>
-            <translation>A Szigorú és a Maximális védelem kikapcsolva tartja</translation>
-        </message>
-        <message>
-            <source>Show a performance overlay in games</source>
-            <translation>Teljesítményjelző megjelenítése a játékokban</translation>
-        </message>
-        <message>
-            <source>Turning it off…</source>
-            <translation>Kikapcsolás…</translation>
-        </message>
-        <message>
-            <source>Downloading the overlay…</source>
-            <translation>A jelző letöltése…</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
-            <translation>Képkockasebesség, képkockaidő, valamint a processzor és a grafikus egység terhelése és hőmérséklete. Előbb telepítse a Steamet a Store-ból.</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
-            <translation>Képkockasebesség, képkockaidő, valamint a processzor és a grafikus egység terhelése és hőmérséklete Vulkan- és Proton-játékokban. A bal Shift+F12 elrejti.</translation>
-        </message>
     </context>
     <context>
         <name>Processor</name>
@@ -11608,6 +13018,1974 @@
         <message>
             <source>The setting could not be changed.</source>
             <translation>A beállítás nem módosítható.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectApplyingPage</name>
+        <message>
+            <source>Finishing up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Putting it all in place</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You can keep working while this runs. Nothing is lost if the power goes off part way: each change only takes effect once it's been checked.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep cold and test</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Folytatás</translation>
+        </message>
+        <message>
+            <source>Secure Boot on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey linked to the disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Backup YubiKey linked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN sealed to Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New recovery key made and checked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery key checked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown and lockdown password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold after %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Skipped</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Setting up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waiting</source>
+            <translation type="unfinished">Várakozás</translation>
+        </message>
+        <message>
+            <source>Didn't work</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Testing cold sleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Test next</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">Kész</translation>
+        </message>
+        <message>
+            <source>The PC will go cold once to check everything works: it wipes the key from memory and sleeps. Wake it, and it asks for %1. That's exactly what waking after the cut-off looks like from now on.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectCheckPage</name>
+        <message>
+            <source>Here is where this PC stands</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>We looked at the hardware and settings that decide how well your files are protected. Green is already done. Blue is something this set-up will take care of.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">Lemeztitkosítás</translation>
+        </message>
+        <message>
+            <source>Ready</source>
+            <translation type="unfinished">Kész</translation>
+        </message>
+        <message>
+            <source>On. %1 with a slow, memory-hard password key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On. %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">Ki</translation>
+        </message>
+        <message>
+            <source>Off. Anyone who takes this PC can read what's on it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Security chip (TPM 2.0)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Found, made by %1, ready to use</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Found, ready to use</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not ready</source>
+            <translation type="unfinished">Nem áll készen</translation>
+        </message>
+        <message>
+            <source>Found, but it isn't ready to use. It may be switched off in the firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not found</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not found, so TPM plus PIN isn't offered</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation type="unfinished">Biztonságos rendszerindítás</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">Be</translation>
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switched off in this PC's firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation type="unfinished">Nem érhető el</translation>
+        </message>
+        <message>
+            <source>This PC started the old way (legacy BIOS), which has no Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Security key</source>
+            <translation type="unfinished">Biztonsági kulcs</translation>
+        </message>
+        <message>
+            <source>%1 plugged in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 keys plugged in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug in later</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>None plugged in. A YubiKey 5 or any FIDO2 key works</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep</source>
+            <translation type="unfinished">Alvó állapot</translation>
+        </message>
+        <message>
+            <source>Goes cold by hibernating to the encrypted disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold by wiping the key from memory</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Fingerprint reader</source>
+            <translation type="unfinished">Ujjlenyomat-olvasó</translation>
+        </message>
+        <message>
+            <source>Found. Never used to open the disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation type="unfinished">Grafika</translation>
+        </message>
+        <message>
+            <source>Check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>NVIDIA's own driver needs Wild OS's key in the firmware before Secure Boot goes on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>NVIDIA, with its own driver running</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>NVIDIA, on the open driver</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Heads up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up has changed since the chip last checked it, so the next start may ask for your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Checked in 1 second. Nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message numerus="yes">
+            <source>Checked in %n seconds. Nothing was changed.</source>
+            <translation type="unfinished">
+                <numerusform />
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectDonePage</name>
+        <message>
+            <source>None</source>
+            <translation type="unfinished">Nincs</translation>
+        </message>
+        <message>
+            <source>Weak</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Fair</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strong</source>
+            <translation type="unfinished">Erős</translation>
+        </message>
+        <message>
+            <source>Very strong</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>All done</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC now has peak protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your protection is set up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC is now ready to travel</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC now has everyday protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Here's what that means in practice, including the one thing no setting can promise.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">Kész</translation>
+        </message>
+        <message>
+            <source>Print a summary</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Takes it while switched off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation type="unfinished">Leállítva</translation>
+        </message>
+        <message>
+            <source>Not stopped</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The disk isn't encrypted</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1, or %2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Takes it while asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped after %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key stays in memory while it sleeps</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Takes it while it's on and locked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped by Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lock screen only</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown, with Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key is in memory behind the lock screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Changes start-up files while you're away</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot and the security chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation type="unfinished">Biztonságos rendszerindítás</translation>
+        </message>
+        <message>
+            <source>Secure Boot is off</source>
+            <translation type="unfinished">A Secure Boot ki van kapcsolva</translation>
+        </message>
+        <message>
+            <source>Copies the disk to guess the password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Slowed down</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk password still opens it. Each guess is slow, so a long password holds</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forces you to use your fingerprint</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped after Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Only your memory opens it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forces you to give up a password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No software can. In the UK a court can order it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reads the memory chips of a sleeping PC in a lab</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Very hard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What's open stays in memory while asleep. Switching off clears it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strength: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If someone %1: %2. %3.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You can change any part of this in Settings &gt; Privacy and security &gt; Advanced protection.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If someone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Result</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Because of</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep the key off the laptop</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On your keys, not in the bag the laptop lives in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery key in two places</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Paper, away from the PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Practise Lockdown once</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ctrl+Alt+End, so it's second nature</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectEncryptionPage</name>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">Lemeztitkosítás</translation>
+        </message>
+        <message>
+            <source>The foundation everything else builds on. Your disk was encrypted when Wild OS was installed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The foundation everything else builds on. This PC's disk isn't encrypted.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Already on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not encrypted</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing to do here</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Status</source>
+            <translation type="unfinished">Állapot</translation>
+        </message>
+        <message>
+            <source>On, for Wild OS and everything you save</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cipher</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Password to key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1, slow and memory-hard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Swap and hibernate</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Swap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Inside the encrypted disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>In memory only, never written to disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A thief who takes the PC while it's switched off and reads the disk in another computer</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone pulling the drive out to copy your files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Selling or recycling the PC without wiping it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Every file is scrambled with a key that only your unlock method can open. Without it, the disk is random noise. There is no known shortcut for AES-256, including with quantum computers.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectHomePage</name>
+        <message>
+            <source>Just a home PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Just a home PC: are you sure?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That's a fair choice for a desktop that never leaves the house. Here's exactly what changes, so it's a decision and not a surprise.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep encryption on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">Kész</translation>
+        </message>
+        <message>
+            <source>Turn encryption off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You keep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lock screen, password and fingerprint sign-in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Panic key, firewall and everything else in Wild OS</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Starts straight to the desktop, no disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You give up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who takes the PC can read every file on it by plugging the drive into another computer</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Saved passwords in your browser and app sign-ins can be lifted the same way</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Selling or recycling the PC means wiping it properly first</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>I understand anyone with this PC in their hands could read my files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC's disk isn't encrypted,</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>so there's nothing to turn off. The lock screen, panic key and firewall stay as they are.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turning encryption off isn't available yet.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Until it is, the disk stays encrypted. Day to day that costs nothing but typing your password at start-up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turning encryption off has started.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It runs in the background, and you can keep using the PC while it does.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turning encryption off takes a while</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>and runs in the background. Turning it back on later means encrypting the disk in place, which this set-up can't do yet.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectInfoPanel</name>
+        <message>
+            <source>What this protects you from</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How it works</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectLockdownPage</name>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>One move that makes the PC need your memory again, for the moments when there's no time to switch off.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Works on the desktop and the lock screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown with Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How it goes cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep my apps open</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleeps with the key wiped. Back where you were once you unlock</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Hibernate</source>
+            <translation type="unfinished">Hibernálás</translation>
+        </message>
+        <message>
+            <source>Saves everything to the encrypted disk and powers off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A long password that is the only way back after a lockdown. Your everyday PIN stays short.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Change</source>
+            <translation type="unfinished">Módosítás</translation>
+        </message>
+        <message>
+            <source>Set password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown password, at least 12 characters</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Mégse</translation>
+        </message>
+        <message>
+            <source>When you trigger it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Locks the screen and clears the clipboard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cuts Wi-Fi, network and Bluetooth</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turns off fingerprint and security keys</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Saves your apps to the encrypted disk and powers off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wipes the key from memory and sleeps</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waking needs your lockdown password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waking needs %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone grabbing the laptop while it's open in front of you</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Being made to unlock with your finger: after Lockdown, only your memory opens it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It takes the PC from warm, where the key is in memory, to cold in about two seconds.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectNeedsPage</name>
+        <message>
+            <source>Just a home PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A desktop that stays in the house, with nothing on it you would worry about.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing added at start-up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lock screen and panic key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Firewall and sign-in stay as they are</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Most people. Your files, photos and accounts stay private if the PC is stolen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">Lemeztitkosítás</translation>
+        </message>
+        <message>
+            <source>Lockdown with Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold after 3 hours asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On the move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Laptops that travel, work machines, anything with client or company data.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything in Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot and TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold after 1 hour asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Peak protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Journalists, people at real risk, or anyone who just wants the strongest set-up there is.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything in On the move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey plus PIN to start</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold after 15 minutes asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What does this PC need protecting from?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encryption only matters when someone else has your PC in their hands. How likely that is, and who they might be, decides how far to go. You can change this any time.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Rather pick each setting yourself?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose settings one by one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 changes nothing on this PC unless you ask it to turn disk encryption off. The lock screen, panic key and firewall stay as they are.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Working out what %1 needs on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything is already in place.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes, with no restart.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes and one restart.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 sets up %2 things. We check this PC first and only ask you for the parts a computer can't do for you, like plugging in a key or choosing a PIN.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPC</name>
+        <message>
+            <source>The administrator password wasn't given, so nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Protect this PC didn't answer, so nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPage</name>
+        <message>
+            <source>Step %1 of 10</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Folytatás</translation>
+        </message>
+        <message>
+            <source>Skip this step</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Back</source>
+            <translation type="unfinished">Vissza</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectPinBoxes</name>
+        <message>
+            <source>Start-up PIN</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPlanPage</name>
+        <message>
+            <source>Your plan for %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything below is switched on for %1. Turn off anything you don't want, and we'll explain what that leaves open before you move on.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start</source>
+            <translation type="unfinished">Start</translation>
+        </message>
+        <message>
+            <source>Nothing left to set up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes, 1 restart. Save your work first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes, no restarts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep disk encryption on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">Lemeztitkosítás</translation>
+        </message>
+        <message>
+            <source>Turn on Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open the disk with a YubiKey plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Also tie the disk to this PC's chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open the disk with this PC's chip plus a PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold after %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Already done. Stops anyone reading a PC they took switched off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stops start-up files being swapped while you're away</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Needs the key and your memory together, not just one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN as your second way in, if the key is lost</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A short PIN, checked by the chip, and only on this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The way back in if everything else is lost. On paper, never sent anywhere</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>One gesture throws the key out of memory and blocks fingerprint</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A sleeping laptop stops being an easy target</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing to do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation type="unfinished">Nem érhető el</translation>
+        </message>
+        <message>
+            <source>No TPM chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Already done</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 restart, %1 min</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation type="unfinished">%1 perc</translation>
+        </message>
+        <message>
+            <source>To turn encryption off, choose Just a home PC in Your needs.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encrypting a disk in place isn't available yet.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC has no TPM chip.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC started the old way (legacy BIOS), which has no Secure Boot.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Working out the plan for this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without Secure Boot, someone with this PC could change how it starts and catch your password the next time you type it. TPM plus PIN needs it too.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without a YubiKey, a copied disk can be guessed at for as long as someone likes, so your password has to be long.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without TPM plus PIN, there's no short PIN that only works on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without checking your recovery key, you won't know it still works until the day you need it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without Lockdown, a PC taken while it's on is only behind the lock screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without cold sleep, a sleeping laptop keeps its key in memory for as long as it sleeps.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPrint</name>
+        <message>
+            <source>Print</source>
+            <translation type="unfinished">Nyomtatás</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectRail</name>
+        <message>
+            <source>Protect this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You can stop at any point. Nothing changes until you confirm each step.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectRecoveryPage</name>
+        <message>
+            <source>Check you still have your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The way back in if everything else is lost. Wild OS made it when it was installed and showed it once. It isn't kept anywhere on this PC, so only your copy counts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>I've saved it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Folytatás</translation>
+        </message>
+        <message>
+            <source>Type your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Six groups of five letters and numbers, from your copy. Capitals and dashes are added for you.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>XXXXX-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That key opens the disk. Keep your copy where it is.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That key doesn't open the disk. Check each group against your copy, or make a new key below.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lost it, or has someone else seen it?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Make a new one. The old key stops working once the new one has opened the disk.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Make a new recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk password or current recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Needed to add the new key to the disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Make key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Mégse</translation>
+        </message>
+        <message>
+            <source>Your new recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Print</source>
+            <translation type="unfinished">Nyomtatás</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Hide QR</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show as QR</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check you have it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Losing your YubiKey and forgetting your PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A motherboard repair that wipes the security chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Being locked out after too many wrong PINs</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forgetting your PIN and your password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forgetting your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>30 characters, 150 random bits, too many combinations to guess, quantum computers included. It opens the disk on its own. It's made on this PC, shown once, and never sent anywhere.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who finds it can open your disk. Write it down and keep it away from the PC, ideally in two places. If you lose it and your key, nobody can get your files back, us included.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who finds it can open your disk. Write it down and keep it away from the PC, ideally in two places. If you lose it and forget your password, nobody can get your files back, us included.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>For: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectSecureBootPage</name>
+        <message>
+            <source>Boot Configuration &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Security &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Advanced &gt; Secure Boot Configuration</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Boot &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Boot &gt; Secure Boot (set a supervisor password first)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Settings &gt; Security &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turn on Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Makes sure only Wild OS's own start-up files can run, so nobody can quietly swap them while you're away.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Folytatás</translation>
+        </message>
+        <message>
+            <source>I've switched it on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot still reads as off. Restart into the firmware and switch it on, or skip this step.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done for you</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS start-up files are signed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">Kész</translation>
+        </message>
+        <message>
+            <source>Wild OS key added to this PC's firmware list</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch Secure Boot on in the firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your turn</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation type="unfinished">Nem érhető el</translation>
+        </message>
+        <message>
+            <source>One thing we can't do from here</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC can't use Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It started the old way (legacy BIOS), which has no Secure Boot. Skip this step; everything else still works.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC restarts straight away. Save anything open first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation type="unfinished">Újraindítás most</translation>
+        </message>
+        <message>
+            <source>Restart into firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Mégse</translation>
+        </message>
+        <message>
+            <source>Where to find it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone changing the start-up files while the PC is out of your sight, so the next time you type your password, they get a copy of it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Malware that hides below Wild OS and loads before it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>When the PC starts, the firmware checks every start-up file carries a trusted signature before running it. A changed file has no valid signature, so it never runs. It also lets the security chip check start-up later in this set-up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Rare and targeted, but it's the one attack that beats a strong password. Without Secure Boot, the TPM step later is not offered.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>PC makers only let you switch Secure Boot on in the firmware screen. We'll restart straight into it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On this PC (%1) it's under %2.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On this PC it's under %1.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It's usually under Security or Boot, and called Secure Boot. Some PCs need a firmware password set before it can be changed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch it on, choose Save and Exit, then open Protect this PC again to carry on.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectSleepPage</name>
+        <message>
+            <source>15 minutes</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>15 min</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>30 minutes</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>30 min</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation type="unfinished">1 óra</translation>
+        </message>
+        <message>
+            <source>3 hours</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Never</source>
+            <translation type="unfinished">Soha</translation>
+        </message>
+        <message>
+            <source>Sleep that turns cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Most laptops are taken asleep, not switched off. This makes a sleeping laptop just as hard to get into as one that's off.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>After sleeping for</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lid closed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Key in memory</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Key wiped, unlock needed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set up for you</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wake alarm set for the time you choose</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Critical battery shuts down instead of sleeping on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The most common case: a laptop taken from a bag, a car or a hotel room while asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reading the key out of memory from a sleeping PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep as normal, so a quick break costs nothing. Once the laptop has been asleep for the time you choose, it wakes for a moment, wipes the key from memory and goes back to sleep.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waking after the cut-off takes a few seconds longer and asks for %1. Your apps are still where you left them.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectTpmPage</name>
+        <message>
+            <source>Step 6 of 10, part 2 of 2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Step 6 of 10</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your second way in: TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open the disk with TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If your YubiKey is lost or at home, this PC's own security chip and a PIN still let you in, and only on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC's own security chip and a short PIN open the disk, and only on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Folytatás</translation>
+        </message>
+        <message>
+            <source>Change PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN needs Secure Boot on, so this PC can't use it yet. Turn on Secure Boot first, then come back to this step, or carry on without it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your start-up PIN is set and opened the disk when checked.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose a start-up PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>6 to 20 digits. It can be short because the chip, not the disk, checks it. Don't reuse your phone PIN.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Letters allowed too, if you'd rather</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wrong tries</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The chip makes you wait longer after each one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Opens only if</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot is on, with the same keys as today</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>After an update</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keeps working, nothing to redo</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Taking the drive out and guessing the PIN on another computer: the disk won't open anywhere but here</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Endless guessing on this PC: the chip counts wrong tries and locks out</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up files changed while you were away: the chip spots it and keeps the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The security chip on the motherboard holds a copy of the disk key. It hands it over only when the PIN is right and start-up matches what Secure Boot allows.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Never used without a PIN. A chip with no PIN opens the disk for whoever switches the PC on.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectUnlockField</name>
+        <message>
+            <source>Your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The password you type when this PC starts</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectUnlockPage</name>
+        <message>
+            <source>How should the disk open at start-up?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This is what someone would need to get past if they took your PC while it was switched off. Fingerprint is never used here: it can be taken from you.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Password</source>
+            <translation type="unfinished">Jelszó</translation>
+        </message>
+        <message>
+            <source>Strong with 5 or 6 random words</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Works on any PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Only as strong as the password. A copied disk can be guessed at forever</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strong</source>
+            <translation type="unfinished">Erős</translation>
+        </message>
+        <message>
+            <source>A short PIN is safe: the chip locks out after a few wrong tries</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Only opens on this PC, and only if start-up wasn't changed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Very strong</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Needs the key in your hand and the PIN in your head</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key locks itself after 8 wrong PINs</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not on this PC: no TPM chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not offered: the security chip with no PIN (Windows' default). It opens the disk for anyone who switches the PC on.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 uses all three, in this order.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The YubiKey is how you start the PC day to day. TPM plus PIN is your way in if the key is lost or left at home. Your password still works after both, as the long way in.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey first, then your password.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The YubiKey is how you start the PC day to day. Your password still works if the key is lost or left at home.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>PIN first, then your password.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up asks for your PIN, checked by this PC's chip. Your password still works if the chip won't open the disk.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Password only.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up keeps asking for your disk password, as it does now.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectWindow</name>
+        <message>
+            <source>Just a home PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On the move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Peak protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your needs</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your plan</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation type="unfinished">Biztonságos rendszerindítás</translation>
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">Lemeztitkosítás</translation>
+        </message>
+        <message>
+            <source>Start-up unlock</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery</source>
+            <translation type="unfinished">Helyreállítás</translation>
+        </message>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Protect this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>your YubiKey and PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>your start-up PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation type="unfinished">1 óra</translation>
+        </message>
+        <message>
+            <source>3 hours</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation type="unfinished">%1 perc</translation>
+        </message>
+        <message>
+            <source>Unknown</source>
+            <translation type="unfinished">Ismeretlen</translation>
+        </message>
+        <message>
+            <source>The administrator password wasn't given, so nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectYubiKeyPage</name>
+        <message>
+            <source>Step 6 of 10, part 1 of 2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Step 6 of 10</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a backup YubiKey</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set up your YubiKey</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Two parts together: a key you carry and a PIN only you know. Either one alone opens nothing.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">Folytatás</translation>
+        </message>
+        <message>
+            <source>Link the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug in your backup key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug in your key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type the key's PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Touch the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a backup key (recommended)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 found</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 keys found. Leave only the one to link plugged in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Unplug the first key, then plug in the backup one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Any USB port. A YubiKey 5 or any FIDO2 key works</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Kept on the key itself, so it works on any PC. A new key with no PIN takes this one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key flashes. Touch it to link it to this disk, then once more to check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A second key kept somewhere safe, in case this one is lost</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check again</source>
+            <translation type="unfinished">Ellenőrzés újra</translation>
+        </message>
+        <message>
+            <source>Key PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a backup key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Touch your key now</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waiting for the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A thief who has the PC and has watched you type your PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone who has stolen your key but doesn't know the PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Guessing on another computer: the key itself counts wrong PINs and locks after 8</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The disk key is sealed with a secret that never leaves the YubiKey. At start-up the PC asks the key to unseal it, and the key only answers after the right PIN and a touch from a real finger.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep the backup key and recovery key apart from the PC. If someone takes the laptop and its bag, the key in the bag goes with it.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -12225,8 +15603,8 @@
             <translation>Legalább 4 GB memória szükséges, mert a Wild OS a memóriából fut, miközben a lemez törlődik.</translation>
         </message>
         <message>
-            <source>REMOVED</source>
-            <translation>ELTÁVOLÍTVA</translation>
+            <source>Removed</source>
+            <translation>Eltávolítva</translation>
         </message>
         <message>
             <source>Apps you installed. A list goes on your Desktop so you can get them back.</source>
@@ -12245,8 +15623,8 @@
             <translation>A lemezjelszó és a helyreállítási kulcs; újakat választhat</translation>
         </message>
         <message>
-            <source>KEPT</source>
-            <translation>MEGMARAD</translation>
+            <source>Kept</source>
+            <translation>Megmarad</translation>
         </message>
         <message>
             <source>Your home folder</source>
@@ -13341,6 +16719,10 @@
             <source>Password hint (optional)</source>
             <translation>Jelszótipp (nem kötelező)</translation>
         </message>
+        <message>
+            <source>Unlocks the lock screen. The sign-in screen asks for your password while Advanced protection's "Fingerprint and PIN need your password sometimes" is on.</source>
+            <translation>Feloldja a zárolási képernyőt. A bejelentkezési képernyő a jelszót kéri, amíg a Speciális védelem „Az ujjlenyomat és a PIN-kód néha a jelszót kéri” beállítása be van kapcsolva.</translation>
+        </message>
     </context>
     <context>
         <name>SlowBounceKeysPage</name>
@@ -13806,6 +17188,132 @@
         </message>
     </context>
     <context>
+        <name>SteamGamesPage</name>
+        <message>
+            <source>Steam and 32-bit games</source>
+            <translation>Steam és 32 bites játékok</translation>
+        </message>
+        <message>
+            <source>GameMode</source>
+            <translation>GameMode</translation>
+        </message>
+        <message>
+            <source>Full processor speed while a game runs</source>
+            <translation>Teljes processzorsebesség játék közben</translation>
+        </message>
+        <message>
+            <source>On. In Steam, right-click a game, choose Properties and add gamemoderun %command% to its launch options. A few games turn it on by themselves.</source>
+            <translation>Be. A Steamben kattintson jobb gombbal egy játékra, válassza a Properties pontot, és adja hozzá az indítási beállításokhoz: gamemoderun %command%. Néhány játék magától bekapcsolja.</translation>
+        </message>
+        <message>
+            <source>Comes with Steam and 32-bit apps. Turn that on above to use it.</source>
+            <translation>A Steammel és a 32 bites alkalmazásokkal együtt jár. A használatához kapcsolja be fent.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Be</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Ki</translation>
+        </message>
+        <message>
+            <source>Off. Games run at the processor's usual speed.</source>
+            <translation>Ki. A játékok a processzor szokásos sebességén futnak.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SteamGamingSection</name>
+        <message>
+            <source>Compatibility</source>
+            <translation>Kompatibilitás</translation>
+        </message>
+        <message>
+            <source>Learn more</source>
+            <translation>További információ</translation>
+        </message>
+        <message>
+            <source>Learn more about Steam and 32-bit apps</source>
+            <translation>További információ a Steamről és a 32 bites alkalmazásokról</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps</source>
+            <translation>Steam és 32 bites alkalmazások</translation>
+        </message>
+        <message>
+            <source>Off at Strict and Maximum protection, which keep the 32-bit part of the system out.</source>
+            <translation>Szigorú és Maximális védelemnél kikapcsolva, mert ezek a rendszer 32 bites részét kizárják.</translation>
+        </message>
+        <message>
+            <source>Turning it on. This can take a minute or two…</source>
+            <translation>Bekapcsolás folyamatban. Ez egy-két percig is eltarthat…</translation>
+        </message>
+        <message>
+            <source>Turning it off. This can take a minute or two…</source>
+            <translation>Kikapcsolás folyamatban. Ez egy-két percig is eltarthat…</translation>
+        </message>
+        <message>
+            <source>Restart to finish turning it on.</source>
+            <translation>Újraindítás a bekapcsolás befejezéséhez.</translation>
+        </message>
+        <message>
+            <source>Restart to finish turning it off.</source>
+            <translation>Újraindítás a kikapcsolás befejezéséhez.</translation>
+        </message>
+        <message>
+            <source>On. Steam, older games and game controllers work, and your protection is a little lower while it is.</source>
+            <translation>Bekapcsolva. A Steam, a régebbi játékok és a játékvezérlők működnek, a védelem pedig kissé alacsonyabb, amíg be van kapcsolva.</translation>
+        </message>
+        <message>
+            <source>Off for security. Steam and many older games are 32-bit and need this on, and it also turns on Steam's game controller support. Turning it on lowers your protection a little and needs a restart.</source>
+            <translation>Biztonsági okból kikapcsolva. A Steam és sok régebbi játék 32 bites, és ehhez szükség van erre, továbbá bekapcsolja a Steam játékvezérlő-támogatását is. Bekapcsolása kissé csökkenti a védelmet, és újraindítást igényel.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Be</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Ki</translation>
+        </message>
+        <message>
+            <source>Strict and Maximum protection keep this off</source>
+            <translation>A Szigorú és a Maximális védelem kikapcsolva tartja</translation>
+        </message>
+        <message>
+            <source>Show a performance overlay in games</source>
+            <translation>Teljesítményjelző megjelenítése a játékokban</translation>
+        </message>
+        <message>
+            <source>Turning it off…</source>
+            <translation>Kikapcsolás…</translation>
+        </message>
+        <message>
+            <source>Downloading the overlay…</source>
+            <translation>A jelző letöltése…</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
+            <translation>Képkockasebesség, képkockaidő, valamint a processzor és a grafikus egység terhelése és hőmérséklete. Előbb telepítse a Steamet a Store-ból.</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
+            <translation>Képkockasebesség, képkockaidő, valamint a processzor és a grafikus egység terhelése és hőmérséklete Vulkan- és Proton-játékokban. A bal Shift+F12 elrejti.</translation>
+        </message>
+        <message>
+            <source>Restart to apply</source>
+            <translation>Újraindítás az érvénybe léptetéshez</translation>
+        </message>
+        <message>
+            <source>Open apps are asked to save first.</source>
+            <translation>A nyitott alkalmazásokat előbb mentésre kéri.</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Újraindítás most</translation>
+        </message>
+    </context>
+    <context>
         <name>StoragePage</name>
         <message>
             <source>%1 used of %2</source>
@@ -14088,6 +17596,110 @@
             <source>Move the pointer to the top of the screen to show it</source>
             <translation>A megjelenítéséhez vigye az egérmutatót a képernyő tetejére</translation>
         </message>
+        <message>
+            <source>App grid</source>
+            <translation>Alkalmazásrács</translation>
+        </message>
+        <message>
+            <source>Wild OS logo</source>
+            <translation>Wild OS-logó</translation>
+        </message>
+        <message>
+            <source>Start button</source>
+            <translation>Start gomb</translation>
+        </message>
+        <message>
+            <source>How tall the taskbar is. Icons, the tray and the clock scale with it.</source>
+            <translation>Milyen magas a tálca. Az ikonok, az értesítési terület és az óra vele együtt méreteződik.</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>Tálca mérete</translation>
+        </message>
+        <message>
+            <source>Small</source>
+            <translation>Kicsi</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Normál</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>Nagy</translation>
+        </message>
+        <message>
+            <source>Resize by dragging its top edge</source>
+            <translation>Átméretezés a felső széle húzásával</translation>
+        </message>
+        <message>
+            <source>Drag the taskbar's edge up or down and it settles on the nearest size</source>
+            <translation>Húzza fel vagy le a tálca szélét, és az a legközelebbi méretre áll be</translation>
+        </message>
+        <message>
+            <source>Go smaller when it fills up</source>
+            <translation>Kisebb méret, ha megtelik</translation>
+        </message>
+        <message>
+            <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
+            <translation>Ha a megnyitott alkalmazásoknak elfogy a hely, a tálca egy mérettel kisebb lesz, amíg újra el nem férnek</translation>
+        </message>
+        <message>
+            <source>%1 px</source>
+            <translation>%1 px</translation>
+        </message>
+        <message>
+            <source>Windows stop beside it</source>
+            <translation>Az ablakok mellette megállnak</translation>
+        </message>
+        <message>
+            <source>Move the pointer to the left edge of the screen to show it</source>
+            <translation>A megjelenítéséhez vigye az egérmutatót a képernyő bal szélére</translation>
+        </message>
+        <message>
+            <source>Move the pointer to the right edge of the screen to show it</source>
+            <translation>A megjelenítéséhez vigye az egérmutatót a képernyő jobb szélére</translation>
+        </message>
+        <message>
+            <source>Size and position</source>
+            <translation>Méret és elhelyezkedés</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Elhelyezkedés</translation>
+        </message>
+        <message>
+            <source>On the left or right it shows icons only and windows get the full height of the screen</source>
+            <translation>Bal vagy jobb oldalon csak ikonokat mutat, és az ablakok a képernyő teljes magasságát kapják</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Alul</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Felül</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Balra</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Jobbra</translation>
+        </message>
+        <message>
+            <source>How wide the taskbar is. Icons, the tray and the clock scale with it.</source>
+            <translation>Milyen széles a tálca. Az ikonok, az értesítési terület és az óra vele együtt méreteződik.</translation>
+        </message>
+        <message>
+            <source>Resize by dragging its inner edge</source>
+            <translation>Átméretezés a belső széle húzásával</translation>
+        </message>
+        <message>
+            <source>Drag the taskbar's edge left or right and it settles on the nearest size</source>
+            <translation>Húzza balra vagy jobbra a tálca szélét, és az a legközelebbi méretre áll be</translation>
+        </message>
     </context>
     <context>
         <name>TextSizeBox</name>
@@ -14357,6 +17969,137 @@
         <message>
             <source>Add a layout and switch between them</source>
             <translation>Billentyűzetkiosztás hozzáadása és váltás közöttük</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarPage</name>
+        <message>
+            <source>Display %1, %2</source>
+            <translation>%1. kijelző, %2</translation>
+        </message>
+        <message>
+            <source>Display %1</source>
+            <translation>%1. kijelző</translation>
+        </message>
+        <message>
+            <source>%1 (main display)</source>
+            <translation>%1 (fő kijelző)</translation>
+        </message>
+        <message>
+            <source>Show the top bar</source>
+            <translation>Felső sáv megjelenítése</translation>
+        </message>
+        <message>
+            <source>A second bar for shortcuts, what is playing and live readings. The taskbar stays as it is.</source>
+            <translation>Második sáv parancsikonoknak, az éppen játszott tartalomnak és élő adatoknak. A tálca változatlan marad.</translation>
+        </message>
+        <message>
+            <source>What is on it</source>
+            <translation>Tartalma</translation>
+        </message>
+        <message>
+            <source>Add, remove and move things between the left, middle and right.</source>
+            <translation>Elemek hozzáadása, eltávolítása és áthelyezése a bal, a középső és a jobb rész között.</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Felső sáv szerkesztése</translation>
+        </message>
+        <message>
+            <source>Size and position</source>
+            <translation>Méret és elhelyezés</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Méret</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Normál</translation>
+        </message>
+        <message>
+            <source>Names beside icons</source>
+            <translation>Nevek az ikonok mellett</translation>
+        </message>
+        <message>
+            <source>Compact</source>
+            <translation>Kompakt</translation>
+        </message>
+        <message>
+            <source>Slimmer, icons and numbers only</source>
+            <translation>Karcsúbb, csak ikonok és számok</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Elhelyezés</translation>
+        </message>
+        <message>
+            <source>Pick a display, then where its bar goes. On the left or right it stands upright and shows icons only.</source>
+            <translation>Először a kijelzőt kell kiválasztani, majd azt, hogy hol legyen a sávja. Bal vagy jobb oldalon függőlegesen áll, és csak ikonokat mutat.</translation>
+        </message>
+        <message>
+            <source>On the left or right it stands upright and shows icons only.</source>
+            <translation>Bal vagy jobb oldalon függőlegesen áll, és csak ikonokat mutat.</translation>
+        </message>
+        <message>
+            <source>Display</source>
+            <translation>Kijelző</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Felül</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Balra</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Jobbra</translation>
+        </message>
+        <message>
+            <source>Hide until the pointer touches the edge</source>
+            <translation>Elrejtés, amíg a mutató nem érinti a szélét</translation>
+        </message>
+        <message>
+            <source>Windows can then use the full height of the screen.</source>
+            <translation>Az ablakok ekkor a képernyő teljes magasságát használhatják.</translation>
+        </message>
+        <message>
+            <source>Other displays</source>
+            <translation>Más kijelzők</translation>
+        </message>
+        <message>
+            <source>Each display can have its own bar, in its own place, with its own layout.</source>
+            <translation>Minden kijelzőnek lehet saját sávja, saját helyen, saját elrendezéssel.</translation>
+        </message>
+        <message>
+            <source>Same as the main display</source>
+            <translation>Ugyanaz, mint a fő kijelzőn</translation>
+        </message>
+        <message>
+            <source>Each display with its own bar</source>
+            <translation>Minden kijelzőn külön sáv</translation>
+        </message>
+        <message>
+            <source>Look</source>
+            <translation>Megjelenés</translation>
+        </message>
+        <message>
+            <source>Glass</source>
+            <translation>Üveg</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>Átlátszó</translation>
+        </message>
+        <message>
+            <source>Glass is see-through and blurred. Clear lets the wallpaper through. Taskbar uses the taskbar's colour.</source>
+            <translation>Az Üveg áttetsző és elmosott. Az Átlátszó átengedi a hátteret. A Tálca a tálca színét használja.</translation>
+        </message>
+        <message>
+            <source>Taskbar</source>
+            <translation>Tálca</translation>
         </message>
     </context>
     <context>
@@ -14705,6 +18448,10 @@
     </context>
     <context>
         <name>UpdatePage</name>
+        <message>
+            <source>%1, build %2.</source>
+            <translation>%1, %2. összeállítás.</translation>
+        </message>
         <message>
             <source>Last checked %1.</source>
             <translation>Utoljára ellenőrizve: %1.</translation>
@@ -15128,6 +18875,10 @@
         <message>
             <source>Close</source>
             <translation>Bezárás</translation>
+        </message>
+        <message>
+            <source>Check again</source>
+            <translation>Ellenőrzés újra</translation>
         </message>
     </context>
     <context>
@@ -15582,6 +19333,158 @@
         <message>
             <source>Cancel</source>
             <translation>Mégse</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsGames</name>
+        <message>
+            <source>Windows drive</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Drive</source>
+            <translation type="unfinished">Meghajtó</translation>
+        </message>
+        <message>
+            <source>%1 (%2 GB)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The setting could not be changed.</source>
+            <translation type="unfinished">A beállítás nem módosítható.</translation>
+        </message>
+        <message>
+            <source>Install Steam from the Store and open it once first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The download did not match what Wild OS expects, so it was not used. Try again later.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS Proton could not be downloaded. Check you're online and try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows left this drive hibernated, because Fast Startup is on. In Windows, open Control Panel, Power Options, "Choose what the power buttons do", untick "Turn on fast startup" and shut down. Then try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows did not shut down cleanly last time. Start Windows, shut it down normally, then try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing was changed because the password was not given.</source>
+            <translation type="unfinished">Semmi nem változott, mert a jelszó nem lett megadva.</translation>
+        </message>
+        <message>
+            <source>The drive could not be set up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The drive could not be changed.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>WindowsGamesSection</name>
+        <message>
+            <source>Windows games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS Proton</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Install Steam from the Store and open it once first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Setting it up…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Downloading… %1%</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed. Mods load, games start with a current Microsoft C++ runtime, and HDR works on an HDR screen, with nothing to type in Steam.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Runs Windows games the way they run on Windows: mods load, HDR works on an HDR screen, and known problems are fixed for you. A %1 MB download.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation type="unfinished">Telepítve</translation>
+        </message>
+        <message>
+            <source>Install</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Use it for every Windows game</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam picks this up once you close it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam runs every Windows game with Wild OS Proton unless you choose another in a game's Properties.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">Be</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">Ki</translation>
+        </message>
+        <message>
+            <source>Use Wild OS Proton for every Windows game</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>HDR in games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>While HDR is on in Display, games that support it can use it. Turn HDR on in the game's own settings too.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Games installed in Windows</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam plays the games on these drives without copying them, with their Windows settings and saves. Games you install or remove in Windows show up here the next time you sign in.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not used for games.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No Steam games installed on it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message numerus="yes">
+            <source>%n game(s) in Steam</source>
+            <translation type="unfinished">
+                <numerusform />
+            </translation>
+        </message>
+        <message>
+            <source>Stop using</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Use for games</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

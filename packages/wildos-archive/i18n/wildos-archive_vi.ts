@@ -829,8 +829,8 @@
             <translation>Mở kho lưu trữ hoặc tạo mới</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>Kho lưu trữ ZIP, 7z, RAR, TAR và GZ mở tại đây. Không có gì rời khỏi PC này.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>Kho lưu trữ ZIP, 7z, RAR, TAR và GZ mở tại đây.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR và GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Không có gì rời khỏi PC này</translation>
+            <source>Read only until you extract</source>
+            <translation>Chỉ đọc cho đến khi bạn giải nén</translation>
         </message>
     </context>
 </TS>

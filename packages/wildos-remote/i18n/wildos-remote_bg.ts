@@ -911,8 +911,8 @@
             <translation>Скорошни</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Екраните са от края на последната ви сесия и се пазят само на този компютър</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Екраните са от края на последната ви сесия</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Свързване отново</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab за приемане, продължете да пишете, за да пренебрегнете. Историята остава на този компютър</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab за приемане, продължете да пишете, за да пренебрегнете</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Известни хостове</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Без синхронизиране в облака</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Хостовете и ключовете живеят само на този компютър. Паролите отиват във вашия ключодържател, и само ако го отметнете.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Настройки</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Нов фрагмент</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Команди, които изпълнявате често, готови в страничния панел на терминала и предлагани, докато пишете. Остават на този компютър.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Команди, които изпълнявате често, готови в страничния панел на терминала и предлагани, докато пишете.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Терминал и отдалечен работен плот в едно</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Без синхронизиране в облака</translation>
         </message>
     </context>
     <context>

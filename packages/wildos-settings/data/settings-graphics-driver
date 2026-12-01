@@ -1,21 +1,32 @@
 #!/bin/sh
 # Switches an NVIDIA graphics card between the open driver Wild OS ships
-# (nouveau) and NVIDIA's own driver from Debian, for Settings > System >
-# Display > Graphics driver. Runs as root through pkexec
+# (nouveau) and NVIDIA's own driver, for Settings > System > Display >
+# Graphics driver. Runs as root through pkexec
 # (org.wildos.settings.graphics-driver).
 #
-#   nvidia   install NVIDIA's driver. Stops with exit 4 when Debian's driver
-#            doesn't support this card (nvidia-detect decides), 5 when the
-#            driver did not build or install whole (the open driver is put
-#            back), 6 when the download failed. With Secure Boot on, the
-#            module is built here, so it is signed with this PC's own key
-#            (dkms makes one), and that key is queued for enrolment: the
-#            firmware asks for the code printed here at the next restart.
-#   open     remove NVIDIA's driver; nouveau is back from the next start-up.
+#   nvidia          NVIDIA's driver as Debian builds it (550, for every card
+#                   from the GTX 900 series). Exit 4 when Debian's driver
+#                   doesn't support this card (nvidia-detect decides).
+#   nvidia-own VER  NVIDIA's driver as NVIDIA builds it, from NVIDIA's own
+#                   Debian 13 repository, kept to the VER series (one of
+#                   BRANCHES below). Newer, and what HDR and variable refresh
+#                   on the desktop need; GTX 16 and RTX 20 series cards and
+#                   newer only (NVIDIA's open kernel module). Exit 7 for an
+#                   older card.
+#   open            remove NVIDIA's driver; nouveau is back from the next
+#                   start-up.
+#
+# Exit 5 when the driver did not build or install whole (the open driver is
+# put back), 6 when the download failed (nothing was changed). With Secure
+# Boot on, the module is built here, so it is signed with this PC's own key
+# (dkms makes one), and that key is queued for enrolment: the firmware asks
+# for the code printed here at the next restart.
 #
 # Settings reads the lines this prints: "step <what is happening>" while it
 # works, and "code <digits>" when the key needs enrolling. Everything apt,
-# dkms and dracut say goes to /var/log/wildos/graphics-driver.log.
+# dkms and dracut say goes to /var/log/wildos/graphics-driver.log. Which
+# build is installed is kept in /var/lib/wildos/graphics-driver/build
+# ("debian", or "nvidia <series>").
 #
 # The next start-up after an install is a trial (graphics-driver-trial): if
 # the desktop does not appear, the open driver is put back without anyone
@@ -23,7 +34,12 @@
 
 set -eu
 export DEBIAN_FRONTEND=noninteractive
+# The key dkms signs with: this PC's own once Anti-cheat has set it up
+# (settings-anticheat), else the one dkms makes for itself.
 MOK_PUB=/var/lib/dkms/mok.pub
+if [ -s /etc/dkms/framework.conf.d/50-wildos-driver-signing.conf ] && [ -s /var/lib/wildos/driver-signing/cert.der ]; then
+    MOK_PUB=/var/lib/wildos/driver-signing/cert.der
+fi
 APT="apt-get -y -q -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold"
 LOG=/var/log/wildos/graphics-driver.log
 STATE=/var/lib/wildos/graphics-driver
@@ -38,6 +54,15 @@ HARDEN=/etc/permission-hardener.d/40_wildos-nvidia.conf
 # stands in for while a trial is pending.
 SYSCTL=/etc/sysctl.d/30_security-misc_ptrace-disable.conf
 LIBS=/usr/lib/x86_64-linux-gnu
+# NVIDIA's own repository, its key (shipped with Settings) and the pin that
+# lets only the driver come from there, at the chosen series.
+OWN_URL=https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/
+OWN_KEY=/usr/share/wildos/nvidia/nvidia-debian13.gpg
+OWN_SOURCES=/etc/apt/sources.list.d/wildos-nvidia-own.sources
+OWN_PREF=/etc/apt/preferences.d/wildos-nvidia-own.pref
+# The series offered: each one's newest release was built for Wild OS's
+# kernel before it was listed here. Settings lists the same, newest first.
+BRANCHES="620 615 610 595"
 
 # Wild OS installs without Recommends, and the parts a Wayland desktop draws
 # with are only Recommends of nvidia-driver: without the two GBM packages
@@ -47,6 +72,14 @@ PACKAGES="nvidia-driver nvidia-kernel-dkms
     nvidia-vulkan-icd libgles-nvidia1 libgles-nvidia2
     libnvidia-cfg1 libnvidia-encode1 nvidia-smi
     firmware-misc-nonfree nvidia-suspend-common"
+
+# NVIDIA's own build: nvidia-open brings the open kernel module and the
+# driver. nvidia-smi and the suspend scripts are inside its own packages
+# there (separate ones conflict), and its firmware comes with the module.
+OWN_PACKAGES="nvidia-open
+    libnvidia-allocator1 libnvidia-egl-gbm1
+    nvidia-vulkan-icd libgles-nvidia1 libgles-nvidia2
+    libnvidia-cfg1 libnvidia-encode1"
 
 # Closing Settings must not stop an install halfway: dpkg and dkms killed
 # mid-build left a driver half installed and never built for a new kernel.
@@ -80,7 +113,7 @@ remove_nvidia() {
         'xserver-xorg-video-nvidia*' 2>/dev/null | grep -v -E '^(nvidia-detect)$' || true) || true
     run $APT autoremove || true
     rm -f "$MODPROBE" "$TMPFILES" "$UDEV" "$UNIT" "$UNIT_WANTS" "$STATE/trial"
-    rm -f "$HARDEN"
+    rm -f "$HARDEN" "$OWN_SOURCES" "$OWN_PREF" "$STATE/build"
     dpkg-statoverride --remove "$NVMODPROBE" >/dev/null 2>&1 || true
     if grep -qs "graphics driver trial" "$SYSCTL"; then
         rm -f "$SYSCTL"
@@ -91,7 +124,12 @@ remove_nvidia() {
 # here was a black screen on the first PC this was tried on.
 installed_whole() {
     kernel=$(uname -r)
-    if ! ls "/lib/modules/$kernel/updates/dkms/"nvidia-current.ko* >/dev/null 2>&1; then
+    # Debian's build names its module nvidia-current, NVIDIA's nvidia.
+    module=
+    for ko in "/lib/modules/$kernel/updates/dkms/"nvidia-current.ko* "/lib/modules/$kernel/updates/dkms/"nvidia.ko*; do
+        [ -e "$ko" ] && module=$ko
+    done
+    if [ -z "$module" ]; then
         log "check: no NVIDIA module was built for kernel $kernel"
         return 1
     fi
@@ -151,31 +189,117 @@ store_apps_driver() {
     fi
 }
 
+# NVIDIA's repository holds CUDA and much else besides; nothing of it may
+# replace Debian's packages. Only the driver's own source packages come from
+# there, kept to the chosen series, and the libraries they need newer than
+# Debian's. 1001 lets a change of series go down as well as up.
+own_repo() {
+    branch=$1
+    printf '%s\n' '# Written by Wild OS Settings: NVIDIA'"'"'s own build of its driver.' \
+        'Types: deb' \
+        "URIs: $OWN_URL" \
+        'Suites: /' \
+        "Signed-By: $OWN_KEY" > "$OWN_SOURCES"
+    printf '%s\n' "# Written by Wild OS Settings: NVIDIA's driver from NVIDIA, the $branch series." \
+        'Package: src:nvidia-graphics-drivers src:nvidia-graphics-drivers:i386 src:nvidia-kmod-open src:nvidia-open src:nvidia-settings src:nvidia-xconfig src:nvidia-persistenced src:nvidia-modprobe' \
+        "Pin: version $branch.*" \
+        'Pin-Priority: 1001' \
+        '' \
+        'Package: src:egl-wayland2 src:egl-wayland2:i386 src:egl-x11 src:egl-x11:i386 src:nvidia-egl-gbm src:nvidia-egl-gbm:i386' \
+        'Pin: origin developer.download.nvidia.com' \
+        'Pin-Priority: 1001' \
+        '' \
+        'Package: *' \
+        'Pin: origin developer.download.nvidia.com' \
+        'Pin-Priority: -1' > "$OWN_PREF"
+}
+
+# Steam and other 32-bit games draw with the 32-bit half of the driver,
+# which must be the very same version, so it comes along when 32-bit apps
+# are on.
+own_packages() {
+    list=$OWN_PACKAGES
+    if dpkg --print-foreign-architectures | grep -qx i386; then
+        list="$list nvidia-driver-libs:i386"
+    fi
+    echo "$list"
+}
+
+# NVIDIA's open kernel module drives Turing (GTX 16, RTX 20) and every card
+# since; Turing's PCI device numbers start at 0x1e00.
+own_supported() {
+    for dev in /sys/bus/pci/devices/*; do
+        [ "$(cat "$dev/vendor" 2>/dev/null)" = 0x10de ] || continue
+        case $(cat "$dev/class" 2>/dev/null) in 0x03*) ;; *) continue ;; esac
+        [ $(($(cat "$dev/device"))) -ge $((0x1e00)) ] && return 0
+    done
+    return 1
+}
+
 mkdir -p "$(dirname "$LOG")" "$STATE"
 
 # The restore point apt's hook takes first (wildos-recovery) is named for
 # what this does, so Settings > System > Recovery can say what going back
 # undoes.
 case "${1:-}" in
-nvidia) export WILDOS_RESTORE_LABEL="Before installing the graphics driver" ;;
+nvidia | nvidia-own) export WILDOS_RESTORE_LABEL="Before installing the graphics driver" ;;
 open) export WILDOS_RESTORE_LABEL="Before changing the graphics driver" ;;
 esac
 
 case "${1:-}" in
-nvidia)
-    log "install: start, kernel $(uname -r)"
+nvidia | nvidia-own)
+    build=debian
+    branch=
+    if [ "$1" = nvidia-own ]; then
+        branch=${2:-}
+        case " $BRANCHES " in
+        *" $branch "*) ;;
+        *)
+            echo "usage: $0 nvidia-own <one of: $BRANCHES>" >&2
+            exit 2
+            ;;
+        esac
+        build="nvidia $branch"
+        if ! own_supported; then
+            echo "NVIDIA's own build needs a GeForce GTX 16 or RTX 20 series card or newer." >&2
+            exit 7
+        fi
+    fi
+    log "install: start, $build, kernel $(uname -r)"
     rm -f "$STATE/failed"
+    before=$(cat "$STATE/build" 2>/dev/null || { [ -e /var/lib/dpkg/info/nvidia-driver.list ] && echo debian; } || true)
+
+    # Where the driver comes from. Kept as it was until the download is
+    # known to be whole, so a failed download changes nothing.
+    keep_sources=$(mktemp -d)
+    cp -p "$OWN_SOURCES" "$OWN_PREF" "$keep_sources/" 2>/dev/null || true
+    put_back_sources() {
+        rm -f "$OWN_SOURCES" "$OWN_PREF"
+        [ -e "$keep_sources/${OWN_SOURCES##*/}" ] && cp -p "$keep_sources/${OWN_SOURCES##*/}" "$OWN_SOURCES"
+        [ -e "$keep_sources/${OWN_PREF##*/}" ] && cp -p "$keep_sources/${OWN_PREF##*/}" "$OWN_PREF"
+        run apt-get -q update || true
+    }
+    if [ -n "$branch" ]; then
+        own_repo "$branch"
+        packages=$(own_packages)
+    else
+        rm -f "$OWN_SOURCES" "$OWN_PREF"
+        packages=$PACKAGES
+    fi
 
     step "Checking for updates"
     run apt-get -q update || true
 
-    step "Checking this graphics card"
-    run $APT install nvidia-detect || { log "install: nvidia-detect did not install"; exit 6; }
-    # It recommends a package per card; only the current one, nvidia-driver,
-    # is what this installs (legacy cards are told to use older ones).
-    if ! nvidia-detect 2>/dev/null | grep -qx '[[:space:]]*nvidia-driver'; then
-        echo "Debian's NVIDIA driver doesn't support this graphics card." >&2
-        exit 4
+    if [ -z "$branch" ]; then
+        step "Checking this graphics card"
+        run $APT install nvidia-detect || { log "install: nvidia-detect did not install"; put_back_sources; exit 6; }
+        # It recommends a package per card; only the current one, nvidia-driver,
+        # is what this installs (legacy cards are told to use older ones).
+        if ! nvidia-detect 2>/dev/null | grep -qx '[[:space:]]*nvidia-driver'; then
+            echo "Debian's NVIDIA driver doesn't support this graphics card." >&2
+            put_back_sources
+            exit 4
+        fi
     fi
 
     step "Downloading NVIDIA's driver"
@@ -186,17 +310,39 @@ nvidia)
         headers="$headers linux-headers-$(uname -r)"
     fi
     # shellcheck disable=SC2086
-    run $APT install $headers dkms mokutil || { log "install: headers or dkms did not install"; exit 6; }
+    run $APT install $headers dkms mokutil || { log "install: headers or dkms did not install"; put_back_sources; exit 6; }
     # shellcheck disable=SC2086
-    run $APT install --download-only $PACKAGES || { log "install: download failed"; exit 6; }
+    run $APT install --download-only $packages || { log "install: download failed"; put_back_sources; exit 6; }
+    rm -rf "$keep_sources"
+
+    # One build at a time: Debian's and NVIDIA's each bring their own kernel
+    # module, and two would both claim the card. A change of series within
+    # NVIDIA's build is an upgrade or downgrade in place.
+    case $before in
+    "") ;;
+    nvidia*)
+        if [ -z "$branch" ]; then
+            step "Removing the driver installed now"
+            remove_nvidia
+        fi
+        ;;
+    *)
+        if [ -n "$branch" ]; then
+            step "Removing the driver installed now"
+            remove_nvidia
+            own_repo "$branch"
+        fi
+        ;;
+    esac
 
     step "Installing NVIDIA's driver"
     # shellcheck disable=SC2086
-    if ! run $APT install $PACKAGES; then
+    if ! run $APT install --allow-downgrades $packages; then
         log "install: apt failed, putting the open driver back"
         remove_nvidia
         exit 5
     fi
+    echo "$build" > "$STATE/build"
 
     # Wayland needs the kernel's mode setting from NVIDIA's module. Not its
     # console (fbdev=1): on Linux 7.2 this driver's console crashes the
@@ -323,7 +469,7 @@ open)
     step "Done"
     ;;
 *)
-    echo "usage: $0 nvidia|open" >&2
+    echo "usage: $0 nvidia | nvidia-own <series> | open" >&2
     exit 2
     ;;
 esac

@@ -1,0 +1,50 @@
+.pragma library
+
+// Every widget the core can place, by id: its Widget.qml under
+// qml/widgets/. The id is what the config saves, so an id never changes
+// once shipped. Phone screen and Phone wait for Phone link.
+
+// The order the tray lists the widgets not in use.
+var order = [
+    "clock", "weather", "calendar", "notifications", "nowplaying",
+    "graphics", "processor", "memory", "temperatures", "network", "disks", "battery",
+    "security", "notes", "topapps", "winmode"
+];
+
+// Readings of this PC (src/system/).
+var system = {
+    "processor": "processor/Widget.qml",
+    "memory": "memory/Widget.qml",
+    "graphics": "graphics/Widget.qml",
+    "temperatures": "temperatures/Widget.qml",
+    "network": "network/Widget.qml",
+    "disks": "disks/Widget.qml",
+    "battery": "battery/Widget.qml",
+    "topapps": "topapps/Widget.qml"
+};
+
+// Wild OS apps and services (src/apps/).
+var apps = {
+    "clock": "clock/Widget.qml",
+    "weather": "weather/Widget.qml",
+    "calendar": "calendar/Widget.qml",
+    "notifications": "notifications/Widget.qml",
+    "nowplaying": "nowplaying/Widget.qml",
+    "notes": "notes/Widget.qml",
+    "security": "security/Widget.qml",
+    "winmode": "winmode/Widget.qml"
+};
+
+function file(id) {
+    return system[id] || apps[id] || "";
+}
+
+function ids() {
+    var all = order.filter(function (id) { return file(id) !== ""; });
+    Object.keys(system).concat(Object.keys(apps)).forEach(function (id) {
+        if (all.indexOf(id) < 0) {
+            all.push(id);
+        }
+    });
+    return all;
+}

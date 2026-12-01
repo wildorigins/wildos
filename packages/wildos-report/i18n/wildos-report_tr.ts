@@ -749,14 +749,6 @@
             <source>Your choice how</source>
             <translation>Nasıl göndereceğinize siz karar verin</translation>
         </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>Sizin yerinize hiçbir şey gönderilmez</translation>
-        </message>
-        <message>
-            <source>There's no Wild OS server. You decide where it goes.</source>
-            <translation>Wild OS sunucusu yok. Nereye gideceğine siz karar verirsiniz.</translation>
-        </message>
     </context>
     <context>
         <name>main</name>
@@ -767,10 +759,6 @@
         <message>
             <source>Tell us what went wrong</source>
             <translation>Neyin ters gittiğini bize anlatın</translation>
-        </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>Sizin yerinize hiçbir şey gönderilmez</translation>
         </message>
     </context>
 </TS>

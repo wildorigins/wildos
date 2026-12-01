@@ -16,8 +16,7 @@
       The other videos in the same folder are listed beside the picture,
       and Videos remembers where you stopped in each one, so it picks up
       there next time. The media keys and the media controls in the taskbar
-      work with it. Positions and thumbnails stay on this PC: nothing is
-      streamed or looked up online.
+      work with it.
     </p>
   </description>
   <launchable type="desktop-id">org.wildos.videos.desktop</launchable>

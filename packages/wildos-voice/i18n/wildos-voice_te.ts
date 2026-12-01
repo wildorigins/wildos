@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>మీరు చేసే రికార్డింగ్‌లు ఇక్కడ కనిపిస్తాయి.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>ఈ PCలోనే ఉంటుంది</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>రికార్డింగ్‌లు మరియు ట్రాన్స్‌క్రిప్ట్‌లు</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>సిద్ధం అవుతోంది</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>రికార్డింగ్‌లు మరియు ట్రాన్స్‌క్రిప్ట్‌లు</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>రికార్డ్ చేయండి, మార్క్ చేయండి, ట్రాన్స్‌క్రైబ్ చేయండి</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>ఈ PCలోనే ఉంటుంది</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>ఈ PCలో తయారు చేసే ట్రాన్స్‌క్రిప్ట్‌లు</translation>
         </message>
     </context>
 </TS>

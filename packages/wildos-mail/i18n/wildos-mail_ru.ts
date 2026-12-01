@@ -1554,18 +1554,6 @@
             <translation>Добавить учётную запись</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>Заблокирован 1 трекер</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>Заблокировано трекеров: %1</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>На этой неделе, во всей почте</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Переместить вверх</translation>
         </message>
@@ -2396,10 +2384,6 @@
             <translation>Перенесите свою почту в Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Ваша почта остаётся у вашего поставщика и на этом компьютере. Изображения со слежением блокируются, а внутри сообщения ничего не запускается.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Добавить учётную запись</translation>
         </message>
@@ -2609,10 +2593,6 @@ Move an account up or down: Alt+Up, Alt+Down</source>
         <message>
             <source>Show all</source>
             <translation>Показать все</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Поиск выполняется на этом компьютере. Ничто никуда не отправляется.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3089,18 +3069,6 @@ Subject: %4</source>
             <translation>Новая группа</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Синхронизировано с вашими учётными записями</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Хранится на этом компьютере</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Хранится на этом компьютере, а не у нас</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Сортировка от Я до А</translation>
         </message>
@@ -3401,6 +3369,14 @@ Subject: %4</source>
         <message>
             <source>Copy the message's text</source>
             <translation>Копировать текст сообщения</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4685,10 +4661,6 @@ Subject: %4</source>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud и другие учётные записи IMAP</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Трекеры заблокированы</translation>
         </message>
     </context>
     <context>

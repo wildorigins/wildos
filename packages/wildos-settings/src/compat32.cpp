@@ -1,6 +1,7 @@
 #include "compat32.h"
 
 #include <QFile>
+#include <QFileInfo>
 #include <QDir>
 #include <QFileSystemWatcher>
 #include <QProcess>
@@ -112,6 +113,44 @@ bool Compat32::active() const
     }
     static const QList<QByteArray> off{"0", "n", "N", "no", "off", "false"};
     return !off.contains(setting);
+}
+
+bool Compat32::gameModeInstalled() const
+{
+    return QFile::exists(QStringLiteral("/usr/bin/gamemoded"));
+}
+
+// Off is the user unit masked: GameMode is D-Bus activated through it, so a
+// game asking for it (gamemoderun, or the portal from Flatpak Steam) gets no
+// answer and simply runs without the boost.
+static QString gameModeMask()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation)
+        + QStringLiteral("/systemd/user/gamemoded.service");
+}
+
+bool Compat32::gameMode() const
+{
+    return gameModeInstalled() && QFileInfo(gameModeMask()).symLinkTarget() != QLatin1String("/dev/null");
+}
+
+void Compat32::setGameMode(bool on)
+{
+    if (on == gameMode() || !gameModeInstalled()) {
+        return;
+    }
+    auto process = new QProcess(this);
+    connect(process, &QProcess::finished, this, [this, process](int code) {
+        process->deleteLater();
+        if (code != 0) {
+            Q_EMIT failed(tr("The setting could not be changed."));
+        }
+        Q_EMIT changed();
+    });
+    // Unmasked, the next game's request starts it; masked, a running one stops.
+    process->start(QStringLiteral("systemctl"), on
+        ? QStringList{QStringLiteral("--user"), QStringLiteral("unmask"), QStringLiteral("gamemoded.service")}
+        : QStringList{QStringLiteral("--user"), QStringLiteral("mask"), QStringLiteral("--now"), QStringLiteral("gamemoded.service")});
 }
 
 bool Compat32::locked() const

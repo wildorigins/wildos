@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>Playlist baru</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>Folder Musik</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>Berkas Anda, tanpa streaming</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>Buka folder Musik di Berkas</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>Bersiap</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>Lagu Anda, di PC ini</translation>
+            <source>Plays the music on this PC</source>
+            <translation>Memutar musik di PC ini</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

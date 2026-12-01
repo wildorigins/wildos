@@ -542,12 +542,12 @@
             <translation>तयारी सुरू आहे</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>नोंदी, याद्या आणि कल्पना</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>या PC वर फाइल्स म्हणून ठेवलेल्या नोंदी</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>काहीही या PC बाहेर जात नाही</translation>
+            <source>Super+N for a quick note</source>
+            <translation>झटपट नोंदीसाठी Super+N</translation>
         </message>
     </context>
 </TS>

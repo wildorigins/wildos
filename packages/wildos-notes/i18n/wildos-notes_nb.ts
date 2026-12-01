@@ -542,12 +542,12 @@
             <translation>Gjør klar</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Notater, lister og ideer</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Notater lagret som filer på denne PC-en</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Ingenting forlater denne PC-en</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N for et hurtignotat</translation>
         </message>
     </context>
 </TS>

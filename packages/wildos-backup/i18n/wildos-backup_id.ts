@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Pengaturan</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Tidak ada yang keluar dari PC ini</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Cadangan disimpan ke drive Anda sendiri</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Bersiap</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Terenkripsi, di drive milik Anda sendiri</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Mencadangkan ke drive milik Anda sendiri</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Tidak ada yang keluar dari PC ini</translation>
+            <source>Encrypted</source>
+            <translation>Terenkripsi</translation>
         </message>
     </context>
 </TS>

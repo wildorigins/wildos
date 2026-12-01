@@ -1362,9 +1362,5 @@
             <source>Screen, pump and fans</source>
             <translation>螢幕、幫浦和風扇</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>任何內容都不會離開這部電腦</translation>
-        </message>
     </context>
 </TS>

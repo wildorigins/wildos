@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Buscar</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Encuentra aplicaciones, archivos y configuración</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Una carpeta o un archivo</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Suéltalo en la barra o elígelo aquí</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Historial del portapapeles</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Lo último que has copiado</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Captura</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Capturas de pantalla y grabación de pantalla</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Reproduciendo ahora</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Lo que suena, con controles</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Procesador</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Uso y temperatura</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Memoria</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Cuánta se está usando</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Tarjeta gráfica</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Velocidad de red</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Descarga y subida ahora mismo</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Disco</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Actividad y espacio libre</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Batería</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Carga y tiempo restante</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Otro reloj</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Una ciudad de otra zona horaria</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>El tiempo</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>Hoy donde estás</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Temperatura del líquido, bomba y ventiladores</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Agregar al centro</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Agregar a la derecha</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Agregar a la izquierda</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Inicio</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Proyectos</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Escritorio</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Documentos</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Descargas</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Imágenes</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Música</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Vídeos</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Elige una carpeta para la barra superior</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Elige un archivo para la barra superior</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Busca algo que agregar</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Nada con ese nombre puede ir en la barra.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Elegir una carpeta</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Cualquier carpeta de este equipo o de una unidad</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Elegir un archivo</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>Se abre en su aplicación habitual</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Atrás</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Carpeta %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Elige una ventana, o pulsa Esc para dejar el resto vacío.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Agrega algo aquí</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Agregar a la izquierda</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Agregar al centro</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Agregar a la derecha</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>Con batería</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Carga completa</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Conectado, sin cargar</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Cargando</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Batería</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Batería %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>%1 para completar la carga</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 restante</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Batería %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Configuración de energía</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Estado</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Tiempo hasta la carga completa</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Tiempo restante</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Unos %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Captura</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Captura (Win+Mayús+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Historial del portapapeles</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Historial del portapapeles (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Portapapeles</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Cifrado y bloqueado</translation>
+            <source>%1 time %2</source>
+            <translation>Hora de %1: %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Atrás</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Otro reloj</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Buscar una ciudad</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>No hay ninguna ciudad con ese nombre. Prueba con el país o una ciudad cercana.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Líquido a %1 grados</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Líquido a %1 grados, gráfica a %2 grados</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Bomba</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Ventiladores</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Tarjeta gráfica</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Líquido</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Temperatura del líquido en el último minuto</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Abrir Refrigeración</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Gráfica a %1 grados</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Procesador</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Uso del procesador en el último minuto</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatura</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Sin datos</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Mayor uso</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Comprobando</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Velocidad</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Disco</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 libres</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Disco, %1 libres, %2 de actividad</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Actividad del disco en el último minuto</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Lectura</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Escritura</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Espacio libre</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 de %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Mayor uso</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Comprobando</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Nombre de la carpeta</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Opciones de energía</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1 %</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 minuto</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 minutos</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 hora</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 horas</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 min</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 h</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 h %2 min</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Tarjeta gráfica</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Tarjeta gráfica, sin datos en este equipo</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Comprobando</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Sin datos</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Uso de la tarjeta gráfica en el último minuto</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatura</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Mayor uso</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Velocidad</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Sin datos en este equipo</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Ninguna app la está usando</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Más</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Carpeta</translation>
         </message>
     </context>
     <context>
@@ -1030,10 +1620,6 @@
             <translation>Nombre de usuario</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Contraseña o PIN</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Contraseña</translation>
         </message>
@@ -1105,13 +1691,17 @@
             <source>Power</source>
             <translation>Energía</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Iniciar sesión con</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Contraseña o PIN</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Contraseña</translation>
@@ -1147,6 +1737,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Teclado</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Iniciar sesión con</translation>
         </message>
     </context>
     <context>
@@ -1205,6 +1803,95 @@
         <message>
             <source>Next track</source>
             <translation>Pista siguiente</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Sin título</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Reproduciendo ahora</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Reproduciendo ahora: %1 de %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Reproduciendo ahora: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Anterior</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Pausa</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Reproducir</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Siguiente</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Memoria</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Memoria en uso en el último minuto</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>En uso</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Disponible</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Mayor uso</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Comprobando</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Velocidad de red, descarga %1, subida %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Velocidad de red</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Velocidad de descarga en el último minuto</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Descarga</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Subida</translation>
         </message>
     </context>
     <context>
@@ -1491,6 +2178,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>Carpeta %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 ya no está</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1505,10 +2203,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Abrir el Administrador de tareas</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Quitar de la barra superior</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Editar la barra superior</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Abrir el Administrador de tareas</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>Haz clic con el botón derecho para ver las opciones</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>Hace 60 segundos</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Ahora</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Buscar aplicaciones, archivos y configuración</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Buscar</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Buscar (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1588,6 +2335,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Prueba Todo para buscar en todas partes.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Atrás</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Volver a Inicio</translation>
         </message>
     </context>
     <context>
@@ -1772,10 +2527,6 @@
         <message>
             <source>Shut down</source>
             <translation>Apagar</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>La búsqueda se queda en este equipo. Nada de lo que escribes se envía por Internet.</translation>
         </message>
     </context>
     <context>
@@ -1977,6 +2728,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Sin datos en este equipo</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Comprobando</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>No hay aplicaciones abiertas</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2168,6 +2938,88 @@
         <message>
             <source>VPN settings</source>
             <translation>Configuración de VPN</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>Londres</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Parcialmente nublado</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>El tiempo en %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>El tiempo en %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>El tiempo en %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Previsión completa</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>El tiempo</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Esperando la previsión</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Ahora</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Hoy</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Máxima %1, mínima %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Humedad</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Mostrar en °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Mostrar en °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>¿El tiempo de qué lugar?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Buscar un lugar</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Buscando</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>No se ha encontrado ningún lugar. Revisa la ortografía o prueba con una localidad más grande cercana.</translation>
         </message>
     </context>
     <context>
@@ -3609,6 +4461,34 @@
             <source>Add to desktop</source>
             <translation>Añadir al escritorio</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Quitar de la barra superior</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Editar la barra superior</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Configuración de la barra superior</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Arrastra para mover. Arrastra fuera de la barra para quitar.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Descartar</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Guardar</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Abrir ubicación del archivo</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3643,6 +4523,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Toca el lector de huellas digitales</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>Ese PIN no ha funcionado</translation>
         </message>
     </context>
 </TS>

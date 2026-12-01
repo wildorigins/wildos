@@ -358,6 +358,18 @@ def jobs_for_scale(scale, dest):
     add("prompt", PROMPT_CANVAS, text_el("Enter your disk password to start", 14, 400, LABEL, -31))
     add("prompt-retry", PROMPT_CANVAS,
         text_el("That password did not work. Try again.", 14, 400, LABEL, -31))
+    # The other ways in that Protect this PC sets up (wildos.script picks one
+    # from the words systemd-cryptsetup asks with).
+    add("prompt-pin", PROMPT_CANVAS, text_el("Enter your PIN to start", 14, 400, LABEL, -31))
+    add("prompt-pin-retry", PROMPT_CANVAS,
+        text_el("That PIN did not work. Try again.", 14, 400, LABEL, -31))
+    add("prompt-key", PROMPT_CANVAS, text_el("Enter your security key's PIN", 14, 400, LABEL, -31))
+    add("prompt-key-retry", PROMPT_CANVAS,
+        text_el("That PIN did not work. Try again.", 14, 400, LABEL, -31))
+    add("prompt-touch", PROMPT_CANVAS, text_el("Touch your security key", 14, 400, LABEL, -31))
+    add("prompt-lockdown", PROMPT_CANVAS, text_el("Enter your lockdown password", 14, 400, LABEL, -31))
+    add("prompt-lockdown-retry", PROMPT_CANVAS,
+        text_el("That password did not work. Try again.", 14, 400, LABEL, -31))
     add("field", FIELD_CANVAS,
         '<rect x="-159.5" y="4.5" width="319" height="45" rx="22.5" '
         'fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.18"/>'

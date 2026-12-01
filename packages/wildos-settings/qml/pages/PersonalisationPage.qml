@@ -237,18 +237,20 @@ PageScroll {
 
                 UI.SettingRow {
                     title: qsTr("Taskbar position")
-                    description: qsTr("Along the bottom of the screen like Windows, or along the top")
+                    description: qsTr("Along the bottom of the screen like Windows, along the top, or upright on the left or right")
 
                     UI.ComboBox {
                         anchors.verticalCenter: parent.verticalCenter
                         Accessible.name: qsTr("Taskbar position")
                         model: [
-                            { value: false, text: qsTr("Bottom") },
-                            { value: true, text: qsTr("Top") }
+                            { value: "bottom", text: qsTr("Bottom") },
+                            { value: "top", text: qsTr("Top") },
+                            { value: "left", text: qsTr("Left", "taskbar on the left edge of the screen") },
+                            { value: "right", text: qsTr("Right", "taskbar on the right edge of the screen") }
                         ]
-                        readonly property var choice: System.taskbarTop
+                        readonly property string choice: System.taskbarPosition
                         currentIndex: model ? model.findIndex(o => o.value === choice) : -1
-                        onActivated: index => System.setTaskbarTop(model[index].value)
+                        onActivated: index => System.taskbarPosition = model[index].value
                     }
                 }
 
@@ -284,12 +286,17 @@ PageScroll {
             width: parent.width
 
             Repeater {
-                model: ["themes", "background", "lockscreen", "taskbar", "fonts"]
+                model: ["themes", "background", "colours", "lockscreen", "taskbar", "topbar", "edgewidgets", "fonts"].filter(id => Pages.exists(id))
 
                 UI.SettingRow {
                     required property string modelData
                     readonly property var info: Pages.page(modelData)
-                    iconName: info.icon
+                    // Settings' own icons as well as WildOS.UI's (the top
+                    // bar's is one of Settings').
+                    leading: PathIcon {
+                        name: info.icon
+                        size: 20
+                    }
                     title: info.title
                     description: info.description || ""
                     chevron: true

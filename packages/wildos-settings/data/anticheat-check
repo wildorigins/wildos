@@ -1,0 +1,262 @@
+#!/usr/bin/python3
+"""What Settings > Gaming > Anti-cheat shows: the five things Easy Anti-Cheat
+for Linux, version 2, looks at before a game may start, read as the person
+signed in (no root needed), printed as one JSON object.
+
+  secure_boot  on | off | setup (no keys yet) | legacy (started without UEFI)
+  tpm          on | off (there, but switched off or 1.2 only) | missing
+  iommu        on | off | kept_off (Wild OS or the start-up line turns it
+               off) | missing
+  lockdown     on | off
+  cpu          intel | amd | other
+  signing      the key dkms signs drivers built on this PC with:
+               {cert, serial, state: enrolled | pending | not_enrolled |
+               none, wildos: it is the key Anti-cheat made}
+  built        drivers dkms built on this PC for the running kernel:
+               [{name, nvidia, covered, loaded}], covered meaning signed
+               with that key
+  unsigned     other loaded drivers nobody the PC trusts has signed, which
+               Wild OS can't sign: [{name, kind, package}]
+  bitlocker    a drive on this PC is encrypted with BitLocker
+  boot_id      this start-up, so Settings can tell a restart happened
+
+Where the firmware hides a fact (a switched-off TPM or IOMMU usually leaves
+no trace at all), the processor's age decides between "switched off" and
+"not in this PC": anything with clflushopt (Intel from 2015, every AMD Ryzen)
+has a firmware TPM and an IOMMU to switch on.
+"""
+import glob
+import json
+import os
+import re
+import subprocess
+
+EFI_GLOBAL = "8be4df61-93ca-11d2-aa0d-00e098032b8c"
+# Written by settings-anticheat: dkms signs with this key once it exists.
+WILDOS_CERT = "/var/lib/wildos/driver-signing/cert.der"
+WILDOS_DKMS_CONF = "/etc/dkms/framework.conf.d/50-wildos-driver-signing.conf"
+DKMS_CERT = "/var/lib/dkms/mok.pub"
+NVIDIA_MODULES = ("nvidia", "nvidia_drm", "nvidia_modeset", "nvidia_uvm", "nvidia_peermem")
+
+
+def read(path, mode="r"):
+    try:
+        with open(path, mode) as f:
+            return f.read()
+    except OSError:
+        return b"" if "b" in mode else ""
+
+
+def efi_flag(name):
+    # Four bytes of attributes, then the value.
+    data = read(f"/sys/firmware/efi/efivars/{name}-{EFI_GLOBAL}", "rb")
+    return len(data) >= 5 and data[4] == 1
+
+
+def run(*args):
+    try:
+        return subprocess.run(args, capture_output=True, text=True, timeout=20).stdout
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def cpu():
+    info = read("/proc/cpuinfo")
+    vendor = re.search(r"^vendor_id\s*:\s*(\S+)", info, re.M)
+    flags = re.search(r"^flags\s*:\s*(.*)$", info, re.M)
+    vendor = vendor.group(1) if vendor else ""
+    return ("intel" if vendor == "GenuineIntel" else "amd" if vendor == "AuthenticAMD" else "other",
+            set(flags.group(1).split()) if flags else set())
+
+
+def acpi_table(name):
+    # The tables themselves are root's; their names are not.
+    return os.path.exists(f"/sys/firmware/acpi/tables/{name}")
+
+
+def secure_boot():
+    if not os.path.isdir("/sys/firmware/efi"):
+        return "legacy"
+    if efi_flag("SecureBoot"):
+        return "on"
+    return "setup" if efi_flag("SetupMode") else "off"
+
+
+def tpm(flags):
+    for dev in sorted(glob.glob("/sys/class/tpm/tpm*")):
+        if read(dev + "/tpm_version_major").strip() == "2":
+            return "on"
+    if glob.glob("/sys/class/tpm/tpm*") or acpi_table("TPM2"):
+        return "off"
+    return "off" if "clflushopt" in flags else "missing"
+
+
+def iommu(flags):
+    if os.listdir("/sys/class/iommu") if os.path.isdir("/sys/class/iommu") else []:
+        return "on"
+    if os.path.isdir("/sys/kernel/iommu_groups") and os.listdir("/sys/kernel/iommu_groups"):
+        return "on"
+    cmdline = read("/proc/cmdline").split()
+    if any(arg in cmdline for arg in ("intel_iommu=off", "amd_iommu=off", "iommu=off")):
+        return "kept_off"
+    if acpi_table("DMAR") or acpi_table("IVRS"):
+        return "off"
+    if "clflushopt" in flags or "vmx" in flags or "svm" in flags:
+        return "off"
+    return "missing"
+
+
+def lockdown():
+    text = read("/sys/kernel/security/lockdown")
+    if text:
+        return "off" if "[none]" in text else "on"
+    # securityfs closed to everyone but root: Debian's kernel locks itself
+    # down whenever Secure Boot is on, unless told otherwise at start-up.
+    cmdline = read("/proc/cmdline")
+    if re.search(r"\block(down=(integrity|confidentiality))\b", cmdline):
+        return "on"
+    return "on" if efi_flag("SecureBoot") else "off"
+
+
+def der_serial(cert):
+    """The serial number of a DER certificate, which is what modinfo shows
+    as sig_key for a module signed with it."""
+    def header(data, pos):
+        tag = data[pos]
+        length = data[pos + 1]
+        pos += 2
+        if length & 0x80:
+            count = length & 0x7f
+            length = int.from_bytes(data[pos:pos + count], "big")
+            pos += count
+        return tag, pos, length
+
+    try:
+        _, pos, _ = header(cert, 0)          # Certificate
+        _, pos, _ = header(cert, pos)        # tbsCertificate
+        tag, inner, length = header(cert, pos)
+        if tag == 0xa0:                      # [0] version
+            pos = inner + length
+            tag, inner, length = header(cert, pos)
+        if tag != 0x02:
+            return ""
+        serial = cert[inner:inner + length].lstrip(b"\0") or b"\0"
+        return ":".join(f"{b:02X}" for b in serial)
+    except IndexError:
+        return ""
+
+
+def normal_key(text):
+    """Hex digits only, upper case, no leading zeros: modinfo and the
+    certificate write the same serial differently."""
+    return re.sub(r"[^0-9A-Fa-f]", "", text).upper().lstrip("0")
+
+
+def signing():
+    cert = WILDOS_CERT if os.path.exists(WILDOS_DKMS_CONF) and os.path.exists(WILDOS_CERT) else DKMS_CERT
+    if not os.path.exists(cert):
+        return {"cert": "", "serial": "", "state": "none", "wildos": False}
+    out = run("mokutil", "--test-key", cert)
+    state = ("enrolled" if "already enrolled" in out
+             else "pending" if "enrollment request" in out
+             else "not_enrolled")
+    return {"cert": cert, "serial": normal_key(der_serial(read(cert, "rb"))), "state": state,
+            "wildos": cert == WILDOS_CERT}
+
+
+def modinfo(path):
+    signer = run("modinfo", "-F", "signer", path).strip()
+    # A long key comes over several lines.
+    key = normal_key(run("modinfo", "-F", "sig_key", path))
+    return signer, key
+
+
+def package_of(name):
+    """The package that put a module on this PC, from dpkg's own lists:
+    the module folders are closed to everyone but root."""
+    names = {name, name.replace("_", "-")}
+    for listing in glob.glob("/var/lib/dpkg/info/*.list"):
+        text = read(listing)
+        if any(f"/{n}.ko" in text for n in names):
+            return os.path.basename(listing)[:-5].split(":", 1)[0]
+    return ""
+
+
+def built_here():
+    """Every module dkms built for the running kernel, by name. Read from
+    dkms's own tree: Wild OS keeps /usr/lib/modules to root, but dkms's
+    copies of what it built, the same signed files, are readable."""
+    kernel = os.uname().release
+    found = {}
+    # kernel-<release>-<arch> points at <version>/<release>/<arch> for the
+    # version installed for that kernel.
+    for link in glob.glob(f"/var/lib/dkms/*/kernel-{kernel}-*"):
+        for path in glob.glob(os.path.realpath(link) + "/module/*.ko*"):
+            name = os.path.basename(path).split(".ko")[0].replace("-", "_")
+            found[name] = path
+    return found
+
+
+def kind_of(name):
+    if name.startswith("v4l2loopback"):
+        return "camera"
+    if name.startswith("vbox") or name in ("vmmon", "vmnet"):
+        return "vm"
+    if re.match(r"^(rtl8|rtw|88|8812|8814|8821|8822|8852|mt7|wl$)", name):
+        return "wifi"
+    return "other"
+
+
+def main():
+    vendor, flags = cpu()
+    sign = signing()
+    kernel = os.uname().release
+    loaded = {}
+    for line in read("/proc/modules").splitlines():
+        name = line.split(" ", 1)[0]
+        loaded[name] = read(f"/sys/module/{name}/taint").strip()
+
+    here = built_here()
+    built = []
+    for name, path in sorted(here.items()):
+        signer, key = modinfo(path)
+        nvidia = name.startswith("nvidia")
+        built.append({"name": name, "nvidia": nvidia,
+                      "covered": bool(signer) and bool(sign["serial"]) and key == sign["serial"],
+                      "loaded": name in loaded or (nvidia and "nvidia" in loaded)})
+    # NVIDIA's driver from NVIDIA's own repository or Debian's: either way
+    # built here, so with no module file it is not installed (or not built
+    # for this kernel, which the Graphics driver page deals with).
+    nvidia_files = [b for b in built if b["nvidia"]]
+
+    unsigned = []
+    for name, taint in sorted(loaded.items()):
+        # E: loaded without a signature the kernel trusts. Debian's own
+        # modules never carry it.
+        if "E" not in taint:
+            continue
+        # Built here by dkms: the key Wild OS sets up signs these too, so
+        # they are part of that fix, not this list.
+        if name in here or name in NVIDIA_MODULES or name.startswith("nvidia"):
+            continue
+        unsigned.append({"name": name, "kind": kind_of(name), "package": package_of(name)})
+
+    lsblk = run("lsblk", "-n", "-o", "FSTYPE")
+    print(json.dumps({
+        "secure_boot": secure_boot(),
+        "tpm": tpm(flags),
+        "iommu": iommu(flags),
+        "lockdown": lockdown(),
+        "cpu": vendor,
+        "kernel": kernel,
+        "signing": sign,
+        "nvidia": bool(nvidia_files),
+        "built": built,
+        "unsigned": unsigned,
+        "bitlocker": any(line.strip().lower() == "bitlocker" for line in lsblk.splitlines()),
+        "boot_id": read("/proc/sys/kernel/random/boot_id").strip(),
+    }))
+
+
+if __name__ == "__main__":
+    main()

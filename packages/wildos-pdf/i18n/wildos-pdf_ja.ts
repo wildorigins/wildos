@@ -390,7 +390,7 @@
             <translation>閉じる</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
+            <source>Your signatures</source>
             <translation>自分の署名</translation>
         </message>
         <message>
@@ -527,8 +527,8 @@
             <translation>読む、入力する、署名する</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>データが PC の外に出ることはありません</translation>
+            <source>The original stays as it is</source>
+            <translation>元のファイルは変更されません</translation>
         </message>
     </context>
 </TS>

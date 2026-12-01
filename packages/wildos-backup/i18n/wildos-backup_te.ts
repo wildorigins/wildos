@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>సెట్టింగ్‌లు</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>ఏదీ ఈ PC నుండి బయటకు వెళ్లదు</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>బ్యాకప్‌లు మీ సొంత డ్రైవ్‌కు వెళ్తాయి</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>సిద్ధం అవుతోంది</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>ఎన్‌క్రిప్ట్ చేయబడింది, మీ సొంత డ్రైవ్‌లో</translation>
+            <source>Backs up to your own drive</source>
+            <translation>మీ సొంత డ్రైవ్‌కు బ్యాకప్ చేస్తుంది</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>ఏదీ ఈ PC నుండి బయటకు వెళ్లదు</translation>
+            <source>Encrypted</source>
+            <translation>ఎన్‌క్రిప్ట్ చేయబడింది</translation>
         </message>
     </context>
 </TS>

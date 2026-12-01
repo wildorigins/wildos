@@ -20,8 +20,8 @@
             <translation>Απόκρυψη της λίστας</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Συνεχίζει από εκεί που σταματήσατε, μόνο σε αυτόν τον υπολογιστή</translation>
+            <source>Picks up where you left off</source>
+            <translation>Συνεχίζει από εκεί που σταματήσατε</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Προετοιμασία</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Τα βίντεό σας, σε αυτόν τον υπολογιστή</translation>
+            <source>Plays almost any video file</source>
+            <translation>Αναπαράγει σχεδόν κάθε αρχείο βίντεο</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Χωρίς ροή</translation>
+            <source>Picks up where you left off</source>
+            <translation>Συνεχίζει από εκεί που σταματήσατε</translation>
         </message>
     </context>
 </TS>

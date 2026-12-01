@@ -7,8 +7,9 @@ import org.kde.plasma.plasma5support as P5Support
 import WildOS.UI as UI
 
 // The Updates icon beside the shield on the taskbar and its flyout. The icon
-// is only there while an update downloads or installs, turning while that
-// work is under way; the flyout says what is happening and installs through
+// is always there, drawn as the Updates page draws its banner: the Orbit
+// ring while checking or installing, the closed ring and tick when up to
+// date; the flyout says what is happening and installs through
 // Settings, which asks for the password. Everything shown comes from
 // /usr/libexec/wildos/update-status, which asks PackageKit, so it always
 // agrees with Settings > Updates and the Store.
@@ -28,7 +29,7 @@ PlasmoidItem {
     readonly property int count: number(status.updates)
     readonly property int securityCount: number(status.security)
     readonly property bool busy: phase === "checking" || phase === "installing"
-    // Downloading or installing: the only time the icon is on the taskbar.
+    // Downloading or installing: the Orbit ring.
     readonly property bool installing: phase === "installing"
     // Queued, or waiting for apt's lock or the password: there, but still.
     readonly property bool working: installing && status.waiting !== "yes"
@@ -36,6 +37,48 @@ PlasmoidItem {
     readonly property bool restartNeeded: status.restart === "yes"
     readonly property bool ready: phase === "available"
     readonly property bool failed: phase === "error"
+    // Where the install has got, for the Orbit ring (UI.UpdateOrbit). Once
+    // dpkg is at work the download is over for good, so the stage only
+    // moves forward; a read that cannot say keeps the last one.
+    property string stage: "download"
+    readonly property real stageProgress: {
+        const p = number(status.progress === undefined ? "-1" : status.progress);
+        return status.stage === stage && p >= 0 ? p / 100 : -1;
+    }
+    onPhaseChanged: {
+        if (phase === "installing") {
+            if (lastPhase !== "installing") {
+                stage = "download";
+            }
+            finishing = false;
+        } else if (lastPhase === "installing" && phase !== "error" && phase !== "loading") {
+            // Finished: the ring closes into a tick, which stays.
+            finishing = true;
+            finishTimer.restart();
+        }
+        lastPhase = phase;
+    }
+    Connections {
+        target: updates
+        function onStatusChanged() {
+            if (updates.status.stage === "install") {
+                updates.stage = "install";
+            }
+        }
+    }
+    property string lastPhase: ""
+    property bool finishing: false
+    // An update or check ran while the shell was up, so the tick draws when
+    // it ends instead of already being there.
+    property bool ranHere: false
+    onBusyChanged: if (busy) ranHere = true
+    Timer {
+        id: finishTimer
+        // The tick's 0.8 s and a moment to see it.
+        interval: 1800
+        onTriggered: updates.finishing = false
+    }
+
     // A restart only stands out once nothing else is going on.
     readonly property bool restartShown: restartNeeded && (phase === "current" || phase === "unchecked")
     readonly property bool canCheck: loaded && phase !== "na" && !busy
@@ -288,9 +331,10 @@ PlasmoidItem {
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     Plasmoid.icon: "system-software-update"
     Plasmoid.title: qsTr("Updates")
-    // On the taskbar while an update is under way, waiting to install or
-    // has failed: the last two need the person.
-    Plasmoid.status: installing || ready || failed ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.PassiveStatus
+    // Always on the taskbar, so a check for updates is one click away.
+    // Active while there is something to see: an update under way, waiting
+    // to install or failed. The panel still shows a Passive applet.
+    Plasmoid.status: installing || finishing || ready || failed ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.PassiveStatus
     toolTipMainText: summary
     toolTipSubText: loaded && phase !== "na" ? checkedText : ""
 

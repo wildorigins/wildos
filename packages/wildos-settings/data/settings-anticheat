@@ -1,0 +1,158 @@
+#!/bin/sh
+# Settings > Gaming > Anti-cheat: signs the drivers built on this PC (NVIDIA's
+# above all) with a key made for this PC, and asks the firmware to trust that
+# key. Runs as root through pkexec (org.wildos.settings.anticheat).
+#
+#   sign    make the key if there is none, tell dkms to sign with it, and
+#           build every dkms driver again for the installed kernels so each
+#           carries the new signature. Exit 3 when a driver did not build.
+#   enrol   queue the key for the firmware's MOK Manager (the blue screen at
+#           the next start-up). The one-time code is read from stdin, so it
+#           never shows in the process list. A request for this key that is
+#           already waiting is replaced, so a new code always wins.
+#
+# Settings reads "step key|nvidia|driver|startup|enrol|done" lines while it
+# works and says each in the person's language. dkms and mokutil's output
+# goes to /var/log/wildos/anticheat.log.
+#
+# Why not dkms's own key in /var/lib/dkms: it is made by whichever dkms run
+# first needs one, beside dkms's build trees, and is named "DKMS module
+# signing key" on the blue screen and in the firmware's key list. This one is
+# made here, on purpose, readable by root alone, and says whose it is where
+# the person approves it.
+
+set -eu
+umask 077
+export LC_ALL=C.UTF-8
+
+DIR=/var/lib/wildos/driver-signing
+KEY=$DIR/key.priv
+CERT=$DIR/cert.der
+CONF=/etc/dkms/framework.conf.d/50-wildos-driver-signing.conf
+LOG=/var/log/wildos/anticheat.log
+
+# Closing Settings must not stop a rebuild halfway: a driver unbuilt and not
+# yet built again is a black screen at the next start-up.
+trap '' HUP PIPE
+
+step() { echo "step $*" 2>/dev/null || true; }
+log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
+run() { "$@" >> "$LOG" 2>&1; }
+
+mkdir -p "$(dirname "$LOG")"
+
+make_key() {
+    mkdir -p "$DIR"
+    # Settings reads the certificate as the person signed in, to compare
+    # it with the firmware's list; the folder can be passed through but not
+    # listed, and the key itself is root's alone.
+    chmod 711 "$DIR"
+    if [ -s "$KEY" ] && [ -s "$CERT" ]; then
+        return 0
+    fi
+    # The name shows on the blue screen and in the firmware's key list. It
+    # says whose key it is without naming the PC or the person.
+    run openssl req -new -x509 -nodes -days 36500 -sha256 \
+        -subj "/CN=Wild OS drivers built on this PC" \
+        -newkey rsa:2048 -keyout "$KEY.new" -outform DER -out "$CERT.new"
+    chmod 600 "$KEY.new"
+    chmod 644 "$CERT.new"
+    mv "$KEY.new" "$KEY"
+    mv "$CERT.new" "$CERT"
+    log "sign: new key, serial $(openssl x509 -inform DER -in "$CERT" -noout -serial 2>/dev/null)"
+}
+
+# Every module and version dkms holds, once each.
+dkms_modules() {
+    dkms status 2>/dev/null | sed -n 's|^\([^/,]*\)/\([^,]*\),.*|\1 \2|p' | sort -u
+}
+
+case "${1:-}" in
+sign)
+    if ! command -v dkms >/dev/null 2>&1; then
+        echo "Nothing on this PC is built by dkms." >&2
+        exit 4
+    fi
+    log "sign: start, kernel $(uname -r)"
+    step key
+    make_key
+    mkdir -p "$(dirname "$CONF")"
+    umask 022
+    printf '%s\n' '# Written by Wild OS Settings (Anti-cheat): drivers built here are signed' \
+        '# with this PC'"'"'s own key, which the firmware is asked to trust.' \
+        "mok_signing_key=$KEY" \
+        "mok_certificate=$CERT" > "$CONF"
+
+    failed=0
+    # Every kernel dkms built for, so the next one to start is signed too.
+    for kernel in $(ls /lib/modules); do
+        [ -d "/lib/modules/$kernel/build" ] || [ -d "/usr/src/linux-headers-$kernel" ] || continue
+        dkms_modules | while read -r module version; do
+            if ! dkms status -m "$module" -v "$version" -k "$kernel" 2>/dev/null | grep -q installed; then
+                continue
+            fi
+            case $module in
+            nvidia*) step nvidia ;;
+            *) step driver ;;
+            esac
+            log "sign: $module $version for $kernel"
+            # dkms signs while it builds and keeps what it built, so the old
+            # build has to go before the new key is used.
+            run dkms unbuild -m "$module" -v "$version" -k "$kernel" || true
+            if ! run dkms install -m "$module" -v "$version" -k "$kernel" --force; then
+                log "sign: $module $version did not build for $kernel"
+                echo "$module" >> "$DIR/failed"
+            fi
+        done
+    done
+    if [ -s "$DIR/failed" ]; then
+        rm -f "$DIR/failed"
+        failed=1
+    fi
+
+    # NVIDIA's driver goes into the start-up image (it draws the start-up
+    # screen with it), so the image is made again with the signed copy.
+    if ls /lib/modules/*/updates/dkms/nvidia* >/dev/null 2>&1; then
+        step startup
+        if command -v dracut >/dev/null 2>&1; then
+            run dracut --force --regenerate-all || log "sign: the start-up files did not rebuild"
+        else
+            run update-initramfs -u -k all || log "sign: the start-up files did not rebuild"
+        fi
+    fi
+    log "sign: done, failed=$failed"
+    step done
+    [ "$failed" = 0 ] || exit 3
+    ;;
+enrol)
+    if [ ! -s "$CERT" ]; then
+        echo "There is no key to approve yet." >&2
+        exit 4
+    fi
+    IFS= read -r code || true
+    case $code in
+    "" | *[!0-9]*)
+        echo "The code has to be digits." >&2
+        exit 2
+        ;;
+    esac
+    step enrol
+    # A request already waiting for this key keeps its old code unless it
+    # is withdrawn first. mokutil can only withdraw the whole request, so a
+    # key some other program queued would go with it; that is rare enough
+    # (and that program can ask again) to accept.
+    if mokutil --test-key "$CERT" 2>/dev/null | grep -q "enrollment request"; then
+        run mokutil --revoke-import || true
+    fi
+    if ! printf '%s\n%s\n' "$code" "$code" | mokutil --import "$CERT" >> "$LOG" 2>&1; then
+        log "enrol: mokutil --import failed"
+        exit 5
+    fi
+    log "enrol: queued for the next start-up"
+    step done
+    ;;
+*)
+    echo "usage: $0 sign | enrol" >&2
+    exit 2
+    ;;
+esac

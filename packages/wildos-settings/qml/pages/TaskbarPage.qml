@@ -1,5 +1,8 @@
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Layouts
+import QtQuick.Templates as T
+import QtQuick.Window
 import WildOS.Settings
 import WildOS.UI as UI
 import org.kde.plasma.workspace.dbus as DBus
@@ -25,11 +28,15 @@ PageScroll {
         System.readTaskbarWidgets();
         System.readAddedTaskbarWidgets();
         readTrayIcons();
+        readStartIcon();
     }
 
+    readonly property bool upright: System.taskbarPosition === "left" || System.taskbarPosition === "right"
     readonly property var choices: [
-        { mode: 0, title: qsTr("Always show the taskbar"), description: System.taskbarTop ? qsTr("Windows stop below it") : qsTr("Windows stop above it") },
-        { mode: 1, title: qsTr("Hide the taskbar automatically"), description: System.taskbarTop ? qsTr("Move the pointer to the top of the screen to show it") : qsTr("Move the pointer to the bottom of the screen to show it") },
+        { mode: 0, title: qsTr("Always show the taskbar"), description: upright ? qsTr("Windows stop beside it") : System.taskbarTop ? qsTr("Windows stop below it") : qsTr("Windows stop above it") },
+        { mode: 1, title: qsTr("Hide the taskbar automatically"), description: System.taskbarPosition === "left" ? qsTr("Move the pointer to the left edge of the screen to show it")
+            : System.taskbarPosition === "right" ? qsTr("Move the pointer to the right edge of the screen to show it")
+            : System.taskbarTop ? qsTr("Move the pointer to the top of the screen to show it") : qsTr("Move the pointer to the bottom of the screen to show it") },
         { mode: 2, title: qsTr("Hide it when a window covers it"), description: qsTr("It stays visible until a window needs the space") }
     ]
 
@@ -158,12 +165,147 @@ PageScroll {
             () => readTrayIcons());
     }
 
+    // The Start button shows the app grid unless the W logo is chosen. Its
+    // icon lives in the Start widget's own settings; the button picks the
+    // light or dark drawing itself.
+    property string startIcon: "wildos-start"
+    readonly property var startIcons: [
+        { icon: "wildos-start", title: qsTr("App grid") },
+        { icon: "wildos-start-logo", title: qsTr("Wild OS logo") }
+    ]
+    readonly property string startScript:
+        "var s = []; panels().forEach(function (p) { s = s.concat(p.widgets('org.wildos.start')); });"
+
+    function readStartIcon() {
+        plasmaScript(startScript + "if (s.length) { s[0].currentConfigGroup = ['General']; print(String(s[0].readConfig('icon', 'wildos-start'))); }",
+            answer => {
+                if (answer.length > 0) {
+                    startIcon = answer;
+                }
+            });
+    }
+
+    function setStartIcon(icon) {
+        startIcon = icon;
+        plasmaScript(startScript + "s.forEach(function (w) { w.currentConfigGroup = ['General'];"
+            + " w.writeConfig('icon', " + JSON.stringify(icon) + "); w.reloadConfig(); });");
+    }
+
     // Apps come and go while the page is open.
     Timer {
         interval: 5000
         running: page.visible
         repeat: true
         onTriggered: page.readTrayIcons()
+    }
+
+    // Where the taskbar sits and how thick it is. Picking applies straight
+    // away; the taskbar's right-click menu and dragging its edge change
+    // them too, and the page follows.
+    ColumnLayout {
+        Layout.fillWidth: true
+        spacing: 10
+
+        SectionTitle {
+            text: qsTr("Size and position")
+        }
+
+        UI.Card {
+            Layout.fillWidth: true
+
+            Column {
+                width: parent.width
+
+                // Top stays on offer only for a taskbar already there, so it
+                // can be seen and left.
+                UI.SettingRow {
+                    title: qsTr("Where it sits")
+                    description: qsTr("On the left or right it shows icons only and windows get the full height of the screen")
+
+                    Segmented {
+                        anchors.verticalCenter: parent.verticalCenter
+                        Accessible.role: Accessible.Grouping
+                        Accessible.name: qsTr("Where it sits")
+                        options: [{ value: "bottom", text: qsTr("Bottom") }]
+                            .concat(System.taskbarPosition === "top" ? [{ value: "top", text: qsTr("Top") }] : [])
+                            .concat([{ value: "left", text: qsTr("Left") }, { value: "right", text: qsTr("Right") }])
+                        value: System.taskbarPosition
+                        onPicked: value => System.taskbarPosition = value
+                    }
+                }
+
+                Item {
+                    width: parent.width
+                    height: sizeColumn.implicitHeight + 30
+
+                    ColumnLayout {
+                        id: sizeColumn
+                        x: 16
+                        y: 14
+                        width: parent.width - 32
+                        spacing: 12
+
+                        UI.Label {
+                            Layout.fillWidth: true
+                            text: page.upright ? qsTr("How wide the taskbar is. Icons, the tray and the clock scale with it.")
+                                : qsTr("How tall the taskbar is. Icons, the tray and the clock scale with it.")
+                            size: 12.5
+                            color: UI.Style.inkAlpha(0.68, 0.52)
+                            wrapMode: Text.Wrap
+                        }
+
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: 10
+                            Accessible.role: Accessible.Grouping
+                            Accessible.name: qsTr("Taskbar size")
+
+                            TaskbarSizeCard {
+                                size: 40
+                                title: qsTr("Small")
+                            }
+
+                            TaskbarSizeCard {
+                                size: 52
+                                title: qsTr("Standard")
+                            }
+
+                            TaskbarSizeCard {
+                                size: 64
+                                title: qsTr("Large")
+                            }
+                        }
+                    }
+                }
+
+                UI.SettingRow {
+                    title: page.upright ? qsTr("Resize by dragging its inner edge") : qsTr("Resize by dragging its top edge")
+                    description: page.upright ? qsTr("Drag the taskbar's edge left or right and it settles on the nearest size")
+                        : qsTr("Drag the taskbar's edge up or down and it settles on the nearest size")
+                    status: System.taskbarEdgeResize ? qsTr("On") : qsTr("Off")
+
+                    UI.Toggle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        checked: System.taskbarEdgeResize
+                        Accessible.name: page.upright ? qsTr("Resize by dragging its inner edge") : qsTr("Resize by dragging its top edge")
+                        onToggled: System.taskbarEdgeResize = checked
+                    }
+                }
+
+                UI.SettingRow {
+                    title: qsTr("Go smaller when it fills up")
+                    description: qsTr("If open apps run out of room, the taskbar drops a size until they fit again")
+                    status: System.taskbarShrinkWhenFull ? qsTr("On") : qsTr("Off")
+
+                    UI.Toggle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        checked: System.taskbarShrinkWhenFull
+                        Accessible.name: qsTr("Go smaller when it fills up")
+                        onToggled: System.taskbarShrinkWhenFull = checked
+                    }
+                }
+            }
+        }
     }
 
     ColumnLayout {
@@ -258,6 +400,41 @@ PageScroll {
                         checked: page.taskbarOption("EndTask")
                         Accessible.name: qsTr("End task")
                         onToggled: page.setTaskbarOption("EndTask", checked)
+                    }
+                }
+            }
+        }
+
+        SectionTitle {
+            text: qsTr("Start button")
+        }
+
+        UI.Card {
+            Layout.fillWidth: true
+
+            Column {
+                width: parent.width
+
+                Repeater {
+                    model: page.startIcons
+
+                    UI.SettingRow {
+                        id: startChoice
+                        required property var modelData
+                        readonly property bool selected: page.startIcon === modelData.icon
+                        title: modelData.title
+                        themeIcon: UI.Style.dark ? modelData.icon : modelData.icon + "-light"
+                        interactive: true
+                        Accessible.role: Accessible.RadioButton
+                        Accessible.checked: selected
+                        onClicked: page.setStartIcon(modelData.icon)
+
+                        leading: UI.RadioButton {
+                            checked: startChoice.selected
+                            focusPolicy: Qt.NoFocus
+                            Accessible.ignored: true
+                            onClicked: page.setStartIcon(startChoice.modelData.icon)
+                        }
                     }
                 }
             }
@@ -393,6 +570,167 @@ PageScroll {
                             onToggled: page.setTrayIconOnBar(iconRow.iconKey, checked)
                         }
                     }
+                }
+            }
+        }
+    }
+
+    // One size: the desktop with a window and the taskbar drawn at that
+    // height, in proportion, with six app icons on it.
+    component TaskbarSizeCard: T.AbstractButton {
+        id: card
+
+        required property int size
+        required property string title
+        readonly property bool chosen: System.taskbarSize === size
+        // The preview is about a third of the real thing.
+        readonly property real barHeight: size * 0.3
+
+        Layout.fillWidth: true
+        Layout.preferredWidth: 1
+        implicitHeight: 8 + 78 + 10 + captionRow.implicitHeight + 10
+        hoverEnabled: true
+        focusPolicy: Qt.StrongFocus
+        Accessible.role: Accessible.RadioButton
+        Accessible.name: title
+        Accessible.description: qsTr("%1 px").arg(size)
+        Accessible.checked: chosen
+        onClicked: {
+            if (!chosen) {
+                System.taskbarSize = size;
+            }
+        }
+
+        background: Rectangle {
+            radius: 12
+            color: card.chosen ? Qt.rgba(UI.Style.accent.r, UI.Style.accent.g, UI.Style.accent.b, 0.09)
+                : card.hovered ? UI.Style.tone(0.06) : UI.Style.tone(0.03)
+            border.width: card.chosen ? 1.5 : 1
+            border.color: card.chosen ? UI.Style.accent : UI.Style.tone(0.09)
+
+            UI.FocusRing {
+                visible: card.visualFocus
+                targetRadius: 12
+            }
+        }
+
+        contentItem: Item {
+            Item {
+                id: preview
+                x: 8
+                y: 8
+                width: parent.width - 16
+                height: 78
+                visible: false
+                clip: true
+
+                Rectangle {
+                    anchors.fill: parent
+                    color: UI.Style.surfaceSunken
+                }
+
+                Image {
+                    anchors.fill: parent
+                    source: System.thumbnail(System.wallpaper)
+                    fillMode: Image.PreserveAspectCrop
+                    sourceSize.width: 480
+                    asynchronous: true
+                }
+
+                // A window standing on the taskbar, as a maximised one would:
+                // above it along the bottom, beside it on the left or right.
+                Rectangle {
+                    readonly property bool side: page.upright
+                    x: side && System.taskbarPosition === "left" ? bar.width + 10 : 18
+                    y: side ? 10 : 14
+                    width: side ? parent.width - bar.width - 28 : parent.width - 36
+                    height: side ? parent.height - 10 + 8 : parent.height - 14 - bar.height + 8
+                    radius: 6
+                    color: UI.Style.glassWindow
+                    border.width: 1
+                    border.color: UI.Style.windowEdge
+                }
+
+                Rectangle {
+                    id: bar
+                    readonly property bool side: page.upright
+                    readonly property int thickness: Math.round(card.barHeight)
+                    x: side && System.taskbarPosition === "right" ? parent.width - width : 0
+                    y: side ? 0 : parent.height - height
+                    width: side ? thickness : parent.width
+                    height: side ? parent.height : thickness
+                    color: UI.Style.taskbarDocked
+
+                    // The hairline on the side facing the desktop.
+                    Rectangle {
+                        x: bar.side && System.taskbarPosition === "left" ? parent.width - 1 : 0
+                        width: bar.side ? 1 : parent.width
+                        height: bar.side ? parent.height : 1
+                        color: UI.Style.dark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(46 / 255, 48 / 255, 52 / 255, 0.10)
+                    }
+
+                    Grid {
+                        readonly property int step: Math.max(2, Math.round(card.size * 0.06))
+                        // Centred across the bar; upright, the apps start at the top.
+                        x: Math.round((parent.width - width) / 2)
+                        y: bar.side ? step * 2 : Math.round((parent.height - height) / 2)
+                        columns: bar.side ? 1 : 6
+                        spacing: step
+
+                        Repeater {
+                            model: 6
+                            Rectangle {
+                                readonly property real side: Math.round(card.size * 0.16)
+                                width: side
+                                height: side
+                                radius: Math.max(2, side * 0.25)
+                                color: UI.Style.dark ? Qt.rgba(1, 1, 1, 0.75) : Qt.rgba(46 / 255, 48 / 255, 52 / 255, 0.55)
+                            }
+                        }
+                    }
+                }
+            }
+
+            Rectangle {
+                id: previewMask
+                anchors.fill: preview
+                radius: 8
+                visible: false
+                layer.enabled: true
+            }
+
+            MultiEffect {
+                anchors.fill: preview
+                source: preview
+                maskEnabled: true
+                maskSource: previewMask
+            }
+
+            RowLayout {
+                id: captionRow
+                x: 12
+                y: preview.y + preview.height + 10
+                width: parent.width - 24
+                spacing: 10
+
+                UI.RadioButton {
+                    checked: card.chosen
+                    focusPolicy: Qt.NoFocus
+                    Accessible.ignored: true
+                    onClicked: card.clicked()
+                }
+
+                UI.Label {
+                    Layout.fillWidth: true
+                    text: card.title
+                    size: 14
+                    elide: Text.ElideRight
+                }
+
+                UI.Label {
+                    text: qsTr("%1 px").arg(card.size)
+                    size: 12.5
+                    color: UI.Style.inkAlpha(0.68, 0.52)
                 }
             }
         }

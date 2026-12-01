@@ -829,8 +829,8 @@
             <translation>압축 파일을 열거나 새로 만드세요</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>ZIP, 7z, RAR, TAR, GZ 압축 파일을 여기서 열 수 있습니다. 어떤 것도 이 PC 밖으로 나가지 않습니다.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>ZIP, 7z, RAR, TAR, GZ 압축 파일을 여기서 열 수 있습니다.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR, GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>어떤 것도 이 PC 밖으로 나가지 않습니다</translation>
+            <source>Read only until you extract</source>
+            <translation>압축을 풀기 전까지는 읽기 전용</translation>
         </message>
     </context>
 </TS>

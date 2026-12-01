@@ -7,6 +7,10 @@
 #include <QTimer>
 #include <QVariantList>
 
+#include <memory>
+
+#include "nvml.h"
+
 namespace KSysGuard
 {
 class Sensor;
@@ -165,6 +169,9 @@ private:
     bool m_hasGpu = false;
     QString m_gpuName;
     QString m_gpuDriver;
+    // Only for a card on NVIDIA's driver (see nvml.h).
+    std::unique_ptr<Nvml> m_nvml;
+    Nvml::Reading m_nvmlReading;
     QString m_gpuCard;
     double m_gpu = 0;
     QList<double> m_gpuHistory;

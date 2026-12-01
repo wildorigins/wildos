@@ -1553,18 +1553,6 @@
             <translation>खाता जोड़ें</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 ट्रैकर अवरुद्ध</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 ट्रैकर अवरुद्ध</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>इस सप्ताह, सभी मेल में</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>ऊपर ले जाएँ</translation>
         </message>
@@ -2393,10 +2381,6 @@
             <translation>अपना मेल Wild OS में लाएँ</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>आपका मेल आपके प्रदाता के पास और इस PC पर रहता है। आपको ट्रैक करने वाले चित्र अवरुद्ध हैं, और संदेश के अंदर कुछ भी नहीं चलता।</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>खाता जोड़ें</translation>
         </message>
@@ -2606,10 +2590,6 @@ Move an account up or down: Alt+Up, Alt+Down</source>
         <message>
             <source>Show all</source>
             <translation>सभी दिखाएँ</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>इस PC पर खोजा गया। कुछ भी कहीं नहीं भेजा जाता।</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3086,18 +3066,6 @@ Subject: %4</source>
             <translation>नया समूह</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>आपके खातों के साथ सिंक किया गया</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>इस PC पर रखा गया</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>इस PC पर संग्रहीत, हमारे पास कभी नहीं</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Z से A क्रमबद्ध करें</translation>
         </message>
@@ -3398,6 +3366,14 @@ Subject: %4</source>
         <message>
             <source>Copy the message's text</source>
             <translation>संदेश का टेक्स्ट कॉपी करें</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4682,10 +4658,6 @@ Subject: %4</source>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud और अन्य IMAP खाते</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>ट्रैकर अवरुद्ध</translation>
         </message>
     </context>
     <context>

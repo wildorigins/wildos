@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Iestatījumi</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nekas neiziet no šī datora</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Dublējumi tiek saglabāti jūsu diskā</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Notiek sagatavošana</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Šifrēts, jūsu diskā</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Dublē jūsu diskā</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nekas neiziet no šī datora</translation>
+            <source>Encrypted</source>
+            <translation>Šifrēts</translation>
         </message>
     </context>
 </TS>

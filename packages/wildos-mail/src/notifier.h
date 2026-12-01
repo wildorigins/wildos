@@ -31,11 +31,16 @@ private Q_SLOTS:
     void onAction(uint id, const QString &action);
     void onReplied(uint id, const QString &text);
     void onClosed(uint id, uint reason);
+    void onToken(uint id, const QString &token);
 
 private:
     void quickReply(const QString &key, const QString &text);
+    QString keyFor(uint id) const;
+    static QHash<uint, QString> readKeys();
+    static void writeKeys(const QHash<uint, QString> &keys);
 
     QHash<uint, QString> m_keys;
+    QHash<uint, QString> m_tokens;
     bool m_enabled = true;
     bool m_background = true;
 };

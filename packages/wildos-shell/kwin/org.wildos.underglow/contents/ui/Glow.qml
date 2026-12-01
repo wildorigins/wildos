@@ -83,7 +83,7 @@ Window {
         }
 
         Behavior on opacity {
-            NumberAnimation { duration: 450; easing.type: Easing.OutCubic }
+            NumberAnimation { duration: 450; easing: UI.Style.easeOut }
         }
 
         Item {

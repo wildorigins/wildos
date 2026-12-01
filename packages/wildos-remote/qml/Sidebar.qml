@@ -4,8 +4,7 @@ import WildOS.Remote
 import WildOS.UI as UI
 
 // The side column (RemoteHosts.dc): every host, favourites, the groups,
-// then the tools, what Remote keeps where, and Settings at the foot, where
-// Windows apps keep it.
+// then the tools, and Settings at the foot, where Windows apps keep it.
 Item {
     id: side
 
@@ -45,7 +44,7 @@ Item {
 
     Flickable {
         anchors.fill: parent
-        anchors.bottomMargin: footCard.height + settingsRow.height + 34
+        anchors.bottomMargin: settingsRow.height + 24
         contentHeight: column.height + 24
         clip: true
         boundsBehavior: Flickable.StopAtBounds
@@ -146,54 +145,6 @@ Item {
                 count: HostKeys.known.length
                 current: side.page === "knownhosts"
                 onClicked: side.pageChosen("knownhosts")
-            }
-        }
-    }
-
-    // What lives where, said plainly (RemoteStart.dc's "Passwords kept
-    // safe" and RemoteHosts.dc's "No cloud sync" in one card).
-    Rectangle {
-        id: footCard
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.bottom: settingsRow.top
-        anchors.margins: 14
-        anchors.rightMargin: 15
-        anchors.bottomMargin: 10
-        height: footText.implicitHeight + 28
-        radius: 12
-        color: UI.Style.surfaceRest
-        border.width: 1
-        border.color: UI.Style.borderSubtle
-
-        UI.Glyph {
-            x: 14
-            y: 15
-            width: 18
-            height: 18
-            path: RemoteIcons.noSync
-            color: UI.Style.iconInk
-            strokeWidth: 1.8
-        }
-        Column {
-            id: footText
-            x: 42
-            y: 14
-            width: parent.width - 54
-            spacing: 3
-            UI.Label {
-                width: parent.width
-                text: qsTr("No cloud sync")
-                size: 13
-                font.weight: UI.Style.weightSemiBold
-            }
-            UI.Label {
-                width: parent.width
-                text: qsTr("Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.")
-                size: 12
-                color: UI.Style.inkMuted
-                wrapMode: Text.Wrap
-                lineHeight: 1.3
             }
         }
     }

@@ -1552,18 +1552,6 @@
             <translation>Fiók hozzáadása</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 követő letiltva</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 követő letiltva</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Ezen a héten, az összes levélben</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Feljebb</translation>
         </message>
@@ -2390,10 +2378,6 @@
             <translation>Hozza át a leveleit a Wild OS-be</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>A levelei a szolgáltatójánál és ezen a számítógépen maradnak. A követő képek le vannak tiltva, és az üzenetekben semmi nem fut.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Fiók hozzáadása</translation>
         </message>
@@ -2603,10 +2587,6 @@ Fiók mozgatása fel vagy le: Alt+Fel, Alt+Le</translation>
         <message>
             <source>Show all</source>
             <translation>Összes megjelenítése</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>A keresés ezen a számítógépen történt. Semmi nem lett elküldve sehova.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3083,18 +3063,6 @@ Tárgy: %4</translation>
             <translation>Új csoport</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>A fiókjaival szinkronizálva</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Ezen a számítógépen tárolva</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Ezen a számítógépen tárolva, soha nálunk</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Rendezés Z-től A-ig</translation>
         </message>
@@ -3395,6 +3363,14 @@ Tárgy: %4</translation>
         <message>
             <source>Copy the message's text</source>
             <translation>Az üzenet szövegének másolása</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4679,10 +4655,6 @@ Tárgy: %4</translation>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud és más IMAP-fiókok</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Követők letiltva</translation>
         </message>
     </context>
     <context>

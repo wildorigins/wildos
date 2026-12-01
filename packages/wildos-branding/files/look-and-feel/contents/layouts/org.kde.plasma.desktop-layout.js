@@ -75,6 +75,8 @@ var rightSpacer = bar.addWidget("org.kde.plasma.panelspacer");
 rightSpacer.currentConfigGroup = ["General"];
 rightSpacer.writeConfig("expanding", "true");
 
+// The linked phone, only there once a phone is paired (Settings > Phone).
+bar.addWidget("org.wildos.phone");
 // The camera and microphone lights, left of the shield. They take no room
 // until an app uses one or one is switched off.
 bar.addWidget("org.wildos.lights");

@@ -41,7 +41,7 @@ Rectangle {
     opacity: 0
     visible: opacity > 0
     Behavior on opacity {
-        NumberAnimation { duration: Style.motionNormal; easing.type: Easing.OutCubic }
+        NumberAnimation { duration: Style.motionNormal; easing: Style.easeOut }
     }
     // Rises into place from just below as it fades in, and sinks as it
     // fades out, so it reads as coming from the bottom edge.

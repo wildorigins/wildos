@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>ทำเครื่องหมาย แล้วบันทึกหรือแชร์</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>ภาพหน้าจอและการบันทึกหน้าจอ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>ไม่มีสิ่งใดออกจากพีซีเครื่องนี้</translation>
+            <source>Saves to Pictures</source>
+            <translation>บันทึกไปที่ รูปภาพ</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>ยกเลิก</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>ไฟล์สแกนอยู่ในพีซีเครื่องนี้</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

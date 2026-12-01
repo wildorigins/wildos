@@ -1177,14 +1177,6 @@ Keep everything you do.</source>
             <translation>பயன்பாடுகளைத் தேடவும், அல்லது முன்பு நீங்கள் பயன்படுத்திய Windows பயன்பாட்டை</translation>
         </message>
         <message>
-            <source>No account needed</source>
-            <translation>கணக்கு தேவையில்லை</translation>
-        </message>
-        <message>
-            <source>The Store never asks who you are. Flathub sees your IP address when you download, like any website.</source>
-            <translation>நீங்கள் யார் எனப் Store ஒருபோதும் கேட்காது. எந்த இணையதளத்தையும் போலவே, நீங்கள் பதிவிறக்கும்போது Flathub உங்கள் IP முகவரியைப் பார்க்கும்.</translation>
-        </message>
-        <message>
             <source>Uninstall %1?</source>
             <translation>%1 ஐ நிறுவல் நீக்கவா?</translation>
         </message>
@@ -1754,8 +1746,8 @@ Keep everything you do.</source>
     <context>
         <name>WildOSPage</name>
         <message>
-            <source>The apps we make. They come with Wild OS, cost nothing and need no account.</source>
-            <translation>நாங்கள் உருவாக்கும் பயன்பாடுகள். அவை Wild OS உடன் வருகின்றன, இலவசம், கணக்கு தேவையில்லை.</translation>
+            <source>The apps we make. They come with Wild OS.</source>
+            <translation>நாங்கள் உருவாக்கும் பயன்பாடுகள். அவை Wild OS உடன் வருகின்றன.</translation>
         </message>
         <message>
             <source>Reinstall all</source>

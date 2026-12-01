@@ -1552,18 +1552,6 @@
             <translation>添加账户</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>已阻止 1 个跟踪器</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>已阻止 %1 个跟踪器</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>本周，所有邮件</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>上移</translation>
         </message>
@@ -2390,10 +2378,6 @@
             <translation>将你的邮件带到 Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>你的邮件仍保存在你的提供商处和这台电脑上。会跟踪你的图片会被阻止，邮件内不会运行任何内容。</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>添加账户</translation>
         </message>
@@ -2603,10 +2587,6 @@ Move an account up or down: Alt+Up, Alt+Down</source>
         <message>
             <source>Show all</source>
             <translation>显示全部</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>在这台电脑上搜索。不会向任何地方发送内容。</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3083,18 +3063,6 @@ Subject: %4</source>
             <translation>新建组</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>与你的账户同步</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>保存在这台电脑上</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>存储在这台电脑上，绝不会存储在我们这里</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>按 Z 到 A 排序</translation>
         </message>
@@ -3395,6 +3363,14 @@ Subject: %4</source>
         <message>
             <source>Copy the message's text</source>
             <translation>复制邮件文本</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4679,10 +4655,6 @@ Subject: %4</source>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail、iCloud 和其他 IMAP 账户</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>已阻止的跟踪器</translation>
         </message>
     </context>
     <context>

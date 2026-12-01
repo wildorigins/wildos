@@ -137,10 +137,46 @@
         </message>
     </context>
     <context>
+        <name>AcBackLink</name>
+        <message>
+            <source>Back to Anti-cheat</source>
+            <translation>অ্যান্টি-চিটে ফিরে যান</translation>
+        </message>
+    </context>
+    <context>
+        <name>AcBlueScreen</name>
+        <message>
+            <source>A picture of the blue screen, with Enroll MOK chosen</source>
+            <translation>নীল স্টার্টআপ স্ক্রিনের ছবি, যেখানে Enroll MOK বেছে নেওয়া আছে</translation>
+        </message>
+    </context>
+    <context>
+        <name>AcFirmwarePicture</name>
+        <message>
+            <source>A picture of a firmware settings screen</source>
+            <translation>একটি ফার্মওয়্যার সেটিংস স্ক্রিনের ছবি</translation>
+        </message>
+    </context>
+    <context>
+        <name>AcRow</name>
+        <message>
+            <source>Fix</source>
+            <translation>ঠিক করুন</translation>
+        </message>
+        <message>
+            <source>Fix %1</source>
+            <translation>%1 ঠিক করুন</translation>
+        </message>
+    </context>
+    <context>
         <name>AccentPicker</name>
         <message>
             <source>Accent colour</source>
             <translation>অ্যাকসেন্ট রং</translation>
+        </message>
+        <message>
+            <source>Your own accent colour</source>
+            <translation>আপনার নিজের অ্যাকসেন্ট রং</translation>
         </message>
     </context>
     <context>
@@ -455,6 +491,14 @@
             <source>Not available while a typing method such as Vietnamese (Telex) is in your keyboards</source>
             <translation>ভিয়েতনামী (Telex)-এর মতো কোনো টাইপিং পদ্ধতি আপনার কীবোর্ডে থাকাকালীন উপলভ্য নয়</translation>
         </message>
+        <message>
+            <source>Keyboard shortcut for sticky keys</source>
+            <translation>স্টিকি কী-এর কীবোর্ড শর্টকাট</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn sticky keys on or off</source>
+            <translation>স্টিকি কী চালু বা বন্ধ করতে Shift পাঁচবার চাপুন</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -655,14 +699,6 @@
             <translation>কিছুই বদলানো হয়নি</translation>
         </message>
         <message>
-            <source>%1 of %2 switched on</source>
-            <translation>%2-এর মধ্যে %1টি চালু</translation>
-        </message>
-        <message>
-            <source>Extra protection for people who want it. None of it is needed for everyday use.</source>
-            <translation>যাঁরা চান তাঁদের জন্য বাড়তি সুরক্ষা। প্রতিদিনের ব্যবহারে এর কোনোটিই দরকার নেই।</translation>
-        </message>
-        <message>
             <source>Reset to defaults</source>
             <translation>ডিফল্টে ফিরিয়ে আনুন</translation>
         </message>
@@ -685,14 +721,6 @@
         <message>
             <source>Notifications show that something arrived, never what it says.</source>
             <translation>বিজ্ঞপ্তি দেখায় যে কিছু এসেছে, কিন্তু কী লেখা আছে কখনও দেখায় না।</translation>
-        </message>
-        <message>
-            <source>Fingerprint needs your password sometimes</source>
-            <translation>আঙুলের ছাপের সাথে মাঝে মাঝে পাসওয়ার্ড লাগে</translation>
-        </message>
-        <message>
-            <source>Always after a restart, and again after this long.</source>
-            <translation>রিস্টার্টের পর সবসময়, এবং এতটা সময় পর আবার।</translation>
         </message>
         <message>
             <source>How long the fingerprint works before the password is needed</source>
@@ -933,6 +961,890 @@
         <message>
             <source>Cancel</source>
             <translation>বাতিল</translation>
+        </message>
+        <message>
+            <source>Fingerprint and PIN need your password sometimes</source>
+            <translation>আঙুলের ছাপ ও PIN-এর মাঝে মাঝে পাসওয়ার্ড লাগে</translation>
+        </message>
+        <message>
+            <source>The fingerprint needs the password after a restart and again after this long. The sign-in screen also asks for the password instead of the PIN; the lock screen still takes it.</source>
+            <translation>রিস্টার্টের পরে এবং এই সময় পরে আবার আঙুলের ছাপের জন্য পাসওয়ার্ড লাগে। সাইন-ইন স্ক্রিনও PIN-এর বদলে পাসওয়ার্ড চায়; লক স্ক্রিন এখনও PIN নেয়।</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation type="unfinished">কিছু নয়</translation>
+        </message>
+        <message>
+            <source>Weak</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Fair</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strong</source>
+            <translation type="unfinished">জোরালো</translation>
+        </message>
+        <message>
+            <source>Very strong</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk isn't encrypted, so anyone who takes this PC can read everything on it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk opens by itself when the PC is switched on. Adding a PIN means it doesn't.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk is encrypted and opens with a password. While the PC is asleep, though, the key stays in memory, so only the lock screen stands in the way. A few minutes of set-up closes that gap.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot is off, so someone with this PC could change how it starts and catch your password the next time you type it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk opens with a password alone. A YubiKey or the TPM chip with a PIN limits guessing, so a short PIN is enough and a copied disk is no use.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A PC left asleep keeps its key in memory. Letting it go cold after a while means a lost PC soon needs your PIN again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a second YubiKey and keep it somewhere safe, in case you lose the first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC has everything Protect this PC can set up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How strong is this PC?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If someone else got hold of it while it was switched off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start guided set-up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Test going cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What each level means</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>AntiCheat</name>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>আপনার পাসওয়ার্ডের জন্য অপেক্ষা করছে</translation>
+        </message>
+        <message>
+            <source>Making a key for this PC</source>
+            <translation>এই পিসির জন্য একটি কী তৈরি হচ্ছে</translation>
+        </message>
+        <message>
+            <source>Signing the NVIDIA driver. This takes a few minutes.</source>
+            <translation>NVIDIA ড্রাইভারে স্বাক্ষর করা হচ্ছে। এতে কয়েক মিনিট লাগে।</translation>
+        </message>
+        <message>
+            <source>Signing the drivers built on this PC</source>
+            <translation>এই পিসিতে তৈরি ড্রাইভারগুলোতে স্বাক্ষর করা হচ্ছে</translation>
+        </message>
+        <message>
+            <source>Updating the start-up files</source>
+            <translation>স্টার্টআপ ফাইলগুলো আপডেট হচ্ছে</translation>
+        </message>
+        <message>
+            <source>Asking the firmware to trust the key</source>
+            <translation>ফার্মওয়্যারকে কীটি বিশ্বাস করতে বলা হচ্ছে</translation>
+        </message>
+        <message>
+            <source>Nothing was changed because the password was not given.</source>
+            <translation>পাসওয়ার্ড দেওয়া হয়নি বলে কিছুই বদলানো হয়নি।</translation>
+        </message>
+        <message>
+            <source>A driver did not build again with the new key. The ones that did are signed; try again, or see /var/log/wildos/anticheat.log.</source>
+            <translation>একটি ড্রাইভার নতুন কী দিয়ে আবার তৈরি হয়নি। যেগুলো হয়েছে সেগুলোতে স্বাক্ষর করা আছে। আবার চেষ্টা করুন, অথবা /var/log/wildos/anticheat.log দেখুন।</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>ফার্মওয়্যারকে কীটি বিশ্বাস করতে বলা যায়নি। রিস্টার্ট করার পর আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>The drivers could not be signed. See /var/log/wildos/anticheat.log.</source>
+            <translation>ড্রাইভারগুলোতে স্বাক্ষর করা যায়নি। /var/log/wildos/anticheat.log দেখুন।</translation>
+        </message>
+    </context>
+    <context>
+        <name>AntiCheatPage</name>
+        <message>
+            <source>Turn on for anti-cheat</source>
+            <translation>অ্যান্টি-চিটের জন্য চালু করুন</translation>
+        </message>
+        <message>
+            <source>Sign the graphics driver</source>
+            <translation>গ্রাফিক্স ড্রাইভারে স্বাক্ষর করুন</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC</source>
+            <translation>এই পিসিতে তৈরি ড্রাইভারগুলোতে স্বাক্ষর করুন</translation>
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation>সিকিউর বুট</translation>
+        </message>
+        <message>
+            <source>IOMMU</source>
+            <translation>IOMMU</translation>
+        </message>
+        <message>
+            <source>TPM 2.0</source>
+            <translation>TPM 2.0</translation>
+        </message>
+        <message>
+            <source>Unsigned drivers</source>
+            <translation>স্বাক্ষরবিহীন ড্রাইভার</translation>
+        </message>
+        <message>
+            <source>The drivers were not signed</source>
+            <translation>ড্রাইভারগুলোতে স্বাক্ষর হয়নি</translation>
+        </message>
+        <message>
+            <source>The key was not queued</source>
+            <translation>কীটি সারিতে যোগ হয়নি</translation>
+        </message>
+        <message>
+            <source>The PC did not restart</source>
+            <translation>পিসি রিস্টার্ট হয়নি</translation>
+        </message>
+        <message>
+            <source>Wild OS was installed in legacy BIOS mode, which has no Secure Boot. The PC itself supports it.</source>
+            <translation>Wild OS legacy BIOS মোডে ইনস্টল করা হয়েছিল, যাতে সিকিউর বুট নেই। পিসি নিজে এটি সমর্থন করে।</translation>
+        </message>
+        <message>
+            <source>Only lets trusted software start the PC.</source>
+            <translation>শুধু বিশ্বস্ত সফটওয়্যারকে পিসি চালু করতে দেয়।</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>পরীক্ষা করা হচ্ছে</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>চালু</translation>
+        </message>
+        <message>
+            <source>Not with this install</source>
+            <translation>এই ইনস্টলে নয়</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>বন্ধ</translation>
+        </message>
+        <message>
+            <source>No TPM 2.0 chip was found. A few desktop motherboards take one as an add-on module. Laptops do not.</source>
+            <translation>কোনো TPM 2.0 চিপ পাওয়া যায়নি। কিছু ডেস্কটপ মাদারবোর্ডে অ্যাড-অন মডিউল হিসেবে একটি লাগানো যায়। ল্যাপটপে যায় না।</translation>
+        </message>
+        <message>
+            <source>A security chip that proves how the PC started.</source>
+            <translation>একটি নিরাপত্তা চিপ, যা প্রমাণ করে পিসি কীভাবে চালু হয়েছে।</translation>
+        </message>
+        <message>
+            <source>Not in this PC</source>
+            <translation>এই পিসিতে নেই</translation>
+        </message>
+        <message>
+            <source>This processor was made before IOMMU existed. Only a newer processor has it.</source>
+            <translation>এই প্রসেসর IOMMU আসার আগে তৈরি। শুধু নতুন প্রসেসরে এটি থাকে।</translation>
+        </message>
+        <message>
+            <source>Wild OS keeps it off on this PC, because this model does not wake from sleep with it on.</source>
+            <translation>Wild OS এই পিসিতে এটি বন্ধ রাখে, কারণ এটি চালু থাকলে এই মডেল স্লিপ থেকে জাগে না।</translation>
+        </message>
+        <message>
+            <source>Stops devices reading memory they should not. Called VT-d on Intel and AMD-Vi on AMD.</source>
+            <translation>ডিভাইসগুলোকে এমন মেমরি পড়তে বাধা দেয় যা তাদের পড়া উচিত নয়। Intel-এ একে VT-d আর AMD-তে AMD-Vi বলে।</translation>
+        </message>
+        <message>
+            <source>Kernel lockdown</source>
+            <translation>কার্নেল লকডাউন</translation>
+        </message>
+        <message>
+            <source>Stops the running system being changed. It turns on by itself with Secure Boot.</source>
+            <translation>চলমান সিস্টেম বদলানো থেকে আটকায়। সিকিউর বুটের সাথে এটি নিজে থেকেই চালু হয়।</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, but the start-up settings turn lockdown off.</source>
+            <translation>সিকিউর বুট চালু, কিন্তু স্টার্টআপ সেটিংস লকডাউন বন্ধ করে দেয়।</translation>
+        </message>
+        <message>
+            <source>Turns on by itself once Secure Boot is on. Nothing to do here.</source>
+            <translation>সিকিউর বুট চালু হলেই নিজে থেকে চালু হয়। এখানে কিছু করার নেই।</translation>
+        </message>
+        <message>
+            <source>Turns on by itself once Secure Boot is on.</source>
+            <translation>সিকিউর বুট চালু হলেই নিজে থেকে চালু হয়।</translation>
+        </message>
+        <message>
+            <source>Follows Secure Boot</source>
+            <translation>সিকিউর বুট অনুসরণ করে</translation>
+        </message>
+        <message>
+            <source>Signed drivers</source>
+            <translation>স্বাক্ষরিত ড্রাইভার</translation>
+        </message>
+        <message>
+            <source>Every driver has to be signed by someone the PC trusts.</source>
+            <translation>প্রতিটি ড্রাইভারে এমন কারও স্বাক্ষর থাকতে হবে যাকে পিসি বিশ্বাস করে।</translation>
+        </message>
+        <message>
+            <source>Every driver on this PC is signed, including the NVIDIA driver.</source>
+            <translation>এই পিসির সব ড্রাইভার স্বাক্ষরিত, NVIDIA ড্রাইভারও।</translation>
+        </message>
+        <message>
+            <source>Every driver on this PC is signed.</source>
+            <translation>এই পিসির সব ড্রাইভার স্বাক্ষরিত।</translation>
+        </message>
+        <message>
+            <source>The NVIDIA driver on this PC is not signed yet. Do this one first.</source>
+            <translation>এই পিসির NVIDIA ড্রাইভার এখনও স্বাক্ষরিত নয়। আগে এটি করুন।</translation>
+        </message>
+        <message>
+            <source>Drivers built on this PC are not signed yet. Do this one first.</source>
+            <translation>এই পিসিতে তৈরি ড্রাইভারগুলো এখনও স্বাক্ষরিত নয়। আগে এটি করুন।</translation>
+        </message>
+        <message>
+            <source>Some drivers added to this PC are not signed.</source>
+            <translation>এই পিসিতে যোগ করা কিছু ড্রাইভার স্বাক্ষরিত নয়।</translation>
+        </message>
+        <message>
+            <source>After the restart, approve the key on the blue screen with your code: %1</source>
+            <translation>রিস্টার্টের পর, নীল স্টার্টআপ স্ক্রিনে আপনার কোড দিয়ে কীটি অনুমোদন করুন: %1</translation>
+        </message>
+        <message>
+            <source>After the restart, approve the key on the blue screen with the code you chose.</source>
+            <translation>রিস্টার্টের পর, নীল স্টার্টআপ স্ক্রিনে আপনার বেছে নেওয়া কোড দিয়ে কীটি অনুমোদন করুন।</translation>
+        </message>
+        <message>
+            <source>After restart</source>
+            <translation>রিস্টার্টের পর</translation>
+        </message>
+        <message>
+            <source>All signed</source>
+            <translation>সব স্বাক্ষরিত</translation>
+        </message>
+        <message>
+            <source>1 not signed</source>
+            <translation>1টি স্বাক্ষরিত নয়</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n not signed</source>
+            <translation>
+                <numerusform>%nটি স্বাক্ষরিত নয়</numerusform>
+                <numerusform>%nটি স্বাক্ষরিত নয়</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 thing to fix before these games will start</source>
+            <translation>এই গেমগুলো চালু হওয়ার আগে 1টি জিনিস ঠিক করতে হবে</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n things to fix before these games will start</source>
+            <translation>
+                <numerusform>এই গেমগুলো চালু হওয়ার আগে %nটি জিনিস ঠিক করতে হবে</numerusform>
+                <numerusform>এই গেমগুলো চালু হওয়ার আগে %nটি জিনিস ঠিক করতে হবে</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>One is the graphics driver. Two are switches in your PC's firmware.</source>
+            <translation>একটি হলো গ্রাফিক্স ড্রাইভার। দুটি আপনার পিসির ফার্মওয়্যারের সুইচ।</translation>
+        </message>
+        <message>
+            <source>One is a driver on this PC. Two are switches in your PC's firmware.</source>
+            <translation>একটি হলো এই পিসির একটি ড্রাইভার। দুটি আপনার পিসির ফার্মওয়্যারের সুইচ।</translation>
+        </message>
+        <message>
+            <source>One is the graphics driver. Three are switches in your PC's firmware.</source>
+            <translation>একটি হলো গ্রাফিক্স ড্রাইভার। তিনটি আপনার পিসির ফার্মওয়্যারের সুইচ।</translation>
+        </message>
+        <message>
+            <source>One is a driver on this PC. Three are switches in your PC's firmware.</source>
+            <translation>একটি হলো এই পিসির একটি ড্রাইভার। তিনটি আপনার পিসির ফার্মওয়্যারের সুইচ।</translation>
+        </message>
+        <message>
+            <source>One is the graphics driver. The other is a switch in your PC's firmware.</source>
+            <translation>একটি হলো গ্রাফিক্স ড্রাইভার। অন্যটি আপনার পিসির ফার্মওয়্যারের একটি সুইচ।</translation>
+        </message>
+        <message>
+            <source>One is a driver on this PC. The other is a switch in your PC's firmware.</source>
+            <translation>একটি হলো এই পিসির একটি ড্রাইভার। অন্যটি আপনার পিসির ফার্মওয়্যারের একটি সুইচ।</translation>
+        </message>
+        <message>
+            <source>The graphics driver needs signing.</source>
+            <translation>গ্রাফিক্স ড্রাইভারে স্বাক্ষর দরকার।</translation>
+        </message>
+        <message>
+            <source>A driver on this PC is not signed.</source>
+            <translation>এই পিসির একটি ড্রাইভার স্বাক্ষরিত নয়।</translation>
+        </message>
+        <message>
+            <source>Both are switches in your PC's firmware, and one visit sorts them.</source>
+            <translation>দুটিই আপনার পিসির ফার্মওয়্যারের সুইচ, আর একবার গেলেই দুটো ঠিক হয়ে যায়।</translation>
+        </message>
+        <message>
+            <source>All three are switches in your PC's firmware, and one visit sorts them.</source>
+            <translation>তিনটিই আপনার পিসির ফার্মওয়্যারের সুইচ, আর একবার গেলেই তিনটে ঠিক হয়ে যায়।</translation>
+        </message>
+        <message>
+            <source>It is a switch in your PC's firmware.</source>
+            <translation>এটি আপনার পিসির ফার্মওয়্যারের একটি সুইচ।</translation>
+        </message>
+        <message>
+            <source>Anti-cheat checks on this PC</source>
+            <translation>এই পিসিতে অ্যান্টি-চিট পরীক্ষা</translation>
+        </message>
+        <message>
+            <source>Unsigned driver: %1</source>
+            <translation>স্বাক্ষরবিহীন ড্রাইভার: %1</translation>
+        </message>
+        <message>
+            <source>Processor: %1</source>
+            <translation>প্রসেসর: %1</translation>
+        </message>
+        <message>
+            <source>Kernel: %1</source>
+            <translation>কার্নেল: %1</translation>
+        </message>
+        <message>
+            <source>The graphics driver is signed.</source>
+            <translation>গ্রাফিক্স ড্রাইভার স্বাক্ষরিত।</translation>
+        </message>
+        <message>
+            <source>The drivers built on this PC are signed.</source>
+            <translation>এই পিসিতে তৈরি ড্রাইভারগুলো স্বাক্ষরিত।</translation>
+        </message>
+        <message>
+            <source>Your key was approved and the NVIDIA driver now loads with Secure Boot.</source>
+            <translation>আপনার কী অনুমোদিত হয়েছে এবং NVIDIA ড্রাইভার এখন সিকিউর বুটের সাথে লোড হয়।</translation>
+        </message>
+        <message>
+            <source>Your key was approved, so they load with Secure Boot.</source>
+            <translation>আপনার কী অনুমোদিত হয়েছে, তাই সেগুলো সিকিউর বুটের সাথে লোড হয়।</translation>
+        </message>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>কীটি অনুমোদিত হয়নি।</translation>
+        </message>
+        <message>
+            <source>The blue screen was skipped or timed out, so nothing has changed.</source>
+            <translation>নীল স্টার্টআপ স্ক্রিনটি এড়িয়ে যাওয়া হয়েছে বা সময় শেষ হয়ে গেছে, তাই কিছুই বদলায়নি।</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>আবার চেষ্টা করুন</translation>
+        </message>
+        <message>
+            <source>Checking your PC</source>
+            <translation>আপনার পিসি পরীক্ষা করা হচ্ছে</translation>
+        </message>
+        <message>
+            <source>Your PC can run games with Easy Anti-Cheat</source>
+            <translation>আপনার পিসি Easy Anti-Cheat ব্যবহার করা গেম চালাতে পারে</translation>
+        </message>
+        <message>
+            <source>Restart to finish signing the graphics driver</source>
+            <translation>গ্রাফিক্স ড্রাইভারে স্বাক্ষর শেষ করতে রিস্টার্ট করুন</translation>
+        </message>
+        <message>
+            <source>Restart to finish signing the drivers built on this PC</source>
+            <translation>এই পিসিতে তৈরি ড্রাইভারগুলোতে স্বাক্ষর শেষ করতে রিস্টার্ট করুন</translation>
+        </message>
+        <message>
+            <source>This PC can't run games with Easy Anti-Cheat</source>
+            <translation>এই পিসি Easy Anti-Cheat ব্যবহার করা গেম চালাতে পারে না</translation>
+        </message>
+        <message>
+            <source>Wild OS would need installing again to run these games</source>
+            <translation>এই গেমগুলো চালাতে Wild OS আবার ইনস্টল করতে হবে</translation>
+        </message>
+        <message>
+            <source>Looking at how this PC starts up. This takes a few seconds.</source>
+            <translation>এই পিসি কীভাবে চালু হয় তা দেখা হচ্ছে। এতে কয়েক সেকেন্ড লাগে।</translation>
+        </message>
+        <message>
+            <source>All five checks pass. There is nothing else to do.</source>
+            <translation>পাঁচটি পরীক্ষাই পাস করেছে। আর কিছু করার নেই।</translation>
+        </message>
+        <message>
+            <source>A blue screen appears at start-up. Choose Enroll MOK and type your code. Then Wild OS starts as usual.</source>
+            <translation>স্টার্টআপের সময় একটি নীল স্ক্রিন আসে। Enroll MOK বেছে নিন এবং আপনার কোড টাইপ করুন। তারপর Wild OS স্বাভাবিকভাবে চালু হয়।</translation>
+        </message>
+        <message>
+            <source>It is missing hardware these games need. Nothing in settings can change that.</source>
+            <translation>এতে এমন হার্ডওয়্যার নেই যা এই গেমগুলোর দরকার। সেটিংসের কোনো কিছুই তা বদলাতে পারে না।</translation>
+        </message>
+        <message>
+            <source>Your PC is up to it. Wild OS was installed the older way, called legacy BIOS, and that way has no Secure Boot.</source>
+            <translation>আপনার পিসি এর জন্য উপযুক্ত। Wild OS পুরোনো পদ্ধতিতে ইনস্টল করা হয়েছিল, যাকে legacy BIOS বলে, আর সেই পদ্ধতিতে সিকিউর বুট নেই।</translation>
+        </message>
+        <message>
+            <source>Check again</source>
+            <translation>আবার পরীক্ষা করুন</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>পরে</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>এখনই রিস্টার্ট করুন</translation>
+        </message>
+        <message>
+            <source>What this PC is missing</source>
+            <translation>এই পিসিতে যা নেই</translation>
+        </message>
+        <message>
+            <source>The other checks</source>
+            <translation>অন্যান্য পরীক্ষা</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>কপি হয়েছে</translation>
+        </message>
+        <message>
+            <source>Copy what was found</source>
+            <translation>যা পাওয়া গেছে তা কপি করুন</translation>
+        </message>
+        <message>
+            <source>If you want to change it</source>
+            <translation>আপনি যদি এটি বদলাতে চান</translation>
+        </message>
+        <message>
+            <source>Back up your files. Backup can do this to another drive.</source>
+            <translation>আপনার ফাইলগুলোর ব্যাকআপ নিন। ব্যাকআপ এটি অন্য একটি ড্রাইভে করতে পারে।</translation>
+        </message>
+        <message>
+            <source>In your PC's firmware settings, set the boot mode to %1 and turn %2 or %3 off.</source>
+            <translation>আপনার পিসির ফার্মওয়্যার সেটিংসে বুট মোড %1 করুন এবং %2 বা %3 বন্ধ করুন।</translation>
+        </message>
+        <message>
+            <source>Install Wild OS again from the USB stick, then come back to this page.</source>
+            <translation>USB স্টিক থেকে Wild OS আবার ইনস্টল করুন, তারপর এই পৃষ্ঠায় ফিরে আসুন।</translation>
+        </message>
+        <message>
+            <source>Nothing else about Wild OS needs this. It is only for these games.</source>
+            <translation>Wild OS-এর আর কিছুর এটি দরকার নেই। এটি শুধু এই গেমগুলোর জন্য।</translation>
+        </message>
+        <message>
+            <source>Open Backup</source>
+            <translation>ব্যাকআপ খুলুন</translation>
+        </message>
+        <message>
+            <source>This is a rule of the anti-cheat, not of Wild OS. Everything else works as normal, and so do games that use other anti-cheat or none.</source>
+            <translation>এটি অ্যান্টি-চিটের নিয়ম, Wild OS-এর নয়। বাকি সবকিছু স্বাভাবিকভাবে চলে, আর যেসব গেম অন্য অ্যান্টি-চিট ব্যবহার করে বা কোনোটিই করে না সেগুলোও।</translation>
+        </message>
+        <message>
+            <source>Secure Boot and IOMMU are next, once the driver is signed.</source>
+            <translation>ড্রাইভারে স্বাক্ষর হয়ে গেলে, এরপর সিকিউর বুট আর IOMMU।</translation>
+        </message>
+        <message>
+            <source>Secure Boot is next, once the driver is signed.</source>
+            <translation>ড্রাইভারে স্বাক্ষর হয়ে গেলে, এরপর সিকিউর বুট।</translation>
+        </message>
+        <message>
+            <source>IOMMU is next, once the driver is signed.</source>
+            <translation>ড্রাইভারে স্বাক্ষর হয়ে গেলে, এরপর IOMMU।</translation>
+        </message>
+        <message>
+            <source>Used by games with Easy Anti-Cheat for Linux, version 2. Turning these on changes nothing else about how your PC runs.</source>
+            <translation>Linux-এর জন্য Easy Anti-Cheat, সংস্করণ 2 ব্যবহার করা গেম এগুলো ব্যবহার করে। এগুলো চালু করলে আপনার পিসি চলার ধরনে আর কিছুই বদলায় না।</translation>
+        </message>
+        <message>
+            <source>Pick a code, restart, and approve it on a blue screen.</source>
+            <translation>একটি কোড বেছে নিন, রিস্টার্ট করুন, এবং একটি নীল স্ক্রিনে সেটি অনুমোদন করুন।</translation>
+        </message>
+        <message>
+            <source>Turn on the switches in your PC's firmware</source>
+            <translation>আপনার পিসির ফার্মওয়্যারে সুইচগুলো চালু করুন</translation>
+        </message>
+        <message>
+            <source>Turn on Secure Boot and IOMMU</source>
+            <translation>সিকিউর বুট আর IOMMU চালু করুন</translation>
+        </message>
+        <message>
+            <source>Turn on Secure Boot</source>
+            <translation>সিকিউর বুট চালু করুন</translation>
+        </message>
+        <message>
+            <source>Turn on IOMMU</source>
+            <translation>IOMMU চালু করুন</translation>
+        </message>
+        <message>
+            <source>One visit to your PC's firmware settings, with the steps to follow.</source>
+            <translation>আপনার পিসির ফার্মওয়্যার সেটিংসে একবার যাওয়া, অনুসরণ করার ধাপসহ।</translation>
+        </message>
+        <message>
+            <source>First restart</source>
+            <translation>প্রথম রিস্টার্ট</translation>
+        </message>
+        <message>
+            <source>Second restart</source>
+            <translation>দ্বিতীয় রিস্টার্ট</translation>
+        </message>
+        <message>
+            <source>Check</source>
+            <translation>পরীক্ষা</translation>
+        </message>
+        <message>
+            <source>Wild OS looks again and tells you the games will start.</source>
+            <translation>Wild OS আবার দেখে এবং জানায় যে গেমগুলো চালু হবে।</translation>
+        </message>
+        <message>
+            <source>Wild OS does these in the order that keeps your screen working. There are two restarts, and it brings you back here after each.</source>
+            <translation>Wild OS এগুলো এমন ক্রমে করে যাতে আপনার স্ক্রিন কাজ করতে থাকে। দুটি রিস্টার্ট হবে, এবং প্রতিটির পর এটি আপনাকে এখানে ফিরিয়ে আনে।</translation>
+        </message>
+        <message>
+            <source>Wild OS does this in the order that keeps your screen working. There is one restart, and it brings you back here after it.</source>
+            <translation>Wild OS এটি এমন ক্রমে করে যাতে আপনার স্ক্রিন কাজ করতে থাকে। একটি রিস্টার্ট হবে, এবং তারপর এটি আপনাকে এখানে ফিরিয়ে আনে।</translation>
+        </message>
+        <message>
+            <source>Windows on this PC uses BitLocker. It may ask for its recovery key once after step %1.</source>
+            <translation>এই পিসির Windows BitLocker ব্যবহার করে। ধাপ %1-এর পর এটি একবার রিকভারি কী চাইতে পারে।</translation>
+        </message>
+        <message>
+            <source>How to find it</source>
+            <translation>কীভাবে খুঁজবেন</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>এখন নয়</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>শুরু করুন</translation>
+        </message>
+        <message>
+            <source>Set up signing</source>
+            <translation>স্বাক্ষর সেট আপ করুন</translation>
+        </message>
+        <message>
+            <source>Your code</source>
+            <translation>আপনার কোড</translation>
+        </message>
+        <message>
+            <source>The blue screen</source>
+            <translation>নীল স্টার্টআপ স্ক্রিন</translation>
+        </message>
+        <message>
+            <source>Secure Boot only loads drivers it trusts. Wild OS can sign the NVIDIA driver with a key made for this PC.</source>
+            <translation>সিকিউর বুট শুধু বিশ্বস্ত ড্রাইভারই লোড করে। Wild OS এই পিসির জন্য তৈরি একটি কী দিয়ে NVIDIA ড্রাইভারে স্বাক্ষর করতে পারে।</translation>
+        </message>
+        <message>
+            <source>Secure Boot only loads drivers it trusts. Wild OS can sign the drivers built on this PC with a key made for it.</source>
+            <translation>সিকিউর বুট শুধু বিশ্বস্ত ড্রাইভারই লোড করে। Wild OS এই পিসির জন্য তৈরি একটি কী দিয়ে এই পিসিতে তৈরি ড্রাইভারগুলোতে স্বাক্ষর করতে পারে।</translation>
+        </message>
+        <message>
+            <source>You approve that key once, on a blue screen that appears the next time the PC starts. The next two steps get you ready for it.</source>
+            <translation>আপনি সেই কীটি একবার অনুমোদন করবেন, একটি নীল স্ক্রিনে যা পরের বার পিসি চালু হলে আসে। পরের দুটি ধাপ আপনাকে এর জন্য তৈরি করে।</translation>
+        </message>
+        <message>
+            <source>Asks for your password</source>
+            <translation>আপনার পাসওয়ার্ড চায়</translation>
+        </message>
+        <message>
+            <source>Or skip signing</source>
+            <translation>অথবা স্বাক্ষর এড়িয়ে যান</translation>
+        </message>
+        <message>
+            <source>Use the open driver instead</source>
+            <translation>এর বদলে ওপেন ড্রাইভার ব্যবহার করুন</translation>
+        </message>
+        <message>
+            <source>It is already signed, so there is nothing to approve. Games run slower on it.</source>
+            <translation>এটি আগে থেকেই স্বাক্ষরিত, তাই অনুমোদনের কিছু নেই। এতে গেম ধীরে চলে।</translation>
+        </message>
+        <message>
+            <source>Graphics driver</source>
+            <translation>গ্রাফিক্স ড্রাইভার</translation>
+        </message>
+        <message>
+            <source>Your one-time code</source>
+            <translation>আপনার এককালীন কোড</translation>
+        </message>
+        <message>
+            <source>Eight digits</source>
+            <translation>আটটি অঙ্ক</translation>
+        </message>
+        <message>
+            <source>Your own code</source>
+            <translation>আপনার নিজের কোড</translation>
+        </message>
+        <message>
+            <source>Write it down or take a photo. You will type it on the blue screen, where nothing shows as you type.</source>
+            <translation>এটি লিখে রাখুন বা ছবি তুলে রাখুন। আপনি এটি নীল স্ক্রিনে টাইপ করবেন, যেখানে টাইপ করার সময় কিছুই দেখা যায় না।</translation>
+        </message>
+        <message>
+            <source>It works once. After the restart Wild OS forgets it.</source>
+            <translation>এটি একবারই কাজ করে। রিস্টার্টের পর Wild OS এটি ভুলে যায়।</translation>
+        </message>
+        <message>
+            <source>Choose my own code</source>
+            <translation>নিজের কোড বেছে নিন</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>পিছনে</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>পরেরটি</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>নীল স্ক্রিনে কী করবেন</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>নীল স্ক্রিন এলে, %1। এটি 10 সেকেন্ড অপেক্ষা করে, তারপর আপনাকে ছাড়াই এগিয়ে যায়।</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>যেকোনো কী চাপুন</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>%1, তারপর %2, তারপর %3 বেছে নিন।</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>আপনার কোড, %1, টাইপ করুন এবং Enter চাপুন। টাইপ করার সময় কিছুই দেখা যায় না।</translation>
+        </message>
+        <message>
+            <source>Choose %1. Wild OS then starts as usual.</source>
+            <translation>%1 বেছে নিন। তারপর Wild OS স্বাভাবিকভাবে চালু হয়।</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>তীর কী আর Enter ব্যবহার করুন। সেখানে মাউস কাজ করে না। আগে এই পৃষ্ঠার একটি ছবি তুলে রাখুন।</translation>
+        </message>
+        <message>
+            <source>If you miss it, nothing breaks. Wild OS starts as normal and you can try again from here.</source>
+            <translation>যদি এটি মিস করেন, কিছুই নষ্ট হয় না। Wild OS স্বাভাবিকভাবে চালু হয় এবং আপনি এখান থেকে আবার চেষ্টা করতে পারেন।</translation>
+        </message>
+        <message>
+            <source>Restart later</source>
+            <translation>পরে রিস্টার্ট করুন</translation>
+        </message>
+        <message>
+            <source>This PC has a TPM 2.0 chip, but it is turned off in the firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.</source>
+            <translation>এই পিসিতে একটি TPM 2.0 চিপ আছে, কিন্তু ফার্মওয়্যারে এটি বন্ধ করা, অর্থাৎ Wild OS-এর আগে আসা সেটিংস স্ক্রিনে। Wild OS সরাসরি সেখানে রিস্টার্ট করতে পারে।</translation>
+        </message>
+        <message>
+            <source>IOMMU is a switch in your PC's firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.</source>
+            <translation>IOMMU আপনার পিসির ফার্মওয়্যারের একটি সুইচ, অর্থাৎ Wild OS-এর আগে আসা সেটিংস স্ক্রিনে। Wild OS সরাসরি সেখানে রিস্টার্ট করতে পারে।</translation>
+        </message>
+        <message>
+            <source>Secure Boot is a switch in your PC's firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.</source>
+            <translation>সিকিউর বুট আপনার পিসির ফার্মওয়্যারের একটি সুইচ, অর্থাৎ Wild OS-এর আগে আসা সেটিংস স্ক্রিনে। Wild OS সরাসরি সেখানে রিস্টার্ট করতে পারে।</translation>
+        </message>
+        <message>
+            <source>What to look for</source>
+            <translation>কী খুঁজবেন</translation>
+        </message>
+        <message>
+            <source>Open the %1 or %2 tab.</source>
+            <translation>%1 বা %2 ট্যাব খুলুন।</translation>
+        </message>
+        <message>
+            <source>This PC has an Intel processor, so find %1. It may be under %2.</source>
+            <translation>এই পিসিতে Intel প্রসেসর আছে, তাই %1 খুঁজুন। এটি %2-এর ভেতরে থাকতে পারে।</translation>
+        </message>
+        <message>
+            <source>This PC has an AMD processor, so find %1 or %2.</source>
+            <translation>এই পিসিতে AMD প্রসেসর আছে, তাই %1 বা %2 খুঁজুন।</translation>
+        </message>
+        <message>
+            <source>Set it to %1.</source>
+            <translation>এটি %1 করুন।</translation>
+        </message>
+        <message>
+            <source>%1. On most PCs that is F10.</source>
+            <translation>%1। বেশিরভাগ পিসিতে এটি F10।</translation>
+        </message>
+        <message>
+            <source>This PC has an Intel processor, so find %1.</source>
+            <translation>এই পিসিতে Intel প্রসেসর আছে, তাই %1 খুঁজুন।</translation>
+        </message>
+        <message>
+            <source>Find %1 and set it to %2.</source>
+            <translation>%1 খুঁজে সেটি %2 করুন।</translation>
+        </message>
+        <message>
+            <source>If it asks, choose %1.</source>
+            <translation>জিজ্ঞাসা করলে, %1 বেছে নিন।</translation>
+        </message>
+        <message>
+            <source>Every make of PC words this a little differently. Take a photo of these steps before you restart.</source>
+            <translation>প্রতিটি কোম্পানির পিসিতে এটি একটু আলাদাভাবে লেখা থাকে। রিস্টার্টের আগে এই ধাপগুলোর ছবি তুলে রাখুন।</translation>
+        </message>
+        <message>
+            <source>On an AMD PC</source>
+            <translation>AMD পিসিতে</translation>
+        </message>
+        <message>
+            <source>On an Intel PC</source>
+            <translation>Intel পিসিতে</translation>
+        </message>
+        <message>
+            <source>Look for %1 or %2.</source>
+            <translation>%1 বা %2 খুঁজুন।</translation>
+        </message>
+        <message>
+            <source>Look for %1.</source>
+            <translation>%1 খুঁজুন।</translation>
+        </message>
+        <message>
+            <source>Look for %1 or %2. It is sometimes on the same page as %3.</source>
+            <translation>%1 বা %2 খুঁজুন। এটি কখনও কখনও %3-এর একই পৃষ্ঠায় থাকে।</translation>
+        </message>
+        <message>
+            <source>Sign the graphics driver first.</source>
+            <translation>আগে গ্রাফিক্স ড্রাইভারে স্বাক্ষর করুন।</translation>
+        </message>
+        <message>
+            <source>With Secure Boot on and the NVIDIA driver unsigned, the screen falls back to the basic driver.</source>
+            <translation>সিকিউর বুট চালু থাকলে আর NVIDIA ড্রাইভার স্বাক্ষরবিহীন হলে, স্ক্রিন বেসিক ড্রাইভারে ফিরে যায়।</translation>
+        </message>
+        <message>
+            <source>Sign the driver</source>
+            <translation>ড্রাইভারে স্বাক্ষর করুন</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC first.</source>
+            <translation>আগে এই পিসিতে তৈরি ড্রাইভারগুলোতে স্বাক্ষর করুন।</translation>
+        </message>
+        <message>
+            <source>With Secure Boot on, drivers that are not signed do not load.</source>
+            <translation>সিকিউর বুট চালু থাকলে, স্বাক্ষরবিহীন ড্রাইভার লোড হয় না।</translation>
+        </message>
+        <message>
+            <source>Sign the drivers</source>
+            <translation>ড্রাইভারগুলোতে স্বাক্ষর করুন</translation>
+        </message>
+        <message>
+            <source>This PC has no Secure Boot keys yet.</source>
+            <translation>এই পিসিতে এখনও কোনো সিকিউর বুট কী নেই।</translation>
+        </message>
+        <message>
+            <source>Choose Restore factory keys before turning Secure Boot on, or it will not switch on.</source>
+            <translation>সিকিউর বুট চালু করার আগে Restore factory keys বেছে নিন, নইলে এটি চালু হবে না।</translation>
+        </message>
+        <message>
+            <source>Windows on this PC uses BitLocker. After this change, Windows may ask for its recovery key once.</source>
+            <translation>এই পিসির Windows BitLocker ব্যবহার করে। এই পরিবর্তনের পর Windows একবার রিকভারি কী চাইতে পারে।</translation>
+        </message>
+        <message>
+            <source>Secure Boot is off too. You can turn both on in the same visit.</source>
+            <translation>সিকিউর বুটও বন্ধ। একবার গিয়েই আপনি দুটোই চালু করতে পারেন।</translation>
+        </message>
+        <message>
+            <source>Show the Secure Boot steps</source>
+            <translation>সিকিউর বুটের ধাপগুলো দেখান</translation>
+        </message>
+        <message>
+            <source>Do not choose Clear.</source>
+            <translation>Clear বেছে নেবেন না।</translation>
+        </message>
+        <message>
+            <source>Clearing the security chip can lock an encrypted disk. Only turn it on.</source>
+            <translation>নিরাপত্তা চিপ মুছে ফেললে একটি এনক্রিপ্ট করা ডিস্ক লক হয়ে যেতে পারে। শুধু এটি চালু করুন।</translation>
+        </message>
+        <message>
+            <source>This PC can't restart straight into its firmware settings. As it starts, press the key it shows for setup, often F2, F10 or Delete.</source>
+            <translation>এই পিসি সরাসরি ফার্মওয়্যার সেটিংসে রিস্টার্ট করতে পারে না। চালু হওয়ার সময় সেটআপের জন্য দেখানো কী চাপুন, সাধারণত F2, F10 বা Delete।</translation>
+        </message>
+        <message>
+            <source>Show these steps again after the restart</source>
+            <translation>রিস্টার্টের পর এই ধাপগুলো আবার দেখান</translation>
+        </message>
+        <message>
+            <source>Do it later</source>
+            <translation>পরে করুন</translation>
+        </message>
+        <message>
+            <source>Restart into firmware settings</source>
+            <translation>রিস্টার্ট করে ফার্মওয়্যার সেটিংসে যান</translation>
+        </message>
+        <message>
+            <source>These drivers are not signed, and they did not come with Wild OS. Games with Easy Anti-Cheat will not start while any of them is loaded.</source>
+            <translation>এই ড্রাইভারগুলো স্বাক্ষরিত নয়, এবং এগুলো Wild OS-এর সাথে আসেনি। এগুলোর কোনোটি লোড থাকা অবস্থায় Easy Anti-Cheat ব্যবহার করা গেম চালু হবে না।</translation>
+        </message>
+        <message>
+            <source>A virtual camera, added by a screen recording app.</source>
+            <translation>একটি ভার্চুয়াল ক্যামেরা, যা একটি স্ক্রিন রেকর্ডিং অ্যাপ যোগ করেছে।</translation>
+        </message>
+        <message>
+            <source>Runs virtual machines for VirtualBox.</source>
+            <translation>VirtualBox-এর জন্য ভার্চুয়াল মেশিন চালায়।</translation>
+        </message>
+        <message>
+            <source>Runs virtual machines.</source>
+            <translation>ভার্চুয়াল মেশিন চালায়।</translation>
+        </message>
+        <message>
+            <source>A driver for a Wi-Fi adapter.</source>
+            <translation>একটি Wi-Fi অ্যাডাপ্টারের ড্রাইভার।</translation>
+        </message>
+        <message>
+            <source>A driver added to this PC.</source>
+            <translation>এই পিসিতে যোগ করা একটি ড্রাইভার।</translation>
+        </message>
+        <message>
+            <source>Loaded</source>
+            <translation>লোড করা</translation>
+        </message>
+        <message>
+            <source>How to remove</source>
+            <translation>কীভাবে সরাবেন</translation>
+        </message>
+        <message>
+            <source>Wild OS can't sign these for you. Remove the ones you do not need, or ask whoever makes them for a signed version.</source>
+            <translation>Wild OS আপনার হয়ে এগুলোতে স্বাক্ষর করতে পারে না। যেগুলো দরকার নেই সেগুলো সরান, অথবা যারা এগুলো তৈরি করে তাদের কাছে স্বাক্ষরিত সংস্করণ চান।</translation>
+        </message>
+        <message>
+            <source>Every driver loaded now is signed.</source>
+            <translation>এখন লোড করা প্রতিটি ড্রাইভার স্বাক্ষরিত।</translation>
+        </message>
+        <message>
+            <source>Removing %1</source>
+            <translation>%1 সরানো হচ্ছে</translation>
+        </message>
+        <message>
+            <source>%1 came with the package %2. Uninstall the app that added it, in Installed apps, and it goes too.</source>
+            <translation>%1 এসেছে %2 প্যাকেজের সাথে। যে অ্যাপটি এটি যোগ করেছে সেটি ইনস্টল করা অ্যাপ থেকে আনইনস্টল করুন, এটিও চলে যাবে।</translation>
+        </message>
+        <message>
+            <source>%1 was not installed from a package, so it has to be removed the way it was added.</source>
+            <translation>%1 কোনো প্যাকেজ থেকে ইনস্টল করা হয়নি, তাই যেভাবে যোগ করা হয়েছিল সেভাবেই সরাতে হবে।</translation>
+        </message>
+        <message>
+            <source>Open Installed apps</source>
+            <translation>ইনস্টল করা অ্যাপ খুলুন</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>বন্ধ করুন</translation>
         </message>
     </context>
     <context>
@@ -1828,6 +2740,32 @@
         </message>
     </context>
     <context>
+        <name>CategoryPage</name>
+        <message>
+            <source>Ready</source>
+            <translation>প্রস্তুত</translation>
+        </message>
+        <message>
+            <source>Not available on this PC</source>
+            <translation>এই পিসিতে উপলভ্য নয়</translation>
+        </message>
+        <message>
+            <source>Restart to finish</source>
+            <translation>শেষ করতে রিস্টার্ট করুন</translation>
+        </message>
+        <message>
+            <source>1 thing to fix</source>
+            <translation>ঠিক করার মতো 1টি জিনিস</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n things to fix</source>
+            <translation>
+                <numerusform>ঠিক করার মতো %nটি জিনিস</numerusform>
+                <numerusform>ঠিক করার মতো %nটি জিনিস</numerusform>
+            </translation>
+        </message>
+    </context>
+    <context>
         <name>Clock</name>
         <message>
             <source>Nothing was changed. An administrator password is needed for this.</source>
@@ -1847,6 +2785,57 @@
         </message>
     </context>
     <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>এই রং ব্যবহার করুন</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>একটি রং বেছে নিন</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>বাতিল</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>শেড</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>হিউ</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>হেক্স কোড</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>লাল</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>সবুজ</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>নীল</translation>
+        </message>
+    </context>
+    <context>
         <name>ColoursPage</name>
         <message>
             <source>Accent colour</source>
@@ -1859,6 +2848,14 @@
         <message>
             <source>Your own colour</source>
             <translation>আপনার নিজের রং</translation>
+        </message>
+        <message>
+            <source>Folder colour</source>
+            <translation>ফোল্ডারের রং</translation>
+        </message>
+        <message>
+            <source>For folders in Files and on the desktop.</source>
+            <translation>ফাইলস এবং ডেস্কটপের ফোল্ডারের জন্য।</translation>
         </message>
     </context>
     <context>
@@ -1882,6 +2879,13 @@
         <message>
             <source>The setting could not be changed.</source>
             <translation>সেটিংটি বদলানো যায়নি।</translation>
+        </message>
+    </context>
+    <context>
+        <name>CustomColourSwatch</name>
+        <message>
+            <source>Your own colour</source>
+            <translation>আপনার নিজের রং</translation>
         </message>
     </context>
     <context>
@@ -3106,6 +4110,77 @@
         </message>
     </context>
     <context>
+        <name>EdgeWidgetsPage</name>
+        <message>
+            <source>Show widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Clock, weather, your calendar and live readings in stacks along the edges of the screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">চালু</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">বন্ধ</translation>
+        </message>
+        <message>
+            <source>Choose widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Drag widgets onto any edge, move them between edges or take them away. You can also right-click the desktop and choose Edit widgets.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Edit widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Look and place</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Style</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cards sit on a backing plate like the rest of Wild OS; bare widgets sit straight on the wallpaper</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cards</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bare</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows and widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows can go over the widgets, or stop at them so the widgets always show</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows cover them</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows stop at them</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Readings come from this PC and Wild OS's own apps. Only Weather goes online, to fetch the forecast for the place you type.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
         <name>FileSearch</name>
         <message>
             <source>Your home folder</source>
@@ -3491,8 +4566,8 @@
             <translation>আজ কেউ সংযুক্ত হতে চায়নি।</translation>
         </message>
         <message>
-            <source>Kept on this PC for 7 days, then deleted. Nothing is sent anywhere.</source>
-            <translation>এই পিসিতে 7 দিন রাখা হয়, তারপর মুছে যায়। কোথাও কিছু পাঠানো হয় না।</translation>
+            <source>Kept for 7 days, then deleted.</source>
+            <translation>7 দিন রাখা হয়, তারপর মুছে যায়।</translation>
         </message>
         <message>
             <source>Clear the list</source>
@@ -3518,7 +4593,7 @@
             <translation>এই পিসিতে আপনার দেওয়া পোর্টে যা-ই অপেক্ষা করে অন্য ডিভাইস তাতে সংযুক্ত হতে পারে। শুধু আপনার বিশ্বাসের কোনো অ্যাপের ব্যবহৃত পোর্টের অনুমতি দিন।</translation>
         </message>
         <message>
-            <source>WHAT TO ALLOW</source>
+            <source>What to allow</source>
             <translation>কী অনুমতি দেবেন</translation>
         </message>
         <message>
@@ -3558,7 +4633,7 @@
             <translation>TCP ও UDP।</translation>
         </message>
         <message>
-            <source>WHO CAN CONNECT</source>
+            <source>Who can connect</source>
             <translation>কারা সংযুক্ত হতে পারবে</translation>
         </message>
         <message>
@@ -3592,10 +4667,6 @@
         <message>
             <source>Only works if your router is set up to pass it on.</source>
             <translation>শুধু তখনই কাজ করে যখন আপনার রাউটার এটি এগিয়ে দিতে সেট করা থাকে।</translation>
-        </message>
-        <message>
-            <source>FOR HOW LONG</source>
-            <translation>কতক্ষণের জন্য</translation>
         </message>
         <message>
             <source>For how long</source>
@@ -3879,6 +4950,57 @@
         <message>
             <source>See what was blocked</source>
             <translation>কী আটকানো হয়েছে দেখুন</translation>
+        </message>
+    </context>
+    <context>
+        <name>FolderColourPicker</name>
+        <message>
+            <source>Yellow</source>
+            <translation>হলুদ</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>কমলা</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>লাল</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>গোলাপি</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>বেগুনি</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>নীল</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>টিল</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>সবুজ</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>ধূসর</translation>
+        </message>
+        <message>
+            <source>Folder colour</source>
+            <translation>ফোল্ডারের রং</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>আপনার নিজের রং</translation>
+        </message>
+        <message>
+            <source>Your own folder colour</source>
+            <translation>আপনার নিজের ফোল্ডারের রং</translation>
         </message>
     </context>
     <context>
@@ -4672,11 +5794,11 @@
             <translation>পিসি %1 যেমন ছিল তেমন হয়ে যাবে। এতে কয়েক মিনিট লাগে এবং একবার রিস্টার্ট হয়।</translation>
         </message>
         <message>
-            <source>GOES BACK</source>
+            <source>Goes back</source>
             <translation>যা ফিরে যাবে</translation>
         </message>
         <message>
-            <source>STAYS AS IT IS</source>
+            <source>Stays as it is</source>
             <translation>যা যেমন আছে তেমন থাকবে</translation>
         </message>
         <message>
@@ -4738,6 +5860,10 @@
             <source>The driver could not be changed. Check the internet connection and try again.</source>
             <translation>ড্রাইভার বদলানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</translation>
         </message>
+        <message>
+            <source>NVIDIA's own build needs a GeForce GTX 16 or RTX 20 series card or newer, so the driver was not changed.</source>
+            <translation>NVIDIA-এর নিজস্ব বিল্ডের জন্য GeForce GTX 16 বা RTX 20 সিরিজের কিংবা তার চেয়ে নতুন কার্ড দরকার, তাই ড্রাইভার বদলানো হয়নি।</translation>
+        </message>
     </context>
     <context>
         <name>GraphicsDriverPage</name>
@@ -4778,14 +5904,6 @@
             <translation>Wild OS-এর সাথে আসে এবং প্রতিটি NVIDIA কার্ডে কাজ করে। প্রতিদিনের ব্যবহারে ঠিক আছে, গেম ও 3D-তে ধীর।</translation>
         </message>
         <message>
-            <source>NVIDIA's driver</source>
-            <translation>NVIDIA-এর ড্রাইভার</translation>
-        </message>
-        <message>
-            <source>Much faster in games and 3D. Made by NVIDIA, closed source, installed from Debian. Supports GeForce GTX 900 series cards up to RTX 40 series; RTX 50 cards keep the open driver for now.</source>
-            <translation>গেম ও 3D-তে অনেক দ্রুত। NVIDIA-এর তৈরি, ক্লোজড সোর্স, Debian থেকে ইনস্টল করা। GeForce GTX 900 সিরিজ থেকে RTX 40 সিরিজ পর্যন্ত কার্ড সমর্থন করে; RTX 50 কার্ড আপাতত ওপেন ড্রাইভারেই থাকে।</translation>
-        </message>
-        <message>
             <source>Install NVIDIA's driver</source>
             <translation>NVIDIA-এর ড্রাইভার ইনস্টল করুন</translation>
         </message>
@@ -4824,6 +5942,54 @@
         <message>
             <source>Restart now</source>
             <translation>এখনই রিস্টার্ট করুন</translation>
+        </message>
+        <message>
+            <source>Using NVIDIA's driver %1, built by NVIDIA</source>
+            <translation>NVIDIA-এর ড্রাইভার %1 ব্যবহার হচ্ছে, NVIDIA-এর তৈরি</translation>
+        </message>
+        <message>
+            <source>Using NVIDIA's driver %1, built by Debian</source>
+            <translation>NVIDIA-এর ড্রাইভার %1 ব্যবহার হচ্ছে, Debian-এর তৈরি</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver, built by Debian</source>
+            <translation>NVIDIA-এর ড্রাইভার, Debian-এর তৈরি</translation>
+        </message>
+        <message>
+            <source>Much faster in games and 3D. Made by NVIDIA, closed source, version 550 as Debian ships it. Supports GeForce GTX 900 series cards up to RTX 40 series; RTX 50 cards keep the open driver for now.</source>
+            <translation>গেম ও 3D-তে অনেক দ্রুত। NVIDIA-এর তৈরি, ক্লোজড সোর্স, Debian যেভাবে দেয় সেই সংস্করণ 550। GeForce GTX 900 সিরিজ থেকে RTX 40 সিরিজ পর্যন্ত কার্ড সমর্থন করে; RTX 50 কার্ড আপাতত ওপেন ড্রাইভারেই থাকে।</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver, built by NVIDIA</source>
+            <translation>NVIDIA-এর ড্রাইভার, NVIDIA-এর তৈরি</translation>
+        </message>
+        <message>
+            <source>NVIDIA's newest drivers, straight from NVIDIA, with HDR and variable refresh rate on the desktop. Choose the version below; updates within it come with Wild OS's.</source>
+            <translation>NVIDIA-এর নতুনতম ড্রাইভার, সরাসরি NVIDIA থেকে, ডেস্কটপে HDR ও ভ্যারিয়েবল রিফ্রেশ রেট সহ। নিচে সংস্করণ বেছে নিন; এর আপডেট Wild OS-এর আপডেটের সাথে আসে।</translation>
+        </message>
+        <message>
+            <source>Needs a GeForce GTX 16 or RTX 20 series card or newer, so this card can't use it.</source>
+            <translation>GeForce GTX 16 বা RTX 20 সিরিজের কিংবা তার চেয়ে নতুন কার্ড দরকার, তাই এই কার্ড এটি ব্যবহার করতে পারে না।</translation>
+        </message>
+        <message>
+            <source>Version</source>
+            <translation>সংস্করণ</translation>
+        </message>
+        <message>
+            <source>The newest is best for recent games and cards. An older one is there if a game or app misbehaves with it.</source>
+            <translation>নতুন গেম ও কার্ডের জন্য নতুনতমটিই সেরা। কোনো গেম বা অ্যাপ এতে ঠিকমতো না চললে পুরোনো একটিও আছে।</translation>
+        </message>
+        <message>
+            <source>%1 (newest)</source>
+            <translation>%1 (নতুনতম)</translation>
+        </message>
+        <message>
+            <source>Change to version %1</source>
+            <translation>সংস্করণ %1-এ বদলান</translation>
+        </message>
+        <message>
+            <source>Install NVIDIA's driver, version %1</source>
+            <translation>NVIDIA-এর ড্রাইভার ইনস্টল করুন, সংস্করণ %1</translation>
         </message>
     </context>
     <context>
@@ -4872,7 +6038,7 @@
             <translation>আপনি কী করতে পারেন</translation>
         </message>
         <message>
-            <source>TECHNICAL DETAIL</source>
+            <source>Technical detail</source>
             <translation>প্রযুক্তিগত বিবরণ</translation>
         </message>
         <message>
@@ -5059,8 +6225,8 @@
             <translation>আরও %1টি দেখান</translation>
         </message>
         <message>
-            <source>Kept on this PC for 30 days, then deleted. Nothing is sent anywhere.</source>
-            <translation>এই পিসিতে 30 দিন রাখা হয়, তারপর মুছে যায়। কোথাও কিছু পাঠানো হয় না।</translation>
+            <source>Kept for 30 days, then deleted.</source>
+            <translation>30 দিন রাখা হয়, তারপর মুছে যায়।</translation>
         </message>
         <message>
             <source>Save as a file</source>
@@ -9075,6 +10241,18 @@
             <source>%1 seconds</source>
             <translation>%1 সেকেন্ড</translation>
         </message>
+        <message>
+            <source>Show notification banners</source>
+            <translation>বিজ্ঞপ্তির ব্যানার দেখান</translation>
+        </message>
+        <message>
+            <source>Top right</source>
+            <translation>উপরে ডানে</translation>
+        </message>
+        <message>
+            <source>Bottom right</source>
+            <translation>নিচে ডানে</translation>
+        </message>
     </context>
     <context>
         <name>OldAppCompatibilityPage</name>
@@ -9918,6 +11096,109 @@
             <source>The languages the on-screen keyboard types in</source>
             <translation>অন-স্ক্রিন কীবোর্ড যেসব ভাষায় লেখে</translation>
         </message>
+        <message>
+            <source>Top bar</source>
+            <translation>টপ বার</translation>
+        </message>
+        <message>
+            <source>Shortcuts, what is playing and live readings along the top</source>
+            <translation>শর্টকাট, এখন যা চলছে এবং লাইভ রিডিং, সবই উপরে</translation>
+        </message>
+        <message>
+            <source>Gaming</source>
+            <translation>গেমিং</translation>
+        </message>
+        <message>
+            <source>Steam and games</source>
+            <translation>Steam ও গেম</translation>
+        </message>
+        <message>
+            <source>Phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Link your phone for notifications, texts, calls and files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Widgets</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Clock, weather and live readings along the edges of the screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam, Windows games, GameMode and the performance overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anti-cheat</source>
+            <translation>অ্যান্টি-চিট</translation>
+        </message>
+        <message>
+            <source>Whether this PC can run games with Easy Anti-Cheat</source>
+            <translation>এই পিসি Easy Anti-Cheat ব্যবহার করা গেম চালাতে পারে কি না</translation>
+        </message>
+    </context>
+    <context>
+        <name>PairDialog</name>
+        <message>
+            <source>Pair with %1?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not paired</source>
+            <translation type="unfinished">পেয়ার করা নেই</translation>
+        </message>
+        <message>
+            <source>Pair a phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected with a cable</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waiting for your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Code %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check the same code is showing on your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Now choose Pair on your phone too</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug your phone into this computer with a cable, then on the phone open Settings &gt; Computer and choose Pair.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pairing stays between these two devices. Nothing goes through the internet, and you can unpair from either side.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Close</source>
+            <translation type="unfinished">বন্ধ করুন</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">বাতিল</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation type="unfinished">আবার চেষ্টা করুন</translation>
+        </message>
+        <message>
+            <source>Codes match, pair</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>PasswordCheck</name>
@@ -10132,16 +11413,200 @@
             <translation>টাস্কবারের অবস্থান</translation>
         </message>
         <message>
-            <source>Along the bottom of the screen like Windows, or along the top</source>
-            <translation>Windows-এর মতো স্ক্রিনের নিচে, বা উপরে</translation>
-        </message>
-        <message>
             <source>Bottom</source>
             <translation>নিচে</translation>
         </message>
         <message>
             <source>Top</source>
             <translation>উপরে</translation>
+        </message>
+        <message>
+            <source>Along the bottom of the screen like Windows, along the top, or upright on the left or right</source>
+            <translation>Windows-এর মতো স্ক্রিনের নিচ বরাবর, উপর বরাবর, বা বামে বা ডানে খাড়াভাবে</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <comment>taskbar on the left edge of the screen</comment>
+            <translation>বামে</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <comment>taskbar on the right edge of the screen</comment>
+            <translation>ডানে</translation>
+        </message>
+    </context>
+    <context>
+        <name>PhoneLink</name>
+        <message>
+            <source>Pairing was turned down on one of the screens.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The phone could not prove who it is, so it was not paired. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No phone answered in two minutes. Try again when your phone is ready.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The connection to the phone dropped before pairing finished. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pairing could not start: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The answer did not reach the phone link.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The phone could not be unpaired. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That setting could not be changed. Try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your phone is not connected, so it could not ring.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The files did not go. Check your phone is in reach with Files and photos on.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Some files did not go. Check your phone is in reach and send those again.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>PhonePage</name>
+        <message>
+            <source>That did not work</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Link your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>See your phone's notifications, texts and calls here, share the clipboard and files, and use it as a hotspot. It works with Wild OS Mobile, straight between the two, with no account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pair a phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected nearby</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not connected</source>
+            <translation type="unfinished">সংযুক্ত নেই</translation>
+        </message>
+        <message>
+            <source>%1%</source>
+            <translation type="unfinished">%1%</translation>
+        </message>
+        <message>
+            <source>Wild OS Mobile</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ring phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Unpair</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Notifications</source>
+            <translation type="unfinished">বিজ্ঞপ্তি</translation>
+        </message>
+        <message>
+            <source>Phone notifications show here, and you can reply from them</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Calls and texts</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Answer calls with this computer's speakers and mic, and send texts</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Shared clipboard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Copy on one, paste on the other. Passwords and codes stay put unless you tap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Files and photos</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New photos and downloads from your phone appear in Files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Instant hotspot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your phone shows in the network list. No password needed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">চালু</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">বন্ধ</translation>
+        </message>
+        <message>
+            <source>Security</source>
+            <translation type="unfinished">নিরাপত্তা</translation>
+        </message>
+        <message>
+            <source>Approve with your phone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Admin prompts and sudo can ask for your fingerprint on the phone. Your password always works too.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send to %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Unpair %1?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This computer and the phone forget each other, on both sides. You can pair them again at any time.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">বাতিল</translation>
         </message>
     </context>
     <context>
@@ -10810,6 +12275,10 @@
             <source>Wild OS couldn't download it. Check you're online, then try again.</source>
             <translation>Wild OS এটি ডাউনলোড করতে পারেনি। অনলাইনে আছেন কি না দেখে আবার চেষ্টা করুন।</translation>
         </message>
+        <message>
+            <source>Wild OS couldn't download its driver. Check you're online, then try again.</source>
+            <translation>Wild OS এর ড্রাইভার ডাউনলোড করতে পারেনি। আপনি অনলাইনে আছেন কিনা দেখে আবার চেষ্টা করুন।</translation>
+        </message>
     </context>
     <context>
         <name>PrintersAdvancedPage</name>
@@ -10996,6 +12465,10 @@
         <message>
             <source>Get driver</source>
             <translation>ড্রাইভার নিন</translation>
+        </message>
+        <message>
+            <source>Wild OS downloads this driver when you add the printer</source>
+            <translation>প্রিন্টার যোগ করার সময় Wild OS এই ড্রাইভারটি ডাউনলোড করে</translation>
         </message>
     </context>
     <context>
@@ -11543,66 +13016,6 @@
             <source>Restart now</source>
             <translation>এখনই রিস্টার্ট করুন</translation>
         </message>
-        <message>
-            <source>Compatibility</source>
-            <translation>সামঞ্জস্য</translation>
-        </message>
-        <message>
-            <source>Learn more</source>
-            <translation>আরও জানুন</translation>
-        </message>
-        <message>
-            <source>Learn more about Steam and 32-bit apps</source>
-            <translation>Steam ও 32-বিট অ্যাপ সম্পর্কে আরও জানুন</translation>
-        </message>
-        <message>
-            <source>Steam and 32-bit apps</source>
-            <translation>Steam ও 32-বিট অ্যাপ</translation>
-        </message>
-        <message>
-            <source>Off at Strict and Maximum protection, which keep the 32-bit part of the system out.</source>
-            <translation>কড়া ও সর্বোচ্চ সুরক্ষায় বন্ধ, যা সিস্টেমের 32-বিট অংশ বাইরে রাখে।</translation>
-        </message>
-        <message>
-            <source>Turning it on. This can take a minute or two…</source>
-            <translation>চালু করা হচ্ছে। এক-দুই মিনিট লাগতে পারে…</translation>
-        </message>
-        <message>
-            <source>Turning it off. This can take a minute or two…</source>
-            <translation>বন্ধ করা হচ্ছে। এক-দুই মিনিট লাগতে পারে…</translation>
-        </message>
-        <message>
-            <source>On. Steam, older games and game controllers work, and your protection is a little lower while it is.</source>
-            <translation>চালু। Steam, পুরনো গেম ও গেম কন্ট্রোলার কাজ করে, এবং এটি চালু থাকলে আপনার সুরক্ষা সামান্য কমে।</translation>
-        </message>
-        <message>
-            <source>Off for security. Steam and many older games are 32-bit and need this on, and it also turns on Steam's game controller support. Turning it on lowers your protection a little and needs a restart.</source>
-            <translation>নিরাপত্তার জন্য বন্ধ। Steam ও অনেক পুরনো গেম 32-বিট এবং এটি চালু থাকা দরকার, আর এতে Steam-এর গেম কন্ট্রোলার সমর্থনও চালু হয়। চালু করলে আপনার সুরক্ষা সামান্য কমে এবং রিস্টার্ট লাগে।</translation>
-        </message>
-        <message>
-            <source>Strict and Maximum protection keep this off</source>
-            <translation>কড়া ও সর্বোচ্চ সুরক্ষা এটি বন্ধ রাখে</translation>
-        </message>
-        <message>
-            <source>Show a performance overlay in games</source>
-            <translation>গেমে পারফরম্যান্স ওভারলে দেখান</translation>
-        </message>
-        <message>
-            <source>Turning it off…</source>
-            <translation>বন্ধ করা হচ্ছে…</translation>
-        </message>
-        <message>
-            <source>Downloading the overlay…</source>
-            <translation>ওভারলে ডাউনলোড হচ্ছে…</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
-            <translation>ফ্রেম রেট, ফ্রেম টাইম, এবং প্রসেসর ও গ্রাফিক্সের লোড ও তাপমাত্রা। আগে Store থেকে Steam ইনস্টল করুন।</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
-            <translation>Vulkan ও Proton গেমে ফ্রেম রেট, ফ্রেম টাইম, এবং প্রসেসর ও গ্রাফিক্সের লোড ও তাপমাত্রা। বাঁ Shift+F12 এটি লুকায়।</translation>
-        </message>
     </context>
     <context>
         <name>Processor</name>
@@ -11617,6 +13030,1975 @@
         <message>
             <source>The setting could not be changed.</source>
             <translation>সেটিংটি বদলানো যায়নি।</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectApplyingPage</name>
+        <message>
+            <source>Finishing up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Putting it all in place</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You can keep working while this runs. Nothing is lost if the power goes off part way: each change only takes effect once it's been checked.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep cold and test</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">চালিয়ে যান</translation>
+        </message>
+        <message>
+            <source>Secure Boot on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey linked to the disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Backup YubiKey linked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN sealed to Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New recovery key made and checked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery key checked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown and lockdown password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold after %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Skipped</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Setting up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waiting</source>
+            <translation type="unfinished">অপেক্ষা করছে</translation>
+        </message>
+        <message>
+            <source>Didn't work</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Testing cold sleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Test next</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">সম্পন্ন</translation>
+        </message>
+        <message>
+            <source>The PC will go cold once to check everything works: it wipes the key from memory and sleeps. Wake it, and it asks for %1. That's exactly what waking after the cut-off looks like from now on.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectCheckPage</name>
+        <message>
+            <source>Here is where this PC stands</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>We looked at the hardware and settings that decide how well your files are protected. Green is already done. Blue is something this set-up will take care of.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">ডিস্ক এনক্রিপশন</translation>
+        </message>
+        <message>
+            <source>Ready</source>
+            <translation type="unfinished">প্রস্তুত</translation>
+        </message>
+        <message>
+            <source>On. %1 with a slow, memory-hard password key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On. %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">বন্ধ</translation>
+        </message>
+        <message>
+            <source>Off. Anyone who takes this PC can read what's on it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Security chip (TPM 2.0)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Found, made by %1, ready to use</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Found, ready to use</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not ready</source>
+            <translation type="unfinished">প্রস্তুত নয়</translation>
+        </message>
+        <message>
+            <source>Found, but it isn't ready to use. It may be switched off in the firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not found</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not found, so TPM plus PIN isn't offered</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation type="unfinished">সিকিউর বুট</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">চালু</translation>
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switched off in this PC's firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation type="unfinished">উপলব্ধ নেই</translation>
+        </message>
+        <message>
+            <source>This PC started the old way (legacy BIOS), which has no Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Security key</source>
+            <translation type="unfinished">সিকিউরিটি কী</translation>
+        </message>
+        <message>
+            <source>%1 plugged in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 keys plugged in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug in later</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>None plugged in. A YubiKey 5 or any FIDO2 key works</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep</source>
+            <translation type="unfinished">স্লিপ</translation>
+        </message>
+        <message>
+            <source>Goes cold by hibernating to the encrypted disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold by wiping the key from memory</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Fingerprint reader</source>
+            <translation type="unfinished">আঙুলের ছাপ রিডার</translation>
+        </message>
+        <message>
+            <source>Found. Never used to open the disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation type="unfinished">গ্রাফিক্স</translation>
+        </message>
+        <message>
+            <source>Check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>NVIDIA's own driver needs Wild OS's key in the firmware before Secure Boot goes on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>NVIDIA, with its own driver running</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>NVIDIA, on the open driver</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Heads up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up has changed since the chip last checked it, so the next start may ask for your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Checked in 1 second. Nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message numerus="yes">
+            <source>Checked in %n seconds. Nothing was changed.</source>
+            <translation type="unfinished">
+                <numerusform />
+                <numerusform />
+            </translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectDonePage</name>
+        <message>
+            <source>None</source>
+            <translation type="unfinished">কিছু নয়</translation>
+        </message>
+        <message>
+            <source>Weak</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Fair</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strong</source>
+            <translation type="unfinished">জোরালো</translation>
+        </message>
+        <message>
+            <source>Very strong</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>All done</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC now has peak protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your protection is set up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC is now ready to travel</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC now has everyday protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Here's what that means in practice, including the one thing no setting can promise.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">সম্পন্ন</translation>
+        </message>
+        <message>
+            <source>Print a summary</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Takes it while switched off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped</source>
+            <translation type="unfinished">বন্ধ আছে</translation>
+        </message>
+        <message>
+            <source>Not stopped</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The disk isn't encrypted</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1, or %2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Takes it while asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped after %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key stays in memory while it sleeps</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Takes it while it's on and locked</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped by Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lock screen only</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown, with Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key is in memory behind the lock screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Changes start-up files while you're away</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot and the security chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation type="unfinished">সিকিউর বুট</translation>
+        </message>
+        <message>
+            <source>Secure Boot is off</source>
+            <translation type="unfinished">Secure Boot বন্ধ আছে</translation>
+        </message>
+        <message>
+            <source>Copies the disk to guess the password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Slowed down</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk password still opens it. Each guess is slow, so a long password holds</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forces you to use your fingerprint</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stopped after Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Only your memory opens it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forces you to give up a password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No software can. In the UK a court can order it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reads the memory chips of a sleeping PC in a lab</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Very hard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What's open stays in memory while asleep. Switching off clears it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strength: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If someone %1: %2. %3.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You can change any part of this in Settings &gt; Privacy and security &gt; Advanced protection.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If someone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Result</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Because of</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep the key off the laptop</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On your keys, not in the bag the laptop lives in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery key in two places</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Paper, away from the PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Practise Lockdown once</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ctrl+Alt+End, so it's second nature</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectEncryptionPage</name>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">ডিস্ক এনক্রিপশন</translation>
+        </message>
+        <message>
+            <source>The foundation everything else builds on. Your disk was encrypted when Wild OS was installed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The foundation everything else builds on. This PC's disk isn't encrypted.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Already on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not encrypted</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing to do here</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Status</source>
+            <translation type="unfinished">অবস্থা</translation>
+        </message>
+        <message>
+            <source>On, for Wild OS and everything you save</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cipher</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Password to key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1, slow and memory-hard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Swap and hibernate</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Swap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Inside the encrypted disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>In memory only, never written to disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A thief who takes the PC while it's switched off and reads the disk in another computer</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone pulling the drive out to copy your files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Selling or recycling the PC without wiping it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Every file is scrambled with a key that only your unlock method can open. Without it, the disk is random noise. There is no known shortcut for AES-256, including with quantum computers.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectHomePage</name>
+        <message>
+            <source>Just a home PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Just a home PC: are you sure?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That's a fair choice for a desktop that never leaves the house. Here's exactly what changes, so it's a decision and not a surprise.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep encryption on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">সম্পন্ন</translation>
+        </message>
+        <message>
+            <source>Turn encryption off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You keep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lock screen, password and fingerprint sign-in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Panic key, firewall and everything else in Wild OS</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Starts straight to the desktop, no disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You give up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who takes the PC can read every file on it by plugging the drive into another computer</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Saved passwords in your browser and app sign-ins can be lifted the same way</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Selling or recycling the PC means wiping it properly first</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>I understand anyone with this PC in their hands could read my files</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC's disk isn't encrypted,</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>so there's nothing to turn off. The lock screen, panic key and firewall stay as they are.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turning encryption off isn't available yet.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Until it is, the disk stays encrypted. Day to day that costs nothing but typing your password at start-up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turning encryption off has started.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It runs in the background, and you can keep using the PC while it does.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turning encryption off takes a while</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>and runs in the background. Turning it back on later means encrypting the disk in place, which this set-up can't do yet.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectInfoPanel</name>
+        <message>
+            <source>What this protects you from</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How it works</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectLockdownPage</name>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>One move that makes the PC need your memory again, for the moments when there's no time to switch off.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Works on the desktop and the lock screen</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown with Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How it goes cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep my apps open</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleeps with the key wiped. Back where you were once you unlock</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Hibernate</source>
+            <translation type="unfinished">হাইবারনেট</translation>
+        </message>
+        <message>
+            <source>Saves everything to the encrypted disk and powers off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A long password that is the only way back after a lockdown. Your everyday PIN stays short.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Change</source>
+            <translation type="unfinished">পরিবর্তন করুন</translation>
+        </message>
+        <message>
+            <source>Set password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown password, at least 12 characters</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">বাতিল</translation>
+        </message>
+        <message>
+            <source>When you trigger it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Locks the screen and clears the clipboard</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cuts Wi-Fi, network and Bluetooth</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turns off fingerprint and security keys</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Saves your apps to the encrypted disk and powers off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wipes the key from memory and sleeps</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waking needs your lockdown password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waking needs %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone grabbing the laptop while it's open in front of you</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Being made to unlock with your finger: after Lockdown, only your memory opens it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It takes the PC from warm, where the key is in memory, to cold in about two seconds.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectNeedsPage</name>
+        <message>
+            <source>Just a home PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A desktop that stays in the house, with nothing on it you would worry about.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing added at start-up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lock screen and panic key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Firewall and sign-in stay as they are</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Most people. Your files, photos and accounts stay private if the PC is stolen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">ডিস্ক এনক্রিপশন</translation>
+        </message>
+        <message>
+            <source>Lockdown with Ctrl+Alt+End</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold after 3 hours asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On the move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Laptops that travel, work machines, anything with client or company data.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything in Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot and TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold after 1 hour asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Peak protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Journalists, people at real risk, or anyone who just wants the strongest set-up there is.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything in On the move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey plus PIN to start</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Goes cold after 15 minutes asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What does this PC need protecting from?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encryption only matters when someone else has your PC in their hands. How likely that is, and who they might be, decides how far to go. You can change this any time.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Rather pick each setting yourself?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose settings one by one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 changes nothing on this PC unless you ask it to turn disk encryption off. The lock screen, panic key and firewall stay as they are.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Working out what %1 needs on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything is already in place.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes, with no restart.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes and one restart.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 sets up %2 things. We check this PC first and only ask you for the parts a computer can't do for you, like plugging in a key or choosing a PIN.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPC</name>
+        <message>
+            <source>The administrator password wasn't given, so nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Protect this PC didn't answer, so nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPage</name>
+        <message>
+            <source>Step %1 of 10</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">চালিয়ে যান</translation>
+        </message>
+        <message>
+            <source>Skip this step</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Back</source>
+            <translation type="unfinished">পিছনে</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectPinBoxes</name>
+        <message>
+            <source>Start-up PIN</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPlanPage</name>
+        <message>
+            <source>Your plan for %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everything below is switched on for %1. Turn off anything you don't want, and we'll explain what that leaves open before you move on.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start</source>
+            <translation type="unfinished">শুরু</translation>
+        </message>
+        <message>
+            <source>Nothing left to set up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes, 1 restart. Save your work first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>About %1 minutes, no restarts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep disk encryption on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">ডিস্ক এনক্রিপশন</translation>
+        </message>
+        <message>
+            <source>Turn on Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open the disk with a YubiKey plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Also tie the disk to this PC's chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open the disk with this PC's chip plus a PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold after %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Already done. Stops anyone reading a PC they took switched off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Stops start-up files being swapped while you're away</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Needs the key and your memory together, not just one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN as your second way in, if the key is lost</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A short PIN, checked by the chip, and only on this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The way back in if everything else is lost. On paper, never sent anywhere</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>One gesture throws the key out of memory and blocks fingerprint</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A sleeping laptop stops being an easy target</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing to do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation type="unfinished">উপলব্ধ নেই</translation>
+        </message>
+        <message>
+            <source>No TPM chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Already done</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 restart, %1 min</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation type="unfinished">%1 মিনিট</translation>
+        </message>
+        <message>
+            <source>To turn encryption off, choose Just a home PC in Your needs.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Encrypting a disk in place isn't available yet.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC has no TPM chip.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC started the old way (legacy BIOS), which has no Secure Boot.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Working out the plan for this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without Secure Boot, someone with this PC could change how it starts and catch your password the next time you type it. TPM plus PIN needs it too.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without a YubiKey, a copied disk can be guessed at for as long as someone likes, so your password has to be long.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without TPM plus PIN, there's no short PIN that only works on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without checking your recovery key, you won't know it still works until the day you need it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without Lockdown, a PC taken while it's on is only behind the lock screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Without cold sleep, a sleeping laptop keeps its key in memory for as long as it sleeps.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectPrint</name>
+        <message>
+            <source>Print</source>
+            <translation type="unfinished">প্রিন্ট করুন</translation>
+        </message>
+    </context>
+    <context>
+        <name>ProtectRail</name>
+        <message>
+            <source>Protect this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You can stop at any point. Nothing changes until you confirm each step.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectRecoveryPage</name>
+        <message>
+            <source>Check you still have your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The way back in if everything else is lost. Wild OS made it when it was installed and showed it once. It isn't kept anywhere on this PC, so only your copy counts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>I've saved it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">চালিয়ে যান</translation>
+        </message>
+        <message>
+            <source>Type your recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Six groups of five letters and numbers, from your copy. Capitals and dashes are added for you.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>XXXXX-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That key opens the disk. Keep your copy where it is.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>That key doesn't open the disk. Check each group against your copy, or make a new key below.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lost it, or has someone else seen it?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Make a new one. The old key stops working once the new one has opened the disk.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Make a new recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your disk password or current recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Needed to add the new key to the disk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Make key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">বাতিল</translation>
+        </message>
+        <message>
+            <source>Your new recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Print</source>
+            <translation type="unfinished">প্রিন্ট করুন</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Hide QR</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show as QR</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check you have it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Losing your YubiKey and forgetting your PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A motherboard repair that wipes the security chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Being locked out after too many wrong PINs</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forgetting your PIN and your password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forgetting your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>30 characters, 150 random bits, too many combinations to guess, quantum computers included. It opens the disk on its own. It's made on this PC, shown once, and never sent anywhere.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who finds it can open your disk. Write it down and keep it away from the PC, ideally in two places. If you lose it and your key, nobody can get your files back, us included.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Anyone who finds it can open your disk. Write it down and keep it away from the PC, ideally in two places. If you lose it and forget your password, nobody can get your files back, us included.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>For: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectSecureBootPage</name>
+        <message>
+            <source>Boot Configuration &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Security &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Advanced &gt; Secure Boot Configuration</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Boot &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Boot &gt; Secure Boot (set a supervisor password first)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Settings &gt; Security &gt; Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turn on Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Makes sure only Wild OS's own start-up files can run, so nobody can quietly swap them while you're away.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">চালিয়ে যান</translation>
+        </message>
+        <message>
+            <source>I've switched it on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot still reads as off. Restart into the firmware and switch it on, or skip this step.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done for you</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS start-up files are signed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation type="unfinished">সম্পন্ন</translation>
+        </message>
+        <message>
+            <source>Wild OS key added to this PC's firmware list</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch Secure Boot on in the firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your turn</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not available</source>
+            <translation type="unfinished">উপলব্ধ নেই</translation>
+        </message>
+        <message>
+            <source>One thing we can't do from here</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC can't use Secure Boot</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It started the old way (legacy BIOS), which has no Secure Boot. Skip this step; everything else still works.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC restarts straight away. Save anything open first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation type="unfinished">এখনই রিস্টার্ট করুন</translation>
+        </message>
+        <message>
+            <source>Restart into firmware</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">বাতিল</translation>
+        </message>
+        <message>
+            <source>Where to find it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone changing the start-up files while the PC is out of your sight, so the next time you type your password, they get a copy of it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Malware that hides below Wild OS and loads before it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>When the PC starts, the firmware checks every start-up file carries a trusted signature before running it. A changed file has no valid signature, so it never runs. It also lets the security chip check start-up later in this set-up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Rare and targeted, but it's the one attack that beats a strong password. Without Secure Boot, the TPM step later is not offered.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>PC makers only let you switch Secure Boot on in the firmware screen. We'll restart straight into it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On this PC (%1) it's under %2.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On this PC it's under %1.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It's usually under Security or Boot, and called Secure Boot. Some PCs need a firmware password set before it can be changed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch it on, choose Save and Exit, then open Protect this PC again to carry on.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectSleepPage</name>
+        <message>
+            <source>15 minutes</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>15 min</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>30 minutes</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>30 min</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation type="unfinished">1 ঘণ্টা</translation>
+        </message>
+        <message>
+            <source>3 hours</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Never</source>
+            <translation type="unfinished">কখনও না</translation>
+        </message>
+        <message>
+            <source>Sleep that turns cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Most laptops are taken asleep, not switched off. This makes a sleeping laptop just as hard to get into as one that's off.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>After sleeping for</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Lid closed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Key in memory</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Key wiped, unlock needed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set up for you</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wake alarm set for the time you choose</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Critical battery shuts down instead of sleeping on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The most common case: a laptop taken from a bag, a car or a hotel room while asleep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reading the key out of memory from a sleeping PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep as normal, so a quick break costs nothing. Once the laptop has been asleep for the time you choose, it wakes for a moment, wipes the key from memory and goes back to sleep.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waking after the cut-off takes a few seconds longer and asks for %1. Your apps are still where you left them.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectTpmPage</name>
+        <message>
+            <source>Step 6 of 10, part 2 of 2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Step 6 of 10</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your second way in: TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Open the disk with TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>If your YubiKey is lost or at home, this PC's own security chip and a PIN still let you in, and only on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This PC's own security chip and a short PIN open the disk, and only on this PC.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">চালিয়ে যান</translation>
+        </message>
+        <message>
+            <source>Change PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN needs Secure Boot on, so this PC can't use it yet. Turn on Secure Boot first, then come back to this step, or carry on without it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your start-up PIN is set and opened the disk when checked.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose a start-up PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>6 to 20 digits. It can be short because the chip, not the disk, checks it. Don't reuse your phone PIN.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Letters allowed too, if you'd rather</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wrong tries</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The chip makes you wait longer after each one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Opens only if</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot is on, with the same keys as today</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>After an update</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keeps working, nothing to redo</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Taking the drive out and guessing the PIN on another computer: the disk won't open anywhere but here</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Endless guessing on this PC: the chip counts wrong tries and locks out</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up files changed while you were away: the chip spots it and keeps the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The security chip on the motherboard holds a copy of the disk key. It hands it over only when the PIN is right and start-up matches what Secure Boot allows.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Never used without a PIN. A chip with no PIN opens the disk for whoever switches the PC on.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectUnlockField</name>
+        <message>
+            <source>Your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The password you type when this PC starts</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectUnlockPage</name>
+        <message>
+            <source>How should the disk open at start-up?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This is what someone would need to get past if they took your PC while it was switched off. Fingerprint is never used here: it can be taken from you.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Password</source>
+            <translation type="unfinished">পাসওয়ার্ড</translation>
+        </message>
+        <message>
+            <source>Strong with 5 or 6 random words</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Works on any PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Only as strong as the password. A copied disk can be guessed at forever</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>TPM plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Strong</source>
+            <translation type="unfinished">জোরালো</translation>
+        </message>
+        <message>
+            <source>A short PIN is safe: the chip locks out after a few wrong tries</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Only opens on this PC, and only if start-up wasn't changed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey plus PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Very strong</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Needs the key in your hand and the PIN in your head</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key locks itself after 8 wrong PINs</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not on this PC: no TPM chip</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not offered: the security chip with no PIN (Windows' default). It opens the disk for anyone who switches the PC on.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 uses all three, in this order.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The YubiKey is how you start the PC day to day. TPM plus PIN is your way in if the key is lost or left at home. Your password still works after both, as the long way in.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>YubiKey first, then your password.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The YubiKey is how you start the PC day to day. Your password still works if the key is lost or left at home.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>PIN first, then your password.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up asks for your PIN, checked by this PC's chip. Your password still works if the chip won't open the disk.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Password only.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start-up keeps asking for your disk password, as it does now.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectWindow</name>
+        <message>
+            <source>Just a home PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Everyday</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On the move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Peak protection</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your needs</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your plan</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Secure Boot</source>
+            <translation type="unfinished">সিকিউর বুট</translation>
+        </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation type="unfinished">ডিস্ক এনক্রিপশন</translation>
+        </message>
+        <message>
+            <source>Start-up unlock</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Recovery</source>
+            <translation type="unfinished">রিকভারি</translation>
+        </message>
+        <message>
+            <source>Lockdown</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sleep turns cold</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Protect this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>your YubiKey and PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>your start-up PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>your disk password</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation type="unfinished">1 ঘণ্টা</translation>
+        </message>
+        <message>
+            <source>3 hours</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation type="unfinished">%1 মিনিট</translation>
+        </message>
+        <message>
+            <source>Unknown</source>
+            <translation type="unfinished">অজানা</translation>
+        </message>
+        <message>
+            <source>The administrator password wasn't given, so nothing was changed.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ProtectYubiKeyPage</name>
+        <message>
+            <source>Step 6 of 10, part 1 of 2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Step 6 of 10</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a backup YubiKey</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Set up your YubiKey</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Two parts together: a key you carry and a PIN only you know. Either one alone opens nothing.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">চালিয়ে যান</translation>
+        </message>
+        <message>
+            <source>Link the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug in your backup key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Plug in your key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type the key's PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Touch the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a backup key (recommended)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 found</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 keys found. Leave only the one to link plugged in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Unplug the first key, then plug in the backup one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Any USB port. A YubiKey 5 or any FIDO2 key works</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Kept on the key itself, so it works on any PC. A new key with no PIN takes this one</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The key flashes. Touch it to link it to this disk, then once more to check</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A second key kept somewhere safe, in case this one is lost</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Check again</source>
+            <translation type="unfinished">আবার পরীক্ষা করুন</translation>
+        </message>
+        <message>
+            <source>Key PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add a backup key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Touch your key now</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Waiting for the key</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>A thief who has the PC and has watched you type your PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Someone who has stolen your key but doesn't know the PIN</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Guessing on another computer: the key itself counts wrong PINs and locks after 8</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The disk key is sealed with a secret that never leaves the YubiKey. At start-up the PC asks the key to unseal it, and the key only answers after the right PIN and a touch from a real finger.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keep the backup key and recovery key apart from the PC. If someone takes the laptop and its bag, the key in the bag goes with it.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -12234,7 +15616,7 @@
             <translation>কমপক্ষে 4 GB মেমরি লাগবে, কারণ ডিস্ক মোছার সময় Wild OS মেমরি থেকে চলে।</translation>
         </message>
         <message>
-            <source>REMOVED</source>
+            <source>Removed</source>
             <translation>সরানো হবে</translation>
         </message>
         <message>
@@ -12254,7 +15636,7 @@
             <translation>ডিস্কের পাসওয়ার্ড ও রিকভারি কী; নতুন একটি আপনি বেছে নেবেন</translation>
         </message>
         <message>
-            <source>KEPT</source>
+            <source>Kept</source>
             <translation>রাখা হবে</translation>
         </message>
         <message>
@@ -13350,6 +16732,10 @@
             <source>Password hint (optional)</source>
             <translation>পাসওয়ার্ডের ইঙ্গিত (ঐচ্ছিক)</translation>
         </message>
+        <message>
+            <source>Unlocks the lock screen. The sign-in screen asks for your password while Advanced protection's "Fingerprint and PIN need your password sometimes" is on.</source>
+            <translation>লক স্ক্রিন খোলে। উন্নত সুরক্ষার "আঙুলের ছাপ ও PIN-এর মাঝে মাঝে পাসওয়ার্ড লাগে" চালু থাকা পর্যন্ত সাইন-ইন স্ক্রিন আপনার পাসওয়ার্ড চায়।</translation>
+        </message>
     </context>
     <context>
         <name>SlowBounceKeysPage</name>
@@ -13815,6 +17201,132 @@
         </message>
     </context>
     <context>
+        <name>SteamGamesPage</name>
+        <message>
+            <source>Steam and 32-bit games</source>
+            <translation>Steam ও 32-বিট গেম</translation>
+        </message>
+        <message>
+            <source>GameMode</source>
+            <translation>GameMode</translation>
+        </message>
+        <message>
+            <source>Full processor speed while a game runs</source>
+            <translation>গেম চলার সময় প্রসেসরের পূর্ণ গতি</translation>
+        </message>
+        <message>
+            <source>On. In Steam, right-click a game, choose Properties and add gamemoderun %command% to its launch options. A few games turn it on by themselves.</source>
+            <translation>চালু। Steam-এ কোনো গেমে রাইট-ক্লিক করে Properties বেছে নিন এবং লঞ্চ অপশনে gamemoderun %command% যোগ করুন। কিছু গেম নিজেই এটি চালু করে।</translation>
+        </message>
+        <message>
+            <source>Comes with Steam and 32-bit apps. Turn that on above to use it.</source>
+            <translation>Steam ও 32-বিট অ্যাপের সঙ্গে আসে। ব্যবহার করতে উপরে সেটি চালু করুন।</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>চালু</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>বন্ধ</translation>
+        </message>
+        <message>
+            <source>Off. Games run at the processor's usual speed.</source>
+            <translation>বন্ধ। গেমগুলো প্রসেসরের স্বাভাবিক গতিতে চলে।</translation>
+        </message>
+    </context>
+    <context>
+        <name>SteamGamingSection</name>
+        <message>
+            <source>Compatibility</source>
+            <translation>সামঞ্জস্য</translation>
+        </message>
+        <message>
+            <source>Learn more</source>
+            <translation>আরও জানুন</translation>
+        </message>
+        <message>
+            <source>Learn more about Steam and 32-bit apps</source>
+            <translation>Steam ও 32-বিট অ্যাপ সম্পর্কে আরও জানুন</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps</source>
+            <translation>Steam ও 32-বিট অ্যাপ</translation>
+        </message>
+        <message>
+            <source>Off at Strict and Maximum protection, which keep the 32-bit part of the system out.</source>
+            <translation>কড়া ও সর্বোচ্চ সুরক্ষায় বন্ধ, যা সিস্টেমের 32-বিট অংশ বাইরে রাখে।</translation>
+        </message>
+        <message>
+            <source>Turning it on. This can take a minute or two…</source>
+            <translation>চালু করা হচ্ছে। এক-দুই মিনিট লাগতে পারে…</translation>
+        </message>
+        <message>
+            <source>Turning it off. This can take a minute or two…</source>
+            <translation>বন্ধ করা হচ্ছে। এক-দুই মিনিট লাগতে পারে…</translation>
+        </message>
+        <message>
+            <source>Restart to finish turning it on.</source>
+            <translation>চালু করা শেষ করতে রিস্টার্ট করুন।</translation>
+        </message>
+        <message>
+            <source>Restart to finish turning it off.</source>
+            <translation>বন্ধ করা শেষ করতে রিস্টার্ট করুন।</translation>
+        </message>
+        <message>
+            <source>On. Steam, older games and game controllers work, and your protection is a little lower while it is.</source>
+            <translation>চালু। Steam, পুরনো গেম ও গেম কন্ট্রোলার কাজ করে, এবং এটি চালু থাকলে আপনার সুরক্ষা সামান্য কমে।</translation>
+        </message>
+        <message>
+            <source>Off for security. Steam and many older games are 32-bit and need this on, and it also turns on Steam's game controller support. Turning it on lowers your protection a little and needs a restart.</source>
+            <translation>নিরাপত্তার জন্য বন্ধ। Steam ও অনেক পুরনো গেম 32-বিট এবং এটি চালু থাকা দরকার, আর এতে Steam-এর গেম কন্ট্রোলার সমর্থনও চালু হয়। চালু করলে আপনার সুরক্ষা সামান্য কমে এবং রিস্টার্ট লাগে।</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>চালু</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>বন্ধ</translation>
+        </message>
+        <message>
+            <source>Strict and Maximum protection keep this off</source>
+            <translation>কড়া ও সর্বোচ্চ সুরক্ষা এটি বন্ধ রাখে</translation>
+        </message>
+        <message>
+            <source>Show a performance overlay in games</source>
+            <translation>গেমে পারফরম্যান্স ওভারলে দেখান</translation>
+        </message>
+        <message>
+            <source>Turning it off…</source>
+            <translation>বন্ধ করা হচ্ছে…</translation>
+        </message>
+        <message>
+            <source>Downloading the overlay…</source>
+            <translation>ওভারলে ডাউনলোড হচ্ছে…</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
+            <translation>ফ্রেম রেট, ফ্রেম টাইম, এবং প্রসেসর ও গ্রাফিক্সের লোড ও তাপমাত্রা। আগে Store থেকে Steam ইনস্টল করুন।</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
+            <translation>Vulkan ও Proton গেমে ফ্রেম রেট, ফ্রেম টাইম, এবং প্রসেসর ও গ্রাফিক্সের লোড ও তাপমাত্রা। বাঁ Shift+F12 এটি লুকায়।</translation>
+        </message>
+        <message>
+            <source>Restart to apply</source>
+            <translation>প্রয়োগ করতে রিস্টার্ট করুন</translation>
+        </message>
+        <message>
+            <source>Open apps are asked to save first.</source>
+            <translation>খোলা অ্যাপকে আগে সংরক্ষণ করতে বলা হয়।</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>এখনই রিস্টার্ট করুন</translation>
+        </message>
+    </context>
+    <context>
         <name>StoragePage</name>
         <message>
             <source>%1 used of %2</source>
@@ -14097,6 +17609,110 @@
             <source>Move the pointer to the top of the screen to show it</source>
             <translation>দেখাতে পয়েন্টারটি স্ক্রিনের উপরে নিন</translation>
         </message>
+        <message>
+            <source>App grid</source>
+            <translation>অ্যাপ গ্রিড</translation>
+        </message>
+        <message>
+            <source>Wild OS logo</source>
+            <translation>Wild OS লোগো</translation>
+        </message>
+        <message>
+            <source>Start button</source>
+            <translation>স্টার্ট বোতাম</translation>
+        </message>
+        <message>
+            <source>How tall the taskbar is. Icons, the tray and the clock scale with it.</source>
+            <translation>টাস্কবার কতটা উঁচু। আইকন, ট্রে ও ঘড়ির আকারও এর সাথে বদলায়।</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>টাস্কবারের আকার</translation>
+        </message>
+        <message>
+            <source>Small</source>
+            <translation>ছোট</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>স্ট্যান্ডার্ড</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>বড়</translation>
+        </message>
+        <message>
+            <source>Resize by dragging its top edge</source>
+            <translation>উপরের কিনারা টেনে আকার বদলান</translation>
+        </message>
+        <message>
+            <source>Drag the taskbar's edge up or down and it settles on the nearest size</source>
+            <translation>টাস্কবারের কিনারা উপরে বা নিচে টানুন, এটি সবচেয়ে কাছের আকারে বসে যাবে</translation>
+        </message>
+        <message>
+            <source>Go smaller when it fills up</source>
+            <translation>ভরে গেলে ছোট হয়ে যাবে</translation>
+        </message>
+        <message>
+            <source>If open apps run out of room, the taskbar drops a size until they fit again</source>
+            <translation>খোলা অ্যাপের জায়গা না থাকলে, সেগুলো আবার না আঁটা পর্যন্ত টাস্কবার এক ধাপ ছোট হয়</translation>
+        </message>
+        <message>
+            <source>%1 px</source>
+            <translation>%1 px</translation>
+        </message>
+        <message>
+            <source>Windows stop beside it</source>
+            <translation>উইন্ডো এর পাশে থামে</translation>
+        </message>
+        <message>
+            <source>Move the pointer to the left edge of the screen to show it</source>
+            <translation>দেখাতে পয়েন্টারটি স্ক্রিনের বাম কিনারায় নিন</translation>
+        </message>
+        <message>
+            <source>Move the pointer to the right edge of the screen to show it</source>
+            <translation>দেখাতে পয়েন্টারটি স্ক্রিনের ডান কিনারায় নিন</translation>
+        </message>
+        <message>
+            <source>Size and position</source>
+            <translation>আকার ও অবস্থান</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>অবস্থান</translation>
+        </message>
+        <message>
+            <source>On the left or right it shows icons only and windows get the full height of the screen</source>
+            <translation>বামে বা ডানে থাকলে এটি শুধু আইকন দেখায় এবং উইন্ডো স্ক্রিনের পুরো উচ্চতা পায়</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>নিচে</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>উপরে</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>বামে</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>ডানে</translation>
+        </message>
+        <message>
+            <source>How wide the taskbar is. Icons, the tray and the clock scale with it.</source>
+            <translation>টাস্কবার কতটা চওড়া। আইকন, ট্রে ও ঘড়ির আকারও এর সাথে বদলায়।</translation>
+        </message>
+        <message>
+            <source>Resize by dragging its inner edge</source>
+            <translation>ভেতরের কিনারা টেনে আকার বদলান</translation>
+        </message>
+        <message>
+            <source>Drag the taskbar's edge left or right and it settles on the nearest size</source>
+            <translation>টাস্কবারের কিনারা বামে বা ডানে টানুন, এটি সবচেয়ে কাছের আকারে বসে যাবে</translation>
+        </message>
     </context>
     <context>
         <name>TextSizeBox</name>
@@ -14366,6 +17982,137 @@
         <message>
             <source>Add a layout and switch between them</source>
             <translation>একটি লেআউট যোগ করুন এবং সেগুলোর মধ্যে বদল করুন</translation>
+        </message>
+    </context>
+    <context>
+        <name>TopBarPage</name>
+        <message>
+            <source>Display %1, %2</source>
+            <translation>ডিসপ্লে %1, %2</translation>
+        </message>
+        <message>
+            <source>Display %1</source>
+            <translation>ডিসপ্লে %1</translation>
+        </message>
+        <message>
+            <source>%1 (main display)</source>
+            <translation>%1 (প্রধান ডিসপ্লে)</translation>
+        </message>
+        <message>
+            <source>Show the top bar</source>
+            <translation>টপ বার দেখান</translation>
+        </message>
+        <message>
+            <source>A second bar for shortcuts, what is playing and live readings. The taskbar stays as it is.</source>
+            <translation>শর্টকাট, এখন যা চলছে এবং লাইভ রিডিংয়ের জন্য দ্বিতীয় একটি বার। টাস্কবার যেমন আছে তেমনই থাকবে।</translation>
+        </message>
+        <message>
+            <source>What is on it</source>
+            <translation>এতে কী থাকবে</translation>
+        </message>
+        <message>
+            <source>Add, remove and move things between the left, middle and right.</source>
+            <translation>বাম, মাঝ ও ডানের মধ্যে আইটেম যোগ করুন, সরান ও সরিয়ে নিন।</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>টপ বার সম্পাদনা করুন</translation>
+        </message>
+        <message>
+            <source>Size and position</source>
+            <translation>আকার ও অবস্থান</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>আকার</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>স্ট্যান্ডার্ড</translation>
+        </message>
+        <message>
+            <source>Names beside icons</source>
+            <translation>আইকনের পাশে নাম</translation>
+        </message>
+        <message>
+            <source>Compact</source>
+            <translation>কমপ্যাক্ট</translation>
+        </message>
+        <message>
+            <source>Slimmer, icons and numbers only</source>
+            <translation>আরও সরু, শুধু আইকন ও সংখ্যা</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>কোথায় থাকবে</translation>
+        </message>
+        <message>
+            <source>Pick a display, then where its bar goes. On the left or right it stands upright and shows icons only.</source>
+            <translation>একটি ডিসপ্লে বেছে নিন, তারপর তার বার কোথায় বসবে ঠিক করুন। বাঁ বা ডানে এটি খাড়াভাবে থাকে এবং শুধু আইকন দেখায়।</translation>
+        </message>
+        <message>
+            <source>On the left or right it stands upright and shows icons only.</source>
+            <translation>বাঁ বা ডানে এটি খাড়াভাবে থাকে এবং শুধু আইকন দেখায়।</translation>
+        </message>
+        <message>
+            <source>Display</source>
+            <translation>ডিসপ্লে</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>উপরে</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>বামে</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>ডানে</translation>
+        </message>
+        <message>
+            <source>Hide until the pointer touches the edge</source>
+            <translation>পয়েন্টার প্রান্ত স্পর্শ না করা পর্যন্ত লুকিয়ে রাখুন</translation>
+        </message>
+        <message>
+            <source>Windows can then use the full height of the screen.</source>
+            <translation>তখন উইন্ডো স্ক্রিনের পুরো উচ্চতা ব্যবহার করতে পারবে।</translation>
+        </message>
+        <message>
+            <source>Other displays</source>
+            <translation>অন্যান্য ডিসপ্লে</translation>
+        </message>
+        <message>
+            <source>Each display can have its own bar, in its own place, with its own layout.</source>
+            <translation>প্রতিটি ডিসপ্লের নিজস্ব বার, নিজস্ব জায়গা ও নিজস্ব বিন্যাস থাকতে পারে।</translation>
+        </message>
+        <message>
+            <source>Same as the main display</source>
+            <translation>প্রধান ডিসপ্লের মতো</translation>
+        </message>
+        <message>
+            <source>Each display with its own bar</source>
+            <translation>প্রতিটি ডিসপ্লে নিজস্ব বারসহ</translation>
+        </message>
+        <message>
+            <source>Look</source>
+            <translation>চেহারা</translation>
+        </message>
+        <message>
+            <source>Glass</source>
+            <translation>গ্লাস</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>স্বচ্ছ</translation>
+        </message>
+        <message>
+            <source>Glass is see-through and blurred. Clear lets the wallpaper through. Taskbar uses the taskbar's colour.</source>
+            <translation>গ্লাস স্বচ্ছ ও ঝাপসা। স্বচ্ছ হলে ওয়ালপেপার দেখা যায়। টাস্কবার টাস্কবারের রং নেয়।</translation>
+        </message>
+        <message>
+            <source>Taskbar</source>
+            <translation>টাস্কবার</translation>
         </message>
     </context>
     <context>
@@ -14714,6 +18461,10 @@
     </context>
     <context>
         <name>UpdatePage</name>
+        <message>
+            <source>%1, build %2.</source>
+            <translation>%1, বিল্ড %2।</translation>
+        </message>
         <message>
             <source>Last checked %1.</source>
             <translation>সর্বশেষ যাচাই: %1।</translation>
@@ -15137,6 +18888,10 @@
         <message>
             <source>Close</source>
             <translation>বন্ধ করুন</translation>
+        </message>
+        <message>
+            <source>Check again</source>
+            <translation>আবার পরীক্ষা করুন</translation>
         </message>
     </context>
     <context>
@@ -15591,6 +19346,159 @@
         <message>
             <source>Cancel</source>
             <translation>বাতিল</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsGames</name>
+        <message>
+            <source>Windows drive</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Drive</source>
+            <translation type="unfinished">ড্রাইভ</translation>
+        </message>
+        <message>
+            <source>%1 (%2 GB)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The setting could not be changed.</source>
+            <translation type="unfinished">সেটিংটি বদলানো যায়নি।</translation>
+        </message>
+        <message>
+            <source>Install Steam from the Store and open it once first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The download did not match what Wild OS expects, so it was not used. Try again later.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS Proton could not be downloaded. Check you're online and try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows left this drive hibernated, because Fast Startup is on. In Windows, open Control Panel, Power Options, "Choose what the power buttons do", untick "Turn on fast startup" and shut down. Then try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Windows did not shut down cleanly last time. Start Windows, shut it down normally, then try again.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing was changed because the password was not given.</source>
+            <translation type="unfinished">পাসওয়ার্ড দেওয়া হয়নি বলে কিছুই বদলানো হয়নি।</translation>
+        </message>
+        <message>
+            <source>The drive could not be set up.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The drive could not be changed.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>WindowsGamesSection</name>
+        <message>
+            <source>Windows games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS Proton</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Install Steam from the Store and open it once first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Setting it up…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Downloading… %1%</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed. Mods load, games start with a current Microsoft C++ runtime, and HDR works on an HDR screen, with nothing to type in Steam.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Runs Windows games the way they run on Windows: mods load, HDR works on an HDR screen, and known problems are fixed for you. A %1 MB download.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation type="unfinished">ইনস্টল হয়েছে</translation>
+        </message>
+        <message>
+            <source>Install</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Use it for every Windows game</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam picks this up once you close it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam runs every Windows game with Wild OS Proton unless you choose another in a game's Properties.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation type="unfinished">চালু</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation type="unfinished">বন্ধ</translation>
+        </message>
+        <message>
+            <source>Use Wild OS Proton for every Windows game</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>HDR in games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>While HDR is on in Display, games that support it can use it. Turn HDR on in the game's own settings too.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Games installed in Windows</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Steam plays the games on these drives without copying them, with their Windows settings and saves. Games you install or remove in Windows show up here the next time you sign in.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Not used for games.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No Steam games installed on it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message numerus="yes">
+            <source>%n game(s) in Steam</source>
+            <translation type="unfinished">
+                <numerusform />
+                <numerusform />
+            </translation>
+        </message>
+        <message>
+            <source>Stop using</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Use for games</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 wordt geopend met %2 precies zoals je het had achtergelaten.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Toegankelijkheid</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Plaktoetsen zijn uitgeschakeld</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Druk vijf keer op Shift om ze weer in te schakelen.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Beveiligingsopties</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Plaktoetsen inschakelen?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Met plaktoetsen druk je de toetsen van een sneltoets, zoals Shift, Ctrl, Alt en Super, één voor één in. Vijf keer op Shift drukken schakelt ze in of uit.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Instellingen voor toetsenbordtoegankelijkheid</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Nee</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Inschakelen</translation>
         </message>
     </context>
     <context>

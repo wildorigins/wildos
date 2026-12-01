@@ -26,7 +26,7 @@ Rectangle {
         from: 0.4
         to: 1
         duration: 120
-        easing.type: Easing.OutCubic
+        easing: UI.Style.easeOut
     }
 
     property alias view: message
@@ -452,6 +452,7 @@ Rectangle {
             textColor: UI.Style.ink
             linkColor: UI.Style.accent
             quoteColor: UI.Style.inkMuted
+            selectionColor: Qt.rgba(UI.Style.accent.r, UI.Style.accent.g, UI.Style.accent.b, message.paper ? 0.28 : 0.36)
             fontSize: 14.5 * UI.Style.textScale
             onLinkActivated: function (url) {
                 pane.openLink(url);
@@ -492,6 +493,9 @@ Rectangle {
         id: bodyMenu
         property string link
         entries: [
+            { text: qsTr("Copy"), icon: "copy", enabled: html.hasSelection, run: () => html.copy() },
+            { text: qsTr("Select all"), run: () => html.selectAll() },
+            { separator: true },
             { text: qsTr("Open link"), icon: "external", enabled: bodyMenu.link.length > 0, run: () => pane.openLink(bodyMenu.link) },
             { text: qsTr("Copy link address"), icon: "link", enabled: bodyMenu.link.length > 0, run: () => message.copyToClipboard(bodyMenu.link.replace(/^mailto:/, "")) },
             { separator: true },

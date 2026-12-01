@@ -9,6 +9,8 @@
 #                 - firmware the kernel asked for and didn't find is
 #                   installed from Debian straight away (it only adds files),
 #                   and whoever is signed in is told to restart;
+#                 - a sound chip whose DSP fails to start is switched to
+#                   the older driver, which works after a restart;
 #                 - an NVIDIA card Debian's driver supports, still on the
 #                   open driver, and a Broadcom Wi-Fi chip with no driver
 #                   get one notification each, whose button opens the page
@@ -129,6 +131,34 @@ EOF
     fi
 }
 
+# Intel's newer sound driver (SOF) runs firmware on the chip's DSP. On some
+# Comet Lake laptops (ThinkPad T14 Gen 1, X1 Yoga Gen 5) the DSP never
+# starts, so there is no sound device at all, not even the headphone jack.
+# The older HDA driver drives the same speakers and jack without the DSP;
+# it can't use the built-in digital microphones, which the failed DSP
+# couldn't either. Applied once: removing the file goes back to SOF.
+SOUND_FALLBACK=/etc/modprobe.d/wildos-sound-legacy.conf
+
+sound() {
+    [ -e "$SOUND_FALLBACK" ] && return 0
+    kernel=$(journalctl -k -b -o cat --no-pager 2>/dev/null | grep '^sof-audio-pci')
+    printf '%s\n' "$kernel" | grep -q -e 'Failed to start DSP' -e 'failed to boot DSP firmware' || return 0
+    # Without an HDA codec the older driver has nothing to drive either.
+    printf '%s\n' "$kernel" | grep -q 'hda codecs found' || return 0
+    log "sound: the DSP didn't start, using the HDA driver from the next start-up"
+    cat > "$SOUND_FALLBACK" <<'EOF'
+# Written by Wild OS's driver check: this PC's sound DSP failed to start
+# with the SOF driver, so sound uses the HDA driver instead. Delete this
+# file and restart to try SOF again.
+options snd_intel_dspcfg dsp_driver=1
+EOF
+    people | while read -r uid user; do
+        as_person "$uid" "$user" notify-send --app-name="Wild OS" --icon=audio-speakers \
+            "Restart to get sound" \
+            "This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart." || true
+    done
+}
+
 offers() {
     if id=$(nvidia_card); then
         offer "nvidia-$id" nvidia
@@ -147,6 +177,7 @@ scan)
     exec 9> "$STATE/lock"
     flock 9
     firmware
+    sound
     offers
     ;;
 offer)

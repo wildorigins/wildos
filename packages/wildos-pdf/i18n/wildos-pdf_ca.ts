@@ -390,8 +390,8 @@
             <translation>Tanca</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>LES TEVES SIGNATURES</translation>
+            <source>Your signatures</source>
+            <translation>Les teves signatures</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Llegeix, omple i signa</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Res no surt d'aquest PC</translation>
+            <source>The original stays as it is</source>
+            <translation>L'original es queda tal com està</translation>
         </message>
     </context>
 </TS>

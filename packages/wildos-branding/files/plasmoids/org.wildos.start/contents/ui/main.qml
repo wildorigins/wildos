@@ -40,8 +40,8 @@ PlasmoidItem {
     }
 
     // Set by the Start button: an item in the panel whose centre is the centre
-    // of the screen, or the button's own with the taskbar aligned left. The
-    // popup is anchored to it.
+    // of the screen, or the button's own with the taskbar aligned left or on
+    // the left or right edge. The popup is anchored to it.
     property Item popupAnchor: null
 
     // Settings aligns the taskbar left by switching off the spacer before
@@ -371,6 +371,13 @@ PlasmoidItem {
                 run: () => UI.System.setDedicatedGraphics(favoriteId, !dedicated) });
         }
         const last = [];
+        const program = favoriteId.indexOf("wildos-winapp-") < 0 ? UI.System.programFile(favoriteId) : "";
+        if (program.length > 0) {
+            last.push({ text: qsTr("Open file location"), icon: "open-folder", run: () => {
+                UI.System.showInFolder(program);
+                start.close();
+            } });
+        }
         if (hasWildSettings && isSandboxed(favoriteId)) {
             last.push({ text: qsTr("App permissions"), icon: "shield", run: () => start.openSettingsPage("apppermissions") });
         }

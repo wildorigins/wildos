@@ -6,8 +6,13 @@
 #include "settings.h"
 
 #include <QCoreApplication>
+#include <QFile>
 #include <QDir>
 #include <QFileInfo>
+#include <QFileSystemWatcher>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QStandardPaths>
 
 namespace
@@ -23,6 +28,24 @@ bool isNetwork(const QUrl &url)
 
 // How a pinned folder is stored: a clean local path, or a network address
 // without a password, which KIO keeps in the wallet instead.
+// The linked phone's name, from the phone link's own list, or empty.
+// Read from the file, so Files never starts the phone link itself.
+QString linkedPhone()
+{
+    QFile file(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-link/devices.json"));
+    if (!file.open(QIODevice::ReadOnly)) {
+        return {};
+    }
+    for (const QJsonValue &value : QJsonDocument::fromJson(file.readAll()).array()) {
+        const QJsonObject device = value.toObject();
+        if (device.value(QStringLiteral("type")).toString() == QLatin1String("phone")) {
+            const QString name = device.value(QStringLiteral("name")).toString();
+            return name.isEmpty() ? QCoreApplication::translate("PlacesModel", "Phone") : name;
+        }
+    }
+    return {};
+}
+
 QString pinAddress(const QUrl &url)
 {
     if (url.isLocalFile()) {
@@ -44,6 +67,19 @@ PlacesModel::PlacesModel(QObject *parent)
 {
     reload();
     connect(Drives::instance(), &Drives::changed, this, &PlacesModel::reload);
+    // A phone paired or unpaired while Files is open.
+    const QString linkDir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-link");
+    if (QFileInfo::exists(linkDir)) {
+        auto *watcher = new QFileSystemWatcher({linkDir}, this);
+        connect(watcher, &QFileSystemWatcher::directoryChanged, this, [this] {
+            const bool shown = std::any_of(m_places.cbegin(), m_places.cend(), [](const Place &p) {
+                return p.kind == QLatin1String("phone");
+            });
+            if (shown != !linkedPhone().isEmpty()) {
+                reload();
+            }
+        });
+    }
     connect(FileOps::instance(), &FileOps::binCountChanged, this, [this] {
         for (int i = 0; i < m_places.size(); ++i) {
             if (m_places.at(i).kind == QStringLiteral("bin")) {
@@ -91,6 +127,10 @@ void PlacesModel::reload()
     }
     places.append({QString(), QString(), QUrl(), QStringLiteral("separator"), QString(), false});
     places.append({QCoreApplication::translate("PlacesModel", "This computer"), QStringLiteral("computer"), FolderModel::computerUrl(), QStringLiteral("computer"), QString(), false});
+    // The linked phone's shared folders, read-only, through phone:/.
+    if (const QString phone = linkedPhone(); !phone.isEmpty()) {
+        places.append({phone, QStringLiteral("phone"), QUrl(QStringLiteral("phone:/")), QStringLiteral("phone"), QString(), false});
+    }
     const auto drives = Drives::instance()->list();
     for (const Drive &drive : drives) {
         if (drive.system) {

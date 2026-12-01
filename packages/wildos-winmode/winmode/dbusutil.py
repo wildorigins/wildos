@@ -3,9 +3,18 @@ callables that return a value, or take the invocation and answer later
 (for work that waits on libvirt or the guest)."""
 
 import inspect
+import os
 import threading
+import time
 
 from gi.repository import Gio, GLib
+
+from . import config
+
+# When something last asked for more than a status read, for
+# exit_when_unused().
+last_call = time.monotonic()
+PASSIVE = {"Status"}
 
 
 class Deferred:
@@ -65,6 +74,9 @@ class Exported:
         self.id = connection.register_object(path, self.info, self._call, None, None)
 
     def _call(self, connection, sender, path, interface, method, params, invocation):
+        global last_call
+        if method not in PASSIVE:
+            last_call = time.monotonic()
         entry = self.methods.get(method)
         if entry is None:
             invocation.return_dbus_error("org.freedesktop.DBus.Error.UnknownMethod", method)
@@ -93,3 +105,18 @@ class Exported:
     def emit(self, signal, signature=None, *values):
         self.connection.emit_signal(None, self.path, self.interface, signal,
                                     GLib.Variant(signature, values) if signature else None)
+
+
+def exit_when_unused(loop, seconds=120):
+    """Quit while Windows isn't set up and nothing has asked for anything
+    but its status for `seconds`. Both services are started on demand over
+    D-Bus, so the next call starts them again; until Windows is set up they
+    would otherwise sit in memory for the whole session after one look from
+    Settings."""
+    def check():
+        set_up = any(os.path.exists(os.path.join(config.STATE_DIR, name)) for name in ("domain.xml", "setting-up"))
+        if not set_up and time.monotonic() - last_call >= seconds:
+            loop.quit()
+            return False
+        return True
+    GLib.timeout_add_seconds(30, check)

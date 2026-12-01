@@ -3,8 +3,7 @@ import QtQuick.Layouts
 import WildOS.UI as UI
 
 // The left column (ReportDescribe.dc): the three steps, each a 26px
-// numbered disc that turns into a green tick once done, and the "Nothing
-// is sent for you" card at the foot.
+// numbered disc that turns into a green tick once done.
 Rectangle {
     id: nav
 
@@ -116,49 +115,6 @@ Rectangle {
 
         Item {
             Layout.fillHeight: true
-        }
-
-        Rectangle {
-            Layout.fillWidth: true
-            Layout.leftMargin: 4
-            Layout.rightMargin: 4
-            implicitHeight: card.implicitHeight + 24
-            radius: UI.Style.radiusPanel
-            color: Look.greenFill
-            border.width: 1
-            border.color: Look.greenEdge
-
-            Row {
-                id: card
-                x: 12
-                y: 12
-                width: parent.width - 24
-                spacing: 10
-
-                ReportIcon {
-                    name: "shield-check"
-                    size: 18
-                    color: Look.green
-                }
-                Column {
-                    width: parent.width - 28
-                    spacing: 3
-
-                    UI.Label {
-                        text: qsTr("Nothing is sent for you")
-                        size: 12.5
-                        font.weight: UI.Style.weightSemiBold
-                    }
-                    UI.Label {
-                        width: parent.width
-                        text: qsTr("There's no Wild OS server. You decide where it goes.")
-                        size: 11.5
-                        wrapMode: Text.WordWrap
-                        lineHeight: 1.2
-                        color: UI.Style.inkMuted
-                    }
-                }
-            }
         }
     }
 }

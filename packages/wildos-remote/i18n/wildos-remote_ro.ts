@@ -911,8 +911,8 @@
             <translation>Recente</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Ecranele sunt de la sfârșitul ultimei sesiuni, păstrate doar pe acest PC</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Ecranele sunt de la sfârșitul ultimei sesiuni</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Reconectare</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab pentru a accepta, continuați să tastați pentru a ignora. Istoricul rămâne pe acest PC</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab pentru a accepta, continuați să tastați pentru a ignora</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Gazde cunoscute</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Fără sincronizare în cloud</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Gazdele și cheile rămân doar pe acest PC. Parolele merg în portofelul de chei, și doar dacă bifați opțiunea.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Setări</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Fragment nou</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Comenzi pe care le rulați des, pregătite în panoul lateral al terminalului și sugerate pe măsură ce tastați. Rămân pe acest PC.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Comenzi pe care le rulați des, pregătite în panoul lateral al terminalului și sugerate pe măsură ce tastați.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminal și desktop la distanță într-unul singur</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Fără sincronizare în cloud</translation>
         </message>
     </context>
     <context>

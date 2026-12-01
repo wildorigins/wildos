@@ -1,0 +1,5 @@
+data/wildos-proton usr/bin
+data/settings-windows-drives usr/libexec/wildos
+data/pinned.json usr/share/wildos-proton
+tool/wildos-run usr/share/wildos-proton
+data/org.wildos.windows-drives.policy usr/share/polkit-1/actions

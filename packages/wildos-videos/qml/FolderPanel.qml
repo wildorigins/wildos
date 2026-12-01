@@ -101,7 +101,7 @@ Item {
                 }
                 UI.Label {
                     Layout.fillWidth: true
-                    text: qsTr("Picks up where you left off, on this PC only")
+                    text: qsTr("Picks up where you left off")
                     size: 12
                     color: UI.Style.inkMuted
                     wrapMode: Text.Wrap

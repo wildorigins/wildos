@@ -911,8 +911,8 @@
             <translation>最近使用した項目</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>画面は前回のセッション終了時のもので、この PC にのみ保存されています</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>画面は前回のセッション終了時のものです</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>再接続</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab キーで受け入れ、そのまま入力すると無視されます。履歴はこの PC にのみ保存されます</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab キーで受け入れ、そのまま入力すると無視されます</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>既知のホスト</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>クラウド同期なし</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>ホストとキーはこの PC にのみ保存されます。パスワードはキーリングに保存され、チェック ボックスをオンにした場合にのみ保存されます。</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>設定</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>新しいスニペット</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>よく実行するコマンドを、ターミナルのサイド パネルにまとめておき、入力時に候補として表示します。この PC にのみ保存されます。</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>よく実行するコマンドを、ターミナルのサイド パネルにまとめておき、入力時に候補として表示します。</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>ターミナルとリモート デスクトップを 1 つに</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>クラウド同期なし</translation>
         </message>
     </context>
     <context>

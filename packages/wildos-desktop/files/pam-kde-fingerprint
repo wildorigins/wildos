@@ -11,9 +11,15 @@
 # fingerprint-turn stops here when Sign-in options has "Sign in and unlock"
 # off, before the reader is ever asked, so the lock screen shows only the
 # password.
+#
+# pam_fprintd gives up after 30 seconds without a finger by default, and
+# the lock screen does not ask the reader again after that, so coming back
+# to a PC that locked a while ago meant typing the password. timeout=-1
+# keeps it listening for as long as the lock screen is up, as Windows Hello
+# does; three wrong fingers still end it.
 auth    requisite       pam_nologin.so
 auth    required        pam_succeed_if.so user != root quiet_success
 auth    requisite       pam_exec.so quiet /usr/libexec/wildos/fingerprint-turn
-auth    required        pam_fprintd.so
+auth    required        pam_fprintd.so timeout=-1
 
 @include common-account

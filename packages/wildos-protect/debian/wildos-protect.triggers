@@ -1,0 +1,4 @@
+# shim sets a new SbatLevel the first time it starts, which can't be worked
+# out in advance: warn before that restart that the recovery key or
+# password may be asked for once.
+interest-noawait /usr/lib/shim

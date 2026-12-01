@@ -1,3 +1,18 @@
+wildos-fluent-icons (0.1.3) trixie; urgency=medium
+
+  * Every folder colour now covers the folder icons that are links to
+    other links, such as the home folder, the desktop, pictures and network
+    folders, which stayed yellow.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 23:50:00 +0000
+
+wildos-fluent-icons (0.1.2) trixie; urgency=medium
+
+  * Folder colour themes for Settings > Colours: Fluent's folders in each
+    of its colours, on top of the light and dark Wild OS icons.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 09:54:46 +0000
+
 wildos-fluent-icons (0.1.1) trixie; urgency=medium
 
   * Brave keeps its own logo instead of Fluent's redrawn one.

@@ -542,12 +542,12 @@
             <translation>Ruošiama</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Pastabos, sąrašai ir idėjos</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Užrašai, laikomi kaip failai šiame kompiuteryje</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Niekas nepalieka šio kompiuterio</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N greitam užrašui</translation>
         </message>
     </context>
 </TS>

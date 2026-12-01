@@ -20,7 +20,8 @@
 # Kicksecure switches off for everything and which some games will not start
 # without.
 #
-# Steam's controller rules (Debian's steam-devices) come with it. They let
+# Steam's controller rules (Debian's steam-devices, or the same rules from
+# Valve's own Steam package) come with it. They let
 # the signed-in user open game controllers directly and create virtual input
 # devices through /dev/uinput, which Steam Input and Remote Play need, and
 # which any program run by that user could also use to type or click. The
@@ -91,8 +92,18 @@ start_up_image() {
 # plugged in keeps its access until it is unplugged or the PC restarts.
 devices() {
     for rule in $RULES; do
-        if [ -e "$CHOICE" ] && [ -e "$RULES_SRC/$rule" ]; then
-            ln -sfn "$RULES_SRC/$rule" "$RULES_DST/$rule"
+        # Valve's Steam package (steam-launcher) replaces Debian's
+        # steam-devices and its rules are kept aside in a folder of their
+        # own (debian/preinst); whichever is installed is the one linked.
+        src=
+        for candidate in "$RULES_SRC/valve/$rule" "$RULES_SRC/$rule"; do
+            if [ -e "$candidate" ]; then
+                src=$candidate
+                break
+            fi
+        done
+        if [ -e "$CHOICE" ] && [ -n "$src" ]; then
+            ln -sfn "$src" "$RULES_DST/$rule"
         elif [ -L "$RULES_DST/$rule" ]; then
             rm -f "$RULES_DST/$rule"
         fi

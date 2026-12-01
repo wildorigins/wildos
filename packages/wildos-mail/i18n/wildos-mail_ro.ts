@@ -1554,18 +1554,6 @@
             <translation>Adăugare cont</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 element de urmărire blocat</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 elemente de urmărire blocate</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Săptămâna aceasta, în toată poșta</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Mutare în sus</translation>
         </message>
@@ -2396,10 +2384,6 @@
             <translation>Aduceți-vă poșta în Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Poșta rămâne la furnizorul dvs. și pe acest PC. Imaginile care vă urmăresc sunt blocate, iar nimic nu rulează în interiorul unui mesaj.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Adăugare cont</translation>
         </message>
@@ -2609,10 +2593,6 @@ Mutarea unui cont în sus sau în jos: Alt+Up, Alt+Down</translation>
         <message>
             <source>Show all</source>
             <translation>Afișare toate</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Căutat pe acest PC. Nimic nu este trimis nicăieri.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3089,18 +3069,6 @@ Subiect: %4</translation>
             <translation>Grup nou</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Sincronizat cu conturile dvs.</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Păstrat pe acest PC</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Stocat pe acest PC, niciodată la noi</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Sortare Z la A</translation>
         </message>
@@ -3401,6 +3369,14 @@ Subiect: %4</translation>
         <message>
             <source>Copy the message's text</source>
             <translation>Copiere text mesaj</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4685,10 +4661,6 @@ Subiect: %4</translation>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud și alte conturi IMAP</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Elemente de urmărire blocate</translation>
         </message>
     </context>
     <context>

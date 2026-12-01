@@ -1,3 +1,19 @@
+wildos-startup (0.1.2) trixie; urgency=medium
+
+  * The start-up manager fills the screen at its own size with NVIDIA's own
+    driver. The firmware of an RTX 3090 offers a 3840x1080 screen nothing
+    wider than 1024x768, so the manager now loads NVIDIA's driver from the
+    start-up files when it is about to show and sets the screen's own mode.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 19:17:31 +0000
+
+wildos-startup (0.1.1) trixie; urgency=medium
+
+  * Windows shows once when a second EFI partition on the same disk holds
+    another copy of its boot manager.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 16:48:09 +0000
+
 wildos-startup (0.1.0) trixie; urgency=medium
 
   * The start-up manager: hold Space while the PC starts to choose between

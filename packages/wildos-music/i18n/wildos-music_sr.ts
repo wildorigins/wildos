@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>Нова плејлиста</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>Фасцикла Музика</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>Ваше датотеке, ништа се не стримује</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>Отвори фасциклу Музика у Датотекама</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>Припрема</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>Ваше песме, на овом рачунару</translation>
+            <source>Plays the music on this PC</source>
+            <translation>Пушта музику са овог рачунара</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

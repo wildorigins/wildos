@@ -14,11 +14,14 @@
 #include <QDirIterator>
 #include <QFile>
 #include <QFileInfo>
+#include <QGuiApplication>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLocale>
 #include <QProcess>
 #include <QRegularExpression>
+#include <QScreen>
 #include <QSet>
 #include <QStandardPaths>
 #include <QStorageInfo>
@@ -167,11 +170,13 @@ System::System(QObject *parent)
     readOsRelease();
     readHardware();
     readAccent();
+    readFolderColour();
     readColourScheme();
     readWallpaper();
     readLockWallpaper();
     readTaskbar();
     readTaskbarLayout();
+    readTopBarConfig();
     readTextScale();
     refreshUpdatePolicy();
     refreshAppUpdates();
@@ -180,7 +185,11 @@ System::System(QObject *parent)
     {
         KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
         m_taskbarFloating = wildos->group(QStringLiteral("Taskbar")).readEntry("Style") == QLatin1String("floating");
-        m_taskbarTop = wildos->group(QStringLiteral("Taskbar")).readEntry("Position") == QLatin1String("top");
+        m_taskbarPosition = wildos->group(QStringLiteral("Taskbar")).readEntry("Position", QStringLiteral("bottom"));
+        if (!QStringList{QStringLiteral("top"), QStringLiteral("left"), QStringLiteral("right")}.contains(m_taskbarPosition)) {
+            m_taskbarPosition = QStringLiteral("bottom");
+        }
+        m_taskbarTop = m_taskbarPosition == QLatin1String("top");
     }
 
     // The users page and other tools change the picture and name through
@@ -198,8 +207,31 @@ System::System(QObject *parent)
     if (m_globals) {
         connect(m_globals.data(), &KConfigWatcher::configChanged, this, [this] {
             readAccent();
+            readFolderColour();
             readColourScheme();
             readTextScale();
+        });
+    }
+
+    // The bar writes its layout to wildosrc when edit mode is saved; the
+    // size previews here draw it.
+    m_wildos = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("wildosrc")));
+    if (m_wildos) {
+        connect(m_wildos.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+            readTopBarConfig();
+            if (group.name() == QLatin1String("Taskbar")) {
+                Q_EMIT taskbarSizeChanged();
+                // The taskbar's own menu moves it too.
+                QString position = group.readEntry("Position", QStringLiteral("bottom"));
+                if (!QStringList{QStringLiteral("top"), QStringLiteral("left"), QStringLiteral("right")}.contains(position)) {
+                    position = QStringLiteral("bottom");
+                }
+                if (position != m_taskbarPosition) {
+                    m_taskbarPosition = position;
+                    m_taskbarTop = position == QLatin1String("top");
+                    Q_EMIT taskbarTopChanged();
+                }
+            }
         });
     }
 }
@@ -803,6 +835,130 @@ void System::setAccent(const QColor &colour)
     Q_EMIT accentChanged();
 }
 
+// Each folder colour is a small icon theme on top of the light or dark Wild
+// OS one (wildos-fluent-icons): WildOS-blue, WildOS-dark-blue and so on.
+// Yellow is the Wild OS themes themselves.
+void System::readFolderColour()
+{
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
+    const QString theme = config->group(QStringLiteral("Icons")).readEntry("Theme", QStringLiteral("WildOS-dark"));
+    QString colour = QStringLiteral("yellow");
+    for (const QString &base : {QStringLiteral("WildOS-dark-"), QStringLiteral("WildOS-")}) {
+        if (theme.startsWith(base) && theme != QLatin1String("WildOS-dark")) {
+            colour = theme.mid(base.size());
+            break;
+        }
+    }
+    if (colour != m_folderColour) {
+        m_folderColour = colour;
+        Q_EMIT folderColourChanged();
+    }
+}
+
+QColor System::folderCustomColour() const
+{
+    static const QRegularExpression custom(QStringLiteral("^custom-([0-9a-f]{6})$"));
+    const auto match = custom.match(m_folderColour);
+    return match.hasMatch() ? QColor(QLatin1Char('#') + match.captured(1)) : QColor();
+}
+
+// A folder colour of your own: the blue folder theme's icons (Fluent draws
+// every folder in one colour, #198ee6, which wildos-fluent-icons swaps for
+// the nine) with that colour swapped for yours, as a small theme in your own
+// icons folder on top of the light and the dark Wild OS icons. The colour is
+// in the name, so apps see a new theme and redraw, and the light and dark
+// swap keeps it like any folder colour. Earlier ones are removed.
+void System::setFolderCustomColour(const QColor &colour)
+{
+    if (!colour.isValid()) {
+        return;
+    }
+    const QString hex = colour.name(QColor::HexRgb).mid(1).toLower();
+    const QString id = QStringLiteral("custom-") + hex;
+    const QString source = QStringLiteral("/usr/share/icons/WildOS-blue/scalable/places");
+    if (!QFileInfo(source).isDir()) {
+        return;
+    }
+    const QString icons = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/icons");
+    for (const QString &old : QDir(icons).entryList({QStringLiteral("WildOS-custom-*"), QStringLiteral("WildOS-dark-custom-*")}, QDir::Dirs | QDir::NoDotAndDotDot)) {
+        if (!old.endsWith(hex)) {
+            QDir(icons + QLatin1Char('/') + old).removeRecursively();
+        }
+    }
+    const QString light = icons + QStringLiteral("/WildOS-") + id;
+    const QString dark = icons + QStringLiteral("/WildOS-dark-") + id;
+    const QString places = light + QStringLiteral("/scalable/places");
+    QDir().mkpath(places);
+    QDir().mkpath(dark);
+    QDirIterator it(source, QDir::Files | QDir::System);
+    while (it.hasNext()) {
+        const QFileInfo file(it.next());
+        const QString target = places + QLatin1Char('/') + file.fileName();
+        QFile::remove(target);
+        if (file.isSymLink()) {
+            QFile::link(file.symLinkTarget().section(QLatin1Char('/'), -1), target);
+            continue;
+        }
+        QFile in(file.filePath());
+        QFile out(target);
+        if (in.open(QIODevice::ReadOnly) && out.open(QIODevice::WriteOnly)) {
+            out.write(QString::fromUtf8(in.readAll()).replace(QStringLiteral("#198ee6"), QLatin1Char('#') + hex, Qt::CaseInsensitive).toUtf8());
+        }
+    }
+    QFile::remove(dark + QStringLiteral("/scalable"));
+    QFile::link(QStringLiteral("../WildOS-") + id + QStringLiteral("/scalable"), dark + QStringLiteral("/scalable"));
+    for (const auto &[dir, base] : {std::pair{light, QStringLiteral("WildOS")}, std::pair{dark, QStringLiteral("WildOS-dark")}}) {
+        QFile index(dir + QStringLiteral("/index.theme"));
+        if (index.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+            index.write(QStringLiteral("[Icon Theme]\nName=Wild OS, your own folder colour\nInherits=%1\nHidden=true\n"
+                                       "Directories=scalable/places\n\n[scalable/places]\nContext=Places\nSize=64\n"
+                                       "MinSize=32\nMaxSize=512\nType=Scalable\n").arg(base).toUtf8());
+        }
+    }
+    setFolderColour(id);
+}
+
+void System::setFolderColour(const QString &colour)
+{
+    static const QStringList colours = {QStringLiteral("yellow"), QStringLiteral("blue"), QStringLiteral("green"),
+                                        QStringLiteral("grey"), QStringLiteral("orange"), QStringLiteral("pink"),
+                                        QStringLiteral("purple"), QStringLiteral("red"), QStringLiteral("teal")};
+    static const QRegularExpression custom(QStringLiteral("^custom-[0-9a-f]{6}$"));
+    if (!colours.contains(colour) && !custom.match(colour).hasMatch()) {
+        return;
+    }
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
+    config->reparseConfiguration();
+    const QString current = config->group(QStringLiteral("Icons")).readEntry("Theme", QStringLiteral("WildOS-dark"));
+    // Light or dark follows the colour scheme; wildos-auto-theme swaps it
+    // later and keeps the colour. Icons from another theme become Wild OS's.
+    bool dark = current.startsWith(QLatin1String("WildOS-dark"));
+    if (!current.startsWith(QLatin1String("WildOS"))) {
+        const QColor window = config->group(QStringLiteral("Colors:Window")).readEntry("BackgroundNormal", QColor(Qt::black));
+        dark = window.lightness() < 128;
+    }
+    QString theme = dark ? QStringLiteral("WildOS-dark") : QStringLiteral("WildOS");
+    if (colour != QLatin1String("yellow")) {
+        theme += QLatin1Char('-') + colour;
+    }
+    // plasma-changeicons clears the icon cache and tells every running app,
+    // which a bare kdeglobals write does not.
+    const QString tool = QStandardPaths::findExecutable(QStringLiteral("plasma-changeicons"),
+                                                        {QStringLiteral("/usr/lib/x86_64-linux-gnu/libexec"),
+                                                         QStringLiteral("/usr/lib/aarch64-linux-gnu/libexec"),
+                                                         QStringLiteral("/usr/libexec")});
+    if (tool.isEmpty()) {
+        config->group(QStringLiteral("Icons")).writeEntry("Theme", theme, KConfig::Notify);
+        config->sync();
+    } else {
+        auto process = new QProcess(this);
+        connect(process, &QProcess::finished, process, &QObject::deleteLater);
+        process->start(tool, {theme});
+    }
+    m_folderColour = colour;
+    Q_EMIT folderColourChanged();
+}
+
 QString System::evaluatePlasmaScript(const QString &script) const
 {
     auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.plasmashell"), QStringLiteral("/PlasmaShell"),
@@ -815,9 +971,22 @@ QString System::evaluatePlasmaScript(const QString &script) const
     return reply.arguments().constFirst().toString().trimmed();
 }
 
+// Wild OS has two kinds of panel: the taskbar, and the top bar (a panel per
+// screen holding only org.wildos.topbar). Taskbar settings change only the
+// taskbar, found by its own widgets rather than by its place in panels(),
+// where a top bar can come first. A bar without Start or the apps, which the
+// layout never makes, still counts as long as it is not a top bar.
+namespace
+{
+const QString taskbarsScript = QStringLiteral(
+    "var taskbars = panels().filter(function (p) {"
+    "  return p.widgets('org.wildos.tasks').length > 0 || p.widgets('org.wildos.start').length > 0; });"
+    "if (!taskbars.length) taskbars = panels().filter(function (p) { return p.widgets('org.wildos.topbar').length === 0; });");
+}
+
 void System::readTaskbar()
 {
-    const QString hiding = evaluatePlasmaScript(QStringLiteral("print(panels().length ? panels()[0].hiding : '')"));
+    const QString hiding = evaluatePlasmaScript(taskbarsScript + QStringLiteral("print(taskbars.length ? taskbars[0].hiding : '')"));
     m_taskbarHiding = hiding == QLatin1String("autohide") ? 1 : hiding == QLatin1String("dodgewindows") ? 2 : 0;
     Q_EMIT taskbarHidingChanged();
 }
@@ -825,7 +994,7 @@ void System::readTaskbar()
 void System::setTaskbarHiding(int mode)
 {
     const QString value = mode == 1 ? QStringLiteral("autohide") : mode == 2 ? QStringLiteral("dodgewindows") : QStringLiteral("none");
-    evaluatePlasmaScript(QStringLiteral("panels().forEach(function (p) { p.hiding = '%1'; })").arg(value));
+    evaluatePlasmaScript(taskbarsScript + QStringLiteral("taskbars.forEach(function (p) { p.hiding = '%1'; })").arg(value));
     m_taskbarHiding = mode;
     Q_EMIT taskbarHidingChanged();
 }
@@ -998,6 +1167,55 @@ void System::setTaskbarPeek(bool on)
     Q_EMIT taskbarShowDesktopChanged();
 }
 
+namespace
+{
+KConfigGroup taskbarGroup()
+{
+    return KSharedConfig::openConfig(QStringLiteral("wildosrc"))->group(QStringLiteral("Taskbar"));
+}
+
+void writeTaskbar(const char *key, const QVariant &value)
+{
+    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    wildos->group(QStringLiteral("Taskbar")).writeEntry(key, value, KConfig::Notify);
+    wildos->sync();
+}
+}
+
+int System::taskbarSize() const
+{
+    const int size = taskbarGroup().readEntry("Size", 52);
+    return size == 40 || size == 64 ? size : 52;
+}
+
+void System::setTaskbarSize(int size)
+{
+    writeTaskbar("Size", size == 40 || size == 64 ? size : 52);
+    Q_EMIT taskbarSizeChanged();
+}
+
+bool System::taskbarEdgeResize() const
+{
+    return taskbarGroup().readEntry("EdgeResize", true);
+}
+
+void System::setTaskbarEdgeResize(bool on)
+{
+    writeTaskbar("EdgeResize", on);
+    Q_EMIT taskbarSizeChanged();
+}
+
+bool System::taskbarShrinkWhenFull() const
+{
+    return taskbarGroup().readEntry("ShrinkWhenFull", false);
+}
+
+void System::setTaskbarShrinkWhenFull(bool on)
+{
+    writeTaskbar("ShrinkWhenFull", on);
+    Q_EMIT taskbarSizeChanged();
+}
+
 void System::reconfigureKWin()
 {
     auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/KWin"), QStringLiteral("org.kde.KWin"),
@@ -1060,8 +1278,8 @@ QString System::thumbnail(const QString &path) const
 // shrunk to nothing; it stays, so centring again is one change.
 namespace
 {
-const QString leftSpacerScript = QStringLiteral(
-    "var p = panels()[0]; var s = null;"
+const QString leftSpacerScript = taskbarsScript + QStringLiteral(
+    "var p = taskbars[0]; var s = null;"
     "if (p) { var all = p.widgets('org.kde.plasma.panelspacer');"
     "  all.sort(function (a, b) { return a.geometry.x - b.geometry.x; });"
     "  s = all.length ? all[0] : null; }");
@@ -1156,7 +1374,7 @@ void System::setDesktopWidgets(bool allowed)
 // the taskbar lift that lock, and locking again puts it back the same way.
 void System::readTaskbarWidgets()
 {
-    const QString locked = evaluatePlasmaScript(QStringLiteral("print(panels().length ? String(panels()[0].locked) : 'true')"));
+    const QString locked = evaluatePlasmaScript(taskbarsScript + QStringLiteral("print(taskbars.length ? String(taskbars[0].locked) : 'true')"));
     const bool on = locked == QLatin1String("false");
     if (on != m_taskbarWidgets) {
         m_taskbarWidgets = on;
@@ -1166,8 +1384,8 @@ void System::readTaskbarWidgets()
 
 void System::setTaskbarWidgets(bool allowed)
 {
-    evaluatePlasmaScript(QStringLiteral(
-        "panels().forEach(function (p) {"
+    evaluatePlasmaScript(taskbarsScript + QStringLiteral(
+        "taskbars.forEach(function (p) {"
         "  p.locked = %1;"
         "  p.widgets().forEach(function (w) { w.currentConfigGroup = []; w.writeConfig('immutability', %2); w.locked = %1; });"
         "});")
@@ -1182,8 +1400,8 @@ void System::setTaskbarWidgets(bool allowed)
 // Settings lists them with a Remove button instead.
 void System::readAddedTaskbarWidgets()
 {
-    const QString answer = evaluatePlasmaScript(QStringLiteral(
-        "var out = []; panels().forEach(function (p) { p.widgets().forEach(function (w) {"
+    const QString answer = evaluatePlasmaScript(taskbarsScript + QStringLiteral(
+        "var out = []; taskbars.forEach(function (p) { p.widgets().forEach(function (w) {"
         "  if (w.type.indexOf('org.wildos.') !== 0 && w.type !== 'org.kde.plasma.panelspacer') out.push(w.id + ' ' + w.type); }); });"
         "print(out.join(';'));"));
     QVariantList list;
@@ -1209,8 +1427,8 @@ void System::readAddedTaskbarWidgets()
 
 void System::removeTaskbarWidget(int id)
 {
-    evaluatePlasmaScript(QStringLiteral(
-        "panels().forEach(function (p) { p.widgets().forEach(function (w) { if (w.id === %1) w.remove(); }); });").arg(id));
+    evaluatePlasmaScript(taskbarsScript + QStringLiteral(
+        "taskbars.forEach(function (p) { p.widgets().forEach(function (w) { if (w.id === %1) w.remove(); }); });").arg(id));
     readAddedTaskbarWidgets();
 }
 
@@ -1730,8 +1948,8 @@ namespace
 // taken off and dropped on the bar's first pixel, which a panel takes to mean
 // "before everything". It holds no settings of its own to lose; it is locked
 // again afterwards, as the layout locks it.
-const QString placeWinModeScript = QStringLiteral(
-    "panels().forEach(function (p) {"
+const QString placeWinModeScript = taskbarsScript + QStringLiteral(
+    "taskbars.forEach(function (p) {"
     "  var all = p.widgets();"
     "  all.sort(function (a, b) { return a.geometry.x - b.geometry.x; });"
     "  var w = -1;"
@@ -1754,13 +1972,20 @@ const QString placeWinModeScript = QStringLiteral(
 // floating style, the underglow) reads Position.
 void System::setTaskbarTop(bool top)
 {
+    setTaskbarPosition(top ? QStringLiteral("top") : QStringLiteral("bottom"));
+}
+
+// Every taskbar (wildos-shell's panel) follows the key, fading out, moving
+// and fading back in, so nothing is moved from here.
+void System::setTaskbarPosition(const QString &position)
+{
+    const QString edge = QStringList{QStringLiteral("top"), QStringLiteral("left"), QStringLiteral("right")}.contains(position) ? position : QStringLiteral("bottom");
     KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    wildos->group(QStringLiteral("Taskbar")).writeEntry("Position", top ? QStringLiteral("top") : QStringLiteral("bottom"), KConfig::Notify);
+    wildos->group(QStringLiteral("Taskbar")).writeEntry("Position", edge, KConfig::Notify);
     wildos->sync();
-    evaluatePlasmaScript(QStringLiteral("panels().forEach(function (p) { if (p.location === 'bottom' || p.location === 'top') p.location = '%1'; });")
-                             .arg(top ? QStringLiteral("top") : QStringLiteral("bottom")));
-    if (top != m_taskbarTop) {
-        m_taskbarTop = top;
+    if (edge != m_taskbarPosition) {
+        m_taskbarPosition = edge;
+        m_taskbarTop = edge == QLatin1String("top");
         Q_EMIT taskbarTopChanged();
     }
 }
@@ -1772,11 +1997,263 @@ void System::setTaskbarFloating(bool floating)
     wildos->group(QStringLiteral("Taskbar")).writeEntry("Style", floating ? QStringLiteral("floating") : QStringLiteral("docked"), KConfig::Notify);
     wildos->sync();
     // The panel's height keeps maximised windows clear of the bar: 52 px
-    // docked, 76 floating (62 px pills 14 px above the screen edge).
-    evaluatePlasmaScript(QStringLiteral("panels().forEach(function (p) { if (p.location === 'bottom' || p.location === 'top') p.height = %1; });").arg(floating ? 76 : 52));
+    // docked, 76 floating (62 px pills 14 px above the screen edge) at
+    // Standard, in proportion at the other sizes. The panel keeps it in
+    // step itself too; setting it here moves the windows straight away.
+    const int size = taskbarSize();
+    const int height = floating ? qRound(size * 62.0 / 52.0) + 14 : size;
+    evaluatePlasmaScript(taskbarsScript + QStringLiteral("taskbars.forEach(function (p) { if (p.location === 'bottom' || p.location === 'top' || p.location === 'left' || p.location === 'right') p.height = %1; });").arg(height));
     evaluatePlasmaScript(placeWinModeScript);
     if (floating != m_taskbarFloating) {
         m_taskbarFloating = floating;
         Q_EMIT taskbarFloatingChanged();
     }
+}
+
+// The top bar (boards 4.15 to 4.20) is a Plasma panel per screen holding the
+// one widget org.wildos.topbar, which draws the whole bar. Plasma gives it
+// what a panel has: the space windows keep clear of, hiding at the edge,
+// upright placement on the left or right, and a bar on each screen.
+// wildosrc [TopBar] is the record the widget and this page share; the
+// panels are brought in line with it here through Plasma's scripting.
+namespace
+{
+const QString topBarGroup = QStringLiteral("TopBar");
+const QStringList topBarEdges = {QStringLiteral("top"), QStringLiteral("left"), QStringLiteral("right")};
+
+QString topBarScreenGroup(const QString &screen)
+{
+    return QStringLiteral("Screen %1").arg(screen);
+}
+
+QString oneOf(const QString &value, const QStringList &allowed)
+{
+    return allowed.contains(value) ? value : allowed.constFirst();
+}
+
+QString compactJson(const QJsonDocument &document)
+{
+    return QString::fromUtf8(document.toJson(QJsonDocument::Compact));
+}
+
+QStringList connectedScreens()
+{
+    QStringList names;
+    const auto screens = QGuiApplication::screens();
+    for (const QScreen *screen : screens) {
+        if (!screen->name().isEmpty()) {
+            names << screen->name();
+        }
+    }
+    return names;
+}
+
+// Plasma numbers the main display 0, so the bar there keeps Position and
+// the Super+Alt+B shortcut whichever connector it is on. A shortcut belongs
+// to one widget, so the others give it up first. A second bar on a
+// connected screen is a leftover and goes; bars for displays that are
+// unplugged stay, and come back with them.
+const QString applyTopBarScript = QStringLiteral(
+    "var want = %1;"
+    "var bars = panels().filter(function (p) { return p.widgets('org.wildos.topbar').length > 0; });"
+    "if (!want.enabled) {"
+    "  bars.forEach(function (p) { p.remove(); });"
+    "} else {"
+    "  var kept = {};"
+    "  var placed = [];"
+    "  want.screens.forEach(function (s) {"
+    "    var id = screenForConnector(s.connector);"
+    "    if (id < 0) return;"
+    "    var location = id === 0 ? want.main : s.location;"
+    "    var p = null;"
+    "    bars.forEach(function (b) { if (!p && b.screen === id && !kept[b.id]) p = b; });"
+    "    if (!p) {"
+    "      p = new Panel;"
+    "      p.screen = id;"
+    "      p.location = location;"
+    "      p.addWidget('org.wildos.topbar');"
+    "    }"
+    "    kept[p.id] = true;"
+    "    placed.push({ panel: p, location: location, main: id === 0 });"
+    "  });"
+    "  bars.forEach(function (b) { if (!kept[b.id] && b.screen >= 0) b.remove(); });"
+    "  placed.forEach(function (e) {"
+    "    var p = e.panel;"
+    "    if (p.location !== e.location) p.location = e.location;"
+    "    p.lengthMode = 'fill';"
+    "    p.floating = false;"
+    "    p.hiding = want.hiding;"
+    "    p.height = want.height;"
+    "    p.locked = true;"
+    "    p.widgets('org.wildos.topbar').forEach(function (w) {"
+    "      w.currentConfigGroup = [];"
+    "      w.writeConfig('immutability', 2);"
+    "      w.locked = true;"
+    "      if (!e.main) w.globalShortcut = '';"
+    "    });"
+    "  });"
+    "  placed.forEach(function (e) {"
+    "    if (e.main) e.panel.widgets('org.wildos.topbar').forEach(function (w) { w.globalShortcut = 'Meta+Alt+B'; });"
+    "  });"
+    "}");
+
+const QString readTopBarScript = QStringLiteral(
+    "var connectors = %1;"
+    "var out = { bars: 0, screens: {} };"
+    "panels().forEach(function (p) {"
+    "  if (p.widgets('org.wildos.topbar').length === 0) return;"
+    "  out.bars++;"
+    "  connectors.forEach(function (c) {"
+    "    if (screenForConnector(c) === p.screen) out.screens[c] = { location: p.location, hiding: p.hiding, main: p.screen === 0 };"
+    "  });"
+    "});"
+    "print(JSON.stringify(out));");
+}
+
+void System::readTopBarConfig()
+{
+    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    wildos->reparseConfiguration();
+    const KConfigGroup group = wildos->group(topBarGroup);
+    QVariantMap positions;
+    const auto groups = group.groupList();
+    for (const QString &name : groups) {
+        const QString position = group.group(name).readEntry("Position");
+        if (name.startsWith(QLatin1String("Screen ")) && !position.isEmpty()) {
+            positions.insert(name.mid(7), oneOf(position, topBarEdges));
+        }
+    }
+    const QVariantMap next{
+        {QStringLiteral("enabled"), group.readEntry("Enabled", false)},
+        {QStringLiteral("size"), oneOf(group.readEntry("Size"), {QStringLiteral("standard"), QStringLiteral("compact")})},
+        {QStringLiteral("position"), oneOf(group.readEntry("Position"), topBarEdges)},
+        {QStringLiteral("autoHide"), group.readEntry("AutoHide", false)},
+        {QStringLiteral("displays"), oneOf(group.readEntry("Displays"), {QStringLiteral("same"), QStringLiteral("each")})},
+        {QStringLiteral("look"), oneOf(group.readEntry("Look"), {QStringLiteral("glass"), QStringLiteral("clear"), QStringLiteral("taskbar")})},
+        {QStringLiteral("layout"), group.readEntry("Layout")},
+        {QStringLiteral("positions"), positions},
+    };
+    if (next != m_topBar) {
+        m_topBar = next;
+        Q_EMIT topBarChanged();
+    }
+}
+
+void System::readTopBar()
+{
+    readTopBarConfig();
+    const QString answer = evaluatePlasmaScript(readTopBarScript.arg(compactJson(QJsonDocument(QJsonArray::fromStringList(connectedScreens())))));
+    const QJsonObject state = QJsonDocument::fromJson(answer.toUtf8()).object();
+    // No answer means plasmashell is not there to ask; wildosrc stands
+    // until it is.
+    if (!state.contains(QLatin1String("bars"))) {
+        return;
+    }
+
+    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KConfigGroup group = wildos->group(topBarGroup);
+    bool changed = false;
+    const auto updateText = [&changed](KConfigGroup g, const char *key, const QString &value) {
+        if (g.readEntry(key) != value) {
+            g.writeEntry(key, value, KConfig::Notify);
+            changed = true;
+        }
+    };
+    const auto updateFlag = [&changed](KConfigGroup g, const char *key, bool value) {
+        if (g.readEntry(key, false) != value || !g.hasKey(key)) {
+            g.writeEntry(key, value, KConfig::Notify);
+            changed = true;
+        }
+    };
+
+    const bool enabled = state.value(QLatin1String("bars")).toInt() > 0;
+    updateFlag(group, "Enabled", enabled);
+    if (enabled) {
+        const QJsonObject bars = state.value(QLatin1String("screens")).toObject();
+        const bool each = m_topBar.value(QStringLiteral("displays")).toString() == QLatin1String("each");
+        for (auto it = bars.constBegin(); it != bars.constEnd(); ++it) {
+            const QJsonObject bar = it.value().toObject();
+            const QString location = oneOf(bar.value(QLatin1String("location")).toString(), topBarEdges);
+            if (bar.value(QLatin1String("main")).toBool()) {
+                updateText(group, "Position", location);
+                updateFlag(group, "AutoHide", bar.value(QLatin1String("hiding")).toString() == QLatin1String("autohide"));
+            } else if (each) {
+                updateText(group.group(topBarScreenGroup(it.key())), "Position", location);
+            }
+        }
+    }
+    if (changed) {
+        wildos->sync();
+        readTopBarConfig();
+    }
+}
+
+void System::applyTopBar()
+{
+    const QVariantMap positions = m_topBar.value(QStringLiteral("positions")).toMap();
+    const QString main = m_topBar.value(QStringLiteral("position")).toString();
+    const bool each = m_topBar.value(QStringLiteral("displays")).toString() == QLatin1String("each");
+    QJsonArray screens;
+    const QStringList names = connectedScreens();
+    for (const QString &name : names) {
+        const QString location = each ? positions.value(name, main).toString() : main;
+        screens.append(QJsonObject{{QStringLiteral("connector"), name}, {QStringLiteral("location"), location}});
+    }
+    const QJsonObject want{
+        {QStringLiteral("enabled"), m_topBar.value(QStringLiteral("enabled")).toBool()},
+        {QStringLiteral("main"), main},
+        {QStringLiteral("hiding"), m_topBar.value(QStringLiteral("autoHide")).toBool() ? QStringLiteral("autohide") : QStringLiteral("none")},
+        // The bar's panel view sets the exact thickness from the widget once
+        // it is up (wildos-shell's Panel.qml); this gives it its room from
+        // the start.
+        {QStringLiteral("height"), m_topBar.value(QStringLiteral("size")).toString() == QLatin1String("compact") ? 24 : 32},
+        {QStringLiteral("screens"), screens},
+    };
+    evaluatePlasmaScript(applyTopBarScript.arg(compactJson(QJsonDocument(want))));
+}
+
+void System::setTopBar(const QString &key, const QVariant &value)
+{
+    static const QStringList keys = {QStringLiteral("Enabled"), QStringLiteral("Size"), QStringLiteral("Position"),
+                                     QStringLiteral("AutoHide"), QStringLiteral("Displays"), QStringLiteral("Look")};
+    if (!keys.contains(key)) {
+        return;
+    }
+    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    wildos->group(topBarGroup).writeEntry(key, value, KConfig::Notify);
+    wildos->sync();
+    readTopBarConfig();
+    // The look is drawn by the bar and its panel view, which both watch
+    // wildosrc; everything else changes the panels themselves.
+    if (key != QLatin1String("Look")) {
+        applyTopBar();
+    }
+}
+
+void System::setTopBarScreenPosition(const QString &screen, const QString &position)
+{
+    if (screen.isEmpty() || !topBarEdges.contains(position)) {
+        return;
+    }
+    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    wildos->group(topBarGroup).group(topBarScreenGroup(screen)).writeEntry("Position", position, KConfig::Notify);
+    wildos->sync();
+    readTopBarConfig();
+    applyTopBar();
+}
+
+void System::editTopBar()
+{
+    if (!m_topBar.value(QStringLiteral("enabled")).toBool()) {
+        setTopBar(QStringLiteral("Enabled"), true);
+    }
+    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    wildos->group(topBarGroup).writeEntry("EditRequested", QString::number(QDateTime::currentMSecsSinceEpoch()), KConfig::Notify);
+    wildos->sync();
+}
+
+QString System::topBarProjectsFolder() const
+{
+    const QString projects = QDir::homePath() + QStringLiteral("/Projects");
+    return QFileInfo(projects).isDir() ? projects : QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
 }

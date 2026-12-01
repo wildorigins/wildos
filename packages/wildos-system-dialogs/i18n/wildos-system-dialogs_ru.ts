@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>«%1» открывается с «%2» точно так, как вы их оставили.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Специальные возможности</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Залипание клавиш выключено</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Нажмите Shift пять раз, чтобы снова включить его.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Параметры безопасности</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Включить залипание клавиш?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Залипание клавиш позволяет нажимать клавиши сочетания, например Shift, Ctrl, Alt и Super, по одной. Пятикратное нажатие Shift включает или выключает его.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Параметры специальных возможностей клавиатуры</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Нет</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Включить</translation>
         </message>
     </context>
     <context>

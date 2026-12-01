@@ -73,7 +73,7 @@ T.AbstractButton {
                     target: icon
                     property: "rotation"
                     to: 360
-                    easing.type: Easing.OutQuad
+                    easing: UI.Style.easeOut
                     onFinished: icon.rotation = 0
                 }
                 Connections {

@@ -1,0 +1,12 @@
+[Unit]
+Description=Wild OS Proton: keep Windows games set up in Steam
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/wildos-proton ensure
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=graphical-session.target

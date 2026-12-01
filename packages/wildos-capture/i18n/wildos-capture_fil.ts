@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Markahan ito, pagkatapos ay i-save o ibahagi</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Mga screenshot at screen recording</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Walang umaalis sa PC na ito</translation>
+            <source>Saves to Pictures</source>
+            <translation>Nagse-save sa Mga Larawan</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Kanselahin</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Nananatili sa PC na ito ang mga scan.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

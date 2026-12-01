@@ -65,7 +65,7 @@ T.Switch {
             x: control.checked ? track.width - width - 5 : 5.5
             color: control.checked ? Style.accentDot : Style.toggleOffKnob
             Behavior on x {
-                NumberAnimation { duration: Style.motionFast; easing.type: Style.easeStandard }
+                NumberAnimation { duration: Style.motionFast; easing: Style.easeOut }
             }
             Behavior on width {
                 NumberAnimation { duration: Style.motionFast }

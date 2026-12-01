@@ -1,10 +1,15 @@
 #include "htmlview.h"
 
+#include <QClipboard>
 #include <QCursor>
+#include <QDateTime>
 #include <QFile>
 #include <QFontDatabase>
 #include <QFontMetrics>
+#include <QFontMetricsF>
 #include <QGuiApplication>
+#include <QKeyEvent>
+#include <QStyleHints>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QPainter>
@@ -175,6 +180,9 @@ void HtmlView::rebuild()
 {
     m_document.reset();
     m_fonts.clear();
+    m_runs.clear();
+    m_runsStale = true;
+    clearSelection();
     if (m_html.isEmpty()) {
         m_contentHeight = 0;
         Q_EMIT contentHeightChanged();
@@ -234,6 +242,7 @@ void HtmlView::relayout()
     if (w != m_renderedWidth) {
         m_renderedWidth = w;
         m_document->render(w);
+        m_runsStale = true;
     }
     const int h = m_document->height();
     const int cw = m_document->width();
@@ -267,6 +276,8 @@ void HtmlView::paint(QPainter *painter)
     m_document->draw(reinterpret_cast<litehtml::uint_ptr>(painter), 0, 0, &clip);
     m_painter = nullptr;
     m_clips.clear();
+    painter->setClipping(false);
+    drawSelection(painter);
 }
 
 void HtmlView::drawSlice(QPainter *painter, int top, int bottom)
@@ -475,9 +486,270 @@ void HtmlView::mousePressEvent(QMouseEvent *event)
     const QPointF p = event->position();
     m_document->on_lbutton_down(int(p.x()), int(p.y() + m_contentY), int(p.x()), int(p.y()), redraw);
     m_pressedLink = m_hoveredLink;
-    // Only links take the click; anything else lets the pane scroll.
-    if (m_hoveredLink.isEmpty()) {
+    if (!m_hoveredLink.isEmpty()) {
+        return;
+    }
+    // A finger drags the pane; a mouse chooses text, as in any reader.
+    if (event->device() && event->device()->type() == QInputDevice::DeviceType::TouchScreen) {
         event->ignore();
+        return;
+    }
+    forceActiveFocus(Qt::MouseFocusReason);
+    setKeepMouseGrab(true);
+    const Caret at = caretAt(QPointF(p.x(), p.y() + m_contentY));
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+    if (now - m_lastDoubleClick < QGuiApplication::styleHints()->mouseDoubleClickInterval() && at.run < m_runs.size()) {
+        // The third click: the whole line.
+        const QRectF line = m_runs.at(at.run).rect;
+        int first = at.run;
+        int last = at.run;
+        const auto sameLine = [&](int i) {
+            const QRectF r = m_runs.at(i).rect;
+            return r.top() < line.bottom() && r.bottom() > line.top();
+        };
+        while (first > 0 && sameLine(first - 1)) {
+            first--;
+        }
+        while (last + 1 < m_runs.size() && sameLine(last + 1)) {
+            last++;
+        }
+        m_lastDoubleClick = 0;
+        setSelection({first, 0}, {last, int(m_runs.at(last).text.size())});
+        return;
+    }
+    m_selecting = true;
+    if (event->modifiers() & Qt::ShiftModifier) {
+        setSelection(m_anchor, at);
+    } else {
+        setSelection(at, at);
+    }
+}
+
+void HtmlView::mouseMoveEvent(QMouseEvent *event)
+{
+    if (!m_selecting) {
+        event->ignore();
+        return;
+    }
+    const QPointF p = event->position();
+    setSelection(m_anchor, caretAt(QPointF(p.x(), p.y() + m_contentY)));
+}
+
+void HtmlView::mouseDoubleClickEvent(QMouseEvent *event)
+{
+    if (!m_document || event->button() != Qt::LeftButton || !m_hoveredLink.isEmpty()) {
+        event->ignore();
+        return;
+    }
+    // The word under the pointer.
+    const QPointF p = event->position();
+    const Caret at = caretAt(QPointF(p.x(), p.y() + m_contentY));
+    if (at.run >= m_runs.size()) {
+        return;
+    }
+    const QString &text = m_runs.at(at.run).text;
+    int start = qMin(at.offset, int(text.size()));
+    int end = start;
+    const auto wordChar = [](QChar c) {
+        return c.isLetterOrNumber() || c == QLatin1Char('_') || c == QLatin1Char('\'') || c == QChar(0x2019);
+    };
+    while (start > 0 && wordChar(text.at(start - 1))) {
+        start--;
+    }
+    while (end < text.size() && wordChar(text.at(end))) {
+        end++;
+    }
+    if (start == end) {
+        end = qMin(int(text.size()), end + 1);
+    }
+    m_selecting = false;
+    m_lastDoubleClick = QDateTime::currentMSecsSinceEpoch();
+    setSelection({at.run, start}, {at.run, end});
+}
+
+void HtmlView::keyPressEvent(QKeyEvent *event)
+{
+    if (event->matches(QKeySequence::Copy)) {
+        copy();
+    } else if (event->matches(QKeySequence::SelectAll)) {
+        selectAll();
+    } else if (event->key() == Qt::Key_Escape && hasSelection()) {
+        clearSelection();
+    } else {
+        event->ignore();
+    }
+}
+
+void HtmlView::setSelectionColor(const QColor &c)
+{
+    if (m_selectionColor == c) {
+        return;
+    }
+    m_selectionColor = c;
+    Q_EMIT coloursChanged();
+    update();
+}
+
+// Every word in the message where it sits, drawn once without painting.
+// Only what is on screen is painted, so the whole message is walked here
+// for choosing and copying text that has scrolled away.
+void HtmlView::collectRuns()
+{
+    if (!m_runsStale || !m_document) {
+        return;
+    }
+    m_runsStale = false;
+    m_runs.clear();
+    QImage scratch(1, 1, QImage::Format_ARGB32_Premultiplied);
+    QPainter painter(&scratch);
+    m_collecting = &m_runs;
+    m_painter = &painter;
+    litehtml::position clip(0, 0, qMax(int(width()), m_contentWidth), m_contentHeight + 1);
+    m_document->draw(reinterpret_cast<litehtml::uint_ptr>(&painter), 0, 0, &clip);
+    m_painter = nullptr;
+    m_collecting = nullptr;
+    m_clips.clear();
+}
+
+qreal HtmlView::xOf(const Run &run, int offset) const
+{
+    return run.rect.x() + QFontMetricsF(run.font).horizontalAdvance(run.text.left(offset));
+}
+
+// The nearest place in the text to a point on the message: on its line if
+// it has one, else on the closest line.
+HtmlView::Caret HtmlView::caretAt(QPointF point)
+{
+    collectRuns();
+    if (m_runs.isEmpty()) {
+        return {};
+    }
+    int best = -1;
+    qreal bestScore = 0;
+    for (int i = 0; i < m_runs.size(); i++) {
+        const QRectF r = m_runs.at(i).rect;
+        const qreal dy = point.y() < r.top() ? r.top() - point.y() : point.y() > r.bottom() ? point.y() - r.bottom() : 0;
+        const qreal dx = point.x() < r.left() ? r.left() - point.x() : point.x() > r.right() ? point.x() - r.right() : 0;
+        // Being on the line counts for far more than being near across.
+        const qreal score = dy * 10000 + dx;
+        if (best < 0 || score < bestScore) {
+            best = i;
+            bestScore = score;
+        }
+    }
+    const Run &run = m_runs.at(best);
+    int offset = 0;
+    qreal previous = run.rect.x();
+    for (int k = 1; k <= run.text.size(); k++) {
+        const qreal x = xOf(run, k);
+        if (point.x() < (previous + x) / 2) {
+            break;
+        }
+        offset = k;
+        previous = x;
+    }
+    return {best, offset};
+}
+
+void HtmlView::setSelection(const Caret &anchor, const Caret &focus)
+{
+    const bool had = hasSelection();
+    const bool same = m_anchor == anchor && m_focus == focus;
+    m_anchor = anchor;
+    m_focus = focus;
+    if (same) {
+        return;
+    }
+    update();
+    if (had != hasSelection()) {
+        Q_EMIT selectionChanged();
+    }
+}
+
+void HtmlView::clearSelection()
+{
+    setSelection({}, {});
+}
+
+void HtmlView::selectAll()
+{
+    collectRuns();
+    if (m_runs.isEmpty()) {
+        return;
+    }
+    setSelection({0, 0}, {int(m_runs.size()) - 1, int(m_runs.last().text.size())});
+}
+
+void HtmlView::drawSelection(QPainter *painter)
+{
+    if (!hasSelection()) {
+        return;
+    }
+    collectRuns();
+    const Caret from = qMin(m_anchor, m_focus);
+    const Caret to = qMax(m_anchor, m_focus);
+    const qreal top = m_contentY;
+    const qreal bottom = m_contentY + height();
+    painter->save();
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(m_selectionColor);
+    for (int i = from.run; i <= to.run && i < m_runs.size(); i++) {
+        const Run &run = m_runs.at(i);
+        if (run.rect.bottom() < top || run.rect.top() > bottom) {
+            continue;
+        }
+        const qreal left = i == from.run ? xOf(run, from.offset) : run.rect.left();
+        qreal right = i == to.run ? xOf(run, to.offset) : run.rect.right();
+        // Fill the gap to the next word on the same line, as a space would.
+        if (i != to.run && i + 1 < m_runs.size()) {
+            const QRectF next = m_runs.at(i + 1).rect;
+            if (next.top() < run.rect.bottom() && next.bottom() > run.rect.top() && next.left() > right) {
+                right = next.left();
+            }
+        }
+        if (right > left) {
+            painter->drawRect(QRectF(left, run.rect.top(), right - left, run.rect.height()));
+        }
+    }
+    painter->restore();
+}
+
+QString HtmlView::selectedText()
+{
+    if (!hasSelection()) {
+        return {};
+    }
+    collectRuns();
+    const Caret from = qMin(m_anchor, m_focus);
+    const Caret to = qMax(m_anchor, m_focus);
+    QString text;
+    const Run *previous = nullptr;
+    for (int i = from.run; i <= to.run && i < m_runs.size(); i++) {
+        const Run &run = m_runs.at(i);
+        const int start = i == from.run ? from.offset : 0;
+        const int end = i == to.run ? to.offset : int(run.text.size());
+        if (previous) {
+            const bool sameLine = run.rect.top() < previous->rect.bottom() && run.rect.bottom() > previous->rect.top();
+            if (!sameLine) {
+                // A gap bigger than a line is a new paragraph.
+                const qreal gap = run.rect.top() - previous->rect.bottom();
+                text += gap > previous->rect.height() * 0.6 ? QStringLiteral("\n\n") : QStringLiteral("\n");
+            } else if (run.rect.left() > previous->rect.right() + 0.5 && !text.endsWith(QLatin1Char(' ')) && !run.text.startsWith(QLatin1Char(' '))) {
+                // litehtml draws no spaces between words, only leaves room.
+                text += QLatin1Char(' ');
+            }
+        }
+        text += run.text.mid(start, end - start);
+        previous = &run;
+    }
+    return text;
+}
+
+void HtmlView::copy()
+{
+    const QString text = selectedText();
+    if (!text.isEmpty()) {
+        QGuiApplication::clipboard()->setText(text);
     }
 }
 
@@ -485,6 +757,14 @@ void HtmlView::mouseReleaseEvent(QMouseEvent *event)
 {
     if (!m_document || event->button() != Qt::LeftButton) {
         return;
+    }
+    if (m_selecting) {
+        m_selecting = false;
+        setKeepMouseGrab(false);
+        // Linux's middle-click paste takes the last text chosen.
+        if (hasSelection() && QGuiApplication::clipboard()->supportsSelection()) {
+            QGuiApplication::clipboard()->setText(selectedText(), QClipboard::Selection);
+        }
     }
     litehtml::position::vector redraw;
     const QPointF p = event->position();
@@ -549,8 +829,12 @@ int HtmlView::text_width(const litehtml::tchar_t *text, litehtml::uint_ptr hFont
 
 void HtmlView::draw_text(litehtml::uint_ptr hdc, const litehtml::tchar_t *text, litehtml::uint_ptr hFont, litehtml::web_color color, const litehtml::position &pos)
 {
-    auto *painter = reinterpret_cast<QPainter *>(hdc);
     const QFont font = fontFor(hFont);
+    if (m_collecting) {
+        m_collecting->append({utf8(text), QRectF(pos.x, pos.y, pos.width, pos.height), font});
+        return;
+    }
+    auto *painter = reinterpret_cast<QPainter *>(hdc);
     painter->setFont(font);
     painter->setPen(colourOf(color));
     painter->drawText(pos.x, pos.y + QFontMetrics(font).ascent(), utf8(text));

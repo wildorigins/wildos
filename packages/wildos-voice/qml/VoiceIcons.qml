@@ -15,7 +15,6 @@ QtObject {
         "forward": "M21 12a9 9 0 1 1 -9 -9c2.52 0 4.93 1 6.74 2.74L21 8M21 3v5h-5",
         "chevron-down": "M6 9l6 6l6 -6",
         "search": "M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0zM21 21l-4.3 -4.3",
-        "shield-check": "M20 13c0 5 -3.5 7.5 -7.66 8.95a1 1 0 0 1 -0.67 -0.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1 -1c2 0 4.5 -1.2 6.24 -2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2l4 -4",
         "plus": "M5 12h14M12 5v14"
     })
     // Drawn filled in their own colour rather than as a line.

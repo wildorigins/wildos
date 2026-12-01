@@ -10,6 +10,7 @@ find_package(KSysGuard REQUIRED)
 find_package(KF6Config REQUIRED)
 find_package(KF6CoreAddons REQUIRED)
 find_package(KF6Service REQUIRED)
+find_package(KF6WindowSystem REQUIRED)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
@@ -29,6 +30,7 @@ qt_add_qml_module(wildos-taskmanager
     SOURCES
         src/processes.cpp src/processes.h
         src/systemstats.cpp src/systemstats.h
+        src/nvml.cpp src/nvml.h
         src/winmode.cpp src/winmode.h
         src/startupapps.cpp src/startupapps.h
         src/windowsapps.cpp src/windowsapps.h
@@ -41,7 +43,7 @@ target_include_directories(wildos-taskmanager PRIVATE ${CMAKE_CURRENT_SOURCE_DIR
 target_link_libraries(wildos-taskmanager PRIVATE
     Qt6::Gui Qt6::DBus Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2
     KSysGuard::ProcessCore KSysGuard::Sensors
-    KF6::ConfigCore KF6::CoreAddons KF6::Service
+    KF6::ConfigCore KF6::CoreAddons KF6::Service KF6::WindowSystem
 )
 
 install(TARGETS wildos-taskmanager RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

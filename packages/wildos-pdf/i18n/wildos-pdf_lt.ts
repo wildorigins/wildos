@@ -390,8 +390,8 @@
             <translation>Uždaryti</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>JŪSŲ PARAŠAI</translation>
+            <source>Your signatures</source>
+            <translation>Jūsų parašai</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Skaitykite, užpildykite ir pasirašykite</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Niekas nepalieka šio kompiuterio</translation>
+            <source>The original stays as it is</source>
+            <translation>Originalas lieka nepakeistas</translation>
         </message>
     </context>
 </TS>

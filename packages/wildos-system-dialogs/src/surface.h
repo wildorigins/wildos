@@ -15,6 +15,9 @@
 //            permission prompt and Ctrl+Alt+Del)
 //   prompt   centred above windows, taking the keyboard only when clicked
 //            (battery, restart, Windows mode)
+//   question a prompt that holds the keyboard until answered, for one the
+//            keyboard itself raised (sticky keys, from Shift pressed five
+//            times), so Enter and Esc answer it as on Windows
 //   backdrop the same dimmed, blurred cover for the other screens, without
 //            the keyboard
 //   dialog   an ordinary window attached to another app's window (not

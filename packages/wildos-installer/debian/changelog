@@ -1,3 +1,9 @@
+wildos-installer (0.1.14) trixie; urgency=medium
+
+  * New installs mount the EFI partition with nofail.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 16:06:15 +0000
+
 wildos-installer (0.1.13) trixie; urgency=medium
 
   * When another system is on the PC (Windows or another Linux), the

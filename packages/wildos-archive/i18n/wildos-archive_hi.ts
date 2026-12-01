@@ -829,8 +829,8 @@
             <translation>संग्रह खोलें या नया बनाएँ</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>ZIP, 7z, RAR, TAR और GZ संग्रह यहाँ खुलते हैं। कुछ भी इस PC से बाहर नहीं जाता।</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>ZIP, 7z, RAR, TAR और GZ संग्रह यहाँ खुलते हैं।</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR और GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>कुछ भी इस PC से बाहर नहीं जाता</translation>
+            <source>Read only until you extract</source>
+            <translation>निकालने तक केवल पढ़ने के लिए</translation>
         </message>
     </context>
 </TS>

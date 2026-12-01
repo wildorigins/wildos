@@ -17,7 +17,7 @@
       </node>
       <node oor:name=".uno:BottomPaneImpress">
         <prop oor:name="Label"><value xml:lang="en-US">Notes</value><value xml:lang="en-GB">Notes</value></prop>
-        <prop oor:name="ContextLabel"><value xml:lang="en-US">Notes Pane</value></prop>
+        <prop oor:name="ContextLabel"><value xml:lang="en-US">Notes ~Pane</value></prop>
       </node>
       <node oor:name=".uno:CustomShowDialog">
         <prop oor:name="Label"><value xml:lang="en-US">Custom show</value><value xml:lang="en-GB">Custom show</value></prop>

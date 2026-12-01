@@ -163,7 +163,14 @@ FocusScope {
 
             Column {
                 visible: icons.vertical
-                anchors.centerIn: parent
+                // From the top, as in Windows: centred, a one-line name sat
+                // its icon lower than a two-line one, so a row of folders
+                // stepped up and down with the length of their names. The
+                // tile has room for two lines; a shorter name leaves the
+                // space below it. Half of tileHeight's 18px padding.
+                anchors.top: parent.top
+                anchors.topMargin: 9
+                anchors.horizontalCenter: parent.horizontalCenter
                 width: parent.width - 8
                 spacing: 6
 

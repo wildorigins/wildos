@@ -1,0 +1,54 @@
+Source: wildos-edgewidgets
+Section: x11
+Priority: optional
+Maintainer: Wild OS Developers <dev@wildos.io>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ extra-cmake-modules,
+ qt6-base-dev,
+ qt6-declarative-dev,
+ qt6-tools-dev,
+ qt6-l10n-tools,
+ qt6-wayland-dev,
+ liblayershellqtinterface-dev,
+ libkf6config-dev,
+ libkf6service-dev,
+ libkf6coreaddons-dev,
+ pkg-config,
+ libecal2.0-dev,
+ libedataserver1.2-dev,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: wildos-edgewidgets
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ wildos-ui (>= 0.1.41),
+ kwin-wayland,
+ layer-shell-qt,
+ qml6-module-qtquick,
+ qml6-module-qtquick-effects,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-shapes,
+ qml6-module-qtquick-templates,
+ qml6-module-qtquick-window,
+ qml6-module-qtqml-models,
+ plasma-workspace,
+ plasma-widgets-addons,
+ qml6-module-org-kde-plasma-plasma5support,
+ evolution-data-server-core,
+Description: Wild OS widgets along the screen edges
+ Widgets in stacks along any of the four edges of each display, in any
+ mix: down the sides as cards, along the top or bottom as strips. A stack
+ on the taskbar's edge sits against the taskbar. Right-click the desktop
+ or a widget and choose Edit widgets to drag them between edges, add more
+ or take them away.
+ .
+ Readings come from this PC and Wild OS's own apps; only Weather goes
+ online. The widgets follow the theme's accent and light or dark mode,
+ with or without a backing plate, and stop moving when motion is reduced,
+ the screen is locked or a window covers them. Turn them on in Settings,
+ Personalisation, Widgets.

@@ -1554,18 +1554,6 @@
             <translation>Pridėti paskyrą</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 sekiklis užblokuotas</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>Užblokuotų sekiklių: %1</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Šią savaitę, visame pašte</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Perkelti aukštyn</translation>
         </message>
@@ -2396,10 +2384,6 @@
             <translation>Perkelkite savo paštą į Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Jūsų paštas lieka pas jūsų teikėją ir šiame kompiuteryje. Jus sekantys paveikslėliai blokuojami, o laiško viduje niekas nevykdoma.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Pridėti paskyrą</translation>
         </message>
@@ -2609,10 +2593,6 @@ Perkelti paskyrą aukštyn ar žemyn: Alt+Aukštyn, Alt+Žemyn</translation>
         <message>
             <source>Show all</source>
             <translation>Rodyti viską</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Ieškoma šiame kompiuteryje. Niekas niekur nesiunčiama.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3089,18 +3069,6 @@ Tema: %4</translation>
             <translation>Nauja grupė</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Sinchronizuota su jūsų paskyromis</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Laikoma šiame kompiuteryje</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Laikoma šiame kompiuteryje, niekada pas mus</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Rūšiuoti Z iki A</translation>
         </message>
@@ -3401,6 +3369,14 @@ Tema: %4</translation>
         <message>
             <source>Copy the message's text</source>
             <translation>Kopijuoti laiško tekstą</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4685,10 +4661,6 @@ Tema: %4</translation>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud ir kitos IMAP paskyros</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Užblokuoti sekikliai</translation>
         </message>
     </context>
     <context>

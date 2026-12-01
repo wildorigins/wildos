@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Nastavení</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nic neopouští tento počítač</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Zálohy se ukládají na vaši vlastní jednotku</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Příprava</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Šifrované, na vaší vlastní jednotce</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Zálohuje na vaši vlastní jednotku</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nic neopouští tento počítač</translation>
+            <source>Encrypted</source>
+            <translation>Šifrované</translation>
         </message>
     </context>
 </TS>

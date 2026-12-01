@@ -24,6 +24,10 @@ Rectangle {
     // The design gives the sentence a 1.5 line height on Privacy and the
     // font's own on Updates; 0 keeps the font's.
     property real descriptionLineHeight: 0
+    // Drawn in the circle instead of the icon when set (the Updates page's
+    // moving icon), in the icon's colour as `iconColor`.
+    property Component customIcon: null
+    readonly property color iconColor: flat ? tint : UI.Style.textOnAccent
     default property alias actions: actionRow.data
 
     readonly property color tint: flat && tone === "success" ? UI.Style.success
@@ -56,8 +60,15 @@ Rectangle {
             radius: card.iconCircle / 2
             color: card.flat ? Qt.rgba(card.tint.r, card.tint.g, card.tint.b, UI.Style.dark ? 0.16 : 0.12) : card.tint
 
+            Loader {
+                anchors.centerIn: parent
+                active: card.customIcon !== null
+                sourceComponent: card.customIcon
+            }
+
             UI.Icon {
                 id: statusIcon
+                visible: card.customIcon === null
                 anchors.centerIn: parent
                 name: card.iconName
                 size: card.iconSize

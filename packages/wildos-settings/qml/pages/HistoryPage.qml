@@ -247,10 +247,9 @@ PageScroll {
 
                 UI.Label {
                     Layout.fillWidth: true
-                    text: dayBlock.modelData.label.toUpperCase()
+                    text: dayBlock.modelData.label
                     size: 12.5
                     font.weight: UI.Style.weightBold
-                    font.letterSpacing: 0.25
                     color: UI.Style.inkSubtle
                     Accessible.role: Accessible.Heading
                 }
@@ -401,7 +400,7 @@ PageScroll {
 
             UI.Label {
                 Layout.fillWidth: true
-                text: qsTr("Kept on this PC for 30 days, then deleted. Nothing is sent anywhere.")
+                text: qsTr("Kept for 30 days, then deleted.")
                 size: 12.5
                 color: UI.Style.inkMuted
                 wrapMode: Text.Wrap

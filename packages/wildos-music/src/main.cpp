@@ -62,7 +62,7 @@ QObject *makeSplash(QQmlEngine *engine)
         {QStringLiteral("accent"), QColor(QStringLiteral("#ff7fb8"))},
         {QStringLiteral("accentDeep"), QColor(QStringLiteral("#c8246f"))},
         {QStringLiteral("status"), QCoreApplication::translate("main", "Getting ready")},
-        {QStringLiteral("noteStart"), QCoreApplication::translate("main", "Your songs, on this PC")},
+        {QStringLiteral("noteStart"), QCoreApplication::translate("main", "Plays the music on this PC")},
         {QStringLiteral("noteEnd"), QCoreApplication::translate("main", "Nothing streamed")},
         {QStringLiteral("showDelay"), 0},
         {QStringLiteral("minimumTime"), 900},

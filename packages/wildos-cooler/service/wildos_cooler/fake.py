@@ -9,8 +9,8 @@ cooler and see what reached it, through files in that folder:
   snap       asks for the frame on the screen now; it is written to
              frame.png and snap is removed
   state.json written once a second: brightness, rotation, curves, how many
-             frames have arrived and whether the cooler's own liquid screen
-             is showing
+             frames have arrived, and whether the cooler's own liquid screen
+             or the stored picture is showing
 """
 
 from __future__ import annotations
@@ -59,6 +59,7 @@ class FakeKraken:
         self.curves = {}
         self.frames = 0
         self.liquid_screen = True
+        self.hold_screen = False
         self.last_frame = None
 
     def _event(self, what):
@@ -95,6 +96,7 @@ class FakeKraken:
             "curves": self.curves,
             "frames": self.frames,
             "liquidScreen": self.liquid_screen,
+            "holdScreen": self.hold_screen,
         }
         with open(os.path.join(CONTROL, "state.json.new"), "w", encoding="utf-8") as handle:
             json.dump(state, handle)
@@ -114,9 +116,21 @@ class FakeKraken:
     def show_liquid(self):
         self._event("liquid")
         self.liquid_screen = True
+        self.hold_screen = False
+
+    def store_hold(self):
+        self._event("stored")
+        return True
+
+    def show_hold(self, store=True):
+        self._event("hold" if store else "hold switched")
+        self.liquid_screen = False
+        self.hold_screen = True
+        return True
 
     def start_frames(self):
         self.liquid_screen = False
+        self.hold_screen = False
 
     def send_frame(self, pixels):
         if len(pixels) != self.size * self.size * 4:
@@ -128,6 +142,7 @@ class FakeKraken:
         self.frames += 1
         self.last_frame = pixels
         self.liquid_screen = False
+        self.hold_screen = False
         return True
 
 

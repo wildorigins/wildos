@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>इस पर निशान लगाएँ, फिर सहेजें या साझा करें</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>कुछ भी इस PC से बाहर नहीं जाता</translation>
+            <source>Saves to Pictures</source>
+            <translation>चित्र में सहेजता है</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>रद्द करें</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>स्कैन इसी PC पर रहते हैं।</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

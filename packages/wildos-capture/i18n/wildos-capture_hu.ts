@@ -253,12 +253,12 @@
             <translation>Rögzítés</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Jelölje meg, majd mentse vagy ossza meg</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Képernyőképek és képernyőfelvételek</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Semmi nem hagyja el ezt a számítógépet</translation>
+            <source>Saves to Pictures</source>
+            <translation>A Képek mappába ment</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Mégse</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>A beolvasások ezen a számítógépen maradnak.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

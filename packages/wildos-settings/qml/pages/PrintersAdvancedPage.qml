@@ -475,7 +475,9 @@ PageScroll {
                     UI.SettingRow {
                         iconName: "printer"
                         title: qsTr("Model")
-                        description: qsTr("Pick the exact model, or the nearest one from the same series")
+                        description: modelBox.currentIndex >= 0 && modelBox.currentIndex < add.modelList.length && add.modelList[modelBox.currentIndex].download
+                            ? qsTr("Wild OS downloads this driver when you add the printer")
+                            : qsTr("Pick the exact model, or the nearest one from the same series")
 
                         UI.ComboBox {
                             id: modelBox

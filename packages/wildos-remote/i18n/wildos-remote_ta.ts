@@ -911,8 +911,8 @@
             <translation>சமீபத்தியவை</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>திரைகள் உங்கள் கடைசி அமர்வின் முடிவிலிருந்து எடுக்கப்பட்டவை, இந்தக் கணினியில் மட்டுமே வைக்கப்படும்</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>திரைகள் உங்கள் கடைசி அமர்வின் முடிவிலிருந்து எடுக்கப்பட்டவை</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>மீண்டும் இணை</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>ஏற்க Tab, புறக்கணிக்கத் தொடர்ந்து தட்டச்சு செய்யவும். வரலாறு இந்தக் கணினியிலேயே இருக்கும்</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>ஏற்க Tab, புறக்கணிக்கத் தொடர்ந்து தட்டச்சு செய்யவும்</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>அறிந்த ஹோஸ்ட்கள்</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>கிளவுட் ஒத்திசைவு இல்லை</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>ஹோஸ்ட்களும் விசைகளும் இந்தக் கணினியில் மட்டுமே இருக்கும். கடவுச்சொற்கள் உங்கள் சாவிக்கொத்தில் செல்லும், நீங்கள் தேர்வுசெய்தால் மட்டுமே.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>அமைப்புகள்</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>புதிய துணுக்கு</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>நீங்கள் அடிக்கடி இயக்கும் கட்டளைகள், Terminal இன் பக்கப் பலகத்தில் தயாராக இருக்கும், தட்டச்சு செய்யும்போது பரிந்துரைக்கப்படும். அவை இந்தக் கணினியிலேயே இருக்கும்.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>நீங்கள் அடிக்கடி இயக்கும் கட்டளைகள், Terminal இன் பக்கப் பலகத்தில் தயாராக இருக்கும், தட்டச்சு செய்யும்போது பரிந்துரைக்கப்படும்.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminal மற்றும் தொலைநிலை டெஸ்க்டாப் ஒன்றாக</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>கிளவுட் ஒத்திசைவு இல்லை</translation>
         </message>
     </context>
     <context>

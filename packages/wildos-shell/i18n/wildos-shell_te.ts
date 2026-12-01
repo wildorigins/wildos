@@ -21,6 +21,17 @@
         </message>
     </context>
     <context>
+        <name>KeyboardName</name>
+        <message>
+            <source>Vietnamese (Telex)</source>
+            <translation>వియత్నామీస్ (Telex)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (VNI)</source>
+            <translation>వియత్నామీస్ (VNI)</translation>
+        </message>
+    </context>
+    <context>
         <name>Panel</name>
         <message>
             <source>Show the desktop</source>
@@ -37,6 +48,45 @@
         <message>
             <source>Taskbar settings</source>
             <translation>టాస్క్‌బార్ సెట్టింగ్‌లు</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>టాస్క్‌బార్ పరిమాణం</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>స్థానం</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>అడుగున</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>పైన</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>ఎడమ</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>కుడి</translation>
+        </message>
+    </context>
+    <context>
+        <name>TaskbarStyle</name>
+        <message>
+            <source>Small</source>
+            <translation>చిన్నది</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>పెద్దది</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>ప్రామాణికం</translation>
         </message>
     </context>
     <context>

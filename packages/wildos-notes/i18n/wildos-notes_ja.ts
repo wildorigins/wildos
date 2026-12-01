@@ -542,12 +542,12 @@
             <translation>準備しています</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>メモ、リスト、アイデア</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>この PC にファイルとして保存されるメモ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>データが PC の外に出ることはありません</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N でクイック メモ</translation>
         </message>
     </context>
 </TS>

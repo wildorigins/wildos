@@ -20,8 +20,8 @@
             <translation>सूची छिपाएँ</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>वहीं से जारी रखता है जहाँ आपने छोड़ा था, केवल इसी PC पर</translation>
+            <source>Picks up where you left off</source>
+            <translation>वहीं से जारी रखता है जहाँ आपने छोड़ा था</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>तैयार हो रहा है</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>आपके वीडियो, इस PC पर</translation>
+            <source>Plays almost any video file</source>
+            <translation>लगभग कोई भी वीडियो फ़ाइल चलाता है</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>कुछ भी स्ट्रीम नहीं किया गया</translation>
+            <source>Picks up where you left off</source>
+            <translation>वहीं से जारी रखता है जहाँ आपने छोड़ा था</translation>
         </message>
     </context>
 </TS>

@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>การตั้งค่า</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>ไม่มีสิ่งใดออกจากพีซีเครื่องนี้</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>ข้อมูลสำรองไปที่ไดรฟ์ของคุณเอง</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>กำลังเตรียมพร้อม</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>เข้ารหัสแล้ว ในไดรฟ์ของคุณเอง</translation>
+            <source>Backs up to your own drive</source>
+            <translation>สำรองข้อมูลไปยังไดรฟ์ของคุณเอง</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>ไม่มีสิ่งใดออกจากพีซีเครื่องนี้</translation>
+            <source>Encrypted</source>
+            <translation>เข้ารหัสแล้ว</translation>
         </message>
     </context>
 </TS>

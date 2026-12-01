@@ -911,8 +911,8 @@
             <translation>Нещодавні</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Екрани взято з кінця вашого останнього сеансу, вони зберігаються лише на цьому ПК</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Екрани взято з кінця вашого останнього сеансу</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Підключитися знову</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab, щоб прийняти, продовжуйте вводити, щоб ігнорувати. Історія залишається на цьому ПК</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab, щоб прийняти, продовжуйте вводити, щоб ігнорувати</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Відомі вузли</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Без хмарної синхронізації</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Вузли та ключі зберігаються лише на цьому ПК. Паролі потрапляють у вашу в'язку ключів, і лише якщо ви це позначите.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Параметри</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Новий фрагмент</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Команди, які ви запускаєте часто, готові на бічній панелі термінала й підказуються під час введення. Вони залишаються на цьому ПК.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Команди, які ви запускаєте часто, готові на бічній панелі термінала й підказуються під час введення.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Термінал і віддалений робочий стіл в одному</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Без хмарної синхронізації</translation>
         </message>
     </context>
     <context>

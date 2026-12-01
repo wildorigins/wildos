@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>Jauns atskaņošanas saraksts</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>Mape Mūzika</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>Jūsu faili, nekas netiek straumēts</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>Atvērt mapi Mūzika sadaļā Faili</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>Notiek sagatavošana</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>Jūsu dziesmas šajā datorā</translation>
+            <source>Plays the music on this PC</source>
+            <translation>Atskaņo mūziku šajā datorā</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

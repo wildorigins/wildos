@@ -20,8 +20,8 @@
             <translation>Sakrij popis</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Nastavlja gdje ste stali, samo na ovom računalu</translation>
+            <source>Picks up where you left off</source>
+            <translation>Nastavlja gdje ste stali</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Priprema</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Vaši videozapisi, na ovom računalu</translation>
+            <source>Plays almost any video file</source>
+            <translation>Reproducira gotovo svaku videodatoteku</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Ništa se ne strujno prenosi</translation>
+            <source>Picks up where you left off</source>
+            <translation>Nastavlja gdje ste stali</translation>
         </message>
     </context>
 </TS>

@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>অনুসন্ধান</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>অ্যাপ, ফাইল ও সেটিংস খুঁজুন</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>একটি ফোল্ডার বা ফাইল</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>বারে ছেড়ে দিন, অথবা এখান থেকে বেছে নিন</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>ক্লিপবোর্ড ইতিহাস</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>আপনার সর্বশেষ কপি করা জিনিস</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>ক্যাপচার</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>স্ক্রিনশট ও স্ক্রিন রেকর্ডিং</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>এখন চলছে</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>যা চলছে, নিয়ন্ত্রণসহ</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>প্রসেসর</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>ব্যবহার ও তাপমাত্রা</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>মেমরি</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>কতটা ব্যবহার হচ্ছে</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>গ্রাফিক্স</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>নেটওয়ার্ক গতি</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>এই মুহূর্তের ডাউনলোড ও আপলোড</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>ডিস্ক</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>কার্যকলাপ ও ফাঁকা জায়গা</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>ব্যাটারি</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>চার্জ ও বাকি সময়</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>আরেকটি ঘড়ি</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>ভিন্ন সময় অঞ্চলের একটি শহর</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>আবহাওয়া</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>আজ আপনার এলাকায়</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>তরলের তাপমাত্রা, পাম্প ও ফ্যান</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>মাঝখানে যোগ করুন</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>ডানে যোগ করুন</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>বামে যোগ করুন</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>হোম ফোল্ডার</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>প্রজেক্ট</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>ডেস্কটপ</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>ডকুমেন্ট</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>ডাউনলোড</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>ছবি</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>সংগীত</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>ভিডিও</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>টপ বারের জন্য একটি ফোল্ডার বেছে নিন</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>টপ বারের জন্য একটি ফাইল বেছে নিন</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>যোগ করার মতো কিছু খুঁজুন</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>ওই নামের কিছু বারে রাখা যাবে না।</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>একটি ফোল্ডার বেছে নিন</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>এই পিসি বা কোনো ড্রাইভের যেকোনো ফোল্ডার</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>একটি ফাইল বেছে নিন</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>এটি স্বাভাবিক অ্যাপে খোলে</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>পেছনে</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>ফোল্ডার %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>একটি উইন্ডো বেছে নিন, অথবা বাকিটা খালি রাখতে Esc চাপুন।</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>এখানে কিছু যোগ করুন</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>বামে যোগ করুন</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>মাঝখানে যোগ করুন</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>ডানে যোগ করুন</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>ব্যাটারিতে চলছে</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>পুরো চার্জ হয়েছে</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>প্লাগ লাগানো, চার্জ হচ্ছে না</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>চার্জ হচ্ছে</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>ব্যাটারি</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>ব্যাটারি %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>পূর্ণ হতে %1</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 বাকি</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>ব্যাটারি %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>পাওয়ার সেটিংস</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>অবস্থা</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>পূর্ণ হতে সময়</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>বাকি সময়</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>প্রায় %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>ক্যাপচার</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>ক্যাপচার (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>ক্লিপবোর্ড ইতিহাস</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>ক্লিপবোর্ড ইতিহাস (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>ক্লিপবোর্ড</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>এনক্রিপ্টেড ও লক করা</translation>
+            <source>%1 time %2</source>
+            <translation>%1 এর সময় %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>পেছনে</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>আরেকটি ঘড়ি</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>একটি শহর খুঁজুন</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>ওই নামে কোনো শহর নেই। দেশের নাম বা কাছের কোনো শহর দিয়ে চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>তরল %1 ডিগ্রি</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>তরল %1 ডিগ্রি, গ্রাফিক্স %2 ডিগ্রি</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>পাম্প</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>ফ্যান</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>গ্রাফিক্স</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>তরল</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>গত এক মিনিটে তরলের তাপমাত্রা</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>কুলার খুলুন</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>গ্রাফিক্স %1 ডিগ্রি</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>প্রসেসর</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>গত এক মিনিটে প্রসেসরের ব্যবহার</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>তাপমাত্রা</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>জানা যায়নি</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>সবচেয়ে বেশি ব্যবহার করছে</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>যাচাই করা হচ্ছে</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>গতি</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>ডিস্ক</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 ফাঁকা</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>ডিস্ক, %1 ফাঁকা, কার্যকলাপ %2</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>গত এক মিনিটে ডিস্কের কার্যকলাপ</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>পড়া</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>লেখা</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>ফাঁকা জায়গা</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%2-এর মধ্যে %1</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>সবচেয়ে বেশি ব্যবহার করছে</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>যাচাই করা হচ্ছে</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>ফোল্ডারের নাম</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>পাওয়ার বিকল্প</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 মিনিট</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 মিনিট</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 ঘণ্টা</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 ঘণ্টা</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 মি.</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 ঘ.</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 ঘ. %2 মি.</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>গ্রাফিক্স</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>গ্রাফিক্স, এই পিসিতে জানা যায়নি</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>যাচাই করা হচ্ছে</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>জানা যায়নি</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>গত এক মিনিটে গ্রাফিক্সের ব্যবহার</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>তাপমাত্রা</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>সবচেয়ে বেশি ব্যবহার করছে</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>গতি</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>এই পিসিতে জানা যায়নি</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>কোনো অ্যাপ এটি ব্যবহার করছে না</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>আরও</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>ফোল্ডার</translation>
         </message>
     </context>
     <context>
@@ -1030,10 +1620,6 @@
             <translation>ইউজারনেম</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>পাসওয়ার্ড বা পিন</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>পাসওয়ার্ড</translation>
         </message>
@@ -1105,13 +1691,17 @@
             <source>Power</source>
             <translation>পাওয়ার</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>পিন</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>এর মাধ্যমে সাইন ইন করুন</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>পাসওয়ার্ড বা পিন</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>পাসওয়ার্ড</translation>
@@ -1147,6 +1737,14 @@
         <message>
             <source>Keyboard</source>
             <translation>কীবোর্ড</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>পিন</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>এর মাধ্যমে সাইন ইন করুন</translation>
         </message>
     </context>
     <context>
@@ -1205,6 +1803,95 @@
         <message>
             <source>Next track</source>
             <translation>পরের ট্র্যাক</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>শিরোনামহীন</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>এখন চলছে</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>এখন চলছে: %1, %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>এখন চলছে: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>আগেরটি</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>বিরতি</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>চালান</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>পরেরটি</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>মেমরি</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>গত এক মিনিটে মেমরির ব্যবহার</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>ব্যবহার হচ্ছে</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>উপলব্ধ</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>সবচেয়ে বেশি ব্যবহার করছে</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>যাচাই করা হচ্ছে</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>নেটওয়ার্ক গতি, ডাউনলোড %1, আপলোড %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>নেটওয়ার্ক গতি</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>গত এক মিনিটে ডাউনলোড গতি</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>ডাউনলোড</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>আপলোড</translation>
         </message>
     </context>
     <context>
@@ -1491,6 +2178,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>%1 ফোল্ডার</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 আর নেই</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1505,10 +2203,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>টাস্ক ম্যানেজার খুলুন</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>টপ বার থেকে সরান</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>টপ বার সম্পাদনা করুন</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>টাস্ক ম্যানেজার খুলুন</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>বিকল্পের জন্য রাইট-ক্লিক করুন</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60 সেকেন্ড আগে</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>এখন</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>অ্যাপ, ফাইল ও সেটিংস অনুসন্ধান করুন</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>অনুসন্ধান</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>অনুসন্ধান (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1588,6 +2335,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>সবকিছুতে অনুসন্ধান করতে সব বেছে নিন।</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>পেছনে</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>স্টার্টে ফিরে যান</translation>
         </message>
     </context>
     <context>
@@ -1772,10 +2527,6 @@
         <message>
             <source>Shut down</source>
             <translation>শাট ডাউন</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>অনুসন্ধান এই কম্পিউটারেই থাকে। আপনি যা টাইপ করেন তা অনলাইনে পাঠানো হয় না।</translation>
         </message>
     </context>
     <context>
@@ -1977,6 +2728,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>এই পিসিতে জানা যায়নি</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>যাচাই করা হচ্ছে</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>কোনো অ্যাপ খোলা নেই</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2168,6 +2938,88 @@
         <message>
             <source>VPN settings</source>
             <translation>VPN সেটিংস</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>লন্ডন</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>আংশিক মেঘলা</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>%1-এর আবহাওয়া</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>%1-এর আবহাওয়া, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>%1-এর আবহাওয়া, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>পূর্ণ পূর্বাভাস</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>আবহাওয়া</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>পূর্বাভাসের অপেক্ষায়</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>এখন</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>আজ</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>সর্বোচ্চ %1, সর্বনিম্ন %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>আর্দ্রতা</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>°C-এ দেখান</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>°F-এ দেখান</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>কোন জায়গার আবহাওয়া?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>একটি জায়গা খুঁজুন</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>খোঁজা হচ্ছে</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>কোনো জায়গা পাওয়া যায়নি। বানান দেখে নিন, অথবা কাছের কোনো বড় শহর দিয়ে চেষ্টা করুন।</translation>
         </message>
     </context>
     <context>
@@ -3609,6 +4461,34 @@
             <source>Holding no memory</source>
             <translation>কোনো মেমরি ধরা নেই</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>টপ বার থেকে সরান</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>টপ বার সম্পাদনা করুন</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>টপ বার সেটিংস</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>সরাতে টেনে আনুন। সরিয়ে ফেলতে বারের বাইরে টেনে নিন।</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>বাতিল করুন</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>সংরক্ষণ করুন</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>ফাইলের অবস্থান খুলুন</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3643,6 +4523,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>আঙুলের ছাপ রিডারে আঙুল রাখুন</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>ওই পিন কাজ করেনি</translation>
         </message>
     </context>
 </TS>

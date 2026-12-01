@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Yaptığınız kayıtlar burada görünür.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Bu bilgisayarda kalır</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Kayıtlar ve metin dökümleri</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Hazırlanıyor</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Kayıtlar ve metin dökümleri</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Kaydedin, işaretleyin ve metne dökün</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Bu bilgisayarda kalır</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Metin dökümleri bu bilgisayarda yapılır</translation>
         </message>
     </context>
 </TS>

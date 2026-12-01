@@ -24,6 +24,7 @@ files/performance/wildos-mglru.conf usr/lib/tmpfiles.d/
 files/performance/90-wildos-initramfs.conf usr/lib/dracut/dracut.conf.d/
 files/libexec/crypttab-speed usr/libexec/wildos/
 files/libexec/windows-clock usr/libexec/wildos/
+files/libexec/memory-mode usr/libexec/wildos/
 files/libexec/live-mode-apparmor-needed usr/libexec/wildos/
 files/udev/60-wildos-io-scheduler.rules usr/lib/udev/rules.d/
 files/oomd/wildos.conf usr/lib/systemd/system/user@.service.d/
@@ -34,3 +35,5 @@ files/guest/05-wildos-guest.rules usr/share/polkit-1/rules.d/
 files/guest/50-wildos-guest.conf usr/lib/systemd/logind.conf.d/
 files/guest/skel/.config usr/share/wildos/guest-skel/
 files/systemd-conf/50-wildos-mount-rate.conf usr/lib/systemd/system.conf.d/
+files/systemd-conf/50-wildos-app-stop.conf usr/lib/systemd/user.conf.d/
+files/performance/wildos-memory-mode.conf usr/lib/tmpfiles.d/

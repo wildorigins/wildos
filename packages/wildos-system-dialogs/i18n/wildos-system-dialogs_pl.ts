@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 otwiera się z %2 tak, jak je zostawiono.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Ułatwienia dostępu</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Klawisze trwałe są wyłączone</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Naciśnij pięć razy klawisz Shift, aby włączyć je ponownie.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Opcje zabezpieczeń</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Włączyć klawisze trwałe?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Klawisze trwałe pozwalają naciskać klawisze skrótu, takie jak Shift, Ctrl, Alt i Super, po jednym. Pięciokrotne naciśnięcie klawisza Shift włącza je lub wyłącza.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Ustawienia ułatwień dostępu klawiatury</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Nie</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Włącz</translation>
         </message>
     </context>
     <context>

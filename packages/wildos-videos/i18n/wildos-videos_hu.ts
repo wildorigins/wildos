@@ -20,8 +20,8 @@
             <translation>A lista elrejtése</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Ott folytatja, ahol abbahagyta, csak ezen a számítógépen</translation>
+            <source>Picks up where you left off</source>
+            <translation>Ott folytatja, ahol abbahagyta</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Előkészítés</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Videói ezen a számítógépen</translation>
+            <source>Plays almost any video file</source>
+            <translation>Szinte bármilyen videofájlt lejátszik</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Semmi sincs streamelve</translation>
+            <source>Picks up where you left off</source>
+            <translation>Ott folytatja, ahol abbahagyta</translation>
         </message>
     </context>
 </TS>

@@ -6,7 +6,7 @@
 
 ### A free, private Linux desktop laid out like Windows, with real Windows apps when you need them.
 
-**[Website](https://wildos.io)** · **[Watch the film](https://www.youtube.com/watch?v=rSHQM93AHvI)** · **[Take the tour](https://wildos.io/tour/)** · **[How it works](https://wildos.io/how-it-works/)** · **[FAQ](https://wildos.io/faq/)** · **[Download](https://wildos.io/download/)**
+**[Website](https://wildos.io)** · **[Watch the film](https://www.youtube.com/watch?v=rSHQM93AHvI)** · **[Take the tour](https://wildos.io/tour/)** · **[Features](https://wildos.io/features/)** · **[FAQ](https://wildos.io/download/#faq)** · **[Download](https://wildos.io/download/)**
 
 [![Release](https://img.shields.io/github/v/release/wildorigins/wildos?include_prereleases&label=release&style=flat-square)](https://github.com/wildorigins/wildos/releases)
 [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-3a56c4?style=flat-square)](LICENSE)
@@ -35,32 +35,18 @@ Most people need the first. The second is there for the day you can't avoid a Wi
 
 ## Why Wild OS
 
-<img src="docs/assets/features/windows-apps.webp" alt="Real Windows apps, set up for you" width="100%">
-
-<img src="docs/assets/features/our-apps.webp" alt="Sixteen apps, already installed: Write, Tables, Mail, PDF, Capture, Notes, Remote, Store, Music, Videos, Voice, Backup, Archive, Calculator, Terminal and Settings" width="100%">
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/assets/features/free.webp" alt="No licence, no account, no catch" width="100%"></td>
-    <td width="50%"><img src="docs/assets/features/privacy.webp" alt="What Wild OS sends about you: nothing. No usage data, no advertising ID, no account" width="100%"></td>
-  </tr>
-  <tr>
-    <td><img src="docs/assets/features/security.webp" alt="Locked down before you touch it: disk encrypted at install, firewall closed, USB protected, signed updates" width="100%"></td>
-    <td><img src="docs/assets/features/light.webp" alt="Windows only runs while you need it" width="100%"></td>
-  </tr>
-  <tr>
-    <td><img src="docs/assets/features/desktop.webp" alt="Nothing to relearn: Start, the taskbar, Snap and your shortcuts" width="100%"></td>
-    <td><img src="docs/assets/features/remote.webp" alt="Remote Desktop and SSH in one app" width="100%"></td>
-  </tr>
-  <tr>
-    <td><img src="docs/assets/features/recovery.webp" alt="A bad update is easy to undo" width="100%"></td>
-    <td><img src="docs/assets/features/backup.webp" alt="Lose the laptop, keep the files: daily encrypted backups" width="100%"></td>
-  </tr>
-  <tr>
-    <td><img src="docs/assets/features/gaming.webp" alt="Your Steam library comes with you" width="100%"></td>
-    <td><img src="docs/assets/features/themes.webp" alt="Six themes, one click" width="100%"></td>
-  </tr>
-</table>
+- [Windows programs open in their own windows](https://wildos.io/windows-mode/), from a real copy of Windows 11 Pro that Wild OS sets up for you.
+- [Apps for mail, documents, spreadsheets, PDFs and notes](https://help.wildos.io/apps/included-apps/) are installed from the start.
+- [It's free](https://help.wildos.io/getting-started/what-is-wild-os/), with no licence fee and no online account.
+- [It sends no usage data and has no advertising ID](https://help.wildos.io/security/privacy/). That page lists everything it does connect to.
+- [The disk is encrypted at install](https://help.wildos.io/security/how-wild-os-protects-you/), the firewall turns away incoming connections, new USB devices wait for your OK and updates are signed.
+- [Windows mode pauses when you're not using it](https://help.wildos.io/windows-mode/everyday-use/) and uses no processor time while paused.
+- [Start, the taskbar, snapping and the shortcuts work the way they do on Windows](https://help.wildos.io/using/windows-and-snapping/).
+- [Remote](https://github.com/wildorigins/remote) does remote desktop and SSH in one app.
+- [A restore point is made before every update](https://help.wildos.io/troubleshooting/restore-points/), so a bad one can be undone.
+- [Backup](https://wildos.io/apps/) keeps encrypted copies of your files on a drive of your own.
+- [Steam and your games](https://wildos.io/gaming/) work, with 32-bit support switched on when you want it.
+- [Themes](https://help.wildos.io/using/appearance/) change the wallpaper, colours and glass in one go.
 
 ## How it compares
 
@@ -75,19 +61,57 @@ Checked in November 2026. If something here is out of date, [open an issue](http
 
 ## How it's built
 
-Wild OS is a free, open source operating system in three layers, and each one has a single job.
+Wild OS has three parts.
 
-| Layer | What it does |
+| Part | What it does |
 | --- | --- |
-| **Hardened foundation** | Debian 13 with an established security hardening layer: kernel and sysctl hardening, AppArmor, USB device control and RAM wiped on shutdown. Full-disk encryption is on by default at install, and updates are signed. |
-| **The Wild desktop** | KDE's proven engine underneath, with every screen you touch redesigned: Start, the taskbar, Settings, Files, the Store, the installer, first start and the system dialogs. Not a theme, a rebuilt interface. |
-| **Windows mode** | A genuine copy of Windows 11 Pro running out of sight. Each Windows program opens as its own normal window on your desktop. |
+| **Hardened base** | Debian 13 with Kicksecure's security packages: kernel and sysctl hardening, AppArmor, USB device control and RAM wiped on shutdown. Full-disk encryption is on by default at install, and updates are signed. |
+| **The Wild desktop** | KDE Plasma 6 underneath, with the screens you use redesigned: Start, the taskbar, Settings, Files, the Store, the installer, first start and the system dialogs. |
+| **Windows mode** | A copy of Windows 11 Pro running out of sight, with each Windows program shown as its own window on your desktop. |
 
-On top sit our own apps: Write, Tables, Mail and Calendar, PDF, Capture, Notes, [Remote](https://github.com/wildorigins/remote), Music, Videos, Voice, Backup and Archive. [Ganger](https://github.com/wildorigins/ganger), for running AI coding agents on your own PC, and [Cooler](https://github.com/wildorigins/cooler), for NZXT Kraken liquid coolers, are in the Store and have their own repositories. The full story is at **[wildos.io](https://wildos.io)**.
+On top sit our own apps: Write, Tables, Slides, Mail and Calendar, PDF, Capture, Notes, [Remote](https://github.com/wildorigins/remote), Music, Videos, Voice, Backup and Archive. [Ganger](https://github.com/wildorigins/ganger), for running AI coding agents on your own PC, and [Cooler](https://github.com/wildorigins/cooler), for NZXT Kraken liquid coolers, are in the Store and have their own repositories.
+
+### Who makes it
+
+One person makes Wild OS, with AI assistance. Claude Code, Anthropic's AI coding tool, writes much of the code. That person designs the screens, decides what gets built and what ships, and tests it. Translations into other languages are made with AI too, and corrected when someone who speaks the language reports a mistake.
+
+### What comes from other projects
+
+Most of what runs on a Wild OS PC is other people's work. Wild OS installs it from their repositories, or rebuilds the Debian package with a small patch kept in [build/patches](build/patches).
+
+- **[Debian 13](https://www.debian.org)**: the base system and most packages, with a newer Linux kernel and Mesa from Debian's backports.
+- **[Kicksecure](https://www.kicksecure.com)**: the security hardening packages. One of them, security-misc, is rebuilt with a fix to its emergency shutdown helper.
+- **[KDE Plasma 6](https://kde.org/plasma-desktop/)**: KWin, the desktop shell and KDE's frameworks, under Wild OS's own Start, taskbar, Settings and Files.
+- **[LibreOffice](https://www.libreoffice.org)**: the engine under Write, Tables and Slides, patched for their look.
+- **[Calamares](https://calamares.io)**: the installer.
+- **[Evolution Data Server](https://gitlab.gnome.org/GNOME/evolution-data-server)**: accounts, mail and calendars for Mail.
+- **[whisper.cpp](https://github.com/ggml-org/whisper.cpp)**: the transcripts in Voice, worked out on your PC.
+- **[FreeRDP](https://www.freerdp.com)**: remote desktop in Remote, and the client that shows each Windows program in its own window.
+- **[QEMU](https://www.qemu.org) and [libvirt](https://libvirt.org)**: the virtual machine Windows mode runs in.
+- **[restic](https://restic.net)**: the encrypted backups in Backup.
+- **[Flatpak](https://flatpak.org)** and **[Flathub](https://flathub.org/en)**: apps in the Store beside Debian's.
+
+### How changes get made
+
+1. Each screen is drawn on a design board first, and the code is built to match it.
+2. Changes are made on a branch and merged into main. Each commit's subject becomes a line in the update notes in **Settings > Updates**.
+3. Changes to start-up, disk encryption, the installer and Windows mode are tried in virtual machines first. Small fixes often go out without that and are checked on real PCs afterwards.
+4. Updates go to the [Beta channel](https://help.wildos.io/updates/stable-and-beta/) first and reach Stable later, usually once a day.
+5. Wild OS makes a [restore point](https://help.wildos.io/troubleshooting/restore-points/) before every update, so one that breaks something can be undone from the start-up menu.
+6. Each release ISO is installed fresh in a virtual machine, with disk encryption on, before it goes out.
+
+### What it has been tested on
+
+- The developer's own Dell XPS 13 9310 laptop, with Intel graphics and a Goodix fingerprint reader.
+- The developer's desktop PC, with an NVIDIA GeForce RTX 3090. Wild OS is now developed on it.
+- QEMU virtual machines, for installs, encrypted start-up, release ISOs and Windows mode.
+- Testers' PCs, reported in [GitHub issues](https://github.com/wildorigins/wildos/issues?q=is%3Aissue): Lenovo ThinkPad T460s, T14 Gen 1, T14 Gen 6 and X1 Carbon 7th gen, ASUS X510UQR and S510UQ (GeForce 940MX), HP 15s (Ryzen 3 5300U), HP EliteDesk 705 G5, LG Gram 2022, a Dell 7320, a 2012 MacBook Pro and a desktop with an AMD Radeon card. Most of those reports were problems. The issues show which are fixed and which are still open.
+
+That is a small range of hardware. If Wild OS runs, or doesn't, on yours, [open an issue](https://github.com/wildorigins/wildos/issues) and say which model it is.
 
 ## See it
 
-Real screens from the Wild OS designs every screen is built to.
+Most of these come from the design boards each screen is built to. Remote's are screenshots of the current build.
 
 <table>
   <tr>
@@ -136,7 +160,7 @@ Or click through every screen yourself in the **[interactive tour](https://wildo
 
 ## The little things
 
-The details you'd miss if they weren't there, borrowed from the best of Windows and macOS.
+Smaller things that work the way people coming from Windows and macOS expect.
 
 - **Taskbar previews.** Hover a taskbar app to see its windows, and hover a preview to peek at it.
 - **Snap assist.** Snap one window and Wild OS offers the rest to fill the other side.
@@ -151,7 +175,7 @@ The details you'd miss if they weren't there, borrowed from the best of Windows 
 
 ## Windows mode
 
-Windows mode doesn't imitate Windows. It runs a real, licensed copy of Windows 11 Pro in a hidden virtual machine and shows each program as its own window, with its own taskbar icon, in Alt+Tab and snapping like everything else. There is no Wine: one engine is simpler and more reliable than a mixed bag.
+Windows mode runs a real, licensed copy of Windows 11 Pro in a hidden virtual machine and shows each program as its own window, with its own taskbar icon, in Alt+Tab and snapping like everything else. Wild OS doesn't use Wine.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/windows-mode-flow-dark.svg">
@@ -159,11 +183,11 @@ Windows mode doesn't imitate Windows. It runs a real, licensed copy of Windows 1
   <img alt="How Wild OS handles a Windows program: wild-run sends most programs to Windows mode, which shows them as normal windows on your desktop; programs with a Linux version, like Zoom, Slack and Steam, install that from the Store; games with kernel anti-cheat aren't supported, and Wild OS says so." src="docs/assets/windows-mode-flow-light.svg" width="100%">
 </picture>
 
-- **Light when you're not using it.** A minute after you close your last Windows app it pauses, using no processor time. On battery or short of memory it saves itself to disk instead, and you can save it from the taskbar any time.
-- **In your control.** Click the Windows mode status in the taskbar to pause, save to disk, restart or shut it down. The same controls are in Settings.
-- **Never lose work.** Shut down with an unsaved document and Windows is kept exactly as it was, then reopened next time.
-- **Your files stay yours.** Windows only sees the folders you share. Saving in Word puts the file straight into your Documents folder.
-- **Sealed off.** Its own private network, with no view of your home network.
+- A minute after you close your last Windows app, Windows mode pauses and uses no processor time. On battery or short of memory it saves itself to disk instead, and you can save it from the taskbar any time.
+- Click the Windows mode status in the taskbar to pause, save to disk, restart or shut it down. The same controls are in Settings.
+- Shut down with an unsaved document open and Windows is saved as it was, then reopened next time.
+- Windows only sees the folders you share. Saving in Word puts the file straight into your Documents folder.
+- Windows has its own private network and can't see your home network.
 
 ### What you need
 
@@ -177,16 +201,16 @@ Everything else in Wild OS works on any PC, with or without a Windows licence.
 
 ### Compatibility
 
-| Software | Works | Notes |
+| Software | Status | Notes |
 | --- | :---: | --- |
-| Microsoft 365 and Office | ✅ | Word, Excel, PowerPoint, Outlook, OneNote |
-| Adobe Creative Cloud | ✅ | Photoshop, Illustrator, Acrobat. Heavy 3D work is slower |
-| Business and accounts software | ✅ | Accounts packages, line-of-business and industry tools |
-| Everyday Windows programs | ✅ | Anything that installs from an .exe or .msi |
-| Video calls | ✅ | Zoom and Slack install their Linux versions, and Teams runs as its web app |
-| Windows games | ✅ | Run through Steam's Proton without Windows mode |
-| Games with kernel anti-cheat | ❌ | Valorant, Fortnite and a few others refuse Linux and virtual machines |
-| Windows-only hardware drivers | ❌ | Some dongles and scanners. Device passthrough is planned |
+| Microsoft 365 and Office | Works | Word, Excel, PowerPoint, Outlook, OneNote |
+| Adobe Creative Cloud | Partly | Photoshop, Illustrator, Acrobat. Heavy 3D work is slower |
+| Business and accounts software | Works | Accounts packages, line-of-business and industry tools |
+| Everyday Windows programs | Works | Anything that installs from an .exe or .msi |
+| Video calls | Works | Zoom and Slack install their Linux versions, and Teams runs as its web app |
+| Windows games | Partly | Many run through Steam's Proton, without Windows mode |
+| Games with kernel anti-cheat | No | Valorant, Fortnite and a few others refuse Linux and virtual machines |
+| Windows-only hardware drivers | No | Some dongles and scanners. Device passthrough is planned |
 
 Tested something? [Open an issue](https://github.com/wildorigins/wildos/issues) so others know.
 
@@ -236,7 +260,7 @@ The ISO is written to `out/`. The first build downloads about 3 GB of packages; 
 | Path | What's in it |
 | --- | --- |
 | `build/` | Image build: builder container, package list, chroot hooks, boot menu, patches to upstream packages |
-| `packages/` | Wild OS's own Debian packages: base system, desktop and shell, Settings, Files, Store, Mail and Calendar (`wildos-mail`), Write and Tables (`wildos-write` and `wildos-tables`, sharing `wildos-office`), [Remote](https://github.com/wildorigins/remote) (`wildos-remote`), PDF (`wildos-pdf`), Capture (`wildos-capture`), Notes (`wildos-notes`), Music (`wildos-music`), Videos (`wildos-videos`), Archive (`wildos-archive`), Voice (`wildos-voice`), Backup (`wildos-backup`), Report a problem (`wildos-report`), Terminal, Task Manager, lighting, welcome, installer and Windows mode (`wildos-winmode`) |
+| `packages/` | Wild OS's own Debian packages: base system, desktop and shell, Settings, Files, Store, Mail and Calendar (`wildos-mail`), Write, Tables and Slides (`wildos-write`, `wildos-tables` and `wildos-slides`, sharing `wildos-office`), [Remote](https://github.com/wildorigins/remote) (`wildos-remote`), PDF (`wildos-pdf`), Capture (`wildos-capture`), Notes (`wildos-notes`), Music (`wildos-music`), Videos (`wildos-videos`), Archive (`wildos-archive`), Voice (`wildos-voice`), Backup (`wildos-backup`), Report a problem (`wildos-report`), Terminal, Task Manager, lighting, welcome, installer and Windows mode (`wildos-winmode`) |
 | `branding/` | Logo, glyphs and wallpaper |
 | `docs/assets/` | The images on this page |
 
@@ -260,7 +284,7 @@ The ISO is written to `out/`. The first build downloads about 3 GB of packages; 
 
 ## Contributing
 
-Wild OS is built in the open and help is welcome, from code to testing Windows apps to fixing a typo.
+Help is welcome, and so are reports of how Wild OS runs on your hardware.
 
 - Ask questions, suggest ideas and show off your setup in [Discussions](https://github.com/wildorigins/wildos/discussions).
 - Report bugs and compatibility results through [Issues](https://github.com/wildorigins/wildos/issues).
@@ -268,7 +292,7 @@ Wild OS is built in the open and help is welcome, from code to testing Windows a
 
 ## Credits
 
-Wild OS stands on the work of [Kicksecure](https://www.kicksecure.com) and the [Whonix](https://www.whonix.org) project, whose security packages it installs unmodified from their repository. Wild OS is an independent project and is not affiliated with or endorsed by them; Kicksecure is a trademark of its owners. It is built on [Debian](https://www.debian.org), [KDE](https://kde.org), [Calamares](https://calamares.io), [LibreOffice](https://www.libreoffice.org), [QEMU and KVM](https://www.qemu.org), [libvirt](https://libvirt.org) and [FreeRDP](https://www.freerdp.com). Thank you.
+Wild OS stands on the work of [Kicksecure](https://www.kicksecure.com) and the [Whonix](https://www.whonix.org) project, whose security packages it installs from their repository, with one fix to security-misc's emergency shutdown helper. Wild OS is an independent project and is not affiliated with or endorsed by them; Kicksecure is a trademark of its owners. It is built on [Debian](https://www.debian.org), [KDE](https://kde.org), [Calamares](https://calamares.io), [LibreOffice](https://www.libreoffice.org), [QEMU and KVM](https://www.qemu.org), [libvirt](https://libvirt.org), [FreeRDP](https://www.freerdp.com), [Evolution Data Server](https://gitlab.gnome.org/GNOME/evolution-data-server), [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and [restic](https://restic.net). Thank you.
 
 The default wallpaper is a photograph by Quang Nguyen Vinh. Artwork credits and licences are in [branding/CREDITS.md](branding/CREDITS.md).
 

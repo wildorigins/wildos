@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Pažymėkite, tada įrašykite arba bendrinkite</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Ekrano kopijos ir ekrano įrašai</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Niekas nepalieka šio kompiuterio</translation>
+            <source>Saves to Pictures</source>
+            <translation>Įrašo į Paveikslėliai</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Atšaukti</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Nuskaitymai lieka šiame kompiuteryje.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

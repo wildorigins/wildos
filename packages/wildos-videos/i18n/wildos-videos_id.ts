@@ -20,8 +20,8 @@
             <translation>Sembunyikan daftar</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Melanjutkan dari tempat Anda berhenti, hanya di PC ini</translation>
+            <source>Picks up where you left off</source>
+            <translation>Melanjutkan dari tempat Anda berhenti</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Bersiap</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Video Anda, di PC ini</translation>
+            <source>Plays almost any video file</source>
+            <translation>Memutar hampir semua berkas video</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Tidak ada yang di-streaming</translation>
+            <source>Picks up where you left off</source>
+            <translation>Melanjutkan dari tempat Anda berhenti</translation>
         </message>
     </context>
 </TS>

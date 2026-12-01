@@ -13,6 +13,7 @@ Build-Depends:
  libkf6config-dev,
  libkf6coreaddons-dev,
  libkf6service-dev,
+ libkf6windowsystem-dev,
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
 
@@ -21,7 +22,7 @@ Architecture: any
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- wildos-ui,
+ wildos-ui (>= 0.1.41),
  ksystemstats,
  libksysguard-bin,
  qml6-module-qtquick,

@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Az elkészített felvételek itt jelennek meg.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Ezen a számítógépen marad</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Felvételek és átiratok</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Előkészítés</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Felvételek és átiratok</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Rögzítés, jelölés és átírás</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Ezen a számítógépen marad</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Ezen a számítógépen készült átiratok</translation>
         </message>
     </context>
 </TS>

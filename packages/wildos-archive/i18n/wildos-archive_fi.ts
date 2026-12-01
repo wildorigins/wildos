@@ -829,8 +829,8 @@
             <translation>Avaa arkisto tai luo uusi</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>ZIP-, 7z-, RAR-, TAR- ja GZ-arkistot avautuvat täällä. Mikään ei poistu tästä tietokoneesta.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>ZIP-, 7z-, RAR-, TAR- ja GZ-arkistot avautuvat täällä.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR ja GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Mikään ei poistu tästä tietokoneesta</translation>
+            <source>Read only until you extract</source>
+            <translation>Vain luku, kunnes purat</translation>
         </message>
     </context>
 </TS>

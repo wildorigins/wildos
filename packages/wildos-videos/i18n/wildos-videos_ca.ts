@@ -20,8 +20,8 @@
             <translation>Amaga la llista</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Continua pel punt on ho vas deixar, només en aquest PC</translation>
+            <source>Picks up where you left off</source>
+            <translation>Continua pel punt on ho vas deixar</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>S'està preparant</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Els teus vídeos, en aquest PC</translation>
+            <source>Plays almost any video file</source>
+            <translation>Reprodueix gairebé qualsevol fitxer de vídeo</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Res en transmissió</translation>
+            <source>Picks up where you left off</source>
+            <translation>Continua pel punt on ho vas deixar</translation>
         </message>
     </context>
 </TS>

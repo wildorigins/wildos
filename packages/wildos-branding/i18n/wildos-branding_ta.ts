@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>தேடு</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>பயன்பாடுகள், கோப்புகள் மற்றும் அமைப்புகளைக் கண்டறி</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>ஒரு கோப்புறை அல்லது கோப்பு</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>பட்டியில் விடவும், அல்லது இங்கே தேர்ந்தெடுக்கவும்</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>கிளிப்போர்டு வரலாறு</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>நீங்கள் கடைசியாக நகலெடுத்தவை</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>பிடிப்பு</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>திரைப்பிடிப்புகள் மற்றும் திரைப் பதிவு</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>இப்போது இயங்குவது</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>இயங்குவது, கட்டுப்பாடுகளுடன்</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>செயலி</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>பயன்பாடும் வெப்பநிலையும்</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>நினைவகம்</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>எவ்வளவு பயன்பாட்டில் உள்ளது</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>வரைகலை</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>நெட்வொர்க் வேகம்</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>இப்போதைய பதிவிறக்க, பதிவேற்ற வேகம்</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>வட்டு</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>செயல்பாடும் காலி இடமும்</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>பேட்டரி</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>மின்னேற்றமும் மீதமுள்ள நேரமும்</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>மற்றொரு கடிகாரம்</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>வேறு நேர மண்டலத்தில் உள்ள நகரம்</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>வானிலை</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>இன்று நீங்கள் இருக்கும் இடத்தில்</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>கூலர்</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>திரவ வெப்பநிலை, பம்ப் மற்றும் மின்விசிறிகள்</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>நடுவில் சேர்</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>வலதில் சேர்</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>இடதில் சேர்</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>முகப்புக் கோப்புறை</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>திட்டங்கள்</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>டெஸ்க்டாப்</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>ஆவணங்கள்</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>பதிவிறக்கங்கள்</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>படங்கள்</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>இசை</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>வீடியோக்கள்</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>மேல் பட்டிக்கு ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>மேல் பட்டிக்கு ஒரு கோப்பைத் தேர்ந்தெடுக்கவும்</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>சேர்க்க ஏதாவது ஒன்றைத் தேடவும்</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>அந்தப் பெயரில் எதையும் பட்டியில் வைக்க முடியாது.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>ஒரு கோப்புறையைத் தேர்ந்தெடு</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>இந்தக் கணினியில் அல்லது ஒரு டிரைவில் உள்ள எந்தக் கோப்புறையும்</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>ஒரு கோப்பைத் தேர்ந்தெடு</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>வழக்கமான பயன்பாட்டில் திறக்கும்</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>பின்</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>கோப்புறை %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>ஒரு சாளரத்தைத் தேர்ந்தெடுக்கவும், அல்லது மற்றவற்றைக் காலியாக விட Esc ஐ அழுத்தவும்.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>இங்கே ஏதாவது சேர்</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>இடதில் சேர்</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>நடுவில் சேர்</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>வலதில் சேர்</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>பேட்டரியில்</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>முழுவதும் மின்னேற்றப்பட்டது</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>இணைக்கப்பட்டது, மின்னேற்றப்படவில்லை</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>மின்னேற்றப்படுகிறது</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>பேட்டரி</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>பேட்டரி %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>நிரம்ப %1</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 மீதம்</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>பேட்டரி %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>மின்சக்தி அமைப்புகள்</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>நிலை</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>நிரம்ப ஆகும் நேரம்</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>மீதமுள்ள நேரம்</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>சுமார் %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>பிடிப்பு</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>பிடிப்பு (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>கிளிப்போர்டு வரலாறு</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>கிளிப்போர்டு வரலாறு (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>கிளிப்போர்டு</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>குறியாக்கப்பட்டு பூட்டப்பட்டது</translation>
+            <source>%1 time %2</source>
+            <translation>%1 நேரம் %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>பின்</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>மற்றொரு கடிகாரம்</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>நகரத்தைத் தேடு</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>அந்தப் பெயரில் நகரம் இல்லை. நாட்டின் பெயரையோ அருகிலுள்ள நகரத்தையோ முயற்சிக்கவும்.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>திரவம் %1 டிகிரி</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>திரவம் %1 டிகிரி, வரைகலை %2 டிகிரி</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>பம்ப்</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>மின்விசிறிகள்</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>வரைகலை</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>திரவம்</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>கடந்த ஒரு நிமிடத்தில் திரவ வெப்பநிலை</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Cooler ஐத் திற</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>வரைகலை %1 டிகிரி</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>செயலி</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>கடந்த ஒரு நிமிடத்தில் செயலி பயன்பாடு</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>வெப்பநிலை</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>தகவல் இல்லை</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>அதிகமாகப் பயன்படுத்துவது</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>சரிபார்க்கிறது</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>வேகம்</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>வட்டு</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 காலி</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>வட்டு, %1 காலி, %2 செயல்பாடு</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>கடந்த ஒரு நிமிடத்தில் வட்டு செயல்பாடு</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>படித்தல்</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>எழுதுதல்</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>காலி இடம்</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 / %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>அதிகமாகப் பயன்படுத்துவது</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>சரிபார்க்கிறது</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>கோப்புறை பெயர்</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>ஆற்றல் விருப்பங்கள்</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 நிமிடம்</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 நிமிடங்கள்</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 மணி நேரம்</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 மணி நேரம்</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 நிமி</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 மணி</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 மணி %2 நிமி</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>வரைகலை</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>வரைகலை, இந்தக் கணினியில் தகவல் இல்லை</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>சரிபார்க்கிறது</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>தகவல் இல்லை</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>கடந்த ஒரு நிமிடத்தில் வரைகலை பயன்பாடு</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>வெப்பநிலை</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>அதிகமாகப் பயன்படுத்துவது</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>வேகம்</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>இந்தக் கணினியில் தகவல் இல்லை</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>எந்தச் செயலியும் இதைப் பயன்படுத்தவில்லை</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>மேலும்</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>கோப்புறை</translation>
         </message>
     </context>
     <context>
@@ -1030,10 +1620,6 @@
             <translation>பயனர்பெயர்</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>கடவுச்சொல் அல்லது பின்</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>கடவுச்சொல்</translation>
         </message>
@@ -1105,13 +1691,17 @@
             <source>Power</source>
             <translation>ஆற்றல்</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>பின்</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>இதன் மூலம் உள்நுழை</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>கடவுச்சொல் அல்லது பின்</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>கடவுச்சொல்</translation>
@@ -1147,6 +1737,14 @@
         <message>
             <source>Keyboard</source>
             <translation>விசைப்பலகை</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>பின்</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>இதன் மூலம் உள்நுழை</translation>
         </message>
     </context>
     <context>
@@ -1205,6 +1803,95 @@
         <message>
             <source>Next track</source>
             <translation>அடுத்த பாடல்</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>தலைப்பு இல்லை</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>இப்போது இயங்குவது</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>இப்போது இயங்குவது: %2 இன் %1</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>இப்போது இயங்குவது: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>முந்தையது</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>இடைநிறுத்து</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>இயக்கு</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>அடுத்தது</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>நினைவகம்</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>கடந்த ஒரு நிமிடத்தில் பயன்பாட்டில் உள்ள நினைவகம்</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>பயன்பாட்டில்</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>கிடைக்கிறது</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>அதிகமாகப் பயன்படுத்துவது</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>சரிபார்க்கிறது</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>நெட்வொர்க் வேகம், பதிவிறக்கம் %1, பதிவேற்றம் %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>நெட்வொர்க் வேகம்</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>கடந்த ஒரு நிமிடத்தில் பதிவிறக்க வேகம்</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>பதிவிறக்கம்</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>பதிவேற்றம்</translation>
         </message>
     </context>
     <context>
@@ -1491,6 +2178,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>%1 கோப்புறை</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 இனி இல்லை</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1505,10 +2203,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>பணி மேலாளரைத் திற</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>மேல் பட்டியிலிருந்து அகற்று</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>மேல் பட்டியைத் திருத்து</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>பணி மேலாளரைத் திற</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>விருப்பங்களுக்கு வலது கிளிக் செய்யவும்</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60 வினாடிகளுக்கு முன்</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>இப்போது</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>பயன்பாடுகள், கோப்புகள் மற்றும் அமைப்புகளைத் தேடு</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>தேடு</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>தேடு (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1588,6 +2335,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>அனைத்தையும் தேட அனைத்தும் என்பதை முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>பின்</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>தொடக்கத்திற்குத் திரும்பு</translation>
         </message>
     </context>
     <context>
@@ -1772,10 +2527,6 @@
         <message>
             <source>Shut down</source>
             <translation>நிறுத்து</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>தேடல் இந்தக் கணினியிலேயே இருக்கும். நீங்கள் தட்டச்சு செய்வது எதுவும் இணையத்தில் அனுப்பப்படாது.</translation>
         </message>
     </context>
     <context>
@@ -1977,6 +2728,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>இந்தக் கணினியில் தகவல் இல்லை</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>சரிபார்க்கிறது</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>எந்தப் பயன்பாடும் திறக்கப்படவில்லை</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2168,6 +2938,88 @@
         <message>
             <source>VPN settings</source>
             <translation>VPN அமைப்புகள்</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>லண்டன்</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>பகுதி மேகமூட்டம்</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>%1 இல் வானிலை</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>%1 இல் வானிலை, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>%1 இல் வானிலை, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>முழு முன்னறிவிப்பு</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>வானிலை</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>முன்னறிவிப்புக்காகக் காத்திருக்கிறது</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>இப்போது</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>இன்று</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>அதிகபட்சம் %1, குறைந்தபட்சம் %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>ஈரப்பதம்</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>°C இல் காட்டு</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>°F இல் காட்டு</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>எந்த இடத்துக்கான வானிலை?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>இடத்தைத் தேடு</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>தேடுகிறது</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>இடங்கள் எதுவும் கிடைக்கவில்லை. எழுத்துப்பிழையைச் சரிபார்க்கவும், அல்லது அருகிலுள்ள பெரிய நகரத்தை முயற்சிக்கவும்.</translation>
         </message>
     </context>
     <context>
@@ -3609,6 +4461,34 @@
             <source>Holding no memory</source>
             <translation>நினைவகம் எதுவும் வைத்திருக்கவில்லை</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>மேல் பட்டியிலிருந்து அகற்று</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>மேல் பட்டியைத் திருத்து</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>மேல் பட்டி அமைப்புகள்</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>நகர்த்த இழுக்கவும். அகற்ற பட்டியின் வெளியே இழுக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>நிராகரி</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>சேமி</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>கோப்பு இருப்பிடத்தைத் திற</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3643,6 +4523,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>கைரேகை ரீடரைத் தொடவும்</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>அந்தப் பின் வேலை செய்யவில்லை</translation>
         </message>
     </context>
 </TS>

@@ -16,6 +16,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import WildOS.UI as UI
 
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
@@ -79,21 +80,29 @@ PlasmoidItem {
     // than the taskbar has room for, the panel gives this widget less than
     // it asks for, down to the narrow row, and every button narrows by the
     // same amount to fit what it was given. A pixel or two short is the
-    // panel rounding, not a full bar.
+    // panel rounding, not a full bar. On a rail on the left or right the
+    // buttons run down it, so this is their height and the room is the
+    // widget's height.
     readonly property int buttonWidth: {
-        if (buttonCount === 0 || width <= 0 || width >= rowWidth(Style.button) - 2) {
+        const room = Style.vertical ? height : width;
+        if (buttonCount === 0 || room <= 0 || room >= rowWidth(Style.button) - 2) {
             return Style.button;
         }
-        const fit = Math.floor((width - (buttonCount - 1) * Style.gap) / buttonCount);
+        const fit = Math.floor((room - (buttonCount - 1) * Style.gap) / buttonCount);
         return Math.max(Style.buttonNarrow, Math.min(Style.button, fit));
     }
 
-    Layout.fillWidth: false
-    Layout.fillHeight: true
-    Layout.minimumWidth: shouldShrinkToZero ? 1 : rowWidth(Style.buttonNarrow)
-    Layout.preferredWidth: shouldShrinkToZero ? 1 : rowWidth(Style.button)
-    Layout.maximumWidth: Layout.preferredWidth
-    Layout.minimumHeight: Style.button
+    // A rail's panel lays widgets out top to bottom, so the column asks for
+    // its height the way the row asks for its width, and fills the rail's
+    // width as the row fills the bar's height.
+    Layout.fillWidth: Style.vertical
+    Layout.fillHeight: !Style.vertical
+    Layout.minimumWidth: Style.vertical ? Style.button : shouldShrinkToZero ? 1 : rowWidth(Style.buttonNarrow)
+    Layout.preferredWidth: Style.vertical ? -1 : shouldShrinkToZero ? 1 : rowWidth(Style.button)
+    Layout.maximumWidth: Style.vertical ? Infinity : Layout.preferredWidth
+    Layout.minimumHeight: Style.vertical ? (shouldShrinkToZero ? 1 : rowWidth(Style.buttonNarrow)) : Style.button
+    Layout.preferredHeight: Style.vertical ? (shouldShrinkToZero ? 1 : rowWidth(Style.button)) : -1
+    Layout.maximumHeight: Style.vertical ? Layout.preferredHeight : Infinity
 
     function noteLaunch(keys: var): void {
         const now = Date.now();
@@ -212,7 +221,7 @@ PlasmoidItem {
     }
 
     // Launches no button stands for any more; they get a starting button of
-    // their own at the end of the row.
+    // their own at the end of the row (or column).
     readonly property var orphanLaunches: {
         const shown = {};
         for (let i = 0; i < taskRepeater.count; ++i) {
@@ -297,7 +306,8 @@ PlasmoidItem {
 
     // The up arrow on a running app's button opens its preview for the
     // keyboard, on the window nearest the button: the first picture, or
-    // the last title of a list.
+    // the last title of a list. On a rail it is the arrow pointing away
+    // from the screen edge, and the preview starts at its first window.
     function keyboardPreview(task: Item): void {
         if (!(task as Task).isWindow || menuTask !== null || dragSource !== null) {
             return;
@@ -307,7 +317,7 @@ PlasmoidItem {
         previewPending = null;
         windowPreview.task = task;
         windowPreview.shown = true;
-        windowPreview.currentIndex = windowPreview.listMode ? windowPreview.windowCount - 1 : 0;
+        windowPreview.currentIndex = windowPreview.listMode && !Style.vertical ? windowPreview.windowCount - 1 : 0;
     }
 
     function previewHasKeyboard(task: Item): bool {
@@ -492,7 +502,11 @@ PlasmoidItem {
 
         onPositionChanged: event => {
             const point = mapToItem(taskRow, event.x, event.y);
-            const above = taskRow.childAt(point.x, Math.min(Math.max(point.y, 1), taskRow.height - 1)) as Task;
+            // Only the position along the bar counts, so the drop works
+            // across the bar's whole thickness.
+            const above = (Style.vertical
+                ? taskRow.childAt(Math.min(Math.max(point.x, 1), taskRow.width - 1), point.y)
+                : taskRow.childAt(point.x, Math.min(Math.max(point.y, 1), taskRow.height - 1))) as Task;
             if (!above) {
                 hoveredItem = null;
                 activationTimer.stop();
@@ -552,27 +566,70 @@ PlasmoidItem {
         onPointChanged: Nav.keyboard = false
     }
 
-    Row {
+    // A row along the bar, or a column down a rail on the left or right.
+    Grid {
         id: taskRow
-        anchors.verticalCenter: parent.verticalCenter
-        height: Style.button
+        x: Style.vertical ? Math.round((parent.width - width) / 2) : 0
+        y: Style.vertical ? 0 : Math.round((parent.height - height) / 2)
+        rows: Style.vertical ? -1 : 1
+        columns: Style.vertical ? 1 : -1
+        height: Style.vertical ? implicitHeight : Style.button
+        width: Style.vertical ? Style.button : implicitWidth
         spacing: Style.gap
 
         move: Transition {
             NumberAnimation {
-                properties: "x"
+                properties: Style.vertical ? "y" : "x"
                 duration: 200
-                easing.type: Easing.OutCubic
+                easing: UI.Style.easeOut
+            }
+        }
+
+        // A new app's button grows from the middle and fades in while the
+        // others make room, as on Windows.
+        add: Transition {
+            NumberAnimation {
+                property: "opacity"
+                from: (ViewTransition.item as Task)?.arriveQuietly ?? true ? 1 : 0
+                to: 1
+                duration: 200
+                easing: UI.Style.easeOut
+            }
+            NumberAnimation {
+                property: "scale"
+                from: (ViewTransition.item as Task)?.arriveQuietly ?? true ? 1 : 0.5
+                to: 1
+                duration: 200
+                easing: UI.Style.easeOut
             }
         }
 
         onWidthChanged: iconGeometryTimer.restart()
+        onHeightChanged: if (Style.vertical) iconGeometryTimer.restart()
 
         Repeater {
             id: taskRepeater
 
             delegate: Task {
                 tasksRoot: tasks
+            }
+
+            // A closed app's button shrinks and fades where it was while
+            // the others close the gap. The button itself is already gone,
+            // so a copy of its icon does it.
+            onItemRemoved: (index, item) => {
+                const task = item as Task;
+                if (!tasks.loaded || !task || !task.visible || !task.lastIcon) {
+                    return;
+                }
+                const at = task.mapToItem(taskRow.parent, 0, 0);
+                leavingIcon.createObject(taskRow.parent, {
+                    x: at.x,
+                    y: at.y,
+                    width: task.width,
+                    height: task.height,
+                    source: task.lastIcon
+                });
             }
         }
 
@@ -581,6 +638,30 @@ PlasmoidItem {
 
             delegate: StartingTask {
                 tasksRoot: tasks
+            }
+        }
+    }
+
+    Component {
+        id: leavingIcon
+
+        Item {
+            id: leaving
+            property var source
+
+            UI.ThemeIcon {
+                trim: true
+                anchors.centerIn: parent
+                width: Style.icon
+                height: Style.icon
+                source: leaving.source
+            }
+
+            ParallelAnimation {
+                running: true
+                NumberAnimation { target: leaving; property: "scale"; to: 0.5; duration: 160; easing.type: Easing.InCubic }
+                NumberAnimation { target: leaving; property: "opacity"; to: 0; duration: 160; easing.type: Easing.InCubic }
+                onFinished: leaving.destroy()
             }
         }
     }

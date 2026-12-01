@@ -37,6 +37,15 @@ Item {
     // options).
     readonly property bool pinNow: UI.System.pinSignIn !== undefined
         && UI.System.pinSignIn(hasUserList ? currentUserName : usernamePill.text.trim())
+    // As on Windows, an account with a PIN is asked for the PIN alone, and
+    // Sign-in options switches to the password.
+    property bool usePassword: false
+    readonly property bool pinMode: pinNow && !usePassword
+    // Known once the PIN has been set or used under this version; then the
+    // last digit signs in without Enter, as on Windows.
+    readonly property int pinLength: pinMode && UI.System.pinLength !== undefined
+        ? UI.System.pinLength(hasUserList ? currentUserName : usernamePill.text.trim()) : 0
+    onCurrentUserNameChanged: usePassword = false
     // An empty password and Enter go to the fingerprint reader for an
     // account with a finger enrolled (wildos-desktop's wildos-fingerprint
     // PAM profile). Whose finger is enrolled can't be seen from here, so the
@@ -93,8 +102,8 @@ Item {
         function onLoginFailed() {
             root.busy = false;
             root.failureMessage = root.blocked ? (root.blockedMessage.length > 0 ? root.blockedMessage : Messages.unavailable)
-                : root.triedFingerprint ? Messages.fingerprintFailed : root.pinNow ? Messages.wrongPasswordOrPin : Messages.wrongPassword;
-            root.passwordHint = root.blocked || root.triedFingerprint ? "" : UI.System.passwordHint(root.hasUserList ? root.currentUserName : usernamePill.text.trim());
+                : root.triedFingerprint ? Messages.fingerprintFailed : root.pinMode ? Messages.wrongPin : Messages.wrongPassword;
+            root.passwordHint = root.blocked || root.triedFingerprint || root.pinMode ? "" : UI.System.passwordHint(root.hasUserList ? root.currentUserName : usernamePill.text.trim());
             root.infoMessage = "";
             passwordPill.text = "";
             passwordPill.shake();
@@ -254,7 +263,7 @@ Item {
             transform: Translate { y: handoff.clockShift }
             // Out of the way when the sign-in box has risen over it.
             opacity: signInBlock.y + signInBlock.keyboardShift < y + height + 24 ? 0 : 1
-            Behavior on opacity { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
+            Behavior on opacity { NumberAnimation { duration: 220; easing: UI.Style.easeOut } }
         }
 
         Column {
@@ -282,7 +291,7 @@ Item {
             opacity: handoff.uiOpacity
             transform: Translate {
                 y: signInBlock.keyboardShift
-                Behavior on y { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
+                Behavior on y { NumberAnimation { duration: 220; easing: UI.Style.easeOut } }
             }
 
             UI.Avatar {
@@ -342,11 +351,17 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
                 backdrop: scenery
                 focus: true
-                placeholder: root.pinNow ? qsTr("Password or PIN") : qsTr("Password")
+                placeholder: root.pinMode ? qsTr("PIN") : qsTr("Password")
+                digits: root.pinMode
                 submitLabel: qsTr("Sign in")
                 busy: root.busy
                 onSubmitted: root.signIn()
-                onTextChanged: if (text.length > 0) root.failureMessage = ""
+                onTextChanged: {
+                    if (text.length > 0)
+                        root.failureMessage = "";
+                    if (root.pinLength > 0 && text.length === root.pinLength && !root.busy)
+                        root.signIn();
+                }
             }
 
             UI.Button {
@@ -411,7 +426,7 @@ Item {
             UI.Button {
                 id: optionsLink
                 anchors.horizontalCenter: parent.horizontalCenter
-                visible: userModel.count > 1 || sessionModel.count > 1 || (keyboard.layouts && keyboard.layouts.length > 1)
+                visible: root.pinNow || userModel.count > 1 || sessionModel.count > 1 || (keyboard.layouts && keyboard.layouts.length > 1)
                 kind: "text"
                 textColor: UI.Style.inkOnWallpaper
                 text: root.optionsOpen ? qsTr("Hide sign-in options") : qsTr("Sign-in options")
@@ -424,7 +439,7 @@ Item {
                 spacing: 8
                 visible: opacity > 0
                 opacity: root.optionsOpen ? 1 : 0
-                Behavior on opacity { NumberAnimation { duration: UI.Style.motionFast; easing.type: Easing.OutCubic } }
+                Behavior on opacity { NumberAnimation { duration: UI.Style.motionFast; easing: UI.Style.easeOut } }
 
                 ChoiceRow {
                     id: userChoice
@@ -439,6 +454,25 @@ Item {
                         checked: index === root.userIndex,
                         run: () => {
                             root.userIndex = index;
+                            root.failureMessage = "";
+                            passwordPill.text = "";
+                            root.focusPassword();
+                        }
+                    }))
+                }
+
+                ChoiceRow {
+                    id: methodChoice
+                    visible: root.pinNow
+                    backdrop: scenery
+                    iconName: "lock"
+                    label: qsTr("Sign in with")
+                    value: root.usePassword ? qsTr("Password") : qsTr("PIN")
+                    choices: [false, true].map(password => ({
+                        text: password ? qsTr("Password") : qsTr("PIN"),
+                        checked: root.usePassword === password,
+                        run: () => {
+                            root.usePassword = password;
                             root.failureMessage = "";
                             passwordPill.text = "";
                             root.focusPassword();
@@ -490,14 +524,6 @@ Item {
                     }
                 }
             }
-        }
-
-        EncryptedChip {
-            anchors.left: parent.left
-            anchors.leftMargin: 28
-            anchors.bottom: parent.bottom
-            anchors.bottomMargin: 26
-            backdrop: scenery
         }
 
         Row {

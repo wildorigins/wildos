@@ -15,8 +15,7 @@
       Pick how the pump and fans behave, Quiet, Balanced or Performance, or
       drag the points of your own curve, and watch the temperatures and
       speeds as they change. Cooler works with NZXT Kraken coolers that
-      have a screen. Settings are kept on this PC and nothing is sent
-      anywhere: no accounts and no tracking.
+      have a screen.
     </p>
   </description>
   <launchable type="desktop-id">org.wildos.cooler.desktop</launchable>

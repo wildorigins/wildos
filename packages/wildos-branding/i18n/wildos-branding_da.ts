@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Søg</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Find apps, filer og indstillinger</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>En mappe eller fil</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Slip en på bjælken, eller vælg den her</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Udklipsholderhistorik</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Det sidste, du kopierede</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Skærmbilleder og skærmoptagelse</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Afspilles nu</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Hvad der afspilles, med betjening</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Processor</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Brug og temperatur</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Hukommelse</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Hvor meget der er i brug</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafik</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Netværkshastighed</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Download og upload lige nu</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Disk</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Aktivitet og ledig plads</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Batteri</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Opladning og tid tilbage</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Et andet ur</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>En by i en anden tidszone</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Vejr</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>I dag, hvor du er</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Køler</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Væsketemperatur, pumpe og blæsere</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Tilføj i midten</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Tilføj til højre</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Tilføj til venstre</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Hjem</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Projekter</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Skrivebord</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Dokumenter</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Overførsler</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Billeder</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Musik</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Videoer</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Vælg en mappe til topbjælken</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Vælg en fil til topbjælken</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Find noget at tilføje</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Intet med det navn kan komme på bjælken.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Vælg en mappe</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Enhver mappe på denne pc eller et drev</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Vælg en fil</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>Den åbnes i sin sædvanlige app</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Tilbage</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Mappe %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Vælg et vindue, eller tryk på Esc for at lade resten være tomt.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Tilføj noget her</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Tilføj til venstre</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Tilføj i midten</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Tilføj til højre</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>På batteri</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Fuldt opladet</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Tilsluttet, oplader ikke</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Oplader</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Batteri</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Batteri %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>%1 til fuld opladning</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 tilbage</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Batteri %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Strømindstillinger</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Status</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Tid til fuld opladning</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Tid tilbage</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Ca. %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Capture (Win+Skift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Udklipsholderhistorik</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Udklipsholderhistorik (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Udklipsholder</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Krypteret og låst</translation>
+            <source>%1 time %2</source>
+            <translation>%1 tid %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Tilbage</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Et andet ur</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Find en by</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Ingen by med det navn. Prøv landet eller en by i nærheden.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Væske %1 grader</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Væske %1 grader, grafik %2 grader</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Pumpe</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Blæsere</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafik</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Væske</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Væsketemperatur det seneste minut</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Åbn Køler</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Grafik %1 grader</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Processor</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Processorbrug det seneste minut</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatur</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Ikke rapporteret</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Bruger mest</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Kontrollerer</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Hastighed</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Disk</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 ledig</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Disk, %1 ledig, %2 aktivitet</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Diskaktivitet det seneste minut</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Læs</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Skriv</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Ledig plads</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 af %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Bruger mest</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Kontrollerer</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Mappenavn</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Indstillinger for strøm</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1 %</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 omdr./min.</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 minut</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 minutter</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 time</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 timer</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 min.</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 t</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 t %2 min.</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafik</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Grafik, ikke rapporteret på denne pc</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Kontrollerer</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Ikke rapporteret</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Grafikbrug det seneste minut</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatur</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Bruger mest</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Hastighed</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Ikke rapporteret på denne pc</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Ingen app bruger det</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Mere</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mappe</translation>
         </message>
     </context>
     <context>
@@ -1030,10 +1620,6 @@
             <translation>Brugernavn</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Adgangskode eller PIN-kode</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Adgangskode</translation>
         </message>
@@ -1105,13 +1691,17 @@
             <source>Power</source>
             <translation>Strøm</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN-kode</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Log på med</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Adgangskode eller PIN-kode</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Adgangskode</translation>
@@ -1147,6 +1737,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Tastatur</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN-kode</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Log på med</translation>
         </message>
     </context>
     <context>
@@ -1205,6 +1803,95 @@
         <message>
             <source>Next track</source>
             <translation>Næste nummer</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Uden titel</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Afspilles nu</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Afspilles nu: %1 af %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Afspilles nu: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Forrige</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Pause</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Afspil</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Næste</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Hukommelse</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Hukommelse i brug det seneste minut</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>I brug</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Tilgængelig</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Bruger mest</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Kontrollerer</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Netværkshastighed, download %1, upload %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Netværkshastighed</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Downloadhastighed det seneste minut</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Download</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Upload</translation>
         </message>
     </context>
     <context>
@@ -1491,6 +2178,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>Mappen %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 findes ikke længere</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1505,10 +2203,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Åbn Jobliste</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Fjern fra topbjælken</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Rediger topbjælken</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Åbn Jobliste</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>Højreklik for indstillinger</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>For 60 sekunder siden</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Nu</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Søg efter apps, filer og indstillinger</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Søg</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Søg (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1588,6 +2335,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Prøv Alle for at søge i det hele.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Tilbage</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Tilbage til Start</translation>
         </message>
     </context>
     <context>
@@ -1772,10 +2527,6 @@
         <message>
             <source>Shut down</source>
             <translation>Luk ned</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>Søgning bliver på denne computer. Intet, du skriver, sendes online.</translation>
         </message>
     </context>
     <context>
@@ -1977,6 +2728,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Ikke rapporteret på denne pc</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Kontrollerer</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Ingen åbne apps</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2168,6 +2938,88 @@
         <message>
             <source>VPN settings</source>
             <translation>VPN-indstillinger</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>London</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Delvist skyet</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>Vejret i %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>Vejret i %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>Vejret i %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Fuld vejrudsigt</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Vejr</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Venter på vejrudsigten</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Nu</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>I dag</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Højest %1, lavest %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Luftfugtighed</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Vis i °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Vis i °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Vejr for hvilket sted?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Find et sted</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Søger</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Ingen steder fundet. Tjek stavningen, eller prøv en større by i nærheden.</translation>
         </message>
     </context>
     <context>
@@ -3609,6 +4461,34 @@
             <source>Holding no memory</source>
             <translation>Bruger ingen hukommelse</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Fjern fra topbjælken</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Rediger topbjælken</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Indstillinger for topbjælken</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Træk for at flytte ting. Træk væk fra bjælken for at fjerne.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Kassér</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Gem</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Åbn filplacering</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3643,6 +4523,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Rør ved fingeraftrykslæseren</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>Den PIN-kode virkede ikke</translation>
         </message>
     </context>
 </TS>

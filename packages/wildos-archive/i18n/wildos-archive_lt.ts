@@ -829,8 +829,8 @@
             <translation>Atidarykite archyvą arba sukurkite naują</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>Čia atsidaro ZIP, 7z, RAR, TAR ir GZ archyvai. Niekas nepalieka šio kompiuterio.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>Čia atsidaro ZIP, 7z, RAR, TAR ir GZ archyvai.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR ir GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Niekas nepalieka šio kompiuterio</translation>
+            <source>Read only until you extract</source>
+            <translation>Tik skaityti, kol neišskleisite</translation>
         </message>
     </context>
 </TS>

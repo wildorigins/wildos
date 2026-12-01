@@ -21,6 +21,17 @@
         </message>
     </context>
     <context>
+        <name>KeyboardName</name>
+        <message>
+            <source>Vietnamese (Telex)</source>
+            <translation>Vietnamca (Telex)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (VNI)</source>
+            <translation>Vietnamca (VNI)</translation>
+        </message>
+    </context>
+    <context>
         <name>Panel</name>
         <message>
             <source>Show the desktop</source>
@@ -37,6 +48,45 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Görev çubuğu ayarları</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>Görev çubuğu boyutu</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Konum</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Alt</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Üst</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Sol</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Sağ</translation>
+        </message>
+    </context>
+    <context>
+        <name>TaskbarStyle</name>
+        <message>
+            <source>Small</source>
+            <translation>Küçük</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>Büyük</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Standart</translation>
         </message>
     </context>
     <context>

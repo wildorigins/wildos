@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Mga Setting</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Walang umaalis sa PC na ito</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Sa sarili mong drive napupunta ang mga backup</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Naghahanda</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Naka-encrypt, sa sarili mong drive</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Nagba-back up sa sarili mong drive</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Walang umaalis sa PC na ito</translation>
+            <source>Encrypted</source>
+            <translation>Naka-encrypt</translation>
         </message>
     </context>
 </TS>

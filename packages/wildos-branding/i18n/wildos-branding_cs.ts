@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Hledat</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Najděte aplikace, soubory a nastavení</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Složka nebo soubor</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Přetáhněte položku na panel nebo ji vyberte zde</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Historie schránky</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Naposledy zkopírované položky</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Zachytit</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Snímky a záznam obrazovky</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Právě hraje</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Co se právě přehrává, s ovládáním</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Procesor</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Využití a teplota</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Paměť</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Kolik se používá</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafika</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Rychlost sítě</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Aktuální stahování a odesílání</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Disk</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Aktivita a volné místo</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Baterie</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Nabití a zbývající čas</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Další hodiny</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Město v jiném časovém pásmu</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Počasí</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>Dnes tam, kde jste</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Chladič</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Teplota kapaliny, čerpadlo a ventilátory</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Přidat doprostřed</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Přidat doprava</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Přidat doleva</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Domovská složka</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Projekty</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Plocha</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Dokumenty</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Stažené soubory</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Obrázky</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Hudba</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Videa</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Vyberte složku pro horní panel</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Vyberte soubor pro horní panel</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Najděte, co přidat</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Nic s tímto názvem nelze přidat na panel.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Vybrat složku</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Libovolná složka v tomto počítači nebo na jednotce</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Vybrat soubor</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>Otevře se ve své obvyklé aplikaci</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Zpět</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Složka %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Vyberte okno, nebo stisknutím Esc nechte zbytek prázdný.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Přidejte sem něco</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Přidat doleva</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Přidat doprostřed</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Přidat doprava</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>Na baterii</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Plně nabito</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Připojeno, nenabíjí se</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Nabíjí se</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Baterie</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Baterie %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>%1 do plného nabití</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>Zbývá %1</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Baterie %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Nastavení napájení</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Stav</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Čas do plného nabití</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Zbývající čas</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Asi %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Zachytit</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Zachytit (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Historie schránky</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Historie schránky (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Schránka</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Šifrováno a zamčeno</translation>
+            <source>%1 time %2</source>
+            <translation>%1, čas %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Zpět</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Další hodiny</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Najít město</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Žádné město s tímto názvem. Zkuste zadat zemi nebo město poblíž.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Kapalina %1 stupňů</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Kapalina %1 stupňů, grafika %2 stupňů</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Čerpadlo</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Ventilátory</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafika</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Kapalina</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Teplota kapaliny za poslední minutu</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Otevřít Chladič</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Grafika %1 stupňů</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Procesor</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Využití procesoru za poslední minutu</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Teplota</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Neuvedeno</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Nejvíce využívá</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Kontroluje se</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Rychlost</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Disk</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 volných</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Disk, %1 volných, aktivita %2</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Aktivita disku za poslední minutu</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Čtení</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Zápis</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Volné místo</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 z %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Nejvíce využívá</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Kontroluje se</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Název složky</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Možnosti napájení</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1 %</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 ot./min</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 minuta</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 min</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 hodina</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 h</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 min</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 h</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 h %2 min</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafika</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Grafika, v tomto počítači neuvedeno</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Kontroluje se</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Neuvedeno</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Využití grafiky za poslední minutu</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Teplota</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Nejvíce využívá</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Rychlost</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>V tomto počítači neuvedeno</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Žádná aplikace ji nepoužívá</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Více</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Složka</translation>
         </message>
     </context>
     <context>
@@ -1031,10 +1621,6 @@
             <translation>Uživatelské jméno</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Heslo nebo PIN</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Heslo</translation>
         </message>
@@ -1106,13 +1692,17 @@
             <source>Power</source>
             <translation>Napájení</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Přihlásit se pomocí</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Heslo nebo PIN</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Heslo</translation>
@@ -1148,6 +1738,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Klávesnice</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Přihlásit se pomocí</translation>
         </message>
     </context>
     <context>
@@ -1206,6 +1804,95 @@
         <message>
             <source>Next track</source>
             <translation>Další skladba</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Bez názvu</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Právě hraje</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Právě hraje: %1, %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Právě hraje: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Předchozí</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Pozastavit</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Přehrát</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Další</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Paměť</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Využití paměti za poslední minutu</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>Používá se</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>K dispozici</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Nejvíce využívá</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Kontroluje se</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Rychlost sítě, stahování %1, odesílání %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Rychlost sítě</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Rychlost stahování za poslední minutu</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Stahování</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Odesílání</translation>
         </message>
     </context>
     <context>
@@ -1492,6 +2179,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>Složka %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 už neexistuje</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1506,10 +2204,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Otevřít Správce úloh</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Odebrat z horního panelu</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Upravit horní panel</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Otevřít Správce úloh</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>Kliknutím pravým tlačítkem zobrazíte možnosti</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>Před 60 sekundami</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Nyní</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Hledat aplikace, soubory a nastavení</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Hledat</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Hledat (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1589,6 +2336,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Chcete-li hledat všude, zvolte Vše.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Zpět</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Zpět na Start</translation>
         </message>
     </context>
     <context>
@@ -1773,10 +2528,6 @@
         <message>
             <source>Shut down</source>
             <translation>Vypnout</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>Hledání zůstává v tomto počítači. Nic z toho, co napíšete, se neodesílá na internet.</translation>
         </message>
     </context>
     <context>
@@ -1979,6 +2730,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>V tomto počítači neuvedeno</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Kontroluje se</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Žádné otevřené aplikace</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2170,6 +2940,88 @@
         <message>
             <source>VPN settings</source>
             <translation>Nastavení sítě VPN</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>Londýn</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Polojasno</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>Počasí: %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>Počasí: %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>Počasí: %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Úplná předpověď</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Počasí</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Čeká se na předpověď</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Nyní</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Dnes</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Max. %1, min. %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Vlhkost</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Zobrazit v °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Zobrazit v °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Počasí pro které místo?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Najít místo</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Hledá se</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Nenalezena žádná místa. Zkontrolujte pravopis nebo zkuste větší město poblíž.</translation>
         </message>
     </context>
     <context>
@@ -3611,6 +4463,34 @@
             <source>Add to desktop</source>
             <translation>Přidat na plochu</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Odebrat z horního panelu</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Upravit horní panel</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Nastavení horního panelu</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Přetažením položky přesunete. Přetažením mimo panel je odeberete.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Zahodit</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Uložit</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Otevřít umístění souboru</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3645,6 +4525,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Dotkněte se čtečky otisků prstů</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>Tento PIN nefungoval</translation>
         </message>
     </context>
 </TS>

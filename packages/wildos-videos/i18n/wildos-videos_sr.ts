@@ -20,8 +20,8 @@
             <translation>Сакриј листу</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Наставља где сте стали, само на овом рачунару</translation>
+            <source>Picks up where you left off</source>
+            <translation>Наставља где сте стали</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Припрема</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Ваши видео снимци, на овом рачунару</translation>
+            <source>Plays almost any video file</source>
+            <translation>Пушта скоро сваку видео датотеку</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Ништа се не стримује</translation>
+            <source>Picks up where you left off</source>
+            <translation>Наставља где сте стали</translation>
         </message>
     </context>
 </TS>

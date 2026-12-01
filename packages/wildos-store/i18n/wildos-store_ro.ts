@@ -1177,14 +1177,6 @@ Păstrați tot ce faceți.</translation>
             <translation>Căutați aplicații sau aplicația Windows folosită înainte</translation>
         </message>
         <message>
-            <source>No account needed</source>
-            <translation>Nu este necesar niciun cont</translation>
-        </message>
-        <message>
-            <source>The Store never asks who you are. Flathub sees your IP address when you download, like any website.</source>
-            <translation>Store nu vă întreabă niciodată cine sunteți. Flathub vă vede adresa IP la descărcare, ca orice site web.</translation>
-        </message>
-        <message>
             <source>Uninstall %1?</source>
             <translation>Dezinstalați %1?</translation>
         </message>
@@ -1754,8 +1746,8 @@ Păstrați tot ce faceți.</translation>
     <context>
         <name>WildOSPage</name>
         <message>
-            <source>The apps we make. They come with Wild OS, cost nothing and need no account.</source>
-            <translation>Aplicațiile create de noi. Vin cu Wild OS, sunt gratuite și nu necesită cont.</translation>
+            <source>The apps we make. They come with Wild OS.</source>
+            <translation>Aplicațiile create de noi. Vin cu Wild OS.</translation>
         </message>
         <message>
             <source>Reinstall all</source>

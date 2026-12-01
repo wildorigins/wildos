@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>設定</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>データが PC の外に出ることはありません</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>バックアップは自分のドライブに保存されます</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>準備しています</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>暗号化され、自分のドライブに保存されます</translation>
+            <source>Backs up to your own drive</source>
+            <translation>自分のドライブにバックアップします</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>データが PC の外に出ることはありません</translation>
+            <source>Encrypted</source>
+            <translation>暗号化済み</translation>
         </message>
     </context>
 </TS>

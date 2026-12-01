@@ -911,8 +911,8 @@
             <translation>Nedávné</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Obrazovky pocházejí z konce vaší poslední relace a uchovávají se jen v tomto počítači</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Obrazovky pocházejí z konce vaší poslední relace</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Znovu připojit</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tabulátorem přijmete, psaním pokračujte a ignorujte. Historie zůstává v tomto počítači</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tabulátorem přijmete, psaním pokračujte a ignorujte</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Známí hostitelé</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Bez synchronizace v cloudu</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Hostitelé a klíče jsou jen v tomto počítači. Hesla se ukládají do klíčenky, a to jen pokud to zaškrtnete.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Nastavení</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Nový úryvek</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Příkazy, které spouštíte často, připravené v postranním panelu terminálu a nabízené při psaní. Zůstávají v tomto počítači.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Příkazy, které spouštíte často, připravené v postranním panelu terminálu a nabízené při psaní.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminál a vzdálená plocha v jednom</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Bez synchronizace v cloudu</translation>
         </message>
     </context>
     <context>

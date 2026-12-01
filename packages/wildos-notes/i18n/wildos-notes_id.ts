@@ -542,12 +542,12 @@
             <translation>Bersiap</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Catatan, daftar, dan ide</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Catatan yang disimpan sebagai berkas di PC ini</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Tidak ada yang keluar dari PC ini</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N untuk catatan cepat</translation>
         </message>
     </context>
 </TS>

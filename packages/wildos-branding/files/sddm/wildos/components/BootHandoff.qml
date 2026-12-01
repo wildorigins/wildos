@@ -227,7 +227,7 @@ Item {
         visible: handoff.f >= handoff.k.cover && opacity > 0
         opacity: handoff.live ? 0 : 1
         Behavior on opacity {
-            NumberAnimation { duration: 400; easing.type: Easing.InOutQuad }
+            NumberAnimation { duration: 400; easing.type: Easing.BezierSpline; easing.bezierCurve: [0.22, 1, 0.3, 1, 1, 1] }
         }
 
         Image {
@@ -479,7 +479,7 @@ Item {
         property: "skip"
         to: 1
         duration: handoff.reducedMotion ? 400 : 250
-        easing.type: handoff.reducedMotion ? Easing.InOutQuad : Easing.OutCubic
+        easing.type: Easing.BezierSpline; easing.bezierCurve: [0.22, 1, 0.3, 1, 1, 1]
         onFinished: {
             handoff.done = true;
             handoff.finished();

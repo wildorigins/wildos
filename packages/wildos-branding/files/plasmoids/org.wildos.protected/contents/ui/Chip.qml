@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import WildOS.UI as UI
+import org.wildos.shell as WildOS
 
 // The taskbar button: a 16 px shield in a 32 px cell with a 32 by 40 hover,
 // the same as the tray's icons and the Updates button, so the gaps between
@@ -19,10 +20,21 @@ MouseArea {
     // The panel puts about 5 px between widgets, where the tray's own icons
     // sit edge to edge. 27 px here keeps the icons 32 px apart, the same as
     // Wi-Fi, volume and battery; the hover stays the tray's full 32 px.
-    Layout.minimumWidth: 27
-    Layout.preferredWidth: Layout.minimumWidth
-    Layout.maximumWidth: Layout.minimumWidth
-    Layout.minimumHeight: 44
+    // The taskbar's size (Settings > Personalisation > Taskbar): 1 at
+    // Standard, and the button, its hover and its icon in proportion.
+    readonly property real s: WildOS.TaskbarStyle.scale
+    // On a rail at the left or right the 27 px runs down the bar instead
+    // and the hover turns on its side, 40 wide by 32 tall.
+    readonly property bool vertical: WildOS.TaskbarStyle.vertical
+    readonly property int along: Math.round(27 * s)
+    readonly property int across: Math.round(44 * s)
+
+    Layout.minimumWidth: vertical ? across : along
+    Layout.preferredWidth: vertical ? -1 : Layout.minimumWidth
+    Layout.maximumWidth: vertical ? Number.POSITIVE_INFINITY : Layout.minimumWidth
+    Layout.minimumHeight: vertical ? along : across
+    Layout.preferredHeight: vertical ? Layout.minimumHeight : -1
+    Layout.maximumHeight: vertical ? Layout.minimumHeight : Number.POSITIVE_INFINITY
 
     hoverEnabled: true
     acceptedButtons: Qt.LeftButton | Qt.RightButton
@@ -39,7 +51,7 @@ MouseArea {
     }
     onClicked: mouse => {
         if (mouse.button === Qt.RightButton) {
-            openMenu(mouse.x);
+            openMenu(mouse.x, mouse.y);
         } else {
             security.expanded = !wasExpanded;
         }
@@ -47,15 +59,21 @@ MouseArea {
 
     // A right click gives the short list Windows gives its corner icons.
     // It opens in a window of its own, above the taskbar, as the taskbar is
-    // too short to hold it.
-    function openMenu(px: real): void {
+    // too short to hold it, or beside a rail at the left or right.
+    function openMenu(px: real, py: real): void {
         menu.entries = [
             { text: qsTr("Privacy and security settings"), icon: "menu-settings", run: () => security.openPrivacy() },
             { text: qsTr("Firewall settings"), icon: "firewall", run: () => security.openSettings("firewall") }
         ];
-        const scene = chip.mapToItem(null, 0, 0);
-        menu.x = Math.round(px - menu.implicitWidth / 2);
-        menu.y = Math.round(-scene.y - 12 - menu.implicitHeight);
+        if (chip.vertical) {
+            const at = WildOS.TaskbarStyle.popupPosition(chip, menu.implicitWidth, menu.implicitHeight, px, py);
+            menu.x = Math.round(at.x);
+            menu.y = Math.round(at.y);
+        } else {
+            const scene = chip.mapToItem(null, 0, 0);
+            menu.x = Math.round(px - menu.implicitWidth / 2);
+            menu.y = Math.round(-scene.y - 12 - menu.implicitHeight);
+        }
         menu.open();
     }
 
@@ -67,9 +85,9 @@ MouseArea {
 
     Rectangle {
         anchors.centerIn: parent
-        width: 32
-        height: 40
-        radius: 8
+        width: Math.round((chip.vertical ? 40 : 32) * chip.s)
+        height: Math.round((chip.vertical ? 32 : 40) * chip.s)
+        radius: 8 * chip.s
         // Fades in on hover and clears at once, so moving along a list
         // never lights two items. It comes before the colour so it sees
         // the change in hover first.
@@ -82,8 +100,8 @@ MouseArea {
 
     ShieldGlyph {
         anchors.centerIn: parent
-        width: 16
-        height: 16
+        width: Math.round(16 * chip.s)
+        height: Math.round(16 * chip.s)
         mark: chip.security.level === "protected" ? "tick"
             : chip.security.level === "attention" ? "bang" : ""
         color: chip.security.level === "attention" ? UI.Style.warning : UI.Style.accent

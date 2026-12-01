@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>সেটিংস</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>কিছুই এই পিসি থেকে বাইরে যায় না</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>ব্যাকআপ আপনার নিজের ড্রাইভে যায়</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>প্রস্তুত হচ্ছে</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>এনক্রিপ্টেড, আপনার নিজের ড্রাইভে</translation>
+            <source>Backs up to your own drive</source>
+            <translation>আপনার নিজের ড্রাইভে ব্যাকআপ নেয়</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>কিছুই এই পিসি থেকে বাইরে যায় না</translation>
+            <source>Encrypted</source>
+            <translation>এনক্রিপ্টেড</translation>
         </message>
     </context>
 </TS>

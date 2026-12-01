@@ -22,6 +22,13 @@ Keys, in the order printed:
   waiting=yes|no     The install is queued, or waiting for apt's lock or
                      the password, so nothing is downloading or installing
                      at this moment.
+  stage=download|install|
+                     While installing through PackageKit: downloading, or
+                     dpkg unpacking and setting up. Empty before either,
+                     and for the automatic security updates, which do not
+                     go through PackageKit.
+  progress=N         How far that stage is, 0 to 100 (PackageKit's apt
+                     backend counts each stage from 0); -1 when unknown.
   updates=N          Updates ready to install, as Settings lists them.
   security=N         How many of those are security fixes.
   checked=EPOCH      When the list of updates was last refreshed; 0 if never.
@@ -68,6 +75,9 @@ ROLE_UPGRADE_SYSTEM = 33
 # A transaction queued behind another or waiting for apt's lock or the
 # password is not working yet.
 STATUS_WAIT = 1
+STATUS_DOWNLOAD = 8
+# dpkg at work: removing, installing, updating, cleaning up, committing.
+INSTALL_STATUSES = (6, 9, 10, 11, 12, 16)
 STATUS_WAITING_FOR_LOCK = 30
 STATUS_WAITING_FOR_AUTH = 31
 WAITING = (STATUS_WAIT, STATUS_WAITING_FOR_LOCK, STATUS_WAITING_FOR_AUTH)
@@ -130,6 +140,9 @@ state_dir = os.path.join(os.environ.get("XDG_STATE_HOME") or os.path.expanduser(
 # The counts, kept until dpkg or the lists change, because asking PackageKit
 # starts it and reads every package.
 counts_file = os.path.join(runtime, "wildos-update-counts.%d" % os.getuid())
+# When this first found PackageKit running with nothing to do (see
+# let_packagekit_rest()).
+idle_file = os.path.join(runtime, "wildos-update-pk-idle.%d" % os.getuid())
 # When the list was last refreshed, by PackageKit or by a check that only
 # missed sources added by other software, which PackageKit does not record.
 # PackageKit only knows while it runs, and it stops when idle, so the last
@@ -265,6 +278,7 @@ class PackageKit:
         """What the transactions running now are doing. Never starts PackageKit.
         Their statuses, by role, are left in self.statuses."""
         self.statuses = {}
+        self.percentages = {}
         if not self.running():
             return []
         roles = []
@@ -280,6 +294,9 @@ class PackageKit:
                 status = self.call(path, "org.freedesktop.DBus.Properties", "Get",
                                    GLib.Variant("(ss)", (TX, "Status")), "(v)")[0]
                 self.statuses.setdefault(role, []).append(status)
+                percentage = self.call(path, "org.freedesktop.DBus.Properties", "Get",
+                                       GLib.Variant("(ss)", (TX, "Percentage")), "(v)")[0]
+                self.percentages.setdefault(role, []).append(percentage)
             except GLib.Error:
                 pass
         return roles
@@ -291,6 +308,13 @@ class PackageKit:
             return None
         # PackageKit answers with the largest number it has when it never has.
         return seconds if seconds < 10 * 365 * 86400 else None
+
+    def suggest_quit(self):
+        """PackageKit quits only if no transaction is running."""
+        try:
+            self.call(PK_PATH, PK, "SuggestDaemonQuit")
+        except GLib.Error:
+            pass
 
     def transaction(self, method, args, on_package=None, timeout=60):
         """Runs one transaction to the end. Returns (exit, error code, details)."""
@@ -707,12 +731,24 @@ def main():
 
     roles = pk.roles()
     waiting = False
+    stage, progress = "", -1
     if unit_busy("apt-daily-upgrade.service"):
         busy, by = "installing", "auto"
     elif ROLE_UPDATE_PACKAGES in roles or ROLE_UPGRADE_SYSTEM in roles:
         busy, by = "installing", "you"
         statuses = pk.statuses.get(ROLE_UPDATE_PACKAGES, []) + pk.statuses.get(ROLE_UPGRADE_SYSTEM, [])
         waiting = len(statuses) > 0 and all(st in WAITING for st in statuses)
+        percentages = pk.percentages.get(ROLE_UPDATE_PACKAGES, []) + pk.percentages.get(ROLE_UPGRADE_SYSTEM, [])
+        for st, pct in zip(statuses, percentages):
+            if st == STATUS_DOWNLOAD:
+                stage = "download"
+            elif st in INSTALL_STATUSES:
+                stage = "install"
+            else:
+                continue
+            # 101 is PackageKit's "unknown".
+            progress = pct if pct <= 100 else -1
+            break
     elif ROLE_REFRESH_CACHE in roles or checker():
         busy, by = "checking", "you"
     elif unit_busy("apt-daily.service"):
@@ -760,12 +796,41 @@ def main():
     print("state=" + state)
     print("by=" + by)
     print("waiting=" + ("yes" if waiting else "no"))
+    print("stage=" + stage)
+    print("progress=%d" % progress)
     print("updates=%d" % updates)
     print("security=%d" % security)
     print("checked=%d" % checked)
     print("restart=" + ("yes" if restart else "no"))
     print("auto=" + auto_updates())
     print("error=" + error)
+    let_packagekit_rest(pk, busy, roles)
+
+
+# PackageKit quits after five idle minutes, but every question restarts
+# that wait, so the icon asking every two minutes kept it in memory all
+# session (about 50 MB). Once it has had nothing to do for four minutes of
+# these checks, it is asked to quit, as it would have done by itself.
+IDLE_QUIT_SECONDS = 240
+
+
+def let_packagekit_rest(pk, busy, roles):
+    if busy or roles or not pk.running():
+        try:
+            os.unlink(idle_file)
+        except OSError:
+            pass
+        return
+    now = int(time.time())
+    since = number((read_lines(idle_file) or ["0"])[0])
+    if since == 0:
+        write_lines(idle_file, [now])
+    elif now - since >= IDLE_QUIT_SECONDS:
+        pk.suggest_quit()
+        try:
+            os.unlink(idle_file)
+        except OSError:
+            pass
 
 
 if __name__ == "__main__":

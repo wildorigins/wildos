@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Căutare</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Găsiți aplicații, fișiere și setări</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Un folder sau un fișier</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Trageți unul pe bară sau alegeți-l aici</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Istoric clipboard</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Ultimele lucruri copiate</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Captură</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Capturi de ecran și înregistrare de ecran</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Se redă acum</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Ce se redă, cu comenzi</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Procesor</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Utilizare și temperatură</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Memorie</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Cât este folosit</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafică</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Viteza rețelei</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Descărcare și încărcare chiar acum</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Disc</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Activitate și spațiu liber</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Baterie</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Încărcare și timp rămas</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Alt ceas</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Un oraș dintr-un alt fus orar</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Vreme</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>Astăzi, unde vă aflați</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Temperatura lichidului, pompă și ventilatoare</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Adaugă la mijloc</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Adaugă la dreapta</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Adaugă la stânga</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Folder personal</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Proiecte</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Desktop</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Documente</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Descărcări</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Imagini</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Muzică</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Videoclipuri</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Alegeți un folder pentru bara de sus</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Alegeți un fișier pentru bara de sus</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Căutați ceva de adăugat</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Nimic cu acest nume nu poate fi pus pe bară.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Alegeți un folder</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Orice folder de pe acest PC sau de pe o unitate</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Alegeți un fișier</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>Se deschide în aplicația lui obișnuită</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Înapoi</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Folder %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Alegeți o fereastră sau apăsați Esc pentru a lăsa restul gol.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Adăugați ceva aici</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Adaugă la stânga</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Adaugă la mijloc</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Adaugă la dreapta</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>Pe baterie</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Încărcată complet</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Conectat, fără încărcare</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Se încarcă</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Baterie</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Baterie %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>%1 până la încărcare completă</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>Mai sunt %1</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Baterie %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Setări de alimentare</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Stare</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Timp până la încărcare</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Timp rămas</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Aproximativ %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Captură</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Captură (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Istoric clipboard</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Istoric clipboard (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Clipboard</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Criptat și blocat</translation>
+            <source>%1 time %2</source>
+            <translation>Ora în %1: %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Înapoi</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Alt ceas</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Găsiți un oraș</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Niciun oraș cu acest nume. Încercați țara sau un oraș din apropiere.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Lichid %1°</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Lichid %1°, grafică %2°</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Pompă</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Ventilatoare</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafică</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Lichid</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Temperatura lichidului în ultimul minut</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Deschide Cooler</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Grafică %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Procesor</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Utilizarea procesorului în ultimul minut</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatură</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Nu este raportat</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Cel mai mult folosește</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Se verifică</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Viteză</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Disc</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 liber</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Disc, %1 liber, activitate %2</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Activitatea discului în ultimul minut</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Citire</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Scriere</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Spațiu liber</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 din %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Cel mai mult folosește</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Se verifică</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Numele folderului</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Opțiuni de alimentare</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 minut</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 min</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 oră</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 h</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 min</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 h</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 h %2 min</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafică</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Grafică, nu este raportat pe acest PC</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Se verifică</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Nu este raportat</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Utilizarea grafică în ultimul minut</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatură</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Cel mai mult folosește</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Viteză</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Nu este raportat pe acest PC</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Nicio aplicație nu o folosește</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Mai multe</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Folder</translation>
         </message>
     </context>
     <context>
@@ -1031,10 +1621,6 @@
             <translation>Nume de utilizator</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Parolă sau PIN</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Parolă</translation>
         </message>
@@ -1106,13 +1692,17 @@
             <source>Power</source>
             <translation>Alimentare</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Conectare cu</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Parolă sau PIN</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Parolă</translation>
@@ -1148,6 +1738,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Tastatură</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Conectare cu</translation>
         </message>
     </context>
     <context>
@@ -1206,6 +1804,95 @@
         <message>
             <source>Next track</source>
             <translation>Piesa următoare</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Fără titlu</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Se redă acum</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Se redă: %1, de %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Se redă: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Piesa anterioară</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Pauză</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Redare</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Piesa următoare</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Memorie</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Memoria folosită în ultimul minut</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>Utilizat</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Disponibil</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Cel mai mult folosește</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Se verifică</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Viteza rețelei, descărcare %1, încărcare %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Viteza rețelei</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Viteza de descărcare în ultimul minut</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Descărcare</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Încărcare</translation>
         </message>
     </context>
     <context>
@@ -1492,6 +2179,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>Folder %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 nu mai există</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1506,10 +2204,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Deschide Manager de activități</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Elimină din bara de sus</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Editare bară de sus</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Deschide Manager de activități</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>Clic dreapta pentru opțiuni</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>Acum 60 de secunde</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Acum</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Căutați aplicații, fișiere și setări</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Căutare</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Căutare (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1589,6 +2336,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Încercați Toate pentru a căuta peste tot.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Înapoi</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Înapoi la Start</translation>
         </message>
     </context>
     <context>
@@ -1773,10 +2528,6 @@
         <message>
             <source>Shut down</source>
             <translation>Închidere</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>Căutarea rămâne pe acest computer. Nimic din ce tastați nu este trimis online.</translation>
         </message>
     </context>
     <context>
@@ -1979,6 +2730,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Nu este raportat pe acest PC</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Se verifică</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Nicio aplicație deschisă</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2170,6 +2940,88 @@
         <message>
             <source>VPN settings</source>
             <translation>Setări VPN</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>Londra</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Parțial noros</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>Vremea în %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>Vremea în %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>Vremea în %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Prognoză completă</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Vreme</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Se așteaptă prognoza</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Acum</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Astăzi</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Maximă %1, minimă %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Umiditate</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Afișează în °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Afișează în °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Vremea pentru ce loc?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Găsiți un loc</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Se caută</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Nu s-au găsit locuri. Verificați ortografia sau încercați un oraș mai mare din apropiere.</translation>
         </message>
     </context>
     <context>
@@ -3611,6 +4463,34 @@
             <source>Add to desktop</source>
             <translation>Adăugare pe desktop</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Elimină din bara de sus</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Editare bară de sus</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Setări pentru bara de sus</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Trageți pentru a muta elementele. Trageți în afara barei pentru a elimina.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Renunțare</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvare</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Deschidere locație fișier</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3645,6 +4525,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Atingeți cititorul de amprente</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>PIN-ul nu a funcționat</translation>
         </message>
     </context>
 </TS>

@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1이(가) %2을(를) 마지막에 둔 상태 그대로 열립니다.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>접근성</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>고정 키가 꺼졌습니다</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>다시 켜려면 Shift 키를 다섯 번 누르세요.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>보안 옵션</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>고정 키를 켜시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>고정 키를 사용하면 Shift, Ctrl, Alt, Super 같은 바로 가기의 키를 한 번에 하나씩 누를 수 있습니다. Shift 키를 다섯 번 누르면 켜지거나 꺼집니다.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>키보드 접근성 설정</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>아니요</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>켜기</translation>
         </message>
     </context>
     <context>

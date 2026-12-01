@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Σχολιάστε το και μετά αποθηκεύστε ή μοιραστείτε το</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Στιγμιότυπα και εγγραφές οθόνης</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Τίποτα δεν φεύγει από αυτόν τον υπολογιστή</translation>
+            <source>Saves to Pictures</source>
+            <translation>Αποθηκεύει στο Εικόνες</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Άκυρο</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Οι σαρώσεις μένουν σε αυτόν τον υπολογιστή.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

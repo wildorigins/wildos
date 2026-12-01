@@ -66,7 +66,7 @@ QObject *makeSplash(QQmlEngine *engine, const QString &fileName)
         {QStringLiteral("status"),
          opening ? QCoreApplication::translate("main", "Opening %1").arg(fileName) : QCoreApplication::translate("main", "Getting ready")},
         {QStringLiteral("noteStart"), QCoreApplication::translate("main", "Read, fill in and sign")},
-        {QStringLiteral("noteEnd"), QCoreApplication::translate("main", "Nothing leaves this PC")},
+        {QStringLiteral("noteEnd"), QCoreApplication::translate("main", "The original stays as it is")},
         {QStringLiteral("showDelay"), opening ? 333 : 0},
         {QStringLiteral("minimumTime"), opening ? 0 : 900},
     };

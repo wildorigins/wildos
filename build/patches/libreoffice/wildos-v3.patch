@@ -1,6 +1,6 @@
 --- a/framework/source/uielement/recentfilesmenucontroller.cxx
 +++ b/framework/source/uielement/recentfilesmenucontroller.cxx
-@@ -35,6 +35,12 @@
+@@ -37,6 +37,12 @@
  #include <vcl/settings.hxx>
  #include <vcl/svapp.hxx>
  #include <o3tl/string_view.hxx>
@@ -13,7 +13,7 @@
  
  #include <officecfg/Office/Common.hxx>
  
-@@ -150,6 +156,51 @@
+@@ -152,6 +158,51 @@ void InsertItem(const css::uno::Reference<css::awt::XPopupMenu>& rPopupMenu,
  
  
  // private function
@@ -65,7 +65,7 @@
  void RecentFilesMenuController::fillPopupMenu(std::unique_lock<std::mutex>& /*rGuard*/, Reference<css::awt::XPopupMenu> const & rPopupMenu)
  {
      SolarMutexGuard aSolarMutexGuard;
-@@ -234,21 +285,8 @@
+@@ -242,21 +293,8 @@ void RecentFilesMenuController::fillPopupMenu(std::unique_lock<std::mutex>& /*rG
          for ( sal_uInt32 i = 0; i < nCount; i++ )
          {
  
@@ -88,7 +88,7 @@
  
              OUString aURLString = "vnd.sun.star.popup:RecentFileList?entry=" + OUString::number(i);
  
-@@ -269,6 +307,10 @@
+@@ -278,6 +316,10 @@ void RecentFilesMenuController::fillPopupMenu(std::unique_lock<std::mutex>& /*rG
              }
  
              aMenuShortCut.append( aMenuTitle );
@@ -99,7 +99,7 @@
  
              rPopupMenu->insertItem(sal_uInt16( i+1 ), aMenuShortCut.makeStringAndClear(), 0, -1);
  
-@@ -293,15 +335,13 @@
+@@ -302,15 +344,13 @@ void RecentFilesMenuController::fillPopupMenu(std::unique_lock<std::mutex>& /*rG
  
          rPopupMenu->insertSeparator(-1);
          // Clear List menu entry
@@ -121,7 +121,7 @@
          if ( m_bShowToolbarEntries )
 --- a/include/vcl/tabctrl.hxx
 +++ b/include/vcl/tabctrl.hxx
-@@ -207,6 +207,7 @@
+@@ -205,6 +205,7 @@ public:
      virtual bool set_property( const OUString& rKey, const OUString& rValue ) override;
      virtual void StateChanged( StateChangedType nType ) override;
      virtual void DataChanged( const DataChangedEvent& rDCEvt ) override;
@@ -129,7 +129,7 @@
  
  protected:
      virtual bool ImplPlaceTabs( tools::Long nWidth ) override;
-@@ -214,6 +215,10 @@
+@@ -212,6 +213,10 @@ protected:
  
  private:
      bool m_bWildOS = false;
@@ -142,7 +142,7 @@
      VclPtr<PushButton> m_pWildOSSearch;
 --- a/sc/sdi/docsh.sdi
 +++ b/sc/sdi/docsh.sdi
-@@ -31,6 +31,7 @@
+@@ -31,6 +31,7 @@ interface TableSelection
      SID_AUTO_OUTLINE        [ ExecMethod = Execute; StateMethod = GetState; ]
      SID_OUTLINE_DELETEALL   [ ExecMethod = Execute; StateMethod = GetState; ]
      SID_FORMATPAGE          [ ExecMethod = Execute; StateMethod = GetState; ]
@@ -152,7 +152,7 @@
      FID_TABLE_VISIBLE   [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
 --- a/sc/source/ui/docshell/docsh4.cxx
 +++ b/sc/source/ui/docshell/docsh4.cxx
-@@ -1960,6 +1960,9 @@
+@@ -2164,6 +2164,9 @@ void ScDocShell::ExecutePageStyle( const SfxViewShell& rCaller,
      {
          case SID_STATUS_PAGESTYLE:  // click on StatusBar control
          case SID_FORMATPAGE:
@@ -162,7 +162,7 @@
              {
                  if ( pReqArgs == nullptr )
                  {
-@@ -1983,6 +1986,8 @@
+@@ -2187,6 +2190,8 @@ void ScDocShell::ExecutePageStyle( const SfxViewShell& rCaller,
                          ScAbstractDialogFactory* pFact = ScAbstractDialogFactory::Create();
  
                          VclPtr<SfxAbstractTabDialog> pDlg(pFact->CreateScStyleDlg(GetActiveDialogParent(), *pStyleSheet, true));
@@ -173,7 +173,7 @@
                          rReq.Ignore(); // the 'old' request is not relevant any more
 --- a/sc/source/ui/view/tabvwsh3.cxx
 +++ b/sc/source/ui/view/tabvwsh3.cxx
-@@ -407,6 +407,7 @@
+@@ -482,6 +482,7 @@ void ScTabViewShell::Execute( SfxRequest& rReq )
              break;
  
          case SID_FORMATPAGE:
@@ -183,7 +183,7 @@
              GetViewData().GetDocShell()->
 --- a/sc/source/ui/view/tabvwsha.cxx
 +++ b/sc/source/ui/view/tabvwsha.cxx
-@@ -516,6 +516,7 @@
+@@ -533,6 +533,7 @@ void ScTabViewShell::GetState( SfxItemSet& rSet )
                  break;
  
              case SID_FORMATPAGE:
@@ -193,7 +193,7 @@
                      rSet.DisableItem( nWhich );
 --- a/sfx2/source/doc/objserv.cxx
 +++ b/sfx2/source/doc/objserv.cxx
-@@ -1570,10 +1570,10 @@
+@@ -1551,10 +1551,10 @@ void SfxObjectShell::GetState_Impl(SfxItemSet &rSet)
                      rSet.DisableItem( nWhich );
                      break;
                  }
@@ -206,7 +206,7 @@
                  break;
              }
  
-@@ -1584,10 +1584,10 @@
+@@ -1565,10 +1565,10 @@ void SfxObjectShell::GetState_Impl(SfxItemSet &rSet)
                      rSet.DisableItem( nWhich );
                      break;
                  }
@@ -219,245 +219,9 @@
                  break;
              }
  
---- a/svx/source/inc/StylesPreviewWindow.hxx
-+++ b/svx/source/inc/StylesPreviewWindow.hxx
-@@ -161,6 +161,9 @@
- 
- private:
-     void ApplyCardsBackground();
-+    // Wild OS: the strip at the gallery's right with up, down and expand.
-+    VclPtr<vcl::Window> m_xWildOSStrip;
-+    DECL_LINK(WildOSViewEvent, VclWindowEvent&, void);
- };
- 
- #endif
---- a/svx/source/tbxctrls/StylesPreviewWindow.cxx
-+++ b/svx/source/tbxctrls/StylesPreviewWindow.cxx
-@@ -29,9 +29,22 @@
- #include <cmath>
- #include <vcl/layout.hxx>
- #include <vcl/settings.hxx>
-+#include <vcl/event.hxx>
-+#include <comphelper/dispatchcommand.hxx>
-+#include <basegfx/polygon/b2dpolygon.hxx>
- 
- // Wild OS: the cards are the boards' pixels at 100 %; on a scaled screen
- // (a 4K laptop at 250 %) they grow with everything else.
-+// The ribbon band's colour (the tab control's lcl_wildosBandColor): white
-+// 6 % over the window in dark mode, nearly white in light mode.
-+static Color lcl_bandColor()
-+{
-+    const Color& rWindow = Application::GetSettings().GetStyleSettings().GetDialogColor();
-+    Color aBand(rWindow);
-+    aBand.Merge(COL_WHITE, sal_uInt8(255 * (rWindow.IsDark() ? 0.94 : 0.2)));
-+    return aBand;
-+}
-+
- static tools::Long lcl_cpx(double fPixels)
- {
-     return std::lround(fPixels * Application::GetDefaultDevice()->GetDPIScaleFactor());
-@@ -598,34 +611,32 @@
-            && pStyle->GetName() != m_aStyleName.second)
-         pStyle = pPool->Next();
- 
--    // The card is paper: white with dark ink in light and dark mode alike.
--    const Color aPaper(COL_WHITE);
--    const Color aInk(0x1f, 0x26, 0x33);
--    const Color aQuiet(0x5a, 0x62, 0x74);
-+    // A tile in the ribbon band's colour, dark on dark and white on light,
-+    // with a quiet edge; the current style's edge is the accent, 1.5 px.
-     const StyleSettings& rSettings = Application::GetSettings().GetStyleSettings();
-+    const bool bDark = rSettings.GetDialogColor().IsDark();
-+    const Color aBand(lcl_bandColor());
-+    const Color aTile(bDark ? aBand : COL_WHITE);
-+    const Color aInk(bDark ? COL_WHITE : Color(0x1f, 0x26, 0x33));
-+    Color aQuiet(aTile);
-+    aQuiet.Merge(aInk, sal_uInt8(255 * 0.45));
- 
-     rRenderContext.Push(vcl::PushFlags::LINECOLOR | vcl::PushFlags::FILLCOLOR
-                         | vcl::PushFlags::FONT | vcl::PushFlags::TEXTCOLOR);
-     rRenderContext.SetAntialiasing(rRenderContext.GetAntialiasing() | AntialiasingFlags::Enable);
-     const tools::Rectangle aCard(Point(0, 0), Size(lcl_cpx(CARD_WIDTH), lcl_cpx(CARD_HEIGHT)));
-     rRenderContext.SetLineColor();
--    if (bCurrent)
--    {
--        rRenderContext.SetFillColor(rSettings.GetAccentColor());
--        rRenderContext.DrawRect(aCard, lcl_cpx(5), lcl_cpx(5));
--        rRenderContext.SetFillColor(aPaper);
--        rRenderContext.DrawRect(tools::Rectangle(Point(lcl_cpx(2), lcl_cpx(2)), Size(lcl_cpx(CARD_WIDTH) - lcl_cpx(4), lcl_cpx(CARD_HEIGHT) - lcl_cpx(4))), lcl_cpx(3), lcl_cpx(3));
--    }
--    else
--    {
--        Color aEdge(aPaper);
--        aEdge.Merge(COL_BLACK, 230);
--        rRenderContext.SetFillColor(aEdge);
--        rRenderContext.DrawRect(aCard, lcl_cpx(5), lcl_cpx(5));
--        rRenderContext.SetFillColor(aPaper);
--        const tools::Long nEdge = std::max<tools::Long>(1, lcl_cpx(1));
--        rRenderContext.DrawRect(tools::Rectangle(Point(nEdge, nEdge), Size(lcl_cpx(CARD_WIDTH) - 2 * nEdge, lcl_cpx(CARD_HEIGHT) - 2 * nEdge)), lcl_cpx(4), lcl_cpx(4));
--    }
-+    // The corners show the band.
-+    rRenderContext.SetFillColor(aBand);
-+    rRenderContext.DrawRect(aCard);
-+    Color aEdge(aTile);
-+    aEdge.Merge(aInk, sal_uInt8(255 * (bDark ? 0.88 : 0.9)));
-+    const tools::Long nEdge = bCurrent ? std::max<tools::Long>(2, std::lround(1.5 * Application::GetDefaultDevice()->GetDPIScaleFactor()))
-+                                       : std::max<tools::Long>(1, lcl_cpx(1));
-+    rRenderContext.SetFillColor(bCurrent ? rSettings.GetAccentColor() : aEdge);
-+    rRenderContext.DrawRect(aCard, lcl_cpx(6), lcl_cpx(6));
-+    rRenderContext.SetFillColor(aTile);
-+    rRenderContext.DrawRect(tools::Rectangle(Point(nEdge, nEdge), Size(lcl_cpx(CARD_WIDTH) - 2 * nEdge, lcl_cpx(CARD_HEIGHT) - 2 * nEdge)), lcl_cpx(5), lcl_cpx(5));
- 
-     // "Aa" in the style's font, colour, weight and slant, its size kept
-     // between 12 and 18 px so every card reads at a glance.
-@@ -648,9 +659,18 @@
-             aSample.SetStrikeout(STRIKEOUT_NONE);
-             aSample.SetCaseMap(SvxCaseMap::NotMapped);
-         }
--        const Color aStyleColor = GetTextColorFromItemSet(pItemSet);
-+        Color aStyleColor = GetTextColorFromItemSet(pItemSet);
-         if (aStyleColor != COL_AUTO)
-+        {
-+            // On a dark tile, a near-black ink (Body text, Title) reads as
-+            // white and a dark colour (the headings' blue) is lifted, as on
-+            // the boards.
-+            if (bDark && aStyleColor.GetLuminance() < 70)
-+                aStyleColor = aInk;
-+            else if (bDark && aStyleColor.GetLuminance() < 140)
-+                aStyleColor.Merge(COL_WHITE, sal_uInt8(255 * 0.55));
-             aSampleColor = aStyleColor;
-+        }
-     }
-     aSample.SetAlignment(ALIGN_TOP);
-     aSample.SetTransparent(true);
-@@ -677,7 +697,9 @@
-                                                         bool bCurrent)
- {
-     // Kept apart from the plain previews of the same style in the cache.
--    const OUString aKey = rStyle.second + (bCurrent ? u"#wildos-current-card"_ustr : u"#wildos-card"_ustr);
-+    const bool bDark = Application::GetSettings().GetStyleSettings().GetDialogColor().IsDark();
-+    const OUString aKey = rStyle.second + (bCurrent ? u"#wildos-current-card"_ustr : u"#wildos-card"_ustr)
-+                          + (bDark ? u"-dark"_ustr : u"-light"_ustr);
-     auto aFound = StylePreviewCache::Get().find(aKey);
-     if (aFound != StylePreviewCache::Get().end())
-         return aFound->second;
-@@ -868,6 +890,62 @@
-     m_xStylesView->thaw();
- }
- 
-+namespace
-+{
-+// Wild OS: the thin strip at the gallery's right, as on the boards: up and
-+// down, quiet while every style card is in view, and expand, which opens
-+// the Styles deck with all the document's styles.
-+class WildOSGalleryStrip final : public vcl::Window
-+{
-+public:
-+    explicit WildOSGalleryStrip(vcl::Window* pParent)
-+        : vcl::Window(pParent, 0)
-+    {
-+    }
-+
-+    virtual void Paint(vcl::RenderContext& rRenderContext, const tools::Rectangle&) override
-+    {
-+        const StyleSettings& rStyle = rRenderContext.GetSettings().GetStyleSettings();
-+        const Color aBand(lcl_bandColor());
-+        const Color aInk(rStyle.GetDialogColor().IsDark() ? COL_WHITE : Color(0x1f, 0x26, 0x33));
-+        Color aActive(aBand), aQuiet(aBand);
-+        aActive.Merge(aInk, sal_uInt8(255 * 0.45));
-+        aQuiet.Merge(aInk, sal_uInt8(255 * 0.78));
-+        const Size aSize(GetOutputSizePixel());
-+        rRenderContext.Push(vcl::PushFlags::LINECOLOR | vcl::PushFlags::FILLCOLOR);
-+        rRenderContext.SetAntialiasing(rRenderContext.GetAntialiasing() | AntialiasingFlags::Enable);
-+        rRenderContext.SetLineColor();
-+        rRenderContext.SetFillColor(aBand);
-+        rRenderContext.DrawRect(tools::Rectangle(Point(0, 0), aSize));
-+        const double fThird = aSize.Height() / 3.0, fHalf = aSize.Width() * 0.25,
-+                     fRise = aSize.Width() * 0.13;
-+        const double fLine = std::max(1.0, 1.5 * GetDPIScaleFactor());
-+        auto chevron = [&](double fY, bool bUp) {
-+            const double fX = aSize.Width() / 2.0;
-+            basegfx::B2DPolygon aPoly;
-+            aPoly.append(basegfx::B2DPoint(fX - fHalf, fY + (bUp ? fRise : -fRise)));
-+            aPoly.append(basegfx::B2DPoint(fX, fY + (bUp ? -fRise : fRise)));
-+            aPoly.append(basegfx::B2DPoint(fX + fHalf, fY + (bUp ? fRise : -fRise)));
-+            rRenderContext.DrawPolyLine(aPoly, fLine);
-+        };
-+        rRenderContext.SetFillColor();
-+        rRenderContext.SetLineColor(aQuiet);
-+        chevron(fThird * 0.5, true);
-+        chevron(fThird * 1.5, false);
-+        rRenderContext.SetLineColor(aActive);
-+        chevron(fThird * 2.5 - fRise, false);
-+        chevron(fThird * 2.5 + fRise * 0.9, false);
-+        rRenderContext.Pop();
-+    }
-+
-+    virtual void MouseButtonDown(const MouseEvent& rMEvt) override
-+    {
-+        if (rMEvt.IsLeft() && rMEvt.GetPosPixel().Y() > GetOutputSizePixel().Height() * 2 / 3)
-+            comphelper::dispatchCommand(u".uno:SidebarDeck.StyleListDeck"_ustr, {});
-+    }
-+};
-+}
-+
- static vcl::Window* lcl_findTreeListBox(vcl::Window* pParent)
- {
-     for (vcl::Window* pChild = pParent->GetWindow(GetWindowType::FirstChild); pChild;
-@@ -905,7 +983,10 @@
-             }
-             pView->set_width_request(nCount * (lcl_cpx(StyleItemController::CARD_WIDTH)
-                                                + lcl_cpx(StyleItemController::CARD_GAP))
--                                     + lcl_cpx(StyleItemController::CARD_GAP));
-+                                     + lcl_cpx(StyleItemController::CARD_GAP) + lcl_cpx(18));
-+            m_xWildOSStrip = VclPtr<WildOSGalleryStrip>::Create(pView);
-+            m_xWildOSStrip->Show();
-+            pView->AddEventListener(LINK(this, StylesPreviewWindow_Impl, WildOSViewEvent));
-             pView->set_height_request(lcl_cpx(StyleItemController::CARD_HEIGHT) + lcl_cpx(10));
-             ApplyCardsBackground();
-         }
-@@ -915,6 +996,16 @@
- 
- // A tree list box always paints the field colour; the cards sit on the
- // ribbon's own colour instead.
-+IMPL_LINK(StylesPreviewWindow_Impl, WildOSViewEvent, VclWindowEvent&, rEvent, void)
-+{
-+    if (rEvent.GetId() != VclEventId::WindowResize || !m_xWildOSStrip)
-+        return;
-+    const Size aView(rEvent.GetWindow()->GetOutputSizePixel());
-+    const tools::Long nStrip = lcl_cpx(14);
-+    m_xWildOSStrip->SetPosSizePixel(Point(aView.Width() - nStrip, lcl_cpx(4)),
-+                                    Size(nStrip, std::max<tools::Long>(aView.Height() - lcl_cpx(8), 1)));
-+}
-+
- void StylesPreviewWindow_Impl::ApplyCardsBackground()
- {
-     vcl::Window* pView = m_bCards ? lcl_findTreeListBox(this) : nullptr;
-@@ -922,7 +1013,7 @@
-         return;
-     AllSettings aSettings(pView->GetSettings());
-     StyleSettings aStyle(aSettings.GetStyleSettings());
--    aStyle.SetFieldColor(GetSettings().GetStyleSettings().GetDialogColor());
-+    aStyle.SetFieldColor(lcl_bandColor());
-     aSettings.SetStyleSettings(aStyle);
-     pView->SetSettings(aSettings);
- }
-@@ -939,6 +1030,12 @@
- 
- void StylesPreviewWindow_Impl::dispose()
- {
-+    if (m_xWildOSStrip)
-+    {
-+        if (vcl::Window* pView = m_xWildOSStrip->GetParent())
-+            pView->RemoveEventListener(LINK(this, StylesPreviewWindow_Impl, WildOSViewEvent));
-+        m_xWildOSStrip.disposeAndClear();
-+    }
-     m_xStylesView.reset();
- 
-     InterimItemWindow::dispose();
 --- a/vcl/Library_vclplug_qt5.mk
 +++ b/vcl/Library_vclplug_qt5.mk
-@@ -37,6 +37,9 @@
+@@ -37,6 +37,9 @@ $(eval $(call gb_Library_add_defs,vclplug_qt5,\
  
  $(eval $(call gb_Library_use_sdk_api,vclplug_qt5))
  
@@ -469,7 +233,7 @@
      utl \
 --- a/vcl/Library_vclplug_qt6.mk
 +++ b/vcl/Library_vclplug_qt6.mk
-@@ -36,6 +36,9 @@
+@@ -36,6 +36,9 @@ $(eval $(call gb_Library_add_defs,vclplug_qt6,\
  
  $(eval $(call gb_Library_use_sdk_api,vclplug_qt6))
  
@@ -481,7 +245,7 @@
      utl \
 --- a/vcl/inc/qt5/QtFilePicker.hxx
 +++ b/vcl/inc/qt5/QtFilePicker.hxx
-@@ -40,6 +40,8 @@
+@@ -42,6 +42,8 @@ SAL_WNODEPRECATED_DECLARATIONS_POP
  #include <QtCore/QString>
  #include <QtCore/QStringList>
  #include <QtCore/QHash>
@@ -490,7 +254,7 @@
  #include <QtWidgets/QFileDialog>
  
  #include <memory>
-@@ -80,6 +82,16 @@
+@@ -82,6 +84,16 @@ private:
  
      QWidget* m_pParentWidget;
  
@@ -507,7 +271,7 @@
  protected:
      std::unique_ptr<QFileDialog> m_pFileDialog; ///< the file picker dialog
      QWidget* m_pExtraControls; ///< widget to contain extra custom controls
-@@ -181,6 +193,7 @@
+@@ -184,6 +196,7 @@ private Q_SLOTS:
      // (un)set automatic file extension
      virtual void updateAutomaticFileExtension();
      void finished(int);
@@ -517,7 +281,7 @@
  /* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
 --- a/vcl/inc/toolbox.h
 +++ b/vcl/inc/toolbox.h
-@@ -128,6 +128,10 @@
+@@ -125,6 +125,10 @@ struct ImplToolBoxPrivateData
      // Wild OS: the .ui's wildos-no-arrows. Items lose their drop-down
      // arrows and menus, and a click runs the command itself.
      bool mbWildOSNoArrows = false;
@@ -528,20 +292,9 @@
      Timer   maDropdownTimer { "vcl::ToolBox mpData->maDropdownTimer" }; // for opening dropdown items on "long click"
  
      // large or small buttons ?
---- a/vcl/qt5/QtData.cxx
-+++ b/vcl/qt5/QtData.cxx
-@@ -43,6 +43,8 @@
-     pSVData->maNWFData.mbRolloverMenubar = true;
-     pSVData->maNWFData.mbNoFocusRects = true;
-     pSVData->maNWFData.mbNoFocusRectsForFlatButtons = true;
-+    // Wild OS: shortcut letters are underlined only while Alt is held.
-+    pSVData->maNWFData.mbAutoAccel = true;
- 
-     QStyle* style = QApplication::style();
-     pSVData->maNWFData.mnMenuFormatBorderX = style->pixelMetric(QStyle::PM_MenuPanelWidth)
 --- a/vcl/qt5/QtFilePicker.cxx
 +++ b/vcl/qt5/QtFilePicker.cxx
-@@ -65,6 +65,15 @@
+@@ -60,6 +60,15 @@
  #include <QtWidgets/QMessageBox>
  #include <QtWidgets/QPushButton>
  #include <QtWidgets/QWidget>
@@ -555,9 +308,9 @@
 +#include <QtDBus/QDBusMetaType>
 +#include <QtDBus/QDBusObjectPath>
  
- #include <unx/geninst.h>
- #include <fpicker/strings.hrc>
-@@ -154,6 +163,348 @@
+ #include <utility>
+ 
+@@ -137,6 +146,348 @@ void SAL_CALL QtFilePicker::setTitle(const OUString& title)
          [this, &title]() { m_pFileDialog->setWindowTitle(toQString(title)); });
  }
  
@@ -906,7 +659,7 @@
  void QtFilePicker::prepareExecute()
  {
      QWidget* pTransientParent = m_pParentWidget;
-@@ -214,8 +565,12 @@
+@@ -195,8 +546,12 @@ sal_Int16 SAL_CALL QtFilePicker::execute()
          return ret;
      }
  
@@ -921,7 +674,7 @@
  
      if (QFileDialog::Rejected == result)
          return ExecutableDialogResults::CANCEL;
-@@ -229,6 +584,12 @@
+@@ -210,6 +565,12 @@ void SAL_CALL
  QtFilePicker::startExecuteModal(const Reference<css::ui::dialogs::XDialogClosedListener>& xListener)
  {
      m_xClosedListener = xListener;
@@ -934,7 +687,7 @@
      prepareExecute();
      m_pFileDialog->show();
  }
-@@ -248,6 +609,7 @@
+@@ -229,6 +590,7 @@ void SAL_CALL QtFilePicker::setMultiSelectionMode(sal_Bool multiSelect)
  void SAL_CALL QtFilePicker::setDefaultName(const OUString& name)
  {
      SolarMutexGuard g;
@@ -942,7 +695,7 @@
      GetQtInstance().RunInMainThread(
          [this, &name]() { m_pFileDialog->selectFile(toQString(name)); });
  }
-@@ -282,7 +644,10 @@
+@@ -263,7 +625,10 @@ uno::Sequence<OUString> SAL_CALL QtFilePicker::getSelectedFiles()
  {
      SolarMutexGuard g;
      QList<QUrl> urls;
@@ -956,24 +709,24 @@
      auto seqRange = asNonConstRange(seq);
 --- a/vcl/qt5/QtFrame.cxx
 +++ b/vcl/qt5/QtFrame.cxx
-@@ -1121,6 +1121,14 @@
-     style.SetDefaultActionButtonPressedRolloverTextColor(aButn);
-     style.SetActionButtonPressedRolloverTextColor(aButn);
-     style.SetFlatButtonPressedRolloverTextColor(aButn);
-+    // Wild OS: the default button is filled with the accent by the style, so
-+    // its label takes the text-on-accent colour, as Kvantum's own does.
-+    style.SetDefaultButtonTextColor(aHighText);
-+    style.SetDefaultActionButtonTextColor(aHighText);
-+    style.SetDefaultButtonRolloverTextColor(aHighText);
-+    style.SetDefaultActionButtonRolloverTextColor(aHighText);
-+    style.SetDefaultButtonPressedRolloverTextColor(aHighText);
-+    style.SetDefaultActionButtonPressedRolloverTextColor(aHighText);
+@@ -986,6 +986,14 @@ void QtFrame::UpdateSettings(AllSettings& rSettings)
+         style.SetDefaultActionButtonPressedRolloverTextColor(aButn);
+         style.SetActionButtonPressedRolloverTextColor(aButn);
+         style.SetFlatButtonPressedRolloverTextColor(aButn);
++        // Wild OS: the default button is filled with the accent by the style, so
++        // its label takes the text-on-accent colour, as Kvantum's own does.
++        style.SetDefaultButtonTextColor(aHighText);
++        style.SetDefaultActionButtonTextColor(aHighText);
++        style.SetDefaultButtonRolloverTextColor(aHighText);
++        style.SetDefaultActionButtonRolloverTextColor(aHighText);
++        style.SetDefaultButtonPressedRolloverTextColor(aHighText);
++        style.SetDefaultActionButtonPressedRolloverTextColor(aHighText);
  
-     // Tabs
-     style.SetTabTextColor(aButn);
+         // Tabs
+         style.SetTabTextColor(aButn);
 --- a/vcl/qt5/QtGraphics_Controls.cxx
 +++ b/vcl/qt5/QtGraphics_Controls.cxx
-@@ -773,6 +773,15 @@
+@@ -783,6 +783,15 @@ bool QtGraphics_Controls::getNativeControlRegion(
                      boundingRect.adjust(-size, -size, size, size);
                      retVal = true;
                  }
@@ -989,7 +742,7 @@
              }
              else if (part == ControlPart::Focus)
                  retVal = true;
-@@ -821,6 +830,15 @@
+@@ -831,6 +840,15 @@ bool QtGraphics_Controls::getNativeControlRegion(
                  boundingRect.setHeight(boundingRect.height() + nDiff);
                  contentRect.setHeight(contentRect.height() + nDiff);
              }
@@ -1005,9 +758,20 @@
  
              retVal = true;
              break;
+--- a/vcl/qt5/QtInstance.cxx
++++ b/vcl/qt5/QtInstance.cxx
+@@ -300,6 +300,8 @@ QtInstance::QtInstance()
+     pSVData->maNWFData.mbRolloverMenubar = true;
+     pSVData->maNWFData.mbNoFocusRects = true;
+     pSVData->maNWFData.mbNoFocusRectsForFlatButtons = true;
++    // Wild OS: shortcut letters are underlined only while Alt is held.
++    pSVData->maNWFData.mbAutoAccel = true;
+     QStyle* style = QApplication::style();
+     pSVData->maNWFData.mnMenuFormatBorderX = style->pixelMetric(QStyle::PM_MenuPanelWidth)
+                                              + style->pixelMetric(QStyle::PM_MenuHMargin);
 --- a/vcl/source/control/tabctrl.cxx
 +++ b/vcl/source/control/tabctrl.cxx
-@@ -2288,8 +2288,19 @@
+@@ -2266,8 +2266,19 @@ void NotebookbarTabControlBase::SetContext( vcl::EnumContext::Context eContext )
      Resize();
  }
  
@@ -1027,7 +791,7 @@
      m_pWildOSFile.disposeAndClear();
      m_pWildOSSearch.disposeAndClear();
      m_pShortcuts.disposeAndClear();
-@@ -2361,15 +2372,19 @@
+@@ -2339,15 +2350,19 @@ Color lcl_mix(const Color& a, const Color& b, double f)
      return aColor;
  }
  
@@ -1038,14 +802,14 @@
 +// The tab row is the window colour, so it runs on from the title bar,
 +// which the window decoration draws in that colour.
  Color lcl_wildosRowColor(const StyleSettings& rStyle)
- {
++{
 +    return rStyle.GetDialogColor();
 +}
 +
 +// The band under the tab row: a shade lighter than the window, white 6 %
 +// over it in dark mode and nearly white in light mode.
 +Color lcl_wildosBandColor(const StyleSettings& rStyle)
-+{
+ {
      const Color& rWindow = rStyle.GetDialogColor();
 -    return rWindow.IsDark() ? rWindow
 -                            : lcl_mix(rWindow, rStyle.GetDialogTextColor(), 0.035);
@@ -1053,7 +817,7 @@
  }
  
  // File and the search field draw themselves to the boards rather than as
-@@ -2521,10 +2536,20 @@
+@@ -2499,10 +2514,20 @@ public:
          aHandle.append(basegfx::B2DPoint(fX + lcl_wpxf(this, 6.5), fY + lcl_wpxf(this, 6.5)));
          rRenderContext.DrawPolyLine(aHandle, fLine);
  
@@ -1075,7 +839,7 @@
              DrawTextFlags::Left | DrawTextFlags::VCenter | DrawTextFlags::EndEllipsis);
          DrawFocusRing(rRenderContext, rStyle.GetAccentColor());
          rRenderContext.Pop();
-@@ -2532,6 +2557,61 @@
+@@ -2510,6 +2535,61 @@ public:
  };
  }
  
@@ -1137,7 +901,7 @@
  void NotebookbarTabControlBase::ImplWildOSEnable()
  {
      if (m_bWildOS)
-@@ -2539,6 +2619,9 @@
+@@ -2517,6 +2597,9 @@ void NotebookbarTabControlBase::ImplWildOSEnable()
      m_bWildOS = true;
      // The search field takes the menu button's place.
      m_pOpenMenu->Hide();
@@ -1147,7 +911,7 @@
  }
  
  bool NotebookbarTabControlBase::set_property(const OUString& rKey, const OUString& rValue)
-@@ -2796,9 +2879,65 @@
+@@ -2774,9 +2857,65 @@ Size NotebookbarTabControlBase::calculateRequisition() const
      // not inset in a tab pane's frame.
      if (m_bWildOS)
          aSize.AdjustHeight(lcl_wpx(this, WILDOS_ROW_HEIGHT) + 1 - (m_nHeaderHeight + TAB_OFFSET * 2));
@@ -1213,7 +977,7 @@
  void NotebookbarTabControlBase::Paint(vcl::RenderContext& rRenderContext, const tools::Rectangle& rRect)
  {
      if (!m_bWildOS)
-@@ -2821,14 +2960,27 @@
+@@ -2799,14 +2938,27 @@ void NotebookbarTabControlBase::Paint(vcl::RenderContext& rRenderContext, const
      rRenderContext.SetLineColor();
      rRenderContext.SetFillColor(lcl_wildosRowColor(rStyle));
      rRenderContext.DrawRect(tools::Rectangle(Point(0, 0), Size(aSize.Width(), lcl_wpx(this, WILDOS_ROW_HEIGHT))));
@@ -1245,7 +1009,7 @@
      {
 --- a/vcl/source/window/builder.cxx
 +++ b/vcl/source/window/builder.cxx
-@@ -1963,6 +1963,15 @@
+@@ -1691,6 +1691,15 @@ VclPtr<vcl::Window> VclBuilder::makeObject(vcl::Window *pParent, const OUString
                  aRequest = Size(aRequest.Width() * fScale, aRequest.Height() * fScale);
                  pToolBox->InsertItem(aCommand, m_xFrame, nBits, aRequest);
                  nItemId = pToolBox->GetItemId(aCommand);
@@ -1263,7 +1027,7 @@
              {
 --- a/vcl/source/window/layout.cxx
 +++ b/vcl/source/window/layout.cxx
-@@ -1523,6 +1523,20 @@
+@@ -1483,6 +1483,20 @@ void VclFrame::setAllocation(const Size &rAllocation)
  
      if (pLabel && pLabel->IsVisible())
      {
@@ -1286,7 +1050,7 @@
          aLabelSize.setWidth( std::min(aLabelSize.Width(), aAllocation.Width()) );
 --- a/vcl/source/window/toolbox.cxx
 +++ b/vcl/source/window/toolbox.cxx
-@@ -1629,6 +1629,20 @@
+@@ -1631,6 +1631,20 @@ bool ToolBox::ImplCalcItem()
              nMaxWidth = nFixedWidth;
      }
  
@@ -1307,7 +1071,7 @@
      mbCalc = false;
      mbFormat = true;
  
-@@ -2661,12 +2675,17 @@
+@@ -2625,12 +2639,17 @@ void ToolBox::ImplDrawItem(vcl::RenderContext& rRenderContext, ImplToolItems::si
              if ( meTextPosition == ToolBoxTextPosition::Right )
                  nImageOffY += (nBtnHeight-aImageSize.Height())/2;
          }
@@ -1325,12 +1089,12 @@
 +                ImplDrawButton(rRenderContext, aButtonRect, nHighlight,
 +                               pItem->meState == TRISTATE_TRUE && !bWildOSCheck,
                                 pItem->mbEnabled && IsEnabled(), pItem->mbShowWindow);
- 
-             if( nHighlight != 0 )
-@@ -2675,7 +2694,25 @@
-                     nImageStyle |= DrawImageFlags::ColorTransform;
-             }
          }
+ 
+@@ -2641,7 +2660,25 @@ void ToolBox::ImplDrawItem(vcl::RenderContext& rRenderContext, ImplToolItems::si
+         else if ( !pItem->mbEnabled || !IsEnabled() )
+             nImageStyle |= DrawImageFlags::Disable;
+ 
 -        rRenderContext.DrawImage(Point( nImageOffX, nImageOffY ), *pImage, nImageStyle);
 +        if (bWildOSCheck)
 +        {
@@ -1354,7 +1118,7 @@
      }
  
      // draw the text
-@@ -2727,7 +2764,7 @@
+@@ -2693,7 +2730,7 @@ void ToolBox::ImplDrawItem(vcl::RenderContext& rRenderContext, ImplToolItems::si
          }
  
          // draw selection only if not already drawn during image output (see above)
@@ -1365,7 +1129,7 @@
                  ImplDrawFloatwinBorder(rRenderContext, pItem);
 --- a/vcl/source/window/window2.cxx
 +++ b/vcl/source/window/window2.cxx
-@@ -1608,6 +1608,16 @@
+@@ -1614,6 +1614,16 @@ bool Window::set_property(const OUString &rKey, const OUString &rValue)
          if (ToolBox* pToolBox = dynamic_cast<ToolBox*>(this))
              pToolBox->ImplGetToolBoxPrivateData()->mbWildOSNoArrows = toBool(rValue);
      }

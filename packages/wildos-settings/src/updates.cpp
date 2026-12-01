@@ -567,15 +567,33 @@ void Updates::watchProgress(Transaction *transaction)
 {
     m_progress = 0;
     m_detail.clear();
+    m_stage = QStringLiteral("download");
+    m_stageProgress = -1;
     Q_EMIT progressChanged();
     connect(transaction, &Transaction::percentageChanged, this, [this, transaction] {
         // 101 is PackageKit's "unknown".
         const uint pct = transaction->percentage();
         m_progress = pct > 100 ? 0 : int(pct);
+        // Before the download (resolving, setting up) the figure is not the
+        // download's, so the stage waits at its start.
+        if (m_stage == QLatin1String("install") || transaction->status() == Transaction::StatusDownload) {
+            m_stageProgress = pct > 100 ? -1 : int(pct);
+        }
         Q_EMIT progressChanged();
     });
     connect(transaction, &Transaction::statusChanged, this, [this, transaction] {
-        setWaiting(transaction->status() == Transaction::StatusWaitingForLock);
+        const Transaction::Status status = transaction->status();
+        setWaiting(status == Transaction::StatusWaitingForLock);
+        // dpkg at work. The download is over for good, and the install
+        // counts from 0 again.
+        const bool installing = status == Transaction::StatusCommit || status == Transaction::StatusInstall
+            || status == Transaction::StatusUpdate || status == Transaction::StatusCleanup
+            || status == Transaction::StatusRemove || status == Transaction::StatusObsolete;
+        if (installing && m_stage != QLatin1String("install")) {
+            m_stage = QStringLiteral("install");
+            m_stageProgress = -1;
+            Q_EMIT progressChanged();
+        }
     });
     connect(transaction, &Transaction::itemProgress, this, [this](const QString &itemID, Transaction::Status, uint) {
         m_detail = Transaction::packageName(itemID);
@@ -599,6 +617,7 @@ void Updates::setWaiting(bool waiting)
     if (waiting) {
         // What the last attempt reached means nothing while waiting.
         m_progress = 0;
+        m_stageProgress = -1;
         m_detail.clear();
     }
     Q_EMIT progressChanged();

@@ -42,10 +42,18 @@ Protected: yes
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
+# The USB lock and session helpers its services run (wildos-helpers).
+ wildos-helpers (>= 0.1.0),
 # 40_wildos.cfg reads the processor choices settings-cpu-threads writes.
  wildos-base (>= 0.1.10),
 # Identify on the Display page puts a number on each screen with it.
  wildos-overlays (>= 0.1.3),
+# Folder colours on the Colours page are icon themes from it.
+ wildos-fluent-icons (>= 0.1.3),
+# Windows games on the Steam and games page run it.
+ wildos-proton (>= 0.1.0),
+# Anti-cheat asks whether this PC's driver key is approved, and queues it.
+ mokutil,
  nftables,
  iproute2,
  python3,
@@ -76,11 +84,13 @@ Depends:
  plasma-desktop,
  libkscreen-bin,
  wildos-branding,
- steam-devices,
 # Games that ask for it get the processor's full speed while they run; its
 # rule follows the Steam and 32-bit apps switch (settings-32bit).
  gamemode,
- wildos-ui (>= 0.1.28),
+ wildos-ui (>= 0.1.41),
+# Shift pressed five times is counted by its KWin plugin, which follows
+# the Accessibility switch for it.
+ wildos-shell (>= 0.1.45),
  kio6,
  packagekit,
  pkexec,
@@ -99,6 +109,12 @@ Depends:
  libpwquality1,
  cracklib-runtime,
 Recommends:
+# Steam's controller rules, linked into udev only while Steam and 32-bit
+# apps are on (settings-32bit). Recommended, not depended on: Valve's own
+# Steam package (steam-launcher) replaces it with the same rules, and
+# Settings is protected, so as a dependency apt and the Store refused to
+# let that swap happen.
+ steam-devices,
  systemsettings,
  bolt,
  flatpak,
@@ -133,9 +149,9 @@ Description: Wild OS Settings
  own settings.
  .
  Its accessibility page keeps every choice where KDE and KWin read it, and
- wildos-access gives high contrast, the on-screen keyboard and sticky keys
- their keyboard shortcuts in the session and on the lock and sign-in
- screens. Mono audio is a PipeWire filter run as a user service.
+ wildos-access gives high contrast and the on-screen keyboard their
+ keyboard shortcuts in the session, and sticky keys theirs on the lock and
+ sign-in screens. Mono audio is a PipeWire filter run as a user service.
  .
  It also points the desktop's right-click "Personalise" entry at Settings
  and installs the small helper that sets automatic security updates.

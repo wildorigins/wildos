@@ -6,6 +6,8 @@ Description: Slides: the window and the presenter view of the Wild OS presentati
  "Default" for nearly every slide; in English the short Wild OS names), the
  language and the zoom.
  .
+ The slide pane shows each slide's number, not its name, as on the board.
+ .
  At first start the sidebar is closed to its tab strip in Impress too, and
  the notes under the slide are a short strip instead of most of the window.
  .
@@ -27,7 +29,7 @@ Forwarded: not-needed
 
 --- a/sd/inc/bitmaps.hlst
 +++ b/sd/inc/bitmaps.hlst
-@@ -104,6 +104,13 @@
+@@ -104,6 +104,13 @@ inline constexpr OUString BMP_PRESENTERSCREEN_BORDER_ACTIVE_LEFT = u"sd/res/pres
  inline constexpr OUString BMP_PRESENTERSCREEN_BUTTON_HELP_NORMAL = u"sd/res/presenterscreen-ButtonHelpNormal.png"_ustr;
  inline constexpr OUString BMP_PRESENTERSCREEN_BUTTON_EXIT_PRESENTER_NORMAL = u"sd/res/presenterscreen-ButtonExitPresenterNormal.png"_ustr;
  inline constexpr OUString BMP_PRESENTERSCREEN_SEPARATOR = u"sd/res/presenterscreen-Separator.png"_ustr;
@@ -38,24 +40,12 @@ Forwarded: not-needed
 +inline constexpr OUString BMP_PRESENTERSCREEN_WILDOS_PEN = u"sd/res/presenterscreen-WildOSPen.png"_ustr;
 +inline constexpr OUString BMP_PRESENTERSCREEN_WILDOS_BLACK = u"sd/res/presenterscreen-WildOSBlack.png"_ustr;
 +inline constexpr OUString BMP_PRESENTERSCREEN_WILDOS_END = u"sd/res/presenterscreen-WildOSEnd.png"_ustr;
- inline constexpr OUString BMP_PRESENTERSCREEN_BORDER_ACTIVE_BOTTOM_CALLOUT = u"sd/res/presenterscreen-BorderActiveBottomCallout.png"_ustr;
  inline constexpr OUString BMP_PRESENTERSCREEN_BORDER_TOOLBAR_LEFT = u"sd/res/presenterscreen-BorderToolbarLeft.png"_ustr;
  inline constexpr OUString BMP_PRESENTERSCREEN_BUTTON_SLIDE_SORTER_NORMAL = u"sd/res/presenterscreen-ButtonSlideSorterNormal.png"_ustr;
+ inline constexpr OUString BMP_PRESENTERSCREEN_SCROLLBAR_PAGER_MIDDLE_NORMAL = u"sd/res/presenterscreen-ScrollbarPagerMiddleNormal.png"_ustr;
 --- a/sd/source/console/PresenterController.cxx
 +++ b/sd/source/console/PresenterController.cxx
-@@ -346,7 +346,11 @@
-     {
-         OSL_ASSERT(rxPane != nullptr);
- 
-+        // Wild OS: the Slides presenter view's panes keep their short labels
-+        // (ON SCREEN NOW) when an assistive tool is running too; the top bar
-+        // has the slide count the longer title carried.
-         OUString sTemplate (IsAccessibilityActive()
-+                && !(GetWindowManager().is() && GetWindowManager()->IsWildOSLayout())
-             ? rxPane->msAccessibleTitleTemplate
-             : rxPane->msTitleTemplate);
-         if (sTemplate.isEmpty())
-@@ -656,17 +660,20 @@
+@@ -603,17 +603,20 @@ void PresenterController::RequestViews (
      const bool bIsNotesViewActive,
      const bool bIsHelpViewActive)
  {
@@ -80,7 +70,7 @@ Forwarded: not-needed
              || sViewURL == PresenterViewFactory::msNextSlidePreviewViewURL)
 --- a/sd/source/console/PresenterController.hxx
 +++ b/sd/source/console/PresenterController.hxx
-@@ -106,6 +106,8 @@
+@@ -103,6 +103,8 @@ public:
      const css::uno::Reference<css::presentation::XSlideShowController>&
          GetSlideShowController() const;
      const rtl::Reference<PresenterPaneContainer>& GetPaneContainer() const;
@@ -88,7 +78,7 @@ Forwarded: not-needed
 +    const rtl::Reference<::sd::DrawController>& GetDrawController() const { return mxController; }
      const ::rtl::Reference<PresenterPaneBorderPainter>& GetPaneBorderPainter() const;
      const std::shared_ptr<PresenterCanvasHelper>& GetCanvasHelper() const;
-     const css::uno::Reference<css::drawing::XPresenterHelper>& GetPresenterHelper() const;
+     const std::shared_ptr<PresenterPaintManager>& GetPaintManager() const;
 --- a/sd/source/console/PresenterNotesView.cxx
 +++ b/sd/source/console/PresenterNotesView.cxx
 @@ -25,6 +25,7 @@
@@ -97,9 +87,9 @@ Forwarded: not-needed
  #include "PresenterTextView.hxx"
 +#include "PresenterWindowManager.hxx"
  #include <DrawController.hxx>
+ #include <framework/ConfigurationController.hxx>
  #include <com/sun/star/accessibility/AccessibleTextType.hpp>
- #include <com/sun/star/awt/Key.hpp>
-@@ -382,8 +383,20 @@
+@@ -372,8 +373,20 @@ void PresenterNotesView::Layout()
          return;
      awt::Rectangle aWindowBox (mxParentWindow->getPosSize());
      geometry::RealRectangle2D aNewTextBoundingBox (0,0,aWindowBox.Width, aWindowBox.Height);
@@ -123,7 +113,7 @@ Forwarded: not-needed
              const sal_Int32 nToolBarHeight = sal_Int32(aToolBarSize.Height + 0.5);
 --- a/sd/source/console/PresenterProtocolHandler.cxx
 +++ b/sd/source/console/PresenterProtocolHandler.cxx
-@@ -81,6 +81,33 @@
+@@ -81,6 +81,33 @@ namespace {
          rtl::Reference<PresenterController> mpPresenterController;
      };
  
@@ -157,7 +147,7 @@ Forwarded: not-needed
      class SwitchMonitorCommand : public Command
      {
      public:
-@@ -386,6 +413,12 @@
+@@ -386,6 +413,12 @@ Command* PresenterProtocolHandler::Dispatch::CreateCommand (
          return new GotoNextSlideCommand(rpPresenterController);
      if (rsURLPath == u"PrevSlide")
          return new GotoPreviousSlideCommand(rpPresenterController);
@@ -170,7 +160,7 @@ Forwarded: not-needed
      if (rsURLPath == u"SwitchMonitor")
          return new SwitchMonitorCommand(rpPresenterController);
      if (rsURLPath == u"PauseResumeTimer")
-@@ -812,6 +845,70 @@
+@@ -812,6 +845,70 @@ Any NotesFontSizeCommand::GetState() const
  
  //===== ExitPresenterCommand ==================================================
  
@@ -252,7 +242,7 @@ Forwarded: not-needed
  #include <com/sun/star/awt/XWindowPeer.hpp>
  #include <com/sun/star/rendering/CompositeOperation.hpp>
  
-@@ -216,6 +218,14 @@
+@@ -225,6 +227,14 @@ void PresenterSlidePreview::Paint (const awt::Rectangle& rBoundingBox)
          bCustomAnimation = PresenterController::HasCustomAnimation(mxCurrentSlide);
          bTransition = PresenterController::HasTransition(mxCurrentSlide);
      }
@@ -269,7 +259,7 @@ Forwarded: not-needed
      {
 --- a/sd/source/console/PresenterSlideSorter.cxx
 +++ b/sd/source/console/PresenterSlideSorter.cxx
-@@ -77,6 +77,10 @@
+@@ -77,6 +77,10 @@ public:
      explicit Layout (::rtl::Reference<PresenterScrollBar> xVerticalScrollBar);
  
      void Update (const geometry::RealRectangle2D& rBoundingBox, const double nSlideAspectRatio);
@@ -280,7 +270,7 @@ Forwarded: not-needed
      void SetupVisibleArea();
      void UpdateScrollBars();
      bool IsScrollBarNeeded (const sal_Int32 nSlideCount);
-@@ -588,6 +592,18 @@
+@@ -595,6 +599,18 @@ void SAL_CALL PresenterSlideSorter::setCurrentPage (const Reference<drawing::XDr
  
      mnCurrentSlideIndex = nNewCurrentSlideIndex;
  
@@ -299,7 +289,7 @@ Forwarded: not-needed
      // Request a repaint of the previous current slide to hide its
      // current slide indicator.
      mpPresenterController->GetPaintManager()->Invalidate(
-@@ -642,6 +658,29 @@
+@@ -654,6 +670,29 @@ void PresenterSlideSorter::UpdateLayout()
      }
      while(false);
  
@@ -329,7 +319,7 @@ Forwarded: not-needed
      // Place vertical separator.
      mnSeparatorY = aWindowBox.Height - mpCloseButton->GetSize().Height - gnVerticalButtonPadding;
  
-@@ -836,6 +875,14 @@
+@@ -848,6 +887,14 @@ void PresenterSlideSorter::PaintPreview (
      Reference<drawing::XDrawPage> xPage( xIndexAccess->getByIndex(nSlideIndex), UNO_QUERY);
      bool bTransition = PresenterController::HasTransition(xPage);
      bool bCustomAnimation = PresenterController::HasCustomAnimation(xPage);
@@ -344,7 +334,7 @@ Forwarded: not-needed
  
      // Create clip rectangle as intersection of the current update area and
      // the bounding box of all previews.
-@@ -1162,6 +1209,48 @@
+@@ -1178,6 +1225,48 @@ void PresenterSlideSorter::Layout::Update (
          / 2);
  }
  
@@ -407,26 +397,26 @@ Forwarded: not-needed
  #include <rtl/ustrbuf.hxx>
  
  using namespace ::com::sun::star;
-@@ -213,8 +218,16 @@
-         virtual awt::Size CreateBoundingSize (
-             const Reference<rendering::XCanvas>& rxCanvas) override;
+@@ -195,8 +200,16 @@ protected:
+     virtual awt::Size CreateBoundingSize (
+         const Reference<rendering::XCanvas>& rxCanvas) override;
  
-+    public:
-+        // Wild OS: the Slides presenter view draws its buttons as pills,
-+        // the icon beside the label on a rounded fill. A button whose
-+        // Name starts with Pill is drawn so; PillEnd is End show's red.
-+        void SetPill (const bool bIsDanger) { mbIsPill = true; mbIsDanger = bIsDanger; }
++public:
++    // Wild OS: the Slides presenter view draws its buttons as pills,
++    // the icon beside the label on a rounded fill. A button whose
++    // Name starts with Pill is drawn so; PillEnd is End show's red.
++    void SetPill (const bool bIsDanger) { mbIsPill = true; mbIsDanger = bIsDanger; }
 +
-     private:
-         bool mbIsListenerRegistered;
-+        bool mbIsPill = false;
-+        bool mbIsDanger = false;
+ private:
+     bool mbIsListenerRegistered;
++    bool mbIsPill = false;
++    bool mbIsDanger = false;
  
-         Button (const ::rtl::Reference<PresenterToolBar>& rpToolBar);
-         void Initialize();
-@@ -243,12 +256,43 @@
-             const Reference<rendering::XCanvas>& rxCanvas) override;
-     };
+     Button (const ::rtl::Reference<PresenterToolBar>& rpToolBar);
+     void Initialize();
+@@ -225,12 +238,43 @@ protected:
+         const Reference<rendering::XCanvas>& rxCanvas) override;
+ };
  
 +    // Wild OS: the presentation's file name, and "Slide 2 of 6" from the
 +    // entry's Text with LibreOffice's own placeholders in it.
@@ -459,29 +449,29 @@ Forwarded: not-needed
 +
  // Some specialized controls.
  
-     class TimeFormatter
-     {
-     public:
--        static OUString FormatTime (const oslDateTime& rTime);
-+        // Wild OS: nKind 1 is a clock for the Slides presenter view (10:24)
-+        // and 2 its timer (04:12, or 1:04:12 past the hour).
-+        static OUString FormatTime (const oslDateTime& rTime, const sal_Int32 nKind = 0);
-     };
+ class TimeFormatter
+ {
+ public:
+-    static OUString FormatTime (const oslDateTime& rTime);
++    // Wild OS: nKind 1 is a clock for the Slides presenter view (10:24)
++    // and 2 its timer (04:12, or 1:04:12 past the hour).
++    static OUString FormatTime (const oslDateTime& rTime, const sal_Int32 nKind = 0);
+ };
  
-     class TimeLabel : public Label
-@@ -258,6 +302,9 @@
-         virtual void TimeHasChanged (const oslDateTime& rCurrentTime) = 0;
-     protected:
-         explicit TimeLabel(const ::rtl::Reference<PresenterToolBar>& rpToolBar);
-+        // Wild OS: the given kind in the Slides presenter view, and
-+        // LibreOffice's own format otherwise.
-+        sal_Int32 TimeKind (const sal_Int32 nKind) const;
-         using Element::disposing;
-         virtual void SAL_CALL disposing() override;
-     private:
-@@ -640,10 +687,23 @@
-     pDisabledMode->ReadElementMode(rxProperties, u"Disabled"_ustr, pNormalMode, rContext);
-     pMouseOverSelectedMode->ReadElementMode(rxProperties, u"MouseOverSelected"_ustr, pSelectedMode, rContext);
+ class TimeLabel : public Label
+@@ -240,6 +284,9 @@ public:
+     virtual void TimeHasChanged (const oslDateTime& rCurrentTime) = 0;
+ protected:
+     explicit TimeLabel(const ::rtl::Reference<PresenterToolBar>& rpToolBar);
++    // Wild OS: the given kind in the Slides presenter view, and
++    // LibreOffice's own format otherwise.
++    sal_Int32 TimeKind (const sal_Int32 nKind) const;
+     using PresenterToolBar::Element::disposing;
+     virtual void SAL_CALL disposing() override;
+ private:
+@@ -612,10 +659,23 @@ void PresenterToolBar::ProcessEntry (
+     pDisabledMode->ReadElementMode(rxProperties, u"Disabled"_ustr, *pNormalMode, mxCanvas);
+     pMouseOverSelectedMode->ReadElementMode(rxProperties, u"MouseOverSelected"_ustr, *pSelectedMode, mxCanvas);
  
 +    // Wild OS: an entry's Name picks the pill look for a button and the two
 +    // labels that follow the presentation.
@@ -503,7 +493,7 @@ Forwarded: not-needed
      else if ( sType == "CurrentTimeLabel" )
          pElement = CurrentTimeLabel::Create(this);
      else if ( sType == "PresentationTimeLabel" )
-@@ -735,6 +795,7 @@
+@@ -704,6 +764,7 @@ void PresenterToolBar::Layout()
      switch (meAnchor)
      {
          case Left : nX = 0; break;
@@ -511,7 +501,7 @@ Forwarded: not-needed
          case Center: nX = (aWindowBox.Width - aTotalSize.Width - nTotalHorizontalGap) / 2; break;
      }
  
-@@ -956,7 +1017,11 @@
+@@ -873,7 +934,11 @@ void PresenterToolBar::UpdateSlideNumber()
              for (auto& rxElement : *rxPart)
              {
                  if (rxElement)
@@ -523,18 +513,18 @@ Forwarded: not-needed
              }
          }
      }
-@@ -1008,7 +1073,9 @@
+@@ -925,7 +990,9 @@ PresenterToolBarView::PresenterToolBarView (
      const Reference<XComponentContext>& rxContext,
-     const Reference<XResourceId>& rxViewId,
+     const rtl::Reference<sd::framework::ResourceId>& rxViewId,
      const rtl::Reference<::sd::DrawController>& rxController,
 -    const ::rtl::Reference<PresenterController>& rpPresenterController)
 +    const ::rtl::Reference<PresenterController>& rpPresenterController,
 +    const OUString& rsConfigurationPath,
 +    const PresenterToolBar::Anchor eAnchor)
-     : PresenterToolBarViewInterfaceBase(m_aMutex),
-       mxViewId(rxViewId),
+     : mxViewId(rxViewId),
        mpPresenterController(rpPresenterController)
-@@ -1026,8 +1093,8 @@
+ {
+@@ -942,8 +1009,8 @@ PresenterToolBarView::PresenterToolBarView (
              mxWindow,
              mxCanvas,
              rpPresenterController,
@@ -545,8 +535,8 @@ Forwarded: not-needed
  
          if (mxWindow.is())
          {
-@@ -1417,6 +1484,47 @@
-     Element::disposing();
+@@ -1324,6 +1391,47 @@ void Button::disposing()
+     PresenterToolBar::Element::disposing();
  }
  
 +// Wild OS: a filled box with rounded corners, for the pill buttons.
@@ -593,7 +583,7 @@ Forwarded: not-needed
  void Button::Paint (
      const Reference<rendering::XCanvas>& rxCanvas,
      const rendering::ViewState& rViewState)
-@@ -1426,6 +1534,44 @@
+@@ -1333,6 +1441,44 @@ void Button::Paint (
      if (!mpMode)
          return;
  
@@ -638,7 +628,7 @@ Forwarded: not-needed
      if (!mpMode->mpIcon)
          return;
  
-@@ -1465,6 +1611,14 @@
+@@ -1372,6 +1518,14 @@ awt::Size Button::CreateBoundingSize (
      Reference<rendering::XBitmap> xBitmap;
      if (mpMode->mpIcon)
          xBitmap = mpMode->mpIcon->GetNormalBitmap();
@@ -653,8 +643,8 @@ Forwarded: not-needed
      if (xBitmap.is())
      {
          const sal_Int32 nGap (5);
-@@ -1596,6 +1750,52 @@
-     return Element::SetState(false, false);
+@@ -1503,6 +1657,52 @@ bool Label::SetState (const bool, const bool)
+     return PresenterToolBar::Element::SetState(false, false);
  }
  
 +void DocumentTitleLabel::SetModes (
@@ -706,7 +696,7 @@ Forwarded: not-needed
  } // end of anonymous namespace
  
  //===== Text ==================================================================
-@@ -1692,8 +1892,20 @@
+@@ -1599,8 +1799,20 @@ geometry::RealRectangle2D Text::GetBoundingBox (const Reference<rendering::XCanv
  
  //===== TimeFormatter =========================================================
  
@@ -715,7 +705,7 @@ Forwarded: not-needed
  {
 +    if (nKind != 0)
 +    {
-+        auto aTwoDigits = [] (const sal_Int32 nValue)
++        auto aTwoDigits = [] (const sal_Int32 nValue) -> OUString
 +        { return (nValue < 10 ? u"0"_ustr : OUString()) + OUString::number(nValue); };
 +        const sal_Int32 nH (rTime.Hours), nM (rTime.Minutes), nS (rTime.Seconds);
 +        if (nKind == 1)
@@ -728,7 +718,7 @@ Forwarded: not-needed
      OUStringBuffer sText;
  
      const sal_Int32 nHours (sal::static_int_cast<sal_Int32>(rTime.Hours));
-@@ -1730,6 +1942,13 @@
+@@ -1637,6 +1849,13 @@ void SAL_CALL TimeLabel::disposing()
      mpListener.reset();
  }
  
@@ -742,7 +732,7 @@ Forwarded: not-needed
  void TimeLabel::ConnectToTimer()
  {
      mpListener = std::make_shared<Listener>(this);
-@@ -1758,7 +1977,7 @@
+@@ -1665,7 +1884,7 @@ CurrentTimeLabel::CurrentTimeLabel (
  
  void CurrentTimeLabel::TimeHasChanged (const oslDateTime& rCurrentTime)
  {
@@ -751,7 +741,7 @@ Forwarded: not-needed
      Invalidate(false);
  }
  
-@@ -1770,7 +1989,7 @@
+@@ -1677,7 +1896,7 @@ void CurrentTimeLabel::SetModes (
      const SharedElementMode& rpMouseOverSelectedMode)
  {
      TimeLabel::SetModes(rpNormalMode, rpMouseOverMode, rpSelectedMode, rpDisabledMode, rpMouseOverSelectedMode);
@@ -760,7 +750,7 @@ Forwarded: not-needed
  }
  
  //===== PresentationTimeLabel =================================================
-@@ -1893,7 +2112,7 @@
+@@ -1800,7 +2019,7 @@ void PresentationTimeLabel::TimeHasChanged (const oslDateTime& rCurrentTime)
      oslDateTime aElapsedDateTime;
      if (osl_getDateTimeFromTimeValue(&aElapsedTimeValue, &aElapsedDateTime) && !isPaused())
      {
@@ -769,7 +759,7 @@ Forwarded: not-needed
          Invalidate(false);
      }
  }
-@@ -1910,7 +2129,7 @@
+@@ -1817,7 +2036,7 @@ void PresentationTimeLabel::SetModes (
      oslDateTime aStartDateTime;
      if (osl_getDateTimeFromTimeValue(&maStartTimeValue, &aStartDateTime))
      {
@@ -780,7 +770,7 @@ Forwarded: not-needed
  
 --- a/sd/source/console/PresenterToolBar.hxx
 +++ b/sd/source/console/PresenterToolBar.hxx
-@@ -66,7 +66,7 @@
+@@ -65,7 +65,7 @@ class PresenterToolBar
  public:
      typedef ::std::function<void ()> Action;
  
@@ -789,9 +779,9 @@ Forwarded: not-needed
  
      PresenterToolBar (
          const css::uno::Reference<css::uno::XComponentContext>& rxContext,
-@@ -201,7 +201,9 @@
+@@ -194,7 +194,9 @@ public:
          const css::uno::Reference<css::uno::XComponentContext>& rxContext,
-         const css::uno::Reference<css::drawing::framework::XResourceId>& rxViewId,
+         const rtl::Reference<sd::framework::ResourceId>& rxViewId,
          const ::rtl::Reference<::sd::DrawController>& rxController,
 -        const ::rtl::Reference<PresenterController>& rpPresenterController);
 +        const ::rtl::Reference<PresenterController>& rpPresenterController,
@@ -802,7 +792,7 @@ Forwarded: not-needed
      PresenterToolBarView& operator=(const PresenterToolBarView&) = delete;
 --- a/sd/source/console/PresenterViewFactory.cxx
 +++ b/sd/source/console/PresenterViewFactory.cxx
-@@ -128,6 +128,9 @@
+@@ -128,6 +128,9 @@ void PresenterViewFactory::Register (const rtl::Reference<::sd::DrawController>&
          mxConfigurationController->addResourceFactory(msNextSlidePreviewViewURL, this);
          mxConfigurationController->addResourceFactory(msNotesViewURL, this);
          mxConfigurationController->addResourceFactory(msToolBarViewURL, this);
@@ -812,7 +802,7 @@ Forwarded: not-needed
          mxConfigurationController->addResourceFactory(msSlideSorterURL, this);
          mxConfigurationController->addResourceFactory(msHelpViewURL, this);
      }
-@@ -309,7 +312,23 @@
+@@ -311,7 +314,23 @@ rtl::Reference<sd::framework::AbstractResource> PresenterViewFactory::CreateView
          }
          else if (sResourceURL == msToolBarViewURL)
          {
@@ -837,12 +827,12 @@ Forwarded: not-needed
          }
          else if (sResourceURL == msSlideSorterURL)
          {
-@@ -392,13 +411,17 @@
+@@ -390,13 +409,17 @@ rtl::Reference<sd::framework::AbstractView> PresenterViewFactory::CreateSlidePre
  }
  
- Reference<XView> PresenterViewFactory::CreateToolBarView(
--    const Reference<XResourceId>& rxViewId) const
-+    const Reference<XResourceId>& rxViewId,
+ rtl::Reference<sd::framework::AbstractView> PresenterViewFactory::CreateToolBarView(
+-    const rtl::Reference<sd::framework::ResourceId>& rxViewId) const
++    const rtl::Reference<sd::framework::ResourceId>& rxViewId,
 +    const OUString& rsConfigurationPath,
 +    const sal_Int32 nAnchor) const
  {
@@ -856,10 +846,10 @@ Forwarded: not-needed
 +        static_cast<PresenterToolBar::Anchor>(nAnchor));
  }
  
- Reference<XView> PresenterViewFactory::CreateNotesView(
+ rtl::Reference<sd::framework::AbstractView> PresenterViewFactory::CreateNotesView(
 --- a/sd/source/console/PresenterViewFactory.hxx
 +++ b/sd/source/console/PresenterViewFactory.hxx
-@@ -84,6 +84,12 @@
+@@ -74,6 +74,12 @@ public:
          = u"private:resource/view/Presenter/NextSlidePreview"_ustr;
      static constexpr OUString msNotesViewURL = u"private:resource/view/Presenter/Notes"_ustr;
      static constexpr OUString msToolBarViewURL = u"private:resource/view/Presenter/ToolBar"_ustr;
@@ -872,20 +862,20 @@ Forwarded: not-needed
      static constexpr OUString msSlideSorterURL
          = u"private:resource/view/Presenter/SlideSorter"_ustr;
      static constexpr OUString msHelpViewURL = u"private:resource/view/Presenter/Help"_ustr;
-@@ -138,7 +144,9 @@
-         const css::uno::Reference<css::drawing::framework::XPane>& rxPane) const;
+@@ -127,7 +133,9 @@ private:
+         const rtl::Reference<sd::framework::AbstractPane>& rxPane) const;
  
-     css::uno::Reference<css::drawing::framework::XView> CreateToolBarView(
--        const css::uno::Reference<css::drawing::framework::XResourceId>& rxViewId) const;
-+        const css::uno::Reference<css::drawing::framework::XResourceId>& rxViewId,
+     rtl::Reference<sd::framework::AbstractView> CreateToolBarView(
+-        const rtl::Reference<sd::framework::ResourceId>& rxViewId) const;
++        const rtl::Reference<sd::framework::ResourceId>& rxViewId,
 +        const OUString& rsConfigurationPath,
 +        const sal_Int32 nAnchor) const;
  
-     css::uno::Reference<css::drawing::framework::XView> CreateNotesView(
-         const css::uno::Reference<css::drawing::framework::XResourceId>& rxViewId) const;
+     rtl::Reference<sd::framework::AbstractView> CreateNotesView(
+         const rtl::Reference<sd::framework::ResourceId>& rxViewId) const;
 --- a/sd/source/console/PresenterWindowManager.cxx
 +++ b/sd/source/console/PresenterWindowManager.cxx
-@@ -543,7 +543,9 @@
+@@ -527,7 +527,9 @@ void PresenterWindowManager::Layout()
  
      try
      {
@@ -896,7 +886,7 @@ Forwarded: not-needed
              LayoutSlideSorterMode();
          else if (mbIsHelpViewActive)
              LayoutHelpMode();
-@@ -626,6 +628,98 @@
+@@ -610,6 +612,98 @@ void PresenterWindowManager::LayoutStandardMode()
      LayoutToolBar();
  }
  
@@ -995,7 +985,7 @@ Forwarded: not-needed
  void PresenterWindowManager::LayoutNotesMode()
  {
      awt::Rectangle aBox = mxParentWindow->getPosSize();
-@@ -952,6 +1046,25 @@
+@@ -936,6 +1030,25 @@ void PresenterWindowManager::PaintBackground (const awt::Rectangle& rUpdateBox)
              aViewState,
              aRenderState);
      }
@@ -1023,7 +1013,7 @@ Forwarded: not-needed
  void PresenterWindowManager::ProvideBackgroundBitmap()
 --- a/sd/source/console/PresenterWindowManager.hxx
 +++ b/sd/source/console/PresenterWindowManager.hxx
-@@ -81,6 +81,16 @@
+@@ -79,6 +79,16 @@ public:
      void Update();
      void Layout();
  
@@ -1040,7 +1030,7 @@ Forwarded: not-needed
      void SetSlideSorterState (bool bIsActive);
      void SetHelpViewState (bool bIsActive);
      void SetPauseState (bool bIsPaused);
-@@ -182,6 +192,7 @@
+@@ -179,6 +189,7 @@ private:
      void LayoutNotesMode();
      void LayoutSlideSorterMode();
      void LayoutHelpMode();
@@ -1050,7 +1040,7 @@ Forwarded: not-needed
      */
 --- a/sd/source/ui/dlg/PaneChildWindows.cxx
 +++ b/sd/source/ui/dlg/PaneChildWindows.cxx
-@@ -53,6 +53,15 @@
+@@ -54,6 +54,15 @@ PaneChildWindow::PaneChildWindow (
      SetAlignment(eAlignment);
      SfxDockingWindow* pDockingWindow = static_cast<SfxDockingWindow*>(GetWindow());
      pDockingWindow->EnableInput();
@@ -1068,19 +1058,54 @@ Forwarded: not-needed
  
 --- a/sd/source/ui/presenter/PresenterHelper.cxx
 +++ b/sd/source/ui/presenter/PresenterHelper.cxx
-@@ -291,6 +291,12 @@
+@@ -202,6 +202,12 @@ Reference<rendering::XBitmap> PresenterHelper::loadBitmap (
            BMP_PRESENTERSCREEN_BUTTON_EXIT_PRESENTER_MOUSE_OVER },
-         { "bitmaps/ButtonExitPresenterNormal.png",
+         { u"bitmaps/ButtonExitPresenterNormal.png"_ustr,
            BMP_PRESENTERSCREEN_BUTTON_EXIT_PRESENTER_NORMAL },
-+        { "bitmaps/WildOSBack.png", BMP_PRESENTERSCREEN_WILDOS_BACK },
-+        { "bitmaps/WildOSNext.png", BMP_PRESENTERSCREEN_WILDOS_NEXT },
-+        { "bitmaps/WildOSPointer.png", BMP_PRESENTERSCREEN_WILDOS_POINTER },
-+        { "bitmaps/WildOSPen.png", BMP_PRESENTERSCREEN_WILDOS_PEN },
-+        { "bitmaps/WildOSBlack.png", BMP_PRESENTERSCREEN_WILDOS_BLACK },
-+        { "bitmaps/WildOSEnd.png", BMP_PRESENTERSCREEN_WILDOS_END },
-         { "bitmaps/ButtonMinusDisabled.png",
++        { u"bitmaps/WildOSBack.png"_ustr, BMP_PRESENTERSCREEN_WILDOS_BACK },
++        { u"bitmaps/WildOSNext.png"_ustr, BMP_PRESENTERSCREEN_WILDOS_NEXT },
++        { u"bitmaps/WildOSPointer.png"_ustr, BMP_PRESENTERSCREEN_WILDOS_POINTER },
++        { u"bitmaps/WildOSPen.png"_ustr, BMP_PRESENTERSCREEN_WILDOS_PEN },
++        { u"bitmaps/WildOSBlack.png"_ustr, BMP_PRESENTERSCREEN_WILDOS_BLACK },
++        { u"bitmaps/WildOSEnd.png"_ustr, BMP_PRESENTERSCREEN_WILDOS_END },
+         { u"bitmaps/ButtonMinusDisabled.png"_ustr,
            BMP_PRESENTERSCREEN_BUTTON_MINUS_DISABLED },
-         { "bitmaps/ButtonMinusMouseOver.png",
+         { u"bitmaps/ButtonMinusMouseOver.png"_ustr,
+--- a/sd/source/ui/slidesorter/view/SlsPageObjectLayouter.cxx
++++ b/sd/source/ui/slidesorter/view/SlsPageObjectLayouter.cxx
+@@ -179,18 +179,8 @@ PageObjectLayouter::~PageObjectLayouter()
+     if (rpPageDescriptor)
+         aLocation = rpPageDescriptor->GetLocation( bIgnoreLocation );
+ 
+-    // Shift the preview of the page down when there is a custom name
+-    if (ePart == Part::Preview && rpPageDescriptor && rpPageDescriptor->GetPage()
+-        && !rpPageDescriptor->GetPage()->GetRealName().isEmpty())
+-    {
+-        // Adapt coordinates to the requested coordinate system
+-        Point aAdjustedLocation(aLocation);
+-        if (eCoordinateSystem == WindowCoordinateSystem)
+-            aAdjustedLocation += mpWindow->GetMapMode().GetOrigin();
+-        return ::tools::Rectangle(maPreviewWithNameBoundingBox.TopLeft() + aAdjustedLocation,
+-                                  maPreviewWithNameBoundingBox.BottomRight() + aAdjustedLocation);
+-    }
+-
++    // Wild OS: the preview stays where it is for a slide with a name,
++    // which the slide pane does not show.
+     return GetBoundingBox(aLocation, ePart, eCoordinateSystem);
+ }
+ 
+--- a/sd/source/ui/slidesorter/view/SlsPageObjectPainter.cxx
++++ b/sd/source/ui/slidesorter/view/SlsPageObjectPainter.cxx
+@@ -77,7 +77,8 @@ void PageObjectPainter::PaintPageObject (
+     PaintBackground(pPageObjectLayouter, rDevice, rpDescriptor);
+     PaintPreview(pPageObjectLayouter, rDevice, rpDescriptor);
+     PaintPageNumber(pPageObjectLayouter, rDevice, rpDescriptor);
+-    PaintPageName(pPageObjectLayouter, rDevice, rpDescriptor);
++    // Wild OS: a slide in the slide pane shows its number only, as on the
++    // Slides board; its name stays in the Navigator.
+     PaintTransitionEffect(pPageObjectLayouter, rDevice, rpDescriptor);
+     if (rpDescriptor->GetPage()->hasAnimationNode())
+         PaintCustomAnimationEffect(pPageObjectLayouter, rDevice, rpDescriptor);
 --- a/sd/source/ui/view/drviewsa.cxx
 +++ b/sd/source/ui/view/drviewsa.cxx
 @@ -70,6 +70,9 @@
@@ -1093,7 +1118,7 @@ Forwarded: not-needed
  
  #include <memory>
  
-@@ -754,6 +757,44 @@
+@@ -754,6 +757,44 @@ void DrawViewShell::GetStatusBarState(SfxItemSet& rSet)
          sal_Int32 nPos = aString.indexOf(SD_LT_SEPARATOR);
          if (nPos != -1)
              aString = aString.copy(0, nPos);
@@ -1144,11 +1169,11 @@ Forwarded: not-needed
   *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
  -->
  <statusbar:statusbar xmlns:statusbar="http://openoffice.org/2001/statusbar" xmlns:xlink="http://www.w3.org/1999/xlink">
+- <statusbar:statusbaritem xlink:href=".uno:ModifiedStatus" statusbar:align="center" statusbar:ownerdraw="true" statusbar:width="9"/>
 - <statusbar:statusbaritem xlink:href=".uno:PageStatus" statusbar:align="left" statusbar:width="124"/>
 - <statusbar:statusbaritem xlink:href=".uno:Context" statusbar:align="left" statusbar:autosize="true" statusbar:mandatory="false" statusbar:width="184"/>
 - <statusbar:statusbaritem xlink:href=".uno:LayoutStatus" statusbar:align="left" statusbar:autosize="true" statusbar:mandatory="false" statusbar:width="54"/>
 - <statusbar:statusbaritem xlink:href=".uno:Size" statusbar:align="center" statusbar:ownerdraw="true" statusbar:width="200"/>
-- <statusbar:statusbaritem xlink:href=".uno:ModifiedStatus" statusbar:align="center" statusbar:ownerdraw="true" statusbar:width="9"/>
 - <statusbar:statusbaritem xlink:href=".uno:Signature" statusbar:align="center" statusbar:ownerdraw="true" statusbar:width="16"/>
 - <statusbar:statusbaritem xlink:href=".uno:LanguageStatus" statusbar:align="center" statusbar:autosize="true" statusbar:width="100"/>
 - <statusbar:statusbaritem xlink:href=".uno:ZoomPage" statusbar:align="center" statusbar:ownerdraw="true" statusbar:width="9"/>
@@ -1162,7 +1187,7 @@ Forwarded: not-needed
  </statusbar:statusbar>
 --- a/sfx2/source/sidebar/SidebarChildWindow.cxx
 +++ b/sfx2/source/sidebar/SidebarChildWindow.cxx
-@@ -42,8 +42,10 @@
+@@ -44,8 +44,10 @@ SidebarChildWindow::SidebarChildWindow(vcl::Window* pParentWindow, sal_uInt16 nI
      pDockWin->SetHelpId(HID_SIDEBAR_WINDOW);
      pDockWin->SetOutputSizePixel(Size(GetDefaultWidth(pDockWin), 450));
  

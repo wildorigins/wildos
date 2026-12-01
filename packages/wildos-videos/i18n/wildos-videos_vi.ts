@@ -20,8 +20,8 @@
             <translation>Ẩn danh sách</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Tiếp tục từ chỗ bạn dừng, chỉ trên PC này</translation>
+            <source>Picks up where you left off</source>
+            <translation>Tiếp tục từ chỗ bạn dừng</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Đang chuẩn bị</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Video của bạn, trên PC này</translation>
+            <source>Plays almost any video file</source>
+            <translation>Phát gần như mọi tệp video</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Không phát trực tuyến</translation>
+            <source>Picks up where you left off</source>
+            <translation>Tiếp tục từ chỗ bạn dừng</translation>
         </message>
     </context>
 </TS>

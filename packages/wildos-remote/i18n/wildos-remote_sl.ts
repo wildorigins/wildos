@@ -911,8 +911,8 @@
             <translation>Nedavno</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Zasloni so s konca vaše zadnje seje in so shranjeni samo v tem računalniku</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Zasloni so s konca vaše zadnje seje</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Znova vzpostavi povezavo</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tabulator za sprejem, nadaljujte s tipkanjem za zavrnitev. Zgodovina ostane v tem računalniku</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tabulator za sprejem, nadaljujte s tipkanjem za zavrnitev</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Znani gostitelji</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Brez sinhronizacije v oblaku</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Gostitelji in ključi so samo v tem računalniku. Gesla gredo v vaš obesek ključev, in sicer samo, če to potrdite.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Nastavitve</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Nov delček</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Ukazi, ki jih pogosto zaženete, so pripravljeni v stranski plošči terminala in ponujeni med tipkanjem. Ostanejo v tem računalniku.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Ukazi, ki jih pogosto zaženete, so pripravljeni v stranski plošči terminala in ponujeni med tipkanjem.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminal in oddaljeno namizje v enem</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Brez sinhronizacije v oblaku</translation>
         </message>
     </context>
     <context>

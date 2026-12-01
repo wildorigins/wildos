@@ -1,0 +1,76 @@
+import QtQuick
+import org.kde.plasma.plasma5support as P5Support
+import org.kde.plasma.private.weather as Weather
+
+// The weather for one place from Plasma's weather engine, the provider and
+// caching the top bar's Weather uses (org.wildos.topbar WeatherSource):
+// connected only while there is a place, refreshed every 30 minutes, as
+// Plasma's Weather widget does.
+Item {
+    id: weather
+
+    property string weatherSource: ""
+    // "c" or "f" from the widget's own setting; empty follows the region.
+    property string unit: ""
+    readonly property bool fahrenheit: unit === "f" || (unit !== "c" && Qt.locale().measurementSystem === Locale.ImperialUSSystem)
+    readonly property var report: weatherSource.length > 0 ? weatherEngine.data[weatherSource] || null : null
+    readonly property bool ready: report !== null && report["Temperature"] !== undefined && report["Temperature"] !== ""
+
+    // KUnitConversion's Celsius and Fahrenheit. Plasma's default gives the
+    // UK Fahrenheit, as its measurement system is imperial.
+    readonly property int displayUnit: fahrenheit ? 6002 : 6001
+    readonly property int reportUnit: report ? Number(report["Temperature Unit"]) || -1 : -1
+
+    readonly property string temperature: ready ? temperatureText(report["Temperature"]) : ""
+    readonly property string conditions: report ? String(report["Current Conditions"] || "") : ""
+    readonly property string place: report ? String(report["Place"] || "") : ""
+    readonly property string creditUrl: report ? String(report["Credit Url"] || "") : ""
+    readonly property string iconName: {
+        const icon = report ? String(report["Condition Icon"] || "") : "";
+        if (icon.length > 0 && icon !== "weather-none-available") {
+            return icon;
+        }
+        const today = dayTokens(0);
+        return today.length === 6 && today[1] !== "N/U" ? today[1] : "";
+    }
+
+    // The days after today: [{ name, high, iconName }], at most four.
+    readonly property var days: {
+        const list = [];
+        if (!report) {
+            return list;
+        }
+        for (let i = 1; i <= 4; i++) {
+            const t = dayTokens(i);
+            if (t.length !== 6) {
+                break;
+            }
+            // Some providers leave the high out at night; the low stands in.
+            const high = temperatureText(t[3]) || temperatureText(t[4]);
+            list.push({ name: t[0], high: high.replace(/[CF]$/, ""), iconName: t[1] });
+        }
+        return list;
+    }
+
+    // "Day|icon|summary|high|low|chance of rain"
+    function dayTokens(n: int): var {
+        return report ? String(report["Short Forecast Day " + n] || "").split("|") : [];
+    }
+
+    function temperatureText(value: var): string {
+        const n = parseFloat(value);
+        if (isNaN(n)) {
+            return "";
+        }
+        // Plasma writes "14 °C"; the degrees go tight to the number, and the
+        // letter stays so it is clear which scale is in use.
+        return Weather.Util.temperatureToDisplayString(displayUnit, n, reportUnit, true, false).replace(/\s+°/, "°");
+    }
+
+    P5Support.DataSource {
+        id: weatherEngine
+        engine: "weather"
+        connectedSources: weather.weatherSource.length > 0 ? [weather.weatherSource] : []
+        interval: 30 * 60 * 1000
+    }
+}

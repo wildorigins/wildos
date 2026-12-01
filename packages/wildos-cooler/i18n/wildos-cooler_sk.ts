@@ -1366,9 +1366,5 @@
             <source>Screen, pump and fans</source>
             <translation>Obrazovka, čerpadlo a ventilátory</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nič neopúšťa tento počítač</translation>
-        </message>
     </context>
 </TS>

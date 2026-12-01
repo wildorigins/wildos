@@ -20,8 +20,8 @@
             <translation>إخفاء القائمة</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>يتابع من حيث توقفت، على هذا الكمبيوتر فقط</translation>
+            <source>Picks up where you left off</source>
+            <translation>يتابع من حيث توقفت</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>جارٍ التجهيز</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>مقاطع الفيديو الخاصة بك، على هذا الكمبيوتر</translation>
+            <source>Plays almost any video file</source>
+            <translation>يشغّل أي ملف فيديو تقريبًا</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>لا شيء يُبث</translation>
+            <source>Picks up where you left off</source>
+            <translation>يتابع من حيث توقفت</translation>
         </message>
     </context>
 </TS>

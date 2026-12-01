@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import org.kde.kirigami as Kirigami
 import WildOS.UI as UI
+import org.wildos.shell as WildOS
 
 // Values from the Wild OS design tokens and the Taskbar artboard, kept in one
 // place so the taskbar cannot drift from Start and the flyouts.
@@ -50,30 +51,37 @@ QtObject {
     // 34 px, which towered over Start and Task view on the docked bar. The
     // running mark is 6 by 3 px, 2 px off the bottom; the focused one 18 px
     // (LaunchStates).
-    readonly property int button: 48
+    // Settings > Personalisation > Taskbar > Size: these are the Standard
+    // sizes, and the buttons scale with the bar (1 at Standard).
+    readonly property real s: WildOS.TaskbarStyle.scale
+    // On the left or right the taskbar is a rail and the buttons run down
+    // it. The running mark then stands upright on the screen edge side of
+    // the icon, and popups open beside the bar.
+    readonly property bool vertical: WildOS.TaskbarStyle.vertical
+    readonly property bool leftEdge: WildOS.TaskbarStyle.edge === "left"
+    readonly property int button: Math.round(48 * s)
     // With more apps open than the taskbar has room for, the buttons
     // narrow to this before anything is pushed off the bar: the 21 px icon
     // with a little shading either side.
-    readonly property int buttonNarrow: 32
-    readonly property int buttonRadius: 12
+    readonly property int buttonNarrow: Math.round(32 * s)
+    readonly property int buttonRadius: Math.round(12 * s)
     // The shading behind an active, hovered or pressed button sits 4 px in
     // from the button, a 40 px square with 8 px corners, so it keeps clear
     // of the top and bottom of the 52 px bar.
-    readonly property int highlightInset: 4
-    readonly property int highlightRadius: 8
-    readonly property int icon: 21
-    readonly property int gap: 4
-    readonly property int markWidth: 6
-    readonly property int markFocusedWidth: 18
-    readonly property int startingWidth: 22
+    readonly property int highlightInset: Math.round(4 * s)
+    readonly property int highlightRadius: Math.round(8 * s)
+    readonly property int icon: Math.round(21 * s)
+    readonly property int gap: Math.round(4 * s)
+    readonly property int markWidth: Math.round(6 * s)
+    readonly property int markFocusedWidth: Math.round(18 * s)
+    readonly property int startingWidth: Math.round(22 * s)
     readonly property int startingCycle: 1600
     readonly property int markHeight: 3
-    readonly property int markBottom: 2
+    readonly property int markBottom: Math.round(2 * s)
     readonly property color mark: UI.Style.tone(0.7)
 
-    // The press dip: down to 0.86, springing past full size to 1.04.
+    // The press dip: down to 0.86 and back to full size.
     readonly property real dipScale: 0.86
-    readonly property real dipOvershoot: 1.04
 
     readonly property int hoverDuration: UI.Style.hoverDuration
     readonly property int menuWidth: 280

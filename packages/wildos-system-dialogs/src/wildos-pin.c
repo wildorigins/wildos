@@ -33,6 +33,11 @@
 // Hashes are yescrypt, as the account passwords are, in
 // /var/lib/wildos/pin/USER, readable by root alone. The wrong-PIN count is
 // beside it as USER.tries.
+//
+// USER.length holds how many digits the PIN has, readable by all, so the
+// sign-in and lock screens can sign in as the last digit goes in, as
+// Windows does. That gives away the length and nothing else. A PIN set
+// before this file existed gets one the first time it is typed right.
 
 #define _GNU_SOURCE
 #include <crypt.h>
@@ -167,6 +172,27 @@ static int write_file(const char *path, const char *text)
     return 0;
 }
 
+static void note_length(const char *length_path, const char *pin)
+{
+    char text[8];
+    char tmp[400];
+    int fd;
+
+    snprintf(text, sizeof text, "%zu\n", strlen(pin));
+    snprintf(tmp, sizeof tmp, "%s.new", length_path);
+    fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC | O_NOFOLLOW | O_CLOEXEC, 0644);
+    if (fd < 0)
+        return;
+    if (write_all(fd, text, strlen(text)) < 0 || fchmod(fd, 0644) < 0) {
+        close(fd);
+        unlink(tmp);
+        return;
+    }
+    close(fd);
+    if (rename(tmp, length_path) < 0)
+        unlink(tmp);
+}
+
 static int same(const char *a, const char *b)
 {
     size_t la = strlen(a), lb = strlen(b), i;
@@ -264,7 +290,7 @@ static int serve(void)
     socklen_t size = sizeof cred;
     struct passwd *pw;
     char request[MAX_REQUEST + 1];
-    char hash_path[256], tries_path[256];
+    char hash_path[256], tries_path[256], length_path[256];
     char *lines[3] = {NULL, NULL, NULL};
     char *p;
     size_t len = 0;
@@ -308,6 +334,7 @@ static int serve(void)
     }
     snprintf(hash_path, sizeof hash_path, "%s/%s", STORE, pw->pw_name);
     snprintf(tries_path, sizeof tries_path, "%s/%s.tries", STORE, pw->pw_name);
+    snprintf(length_path, sizeof length_path, "%s/%s.length", STORE, pw->pw_name);
 
     // One request at a time, so guesses sent together are still counted
     // one after the other.
@@ -321,13 +348,18 @@ static int serve(void)
     if (by_root) {
         if (check_pin(hash_path, tries_path, lines[2])) {
             note_sign_in(pw->pw_uid);
+            if (access(length_path, F_OK) != 0)
+                note_length(length_path, lines[2]);
             answer("ok");
         }
     } else if (!strcmp(lines[0], "status") && count == 1) {
         answer(access(hash_path, F_OK) == 0 ? "set" : "none");
     } else if (!strcmp(lines[0], "check") && count == 2) {
-        if (check_pin(hash_path, tries_path, lines[1]))
+        if (check_pin(hash_path, tries_path, lines[1])) {
+            if (access(length_path, F_OK) != 0)
+                note_length(length_path, lines[1]);
             answer("ok");
+        }
     } else if (!strcmp(lines[0], "set") && count == 3) {
         if (!pin_ok(lines[2])) {
             answer("pin");
@@ -335,11 +367,17 @@ static int serve(void)
             sleep(2);
             answer("password");
         } else {
-            answer(set_pin(hash_path, tries_path, lines[2]) == 0 ? "ok" : "error");
+            if (set_pin(hash_path, tries_path, lines[2]) == 0) {
+                note_length(length_path, lines[2]);
+                answer("ok");
+            } else {
+                answer("error");
+            }
         }
     } else if (!strcmp(lines[0], "remove") && count == 1) {
         unlink(hash_path);
         unlink(tries_path);
+        unlink(length_path);
         answer("ok");
     } else {
         answer("error");

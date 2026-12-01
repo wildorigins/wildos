@@ -1553,18 +1553,6 @@
             <translation>অ্যাকাউন্ট যোগ করুন</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1টি ট্র্যাকার ব্লক করা হয়েছে</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1টি ট্র্যাকার ব্লক করা হয়েছে</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>এই সপ্তাহে, সব মেইল মিলিয়ে</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>উপরে সরান</translation>
         </message>
@@ -2393,10 +2381,6 @@
             <translation>আপনার মেইল Wild OS-এ নিয়ে আসুন</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>আপনার মেইল আপনার প্রদানকারীর কাছে এবং এই পিসিতে থাকে। যে ছবি আপনাকে ট্র্যাক করে তা ব্লক করা হয়, এবং বার্তার ভেতরে কিছু চলে না।</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>একটি অ্যাকাউন্ট যোগ করুন</translation>
         </message>
@@ -2606,10 +2590,6 @@ Move an account up or down: Alt+Up, Alt+Down</source>
         <message>
             <source>Show all</source>
             <translation>সব দেখান</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>এই পিসিতে অনুসন্ধান করা হয়েছে। কিছুই কোথাও পাঠানো হয় না।</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3086,18 +3066,6 @@ Subject: %4</source>
             <translation>নতুন গ্রুপ</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>আপনার অ্যাকাউন্টের সঙ্গে সিঙ্ক করা</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>এই পিসিতে রাখা</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>এই পিসিতে সংরক্ষিত, আমাদের কাছে কখনও নয়</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Z থেকে A সাজান</translation>
         </message>
@@ -3398,6 +3366,14 @@ Subject: %4</source>
         <message>
             <source>Copy the message's text</source>
             <translation>বার্তার টেক্সট কপি করুন</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4682,10 +4658,6 @@ Subject: %4</source>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud ও অন্যান্য IMAP অ্যাকাউন্ট</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>ট্র্যাকার ব্লক করা হয়েছে</translation>
         </message>
     </context>
     <context>

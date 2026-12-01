@@ -46,6 +46,10 @@ esac
 # been typed once, and again once that many hours have passed since.
 # fingerprint-stamp notes each password sign-in in /run, which a restart
 # empties, in seconds since start-up so changing the clock moves nothing.
+# After a lockdown (Protect this PC) no finger opens anything until the
+# password has been typed; fingerprint-stamp removes the mark when it is.
+[ -e /run/wildos/lockdown ] && exit 1
+
 hours=$(sed -n 's/^fingerprint_hours=//p' /etc/wildos/advanced-protection 2>/dev/null | tail -n 1)
 case "$hours" in ''|*[!0-9]*) hours=0 ;; esac
 if [ "$hours" -gt 0 ]; then

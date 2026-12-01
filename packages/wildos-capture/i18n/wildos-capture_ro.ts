@@ -253,12 +253,12 @@
             <translation>Captură</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Adnotați, apoi salvați sau partajați</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Capturi și înregistrări de ecran</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nimic nu părăsește acest PC</translation>
+            <source>Saves to Pictures</source>
+            <translation>Salvează în Imagini</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Anulare</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Scanările rămân pe acest PC.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

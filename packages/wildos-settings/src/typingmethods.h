@@ -20,6 +20,16 @@ inline bool installed(const QString &engine)
     return !engine.isEmpty() && QFile::exists(QStringLiteral("/usr/share/fcitx5/addon/") + engine + QStringLiteral(".conf"));
 }
 
+// Everything the download brings. Lotus comes with Fcitx's GTK 3 module,
+// which Electron apps on XWayland type through; removing a hand-made Fcitx
+// setup can take the module away and leave Lotus, so the download is
+// offered again until both are there.
+inline bool complete(const QString &engine)
+{
+    return installed(engine)
+        && (engine != QLatin1String("lotus") || QFile::exists(QStringLiteral("/usr/lib/x86_64-linux-gnu/gtk-3.0/3.0.0/immodules/im-fcitx5.so")));
+}
+
 // The Fcitx 5 engine a method is downloaded with. Both Vietnamese methods
 // are Lotus's: it types straight into the app, with no underlined word
 // waiting to be finished, which is what Vietnamese typists on Windows know.

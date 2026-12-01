@@ -253,12 +253,12 @@
             <translation>Vastleggen</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Markeer het en sla het dan op of deel het</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Schermafbeeldingen en schermopnamen</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Er verlaat niets deze pc</translation>
+            <source>Saves to Pictures</source>
+            <translation>Slaat op in Afbeeldingen</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Annuleren</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Scans blijven op deze pc.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

@@ -3,6 +3,10 @@
 // placement (wildos-settings system.cpp): off, then back on the bar's
 // first pixel, which a panel takes to mean "before everything".
 panels().forEach(function (p) {
+    // Only the taskbar; the top bar is a panel too.
+    if (p.widgets("org.wildos.tasks").length === 0 && p.widgets("org.wildos.start").length === 0) {
+        return;
+    }
     var all = p.widgets();
     all.sort(function (a, b) { return a.geometry.x - b.geometry.x; });
     var w = -1;

@@ -35,6 +35,11 @@
 //   windowsstarting  a Windows app is waiting for Windows to start or wake
 //   windowsdevices   a call app in Windows mode wants the camera and
 //                    microphone (9.10)
+//
+// Asked by KWin (wildos-shell's sticky keys shortcut) over D-Bus:
+//   stickykeys     Shift was pressed five times while sticky keys are off:
+//                  turn them on or not, as Windows asks. While they are on
+//                  the shortcut turns them off with no question.
 class Prompts : public QObject
 {
     Q_OBJECT
@@ -78,6 +83,9 @@ public:
     // 32-bit apps: Turn on and restart, Restart now or Open Settings,
     // whichever the card offers.
     Q_INVOKABLE void turnOn32bit();
+    void stickyKeysShortcut();
+    Q_INVOKABLE void turnOnStickyKeys();
+    Q_INVOKABLE void openKeyboardSettings();
     // Windows is starting so an app can open; yields to any other prompt.
     void windowsStarting(const QString &appName, const QString &iconName, int seconds, bool cold);
     void windowsStartingDone();

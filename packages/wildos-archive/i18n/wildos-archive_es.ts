@@ -829,8 +829,8 @@
             <translation>Abre un archivo comprimido o crea uno nuevo</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>Aquí se abren archivos ZIP, 7z, RAR, TAR y GZ. Nada sale de este equipo.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>Aquí se abren archivos ZIP, 7z, RAR, TAR y GZ.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR y GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nada sale de este equipo</translation>
+            <source>Read only until you extract</source>
+            <translation>Solo lectura hasta que extraigas</translation>
         </message>
     </context>
 </TS>

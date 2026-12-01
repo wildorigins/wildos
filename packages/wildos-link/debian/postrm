@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+# The ports close with the service.
+if [ "$1" = remove ] && [ -x /usr/libexec/wildos/settings-firewall ] && [ -d /run/systemd/system ]; then
+    /usr/libexec/wildos/settings-firewall apply >/dev/null 2>&1 || true
+fi
+#DEBHELPER#

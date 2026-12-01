@@ -1,3 +1,361 @@
+wildos-branding (0.1.151) trixie; urgency=medium
+
+  * Animations use one ease out and settle on their target without
+    overshooting or springing back.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:18:44 +0000
+
+wildos-branding (0.1.150) trixie; urgency=medium
+
+  * Small labels read in sentence case with ordinary letter spacing,
+    instead of spaced-out capitals.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:13:44 +0000
+
+wildos-branding (0.1.149) trixie; urgency=medium
+
+  * Start search no longer has a strip saying that search stays on this
+    computer.
+  * The lock and sign-in screens no longer show the Encrypted and locked
+    chip.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:29:44 +0000
+
+wildos-branding (0.1.148) trixie; urgency=medium
+
+  * Groundwork for something new.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 17:00:00 +0000
+
+wildos-branding (0.1.147) trixie; urgency=medium
+
+  * Start-up unlock: the field holds while what you typed is checked, shakes
+    if it was wrong, and the screen only moves on once the disk has opened.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 15:27:15 +0000
+
+wildos-branding (0.1.146) trixie; urgency=medium
+
+  * The start-up screen asks for your PIN, your security key's PIN and its touch, or your lockdown password, by name.
+  * The panic key also starts Lockdown when Protect this PC has it on.
+  * On the left or right, the taskbar clock and divider are sized to the
+    rail as in the design.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 12:00:00 +0000
+
+wildos-branding (0.1.145) trixie; urgency=medium
+
+  * Notification banners at the bottom of the screen rise above an
+    auto-hiding taskbar while it slides in, and drop back to the edge when
+    it hides, so it never covers them.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 11:45:00 +0000
+
+wildos-branding (0.1.143) trixie; urgency=medium
+
+  * Start's command rows beside a search result clear their hover at once,
+    so moving down them never lights two.
+  * Shaking the mouse no longer makes the pointer grow, as on Windows.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 10:45:00 +0000
+
+wildos-branding (0.1.142) trixie; urgency=medium
+
+  * Every taskbar item works on a left or right rail: apps run down from
+    Start and Task view with the running line on the screen edge side,
+    the tray and clock stack at the foot (the clock shows the time over
+    the day and month), and menus, previews and Start open beside it.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 23:00:00 +0000
+
+wildos-branding (0.1.141) trixie; urgency=medium
+
+  * The Updates icon stays on the taskbar, so checking for updates is
+    always one click away.
+  * The Updates icon and its flyout draw the Orbit ring as Settings >
+    Updates does: the ring while checking or installing, the closed ring
+    and tick when up to date, the arrows only while updates wait.
+  * Everything on the taskbar scales with its size: Start, Task view, the
+    app buttons and their marks, the dividers, the tray, the Updates and
+    security icons, the camera and microphone lights, Windows mode and the
+    clock, which shows the time alone on a Small taskbar.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 21:40:00 +0000
+
+wildos-branding (0.1.140) trixie; urgency=medium
+
+  * The Updates icon leaves the taskbar again once Wild OS is up to date.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 21:30:00 +0000
+
+wildos-branding (0.1.139) trixie; urgency=medium
+
+  * Right-clicking a pinned app in Start opens its menu again.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 21:10:20 +0000
+
+wildos-branding (0.1.138) trixie; urgency=medium
+
+  * The taskbar Updates icon and its flyout's badge show the Orbit ring
+    instead of the turning two-arrow icon, following the real download and
+    install progress. When the update is done the ring closes into a tick
+    and the icon fades as it leaves the taskbar.
+  * update-status reports the install's stage and how far it is.
+  * Clicking a notification that has no action of its own (it timed out,
+    or the app that sent it has closed) opens its app, as on Windows.
+  * The clock names its calendar and notifications windows for the shell's
+    flyoutslide effect.
+  * Window edges and corners show Windows' long double-headed arrow, white
+    with a dark edge, instead of Breeze's two small triangles and a dot, in
+    every pointer colour.
+  * Windows in the background cast a lighter shadow than the one in use, as
+    on Windows 11, fading between the two as focus moves.
+  * A new app's taskbar button grows and fades in while the others make
+    room, and a closed app's button shrinks away as the gap closes.
+
+  * Grouping apps on Start's pinned grid works as the Start folders model:
+    resting between two apps slides the others aside to open a space (no
+    insertion line), resting over an app grows a plate behind it, and
+    nothing moves while the pointer is still travelling. A folder's own
+    plate grows into the open panel and its small icons travel out to full
+    size; an app dragged out closes the folder behind it, and a folder left
+    with one app turns back into it.
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 20:53:44 +0000
+
+wildos-branding (0.1.137) trixie; urgency=medium
+
+  * Start's right-click menu on an app has "Open file location", which opens
+    Files on the program the app starts, as on Windows.
+  * The keyboard switch pop-up names the keyboard from KWin while the shell
+    from before an update is still running, instead of failing.
+  * Start's "Back to Start" button is translated.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 20:25:22 +0000
+
+wildos-branding (0.1.135) trixie; urgency=medium
+
+  * The start-up manager and boot screen fill screens whose shape the
+    firmware gets wrong: Linux starts in the screen's own mode when the
+    firmware's is another shape (1024x768 on a 3840x1080 screen).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 17:46:01 +0000
+
+wildos-branding (0.1.134) trixie; urgency=medium
+
+  * The start-up menu keeps its shape on ultrawide screens whose own mode
+    the firmware doesn't offer: the firmware's choice is tried before the
+    16:9 modes, which a 32:9 screen drew twice as wide.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 16:03:06 +0000
+
+wildos-branding (0.1.133) trixie; urgency=medium
+
+  * Win+Space shows the keyboard's real name, Vietnamese (Telex) included,
+    in a small pop-up above the taskbar's right end instead of mid-screen.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 12:24:30 +0000
+
+wildos-branding (0.1.132) trixie; urgency=medium
+
+  * Start: grouping apps works as on iOS. The app held over opens into a
+    folder frame and shrinks into its first place, the dragged icon flies
+    into the folder when let go, and a folder zooms out of its icon with a
+    slight spring and back into it when closed.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 11:07:48 +0000
+
+wildos-branding (0.1.131) trixie; urgency=medium
+
+  * The app icons beside Wi-Fi load again: build 1028 set a property the
+    widget does not have, so a large plain icon showed in their place.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 11:02:54 +0000
+
+wildos-branding (0.1.130) trixie; urgency=medium
+
+  * Start: a folder opens out of its tile and closes back into it.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 10:54:36 +0000
+
+wildos-branding (0.1.129) trixie; urgency=medium
+
+  * Start: an app held over another grows it into a folder frame, a new
+    folder settles into place with its apps dropping in, and folders fade
+    and scale in when opened and out when closed.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 10:52:41 +0000
+
+wildos-branding (0.1.128) trixie; urgency=medium
+
+  * camera-mic and shutdown-guard moved to wildos-helpers.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 08:49:02 +0000
+
+wildos-branding (0.1.127) trixie; urgency=medium
+
+  * fastfetch shows the Wild OS logo instead of Debian's.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 08:37:20 +0000
+
+wildos-branding (0.1.126) trixie; urgency=medium
+
+  * A Taskbar look for the top bar: the taskbar's own colour and hairline,
+    with dark text and icons in light mode.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 07:57:55 +0000
+
+wildos-branding (0.1.125) trixie; urgency=medium
+
+  * Start's search has a back arrow before the filters, and Escape
+    closes Start straight away, as on Windows.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 20:50:53 +0000
+
+wildos-branding (0.1.124) trixie; urgency=medium
+
+  * An app's menu opened from the hidden icons works: choosing an item no
+    longer closes everything before it happens.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 20:37:40 +0000
+
+wildos-branding (0.1.123) trixie; urgency=medium
+
+  * Start-up no longer waits without end for /boot and the EFI partition,
+    only for the system drive.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 16:06:15 +0000
+
+wildos-branding (0.1.122) trixie; urgency=medium
+
+  * Top bar: Disk works on encrypted installs; Compact shows an icon beside
+    each reading; weather shows °C or °F, switched from its right-click
+    menu, with Celsius by default outside the US.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 12:53:54 +0000
+
+wildos-branding (0.1.121) trixie; urgency=medium
+
+  * The top bar's Graphics reading works on Intel's built-in graphics, with
+    its speed and the app using it most.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 12:16:05 +0000
+
+wildos-branding (0.1.120) trixie; urgency=medium
+
+  * The update icon's checks no longer keep PackageKit in memory all
+    session: it is asked to quit after four idle minutes.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 10:54:14 +0000
+
+wildos-branding (0.1.119) trixie; urgency=medium
+
+  * Top bar readings keep their width as the numbers change, so the bar
+    no longer grows and shrinks with network speed or a jump to 100%.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 10:10:54 +0000
+
+wildos-branding (0.1.118) trixie; urgency=medium
+
+  * The top bar's Graphics reading works on NVIDIA's driver without
+    nvidia-smi, including which app uses the card most.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 14:33:16 +0000
+
+wildos-branding (0.1.117) trixie; urgency=medium
+
+  * Notifications from Vivaldi, Chrome, Edge and Brave from Flathub show
+    the browser's name and icon, and the browser is listed in Notifications
+    from apps.
+  * With a taskbar that hides, bottom right notification banners go down to
+    the screen edge.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 12:26:58 +0000
+
+wildos-branding (0.1.116) trixie; urgency=medium
+
+  * Bottom right notification banners keep clear of a top bar on the right
+    edge of the screen.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 12:16:42 +0000
+
+wildos-branding (0.1.115) trixie; urgency=medium
+
+  * Notification banners at the bottom right sit above the taskbar when it
+    hides or floats, instead of over the clock.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 12:08:03 +0000
+
+wildos-branding (0.1.114) trixie; urgency=medium
+
+  * Num Lock is on at the disk unlock prompt when Settings > Keyboard has
+    Num Lock on at sign-in, so a numeric disk password can be typed on the
+    number pad.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 11:40:46 +0000
+
+wildos-branding (0.1.113) trixie; urgency=medium
+
+  * Open Task Manager in a top bar reading goes to that resource on the
+    Performance page.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 10:50:01 +0000
+
+wildos-branding (0.1.112) trixie; urgency=medium
+
+  * Notifications from Vivaldi, Chrome, Edge, Brave and other browsers
+    from Flathub show the site's picture and the browser's own name, and
+    the browser is listed in Notifications from apps.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 10:38:16 +0000
+
+wildos-branding (0.1.111) trixie; urgency=medium
+
+  * The top bar casts its shadow, and Escape closes a reading panel.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 10:37:24 +0000
+
+wildos-branding (0.1.110) trixie; urgency=medium
+
+  * The taskbar stays on the main display. One made on another screen
+    moves to the main display at the next sign-in.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 10:21:41 +0000
+
+wildos-branding (0.1.109) trixie; urgency=medium
+
+  * A top bar along the top of the screen, with shortcuts, what is playing
+    and live readings. Off by default; turned on in Settings.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 10:11:45 +0000
+
+wildos-branding (0.1.108) trixie; urgency=medium
+
+  * Notification banners can sit bottom right above the taskbar, as on
+    Windows, with the newest at the bottom.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 09:59:08 +0000
+
+wildos-branding (0.1.107) trixie; urgency=medium
+
+  * The sign-in and lock screens ask an account with a PIN for the PIN
+    alone and go ahead as the last digit is typed, as on Windows. Sign-in
+    options switches to the password.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 09:20:54 +0000
+
+wildos-branding (0.1.106) trixie; urgency=medium
+
+  * The sign-in screen turns Num Lock on or off as chosen in Settings >
+    Keyboard, so a PIN can be typed on the number pad straight away.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 09:02:19 +0000
+
+wildos-branding (0.1.105) trixie; urgency=medium
+
+  * The Start button can show the Wild OS logo instead of the app grid.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 08:51:41 +0000
+
 wildos-branding (0.1.104) trixie; urgency=medium
 
   * Picture-in-picture videos from browsers stay above other windows.

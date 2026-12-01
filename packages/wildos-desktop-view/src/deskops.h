@@ -74,6 +74,11 @@ class DeskOps : public QObject
     // What Ctrl+Z would take back: "delete", "move", "rename", or "" when
     // there is nothing.
     Q_PROPERTY(QString undoKind READ undoKind NOTIFY undoChanged)
+    // The widgets along the screen edges (wildos-edgewidgets) are installed.
+    Q_PROPERTY(bool edgeWidgets READ edgeWidgets CONSTANT)
+    // Per display (by output name) how far each edge's widget stack reaches
+    // in, for the icons to keep clear of: {left, right, top, bottom}.
+    Q_PROPERTY(QVariantMap edgeStacks READ edgeStacks NOTIFY edgeStacksChanged)
 
 public:
     static DeskOps *instance();
@@ -88,6 +93,7 @@ public:
     bool showExtensions() const { return m_showExtensions; }
     bool showHidden() const { return m_showHidden; }
     QString undoKind() const { return m_undoKind; }
+    bool edgeWidgets() const;
 
     Q_INVOKABLE void open(const QList<QUrl> &urls);
     // Folders, This computer and the Recycle Bin open in Wild OS Files.
@@ -98,6 +104,9 @@ public:
     Q_INVOKABLE void openWith(const QList<QUrl> &urls, const QString &appId, bool makeDefault);
     Q_INVOKABLE void openTerminal(const QUrl &folder);
     Q_INVOKABLE void openSettings(const QString &page);
+    // Edit mode of the edge widgets, turning them on first if they are off.
+    Q_INVOKABLE void editEdgeWidgets();
+    QVariantMap edgeStacks() const { return m_edgeStacks; }
     // Brings a desktop dialog window to the front with the keyboard.
     // Windows the desktop opens itself do not come from a click in them,
     // so the compositor would otherwise leave them behind the active app.
@@ -137,6 +146,7 @@ Q_SIGNALS:
     void binCountChanged();
     void promptChanged();
     void viewChanged();
+    void edgeStacksChanged();
     void undoChanged();
     void failed(const QString &message);
     // Items that just appeared in a folder because of the user, to select
@@ -166,6 +176,8 @@ private:
     QList<std::function<void(const QString &, bool)>> m_replies;
     bool m_showExtensions = false;
     bool m_showHidden = false;
+    void readEdgeStacks();
+    QVariantMap m_edgeStacks;
     QString m_undoKind;
     // Each item as (where it is now, where it was).
     QList<std::pair<QUrl, QUrl>> m_undoSteps;

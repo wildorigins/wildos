@@ -829,8 +829,8 @@
             <translation>Nyisson meg egy archívumot, vagy hozzon létre újat</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>A ZIP, 7z, RAR, TAR és GZ archívumok itt nyílnak meg. Semmi nem hagyja el ezt a számítógépet.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>A ZIP, 7z, RAR, TAR és GZ archívumok itt nyílnak meg.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR és GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Semmi nem hagyja el ezt a számítógépet</translation>
+            <source>Read only until you extract</source>
+            <translation>Csak olvasható, amíg ki nem bontja</translation>
         </message>
     </context>
 </TS>

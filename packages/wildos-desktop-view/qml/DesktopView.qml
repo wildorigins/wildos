@@ -21,6 +21,13 @@ FocusScope {
     // The part of the screen the taskbar leaves free, in this item's
     // coordinates.
     property rect area: Qt.rect(0, 0, width, height)
+    // The area less any edge widgets windows may cover: the icons keep
+    // clear of the stacks either way.
+    readonly property var stacks: DeskOps.edgeStacks[Screen.name] ?? null
+    readonly property rect iconArea: !stacks ? area
+        : Qt.rect(area.x + stacks.left, area.y + stacks.top,
+                  Math.max(0, area.width - stacks.left - stacks.right),
+                  Math.max(0, area.height - stacks.top - stacks.bottom))
     // What the menus blur behind their glass: the containment, wallpaper
     // and icons included.
     property Item backdrop: null
@@ -295,6 +302,10 @@ FocusScope {
             { separator: true },
             { text: qsTr("Open in Terminal"), icon: "terminal", run: () => DeskOps.openTerminal(desktopModel.folder) }
         ];
+        // Wild OS's widgets along the screen edges, above Display settings.
+        if (DeskOps.edgeWidgets) {
+            entries.splice(entries.length - 4, 0, { text: qsTr("Edit widgets"), icon: "pencil", run: () => DeskOps.editEdgeWidgets() });
+        }
         if (widgetsAllowed) {
             entries.splice(entries.length - 2, 0, { text: qsTr("Add widgets"), icon: "menu-apps", run: () => view.addWidgetsRequested() });
         }
@@ -715,10 +726,10 @@ FocusScope {
 
     Item {
         id: icons
-        x: view.area.x + 10
-        y: view.area.y + 16
-        width: Math.max(0, view.area.width - 20)
-        height: Math.max(0, view.area.height - 24)
+        x: view.iconArea.x + 10
+        y: view.iconArea.y + 16
+        width: Math.max(0, view.iconArea.width - 20)
+        height: Math.max(0, view.iconArea.height - 24)
         visible: view.iconsShown
 
         Repeater {

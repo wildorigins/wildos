@@ -1368,9 +1368,5 @@
             <source>Screen, pump and fans</source>
             <translation>Zaslon, črpalka in ventilatorji</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nič ne zapusti tega računalnika</translation>
-        </message>
     </context>
 </TS>

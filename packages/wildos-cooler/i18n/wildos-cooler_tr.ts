@@ -1362,9 +1362,5 @@
             <source>Screen, pump and fans</source>
             <translation>Ekran, pompa ve fanlar</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Hiçbir şey bu bilgisayardan çıkmaz</translation>
-        </message>
     </context>
 </TS>

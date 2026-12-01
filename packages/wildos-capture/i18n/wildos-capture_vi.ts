@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Đánh dấu, rồi lưu hoặc chia sẻ</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Ảnh chụp màn hình và bản ghi màn hình</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Không có gì rời khỏi PC này</translation>
+            <source>Saves to Pictures</source>
+            <translation>Lưu vào Ảnh</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Hủy</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Bản quét ở lại trên PC này.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

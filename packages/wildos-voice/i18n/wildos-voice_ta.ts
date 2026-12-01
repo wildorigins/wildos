@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>நீங்கள் உருவாக்கும் பதிவுகள் இங்கே தோன்றும்.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>இந்தக் கணினியிலேயே இருக்கும்</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>பதிவுகள் மற்றும் எழுத்துப்படிகள்</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>தயாராகிறது</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>பதிவுகள் மற்றும் எழுத்துப்படிகள்</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>பதிவுசெய், குறியிடு, எழுத்துப்படியாக்கு</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>இந்தக் கணினியிலேயே இருக்கும்</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>இந்தக் கணினியில் உருவாக்கப்படும் எழுத்துப்படிகள்</translation>
         </message>
     </context>
 </TS>

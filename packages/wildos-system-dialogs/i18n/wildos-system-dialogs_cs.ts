@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 se otevře s: %2, přesně tak, jak jste je nechali.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Přístupnost</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Trvalé klávesy jsou vypnuté</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Pokud je chcete znovu zapnout, stiskněte pětkrát Shift.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Možnosti zabezpečení</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Zapnout trvalé klávesy?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Trvalé klávesy umožňují stisknout klávesy zkratky, třeba Shift, Ctrl, Alt a Super, postupně jednu po druhé. Pětinásobné stisknutí klávesy Shift je zapne nebo vypne.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Nastavení přístupnosti klávesnice</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Ne</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Zapnout</translation>
         </message>
     </context>
     <context>

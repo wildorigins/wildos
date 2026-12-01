@@ -1,0 +1,10 @@
+[Unit]
+Description=Follow the power mode with the huge page setting
+
+[Path]
+# power-profiles-daemon writes its state here on every change of mode.
+PathModified=/var/lib/power-profiles-daemon/state.ini
+Unit=wildos-memory-mode.service
+
+[Install]
+WantedBy=paths.target

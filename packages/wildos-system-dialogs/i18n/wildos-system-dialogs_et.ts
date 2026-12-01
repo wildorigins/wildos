@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 avaneb koos: %2 täpselt nii, nagu need jätsid.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Juurdepääsetavus</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Kleepklahvid on välja lülitatud</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Nende uuesti sisselülitamiseks vajuta viis korda tõstuklahvi.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Turvavalikud</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Kas lülitada kleepklahvid sisse?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Kleepklahvid võimaldavad vajutada kiirklahvi klahve, nagu tõstuklahv, Ctrl, Alt ja Super, ükshaaval. Tõstuklahvi viiekordne vajutamine lülitab need sisse või välja.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Klaviatuuri juurdepääsetavuse sätted</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Ei</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Lülita sisse</translation>
         </message>
     </context>
     <context>

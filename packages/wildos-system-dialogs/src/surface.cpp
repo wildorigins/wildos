@@ -127,7 +127,8 @@ void Surface::prepare()
         layer->setLayer(LayerShellQt::Window::LayerTop);
         layer->setAnchors(LayerShellQt::Window::AnchorNone);
         layer->setExclusiveZone(0);
-        layer->setKeyboardInteractivity(LayerShellQt::Window::KeyboardInteractivityOnDemand);
+        layer->setKeyboardInteractivity(m_role == QLatin1String("question") ? LayerShellQt::Window::KeyboardInteractivityExclusive
+                                                                            : LayerShellQt::Window::KeyboardInteractivityOnDemand);
     }
 }
 
@@ -167,6 +168,13 @@ void Surface::hide()
 {
     if (m_window) {
         m_window->hide();
+        // A hidden window keeps its scene graph and its buffers, the size of
+        // the screen for full-screen ones (over 200 MB on a 4K laptop), for
+        // the rest of the session. These windows show rarely, so they give it
+        // all back and build it again the next time they open.
+        m_window->setPersistentGraphics(false);
+        m_window->setPersistentSceneGraph(false);
+        m_window->releaseResources();
     }
 }
 

@@ -24,10 +24,15 @@ fi
 kver=${1:-$(uname -r)}
 LOG=/var/log/wildos/graphics-driver.log
 
-[ -e /var/lib/dpkg/info/nvidia-kernel-dkms.list ] || exit 0
+# Debian's build of the driver or NVIDIA's own (its open module).
+[ -e /var/lib/dpkg/info/nvidia-kernel-dkms.list ] || [ -e /var/lib/dpkg/info/nvidia-kernel-open-dkms.list ] || exit 0
 
+# Debian's module is called nvidia-current, NVIDIA's nvidia.
 have() {
-    ls "/lib/modules/$kver/updates/dkms/"nvidia-current.ko* >/dev/null 2>&1
+    for ko in "/lib/modules/$kver/updates/dkms/"nvidia-current.ko* "/lib/modules/$kver/updates/dkms/"nvidia.ko*; do
+        [ -e "$ko" ] && return 0
+    done
+    return 1
 }
 log() {
     mkdir -p "$(dirname "$LOG")"
@@ -49,9 +54,11 @@ dkms autoinstall -k "$kver" >> "$LOG" 2>&1 || true
 # installed when the file is gone, so the source in /usr/src is built again,
 # forced, when that came to nothing.
 if ! have; then
-    for src in /usr/src/nvidia-current-*; do
+    for src in /usr/src/nvidia-current-* /usr/src/nvidia-[0-9]*; do
         [ -e "$src/dkms.conf" ] || continue
-        dkms install --force -m nvidia-current -v "${src#/usr/src/nvidia-current-}" -k "$kver" >> "$LOG" 2>&1 || true
+        name=${src##*/}
+        version=${name##*-}
+        dkms install --force -m "${name%-*}" -v "$version" -k "$kver" >> "$LOG" 2>&1 || true
     done
 fi
 

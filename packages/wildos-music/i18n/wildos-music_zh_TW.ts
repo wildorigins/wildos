@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>新增播放清單</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>音樂資料夾</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>您的檔案，不串流</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>在「檔案」中開啟「音樂」資料夾</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>正在準備</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>您的歌曲，在這部電腦上</translation>
+            <source>Plays the music on this PC</source>
+            <translation>播放這部電腦上的音樂</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

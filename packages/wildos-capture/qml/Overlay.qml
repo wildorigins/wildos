@@ -514,12 +514,18 @@ Window {
             return qsTr("Drag to pick an area · Space to move it · Enter to %1 · Esc to cancel").arg(verb);
         }
 
+        // As in Windows' Snipping Tool the bar steps aside while you drag,
+        // and drops to the bottom when the picked area reaches under it, so
+        // it never covers what you are taking or the area's top handles.
         Toolbar {
             id: toolbar
-            visible: overlay.primary
+            readonly property bool underArea: overlay.area.width > 0
+                && overlay.area.y < 24 + height + 40
+                && overlay.area.x < x + width && overlay.area.x + overlay.area.width > x
+            visible: overlay.primary && !picker.pressed
             keyTarget: surface
             anchors.horizontalCenter: parent.horizontalCenter
-            y: 24
+            y: underArea ? parent.height - height - 64 : 24
         }
 
         Rectangle {

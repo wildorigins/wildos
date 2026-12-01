@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>Új lejátszási lista</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>Zene mappa</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>A saját fájljai, semmi nincs streamelve</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>A Zene mappa megnyitása a Fájlokban</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>Előkészítés</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>A dalai, ezen a számítógépen</translation>
+            <source>Plays the music on this PC</source>
+            <translation>Lejátssza a számítógépen lévő zenét</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

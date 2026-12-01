@@ -461,6 +461,7 @@ int onDest(void *data, unsigned flags, cups_dest_t *dest)
 }
 
 const char *const printerDriver = "/usr/libexec/wildos/printer-driver";
+const char *const printerCatalogue = "/usr/share/wildos/printer-catalogue.tsv";
 
 // lpadmin asks for a password on the terminal when CUPS wants one. Settings
 // started from a terminal would hang there, so the helper gets none and
@@ -1121,6 +1122,31 @@ void Printers::loadDrivers()
             finish();
             ippDelete(response);
         }
+        // Wild OS installs no printer drivers, so the catalogue adds every
+        // one it can download; one already installed is listed once.
+        QSet<QString> installedPpds;
+        QSet<QString> installedModels;
+        for (const Driver &d : std::as_const(drivers)) {
+            installedPpds.insert(d.ppd);
+            installedModels.insert(d.model.toLower());
+        }
+        QFile catalogue(QString::fromLatin1(printerCatalogue));
+        if (catalogue.open(QIODevice::ReadOnly | QIODevice::Text)) {
+            while (!catalogue.atEnd()) {
+                const QList<QByteArray> fields = catalogue.readLine().trimmed().split('\t');
+                if (fields.size() < 4) {
+                    continue;
+                }
+                Driver d;
+                d.make = QString::fromUtf8(fields.at(0));
+                d.model = QString::fromUtf8(fields.at(1));
+                d.ppd = QString::fromUtf8(fields.at(2));
+                d.download = true;
+                if (!d.make.isEmpty() && !d.ppd.isEmpty() && !installedPpds.contains(d.ppd) && !installedModels.contains(d.model.toLower())) {
+                    drivers << d;
+                }
+            }
+        }
         std::sort(drivers.begin(), drivers.end(), [](const Driver &a, const Driver &b) {
             return a.model.compare(b.model, Qt::CaseInsensitive) < 0;
         });
@@ -1158,7 +1184,7 @@ QVariantList Printers::models(const QString &make) const
     QVariantList out;
     for (const Driver &d : m_drivers) {
         if (d.make.compare(make, Qt::CaseInsensitive) == 0) {
-            out << QVariantMap{{QStringLiteral("value"), d.ppd}, {QStringLiteral("text"), d.model}};
+            out << QVariantMap{{QStringLiteral("value"), d.ppd}, {QStringLiteral("text"), d.model}, {QStringLiteral("download"), d.download}};
         }
     }
     return out;
@@ -1241,14 +1267,42 @@ void Printers::addWithDriver(const QString &uri, const QString &driver, const QS
     // lpadmin may run as root through pkexec, so only a driver CUPS listed
     // and a well-formed device address reach it, and neither can be read
     // as an option.
-    const bool knownDriver = std::any_of(m_drivers.cbegin(), m_drivers.cend(), [&driver](const Driver &d) {
+    const auto known = std::find_if(m_drivers.cbegin(), m_drivers.cend(), [&driver](const Driver &d) {
         return d.ppd == driver;
     });
     // Checked as text: QUrl refuses a dnssd:// address because its host is
     // the printer's percent-encoded name ("Canon%20MX470%20series._ipp...").
     static const QRegularExpression deviceUri(QStringLiteral("^[a-z][a-z0-9+.-]*:/*[^\\s/][^\\s]*$"));
-    if (!knownDriver || !deviceUri.match(uri).hasMatch() || driver.startsWith(QLatin1Char('-'))) {
+    if (known == m_drivers.cend() || !deviceUri.match(uri).hasMatch() || driver.startsWith(QLatin1Char('-'))) {
         Q_EMIT failed(Printers::tr("The printer was not added"), Printers::tr("Choose the printer and its driver again."));
+        return;
+    }
+    if (known->download) {
+        // The driver comes first, then the printer is added with it.
+        if (!m_busy.isEmpty()) {
+            return;
+        }
+        setBusy(QStringLiteral("add"));
+        auto process = new QProcess(this);
+        detach(process);
+        connect(process, &QProcess::finished, this, [this, process, uri, driver, name](int code, QProcess::ExitStatus status) {
+            process->deleteLater();
+            setBusy({});
+            if (status == QProcess::NormalExit && code == 0) {
+                for (Driver &d : m_drivers) {
+                    if (d.ppd == driver) {
+                        d.download = false;
+                    }
+                }
+                Q_EMIT driversChanged();
+                addWithDriver(uri, driver, name);
+            } else if (code == 126 || code == 127) {
+                Q_EMIT failed(tr("The printer was not added"), tr("An administrator's password is needed for this."));
+            } else {
+                Q_EMIT failed(tr("The printer was not added"), tr("Wild OS couldn't download its driver. Check you're online, then try again."));
+            }
+        });
+        process->start(QStringLiteral("pkexec"), {QString::fromLatin1(printerDriver), QStringLiteral("install"), driver});
         return;
     }
     const QString info = name.trimmed().isEmpty() ? tr("Printer") : name.trimmed();

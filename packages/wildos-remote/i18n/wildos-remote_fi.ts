@@ -911,8 +911,8 @@
             <translation>Viimeaikaiset</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Näytöt ovat viimeisen istuntosi lopusta, ja ne säilytetään vain tässä tietokoneessa</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Näytöt ovat viimeisen istuntosi lopusta</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Yhdistä uudelleen</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Hyväksy Tab-näppäimellä, jatka kirjoittamista ohittaaksesi. Historia säilyy tässä tietokoneessa</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Hyväksy Tab-näppäimellä, jatka kirjoittamista ohittaaksesi</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Tutut isännät</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Ei pilvisynkronointia</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Isännät ja avaimet ovat vain tässä tietokoneessa. Salasanat tallennetaan avainnippuusi, ja vain jos valitset sen.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Asetukset</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Uusi katkelma</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Usein ajamasi komennot valmiina päätteen sivupaneelissa ja ehdotettuina kirjoittaessasi. Ne pysyvät tässä tietokoneessa.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Usein ajamasi komennot valmiina päätteen sivupaneelissa ja ehdotettuina kirjoittaessasi.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Pääte ja etätyöpöytä yhdessä</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Ei pilvisynkronointia</translation>
         </message>
     </context>
     <context>

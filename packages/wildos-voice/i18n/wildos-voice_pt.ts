@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>As gravações que fizer aparecem aqui.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Fica neste PC</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Gravações e transcrições</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>A preparar</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Gravações e transcrições</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Grave, marque e transcreva</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Fica neste PC</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Transcrições feitas neste PC</translation>
         </message>
     </context>
 </TS>

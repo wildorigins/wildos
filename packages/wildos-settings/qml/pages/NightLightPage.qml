@@ -67,9 +67,10 @@ PageScroll {
                 id: strengthRow
                 title: qsTr("Strength")
                 enabled: page.active
-                // The slider's own value while it is dragged, so the number
-                // follows the pointer instead of waiting for the saved one.
-                status: qsTr("%1%").arg(strength.pressed ? Math.round(strength.value) : Math.round((page.neutral - page.temperature) / (page.neutral - page.warmest) * 100))
+                // The slider's own value, which starts at the saved strength:
+                // reading the setting back after a drag could show the one
+                // before it.
+                status: qsTr("%1%").arg(Math.round(strength.value))
 
                 UI.Slider {
                     id: strength

@@ -97,10 +97,10 @@ ColumnLayout {
         property int dropIndex: 0
 
         move: Transition {
-            NumberAnimation { properties: "y"; duration: 180; easing.type: Easing.OutBack; easing.overshoot: 0.6 }
+            NumberAnimation { properties: "y"; duration: 180; easing: UI.Style.easeOut }
         }
         displaced: Transition {
-            NumberAnimation { properties: "y"; duration: 180; easing.type: Easing.OutBack; easing.overshoot: 0.6 }
+            NumberAnimation { properties: "y"; duration: 180; easing: UI.Style.easeOut }
         }
 
         delegate: Rectangle {
@@ -121,7 +121,7 @@ ColumnLayout {
             z: lifted ? 10 : 0
             scale: lifted && !UI.Style.reducedMotion ? 1.01 : 1
             Behavior on scale {
-                NumberAnimation { duration: 120; easing.type: Easing.OutCubic }
+                NumberAnimation { duration: 120; easing: UI.Style.easeOut }
             }
             activeFocusOnTab: true
             Accessible.role: Accessible.ListItem

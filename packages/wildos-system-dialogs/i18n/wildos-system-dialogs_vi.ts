@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 mở với %2 đúng như khi bạn rời đi.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Trợ năng</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Phím dính đã tắt</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Nhấn Shift năm lần để bật lại.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Tùy chọn bảo mật</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Bật phím dính?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Phím dính cho phép bạn nhấn lần lượt từng phím của phím tắt, chẳng hạn như Shift, Ctrl, Alt và Super. Nhấn Shift năm lần sẽ bật hoặc tắt tính năng này.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Cài đặt trợ năng bàn phím</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Không</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Bật</translation>
         </message>
     </context>
     <context>

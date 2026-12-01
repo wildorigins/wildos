@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>அமைப்புகள்</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>எதுவும் இந்தக் கணினியை விட்டு வெளியேறாது</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>காப்புப் பிரதிகள் உங்கள் சொந்த டிரைவுக்குச் செல்கின்றன</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>தயாராகிறது</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>குறியாக்கப்பட்டது, உங்கள் சொந்த டிரைவில்</translation>
+            <source>Backs up to your own drive</source>
+            <translation>உங்கள் சொந்த டிரைவில் காப்புப்பிரதி எடுக்கும்</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>எதுவும் இந்தக் கணினியை விட்டு வெளியேறாது</translation>
+            <source>Encrypted</source>
+            <translation>குறியாக்கப்பட்டது</translation>
         </message>
     </context>
 </TS>

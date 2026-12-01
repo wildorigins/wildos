@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>Bubukas ang %1 kasama ang %2 gaya ng iniwan mo.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Accessibility</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Naka-off ang sticky keys</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Pindutin ang Shift nang limang beses para i-on ulit ang mga ito.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Mga opsyon sa seguridad</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>I-on ang sticky keys?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Sa sticky keys, puwede mong pindutin nang isa-isa ang mga key ng isang shortcut, gaya ng Shift, Ctrl, Alt at Super. Kapag pinindot ang Shift nang limang beses, mao-on o mao-off ang mga ito.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Mga setting ng accessibility ng keyboard</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Hindi</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>I-on</translation>
         </message>
     </context>
     <context>

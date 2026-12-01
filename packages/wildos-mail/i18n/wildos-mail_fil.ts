@@ -1553,18 +1553,6 @@
             <translation>Magdagdag ng account</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 tracker ang na-block</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 tracker ang na-block</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Ngayong linggo, sa lahat ng mail</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Ilipat pataas</translation>
         </message>
@@ -2393,10 +2381,6 @@
             <translation>Dalhin ang mail mo sa Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Nananatili ang mail mo sa provider mo at sa PC na ito. Naka-block ang mga larawang sumusubaybay sa iyo, at walang tumatakbo sa loob ng mensahe.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Magdagdag ng account</translation>
         </message>
@@ -2606,10 +2590,6 @@ Maglipat ng account pataas o pababa: Alt+Up, Alt+Down</translation>
         <message>
             <source>Show all</source>
             <translation>Ipakita lahat</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Hinanap sa PC na ito. Walang ipinapadala kahit saan.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3086,18 +3066,6 @@ Paksa: %4</translation>
             <translation>Bagong grupo</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Naka-sync sa mga account mo</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Nakatago sa PC na ito</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Nakaimbak sa PC na ito, hindi kailanman sa amin</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>I-sort Z hanggang A</translation>
         </message>
@@ -3398,6 +3366,14 @@ Paksa: %4</translation>
         <message>
             <source>Copy the message's text</source>
             <translation>Kopyahin ang text ng mensahe</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4682,10 +4658,6 @@ Paksa: %4</translation>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud at iba pang IMAP account</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Mga tracker na na-block</translation>
         </message>
     </context>
     <context>

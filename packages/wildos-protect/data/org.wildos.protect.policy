@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Wild OS</vendor>
+  <vendor_url>https://wildos.io</vendor_url>
+  <!-- Kept for a few minutes, so the guided set-up asks once at its start. -->
+  <action id="org.wildos.protect.manage">
+    <description>Change how this PC's disk is protected</description>
+    <message>Protect this PC wants to change how the disk opens</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <!-- Lockdown only ever makes the PC harder to get into, so the person at
+       the screen needs no password for it: that is the point of it. -->
+  <action id="org.wildos.protect.lockdown">
+    <description>Lock this PC down</description>
+    <message>Lock this PC down</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

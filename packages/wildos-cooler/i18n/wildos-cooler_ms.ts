@@ -1362,9 +1362,5 @@
             <source>Screen, pump and fans</source>
             <translation>Skrin, pam dan kipas</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Tiada apa-apa yang keluar daripada PC ini</translation>
-        </message>
     </context>
 </TS>

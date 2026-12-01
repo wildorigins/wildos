@@ -1,0 +1,13 @@
+{
+    "KDE-KIO-Protocols": {
+        "phone": {
+            "Class": ":local",
+            "Icon": "smartphone",
+            "input": "none",
+            "listing": ["Name", "Type", "Size", "Date", "Access"],
+            "output": "filesystem",
+            "protocol": "phone",
+            "reading": true
+        }
+    }
+}

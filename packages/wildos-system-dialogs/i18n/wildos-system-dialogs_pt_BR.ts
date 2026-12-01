@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>O %1 abre com %2 exatamente como você deixou.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Acessibilidade</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>As Teclas de Aderência estão desativadas</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Pressione Shift cinco vezes para ativá-las de novo.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Opções de segurança</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Ativar as Teclas de Aderência?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>As Teclas de Aderência permitem pressionar as teclas de um atalho, como Shift, Ctrl, Alt e Super, uma de cada vez. Pressionar Shift cinco vezes as ativa ou desativa.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Configurações de acessibilidade do teclado</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Não</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Ativar</translation>
         </message>
     </context>
     <context>

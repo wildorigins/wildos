@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>بحث</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>ابحث عن التطبيقات والملفات والإعدادات</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>مجلد أو ملف</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>أفلته على الشريط أو اخترْه من هنا</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>محفوظات الحافظة</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>آخر ما نسخته</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>التقاط</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>لقطات الشاشة وتسجيل الشاشة</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>قيد التشغيل الآن</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>ما يتم تشغيله، مع عناصر التحكم</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>المعالج</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>الاستخدام ودرجة الحرارة</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>الذاكرة</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>المقدار المستخدم</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>الرسومات</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>سرعة الشبكة</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>التنزيل والتحميل الآن</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>القرص</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>النشاط والمساحة الحرة</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>البطارية</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>الشحن والوقت المتبقي</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>ساعة أخرى</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>مدينة في منطقة زمنية مختلفة</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>الطقس</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>اليوم في موقعك</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>المبرّد</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>درجة حرارة السائل والمضخة والمراوح</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>إضافة إلى الوسط</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>إضافة إلى اليمين</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>إضافة إلى اليسار</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>المجلد الشخصي</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>المشاريع</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>سطح المكتب</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>المستندات</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>التنزيلات</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>الصور</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>الموسيقى</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>مقاطع الفيديو</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>اختر مجلدًا للشريط العلوي</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>اختر ملفًا للشريط العلوي</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>ابحث عن شيء لإضافته</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>لا يمكن وضع أي شيء بهذا الاسم على الشريط.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>اختر مجلدًا</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>أي مجلد على هذا الكمبيوتر أو على محرك أقراص</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>اختر ملفًا</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>يُفتح في تطبيقه المعتاد</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>رجوع</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>المجلد %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>اختر نافذة، أو اضغط Esc لترك الباقي فارغًا.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>أضف شيئًا هنا</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>إضافة إلى اليسار</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>إضافة إلى الوسط</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>إضافة إلى اليمين</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>على البطارية</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>مشحونة بالكامل</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>موصولة، لا تُشحن</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>قيد الشحن</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>البطارية</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>البطارية %1، %2، %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>%1 حتى الامتلاء</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>المتبقي %1</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>البطارية %1، %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>إعدادات الطاقة</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>الحالة</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>الوقت حتى الامتلاء</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>الوقت المتبقي</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>حوالي %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>التقاط</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>التقاط (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>محفوظات الحافظة</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>محفوظات الحافظة (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>الحافظة</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>مشفّر ومقفل</translation>
+            <source>%1 time %2</source>
+            <translation>الوقت في %1: %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1، %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>رجوع</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>ساعة أخرى</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>ابحث عن مدينة</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>لا توجد مدينة بهذا الاسم. جرّب اسم الدولة أو مدينة قريبة.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1، %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>السائل %1 درجة</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>السائل %1 درجة، الرسومات %2 درجة</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>المضخة</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>المراوح</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>الرسومات</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>السائل</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>درجة حرارة السائل خلال الدقيقة الأخيرة</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>فتح المبرّد</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>الرسومات %1 درجة</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>المعالج</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>استخدام المعالج خلال الدقيقة الأخيرة</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>درجة الحرارة</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>غير متاح</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>الأكثر استخدامًا</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>جارٍ التحقق</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>السرعة</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>القرص</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 متاح</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>القرص، %1 متاح، النشاط %2</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>نشاط القرص خلال الدقيقة الأخيرة</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>قراءة</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>كتابة</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>المساحة الحرة</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 من %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>الأكثر استخدامًا</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>جارٍ التحقق</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>اسم المجلد</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>خيارات الطاقة</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>دقيقة واحدة</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 دقائق</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>ساعة واحدة</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 ساعات</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 د</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 س</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 س %2 د</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>الرسومات</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>الرسومات، غير متاحة على هذا الكمبيوتر</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>جارٍ التحقق</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>غير متاح</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>استخدام الرسومات خلال الدقيقة الأخيرة</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>درجة الحرارة</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>الأكثر استخدامًا</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>السرعة</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>غير متاح على هذا الكمبيوتر</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>لا يستخدمه أي تطبيق</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1، %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>المزيد</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>مجلد</translation>
         </message>
     </context>
     <context>
@@ -1034,10 +1624,6 @@
             <translation>اسم المستخدم</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>كلمة المرور أو PIN</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>كلمة المرور</translation>
         </message>
@@ -1109,13 +1695,17 @@
             <source>Power</source>
             <translation>الطاقة</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>رمز PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>تسجيل الدخول باستخدام</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>كلمة المرور أو PIN</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>كلمة المرور</translation>
@@ -1151,6 +1741,14 @@
         <message>
             <source>Keyboard</source>
             <translation>لوحة المفاتيح</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>رمز PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>تسجيل الدخول باستخدام</translation>
         </message>
     </context>
     <context>
@@ -1209,6 +1807,95 @@
         <message>
             <source>Next track</source>
             <translation>المقطع التالي</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>بدون عنوان</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>قيد التشغيل الآن</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>قيد التشغيل الآن: %1 لـ %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>قيد التشغيل الآن: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>السابق</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>إيقاف مؤقت</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>تشغيل</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>التالي</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>الذاكرة</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>الذاكرة المستخدمة خلال الدقيقة الأخيرة</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>قيد الاستخدام</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>متاحة</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>الأكثر استخدامًا</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>جارٍ التحقق</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>سرعة الشبكة، التنزيل %1، التحميل %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>سرعة الشبكة</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>سرعة التنزيل خلال الدقيقة الأخيرة</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>التنزيل</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>التحميل</translation>
         </message>
     </context>
     <context>
@@ -1495,6 +2182,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>المجلد %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 لم يعد موجودًا</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1509,10 +2207,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>فتح إدارة المهام</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>إزالة من الشريط العلوي</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>تحرير الشريط العلوي</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>فتح إدارة المهام</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>انقر بزر الماوس الأيمن لعرض الخيارات</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>قبل 60 ثانية</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>الآن</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>ابحث في التطبيقات والملفات والإعدادات</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>بحث</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>بحث (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1592,6 +2339,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>جرّب الكل للبحث في كل شيء.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>رجوع</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>العودة إلى ابدأ</translation>
         </message>
     </context>
     <context>
@@ -1776,10 +2531,6 @@
         <message>
             <source>Shut down</source>
             <translation>إيقاف التشغيل</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>يبقى البحث على هذا الكمبيوتر. لا يُرسل أي شيء تكتبه عبر الإنترنت.</translation>
         </message>
     </context>
     <context>
@@ -1985,6 +2736,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>غير متاح على هذا الكمبيوتر</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>جارٍ التحقق</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>لا توجد تطبيقات مفتوحة</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1، %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2176,6 +2946,88 @@
         <message>
             <source>VPN settings</source>
             <translation>إعدادات VPN</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>لندن</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>غائم جزئيًا</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>الطقس في %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>الطقس في %1، %2، %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>الطقس في %1، %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>التوقعات الكاملة</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>الطقس</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>في انتظار التوقعات</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>الآن</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>اليوم</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>العظمى %1، الصغرى %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>الرطوبة</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>العرض بـ °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>العرض بـ °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>الطقس في أي مكان؟</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>ابحث عن مكان</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>جارٍ البحث</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>لم يتم العثور على أماكن. تحقق من الإملاء أو جرّب بلدة أكبر قريبة.</translation>
         </message>
     </context>
     <context>
@@ -3617,6 +4469,34 @@
             <source>Add to desktop</source>
             <translation>إضافة إلى سطح المكتب</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>إزالة من الشريط العلوي</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>تحرير الشريط العلوي</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>إعدادات الشريط العلوي</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>اسحب لنقل العناصر. اسحبها خارج الشريط لإزالتها.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>تجاهل</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>حفظ</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>فتح موقع الملف</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3651,6 +4531,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>المس قارئ بصمة الإصبع</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>رمز PIN هذا لم ينجح</translation>
         </message>
     </context>
 </TS>

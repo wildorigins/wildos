@@ -1552,18 +1552,6 @@
             <translation>アカウントを追加</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 件のトラッカーをブロックしました</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 件のトラッカーをブロックしました</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>今週、すべてのメールの合計</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>上へ移動</translation>
         </message>
@@ -2390,10 +2378,6 @@
             <translation>メールを Wild OS に移行</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>メールはプロバイダーとこの PC に保存されます。追跡する画像はブロックされ、メッセージ内では何も実行されません。</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>アカウントを追加</translation>
         </message>
@@ -2603,10 +2587,6 @@ Move an account up or down: Alt+Up, Alt+Down</source>
         <message>
             <source>Show all</source>
             <translation>すべて表示</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>この PC 上で検索しました。外部には何も送信されません。</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3083,18 +3063,6 @@ Subject: %4</source>
             <translation>新しいグループ</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>アカウントと同期済み</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>この PC に保存</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>この PC に保存され、当社には送信されません</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Z から A に並べ替え</translation>
         </message>
@@ -3395,6 +3363,14 @@ Subject: %4</source>
         <message>
             <source>Copy the message's text</source>
             <translation>メッセージのテキストをコピー</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4679,10 +4655,6 @@ Subject: %4</source>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail、iCloud、その他の IMAP アカウント</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>ブロックしたトラッカー</translation>
         </message>
     </context>
     <context>

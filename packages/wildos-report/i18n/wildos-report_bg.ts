@@ -749,14 +749,6 @@
             <source>Your choice how</source>
             <translation>Вие избирате как</translation>
         </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>Нищо не се изпраща вместо вас</translation>
-        </message>
-        <message>
-            <source>There's no Wild OS server. You decide where it goes.</source>
-            <translation>Няма сървър на Wild OS. Вие решавате къде да отиде.</translation>
-        </message>
     </context>
     <context>
         <name>main</name>
@@ -767,10 +759,6 @@
         <message>
             <source>Tell us what went wrong</source>
             <translation>Кажете ни какво се е объркало</translation>
-        </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>Нищо не се изпраща вместо вас</translation>
         </message>
     </context>
 </TS>

@@ -911,8 +911,8 @@
             <translation>최근 항목</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>화면은 마지막 세션이 끝날 때의 모습이며 이 PC에만 보관됩니다</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>화면은 마지막 세션이 끝날 때의 모습입니다</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>다시 연결</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab 키로 수락하고 계속 입력하면 무시됩니다. 기록은 이 PC에만 보관됩니다</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab 키로 수락하고 계속 입력하면 무시됩니다</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>알려진 호스트</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>클라우드 동기화 안 함</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>호스트와 키는 이 PC에만 보관됩니다. 암호는 선택한 경우에만 키링에 저장됩니다.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>설정</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>새 스니펫</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>자주 실행하는 명령을 터미널의 측면 패널에 두고 입력하는 동안 제안받을 수 있습니다. 이 PC에만 보관됩니다.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>자주 실행하는 명령을 터미널의 측면 패널에 두고 입력하는 동안 제안받을 수 있습니다.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>터미널과 원격 데스크톱을 하나로</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>클라우드 동기화 안 함</translation>
         </message>
     </context>
     <context>

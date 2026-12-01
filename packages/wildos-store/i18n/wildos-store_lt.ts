@@ -1177,14 +1177,6 @@ Pasilaikykite viską, ką darote.</translation>
             <translation>Ieškokite programų arba anksčiau naudotos „Windows“ programos</translation>
         </message>
         <message>
-            <source>No account needed</source>
-            <translation>Paskyros nereikia</translation>
-        </message>
-        <message>
-            <source>The Store never asks who you are. Flathub sees your IP address when you download, like any website.</source>
-            <translation>Store niekada neklausia, kas esate. Flathub atsisiuntimo metu mato jūsų IP adresą, kaip ir bet kuri svetainė.</translation>
-        </message>
-        <message>
             <source>Uninstall %1?</source>
             <translation>Pašalinti „%1“?</translation>
         </message>
@@ -1754,8 +1746,8 @@ Pasilaikykite viską, ką darote.</translation>
     <context>
         <name>WildOSPage</name>
         <message>
-            <source>The apps we make. They come with Wild OS, cost nothing and need no account.</source>
-            <translation>Mūsų kuriamos programos. Jos pateikiamos kartu su Wild OS, nieko nekainuoja ir nereikalauja paskyros.</translation>
+            <source>The apps we make. They come with Wild OS.</source>
+            <translation>Mūsų kuriamos programos. Jos pateikiamos kartu su Wild OS.</translation>
         </message>
         <message>
             <source>Reinstall all</source>

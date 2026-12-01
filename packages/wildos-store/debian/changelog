@@ -1,3 +1,37 @@
+wildos-store (0.1.27) trixie; urgency=medium
+
+  * Animations use one ease out and settle on their target without
+    overshooting or springing back.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:18:44 +0000
+
+wildos-store (0.1.26) trixie; urgency=medium
+
+  * Small labels read in sentence case with ordinary letter spacing,
+    instead of spaced-out capitals.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:13:44 +0000
+
+wildos-store (0.1.25) trixie; urgency=medium
+
+  * Wild OS apps has a shorter introduction.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:30:05 +0000
+
+wildos-store (0.1.24) trixie; urgency=medium
+
+  * A .deb that would replace a part of Wild OS other parts need says so
+    and names it, rather than asking to try again after the next update,
+    which would never help.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 16:00:58 +0000
+
+wildos-store (0.1.23) trixie; urgency=medium
+
+  * The "No account needed" card is gone from the sidebar.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 16:01:53 +0000
+
 wildos-store (0.1.22) trixie; urgency=medium
 
   * In light mode a hover highlight fades in cleanly, without a grey

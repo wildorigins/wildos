@@ -418,7 +418,7 @@ Item {
                 leftPadding: 10
                 topPadding: 6
                 bottomPadding: 2
-                text: qsTr("Tab to accept, keep typing to ignore. History stays on this PC")
+                text: qsTr("Tab to accept, keep typing to ignore")
                 size: 12
                 font.family: "JetBrains Mono"
                 color: UI.Style.inkSubtle

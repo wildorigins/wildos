@@ -41,6 +41,7 @@ class Accessibility : public QObject
     Q_PROPERTY(bool onScreenKeyboardInstalled READ onScreenKeyboardInstalled CONSTANT)
     Q_PROPERTY(bool onScreenKeyboard READ onScreenKeyboard NOTIFY changed)
     Q_PROPERTY(bool stickyKeys READ stickyKeys NOTIFY changed)
+    Q_PROPERTY(bool stickyShortcut READ stickyShortcut NOTIFY changed)
     Q_PROPERTY(bool slowKeys READ slowKeys NOTIFY changed)
     Q_PROPERTY(int slowKeysDelay READ slowKeysDelay NOTIFY changed)
     Q_PROPERTY(bool bounceKeys READ bounceKeys NOTIFY changed)
@@ -77,6 +78,7 @@ public:
     bool onScreenKeyboardInstalled() const { return m_keyboardInstalled; }
     bool onScreenKeyboard() const { return m_onScreenKeyboard; }
     bool stickyKeys() const { return m_stickyKeys; }
+    bool stickyShortcut() const { return m_stickyShortcut; }
     bool slowKeys() const { return m_slowKeys; }
     int slowKeysDelay() const { return m_slowKeysDelay; }
     bool bounceKeys() const { return m_bounceKeys; }
@@ -108,6 +110,7 @@ public:
     Q_INVOKABLE QVariantList oskLanguages() const;
     Q_INVOKABLE QVariantList setOskLanguage(const QString &code, bool on);
     Q_INVOKABLE void setStickyKeys(bool on);
+    Q_INVOKABLE void setStickyShortcut(bool on);
     Q_INVOKABLE void setSlowKeys(bool on);
     Q_INVOKABLE void setSlowKeysDelay(int ms);
     Q_INVOKABLE void setBounceKeys(bool on);
@@ -156,6 +159,7 @@ private:
     bool m_keyboardInstalled = false;
     bool m_onScreenKeyboard = false;
     bool m_stickyKeys = false;
+    bool m_stickyShortcut = true;
     bool m_slowKeys = false;
     int m_slowKeysDelay = 500;
     bool m_bounceKeys = false;

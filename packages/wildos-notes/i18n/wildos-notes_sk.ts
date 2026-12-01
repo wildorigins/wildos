@@ -542,12 +542,12 @@
             <translation>Pripravuje sa</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Poznámky, zoznamy a nápady</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Poznámky uložené ako súbory v tomto počítači</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nič neopúšťa tento počítač</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N pre rýchlu poznámku</translation>
         </message>
     </context>
 </TS>

@@ -22,7 +22,7 @@ FocusScope {
     signal moveDown()
     signal moveUp()
     signal stepSelection(int step)
-    // Escape with nothing typed: the first Escape is the field's, to clear.
+    // Escape, typed or not: Start closes, as on Windows.
     signal escapePressed()
 
     implicitHeight: 46
@@ -48,6 +48,7 @@ FocusScope {
     }
 
     UI.SearchField {
+        escapeClearsFirst: false
         id: field
         anchors.fill: parent
         focus: true

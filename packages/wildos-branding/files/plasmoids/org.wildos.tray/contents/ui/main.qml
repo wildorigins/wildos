@@ -210,6 +210,24 @@ PlasmoidItem {
         }
     }
 
+    // An app's menu is open over the overflow popup: the popup stays until
+    // the menu has done its work, then closes.
+    property bool menuOpen: false
+
+    function menuClosed(): void {
+        menuAfter.restart();
+    }
+
+    Timer {
+        id: menuAfter
+        interval: 150
+        onTriggered: {
+            tray.menuOpen = false;
+            tray.expanded = false;
+        }
+    }
+
+    hideOnWindowDeactivate: !menuOpen
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     Plasmoid.title: qsTr("App icons")
     // Hidden, not Passive, when there is nothing to show: the panel then

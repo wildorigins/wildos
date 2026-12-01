@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Претрага</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Пронађите апликације, датотеке и подешавања</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Фасцикла или датотека</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Пустите је на траку или је изаберите овде</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Историја привремене меморије</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Последње ствари које сте копирали</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Снимци екрана и снимање екрана</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Тренутно се пушта</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Шта се пушта, са контролама</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Процесор</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Употреба и температура</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Меморија</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Колико се користи</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Графика</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Брзина мреже</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Преузимање и отпремање тренутно</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Диск</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Активност и слободан простор</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Батерија</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Напуњеност и преостало време</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Још један сат</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Град у другој временској зони</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Временска прогноза</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>Данас тамо где сте</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Хладњак</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Температура течности, пумпа и вентилатори</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Додај на средину</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Додај десно</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Додај лево</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Лична фасцикла</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Пројекти</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Радна површина</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Документи</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Преузимања</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Слике</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Музика</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Видео снимци</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Изаберите фасциклу за горњу траку</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Изаберите датотеку за горњу траку</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Пронађите шта да додате</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Ништа са тим именом не може на траку.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Изаберите фасциклу</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Било која фасцикла на овом рачунару или диску</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Изаберите датотеку</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>Отвара се у уобичајеној апликацији</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Назад</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Фасцикла %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Изаберите прозор или притисните Esc да остало оставите празно.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Додајте нешто овде</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Додај лево</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Додај на средину</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Додај десно</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>На батерију</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Потпуно напуњено</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Прикључено, не пуни се</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Пуњење</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Батерија</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Батерија %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>%1 до пуне</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>Преостало %1</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Батерија %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Подешавања напајања</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Статус</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Време до пуне</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Преостало време</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Око %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Capture (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Историја привремене меморије</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Историја привремене меморије (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Привремена меморија</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Шифровано и закључано</translation>
+            <source>%1 time %2</source>
+            <translation>Време у граду %1: %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Назад</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Још један сат</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Пронађите град</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Нема града са тим именом. Покушајте са државом или оближњим градом.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Течност %1°</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Течност %1°, графика %2°</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Пумпа</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Вентилатори</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Графика</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Течност</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Температура течности у последњем минуту</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Отвори Cooler</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Графика %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Процесор</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Употреба процесора у последњем минуту</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Температура</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Није пријављено</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Највише користи</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Провера</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Брзина</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Диск</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 слободно</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Диск, %1 слободно, активност %2</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Активност диска у последњем минуту</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Читање</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Писање</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Слободан простор</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 од %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Највише користи</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Провера</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Назив фасцикле</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Опције напајања</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 ГБ</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 ТБ</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 МБ</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 ГХц</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 МХц</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 о/мин</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>ГБ/с</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>МБ/с</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>КБ/с</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 минут</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 мин</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 сат</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 ч</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 мин</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 ч</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 ч %2 мин</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Графика</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Графика, није пријављено на овом рачунару</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Провера</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Није пријављено</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Употреба графике у последњем минуту</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Температура</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Највише користи</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Брзина</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Није пријављено на овом рачунару</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Ниједна апликација је не користи</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Још</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Фасцикла</translation>
         </message>
     </context>
     <context>
@@ -1031,10 +1621,6 @@
             <translation>Корисничко име</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Лозинка или ПИН</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Лозинка</translation>
         </message>
@@ -1106,13 +1692,17 @@
             <source>Power</source>
             <translation>Напајање</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>ПИН</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Пријава помоћу</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Лозинка или ПИН</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Лозинка</translation>
@@ -1148,6 +1738,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Тастатура</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>ПИН</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Пријава помоћу</translation>
         </message>
     </context>
     <context>
@@ -1206,6 +1804,95 @@
         <message>
             <source>Next track</source>
             <translation>Следећа песма</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Без наслова</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Тренутно се пушта</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Тренутно се пушта: %1, извођач %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Тренутно се пушта: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Претходна песма</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Паузирај</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Пусти</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Следећа песма</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Меморија</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Меморија у употреби у последњем минуту</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>У употреби</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Доступно</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Највише користи</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Провера</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Брзина мреже, преузимање %1, отпремање %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Брзина мреже</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Брзина преузимања у последњем минуту</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Преузимање</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Отпремање</translation>
         </message>
     </context>
     <context>
@@ -1492,6 +2179,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>Фасцикла %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 више није ту</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1506,10 +2204,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Отвори Управљач задацима</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Уклони са горње траке</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Уреди горњу траку</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Отвори Управљач задацима</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>Кликните десним тастером за опције</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>Пре 60 секунди</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Сада</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Претражите апликације, датотеке и подешавања</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Претрага</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Претрага (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1589,6 +2336,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Покушајте са Све да претражите све.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Назад</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Назад на Старт</translation>
         </message>
     </context>
     <context>
@@ -1773,10 +2528,6 @@
         <message>
             <source>Shut down</source>
             <translation>Искључи</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>Претрага остаје на овом рачунару. Ништа што укуцате не шаље се на мрежу.</translation>
         </message>
     </context>
     <context>
@@ -1979,6 +2730,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Није пријављено на овом рачунару</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Провера</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Нема отворених апликација</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2170,6 +2940,88 @@
         <message>
             <source>VPN settings</source>
             <translation>VPN подешавања</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>Лондон</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Делимично облачно</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>Временска прогноза: %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>Временска прогноза: %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>Временска прогноза: %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Потпуна прогноза</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Временска прогноза</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Чека се прогноза</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Сада</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Данас</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Највише %1, најмање %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Влажност</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Прикажи у °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Прикажи у °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Временска прогноза за које место?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Пронађите место</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Претрага</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Није пронађено ниједно место. Проверите правопис или покушајте са већим градом у близини.</translation>
         </message>
     </context>
     <context>
@@ -3611,6 +4463,34 @@
             <source>Holding no memory</source>
             <translation>Не заузима меморију</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Уклони са горње траке</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Уреди горњу траку</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Подешавања горње траке</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Превуците да бисте померили ставке. Превуците са траке да бисте уклонили.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Одбаци</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сачувај</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Отвори локацију датотеке</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3645,6 +4525,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Додирните читач отиска прста</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>Тај ПИН није радио</translation>
         </message>
     </context>
 </TS>

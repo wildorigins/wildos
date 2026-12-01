@@ -21,6 +21,17 @@
         </message>
     </context>
     <context>
+        <name>KeyboardName</name>
+        <message>
+            <source>Vietnamese (Telex)</source>
+            <translation>Vietnamese (Telex)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (VNI)</source>
+            <translation>Vietnamese (VNI)</translation>
+        </message>
+    </context>
+    <context>
         <name>Panel</name>
         <message>
             <source>Show the desktop</source>
@@ -37,6 +48,45 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Mga setting ng taskbar</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>Laki ng taskbar</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Posisyon</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Ibaba</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Itaas</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Kaliwa</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Kanan</translation>
+        </message>
+    </context>
+    <context>
+        <name>TaskbarStyle</name>
+        <message>
+            <source>Small</source>
+            <translation>Maliit</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>Malaki</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Standard</translation>
         </message>
     </context>
     <context>

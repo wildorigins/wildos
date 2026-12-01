@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 öppnas med %2 precis som du lämnade dem.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Tillgänglighet</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Klistriga tangenter är inaktiverade</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Tryck på Skift fem gånger för att aktivera dem igen.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Säkerhetsalternativ</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Vill du aktivera klistriga tangenter?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Med klistriga tangenter kan du trycka på tangenterna i en genväg, t.ex. Skift, Ctrl, Alt och Super, en i taget. Tryck på Skift fem gånger för att aktivera eller inaktivera dem.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Hjälpmedelsinställningar för tangentbordet</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Nej</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Aktivera</translation>
         </message>
     </context>
     <context>

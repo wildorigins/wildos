@@ -829,8 +829,8 @@
             <translation>Otwórz archiwum lub utwórz nowe</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>Archiwa ZIP, 7z, RAR, TAR i GZ otwierają się tutaj. Nic nie opuszcza tego komputera.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>Archiwa ZIP, 7z, RAR, TAR i GZ otwierają się tutaj.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR i GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nic nie opuszcza tego komputera</translation>
+            <source>Read only until you extract</source>
+            <translation>Tylko do odczytu, dopóki nie wyodrębnisz</translation>
         </message>
     </context>
 </TS>

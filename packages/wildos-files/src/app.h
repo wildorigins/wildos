@@ -1,5 +1,7 @@
 #pragma once
 
+#include <KConfigWatcher>
+
 #include <QObject>
 #include <QPointer>
 #include <QQmlEngine>
@@ -18,6 +20,11 @@ class App : public QObject
     QML_ELEMENT
     QML_SINGLETON
     Q_CLASSINFO("D-Bus Interface", "org.wildos.Files")
+    // Goes up each time the icon theme changes (a folder colour picked in
+    // Settings, light or dark mode), and is part of every icon's address,
+    // so open windows draw their icons again instead of keeping the
+    // pictures they already have.
+    Q_PROPERTY(int iconRevision READ iconRevision NOTIFY iconRevisionChanged)
 
 public:
     static App *instance();
@@ -38,12 +45,19 @@ public Q_SLOTS:
     Q_INVOKABLE void openWindow(const QList<QUrl> &urls, const QString &formatUdi = QString());
     Q_INVOKABLE void newWindow() { openWindow({}); }
 
+    int iconRevision() const { return m_iconRevision; }
+
+Q_SIGNALS:
+    void iconRevisionChanged();
+
 private:
     explicit App(QObject *parent = nullptr);
 
     QQmlApplicationEngine *m_engine = nullptr;
     QQmlComponent *m_component = nullptr;
     QPointer<QQuickWindow> m_choices;
+    KConfigWatcher::Ptr m_globals;
+    int m_iconRevision = 0;
 };
 
 // org.freedesktop.FileManager1, so "Show in folder" in browsers and other

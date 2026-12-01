@@ -1,0 +1,15 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+
+override_dh_auto_install:
+
+# Windows checkouts lose the executable bit; these must run.
+execute_after_dh_fixperms:
+	chmod 0755 debian/wildos-protect/usr/libexec/wildos/wildos-protectd
+	chmod 0755 debian/wildos-protect/usr/libexec/wildos/wildos-cold
+	chmod 0755 debian/wildos-protect/usr/lib/wildos-protect/cold-resume.sh
+	chmod 0755 debian/wildos-protect/usr/lib/systemd/system-sleep/wildos-sleep-cold

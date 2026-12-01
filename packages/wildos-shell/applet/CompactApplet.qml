@@ -251,7 +251,7 @@ PlasmaCore.ToolTipArea {
         Behavior on opacity {
             NumberAnimation {
                 duration: Kirigami.Units.shortDuration
-                easing.type: Easing.InOutQuad
+                easing: UI.Style.easeOut
             }
         }
     }
@@ -315,8 +315,11 @@ PlasmaCore.ToolTipArea {
         }
         // Wild OS: pop-ups from the taskbar sit 14 px above the pills and
         // 14 px in from the screen edge, as every flyout in the design does
-        // (bottom 90 px over a 62 px bar that is 14 px off the edge).
+        // (bottom 90 px over a 62 px bar that is 14 px off the edge). The
+        // same beside the taskbar standing on the left or right; the top
+        // bar standing there keeps its pop-ups against it.
         margin: Plasmoid.formFactor === PlasmaCore.Types.Horizontal ? 14
+            : Plasmoid.pluginName !== "org.wildos.topbar" ? 14
             : (Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentPrefersFloatingApplets) ? Kirigami.Units.largeSpacing : 0
 
         Behavior on margin {
@@ -325,7 +328,7 @@ PlasmaCore.ToolTipArea {
                 // using a duration larger than the panel animation results
                 // in a better-looking animation.
                 duration: Kirigami.Units.veryLongDuration
-                easing.type: Easing.OutCubic
+                easing: UI.Style.easeOut
             }
         }
 

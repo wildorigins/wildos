@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 atveras ar %2 tieši tā, kā tos atstājāt.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Pieejamība</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Lipīgie taustiņi ir izslēgti</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Lai tos atkal ieslēgtu, piecas reizes nospiediet Shift.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Drošības opcijas</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Vai ieslēgt lipīgos taustiņus?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Lipīgie taustiņi ļauj īsinājumtaustiņu taustiņus, piemēram, Shift, Ctrl, Alt un Super, nospiest pa vienam. Piecas reizes nospiežot Shift, tie tiek ieslēgti vai izslēgti.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Tastatūras pieejamības iestatījumi</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Nē</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Ieslēgt</translation>
         </message>
     </context>
     <context>

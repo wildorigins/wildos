@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Nastavitve</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nič ne zapusti tega računalnika</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Varnostne kopije gredo na vaš lasten pogon</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Priprava</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Šifrirano, na vašem pogonu</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Varnostno kopira na vaš pogon</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nič ne zapusti tega računalnika</translation>
+            <source>Encrypted</source>
+            <translation>Šifrirano</translation>
         </message>
     </context>
 </TS>

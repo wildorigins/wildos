@@ -21,6 +21,10 @@
 #                      "step download|install|firmware" as it goes. Exits 0
 #                      when done, 3 when there is nothing known to get, 6
 #                      when the download or install failed.
+#   install PPD-NAME   Gets the packages one driver in printer-catalogue.tsv
+#                      needs (Settings, when a printer is added by hand with
+#                      a driver Wild OS doesn't have yet). Same steps and
+#                      exit codes as get.
 #
 # The HP LaserJet 1000, 1005, 1018, 1020, P1005 to P1008 and P1505 also need
 # firmware sent to them each time they are switched on. HP's licence does
@@ -33,6 +37,7 @@ export LC_ALL=C
 PATH=/usr/sbin:/usr/bin:/sbin:/bin
 
 TABLE=/usr/share/wildos/printer-drivers.tsv
+CATALOGUE=/usr/share/wildos/printer-catalogue.tsv
 STATE=/run/wildos/printer-driver
 LOG=/var/log/wildos/printer-driver.log
 USB_BACKEND=/usr/lib/cups/backend/usb
@@ -145,32 +150,38 @@ get_firmware() {
     return 0
 }
 
+# Downloads, then installs, the packages named that aren't there yet. 0 done,
+# 6 failed.
+install_packages() {
+    need=$(missing "$1")
+    [ -n "$need" ] || return 0
+    log "install: $2: $need"
+    export WILDOS_RESTORE_LABEL="Before installing a printer driver"
+    echo "step download"
+    apt-get -q -o DPkg::Lock::Timeout=600 update >> "$LOG" 2>&1 || true
+    if ! apt-get -y -q --no-install-recommends -o DPkg::Lock::Timeout=600 \
+        -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
+        install --download-only $need >> "$LOG" 2>&1; then
+        log "install: download failed"
+        return 6
+    fi
+    echo "step install"
+    if ! apt-get -y -q --no-install-recommends -o DPkg::Lock::Timeout=600 \
+        -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
+        install $need >> "$LOG" 2>&1; then
+        log "install: apt failed"
+        return 6
+    fi
+    return 0
+}
+
 # Installs the packages for one device ID. 0 done or nothing to do, 3 not
 # in the table, 6 failed.
 get() {
     did=$1
     pkgs=$(packages_for "$did") || true
     [ -n "$pkgs" ] || return 3
-    need=$(missing "$pkgs")
-    if [ -n "$need" ]; then
-        log "install: $(name_of "$did"): $need"
-        export WILDOS_RESTORE_LABEL="Before installing a printer driver"
-        echo "step download"
-        apt-get -q -o DPkg::Lock::Timeout=600 update >> "$LOG" 2>&1 || true
-        if ! apt-get -y -q --no-install-recommends -o DPkg::Lock::Timeout=600 \
-            -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
-            install --download-only $need >> "$LOG" 2>&1; then
-            log "install: download failed"
-            return 6
-        fi
-        echo "step install"
-        if ! apt-get -y -q --no-install-recommends -o DPkg::Lock::Timeout=600 \
-            -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
-            install $need >> "$LOG" 2>&1; then
-            log "install: apt failed"
-            return 6
-        fi
-    fi
+    install_packages "$pkgs" "$(name_of "$did")" || return 6
     if [ -n "$(firmware_for "$did")" ]; then
         echo "step firmware"
         get_firmware "$did" || return 6
@@ -302,8 +313,22 @@ get)
     get "$2"
     exit $?
     ;;
+install)
+    device_id_ok "$2" || exit 2
+    [ "$(id -u)" -eq 0 ] || exit 2
+    # Only packages the catalogue names for this exact driver, never a
+    # name from the caller.
+    pkgs=$(PPD=$2 awk -F '\t' '$3 == ENVIRON["PPD"] { print $4; exit }' "$CATALOGUE")
+    [ -n "$pkgs" ] || exit 3
+    printf '%s\n' "$pkgs" | grep -qE '^[a-z0-9][a-z0-9+.-]*( [a-z0-9][a-z0-9+.-]*)*$' || exit 3
+    mkdir -p "$STATE"
+    exec 9> "$STATE/lock"
+    flock 9
+    install_packages "$pkgs" "$2"
+    exit $?
+    ;;
 *)
-    echo "usage: printer-driver plugged|ready INSTANCE | need|get DEVICE-ID" >&2
+    echo "usage: printer-driver plugged|ready INSTANCE | need|get DEVICE-ID | install PPD-NAME" >&2
     exit 2
     ;;
 esac

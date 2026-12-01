@@ -129,8 +129,42 @@ if [ "$1" = "configure" ] && [ -d /run/systemd/system ]; then
     # installed. It stops again here unless a time server was chosen in
     # Settings (systemd-timesyncd.service.d/wildos-time-source.conf).
     systemctl try-restart systemd-timesyncd.service || true
+    # Huge pages follow the power mode from now, not only after a restart.
+    systemctl start wildos-memory-mode.path wildos-memory-mode.service || true
 elif [ "$1" = "configure" ]; then
     systemctl enable systemd-oomd.service || true
+fi
+
+# The clock is set from a time server (systemd-timesyncd) unless Tor was
+# picked in Settings > Date and time (/etc/wildos/time-tor). Nothing else uses
+# Tor, so it doesn't run in the background then. Before this, no choice meant
+# Tor, so the update moves those PCs over too.
+if [ "$1" = "configure" ] && [ ! -e /etc/wildos/time-tor ]; then
+    mkdir -p /etc/wildos
+    if [ ! -e /etc/wildos/time-server ]; then
+        : > /etc/wildos/time-server
+        chmod 644 /etc/wildos/time-server
+    fi
+    systemctl enable systemd-timesyncd.service >/dev/null 2>&1 || true
+    systemctl disable tor.service >/dev/null 2>&1 || true
+    if [ -d /run/systemd/system ]; then
+        systemctl stop sdwdate-start-anondate-set-file-watcher.service sdwdate.service || true
+        systemctl stop tor.service || true
+        systemctl restart systemd-timesyncd.service || true
+    fi
+fi
+
+# Installs from before 0.1.24 mount the EFI partition without nofail, so
+# when a Windows partition app or a firmware update gave it a new ID, start
+# stopped in emergency mode. Only the /boot/efi line is touched, once.
+if [ "$1" = "configure" ] && [ -f /etc/fstab ] &&
+   awk '$1 !~ /^#/ && $2 == "/boot/efi" && $4 !~ /(^|,)nofail(,|$)/ { found = 1 } END { exit !found }' /etc/fstab; then
+    cp -p /etc/fstab /etc/fstab.wildos-before-nofail
+    awk 'BEGIN { OFS = "\t" }
+         $1 !~ /^#/ && $2 == "/boot/efi" && $4 !~ /(^|,)nofail(,|$)/ { $4 = $4 ",nofail,x-systemd.device-timeout=10s" }
+         { print }' /etc/fstab.wildos-before-nofail > /etc/fstab.wildos-new &&
+        chmod 644 /etc/fstab.wildos-new && mv -f /etc/fstab.wildos-new /etc/fstab
+    [ -d /run/systemd/system ] && systemctl daemon-reload || true
 fi
 
 #DEBHELPER#

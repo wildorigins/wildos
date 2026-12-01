@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Tekemäsi tallenteet näkyvät tässä.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Pysyy tässä tietokoneessa</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Tallenteet ja litteraatit</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Valmistellaan</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Tallenteet ja litteraatit</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Tallenna, merkitse ja litteroi</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Pysyy tässä tietokoneessa</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Litteraatit tehdään tässä tietokoneessa</translation>
         </message>
     </context>
 </TS>

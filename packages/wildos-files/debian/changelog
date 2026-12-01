@@ -1,3 +1,32 @@
+wildos-files (0.1.32) trixie; urgency=medium
+
+  * Animations use one ease out and settle on their target without
+    overshooting or springing back.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:18:44 +0000
+
+wildos-files (0.1.31) trixie; urgency=medium
+
+  * Groundwork for something new.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 17:00:00 +0000
+
+wildos-files (0.1.30) trixie; urgency=medium
+
+  * Open windows redraw their icons when the icon theme changes, so a new
+    folder colour shows on every folder at once, not only on folders not
+    yet seen.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 23:50:00 +0000
+
+wildos-files (0.1.29) trixie; urgency=medium
+
+  * Icons, Large icons and Extra large icons line up along the top of each
+    row, as in Windows and on the desktop, instead of stepping up and down
+    with the length of each name.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 16:03:45 +0000
+
 wildos-files (0.1.28) trixie; urgency=medium
 
   * In light mode a hover highlight fades in cleanly, without a grey

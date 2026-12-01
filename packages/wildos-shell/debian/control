@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: Wild OS Developers <dev@wildos.io>
 Build-Depends: debhelper-compat (= 13), cmake, qt6-base-dev, qt6-declarative-dev,
  extra-cmake-modules, kwin-dev (>= 4:6.3), kwin-dev (<< 4:6.4), libkf6config-dev,
- libkf6screen-dev, libkf6globalaccel-dev, libinput-dev (>= 1.27), pkgconf,
+ libkf6screen-dev, libkf6windowsystem-dev, libkf6globalaccel-dev, libinput-dev (>= 1.27), pkgconf,
  qt6-tools-dev, qt6-l10n-tools
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
@@ -24,7 +24,9 @@ Depends:
  qml6-module-qtqml-models,
  qml6-module-qtquick-shapes,
  qml6-module-qtquick-templates,
- wildos-ui,
+ wildos-ui (>= 0.1.41),
+# The sticky keys shortcut shows its prompt (StickyKeysShortcut on D-Bus).
+ wildos-system-dialogs (>= 0.1.28),
 Description: Wild OS changes to Plasma and KWin
  Patched copies of a few Plasma and KWin files, where the Wild OS design
  cannot be reached by configuration:

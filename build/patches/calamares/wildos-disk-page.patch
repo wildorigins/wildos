@@ -33,7 +33,9 @@ Description: The "Where should Wild OS go?" page and the disk editor of the Wild
     PartitionViewStep::jobs(), which runs after every page is done, puts the
     password stored under that key in its place, or takes the encryption off
     when wildosEncrypt is false. Without a password the install stops before
-    touching a disk.
+    touching a disk. When the Encryption page says encrypt but every Encrypt
+    switch in the disk editor was turned off, the page wins and the new
+    system, home and swap partitions are encrypted.
  .
  BIOS computers: no boot loader menu on the cards (GRUB goes on the disk
  being installed to). Installing alongside on an MBR disk whose primary
@@ -50,7 +52,9 @@ Description: The "Where should Wild OS go?" page and the disk editor of the Wild
     partitions, Encrypt and Erase and format switches, and the device path
     in small monospace; a live "Will erase / will create" summary; "Undo all
     changes"; Add partition and Delete. The system role adds its 1 GB
-    unencrypted start-up partition (/boot) itself. Continue needs a Wild OS
+    unencrypted start-up partition (/boot) itself, and on a UEFI computer an
+    EFI system partition when the disk has none. A disk with no partition
+    table gets GPT, so a brand new disk has free space to add partitions in. Continue needs a Wild OS
     system partition and a role for every new partition. Kept partitions
     only get a mount point; anything erased is made again from scratch.
 Author: Wild OS Developers <dev@wildos.io>
@@ -205,7 +209,7 @@ Forwarded: no
  
  #include <QFormLayout>
  #include <QMessageBox>
-@@ -375,11 +381,18 @@ PartitionViewStep::next()
+@@ -375,11 +381,18 @@
          {
              if ( !m_manualPartitionPage )
              {
@@ -225,7 +229,7 @@ Forwarded: no
              m_manualPartitionPage->selectDeviceByIndex( m_choicePage->lastSelectedDeviceIndex() );
              if ( m_core->isDirty() )
              {
-@@ -395,6 +408,7 @@ PartitionViewStep::back()
+@@ -395,6 +408,7 @@
  {
      if ( m_widget->currentWidget() != m_choicePage )
      {
@@ -233,7 +237,7 @@ Forwarded: no
          m_widget->setCurrentWidget( m_choicePage );
          m_choicePage->setLastSelectedDeviceIndex( m_manualPartitionPage->selectedDeviceIndex() );
  
-@@ -416,7 +430,7 @@ PartitionViewStep::isNextEnabled() const
+@@ -416,7 +430,7 @@
  
      if ( m_manualPartitionPage && m_widget->currentWidget() == m_manualPartitionPage )
      {
@@ -242,7 +246,7 @@ Forwarded: no
      }
  
      return false;
-@@ -464,6 +478,10 @@ void
+@@ -464,6 +478,10 @@
  PartitionViewStep::onActivate()
  {
      m_config->fillGSSecondaryConfiguration();
@@ -253,7 +257,7 @@ Forwarded: no
  
      // if we're coming back to PVS from the next VS
      if ( m_widget->currentWidget() == m_choicePage && m_config->installChoice() == Config::InstallChoice::Alongside )
-@@ -695,6 +713,7 @@ PartitionViewStep::onLeave()
+@@ -695,6 +713,7 @@
  
      if ( m_widget->currentWidget() == m_manualPartitionPage )
      {
@@ -261,7 +265,7 @@ Forwarded: no
          if ( PartUtils::isEfiSystem() )
          {
              const QString espMountPoint
-@@ -910,6 +929,7 @@ PartitionViewStep::setConfigurationMap( const QVariantMap& configurationMap )
+@@ -910,6 +929,7 @@
                  Calamares::getBool( configurationMap, "alwaysShowPartitionLabels", true ) );
      gs->insert( "enableLuksAutomatedPartitioning",
                  Calamares::getBool( configurationMap, "enableLuksAutomatedPartitioning", true ) );
@@ -269,7 +273,7 @@ Forwarded: no
  
      QString partitionTableName = Calamares::getString( configurationMap, "defaultPartitionTableType" );
      if ( partitionTableName.isEmpty() )
-@@ -944,9 +964,117 @@ PartitionViewStep::setConfigurationMap( const QVariantMap& configurationMap )
+@@ -944,9 +964,163 @@
      m_core->dirFSRestrictLayout().init( configurationMap.value( "directoryFilesystemRestrictions" ).toList() );
  }
  
@@ -314,6 +318,27 @@ Forwarded: no
 +        const QString password = Calamares::String::obscure( gs->value( passphraseKey ).toString() );
 +        int count = 0;
 +        const auto* devices = m_core->deviceModel();
++        const auto wrap = [ this, &password ]( Device* device, Partition* partition )
++        {
++            const FileSystem::Type inner = partition->fileSystem().type();
++            const QString label = partition->fileSystem().label();
++            auto* wrapped = dynamic_cast< FS::luks* >(
++                FileSystemFactory::create( KPMHelpers::luksGenerationToFSName( m_config->luksFileSystemType() ),
++                                           partition->firstSector(),
++                                           partition->lastSector(),
++                                           device->logicalSize() ) );
++            if ( !wrapped )
++            {
++                return false;
++            }
++            wrapped->createInnerFileSystem( inner );
++            wrapped->setPassphrase( password );
++            wrapped->setLabel( label );
++            partition->deleteFileSystem();
++            partition->setFileSystem( wrapped );
++            partition->setRoles( PartitionRole( partition->roles().roles() | PartitionRole::Luks ) );
++            return true;
++        };
 +        for ( int row = 0; row < devices->rowCount(); ++row )
 +        {
 +            Device* device = devices->deviceForIndex( devices->index( row ) );
@@ -339,22 +364,7 @@ Forwarded: no
 +                else if ( encrypt )
 +                {
 +                    // Turned off on an earlier pass, and on again.
-+                    const FileSystem::Type inner = partition->fileSystem().type();
-+                    const QString label = partition->fileSystem().label();
-+                    auto* wrapped = dynamic_cast< FS::luks* >(
-+                        FileSystemFactory::create( KPMHelpers::luksGenerationToFSName( m_config->luksFileSystemType() ),
-+                                                   partition->firstSector(),
-+                                                   partition->lastSector(),
-+                                                   device->logicalSize() ) );
-+                    if ( wrapped )
-+                    {
-+                        wrapped->createInnerFileSystem( inner );
-+                        wrapped->setPassphrase( password );
-+                        wrapped->setLabel( label );
-+                        partition->deleteFileSystem();
-+                        partition->setFileSystem( wrapped );
-+                        partition->setRoles( PartitionRole( partition->roles().roles() | PartitionRole::Luks ) );
-+                    }
++                    wrap( device, partition );
 +                }
 +                else if ( luks )
 +                {
@@ -368,6 +378,46 @@ Forwarded: no
 +                    partition->setRoles( PartitionRole( partition->roles().roles() & ~PartitionRole::Luks ) );
 +                }
 +            }
++        }
++        // The disk editor has an Encrypt switch on each partition, and the
++        // Encryption page after it has its own. When the page says encrypt
++        // but every switch was turned off, the page wins: the new system,
++        // home and swap partitions are encrypted, as the editor would have
++        // made them. Without this the install went on unencrypted with no
++        // disk password, and the recovery key step failed after the disk
++        // had already been changed.
++        if ( encrypt && count == 0 )
++        {
++            for ( int row = 0; row < devices->rowCount(); ++row )
++            {
++                Device* device = devices->deviceForIndex( devices->index( row ) );
++                for ( auto it = Calamares::Partition::PartitionIterator::begin( device );
++                      it != Calamares::Partition::PartitionIterator::end( device );
++                      ++it )
++                {
++                    Partition* partition = *it;
++                    const QString role = partition->property( "wildosRole" ).toString();
++                    if ( partition->state() != Partition::State::New
++                         || partition->roles().has( PartitionRole::Luks )
++                         || !( role == "system" || role == "home" || role == "swap" ) )
++                    {
++                        continue;
++                    }
++                    if ( wrap( device, partition ) )
++                    {
++                        m_passphraseLater.insert( partition );
++                        count++;
++                    }
++                }
++            }
++            if ( count == 0 )
++            {
++                return { Calamares::job_ptr( new StopJob(
++                    tr( "None of the new partitions can be encrypted. Go back and turn off encryption, "
++                        "or make a new Wild OS system partition.",
++                        "@info" ) ) ) };
++            }
++            cDebug() << "Encrypting" << count << "new partitions the disk editor left unencrypted";
 +        }
 +        if ( count > 0 && encrypt )
 +        {
@@ -1189,7 +1239,7 @@ Forwarded: no
  
 --- /dev/null
 +++ b/src/modules/partition/gui/DiskEditorPage.cpp
-@@ -0,0 +1,1344 @@
+@@ -0,0 +1,1381 @@
 +/* === This file is part of Calamares - <https://calamares.io> ===
 + *
 + *   SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
@@ -1860,7 +1910,10 @@ Forwarded: no
 +    }
 +    if ( role == "esp" )
 +    {
-+        return tr( "Windows start-up files" );
++        // One made here is for Wild OS alone; the one already on the disk
++        // is usually Windows', and Wild OS starts from it too.
++        return isPartitionNew( p ) || m_windowsPath.isEmpty() ? tr( "EFI start-up files" )
++                                                               : tr( "Windows start-up files" );
 +    }
 +    if ( role == "windows" )
 +    {
@@ -1898,6 +1951,14 @@ Forwarded: no
 +    if ( !d )
 +    {
 +        return;
++    }
++    // A brand new disk has no partition table, so the page had no free space
++    // to add a partition in. It gets GPT, as erasing the whole disk would
++    // give it; on a BIOS computer the system role adds the bios_grub
++    // partition GPT needs.
++    if ( !d->partitionTable() )
++    {
++        m_core->createPartitionTable( d, PartitionTable::gpt );
 +    }
 +    m_rows->m_sectorSize = d->logicalSize();
 +
@@ -2277,9 +2338,17 @@ Forwarded: no
 +    {
 +        needBoot = needBoot && e.role != "boot";
 +    }
++    // A UEFI computer starts from an EFI system partition. Windows disks
++    // have one already; a new or spare disk does not, so the system role
++    // makes it, as erasing the whole disk would.
++    bool needEsp = needBoot && PartUtils::isEfiSystem();
++    for ( const auto& e : m_entries )
++    {
++        needEsp = needEsp && e.role != "esp";
++    }
 +    // On an MBR disk a primary partition here and one for /boot must fit in
 +    // its four. A logical one (inside an extended partition) has no limit.
-+    if ( needBoot && mbr && !partRole.has( PartitionRole::Logical ) && primaryCount( d ) + 1 > 4 )
++    if ( needBoot && mbr && !partRole.has( PartitionRole::Logical ) && primaryCount( d ) + ( needEsp ? 2 : 1 ) > 4 )
 +    {
 +        rebuild();
 +        m_summary->setText( tr( "<b>No room for a start-up partition.</b> This disk already has four main "
@@ -2307,6 +2376,24 @@ Forwarded: no
 +        bios->setProperty( "wildosRole", QStringLiteral( "biosboot" ) );
 +        m_core->createPartition( d, bios, PartitionTable::Flag::BiosGrub );
 +        first = biosLast + 1;
++    }
++    if ( needEsp )
++    {
++        auto* gs = Calamares::JobQueue::instance()->globalStorage();
++        const qint64 espLast = first + PartUtils::efiFilesystemRecommendedSize() / d->logicalSize() - 1;
++        Partition* esp = KPMHelpers::createNewPartition( parent,
++                                                         *d,
++                                                         partRole,
++                                                         FileSystem::Fat32,
++                                                         gs->value( "efiSystemPartitionName" ).toString(),
++                                                         first,
++                                                         espLast,
++                                                         PartitionTable::Flags() );
++        PartitionInfo::setFormat( esp, true );
++        PartitionInfo::setMountPoint( esp, gs->value( "efiSystemPartition" ).toString() );
++        esp->setProperty( "wildosRole", QStringLiteral( "esp" ) );
++        m_core->createPartition( d, esp, KPM_PARTITION_FLAG_ESP );
++        first = espLast + 1;
 +    }
 +    if ( needBoot && ( last - first + 1 ) * d->logicalSize() > BOOT_SIZE + 20 * GB )
 +    {

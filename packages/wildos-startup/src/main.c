@@ -497,6 +497,28 @@ static void run(bool counting)
     }
 }
 
+/* A graphics driver the start-up files carry but only load for the manager
+ * (NVIDIA's own, see 90wildos-startup), one module name a line. Loaded only
+ * now that the manager is to be seen, so an ordinary start is unchanged. */
+static void load_gpu_driver(void)
+{
+    FILE *f = fopen("/etc/wildos-startup-gpu", "r");
+    if (!f)
+        return;
+    char mod[64];
+    while (fscanf(f, "%63s", mod) == 1) {
+        pid_t pid = fork();
+        if (pid == 0) {
+            execlp("modprobe", "modprobe", "-q", mod, (char *)NULL);
+            _exit(127);
+        }
+        int status;
+        if (pid > 0)
+            waitpid(pid, &status, 0);
+    }
+    fclose(f);
+}
+
 static int boot(void)
 {
     const char *how = asked();
@@ -532,6 +554,7 @@ static int boot(void)
         sm_env_save(env);
     }
 
+    load_gpu_driver();
     screen = sm_screen_open();
     if (!screen) {
         umount(BOOT);

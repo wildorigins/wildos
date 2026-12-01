@@ -5,7 +5,7 @@ import WildOS.Store
 import WildOS.UI as UI
 
 // The Store window as the StoreDiscover board draws it: a 248px sidebar
-// with the title, search, the sections and the privacy note, and the
+// with the title, search and the sections, and the
 // current page on the right under a 46px bar that holds the way back and
 // the window buttons.
 UI.AppWindow {
@@ -545,59 +545,6 @@ UI.AppWindow {
                     working: Catalog.workingCount > 0
                     current: root.current.section === "library"
                     onClicked: root.open("library")
-                }
-            }
-        }
-
-        // What the Store knows about the person using it, which is nothing
-        // beyond what any download gives away.
-        Rectangle {
-            id: privacy
-            x: 14
-            width: root.navWidth - 28
-            height: privacyRow.implicitHeight + 26
-            anchors.bottom: parent.bottom
-            anchors.bottomMargin: 14
-            // Larger text on a short window would push it over the
-            // sections; it steps aside rather than cover them.
-            visible: y > navScroll.y + nav.height + 14
-            radius: 12
-            color: Metrics.privacyCard
-            border.width: 1
-            border.color: Metrics.divider
-
-            Row {
-                id: privacyRow
-                x: 14
-                y: 13
-                width: parent.width - 28
-                spacing: 10
-
-                StoreIcon {
-                    name: "private"
-                    size: 18
-                    color: UI.Style.accent
-                }
-
-                Column {
-                    width: parent.width - 28
-                    spacing: 3
-
-                    UI.Label {
-                        width: parent.width
-                        text: qsTr("No account needed")
-                        font.weight: UI.Style.weightSemiBold
-                    }
-
-                    UI.Label {
-                        width: parent.width
-                        text: qsTr("The Store never asks who you are. Flathub sees your IP address when you download, like any website.")
-                        size: 12
-                        lineHeight: 1.45
-                        color: Metrics.inkSecondary
-                        wrapMode: Text.Wrap
-                        elide: Text.ElideNone
-                    }
                 }
             }
         }

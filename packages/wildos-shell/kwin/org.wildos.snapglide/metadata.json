@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "dev@wildos.io",
+                "Name": "Wild OS"
+            }
+        ],
+        "Category": "Appearance",
+        "Description": "Windows glide into place when they snap to a zone, a half or a quarter, as on Windows, instead of jumping there",
+        "EnabledByDefault": true,
+        "Id": "org.wildos.snapglide",
+        "License": "GPL-3.0-or-later",
+        "Name": "Snap glide",
+        "Version": "0.1.0",
+        "Website": "https://wildos.io"
+    },
+    "X-KDE-Ordering": 61,
+    "X-Plasma-API": "javascript"
+}

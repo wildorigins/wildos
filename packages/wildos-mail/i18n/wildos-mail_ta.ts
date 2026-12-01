@@ -1553,18 +1553,6 @@
             <translation>கணக்கைச் சேர்</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 டிராக்கர் தடுக்கப்பட்டது</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 டிராக்கர்கள் தடுக்கப்பட்டன</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>இந்த வாரம், அனைத்து அஞ்சலிலும்</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>மேலே நகர்த்து</translation>
         </message>
@@ -2393,10 +2381,6 @@
             <translation>உங்கள் அஞ்சலை Wild OS க்குக் கொண்டுவரவும்</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>உங்கள் அஞ்சல் உங்கள் வழங்குநரிடமும் இந்தக் கணினியிலும் இருக்கும். உங்களைக் கண்காணிக்கும் படங்கள் தடுக்கப்படுகின்றன, செய்திக்குள் எதுவும் இயங்காது.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>ஒரு கணக்கைச் சேர்</translation>
         </message>
@@ -2606,10 +2590,6 @@ Move an account up or down: Alt+Up, Alt+Down</source>
         <message>
             <source>Show all</source>
             <translation>அனைத்தையும் காட்டு</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>இந்தக் கணினியில் தேடப்பட்டது. எதுவும் எங்கும் அனுப்பப்படவில்லை.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3086,18 +3066,6 @@ Subject: %4</source>
             <translation>புதிய குழு</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>உங்கள் கணக்குகளுடன் ஒத்திசைக்கப்பட்டது</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>இந்தக் கணினியில் வைக்கப்பட்டது</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>இந்தக் கணினியில் சேமிக்கப்படும், எங்களிடம் ஒருபோதும் இல்லை</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Z முதல் A வரை வரிசைப்படுத்து</translation>
         </message>
@@ -3398,6 +3366,14 @@ Subject: %4</source>
         <message>
             <source>Copy the message's text</source>
             <translation>செய்தியின் உரையை நகலெடு</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4682,10 +4658,6 @@ Subject: %4</source>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud மற்றும் பிற IMAP கணக்குகள்</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>டிராக்கர்கள் தடுக்கப்பட்டன</translation>
         </message>
     </context>
     <context>

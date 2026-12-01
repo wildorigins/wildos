@@ -30,6 +30,10 @@ QString highContrastScheme();
 
 bool stickyKeys();
 void setStickyKeys(bool on);
+// Shift pressed five times turns sticky keys on or off (wildos-shell's KWin
+// plugin, and WildOS.UI on the lock and sign-in screens).
+bool stickyShortcut();
+void setStickyShortcut(bool on);
 bool slowKeys();
 int slowKeysDelay();
 void setSlowKeys(bool on);

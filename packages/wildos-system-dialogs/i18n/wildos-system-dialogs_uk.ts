@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 відкривається з %2 так, як ви їх залишили.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Спеціальні можливості</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Залипання клавіш вимкнено</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Натисніть Shift п'ять разів, щоб знову його ввімкнути.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Параметри безпеки</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Увімкнути залипання клавіш?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Залипання клавіш дає змогу натискати клавіші сполучення, як-от Shift, Ctrl, Alt і Super, по одній. П'ятикратне натискання Shift вмикає або вимикає його.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Параметри спеціальних можливостей клавіатури</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Ні</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Увімкнути</translation>
         </message>
     </context>
     <context>

@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Înregistrările pe care le faceți apar aici.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Rămâne pe acest PC</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Înregistrări și transcrieri</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Se pregătește</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Înregistrări și transcrieri</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Înregistrați, marcați și transcrieți</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Rămâne pe acest PC</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Transcrieri create pe acest PC</translation>
         </message>
     </context>
 </TS>

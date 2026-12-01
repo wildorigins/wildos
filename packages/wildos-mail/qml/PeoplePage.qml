@@ -469,16 +469,6 @@ Item {
                             }
                         }
                     }
-
-                    SyncNote {
-                        Layout.fillWidth: true
-                        Layout.leftMargin: 10
-                        Layout.rightMargin: 10
-                        Layout.topMargin: 8
-                        title: PeopleEngine.books.some(b => b.account) ? qsTr("Synced with your accounts") : qsTr("Kept on this PC")
-                        detail: qsTr("Stored on this PC, never with us")
-                        onClicked: page.manageAccounts()
-                    }
                 }
 
                 // A to Z.

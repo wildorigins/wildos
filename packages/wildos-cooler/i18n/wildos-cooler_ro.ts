@@ -1366,9 +1366,5 @@
             <source>Screen, pump and fans</source>
             <translation>Ecran, pompă și ventilatoare</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nimic nu părăsește acest PC</translation>
-        </message>
     </context>
 </TS>

@@ -749,14 +749,6 @@
             <source>Your choice how</source>
             <translation>Anda yang memilih caranya</translation>
         </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>Tidak ada yang dikirim untuk Anda</translation>
-        </message>
-        <message>
-            <source>There's no Wild OS server. You decide where it goes.</source>
-            <translation>Tidak ada server Wild OS. Anda yang menentukan ke mana laporan dikirim.</translation>
-        </message>
     </context>
     <context>
         <name>main</name>
@@ -767,10 +759,6 @@
         <message>
             <source>Tell us what went wrong</source>
             <translation>Beri tahu kami apa yang salah</translation>
-        </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>Tidak ada yang dikirim untuk Anda</translation>
         </message>
     </context>
 </TS>

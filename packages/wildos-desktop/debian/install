@@ -27,3 +27,6 @@ files/systemd/user/plasma-kaccess.service.d/90-wildos.conf usr/lib/systemd/user/
 files/systemd/fprintd.service.d/wildos.conf usr/lib/systemd/system/fprintd.service.d/
 files/systemd/user/plasma-xdg-desktop-portal-kde.service usr/lib/systemd/user/
 files/environment.d/60-wildos-kpipewire-encoder usr/lib/systemd/user-environment-generators/
+files/pipewire/50-wildos-switch-on-connect.conf usr/share/pipewire/pipewire-pulse.conf.d/
+files/sddm-display usr/libexec/wildos/
+files/systemd/sddm.service.d/wildos-display.conf usr/lib/systemd/system/sddm.service.d/

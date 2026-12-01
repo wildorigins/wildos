@@ -27,10 +27,11 @@ Text {
     color: Style.ink
     font.family: Style.fontFamily
     font.pixelSize: Style.px(size)
-    // Read through a property of its own: a binding on font that reads
-    // font.pixelSize runs again when it writes letterSpacing, which Qt
-    // reports as a binding loop. This one only changes with the size.
-    readonly property real trackedSize: font.pixelSize
+    // Worked out from the size, not read back from font.pixelSize: a binding
+    // that reads the font runs again when it writes letterSpacing, which Qt
+    // reports as a binding loop whenever the size changes (the taskbar's
+    // labels change size with it).
+    readonly property real trackedSize: Style.px(size)
     font.letterSpacing: Style.tracking(trackedSize)
     textFormat: Text.PlainText
     elide: Text.ElideRight

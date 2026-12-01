@@ -175,7 +175,7 @@ Item {
                     UI.Label {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
-                        text: qsTr("Screens are from the end of your last session, kept on this PC only")
+                        text: qsTr("Screens are from the end of your last session")
                         size: 13
                         color: UI.Style.inkMuted
                     }

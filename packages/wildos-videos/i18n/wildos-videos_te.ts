@@ -20,8 +20,8 @@
             <translation>జాబితాను దాచు</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>మీరు ఆపిన చోట నుండి కొనసాగుతుంది, ఈ PCలో మాత్రమే</translation>
+            <source>Picks up where you left off</source>
+            <translation>మీరు ఆపిన చోట నుండి కొనసాగుతుంది</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>సిద్ధం అవుతోంది</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>మీ వీడియోలు, ఈ PCలో</translation>
+            <source>Plays almost any video file</source>
+            <translation>దాదాపు ఏ వీడియో ఫైల్‌నైనా ప్లే చేస్తుంది</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>ఏదీ స్ట్రీమ్ చేయబడదు</translation>
+            <source>Picks up where you left off</source>
+            <translation>మీరు ఆపిన చోట నుండి కొనసాగుతుంది</translation>
         </message>
     </context>
 </TS>

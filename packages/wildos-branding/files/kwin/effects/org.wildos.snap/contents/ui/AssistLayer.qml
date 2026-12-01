@@ -76,10 +76,10 @@ Item {
         }
 
         Behavior on opacity {
-            NumberAnimation { duration: 140; easing.type: Easing.OutCubic }
+            NumberAnimation { duration: 140; easing: UI.Style.easeOut }
         }
         Behavior on scale {
-            NumberAnimation { duration: 140; easing.type: Easing.OutCubic }
+            NumberAnimation { duration: 140; easing: UI.Style.easeOut }
         }
 
         MouseArea {

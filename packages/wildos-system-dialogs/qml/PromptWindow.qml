@@ -22,7 +22,7 @@ Window {
     Surface {
         id: surface
         window: window
-        role: Prompts.showing === "notresponding" ? "dialog" : "prompt"
+        role: Prompts.showing === "notresponding" ? "dialog" : Prompts.showing === "stickykeys" ? "question" : "prompt"
         scope: "wildos-prompt"
         blurRect: loader.item ? Qt.rect(window.margin, window.margin, loader.item.width, loader.item.implicitHeight) : Qt.rect(0, 0, 0, 0)
         blurRadius: UI.Style.radiusLg
@@ -44,6 +44,7 @@ Window {
             case "windowsdevices": return windowsDevices;
             case "windowsstarting": return windowsStarting;
             case "compat32": return compat32;
+            case "stickykeys": return stickyKeys;
             default: return null;
             }
         }
@@ -155,6 +156,15 @@ Window {
             iconName: Prompts.info.iconName || ""
             onCancelled: Prompts.dismiss()
             onAccepted: Prompts.useWindowsMode()
+        }
+    }
+
+    Component {
+        id: stickyKeys
+        StickyKeysCard {
+            onDeclined: Prompts.dismiss()
+            onAccepted: Prompts.turnOnStickyKeys()
+            onSettingsChosen: Prompts.openKeyboardSettings()
         }
     }
 }

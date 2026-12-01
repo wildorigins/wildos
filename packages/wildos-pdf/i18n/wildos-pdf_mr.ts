@@ -390,7 +390,7 @@
             <translation>बंद करा</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
+            <source>Your signatures</source>
             <translation>तुमच्या स्वाक्षऱ्या</translation>
         </message>
         <message>
@@ -527,8 +527,8 @@
             <translation>वाचा, भरा आणि स्वाक्षरी करा</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>काहीही या PC बाहेर जात नाही</translation>
+            <source>The original stays as it is</source>
+            <translation>मूळ फाइल जशी आहे तशीच राहते</translation>
         </message>
     </context>
 </TS>

@@ -20,8 +20,8 @@
             <translation>De lijst verbergen</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Gaat verder waar je gebleven was, alleen op deze pc</translation>
+            <source>Picks up where you left off</source>
+            <translation>Gaat verder waar je gebleven was</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Voorbereiden</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Je video's, op deze pc</translation>
+            <source>Plays almost any video file</source>
+            <translation>Speelt bijna elk videobestand af</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Niets gestreamd</translation>
+            <source>Picks up where you left off</source>
+            <translation>Gaat verder waar je gebleven was</translation>
         </message>
     </context>
 </TS>

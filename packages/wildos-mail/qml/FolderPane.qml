@@ -5,13 +5,12 @@ import WildOS.Mail
 import WildOS.UI as UI
 
 // The folder pane (MailMicrosoft.dc, 236px): Favourites, then each account
-// with its folders, "Create new folder", and what Mail kept out this week.
+// with its folders and "Create new folder".
 Item {
     id: pane
 
     signal addAccount()
     signal createFolder(string accountId)
-    signal openPrivacy()
     // `from` is the row when the menu was asked for with the keyboard, so
     // it opens beside the row and not wherever the pointer was left.
     signal folderMenu(string accountId, string fullName, string name, string role, var from)
@@ -417,59 +416,6 @@ Item {
                     }
                     Item {
                         Layout.fillWidth: true
-                    }
-                }
-            }
-        }
-
-        // What Mail kept away from senders this week.
-        Rectangle {
-            Layout.fillWidth: true
-            Layout.leftMargin: 10
-            Layout.rightMargin: 10
-            Layout.bottomMargin: 12
-            Layout.topMargin: 8
-            implicitHeight: trackers.implicitHeight + 22
-            radius: UI.Style.radiusPanel
-            color: UI.Style.surfaceRest
-            border.width: 1
-            border.color: UI.Style.borderSubtle
-
-            MouseArea {
-                anchors.fill: parent
-                cursorShape: Qt.PointingHandCursor
-                onClicked: pane.openPrivacy()
-            }
-
-            RowLayout {
-                id: trackers
-                anchors.fill: parent
-                anchors.margins: 11
-                anchors.leftMargin: 12
-                spacing: 10
-
-                MailIcon {
-                    name: "shield-check"
-                    size: 18
-                    color: UI.Style.success
-                }
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    spacing: 2
-
-                    UI.Label {
-                        Layout.fillWidth: true
-                        text: MailEngine.trackersThisWeek === 1 ? qsTr("1 tracker blocked") : qsTr("%1 trackers blocked").arg(MailEngine.trackersThisWeek)
-                        size: 12
-                        font.weight: UI.Style.weightSemiBold
-                        elide: Text.ElideRight
-                    }
-                    UI.Label {
-                        Layout.fillWidth: true
-                        text: qsTr("This week, across all mail")
-                        size: 11
-                        color: UI.Style.inkMuted
-                        elide: Text.ElideRight
                     }
                 }
             }

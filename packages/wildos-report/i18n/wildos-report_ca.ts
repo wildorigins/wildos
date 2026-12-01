@@ -749,14 +749,6 @@
             <source>Your choice how</source>
             <translation>Tu tries com</translation>
         </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>No s'envia res automàticament</translation>
-        </message>
-        <message>
-            <source>There's no Wild OS server. You decide where it goes.</source>
-            <translation>No hi ha cap servidor de Wild OS. Tu decideixes on va.</translation>
-        </message>
     </context>
     <context>
         <name>main</name>
@@ -767,10 +759,6 @@
         <message>
             <source>Tell us what went wrong</source>
             <translation>Explica'ns què ha anat malament</translation>
-        </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>No s'envia res automàticament</translation>
         </message>
     </context>
 </TS>

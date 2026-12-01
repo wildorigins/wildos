@@ -542,12 +542,12 @@
             <translation>Voorbereiden</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Notities, lijsten en ideeën</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Notities als bestanden op deze pc</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Er verlaat niets deze pc</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N voor een snelle notitie</translation>
         </message>
     </context>
 </TS>

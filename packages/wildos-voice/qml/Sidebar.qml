@@ -4,9 +4,8 @@ import QtQuick.Templates as T
 import WildOS.Voice
 import WildOS.UI as UI
 
-// The list of recordings (AppVoice.dc): "Recordings" with search, the
-// recordings grouped Today, This week and Earlier, and the "Stays on this
-// PC" card at the foot.
+// The list of recordings (AppVoice.dc): "Recordings" with search, and the
+// recordings grouped Today, This week and Earlier.
 Rectangle {
     id: side
 
@@ -219,49 +218,6 @@ Rectangle {
                 text: side.query.length > 0 ? qsTr("No recordings match.") : qsTr("Recordings you make appear here.")
                 size: 13
                 color: UI.Style.inkMuted
-            }
-        }
-
-        Rectangle {
-            Layout.fillWidth: true
-            Layout.leftMargin: 12
-            Layout.rightMargin: 12
-            Layout.bottomMargin: 12
-            implicitHeight: footRow.implicitHeight + 22
-            radius: UI.Style.radiusPanel
-            color: UI.Style.surfaceRaised
-            border.width: 1
-            border.color: UI.Style.borderSubtle
-
-            Row {
-                id: footRow
-                anchors.left: parent.left
-                anchors.leftMargin: 12
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: 10
-
-                VoiceIcon {
-                    anchors.verticalCenter: parent.verticalCenter
-                    name: "shield-check"
-                    size: 18
-                    strokeWidth: 1.8
-                    color: VoiceStyle.safe
-                }
-                Column {
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: 2
-
-                    UI.Label {
-                        text: qsTr("Stays on this PC")
-                        size: 12
-                        font.weight: UI.Style.weightSemiBold
-                    }
-                    UI.Label {
-                        text: qsTr("Recordings and transcripts")
-                        size: 11
-                        color: UI.Style.inkMuted
-                    }
-                }
             }
         }
     }

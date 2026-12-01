@@ -390,8 +390,8 @@
             <translation>Đóng</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>CHỮ KÝ CỦA BẠN</translation>
+            <source>Your signatures</source>
+            <translation>Chữ ký của bạn</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Đọc, điền và ký</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Không có gì rời khỏi PC này</translation>
+            <source>The original stays as it is</source>
+            <translation>Bản gốc được giữ nguyên</translation>
         </message>
     </context>
 </TS>

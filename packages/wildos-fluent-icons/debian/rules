@@ -4,6 +4,8 @@ COMMIT := c8a244f571ef8fb47812bdc9dbce76546cedce69
 TARBALL := Fluent-icon-theme-$(COMMIT).tar.gz
 SHA256 := 07b6b593ab557e07f0a7cdb232cda99214af13fb74ad6ce1e77d666057647767
 ICONS := debian/wildos-fluent-icons/usr/share/icons
+# Fluent's folder colours (install.sh's theme_color), yellow being Wild OS's own.
+FOLDER_COLOURS := blue:198ee6 green:67cb6b grey:808080 orange:ff9c33 pink:ff5c93 purple:dc63ee red:ff6666 teal:32c8ba
 
 %:
 	dh $@
@@ -26,6 +28,32 @@ override_dh_auto_install:
 	# Names that pointed at them (com.brave.Browser and so on) would be
 	# broken links.
 	find $(ICONS) -xtype l -delete
+	# Folder colours for Settings > Colours: per colour, a hidden theme with
+	# only Fluent's folders in that colour, recoloured as install.sh does,
+	# on top of the light or dark Wild OS theme (WildOS-blue, WildOS-dark-blue).
+	# From 32 px up only, so the small plain folder glyphs stay as they are.
+	# Names that link to other links (folder-home to user-home to
+	# default-user-home) only find their target once that link is there, so
+	# the links are copied in a few passes.
+	set -e; places=build/Fluent-icon-theme-$(COMMIT)/src/scalable/places; \
+	for pair in $(FOLDER_COLOURS); do \
+		name=$${pair%%:*}; hex=$${pair#*:}; \
+		mkdir -p $(ICONS)/WildOS-$$name/scalable/places $(ICONS)/WildOS-dark-$$name; \
+		for svg in $$(grep -l '#198ee6' $$places/*.svg); do \
+			sed "s/#198ee6/#$$hex/g" $$svg > $(ICONS)/WildOS-$$name/scalable/places/$${svg##*/}; \
+		done; \
+		for pass in 1 2 3 4; do \
+			for link in build/Fluent-icon-theme-$(COMMIT)/links/scalable/places/*.svg; do \
+				[ -e $(ICONS)/WildOS-$$name/scalable/places/$$(readlink $$link) ] && cp -P $$link $(ICONS)/WildOS-$$name/scalable/places/ || true; \
+			done; \
+		done; \
+		ln -s ../WildOS-$$name/scalable $(ICONS)/WildOS-dark-$$name/scalable; \
+		for base in WildOS WildOS-dark; do \
+			printf '%s\n' '[Icon Theme]' "Name=Wild OS, $$name folders" "Inherits=$$base" 'Hidden=true' \
+				'Directories=scalable/places' '' '[scalable/places]' 'Context=Places' 'Size=64' \
+				'MinSize=32' 'MaxSize=512' 'Type=Scalable' > $(ICONS)/$$base-$$name/index.theme; \
+		done; \
+	done
 	# install.sh builds a cache per theme; dh_icons rebuilds them on the
 	# installed system instead.
 	rm -f $(ICONS)/*/icon-theme.cache

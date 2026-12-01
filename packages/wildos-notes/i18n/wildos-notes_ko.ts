@@ -542,12 +542,12 @@
             <translation>준비 중</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>메모, 목록, 아이디어</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>이 PC에 파일로 보관되는 메모</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>어떤 것도 이 PC 밖으로 나가지 않습니다</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N으로 빠른 메모</translation>
         </message>
     </context>
 </TS>

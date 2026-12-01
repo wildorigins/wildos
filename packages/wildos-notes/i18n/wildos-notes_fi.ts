@@ -542,12 +542,12 @@
             <translation>Valmistellaan</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Muistiinpanot, luettelot ja ideat</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Muistiinpanot tiedostoina tässä tietokoneessa</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Mikään ei poistu tästä tietokoneesta</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N avaa pikamuistiinpanon</translation>
         </message>
     </context>
 </TS>

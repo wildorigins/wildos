@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Indstillinger</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Intet forlader denne pc</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Sikkerhedskopier gemmes på dit eget drev</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Gør klar</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Krypteret, på dit eget drev</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Sikkerhedskopierer til dit eget drev</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Intet forlader denne pc</translation>
+            <source>Encrypted</source>
+            <translation>Krypteret</translation>
         </message>
     </context>
 </TS>

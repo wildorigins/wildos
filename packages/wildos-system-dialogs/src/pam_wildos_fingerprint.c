@@ -1,5 +1,5 @@
-// pam_wildos_fingerprint: sudo in a terminal takes a password or a finger,
-// whichever comes first, from one prompt.
+// pam_wildos_fingerprint: sudo in a terminal takes a password, a finger or
+// an approval on the linked phone, whichever comes first, from one prompt.
 //
 // pam_fprintd can only wait for the finger or let the password through, one
 // after the other, so Wild OS's common-auth asks for an empty password to mean
@@ -14,22 +14,32 @@
 // PAM_SUCCESS, which the wildos-fingerprint profile turns into a jump to
 // faillock's authsucc, as pam_fprintd's success already did.
 //
+// A linked phone set up to approve for the account (Settings > Phone, which
+// puts its key in /etc/wildos/link-approvers/<uid>/) is asked at the same
+// time through wildos-link-approve, run as root: it makes the request,
+// carries it to the phone through the user's phone link and checks the
+// phone's signature itself. Exit 0 approves; a no or a bad answer says so
+// and leaves the password (and finger); out of reach stays quiet.
+//
 // Whenever this cannot do the job properly it returns PAM_IGNORE and changes
 // nothing, so the stack carries on exactly as it did before this module:
 // another service than sudo, sudo -n/-S/-A or a custom -p prompt, no
-// terminal, the "administrator prompts" fingerprint switch off, no enrolled
-// finger, or a locked password.
+// terminal, neither a finger (the "administrator prompts" switch on and one
+// enrolled) nor a phone set up, or a locked password.
 
 #define _GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>
 #include <ftw.h>
+#include <dirent.h>
 #include <poll.h>
+#include <pwd.h>
 #include <shadow.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/syscall.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <termios.h>
@@ -40,6 +50,8 @@
 #include <security/pam_modules.h>
 
 #define FPRINTD_VERIFY "/usr/bin/fprintd-verify"
+#define LINK_APPROVE "/usr/libexec/wildos/wildos-link-approve"
+#define APPROVERS "/etc/wildos/link-approvers"
 #define SWITCHES "/etc/wildos/fingerprint.conf"
 #define PRINTS "/var/lib/fprint"
 #define ADVANCED "/etc/wildos/advanced-protection"
@@ -256,6 +268,103 @@ static int ordinary_sudo(void)
     return 1;
 }
 
+// A phone key in the approvers folder for this account, and the checker.
+static int phone_set_up(const char *user)
+{
+    const struct passwd *pw = getpwnam(user);
+    char path[128];
+    DIR *dir;
+    struct dirent *entry;
+    int found = 0;
+
+    if (!pw || pw->pw_uid == 0 || access(LINK_APPROVE, X_OK) < 0)
+        return 0;
+    snprintf(path, sizeof path, APPROVERS "/%u", (unsigned)pw->pw_uid);
+    dir = opendir(path);
+    if (!dir)
+        return 0;
+    while (!found && (entry = readdir(dir))) {
+        size_t len = strlen(entry->d_name);
+        found = len > 4 && !strcmp(entry->d_name + len - 4, ".pub");
+    }
+    closedir(dir);
+    return found;
+}
+
+// The command sudo was asked to run, for the phone to show.
+static void sudo_command(char *out, size_t size)
+{
+    char buf[4096];
+    ssize_t n;
+    size_t len = 0, at = 0;
+    int fd = open("/proc/self/cmdline", O_RDONLY | O_CLOEXEC);
+
+    out[0] = 0;
+    if (fd < 0)
+        return;
+    while (len < sizeof buf - 1 && (n = read(fd, buf + len, sizeof buf - 1 - len)) > 0)
+        len += n;
+    close(fd);
+    buf[len] = 0;
+    for (size_t i = strlen(buf) + 1; i < len && at + 2 < size; i += strlen(buf + i) + 1) {
+        if (at)
+            out[at++] = ' ';
+        at += snprintf(out + at, size - at, "%s", buf + i);
+        if (at >= size)
+            at = size - 1;
+    }
+    out[at] = 0;
+}
+
+// wildos-link-approve as root, its end watched through a pidfd.
+static pid_t start_phone(const char *user, const char *command, int *done)
+{
+    pid_t pid = fork();
+
+    if (pid < 0)
+        return -1;
+    if (pid == 0) {
+        char *const args[] = { "wildos-link-approve", (char *)user, "admin", "Run a command as administrator",
+                               (char *)command, "sudo in a terminal", NULL };
+        char *const env[] = { "PATH=/usr/bin:/bin", "LC_ALL=C.UTF-8", NULL };
+        int null = open("/dev/null", O_RDWR);
+
+        if (setresgid(0, 0, 0) < 0 || setresuid(0, 0, 0) < 0)
+            _exit(2);
+        if (null >= 0) {
+            dup2(null, 0);
+            dup2(null, 1);
+            dup2(null, 2);
+        }
+        signal(SIGINT, SIG_DFL);
+        signal(SIGQUIT, SIG_DFL);
+        signal(SIGTSTP, SIG_DFL);
+        execve(LINK_APPROVE, args, env);
+        _exit(2);
+    }
+    *done = (int)syscall(SYS_pidfd_open, pid, 0);
+    if (*done < 0) {
+        kill(pid, SIGTERM);
+        waitpid(pid, NULL, 0);
+        return -1;
+    }
+    return pid;
+}
+
+static void stop_phone(pid_t *pid, int *done)
+{
+    if (*done >= 0) {
+        close(*done);
+        *done = -1;
+    }
+    if (*pid > 0) {
+        // The checker takes its relay child with it.
+        kill(*pid, SIGTERM);
+        waitpid(*pid, NULL, 0);
+        *pid = -1;
+    }
+}
+
 static pid_t start_verify(const char *user, int *out)
 {
     int pipefd[2];
@@ -322,6 +431,19 @@ static void say(int tty, const char *text)
     }
 }
 
+// The prompt names only the ways still listening.
+static void set_prompt(char *prompt, size_t size, const char *user, int finger, int phone)
+{
+    if (finger && phone)
+        snprintf(prompt, size, "[sudo] password, fingerprint or phone for %s: ", user);
+    else if (phone)
+        snprintf(prompt, size, "[sudo] password or approve on your phone, for %s: ", user);
+    else if (finger)
+        snprintf(prompt, size, "[sudo] password or fingerprint for %s: ", user);
+    else
+        snprintf(prompt, size, "[sudo] password for %s: ", user);
+}
+
 // The prompt again after a message, with a star for each key already typed.
 static void reprompt(int tty, const char *prompt, size_t typed, size_t *shown)
 {
@@ -336,9 +458,10 @@ PAM_EXTERN int pam_sm_authenticate(pam_handle_t *pamh, int flags, int argc, cons
     const void *token = NULL;
     char prompt[300], line[1024], out[512];
     size_t used = 0, outlen = 0, shown = 0;
+    char command[300];
     int tty, verify_out = -1, tries = 0, matched = 0, result = PAM_IGNORE;
-    int listening, discard = 0;
-    pid_t verify = -1;
+    int listening, discard = 0, finger, phone, phone_done = -1;
+    pid_t verify = -1, approve = -1;
     struct termios saved, quiet;
     struct sigaction act, old_int, old_quit, old_tstp;
     sigset_t mask;
@@ -362,9 +485,11 @@ PAM_EXTERN int pam_sm_authenticate(pam_handle_t *pamh, int flags, int argc, cons
         return PAM_IGNORE;
     if (pam_get_item(pamh, PAM_USER, (const void **)&user) != PAM_SUCCESS || !name_ok(user))
         return PAM_IGNORE;
-    if (!switch_on() || !enrolled(user) || locked(user) || !password_recent(user) || !ordinary_sudo())
+    if (locked(user) || !password_recent(user) || !ordinary_sudo())
         return PAM_IGNORE;
-    if (access(FPRINTD_VERIFY, X_OK) < 0)
+    finger = switch_on() && enrolled(user) && access(FPRINTD_VERIFY, X_OK) == 0;
+    phone = phone_set_up(user);
+    if (!finger && !phone)
         return PAM_IGNORE;
 
     tty = open("/dev/tty", O_RDWR | O_NOCTTY | O_CLOEXEC);
@@ -375,8 +500,13 @@ PAM_EXTERN int pam_sm_authenticate(pam_handle_t *pamh, int flags, int argc, cons
         return PAM_IGNORE;
     }
 
-    verify = start_verify(user, &verify_out);
-    if (verify < 0) {
+    if (finger)
+        verify = start_verify(user, &verify_out);
+    if (phone) {
+        sudo_command(command, sizeof command);
+        approve = start_phone(user, command, &phone_done);
+    }
+    if (verify < 0 && approve < 0) {
         close(tty);
         return PAM_IGNORE;
     }
@@ -402,14 +532,16 @@ PAM_EXTERN int pam_sm_authenticate(pam_handle_t *pamh, int flags, int argc, cons
     quiet.c_cc[VTIME] = 0;
     tcsetattr(tty, TCSAFLUSH, &quiet);
 
-    snprintf(prompt, sizeof prompt, "[sudo] password or fingerprint for %s: ", user);
+    set_prompt(prompt, sizeof prompt, user, verify >= 0, approve >= 0);
     reprompt(tty, prompt, 0, &shown);
     deadline = time(NULL) + WAIT_SECONDS;
 
     for (;;) {
-        struct pollfd fds[2] = {
+        // A closed fd is -1, which poll skips.
+        struct pollfd fds[3] = {
             { .fd = tty, .events = POLLIN },
             { .fd = verify_out, .events = POLLIN },
+            { .fd = phone_done, .events = POLLIN },
         };
         time_t left = deadline - time(NULL);
         struct timespec wait = { .tv_sec = left > 0 ? left : 0 };
@@ -420,7 +552,7 @@ PAM_EXTERN int pam_sm_authenticate(pam_handle_t *pamh, int flags, int argc, cons
             result = PAM_AUTH_ERR;
             break;
         }
-        n = ppoll(fds, verify_out >= 0 ? 2 : 1, &wait, &mask);
+        n = ppoll(fds, 3, &wait, &mask);
         if (interrupted)
             break;
         if (n < 0) {
@@ -494,6 +626,29 @@ PAM_EXTERN int pam_sm_authenticate(pam_handle_t *pamh, int flags, int argc, cons
             break;
         }
 
+        if (phone_done >= 0 && (fds[2].revents & POLLIN)) {
+            int status = 0;
+
+            close(phone_done);
+            phone_done = -1;
+            waitpid(approve, &status, 0);
+            approve = -1;
+            if (WIFEXITED(status) && WEXITSTATUS(status) == 0) {
+                say(tty, "\nApproved on your phone.\n");
+                result = PAM_SUCCESS;
+                break;
+            }
+            set_prompt(prompt, sizeof prompt, user, verify_out >= 0, 0);
+            if (WIFEXITED(status) && WEXITSTATUS(status) == 1) {
+                say(tty, verify_out >= 0 ? "\nNot approved on your phone. Use your fingerprint or type your password.\n"
+                                         : "\nNot approved on your phone. Type your password.\n");
+                reprompt(tty, prompt, used, &shown);
+            }
+            if (verify_out < 0)
+                listening = 0;
+            continue;
+        }
+
         if (verify_out >= 0 && (fds[1].revents & (POLLIN | POLLHUP | POLLERR))) {
             ssize_t got = read(verify_out, out + outlen, sizeof out - 1 - outlen);
             char *nl;
@@ -543,21 +698,24 @@ PAM_EXTERN int pam_sm_authenticate(pam_handle_t *pamh, int flags, int argc, cons
                 say(tty, "\nFingerprint not recognised. Try again, or type your password.\n");
                 reprompt(tty, prompt, used, &shown);
                 verify = start_verify(user, &verify_out);
-                if (verify < 0)
+                if (verify < 0 && approve < 0)
                     listening = 0;
             } else {
+                set_prompt(prompt, sizeof prompt, user, 0, approve >= 0);
                 if (tries >= FINGER_TRIES)
                     say(tty, "\nFingerprint not recognised. Type your password.\n");
                 else
                     say(tty, "\nThe fingerprint reader stopped. Type your password.\n");
                 reprompt(tty, prompt, used, &shown);
-                listening = 0;
+                if (approve < 0)
+                    listening = 0;
             }
         }
     }
 
     explicit_bzero(line, sizeof line);
     stop_verify(&verify, &verify_out);
+    stop_phone(&approve, &phone_done);
     tcsetattr(tty, TCSAFLUSH, &saved);
     close(tty);
     sigaction(SIGTSTP, &old_tstp, NULL);

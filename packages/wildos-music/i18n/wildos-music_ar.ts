@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>قائمة تشغيل جديدة</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>مجلد الموسيقى</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>ملفاتك، دون بث</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>فتح مجلد الموسيقى في الملفات</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>جارٍ التجهيز</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>أغانيك، على هذا الكمبيوتر</translation>
+            <source>Plays the music on this PC</source>
+            <translation>يشغّل الموسيقى الموجودة على هذا الكمبيوتر</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

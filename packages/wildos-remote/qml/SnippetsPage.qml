@@ -39,7 +39,7 @@ Item {
         }
         UI.Label {
             Layout.fillWidth: true
-            text: qsTr("Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.")
+            text: qsTr("Commands you run often, ready in the terminal's side panel, and offered as you type.")
             size: 14
             color: UI.Style.inkMuted
             wrapMode: Text.Wrap

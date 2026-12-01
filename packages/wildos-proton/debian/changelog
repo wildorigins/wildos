@@ -1,0 +1,7 @@
+wildos-proton (0.1.0) trixie; urgency=medium
+
+  * Windows games in Steam run the way they do on Windows: mods load, HDR
+    works on an HDR screen, and games installed in Windows play without
+    being copied.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 21:00:00 +0000

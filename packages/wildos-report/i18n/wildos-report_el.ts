@@ -749,14 +749,6 @@
             <source>Your choice how</source>
             <translation>Εσείς επιλέγετε πώς</translation>
         </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>Τίποτα δεν στέλνεται αυτόματα</translation>
-        </message>
-        <message>
-            <source>There's no Wild OS server. You decide where it goes.</source>
-            <translation>Δεν υπάρχει διακομιστής του Wild OS. Εσείς αποφασίζετε πού θα πάει.</translation>
-        </message>
     </context>
     <context>
         <name>main</name>
@@ -767,10 +759,6 @@
         <message>
             <source>Tell us what went wrong</source>
             <translation>Πείτε μας τι πήγε στραβά</translation>
-        </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>Τίποτα δεν στέλνεται αυτόματα</translation>
         </message>
     </context>
 </TS>

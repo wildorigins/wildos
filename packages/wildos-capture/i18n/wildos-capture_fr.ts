@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Annotez-la, puis enregistrez-la ou partagez-la</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Captures et enregistrements d'écran</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Rien ne quitte ce PC</translation>
+            <source>Saves to Pictures</source>
+            <translation>Enregistre dans Images</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Annuler</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Les numérisations restent sur ce PC.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

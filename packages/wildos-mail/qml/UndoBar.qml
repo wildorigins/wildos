@@ -31,7 +31,7 @@ Rectangle {
     Behavior on opacity {
         NumberAnimation {
             duration: bar.shown ? 160 : 120
-            easing.type: Easing.OutCubic
+            easing: UI.Style.easeOut
         }
     }
     transform: Translate {

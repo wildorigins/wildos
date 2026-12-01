@@ -68,8 +68,8 @@ QObject *makeSplash(QQmlEngine *engine)
         {QStringLiteral("accent"), QColor(QStringLiteral("#45dbe8"))},
         {QStringLiteral("accentDeep"), QColor(QStringLiteral("#0a8193"))},
         {QStringLiteral("status"), QCoreApplication::translate("main", "Getting ready")},
-        {QStringLiteral("noteStart"), QCoreApplication::translate("main", "Your videos, on this PC")},
-        {QStringLiteral("noteEnd"), QCoreApplication::translate("main", "Nothing streamed")},
+        {QStringLiteral("noteStart"), QCoreApplication::translate("main", "Plays almost any video file")},
+        {QStringLiteral("noteEnd"), QCoreApplication::translate("main", "Picks up where you left off")},
         {QStringLiteral("showDelay"), 0},
         {QStringLiteral("minimumTime"), 900},
     };

@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Снимци које направите појављују се овде.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Остаје на овом рачунару</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Снимци и транскрипти</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Припрема</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Снимци и транскрипти</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Снимајте, означавајте и транскрибујте</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Остаје на овом рачунару</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Транскрипти направљени на овом рачунару</translation>
         </message>
     </context>
 </TS>

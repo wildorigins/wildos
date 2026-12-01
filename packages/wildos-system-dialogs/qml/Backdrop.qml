@@ -40,7 +40,7 @@ Window {
         from: 0
         to: 1
         duration: UI.Style.motionFast
-        easing.type: Easing.OutCubic
+        easing: UI.Style.easeOut
     }
 
     function apply() {

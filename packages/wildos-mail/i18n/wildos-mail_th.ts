@@ -1552,18 +1552,6 @@
             <translation>เพิ่มบัญชี</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>บล็อกตัวติดตาม 1 ตัว</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>บล็อกตัวติดตาม %1 ตัว</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>สัปดาห์นี้ จากจดหมายทั้งหมด</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>ย้ายขึ้น</translation>
         </message>
@@ -2390,10 +2378,6 @@
             <translation>นำจดหมายของคุณมาที่ Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>จดหมายของคุณอยู่กับผู้ให้บริการของคุณและในพีซีเครื่องนี้ รูปภาพที่ติดตามคุณจะถูกบล็อก และไม่มีสิ่งใดทำงานภายในข้อความ</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>เพิ่มบัญชี</translation>
         </message>
@@ -2603,10 +2587,6 @@ Move an account up or down: Alt+Up, Alt+Down</source>
         <message>
             <source>Show all</source>
             <translation>แสดงทั้งหมด</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>ค้นหาในพีซีเครื่องนี้ ไม่มีสิ่งใดถูกส่งไปที่ใด</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3083,18 +3063,6 @@ Subject: %4</source>
             <translation>กลุ่มใหม่</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>ซิงค์กับบัญชีของคุณ</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>เก็บไว้ในพีซีเครื่องนี้</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>เก็บในพีซีเครื่องนี้ ไม่เก็บกับเรา</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>เรียง Z ถึง A</translation>
         </message>
@@ -3395,6 +3363,14 @@ Subject: %4</source>
         <message>
             <source>Copy the message's text</source>
             <translation>คัดลอกข้อความของจดหมาย</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4679,10 +4655,6 @@ Subject: %4</source>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>บัญชี Gmail, iCloud และ IMAP อื่นๆ</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>ตัวติดตามที่บล็อก</translation>
         </message>
     </context>
     <context>

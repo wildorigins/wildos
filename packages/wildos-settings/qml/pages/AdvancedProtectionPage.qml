@@ -29,26 +29,6 @@ PageScroll {
     readonly property bool hasVpn: NetworkSettings.vpns.length > 0
     readonly property bool presentingOn: notifications.inhibitNotificationsWhenScreenSharing && notifications.inhibitNotificationsWhenScreensMirrored
 
-    // Each row shown, and whether it is on; the lights are always on.
-    readonly property var rows: [
-        { shown: page.usbShown, on: page.usbOn },
-        { shown: page.installed.quiet_lock === true, on: page.values.quiet_lock === "on" },
-        { shown: true, on: page.values.fingerprint_hours > 0 },
-        { shown: true, on: page.values.restart_locked_hours > 0 },
-        { shown: true, on: page.values.radios_idle_off === "on" },
-        { shown: true, on: page.values.dns !== "off" },
-        { shown: true, on: NetworkSettings.killSwitch },
-        { shown: true, on: true },
-        { shown: true, on: page.values.clipboard_forget === "on" },
-        { shown: true, on: page.presentingOn },
-        { shown: page.installed.scrub_files === true, on: page.values.scrub_files === "on" },
-        { shown: true, on: page.values.usb_encrypt === "on" },
-        { shown: page.installed.guest === true, on: page.values.guest === "on" },
-        { shown: page.installed.safebox === true, on: page.values.safebox === "on" },
-        { shown: page.installed.panic_key === true, on: page.values.panic_key === "on" }
-    ]
-    readonly property int shownCount: rows.filter(r => r.shown).length
-    readonly property int onCount: rows.filter(r => r.shown && r.on).length
 
     NotificationManager.Settings {
         id: notifications
@@ -175,66 +155,197 @@ PageScroll {
         Layout.fillWidth: true
         spacing: 16
 
-        // How much is switched on.
+        // How strong is this PC? (Protect this PC, board Main): how hard it
+        // is to get into for someone holding it while it's off, from
+        // wildos-protectd's score, and the one step that helps most.
         Rectangle {
+            id: strengthCard
+
+            readonly property var score: ProtectPC.strength
+            readonly property int level: score.level !== undefined ? score.level : 0
+            readonly property var rungs: [qsTr("None"), qsTr("Weak"), qsTr("Fair"), qsTr("Strong"), qsTr("Very strong")]
+            property bool testing: false
+            property string testError: ""
+
+            Connections {
+                target: ProtectPC
+                function onStepDone(step, result) {
+                    if (step === "cold-test") {
+                        strengthCard.testing = false;
+                    }
+                }
+                function onStepFailed(step, message) {
+                    if (step === "cold-test") {
+                        strengthCard.testing = false;
+                        strengthCard.testError = message;
+                    }
+                }
+            }
+
+            visible: ProtectPC.available && score.rung !== undefined
             Layout.fillWidth: true
-            implicitHeight: heroRow.implicitHeight + 28
-            radius: 12
-            color: UI.Style.tone(0.05)
+            implicitHeight: strengthRow.implicitHeight + 48
+            radius: 14
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0; color: Qt.alpha(UI.Style.accent, 0.14) }
+                GradientStop { position: 1; color: UI.Style.tone(0.04) }
+            }
             border.width: 1
-            border.color: UI.Style.tone(0.07)
+            border.color: UI.Style.accentBorder
+
+            function gap(next) {
+                switch (next) {
+                case "encrypt":
+                    return qsTr("Your disk isn't encrypted, so anyone who takes this PC can read everything on it.");
+                case "add-tpm-pin":
+                    return qsTr("Your disk opens by itself when the PC is switched on. Adding a PIN means it doesn't.");
+                case "lockdown":
+                    return qsTr("Your disk is encrypted and opens with a password. While the PC is asleep, though, the key stays in memory, so only the lock screen stands in the way. A few minutes of set-up closes that gap.");
+                case "secure-boot":
+                    return qsTr("Secure Boot is off, so someone with this PC could change how it starts and catch your password the next time you type it.");
+                case "yubikey":
+                case "tpm-pin":
+                    return qsTr("Your disk opens with a password alone. A YubiKey or the TPM chip with a PIN limits guessing, so a short PIN is enough and a copied disk is no use.");
+                case "sleep-cold":
+                    return qsTr("A PC left asleep keeps its key in memory. Letting it go cold after a while means a lost PC soon needs your PIN again.");
+                case "backup-yubikey":
+                    return qsTr("Add a second YubiKey and keep it somewhere safe, in case you lose the first.");
+                default:
+                    return qsTr("This PC has everything Protect this PC can set up.");
+                }
+            }
 
             RowLayout {
-                id: heroRow
+                id: strengthRow
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
-                anchors.leftMargin: 18
-                anchors.rightMargin: 18
-                spacing: 18
-
-                Rectangle {
-                    Layout.preferredWidth: 46
-                    Layout.preferredHeight: 46
-                    radius: 23
-                    color: Qt.rgba(95 / 255, 211 / 255, 141 / 255, 0.16)
-
-                    PathIcon {
-                        anchors.centerIn: parent
-                        name: "shield-round-check"
-                        size: 24
-                        strokeWidth: 2.1
-                        color: UI.Style.success
-                    }
-                }
+                anchors.leftMargin: 26
+                anchors.rightMargin: 26
+                spacing: 28
 
                 ColumnLayout {
                     Layout.fillWidth: true
-                    spacing: 3
+                    spacing: 14
 
-                    UI.Label {
+                    RowLayout {
+                        spacing: 12
+
+                        Rectangle {
+                            Layout.preferredWidth: 44
+                            Layout.preferredHeight: 44
+                            radius: 10
+                            color: Qt.alpha(UI.Style.accent, 0.14)
+
+                            PathIcon {
+                                anchors.centerIn: parent
+                                name: "shield"
+                                size: 22
+                                color: UI.Style.accent
+                            }
+                        }
+
+                        ColumnLayout {
+                            spacing: 2
+
+                            UI.Label {
+                                text: qsTr("How strong is this PC?")
+                                size: 18
+                                font.weight: UI.Style.weightSemiBold
+                            }
+
+                            UI.Label {
+                                text: qsTr("If someone else got hold of it while it was switched off")
+                                size: 13
+                                color: UI.Style.inkMuted
+                            }
+                        }
+                    }
+
+                    // Five segments, one per rung; filled up to this PC's.
+                    RowLayout {
+                        Layout.maximumWidth: 440
                         Layout.fillWidth: true
-                        text: qsTr("%1 of %2 switched on").arg(page.onCount).arg(page.shownCount)
-                        size: 16.5
-                        font.weight: UI.Style.weightSemiBold
-                        wrapMode: Text.Wrap
+                        spacing: 6
+
+                        Repeater {
+                            model: 5
+
+                            Rectangle {
+                                required property int index
+                                Layout.fillWidth: true
+                                implicitHeight: 8
+                                radius: 3
+                                color: index <= strengthCard.level && strengthCard.level > 0 ? UI.Style.accent : UI.Style.tone(0.12)
+                            }
+                        }
+                    }
+
+                    RowLayout {
+                        Layout.maximumWidth: 440
+                        Layout.fillWidth: true
+
+                        Repeater {
+                            model: strengthCard.rungs
+
+                            UI.Label {
+                                required property int index
+                                required property string modelData
+                                Layout.fillWidth: true
+                                horizontalAlignment: index === 0 ? Text.AlignLeft : index === 4 ? Text.AlignRight : Text.AlignHCenter
+                                text: modelData
+                                size: 12
+                                color: index === strengthCard.level ? UI.Style.ink : UI.Style.inkSubtle
+                                font.weight: index === strengthCard.level ? UI.Style.weightSemiBold : UI.Style.weightRegular
+                            }
+                        }
                     }
 
                     UI.Label {
                         Layout.fillWidth: true
-                        text: qsTr("Extra protection for people who want it. None of it is needed for everyday use.")
+                        Layout.maximumWidth: 520
+                        text: strengthCard.testError.length > 0 ? strengthCard.testError : strengthCard.gap(strengthCard.score.next)
                         size: 13
-                        color: UI.Style.inkMuted
+                        color: strengthCard.testError.length > 0 ? UI.Style.warning : UI.Style.inkMuted
                         wrapMode: Text.Wrap
                     }
                 }
 
-                UI.Button {
-                    implicitHeight: 32
-                    text: qsTr("Reset to defaults")
-                    enabled: page.ready
-                    busy: Advanced.busyKey === "reset"
-                    onClicked: resetDialog.open()
+                // One width for both, so their edges line up.
+                ColumnLayout {
+                    Layout.alignment: Qt.AlignVCenter
+                    spacing: 10
+
+                    UI.Button {
+                        Layout.fillWidth: true
+                        kind: "primary"
+                        iconName: "wand"
+                        text: qsTr("Start guided set-up")
+                        onClicked: ProtectSetup.open()
+                    }
+
+                    // The set-up's last check, to run again later: sleeps
+                    // with the key wiped and comes back once it's unlocked.
+                    UI.Button {
+                        Layout.fillWidth: true
+                        visible: ProtectPC.state.disk !== undefined && ProtectPC.state.disk.encrypted === true
+                        iconName: "moon"
+                        text: qsTr("Test going cold")
+                        busy: strengthCard.testing
+                        enabled: !strengthCard.testing && !ProtectPC.busy
+                        onClicked: {
+                            strengthCard.testError = "";
+                            strengthCard.testing = true;
+                            ProtectPC.apply("cold-test", { mode: "sleep" });
+                        }
+                    }
+
+                    UI.Button {
+                        Layout.fillWidth: true
+                        text: qsTr("What each level means")
+                        onClicked: Qt.openUrlExternally("https://help.wildos.io/security/protect-this-pc/")
+                    }
                 }
             }
         }
@@ -270,12 +381,13 @@ PageScroll {
                     onSwitched: on => Advanced.set("quiet_lock", on)
                 }
 
-                // fingerprint-turn and pam_wildos_fingerprint read it.
+                // fingerprint-turn and pam_wildos_fingerprint read it, and the sign-in
+                // screen offers no PIN while it is on (WildOS.UI System.pinSignIn).
                 OptionRow {
                     id: fingerprintRow
                     glyph: "fingerprint"
-                    title: qsTr("Fingerprint needs your password sometimes")
-                    description: qsTr("Always after a restart, and again after this long.")
+                    title: qsTr("Fingerprint and PIN need your password sometimes")
+                    description: qsTr("The fingerprint needs the password after a restart and again after this long. The sign-in screen also asks for the password instead of the PIN; the lock screen still takes it.")
                     on: page.values.fingerprint_hours > 0
                     onSwitched: on => Advanced.set("fingerprint_hours", on ? fingerprintBox.currentValue : 0)
 
@@ -573,6 +685,14 @@ PageScroll {
                 size: 12.5
                 color: UI.Style.inkMuted
                 wrapMode: Text.Wrap
+            }
+
+            UI.Button {
+                implicitHeight: 32
+                text: qsTr("Reset to defaults")
+                enabled: page.ready
+                busy: Advanced.busyKey === "reset"
+                onClicked: resetDialog.open()
             }
         }
     }

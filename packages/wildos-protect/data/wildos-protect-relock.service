@@ -1,0 +1,6 @@
+[Unit]
+Description=Note a Secure Boot change under the TPM key (Protect this PC)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/wildos/wildos-protectd --relock

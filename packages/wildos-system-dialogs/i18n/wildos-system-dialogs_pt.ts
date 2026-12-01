@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 abre com %2 tal como os deixou.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Acessibilidade</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>As teclas de aderência estão desativadas</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Prima Shift cinco vezes para as voltar a ativar.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Opções de segurança</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Ativar as teclas de aderência?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>As teclas de aderência permitem premir as teclas de um atalho, como Shift, Ctrl, Alt e Super, uma de cada vez. Premir Shift cinco vezes ativa-as ou desativa-as.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Definições de acessibilidade do teclado</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Não</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Ativar</translation>
         </message>
     </context>
     <context>

@@ -829,8 +829,8 @@
             <translation>เปิดที่เก็บถาวรหรือสร้างอันใหม่</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>เปิดที่เก็บถาวร ZIP, 7z, RAR, TAR และ GZ ได้ที่นี่ ไม่มีสิ่งใดออกจากพีซีเครื่องนี้</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>เปิดที่เก็บถาวร ZIP, 7z, RAR, TAR และ GZ ได้ที่นี่</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR และ GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>ไม่มีสิ่งใดออกจากพีซีเครื่องนี้</translation>
+            <source>Read only until you extract</source>
+            <translation>อ่านอย่างเดียวจนกว่าจะแตกไฟล์</translation>
         </message>
     </context>
 </TS>

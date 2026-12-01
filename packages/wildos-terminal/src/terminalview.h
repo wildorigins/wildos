@@ -59,9 +59,4 @@ private:
     QWidget *m_outline = nullptr;
     TermLinks *m_links = nullptr;
     int m_zoom = 0;
-    // The selection Ctrl+C last copied: pressing it again with the same
-    // selection still in place sends the interrupt, as in Windows Terminal
-    // once the selection is gone.
-    QString m_copiedText;
-    bool m_copiedByCtrlC = false;
 };

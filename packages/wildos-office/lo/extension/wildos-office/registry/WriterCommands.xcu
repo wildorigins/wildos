@@ -40,13 +40,17 @@
         <prop oor:name="Label"><value xml:lang="en-US">Note settings</value><value xml:lang="en-GB">Note settings</value></prop>
         <prop oor:name="ContextLabel"><value xml:lang="en-US">~Footnote/Endnote Settings...</value></prop>
       </node>
+      <node oor:name=".uno:FormatPaintbrush">
+        <prop oor:name="Label"><value xml:lang="en-US">Clone</value><value xml:lang="en-GB">Clone</value></prop>
+        <prop oor:name="ContextLabel"><value xml:lang="en-US">Clone Formatting</value></prop>
+      </node>
       <node oor:name=".uno:Hyphenate">
         <prop oor:name="Label"><value xml:lang="en-US">Hyphenation</value><value xml:lang="en-GB">Hyphenation</value></prop>
         <prop oor:name="ContextLabel"><value xml:lang="en-US">~Hyphenation...</value></prop>
       </node>
       <node oor:name=".uno:InsertAuthoritiesEntry">
         <prop oor:name="Label"><value xml:lang="en-US">Citation</value><value xml:lang="en-GB">Citation</value></prop>
-        <prop oor:name="ContextLabel"><value xml:lang="en-US">~Bibliography Entry...</value></prop>
+        <prop oor:name="ContextLabel"><value xml:lang="en-US">~Citation...</value></prop>
       </node>
       <node oor:name=".uno:InsertBookmark">
         <prop oor:name="Label"><value xml:lang="en-US">Bookmark</value><value xml:lang="en-GB">Bookmark</value></prop>
@@ -96,7 +100,6 @@
       </node>
       <node oor:name=".uno:InsertSection">
         <prop oor:name="Label"><value xml:lang="en-US">Section</value><value xml:lang="en-GB">Section</value></prop>
-        <prop oor:name="ContextLabel"><value xml:lang="en-US">Se~ction...</value></prop>
       </node>
       <node oor:name=".uno:LineNumberingDialog">
         <prop oor:name="Label"><value xml:lang="en-US">Line numbers</value><value xml:lang="en-GB">Line numbers</value></prop>

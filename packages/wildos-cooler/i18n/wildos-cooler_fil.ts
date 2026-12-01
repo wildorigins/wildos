@@ -1364,9 +1364,5 @@
             <source>Screen, pump and fans</source>
             <translation>Screen, pump at mga fan</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Walang umaalis sa PC na ito</translation>
-        </message>
     </context>
 </TS>

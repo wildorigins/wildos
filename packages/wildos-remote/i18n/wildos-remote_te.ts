@@ -911,8 +911,8 @@
             <translation>ఇటీవలివి</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>స్క్రీన్‌లు మీ చివరి సెషన్ ముగింపు నుండి వచ్చినవి, ఈ PCలో మాత్రమే ఉంచబడ్డాయి</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>స్క్రీన్‌లు మీ చివరి సెషన్ ముగింపు నుండి వచ్చినవి</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>మళ్ళీ కనెక్ట్ చేయి</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>అంగీకరించడానికి Tab, విస్మరించడానికి టైప్ చేస్తూ ఉండండి. చరిత్ర ఈ PCలోనే ఉంటుంది</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>అంగీకరించడానికి Tab, విస్మరించడానికి టైప్ చేస్తూ ఉండండి</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>తెలిసిన హోస్ట్‌లు</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>క్లౌడ్ సింక్ లేదు</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>హోస్ట్‌లు మరియు కీలు ఈ PCలోనే ఉంటాయి. పాస్‌వర్డ్‌లు మీ కీరింగ్‌లోకి వెళ్తాయి, మీరు టిక్ చేస్తేనే.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>సెట్టింగ్‌లు</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>కొత్త స్నిప్పెట్</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>మీరు తరచుగా నడిపే కమాండ్‌లు, టెర్మినల్ సైడ్ ప్యానెల్‌లో సిద్ధంగా ఉంటాయి, మరియు మీరు టైప్ చేస్తున్నప్పుడు సూచించబడతాయి. అవి ఈ PCలోనే ఉంటాయి.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>మీరు తరచుగా నడిపే కమాండ్‌లు, టెర్మినల్ సైడ్ ప్యానెల్‌లో సిద్ధంగా ఉంటాయి, మరియు మీరు టైప్ చేస్తున్నప్పుడు సూచించబడతాయి.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>టెర్మినల్ మరియు రిమోట్ డెస్క్‌టాప్ ఒకే చోట</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>క్లౌడ్ సింక్ లేదు</translation>
         </message>
     </context>
     <context>

@@ -160,6 +160,9 @@ FocusScope {
     // The popup window Plasma made for this flyout; the notifications card
     // follows it.
     readonly property var popup: flyout.Window.window
+    // wildos-shell's flyoutslide effect finds the two windows by these
+    // names and slides them up as one panel. Not shown anywhere.
+    onPopupChanged: if (popup) popup.title = "Wild OS clock calendar"
     readonly property bool popupShown: clock.expanded && popup !== null && popup.visible
 
     function placeCard(): void {
@@ -171,7 +174,9 @@ FocusScope {
         // taskbar at the top, Plasma hangs the calendar from it, so the card
         // goes underneath. The taskbar's own edge decides: guessing from
         // where the calendar sits put the card under it on short screens
-        // (1366 by 768), off the bottom.
+        // (1366 by 768), off the bottom. Beside a rail on the left or right
+        // Plasma stands the calendar at the screen's foot, level with the
+        // clock, so the card goes above it as it does for a bottom bar.
         const screenTop = flyout.Screen.virtualY;
         const screenBottom = screenTop + flyout.Screen.height;
         const barAtTop = Plasmoid.location === PlasmaCore.Types.TopEdge;
@@ -196,6 +201,7 @@ FocusScope {
         // A notification-type window is placed where it is told and is never
         // given keyboard focus, on both X11 and Wayland.
         type: PlasmaCore.Dialog.Notification
+        title: "Wild OS clock notifications"
         flags: Qt.WindowStaysOnTopHint | Qt.WindowDoesNotAcceptFocus
         location: PlasmaCore.Types.Floating
         hideOnWindowDeactivate: false

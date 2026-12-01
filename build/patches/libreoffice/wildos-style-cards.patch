@@ -7,12 +7,17 @@ Description: Wild OS style gallery cards
  cursor. Writer's gallery shows Body Text, Title, Heading 1, Heading 2 and
  Quotations, the document's own styles staying in the Styles deck.
  LibreOffice Online keeps the previews it had.
+ .
+ Ported to LibreOffice 26.8, whose gallery keeps its previews as bitmaps:
+ this patch now also carries the gallery changes that came later in
+ wildos-ui-polish, wildos-ui-scale and wildos-v3 (the 6 px spacing, scaling
+ with the screen, the band colours and the strip at the gallery's right).
 Author: Wild OS Developers <dev@wildos.io>
 Forwarded: not-needed
 
 --- a/svx/source/inc/StylesPreviewWindow.hxx
 +++ b/svx/source/inc/StylesPreviewWindow.hxx
-@@ -66,6 +66,13 @@
+@@ -75,6 +75,13 @@ public:
  
      void Paint(vcl::RenderContext& rRenderContext);
  
@@ -26,27 +31,31 @@ Forwarded: not-needed
  private:
      void DrawEntry(vcl::RenderContext& rRenderContext);
      void DrawText(vcl::RenderContext& rRenderContext);
-@@ -107,6 +114,11 @@
+@@ -114,6 +121,10 @@ protected:
  
-     std::vector<std::pair<OUString, OUString>> m_aDefaultStyles;
-     std::vector<std::pair<OUString, OUString>> m_aAllStyles;
+     StylePreviewList m_aDefaultStyles;
+     StylePreviewList m_aAllStyles;
 +    // Wild OS: whether the gallery shows cards (everywhere but in
 +    // LibreOffice Online), and which card is drawn as the current one.
 +    bool m_bCards;
 +    int m_nCurrentCard = -1;
-+    DECL_LINK(CardTooltip, const weld::TreeIter&, OUString);
  
      OUString m_sSelectedStyle;
  
-@@ -124,6 +136,7 @@
+@@ -129,9 +140,12 @@ public:
      void Select(const OUString& rStyleName);
      void RequestStylesListUpdate();
-     static VclPtr<VirtualDevice> GetCachedPreview(const std::pair<OUString, OUString>& rStyle);
-+    static VclPtr<VirtualDevice> GetCard(const std::pair<OUString, OUString>& rStyle, bool bCurrent);
-     static OString GetCachedPreviewJson(const std::pair<OUString, OUString>& rStyle);
+     static Bitmap GetCachedPreview(const StylePreviewDescriptor& rStyle);
++    static Bitmap GetCard(const StylePreviewDescriptor& rStyle, bool bCurrent);
  
  private:
-@@ -143,6 +156,10 @@
+     void UpdateStylesList();
++    void SetCardsWidth();
++    void SetCardImage(int nPos, bool bCurrent);
+     void UpdateSelection();
+     bool Command(const CommandEvent& rEvent);
+ };
+@@ -146,6 +160,13 @@ public:
      void dispose();
  
      void SetOptimalSize();
@@ -54,53 +63,106 @@ Forwarded: not-needed
 +
 +private:
 +    void ApplyCardsBackground();
++    // Wild OS: the strip at the gallery's right with up, down and expand.
++    VclPtr<vcl::Window> m_xWildOSStrip;
++    DECL_LINK(WildOSViewEvent, VclWindowEvent&, void);
  };
  
  #endif
+--- a/svx/source/tbxctrls/StylesPreviewToolBoxControl.cxx
++++ b/svx/source/tbxctrls/StylesPreviewToolBoxControl.cxx
+@@ -62,11 +62,9 @@ void StylesPreviewToolBoxControl::InitializeStyles(
+         {
+             css::uno::Reference<css::container::XNameAccess> xParaStyles;
+             xStylesSupplier->getStyleFamilies()->getByName(u"ParagraphStyles"_ustr) >>= xParaStyles;
+-            static constexpr OUString aWriterStyles[]{
+-                u"Standard"_ustr,   u"Text body"_ustr,        u"Heading 1"_ustr, u"Heading 2"_ustr,
+-                u"Heading 3"_ustr,  u"Heading 4"_ustr,        u"Title"_ustr,     u"Subtitle"_ustr,
+-                u"Quotations"_ustr, u"Preformatted Text"_ustr
+-            };
++            static constexpr OUString aWriterStyles[]{ u"Text body"_ustr, u"Title"_ustr,
++                                                       u"Heading 1"_ustr, u"Heading 2"_ustr,
++                                                       u"Quotations"_ustr };
+             for (const OUString& rStyle : aWriterStyles)
+             {
+                 try
 --- a/svx/source/tbxctrls/StylesPreviewWindow.cxx
 +++ b/svx/source/tbxctrls/StylesPreviewWindow.cxx
-@@ -24,6 +24,10 @@
- #include <comphelper/propertyvalue.hxx>
+@@ -25,6 +25,33 @@
+ #include <comphelper/sequenceashashmap.hxx>
  #include <utility>
  #include <vcl/svapp.hxx>
 +#include <o3tl/safeint.hxx>
 +#include <algorithm>
++#include <cmath>
 +#include <vcl/layout.hxx>
 +#include <vcl/settings.hxx>
++#include <vcl/event.hxx>
++#include <vcl/vclevent.hxx>
++#include <vcl/rendercontext/AntialiasingFlags.hxx>
++#include <comphelper/dispatchcommand.hxx>
++#include <basegfx/polygon/b2dpolygon.hxx>
++
++// Wild OS: the cards are the boards' pixels at 100 %; on a scaled screen
++// (a 4K laptop at 250 %) they grow with everything else.
++// The ribbon band's colour (the tab control's lcl_wildosBandColor): white
++// 6 % over the window in dark mode, nearly white in light mode.
++static Color lcl_bandColor()
++{
++    const Color& rWindow = Application::GetSettings().GetStyleSettings().GetDialogColor();
++    Color aBand(rWindow);
++    aBand.Merge(COL_WHITE, sal_uInt8(255 * (rWindow.IsDark() ? 0.94 : 0.2)));
++    return aBand;
++}
++
++static tools::Long lcl_cpx(double fPixels)
++{
++    return std::lround(fPixels * Application::GetDefaultDevice()->GetDPIScaleFactor());
++}
  #include <sfx2/objsh.hxx>
  #include <svl/itemset.hxx>
  #include <sfx2/tbxctrl.hxx>
-@@ -449,9 +453,17 @@
+@@ -434,9 +461,13 @@ StylesPreviewWindow_Base::StylesPreviewWindow_Base(
      , m_xStylesView(xBuilder.weld_icon_view(u"stylesview"_ustr))
      , m_aUpdateTask(*this)
-     , m_aDefaultStyles(std::move(aDefaultStyles))
+     , m_aDefaultStyles(rDefaultStyles)
 +    , m_bCards(!comphelper::LibreOfficeKit::isActive())
  {
      StylePreviewCache::RegisterClient();
  
 +    if (m_bCards)
-+    {
-+        m_xStylesView->set_item_width(StyleItemController::CARD_WIDTH
-+                                      + StyleItemController::CARD_GAP);
-+        m_xStylesView->connect_query_tooltip(LINK(this, StylesPreviewWindow_Base, CardTooltip));
-+    }
++        SetCardsWidth();
 +
      m_xStylesView->connect_selection_changed(LINK(this, StylesPreviewWindow_Base, Selected));
      m_xStylesView->connect_item_activated(LINK(this, StylesPreviewWindow_Base, DoubleClick));
      m_xStylesView->connect_command(LINK(this, StylesPreviewWindow_Base, DoCommand));
-@@ -469,6 +481,21 @@
- IMPL_LINK(StylesPreviewWindow_Base, Selected, weld::IconView&, rIconView, void)
+@@ -450,9 +481,35 @@ StylesPreviewWindow_Base::StylesPreviewWindow_Base(
+     RequestStylesListUpdate();
+ }
+ 
++// An icon view widens its entries to the image and 5 px either side on
++// every new image, which left 10 px between the cards and pushed the last
++// one past the gallery's edge; the boards have 6 px.
++void StylesPreviewWindow_Base::SetCardsWidth()
++{
++    m_xStylesView->set_item_width(lcl_cpx(StyleItemController::CARD_WIDTH)
++                                  + lcl_cpx(StyleItemController::CARD_GAP));
++}
++
+ IMPL_LINK(StylesPreviewWindow_Base, Selected, weld::ItemView&, rIconView, void)
  {
-     OUString sStyleName = rIconView.get_selected_text();
+     OUString sStyleName = rIconView.get_selected_id();
 +    if (m_bCards)
 +    {
-+        const OUString sId(rIconView.get_selected_id());
++        // The cards' ids are the styles' common names; the view keeps no
++        // selection of its own, so the outline follows the cursor's style.
++        const OUString sId(sStyleName);
 +        sStyleName.clear();
 +        for (size_t i = 0; i < m_aAllStyles.size(); ++i)
 +        {
-+            if (m_aAllStyles[i].first != sId)
++            if (m_aAllStyles[i].commonName != sId)
 +                continue;
-+            sStyleName = m_aAllStyles[i].second;
++            sStyleName = m_aAllStyles[i].translatedName;
 +            rIconView.unselect(i);
 +            break;
 +        }
@@ -110,42 +172,43 @@ Forwarded: not-needed
  
      css::uno::Sequence<css::beans::PropertyValue> aArgs{
          comphelper::makePropertyValue(u"Template"_ustr, sStyleName),
-@@ -482,6 +509,19 @@
- IMPL_LINK(StylesPreviewWindow_Base, DoubleClick, weld::IconView&, rIconView, bool)
+@@ -463,9 +520,19 @@ IMPL_LINK(StylesPreviewWindow_Base, Selected, weld::ItemView&, rIconView, void)
+     SfxToolBoxControl::Dispatch(xProvider, u".uno:StyleApply"_ustr, aArgs);
+ }
+ 
+-IMPL_LINK_NOARG(StylesPreviewWindow_Base, DoubleClick, const weld::TreeIter&, bool)
++IMPL_LINK(StylesPreviewWindow_Base, DoubleClick, const weld::TreeIter&, rIter, bool)
  {
-     OUString sStyleName = rIconView.get_selected_text();
+     OUString sStyleName = m_xStylesView->get_selected_id();
 +    if (m_bCards)
 +    {
-+        std::unique_ptr<weld::TreeIter> xIter(rIconView.make_iterator());
-+        if (!rIconView.get_cursor(xIter.get()))
-+            return false;
-+        const OUString sId(rIconView.get_id(*xIter));
++        const OUString sId(m_xStylesView->get_id(rIter));
 +        sStyleName.clear();
 +        for (const auto& rStyle : m_aAllStyles)
-+            if (rStyle.first == sId)
-+                sStyleName = rStyle.second;
++            if (rStyle.commonName == sId)
++                sStyleName = rStyle.translatedName;
 +        if (sStyleName.isEmpty())
 +            return false;
 +    }
  
      css::uno::Sequence<css::beans::PropertyValue> aArgs{
          comphelper::makePropertyValue(u"Param"_ustr, sStyleName),
-@@ -518,6 +558,131 @@
+@@ -502,6 +569,143 @@ StylesPreviewWindow_Base::~StylesPreviewWindow_Base()
      m_xStatusListener = nullptr;
  }
  
 +// In English the cards use the boards' names, in sentence case and short;
 +// other languages keep LibreOffice's translated style names.
-+static OUString lcl_cardLabel(const std::pair<OUString, OUString>& rStyle)
++static OUString lcl_cardLabel(const StylePreviewDescriptor& rStyle)
 +{
 +    if (Application::GetSettings().GetUILanguageTag().getLanguage() == "en")
 +    {
-+        if (rStyle.first == "Text body")
++        if (rStyle.commonName == "Text body")
 +            return u"Body text"_ustr;
-+        if (rStyle.first == "Quotations")
++        if (rStyle.commonName == "Quotations")
 +            return u"Quote"_ustr;
 +    }
-+    return rStyle.second;
++    return rStyle.translatedName;
 +}
 +
 +void StyleItemController::PaintCard(vcl::RenderContext& rRenderContext, bool bCurrent)
@@ -153,37 +216,36 @@ Forwarded: not-needed
 +    SfxObjectShell* pShell = SfxObjectShell::Current();
 +    SfxStyleSheetBasePool* pPool = pShell ? pShell->GetStyleSheetPool() : nullptr;
 +    SfxStyleSheetBase* pStyle = pPool ? pPool->First(m_eStyleFamily) : nullptr;
-+    while (pStyle && pStyle->GetName() != m_aStyleName.first
-+           && pStyle->GetName() != m_aStyleName.second)
++    while (pStyle && pStyle->GetName() != m_aStyleName.commonName
++           && pStyle->GetName() != m_aStyleName.translatedName)
 +        pStyle = pPool->Next();
 +
-+    // The card is paper: white with dark ink in light and dark mode alike.
-+    const Color aPaper(COL_WHITE);
-+    const Color aInk(0x1f, 0x26, 0x33);
-+    const Color aQuiet(0x5a, 0x62, 0x74);
++    // A tile in the ribbon band's colour, dark on dark and white on light,
++    // with a quiet edge; the current style's edge is the accent, 1.5 px.
 +    const StyleSettings& rSettings = Application::GetSettings().GetStyleSettings();
++    const bool bDark = rSettings.GetDialogColor().IsDark();
++    const Color aBand(lcl_bandColor());
++    const Color aTile(bDark ? aBand : COL_WHITE);
++    const Color aInk(bDark ? COL_WHITE : Color(0x1f, 0x26, 0x33));
++    Color aQuiet(aTile);
++    aQuiet.Merge(aInk, sal_uInt8(255 * 0.45));
 +
 +    rRenderContext.Push(vcl::PushFlags::LINECOLOR | vcl::PushFlags::FILLCOLOR
 +                        | vcl::PushFlags::FONT | vcl::PushFlags::TEXTCOLOR);
 +    rRenderContext.SetAntialiasing(rRenderContext.GetAntialiasing() | AntialiasingFlags::Enable);
-+    const tools::Rectangle aCard(Point(0, 0), Size(CARD_WIDTH, CARD_HEIGHT));
++    const tools::Rectangle aCard(Point(0, 0), Size(lcl_cpx(CARD_WIDTH), lcl_cpx(CARD_HEIGHT)));
 +    rRenderContext.SetLineColor();
-+    if (bCurrent)
-+    {
-+        rRenderContext.SetFillColor(rSettings.GetAccentColor());
-+        rRenderContext.DrawRect(aCard, 5, 5);
-+        rRenderContext.SetFillColor(aPaper);
-+        rRenderContext.DrawRect(tools::Rectangle(Point(2, 2), Size(CARD_WIDTH - 4, CARD_HEIGHT - 4)), 3, 3);
-+    }
-+    else
-+    {
-+        Color aEdge(aPaper);
-+        aEdge.Merge(COL_BLACK, 230);
-+        rRenderContext.SetFillColor(aEdge);
-+        rRenderContext.DrawRect(aCard, 5, 5);
-+        rRenderContext.SetFillColor(aPaper);
-+        rRenderContext.DrawRect(tools::Rectangle(Point(1, 1), Size(CARD_WIDTH - 2, CARD_HEIGHT - 2)), 4, 4);
-+    }
++    // The corners show the band.
++    rRenderContext.SetFillColor(aBand);
++    rRenderContext.DrawRect(aCard);
++    Color aEdge(aTile);
++    aEdge.Merge(aInk, sal_uInt8(255 * (bDark ? 0.88 : 0.9)));
++    const tools::Long nEdge = bCurrent ? std::max<tools::Long>(2, std::lround(1.5 * Application::GetDefaultDevice()->GetDPIScaleFactor()))
++                                       : std::max<tools::Long>(1, lcl_cpx(1));
++    rRenderContext.SetFillColor(bCurrent ? rSettings.GetAccentColor() : aEdge);
++    rRenderContext.DrawRect(aCard, lcl_cpx(6), lcl_cpx(6));
++    rRenderContext.SetFillColor(aTile);
++    rRenderContext.DrawRect(tools::Rectangle(Point(nEdge, nEdge), Size(lcl_cpx(CARD_WIDTH) - 2 * nEdge, lcl_cpx(CARD_HEIGHT) - 2 * nEdge)), lcl_cpx(5), lcl_cpx(5));
 +
 +    // "Aa" in the style's font, colour, weight and slant, its size kept
 +    // between 12 and 18 px so every card reads at a glance.
@@ -200,24 +262,33 @@ Forwarded: not-needed
 +        {
 +            Size aPixel(rRenderContext.LogicToPixel(Size(0, pHeightItem->GetHeight()),
 +                                                    MapMode(pShell->GetMapUnit())));
-+            aPixel.setHeight(std::clamp<tools::Long>(aPixel.Height(), 12, 18));
++            aPixel.setHeight(std::clamp<tools::Long>(aPixel.Height(), lcl_cpx(12), lcl_cpx(18)));
 +            aSample = GetFontFromItems(pFontItem, aPixel, pItemSet);
 +            aSample.SetUnderline(LINESTYLE_NONE);
 +            aSample.SetStrikeout(STRIKEOUT_NONE);
 +            aSample.SetCaseMap(SvxCaseMap::NotMapped);
 +        }
-+        const Color aStyleColor = GetTextColorFromItemSet(pItemSet);
++        Color aStyleColor = GetTextColorFromItemSet(pItemSet);
 +        if (aStyleColor != COL_AUTO)
++        {
++            // On a dark tile, a near-black ink (Body text, Title) reads as
++            // white and a dark colour (the headings' blue) is lifted, as on
++            // the boards.
++            if (bDark && aStyleColor.GetLuminance() < 70)
++                aStyleColor = aInk;
++            else if (bDark && aStyleColor.GetLuminance() < 140)
++                aStyleColor.Merge(COL_WHITE, sal_uInt8(255 * 0.55));
 +            aSampleColor = aStyleColor;
++        }
 +    }
 +    aSample.SetAlignment(ALIGN_TOP);
 +    aSample.SetTransparent(true);
 +    rRenderContext.SetFont(aSample);
 +    rRenderContext.SetTextColor(aSampleColor);
-+    rRenderContext.DrawText(Point(8, 6), u"Aa"_ustr);
++    rRenderContext.DrawText(Point(lcl_cpx(8), lcl_cpx(6)), u"Aa"_ustr);
 +
 +    vcl::Font aLabel(rSettings.GetAppFont());
-+    aLabel.SetFontSize(Size(0, 11));
++    aLabel.SetFontSize(Size(0, lcl_cpx(11)));
 +    aLabel.SetWeight(WEIGHT_NORMAL);
 +    aLabel.SetItalic(ITALIC_NONE);
 +    aLabel.SetAlignment(ALIGN_TOP);
@@ -225,54 +296,58 @@ Forwarded: not-needed
 +    rRenderContext.SetFont(aLabel);
 +    rRenderContext.SetTextColor(aQuiet);
 +    rRenderContext.DrawText(
-+        tools::Rectangle(Point(8, CARD_HEIGHT - 6 - rRenderContext.GetTextHeight()),
-+                         Size(CARD_WIDTH - 14, rRenderContext.GetTextHeight())),
++        tools::Rectangle(Point(lcl_cpx(8), lcl_cpx(CARD_HEIGHT) - lcl_cpx(6) - rRenderContext.GetTextHeight()),
++                         Size(lcl_cpx(CARD_WIDTH) - lcl_cpx(14), rRenderContext.GetTextHeight())),
 +        lcl_cardLabel(m_aStyleName), DrawTextFlags::Left | DrawTextFlags::EndEllipsis);
 +    rRenderContext.Pop();
 +}
 +
-+VclPtr<VirtualDevice> StylesPreviewWindow_Base::GetCard(const std::pair<OUString, OUString>& rStyle,
-+                                                        bool bCurrent)
++Bitmap StylesPreviewWindow_Base::GetCard(const StylePreviewDescriptor& rStyle, bool bCurrent)
 +{
 +    // Kept apart from the plain previews of the same style in the cache.
-+    const OUString aKey = rStyle.second + (bCurrent ? u"#wildos-current-card"_ustr : u"#wildos-card"_ustr);
++    const bool bDark = Application::GetSettings().GetStyleSettings().GetDialogColor().IsDark();
++    const OUString aKey = rStyle.translatedName
++                          + (bCurrent ? u"#wildos-current-card"_ustr : u"#wildos-card"_ustr)
++                          + (bDark ? u"-dark"_ustr : u"-light"_ustr);
 +    auto aFound = StylePreviewCache::Get().find(aKey);
 +    if (aFound != StylePreviewCache::Get().end())
 +        return aFound->second;
 +
-+    VclPtr<VirtualDevice> pImg = VclPtr<VirtualDevice>::Create(DeviceFormat::WITH_ALPHA);
-+    pImg->SetOutputSizePixel(Size(StyleItemController::CARD_WIDTH, StyleItemController::CARD_HEIGHT));
-+    pImg->SetBackground(Wallpaper(COL_TRANSPARENT));
-+    pImg->Erase();
++    const Size aSize(lcl_cpx(StyleItemController::CARD_WIDTH),
++                     lcl_cpx(StyleItemController::CARD_HEIGHT));
++    ScopedVclPtrInstance<VirtualDevice> pImg;
++    pImg->SetOutputSizePixel(aSize);
 +    StyleItemController aStyleController(rStyle);
 +    aStyleController.PaintCard(*pImg, bCurrent);
-+    StylePreviewCache::Get()[aKey] = pImg;
-+    return pImg;
++    Bitmap aBitmap(pImg->GetBitmap(Point(0, 0), aSize));
++    StylePreviewCache::Get()[aKey] = aBitmap;
++    return aBitmap;
 +}
 +
-+IMPL_LINK(StylesPreviewWindow_Base, CardTooltip, const weld::TreeIter&, rIter, OUString)
++// The icon view takes a changed image from a device.
++void StylesPreviewWindow_Base::SetCardImage(int nPos, bool bCurrent)
 +{
-+    const OUString sId(m_xStylesView->get_id(rIter));
-+    for (const auto& rStyle : m_aAllStyles)
-+        if (rStyle.first == sId)
-+            return lcl_cardLabel(rStyle);
-+    return OUString();
++    const Bitmap aCard(GetCard(m_aAllStyles[nPos], bCurrent));
++    ScopedVclPtrInstance<VirtualDevice> pImg;
++    pImg->SetOutputSizePixel(aCard.GetSizePixel());
++    pImg->DrawBitmap(Point(0, 0), aCard);
++    m_xStylesView->set_image(nPos, *pImg);
 +}
 +
  void StylesPreviewWindow_Base::Select(const OUString& rStyleName)
  {
      m_sSelectedStyle = rStyleName;
-@@ -527,6 +692,28 @@
+@@ -514,6 +718,29 @@ void StylesPreviewWindow_Base::UpdateSelection()
+     if (!m_xStylesView || !m_xStylesView->n_children())
+         return;
  
- void StylesPreviewWindow_Base::UpdateSelection()
- {
 +    if (m_bCards)
 +    {
 +        int nCurrent = -1;
 +        for (size_t i = 0; i < m_aAllStyles.size(); ++i)
 +        {
-+            if (m_aAllStyles[i].first == m_sSelectedStyle
-+                || m_aAllStyles[i].second == m_sSelectedStyle)
++            if (m_aAllStyles[i].commonName == m_sSelectedStyle
++                || m_aAllStyles[i].translatedName == m_sSelectedStyle)
 +            {
 +                nCurrent = i;
 +                break;
@@ -281,44 +356,118 @@ Forwarded: not-needed
 +        if (nCurrent == m_nCurrentCard)
 +            return;
 +        if (m_nCurrentCard >= 0 && o3tl::make_unsigned(m_nCurrentCard) < m_aAllStyles.size())
-+            m_xStylesView->set_image(m_nCurrentCard, GetCard(m_aAllStyles[m_nCurrentCard], false));
++            SetCardImage(m_nCurrentCard, false);
 +        if (nCurrent >= 0)
-+            m_xStylesView->set_image(nCurrent, GetCard(m_aAllStyles[nCurrent], true));
++            SetCardImage(nCurrent, true);
++        SetCardsWidth();
 +        m_nCurrentCard = nCurrent;
 +        return;
 +    }
 +
-     for (std::vector<std::pair<OUString, OUString>>::size_type i = 0; i < m_aAllStyles.size(); ++i)
+     for (StylePreviewList::size_type i = 0; i < m_aAllStyles.size(); ++i)
      {
-         if (m_aAllStyles[i].first == m_sSelectedStyle || m_aAllStyles[i].second == m_sSelectedStyle)
-@@ -625,7 +812,7 @@
-     if (pDocShell)
-         pStyleSheetPool = pDocShell->GetStyleSheetPool();
+         if (m_aAllStyles[i].commonName == m_sSelectedStyle
+@@ -663,12 +890,14 @@ void StylesPreviewWindow_Base::UpdateStylesList()
+ 
+     // When the document specifies a style pane filter, skip the hardcoded
+     // default styles and let the filter control what is shown.
+-    if (aFilter.bValid)
++    // Wild OS: the cards are the gallery's styles only; the document's own
++    // stay in the Styles deck.
++    if (aFilter.bValid && !m_bCards)
+         m_aAllStyles.clear();
+     else
+         m_aAllStyles = m_aDefaultStyles;
  
 -    if (pStyleSheetPool)
 +    if (pStyleSheetPool && !m_bCards)
      {
-         auto xIter = pStyleSheetPool->CreateIterator(SfxStyleFamily::Para,
-                                                      SfxStyleSearchBits::UserDefined);
-@@ -645,14 +832,34 @@
-     // for online we can skip inserting the preview into the IconView and rely
-     // on DoJsonProperty to provide the image to clients
-     const bool bNeedInsertPreview = !comphelper::LibreOfficeKit::isActive();
+         if (aFilter.bValid)
+             lcl_AppendFilteredParaStyles(m_aAllStyles, pStyleSheetPool, aFilter);
+@@ -680,30 +909,175 @@ void StylesPreviewWindow_Base::UpdateStylesList()
+     m_xStylesView->freeze();
+     m_xStylesView->clear();
+     int nIndex = 0;
 +    m_nCurrentCard = -1;
      for (const auto& rStyle : m_aAllStyles)
      {
 +        if (m_bCards)
 +        {
 +            // The card carries the name, so no label under it.
-+            m_xStylesView->insert(-1, nullptr, &rStyle.first, GetCard(rStyle, false), nullptr);
++            Bitmap aCard = GetCard(rStyle, false);
++            m_xStylesView->insert(nIndex, nullptr, &rStyle.commonName, &aCard, nullptr);
++            m_xStylesView->set_item_tooltip_text(nIndex, lcl_cardLabel(rStyle));
++            m_xStylesView->set_item_accessible_name(nIndex, lcl_cardLabel(rStyle));
++            nIndex++;
 +            continue;
 +        }
-         VclPtr<VirtualDevice> pImg = bNeedInsertPreview ? GetCachedPreview(rStyle) : nullptr;
-         m_xStylesView->append(rStyle.first, rStyle.second, pImg);
+         Bitmap aPreview = GetCachedPreview(rStyle);
+         m_xStylesView->insert(nIndex, nullptr, &rStyle.translatedName, &aPreview, nullptr);
+         m_xStylesView->set_item_tooltip_text(nIndex, rStyle.translatedName);
+         m_xStylesView->set_item_accessible_name(nIndex, rStyle.translatedName);
+         nIndex++;
      }
++    if (m_bCards)
++        SetCardsWidth();
      m_xStylesView->thaw();
  }
  
++namespace
++{
++// Wild OS: the thin strip at the gallery's right, as on the boards: up and
++// down, quiet while every style card is in view, and expand, which opens
++// the Styles deck with all the document's styles.
++class WildOSGalleryStrip final : public vcl::Window
++{
++public:
++    explicit WildOSGalleryStrip(vcl::Window* pParent)
++        : vcl::Window(pParent, 0)
++    {
++    }
++
++    virtual void Paint(vcl::RenderContext& rRenderContext, const tools::Rectangle&) override
++    {
++        const StyleSettings& rStyle = rRenderContext.GetSettings().GetStyleSettings();
++        const Color aBand(lcl_bandColor());
++        const Color aInk(rStyle.GetDialogColor().IsDark() ? COL_WHITE : Color(0x1f, 0x26, 0x33));
++        Color aActive(aBand), aQuiet(aBand);
++        aActive.Merge(aInk, sal_uInt8(255 * 0.45));
++        aQuiet.Merge(aInk, sal_uInt8(255 * 0.78));
++        const Size aSize(GetOutputSizePixel());
++        rRenderContext.Push(vcl::PushFlags::LINECOLOR | vcl::PushFlags::FILLCOLOR);
++        rRenderContext.SetAntialiasing(rRenderContext.GetAntialiasing() | AntialiasingFlags::Enable);
++        rRenderContext.SetLineColor();
++        rRenderContext.SetFillColor(aBand);
++        rRenderContext.DrawRect(tools::Rectangle(Point(0, 0), aSize));
++        const double fThird = aSize.Height() / 3.0, fHalf = aSize.Width() * 0.25,
++                     fRise = aSize.Width() * 0.13;
++        const double fLine = std::max(1.0, 1.5 * GetDPIScaleFactor());
++        auto chevron = [&](double fY, bool bUp) {
++            const double fX = aSize.Width() / 2.0;
++            basegfx::B2DPolygon aPoly;
++            aPoly.append(basegfx::B2DPoint(fX - fHalf, fY + (bUp ? fRise : -fRise)));
++            aPoly.append(basegfx::B2DPoint(fX, fY + (bUp ? -fRise : fRise)));
++            aPoly.append(basegfx::B2DPoint(fX + fHalf, fY + (bUp ? fRise : -fRise)));
++            rRenderContext.DrawPolyLine(aPoly, fLine);
++        };
++        rRenderContext.SetFillColor();
++        rRenderContext.SetLineColor(aQuiet);
++        chevron(fThird * 0.5, true);
++        chevron(fThird * 1.5, false);
++        rRenderContext.SetLineColor(aActive);
++        chevron(fThird * 2.5 - fRise, false);
++        chevron(fThird * 2.5 + fRise * 0.9, false);
++        rRenderContext.Pop();
++    }
++
++    virtual void MouseButtonDown(const MouseEvent& rMEvt) override
++    {
++        if (rMEvt.IsLeft() && rMEvt.GetPosPixel().Y() > GetOutputSizePixel().Height() * 2 / 3)
++            comphelper::dispatchCommand(u".uno:SidebarDeck.StyleListDeck"_ustr, {});
++    }
++};
++}
++
 +static vcl::Window* lcl_findTreeListBox(vcl::Window* pParent)
 +{
 +    for (vcl::Window* pChild = pParent->GetWindow(GetWindowType::FirstChild); pChild;
@@ -333,11 +482,10 @@ Forwarded: not-needed
 +}
 +
  StylesPreviewWindow_Impl::StylesPreviewWindow_Impl(
-     vcl::Window* pParent, std::vector<std::pair<OUString, OUString>>&& aDefaultStyles,
+     vcl::Window* pParent, const StylePreviewList& rDefaultStyles,
      const css::uno::Reference<css::frame::XFrame>& xFrame)
-@@ -660,9 +867,53 @@
-                         reinterpret_cast<sal_uInt64>(SfxViewShell::Current()))
-     , StylesPreviewWindow_Base(*m_xBuilder, std::move(aDefaultStyles), xFrame)
+     : InterimItemWindow(pParent, u"svx/ui/stylespreview.ui"_ustr, u"ApplyStyleBox"_ustr, true)
+     , StylesPreviewWindow_Base(*m_xBuilder, rDefaultStyles, xFrame)
  {
 +    if (m_bCards)
 +    {
@@ -354,10 +502,13 @@ Forwarded: not-needed
 +                    || pChild->GetType() == WindowType::SCROLLBARBOX)
 +                    pChild->Hide();
 +            }
-+            pView->set_width_request(nCount * (StyleItemController::CARD_WIDTH
-+                                               + StyleItemController::CARD_GAP)
-+                                     + StyleItemController::CARD_GAP);
-+            pView->set_height_request(StyleItemController::CARD_HEIGHT + 10);
++            pView->set_width_request(nCount * (lcl_cpx(StyleItemController::CARD_WIDTH)
++                                               + lcl_cpx(StyleItemController::CARD_GAP))
++                                     + lcl_cpx(StyleItemController::CARD_GAP) + lcl_cpx(18));
++            m_xWildOSStrip = VclPtr<WildOSGalleryStrip>::Create(pView);
++            m_xWildOSStrip->Show();
++            pView->AddEventListener(LINK(this, StylesPreviewWindow_Impl, WildOSViewEvent));
++            pView->set_height_request(lcl_cpx(StyleItemController::CARD_HEIGHT) + lcl_cpx(10));
 +            ApplyCardsBackground();
 +        }
 +    }
@@ -366,6 +517,16 @@ Forwarded: not-needed
  
 +// A tree list box always paints the field colour; the cards sit on the
 +// ribbon's own colour instead.
++IMPL_LINK(StylesPreviewWindow_Impl, WildOSViewEvent, VclWindowEvent&, rEvent, void)
++{
++    if (rEvent.GetId() != VclEventId::WindowResize || !m_xWildOSStrip)
++        return;
++    const Size aView(rEvent.GetWindow()->GetOutputSizePixel());
++    const tools::Long nStrip = lcl_cpx(14);
++    m_xWildOSStrip->SetPosSizePixel(Point(aView.Width() - nStrip, lcl_cpx(4)),
++                                    Size(nStrip, std::max<tools::Long>(aView.Height() - lcl_cpx(8), 1)));
++}
++
 +void StylesPreviewWindow_Impl::ApplyCardsBackground()
 +{
 +    vcl::Window* pView = m_bCards ? lcl_findTreeListBox(this) : nullptr;
@@ -373,7 +534,7 @@ Forwarded: not-needed
 +        return;
 +    AllSettings aSettings(pView->GetSettings());
 +    StyleSettings aStyle(aSettings.GetStyleSettings());
-+    aStyle.SetFieldColor(GetSettings().GetStyleSettings().GetDialogColor());
++    aStyle.SetFieldColor(lcl_bandColor());
 +    aSettings.SetStyleSettings(aStyle);
 +    pView->SetSettings(aSettings);
 +}
@@ -389,20 +550,13 @@ Forwarded: not-needed
  StylesPreviewWindow_Impl::~StylesPreviewWindow_Impl() { disposeOnce(); }
  
  void StylesPreviewWindow_Impl::dispose()
---- a/svx/source/tbxctrls/StylesPreviewToolBoxControl.cxx
-+++ b/svx/source/tbxctrls/StylesPreviewToolBoxControl.cxx
-@@ -62,11 +62,9 @@
-         {
-             css::uno::Reference<css::container::XNameAccess> xParaStyles;
-             xStylesSupplier->getStyleFamilies()->getByName(u"ParagraphStyles"_ustr) >>= xParaStyles;
--            static constexpr OUString aWriterStyles[]{
--                u"Standard"_ustr,   u"Text body"_ustr,        u"Heading 1"_ustr, u"Heading 2"_ustr,
--                u"Heading 3"_ustr,  u"Heading 4"_ustr,        u"Title"_ustr,     u"Subtitle"_ustr,
--                u"Quotations"_ustr, u"Preformatted Text"_ustr
--            };
-+            static constexpr OUString aWriterStyles[]{ u"Text body"_ustr, u"Title"_ustr,
-+                                                       u"Heading 1"_ustr, u"Heading 2"_ustr,
-+                                                       u"Quotations"_ustr };
-             for (const OUString& aStyle : aWriterStyles)
-             {
-                 try
+ {
++    if (m_xWildOSStrip)
++    {
++        if (vcl::Window* pView = m_xWildOSStrip->GetParent())
++            pView->RemoveEventListener(LINK(this, StylesPreviewWindow_Impl, WildOSViewEvent));
++        m_xWildOSStrip.disposeAndClear();
++    }
+     m_xStylesView.reset();
+ 
+     InterimItemWindow::dispose();

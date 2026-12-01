@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(GNUInstallDirs)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Qml Quick)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui DBus Qml Quick)
 find_package(KF6KIO REQUIRED)
 find_package(KF6Config REQUIRED)
 find_package(KF6CoreAddons REQUIRED)
@@ -41,7 +41,7 @@ qt_add_qml_module(wildosdesktop
 
 target_include_directories(wildosdesktop PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(wildosdesktop PRIVATE
-    Qt6::Gui Qt6::Qml Qt6::Quick
+    Qt6::Gui Qt6::DBus Qt6::Qml Qt6::Quick
     KF6::KIOCore KF6::KIOGui KF6::KIOWidgets KF6::ConfigCore KF6::CoreAddons KF6::Service KF6::WindowSystem
 )
 

@@ -1,0 +1,25 @@
+#!/bin/sh
+# The sign-in screen's KWin runs as the sddm user, which has no display
+# settings of its own, so it picks a scale by itself and draws everything
+# smaller than the desktop and the lock screen do on a high-resolution
+# screen. Before it starts, it gets the screens, scales and layout of the
+# account that signed in last, as Plasma's "Apply Plasma settings" does.
+#
+# The file is read as that account, so a link in its home folder can never
+# make this read something only root may see.
+
+state=/var/lib/sddm/state.conf
+target=/var/lib/sddm/.config/kwinoutputconfig.json
+
+user=$(sed -n 's/^User=//p' "$state" 2>/dev/null | tr -d '[:space:]')
+[ -n "$user" ] || exit 0
+home=$(getent passwd "$user" | cut -d: -f6)
+[ -n "$home" ] || exit 0
+
+tmp=$(mktemp) || exit 0
+trap 'rm -f "$tmp"' EXIT
+runuser -u "$user" -- head -c 1048576 "$home/.config/kwinoutputconfig.json" > "$tmp" 2>/dev/null || exit 0
+[ -s "$tmp" ] || exit 0
+
+[ -d /var/lib/sddm/.config ] || install -d -o sddm -g sddm -m 0770 /var/lib/sddm/.config
+install -o sddm -g sddm -m 0600 "$tmp" "$target"

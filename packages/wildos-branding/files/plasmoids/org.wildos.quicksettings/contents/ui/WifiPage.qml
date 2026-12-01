@@ -6,6 +6,7 @@ import QtQuick.Templates as T
 import WildOS.UI as UI
 import org.kde.plasma.networkmanagement as PlasmaNM
 import org.kde.plasma.plasma5support as P5Support
+import org.wildos.shell as WildOS
 
 // Wi-Fi networks, opened from the Wi-Fi tile's chevron. The design has no
 // other Wi-Fi screen, so this is where people choose and join a network.
@@ -112,6 +113,37 @@ FocusScope {
             visible: page.failure.length > 0
             warning: true
             text: page.failure
+        }
+
+        // A linked phone's instant hotspot, above the networks nearby: one
+        // click asks the phone to share its connection and joins it, with
+        // no password to type.
+        WildOS.LinkedPhone {
+            id: linkedPhone
+        }
+
+        ListRow {
+            Layout.fillWidth: true
+            visible: linkedPhone.canHotspot && page.network !== null && page.network.wifiEnabled && !page.joiningHidden
+            title: linkedPhone.name
+            subtitle: hotspotAsked.running ? qsTr("Asking your phone to share its connection") : qsTr("Instant hotspot, no password needed")
+            icon: Component {
+                UI.Icon {
+                    name: "phone"
+                    size: 18
+                    strokeWidth: 1.9
+                    color: UI.Style.iconInk
+                }
+            }
+            onClicked: {
+                linkedPhone.hotspot();
+                hotspotAsked.restart();
+            }
+
+            Timer {
+                id: hotspotAsked
+                interval: 15000
+            }
         }
 
         Item {

@@ -1280,7 +1280,7 @@ Item {
                 NumberAnimation {
                     id: scopeFade
                     duration: UI.Style.motionFast
-                    easing.type: Easing.OutCubic
+                    easing: UI.Style.easeOut
                 }
             }
             layer.enabled: true

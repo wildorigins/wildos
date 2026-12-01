@@ -1,0 +1,280 @@
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<!--
+  org.wildos.Link, version 1: the wildos-link daemon's API, the same on both
+  Wild OS (session bus) and Wild OS Mobile (system bus). Object path
+  /org/wildos/Link. Protocol v1 in the build brief is the wire contract
+  between the two devices; this is the contract between the daemon and the
+  apps, Settings pages and system hooks on one device.
+
+  Conventions
+  - A device id is the peer's identity key fingerprint: the first 16 bytes of
+    SHA-256 over its Ed25519 public key, as 32 lowercase hex characters.
+  - Packet bodies cross D-Bus as JSON text (the "body" object of a Protocol
+    v1 packet, without id or type), so a new packet type needs no API change.
+  - Feature names are the module names: notifications, sms, telephony,
+    clipboard, share, hotspot, camera, findmyphone, mpris, battery, approve,
+    lock, presence, live, handoff, appstream, sync, backup, manage,
+    automations.
+  - Times are milliseconds since the Unix epoch, as in Protocol v1.
+  - Errors are org.wildos.Link.Error.<Name>: UnknownDevice, NotPaired,
+    NotReachable, FeatureOff, NoPairing, Busy, Denied, InvalidArgument.
+-->
+<node>
+  <interface name="org.wildos.Link">
+
+    <!-- This device, as the peer sees it. -->
+    <property name="ProtocolVersion" type="u" access="read"/>
+    <property name="DeviceId" type="s" access="read"/>
+    <property name="DeviceName" type="s" access="read"/>
+    <!-- "desktop" or "phone". -->
+    <property name="DeviceType" type="s" access="read"/>
+    <!-- The feature modules this build has, whether switched on or not. -->
+    <property name="Features" type="as" access="read"/>
+    <!-- Pairing mode is open (it closes by itself after 2 minutes). -->
+    <property name="Pairing" type="b" access="read"/>
+
+    <!--
+      Every paired device, plus a device in the middle of pairing. Each entry:
+        id               s   device id
+        name             s   its device name
+        type             s   "desktop" or "phone"
+        paired           b   false only while pairing
+        reachable        b   a TLS session is up right now
+        presence         s   "near", "away", "unlocked" (phones) or "unknown"
+        protocolVersion  u   from its wildos.identity packet, 0 until seen
+        features         as  usable now: both sides have them and both have
+                             them on
+        enabled          a{sb} this side's switch for every feature
+        battery          i   0 to 100, or -1 when not known
+        charging         b
+        lastSeen         x   time of its last packet or advert, 0 if never
+        identityKey      s   its Ed25519 public key, base64 (for wildos-link-approvers)
+    -->
+    <method name="Devices">
+      <arg name="devices" type="aa{sv}" direction="out"/>
+    </method>
+
+    <!-- One entry of Devices(), or UnknownDevice. -->
+    <method name="Device">
+      <arg name="id" type="s" direction="in"/>
+      <arg name="device" type="a{sv}" direction="out"/>
+    </method>
+
+    <!--
+      Opens pairing mode for 2 minutes. transport is "bluetooth" (advertise
+      the name over Bluetooth LE and accept the GATT pairing service) or
+      "usb" (wait on the USB network link). Returns a pairing id; progress
+      comes as PairingCode and PairingFinished. Calling it again while open
+      restarts the 2 minutes and returns the same id.
+    -->
+    <method name="Pair">
+      <arg name="transport" type="s" direction="in"/>
+      <arg name="pairingId" type="s" direction="out"/>
+    </method>
+
+    <!--
+      The user's answer to the six-digit code shown on both screens. Pairing
+      completes only when both sides accept; either side refusing ends it.
+    -->
+    <method name="ConfirmPairing">
+      <arg name="pairingId" type="s" direction="in"/>
+      <arg name="accept" type="b" direction="in"/>
+    </method>
+
+    <!-- Closes pairing mode, ending any pairing under way. -->
+    <method name="CancelPairing"/>
+
+    <!--
+      Forgets the device and its keys here and, when reachable, tells it to
+      forget this one too (it does so at the next connection otherwise).
+    -->
+    <method name="Unpair">
+      <arg name="id" type="s" direction="in"/>
+    </method>
+
+    <!-- Turns one feature on or off for one device, on this side. -->
+    <method name="SetFeature">
+      <arg name="id" type="s" direction="in"/>
+      <arg name="feature" type="s" direction="in"/>
+      <arg name="enabled" type="b" direction="in"/>
+    </method>
+
+    <!-- Renames this device (what the peer shows). -->
+    <method name="SetDeviceName">
+      <arg name="name" type="s" direction="in"/>
+    </method>
+
+    <!--
+      Sends one Protocol v1 packet. type must belong to a feature that is
+      usable with that device (FeatureOff otherwise; core types are always
+      allowed). body is the packet's body as JSON text. Returns the packet
+      id (its ms timestamp). NotReachable when no session is up: nothing is
+      queued, the caller decides.
+    -->
+    <method name="Send">
+      <arg name="id" type="s" direction="in"/>
+      <arg name="type" type="s" direction="in"/>
+      <arg name="body" type="s" direction="in"/>
+      <arg name="packetId" type="x" direction="out"/>
+    </method>
+
+    <!--
+      As Send, with a payload read from the file descriptor (a file to share,
+      a camera frame stream): the daemon sets payloadSize from size (-1 for a
+      stream read to its end) and moves the bytes over the second TLS socket.
+    -->
+    <method name="SendPayload">
+      <arg name="id" type="s" direction="in"/>
+      <arg name="type" type="s" direction="in"/>
+      <arg name="body" type="s" direction="in"/>
+      <arg name="payload" type="h" direction="in"/>
+      <arg name="size" type="x" direction="in"/>
+      <arg name="packetId" type="x" direction="out"/>
+    </method>
+
+    <!--
+      Desktop side of the headline feature: asks the phone to approve.
+      kind is "admin", "signin", "unlock" or "ssh"; title is the plain
+      description ("Printers wants to add a printer driver"); changes says
+      what it changes; source names the asking program. timeout is in
+      seconds, at most 60. Returns at once with a request id; the answer
+      comes as ApprovalFinished. Fails with NotReachable when no paired
+      phone with approve on is reachable, so the caller can fall back to
+      the password prompt straight away.
+    -->
+    <method name="RequestApproval">
+      <arg name="kind" type="s" direction="in"/>
+      <arg name="title" type="s" direction="in"/>
+      <arg name="changes" type="s" direction="in"/>
+      <arg name="source" type="s" direction="in"/>
+      <arg name="timeout" type="u" direction="in"/>
+      <arg name="reqId" type="s" direction="out"/>
+    </method>
+
+    <!-- Withdraws a request (the user chose the password instead). -->
+    <method name="CancelApproval">
+      <arg name="reqId" type="s" direction="in"/>
+    </method>
+
+    <!--
+      Desktop side, for root helpers (sudo, admin prompts, sign-in) that
+      must not trust this daemon's word: request is a complete
+      wildos.approve.request body the helper made itself (its own reqId and
+      nonce), sent to the phone with deviceId as it is. The reply comes once
+      the phone answers or the request expires: the phone's
+      wildos.approve.response body, signature included, unchecked. The
+      helper checks it against the phone key it holds. Errors as for
+      RequestApproval; an expired request gives Denied.
+    -->
+    <method name="RelayApproval">
+      <arg name="deviceId" type="s" direction="in"/>
+      <arg name="request" type="s" direction="in"/>
+      <arg name="response" type="s" direction="out"/>
+    </method>
+
+    <!--
+      Phone side: the user's answer to an ApprovalRequested, after the
+      fingerprint check. decision is "approve" or "deny". The daemon signs
+      the response with this device's identity key and sends it.
+    -->
+    <method name="RespondApproval">
+      <arg name="reqId" type="s" direction="in"/>
+      <arg name="decision" type="s" direction="in"/>
+    </method>
+
+    <!-- A device was added (pairing finished) or any of its fields changed. -->
+    <signal name="DeviceChanged">
+      <arg name="id" type="s"/>
+      <arg name="device" type="a{sv}"/>
+    </signal>
+
+    <!-- A device was unpaired, on either side. -->
+    <signal name="DeviceRemoved">
+      <arg name="id" type="s"/>
+    </signal>
+
+    <!--
+      A packet arrived from a paired device for a feature that is usable.
+      type comes first so a listener can subscribe to its own types with a
+      match rule on arg0 (arg0='kdeconnect.notification'). hasPayload is
+      true when the packet carries a payload: call FetchPayload with the
+      packet's device and id to have it written to a file descriptor.
+    -->
+    <signal name="PacketReceived">
+      <arg name="type" type="s"/>
+      <arg name="id" type="s"/>
+      <arg name="body" type="s"/>
+      <arg name="packetId" type="x"/>
+      <arg name="hasPayload" type="b"/>
+    </signal>
+
+    <!--
+      Writes the payload of a received packet to the file descriptor and
+      returns once all of it is written (or fails). Payloads are kept for
+      60 seconds after PacketReceived.
+    -->
+    <method name="FetchPayload">
+      <arg name="id" type="s" direction="in"/>
+      <arg name="packetId" type="x" direction="in"/>
+      <arg name="target" type="h" direction="in"/>
+    </method>
+
+    <!-- presence is "near", "away", "unlocked" or "unknown". -->
+    <signal name="PresenceChanged">
+      <arg name="id" type="s"/>
+      <arg name="presence" type="s"/>
+    </signal>
+
+    <!-- Pairing mode opened or closed. -->
+    <signal name="PairingChanged">
+      <arg name="open" type="b"/>
+    </signal>
+
+    <!--
+      The six-digit code for a pairing under way, as "123 456", with the
+      other device's name and type, to show on screen for ConfirmPairing.
+    -->
+    <signal name="PairingCode">
+      <arg name="pairingId" type="s"/>
+      <arg name="code" type="s"/>
+      <arg name="peerName" type="s"/>
+      <arg name="peerType" type="s"/>
+    </signal>
+
+    <!--
+      Pairing ended. On success id is the new device's id and reason is
+      empty; otherwise id is empty and reason is "refused", "timeout",
+      "cancelled", "mismatch" or "error".
+    -->
+    <signal name="PairingFinished">
+      <arg name="pairingId" type="s"/>
+      <arg name="id" type="s"/>
+      <arg name="reason" type="s"/>
+    </signal>
+
+    <!--
+      Phone side: a desktop asks for approval. request holds reqId, kind,
+      title, changes, source and expiresAt from the wildos.approve.request
+      body, plus "from" (the asking device's id). Show the approval sheet,
+      check the fingerprint, then call RespondApproval.
+    -->
+    <signal name="ApprovalRequested">
+      <arg name="reqId" type="s"/>
+      <arg name="request" type="a{sv}"/>
+    </signal>
+
+    <!--
+      Desktop side: the answer to RequestApproval. decision is "approve"
+      only for a response that matches reqId and nonce, is signed by the
+      paired phone's identity key, is not expired and has not been used
+      before; anything else is "deny". "timeout" when the phone did not
+      answer in time, "cancelled" after CancelApproval.
+    -->
+    <signal name="ApprovalFinished">
+      <arg name="reqId" type="s"/>
+      <arg name="decision" type="s"/>
+    </signal>
+
+  </interface>
+</node>

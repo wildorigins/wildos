@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Innstillinger</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Ingenting forlater denne PC-en</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Sikkerhetskopiene går til din egen stasjon</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Gjør klar</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Kryptert, på din egen stasjon</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Sikkerhetskopierer til din egen stasjon</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Ingenting forlater denne PC-en</translation>
+            <source>Encrypted</source>
+            <translation>Kryptert</translation>
         </message>
     </context>
 </TS>

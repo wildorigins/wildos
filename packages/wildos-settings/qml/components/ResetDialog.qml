@@ -155,7 +155,7 @@ RecoveryDialog {
                 spacing: 10
 
                 UI.Label {
-                    text: qsTr("REMOVED")
+                    text: qsTr("Removed")
                     size: 12.5
                     font.weight: UI.Style.weightSemiBold
                     color: UI.Style.inkSubtle
@@ -200,7 +200,7 @@ RecoveryDialog {
                 spacing: 10
 
                 UI.Label {
-                    text: qsTr("KEPT")
+                    text: qsTr("Kept")
                     size: 12.5
                     font.weight: UI.Style.weightSemiBold
                     color: UI.Style.inkSubtle

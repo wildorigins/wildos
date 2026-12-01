@@ -542,12 +542,12 @@
             <translation>正在准备</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>笔记、列表和想法</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>以文件形式保存在这台电脑上的笔记</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>内容不会离开此电脑</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Win+N 打开快速笔记</translation>
         </message>
     </context>
 </TS>

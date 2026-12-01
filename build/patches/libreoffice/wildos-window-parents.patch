@@ -18,17 +18,18 @@ Forwarded: not-needed
 
 --- a/svx/source/dialog/docrecovery.cxx
 +++ b/svx/source/dialog/docrecovery.cxx
-@@ -26,6 +26,9 @@
+@@ -26,6 +26,10 @@
  #include <comphelper/sequenceashashmap.hxx>
  #include <comphelper/string.hxx>
  #include <svtools/imagemgr.hxx>
 +#include <toolkit/helper/vclunohelper.hxx>
++#include <com/sun/star/awt/XWindow.hpp>
 +#include <unotools/moduleoptions.hxx>
 +#include <vcl/syswin.hxx>
  #include <sfx2/filedlghelper.hxx>
  #include <tools/urlobj.hxx>
  #include <utility>
-@@ -52,6 +55,33 @@
+@@ -54,6 +58,33 @@ using namespace ::osl;
  #define COLUMN_STATUSIMAGE 1
  #define COLUMN_STATUSTEXT 2
  
@@ -62,7 +63,7 @@ Forwarded: not-needed
  RecoveryCore::RecoveryCore(css::uno::Reference< css::uno::XComponentContext > xContext,
                                   bool                                            bUsedForSaving)
      : m_xContext        (std::move( xContext    ))
-@@ -593,6 +623,8 @@
+@@ -595,6 +626,8 @@ SaveDialog::SaveDialog(weld::Window* pParent, RecoveryCore* pCore)
      {
          m_xFileListLB->append(u""_ustr, rInfo.DisplayName, rInfo.StandardImageId);
      }
@@ -71,10 +72,10 @@ Forwarded: not-needed
  }
  
  SaveDialog::~SaveDialog()
-@@ -727,6 +759,8 @@
-     // mark first item
-     if (m_xFileListLB->n_children())
+@@ -730,6 +763,8 @@ RecoveryDialog::RecoveryDialog(weld::Window* pParent, RecoveryCore* pCore)
          m_xFileListLB->set_cursor(0);
+ 
+     m_xFileListLB->connect_toggled(LINK(this, RecoveryDialog, ToggleRowHdl));
 +
 +    lcl_wildosAppIcon(*m_xDialog, rURLList);
  }
@@ -82,7 +83,7 @@ Forwarded: not-needed
  RecoveryDialog::~RecoveryDialog()
 --- a/vcl/Library_vclplug_qt6.mk
 +++ b/vcl/Library_vclplug_qt6.mk
-@@ -39,6 +39,17 @@
+@@ -39,6 +39,17 @@ $(eval $(call gb_Library_use_sdk_api,vclplug_qt6))
  # Wild OS: the file picker talks to the desktop portal.
  $(eval $(call gb_Library_add_libs,vclplug_qt6,-lQt6DBus))
  
@@ -102,7 +103,7 @@ Forwarded: not-needed
      utl \
 --- a/vcl/qt5/QtFilePicker.cxx
 +++ b/vcl/qt5/QtFilePicker.cxx
-@@ -74,6 +74,11 @@
+@@ -69,6 +69,11 @@
  #include <QtDBus/QDBusMessage>
  #include <QtDBus/QDBusMetaType>
  #include <QtDBus/QDBusObjectPath>
@@ -112,9 +113,9 @@ Forwarded: not-needed
 +#include <QtGui/qpa/qplatformintegration.h>
 +#endif
  
- #include <unx/geninst.h>
- #include <fpicker/strings.hrc>
-@@ -323,6 +328,47 @@
+ #include <utility>
+ 
+@@ -306,6 +311,47 @@ QString plainLabel(QString s)
  }
  }
  
@@ -162,7 +163,7 @@ Forwarded: not-needed
  bool QtFilePicker::execPortal(int& rResult)
  {
      using namespace wildosportal;
-@@ -417,7 +463,7 @@
+@@ -400,7 +446,7 @@ bool QtFilePicker::execPortal(int& rResult)
          sDesktop, QStringLiteral("/org/freedesktop/portal/desktop"),
          QStringLiteral("org.freedesktop.portal.FileChooser"),
          bSave ? QStringLiteral("SaveFile") : QStringLiteral("OpenFile"));
@@ -171,7 +172,7 @@ Forwarded: not-needed
      const QDBusMessage aReply = aBus.call(aCall);
      if (aReply.type() != QDBusMessage::ReplyMessage || aReply.arguments().isEmpty())
      {
-@@ -507,18 +553,7 @@
+@@ -490,18 +536,7 @@ void QtFilePicker::portalResponse(uint nResponse, const QVariantMap& rResults)
  
  void QtFilePicker::prepareExecute()
  {

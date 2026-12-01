@@ -16,8 +16,12 @@ Depends:
  wildos-ui,
  wildos-desktop-view,
 # fingerprint-turn reads the notes fingerprint-stamp writes.
- wildos-system-dialogs (>= 0.1.21),
+ wildos-system-dialogs (>= 0.1.31),
  wildos-settings (>= 0.1.54),
+# Protect this PC: the disk unlock, Lockdown and cold sleep service.
+ wildos-protect,
+# Widgets along the screen edges (Settings > Personalisation > Widgets).
+ wildos-edgewidgets,
  wildos-files (>= 0.1.13),
  wildos-store,
  wildos-welcome,
@@ -68,6 +72,8 @@ Depends:
  libfuse2t64,
  python3,
  xdg-user-dirs,
+# Shows the PC's details in a terminal, handy when diagnosing a problem.
+ fastfetch,
 # kwalletd's Secret Service (secret-tool, Brave, Windows mode's keyring)
 # needs QCA's OpenSSL plugin for its encrypted sessions, and without it
 # every libsecret call fails. QCA only recommends it, and recommends are

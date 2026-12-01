@@ -1804,6 +1804,7 @@ def main():
                                    lambda conn, name: log(f"wildos-winmode agent: serving {name}"),
                                    lambda conn, name: loop.quit())
     GLib.unix_signal_add(GLib.PRIORITY_HIGH, 15, loop.quit)
+    dbusutil.exit_when_unused(loop)
     loop.run()
     # FreeRDP runs in a process group of its own; left behind, it would keep
     # its windows on screen and hold up systemd stopping the agent.

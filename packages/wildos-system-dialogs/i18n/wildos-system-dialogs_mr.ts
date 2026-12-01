@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 तुम्ही सोडले होते तसेच %2 सह उघडते.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>प्रवेशयोग्यता</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>स्टिकी की बंद आहेत</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>त्या पुन्हा चालू करण्यासाठी Shift पाच वेळा दाबा.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>सुरक्षा पर्याय</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>स्टिकी की चालू करायच्या?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>स्टिकी की मुळे तुम्ही शॉर्टकटच्या की, जसे Shift, Ctrl, Alt आणि Super, एका वेळी एक दाबू शकता. Shift पाच वेळा दाबल्याने त्या चालू किंवा बंद होतात.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>कीबोर्ड प्रवेशयोग्यता सेटिंग्ज</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>नाही</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>चालू करा</translation>
         </message>
     </context>
     <context>

@@ -147,10 +147,9 @@ Item {
                 lockScreenUi.fingerprintStopped();
             if (kind != 0)
                 return;
-            const pin = UI.System.pinSet !== undefined && UI.System.pinSet();
             lockScreenUi.showMessage(lockScreenUi.blocked ? lockScreenUi.blockedMessage
-                : pin ? Messages.wrongPasswordOrPin : Messages.wrongPassword);
-            mainBlock.passwordHint = lockScreenUi.blocked ? "" : UI.System.passwordHint();
+                : mainBlock.pinMode ? Messages.wrongPin : Messages.wrongPassword);
+            mainBlock.passwordHint = lockScreenUi.blocked || mainBlock.pinMode ? "" : UI.System.passwordHint();
             graceLockTimer.restart();
             notificationRemoveTimer.restart();
             mainBlock.shake();
@@ -231,7 +230,7 @@ Item {
         // which the on-screen keyboard stays below.
         property real keyboardLift: inputPanel.keyboardActive && inputPanel.item && inputPanel.item.height <= 0
             ? Math.min(0, Math.round(height / 2) - mainBlock.visibleBoundary) : 0
-        Behavior on keyboardLift { NumberAnimation { duration: UI.Style.motionNormal; easing.type: Easing.OutCubic } }
+        Behavior on keyboardLift { NumberAnimation { duration: UI.Style.motionNormal; easing: UI.Style.easeOut } }
 
         x: parent.x
         y: parent.y
@@ -327,7 +326,7 @@ Item {
             from: 0
             to: 1
             duration: UI.Style.motionSlow
-            easing.type: Easing.OutCubic
+            easing: UI.Style.easeOut
         }
 
         LockClock {
@@ -355,7 +354,7 @@ Item {
             focus: true
             visible: opacity > 0
             opacity: lockScreenRoot.uiVisible ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: UI.Style.motionSlow; easing.type: UI.Style.easeStandard } }
+            Behavior on opacity { NumberAnimation { duration: UI.Style.motionSlow; easing: UI.Style.easeOut } }
             // The sign-in block rises the last few pixels as it fades in, and
             // sinks as it fades away again.
             transform: [
@@ -431,14 +430,6 @@ Item {
             anchors.bottomMargin: 96
         }
 
-        EncryptedChip {
-            anchors.left: parent.left
-            anchors.leftMargin: 28
-            anchors.bottom: parent.bottom
-            anchors.bottomMargin: 26
-            backdrop: lockScreenUi.backdrop
-        }
-
         Row {
             id: footer
 
@@ -449,7 +440,7 @@ Item {
             spacing: 10
             visible: opacity > 0
             opacity: lockScreenRoot.uiVisible ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: UI.Style.motionSlow; easing.type: UI.Style.easeStandard } }
+            Behavior on opacity { NumberAnimation { duration: UI.Style.motionSlow; easing: UI.Style.easeOut } }
 
             // Loaded on its own, so a computer without the network status
             // parts still locks and unlocks exactly as before.

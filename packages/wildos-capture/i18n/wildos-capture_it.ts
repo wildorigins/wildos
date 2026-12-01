@@ -253,12 +253,12 @@
             <translation>Acquisisci</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Annotala, poi salva o condividi</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Screenshot e registrazioni dello schermo</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nulla lascia questo PC</translation>
+            <source>Saves to Pictures</source>
+            <translation>Salva in Immagini</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Annulla</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Le scansioni restano su questo PC.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

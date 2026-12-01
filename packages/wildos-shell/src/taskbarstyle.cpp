@@ -3,10 +3,48 @@
 #include <KConfigGroup>
 #include <KSharedConfig>
 
+#include <QEasingCurve>
+#include <QQuickWindow>
+
+#include <algorithm>
+#include <cmath>
+
+namespace
+{
+constexpr int sizes[] = {TaskbarStyle::Small, TaskbarStyle::Standard, TaskbarStyle::Large};
+
+int validSize(int size)
+{
+    return std::find(std::begin(sizes), std::end(sizes), size) != std::end(sizes) ? size : TaskbarStyle::Standard;
+}
+}
+
+// Every panel and widget in plasmashell shares one, so they all move
+// together; each QML engine would otherwise make its own.
+TaskbarStyle *TaskbarStyle::create(QQmlEngine *, QJSEngine *)
+{
+    static TaskbarStyle *shared = nullptr;
+    if (!shared) {
+        shared = new TaskbarStyle;
+        QJSEngine::setObjectOwnership(shared, QJSEngine::CppOwnership);
+    }
+    return shared;
+}
+
 TaskbarStyle::TaskbarStyle(QObject *parent)
     : QObject(parent)
     , m_watcher(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("wildosrc"))))
 {
+    // Wild OS's one ease out, cubic-bezier(.22, 1, .3, 1), as WildOS.UI's
+    // Style.easeOut: quick, then landing without passing the new size.
+    QEasingCurve curve(QEasingCurve::BezierSpline);
+    curve.addCubicBezierSegment(QPointF(0.22, 1.0), QPointF(0.3, 1.0), QPointF(1.0, 1.0));
+    m_motion.setEasingCurve(curve);
+    m_motion.setDuration(260);
+    connect(&m_motion, &QVariantAnimation::valueChanged, this, [this](const QVariant &value) {
+        setHeight(value.toReal());
+    });
+
     connect(m_watcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
         if (group.name() == QLatin1String("Taskbar")) {
             read();
@@ -45,5 +83,211 @@ void TaskbarStyle::read()
     if (endTask != m_endTask) {
         m_endTask = endTask;
         Q_EMIT endTaskChanged();
+    }
+    static const QStringList edges = {QStringLiteral("bottom"), QStringLiteral("top"), QStringLiteral("left"), QStringLiteral("right")};
+    QString edge = taskbar.readEntry("Position", QStringLiteral("bottom"));
+    if (!edges.contains(edge)) {
+        edge = QStringLiteral("bottom");
+    }
+    if (edge != m_edge) {
+        m_edge = edge;
+        Q_EMIT edgeChanged();
+    }
+    const int size = validSize(taskbar.readEntry("Size", int(Standard)));
+    const bool dragEdge = taskbar.readEntry("EdgeResize", true);
+    const bool shrink = taskbar.readEntry("ShrinkWhenFull", false);
+    const bool first = !m_loaded;
+    m_loaded = true;
+    if (size != m_size || dragEdge != m_edgeResize || shrink != m_shrinkWhenFull) {
+        m_size = size;
+        m_edgeResize = dragEdge;
+        m_shrinkWhenFull = shrink;
+        Q_EMIT sizeChanged();
+    }
+    if (first) {
+        // At start-up the bar is simply at its size.
+        m_shown = m_size;
+        setHeight(m_size);
+    }
+    updateShown();
+}
+
+void TaskbarStyle::setHeight(qreal height)
+{
+    if (!qFuzzyCompare(height, m_height)) {
+        m_height = height;
+        Q_EMIT heightChanged();
+    }
+}
+
+void TaskbarStyle::moveTo(int size)
+{
+    if (m_dragging) {
+        return;
+    }
+    m_motion.stop();
+    if (qFuzzyCompare(m_height, qreal(size))) {
+        return;
+    }
+    m_motion.setStartValue(m_height);
+    m_motion.setEndValue(qreal(size));
+    m_motion.start();
+}
+
+// The size the bar is at: the chosen one, or smaller while its apps don't
+// fit and ShrinkWhenFull is on. It goes back up only once the apps would
+// fit with a little room to spare, so it doesn't flick between two sizes.
+void TaskbarStyle::updateShown()
+{
+    int shown = m_size;
+    if (m_shrinkWhenFull) {
+        qreal need = 0;
+        for (const qreal n : std::as_const(m_crowding)) {
+            need = std::max(need, n);
+        }
+        for (int i = int(std::size(sizes)) - 1; i >= 0; --i) {
+            const int candidate = sizes[i];
+            if (candidate > m_size) {
+                continue;
+            }
+            shown = candidate;
+            const qreal slack = candidate > m_shown ? 0.92 : 1.0;
+            if (need * candidate / Standard <= slack) {
+                break;
+            }
+        }
+    }
+    if (shown != m_shown) {
+        m_shown = shown;
+        Q_EMIT sizeChanged();
+    }
+    moveTo(m_shown);
+}
+
+void TaskbarStyle::setSize(int size)
+{
+    size = validSize(size);
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KConfigGroup taskbar = config->group(QStringLiteral("Taskbar"));
+    if (taskbar.readEntry("Size", int(Standard)) == size && size == m_size) {
+        updateShown();
+        return;
+    }
+    taskbar.writeEntry("Size", size, KConfig::Notify);
+    config->sync();
+    read();
+}
+
+void TaskbarStyle::startDrag()
+{
+    m_motion.stop();
+    if (!m_dragging) {
+        m_dragging = true;
+        Q_EMIT draggingChanged();
+    }
+}
+
+void TaskbarStyle::dragTo(qreal height)
+{
+    if (m_dragging) {
+        setHeight(std::clamp(height, qreal(DragMin), qreal(DragMax)));
+    }
+}
+
+void TaskbarStyle::endDrag()
+{
+    if (!m_dragging) {
+        return;
+    }
+    m_dragging = false;
+    Q_EMIT draggingChanged();
+    const int size = nearest(m_height);
+    // A drag picks a size outright, so the bar shows it even if its apps
+    // would have it smaller.
+    m_crowding.clear();
+    setSize(size);
+    moveTo(m_shown);
+}
+
+void TaskbarStyle::setEdge(const QString &edge)
+{
+    static const QStringList edges = {QStringLiteral("bottom"), QStringLiteral("top"), QStringLiteral("left"), QStringLiteral("right")};
+    if (!edges.contains(edge)) {
+        return;
+    }
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    config->group(QStringLiteral("Taskbar")).writeEntry("Position", edge, KConfig::Notify);
+    config->sync();
+    read();
+}
+
+QPointF TaskbarStyle::popupPosition(QQuickItem *item, qreal width, qreal height, qreal localX, qreal localY) const
+{
+    if (!item || !item->window()) {
+        return QPointF(localX, localY);
+    }
+    const QPointF scene = item->mapToScene(QPointF(0, 0));
+    const qreal windowWidth = item->window()->width();
+    const qreal windowHeight = item->window()->height();
+    constexpr qreal gap = 12;
+    constexpr qreal margin = 8;
+    // Along the bar: centred on the point, kept inside the screen, which
+    // the bar's window spans.
+    const auto along = [](qreal centre, qreal size, qreal start, qreal length) {
+        return std::clamp(centre - size / 2, start + margin, std::max(start + margin, start + length - size - margin));
+    };
+    if (m_edge == QLatin1String("left")) {
+        return QPointF(windowWidth - scene.x() + gap, along(localY, height, -scene.y(), windowHeight));
+    }
+    if (m_edge == QLatin1String("right")) {
+        return QPointF(-scene.x() - gap - width, along(localY, height, -scene.y(), windowHeight));
+    }
+    if (m_edge == QLatin1String("top")) {
+        return QPointF(along(localX, width, -scene.x(), windowWidth), windowHeight - scene.y() + gap);
+    }
+    return QPointF(along(localX, width, -scene.x(), windowWidth), -scene.y() - gap - height);
+}
+
+int TaskbarStyle::nearest(qreal height) const
+{
+    int best = Standard;
+    for (const int size : sizes) {
+        if (std::abs(size - height) < std::abs(best - height)) {
+            best = size;
+        }
+    }
+    return best;
+}
+
+QString TaskbarStyle::sizeName(int size) const
+{
+    switch (size) {
+    case Small:
+        return tr("Small");
+    case Large:
+        return tr("Large");
+    default:
+        return tr("Standard");
+    }
+}
+
+void TaskbarStyle::reportCrowding(QObject *reporter, qreal needAtStandard)
+{
+    if (!reporter) {
+        return;
+    }
+    if (!m_crowding.contains(reporter)) {
+        connect(reporter, &QObject::destroyed, this, [this, reporter] {
+            m_crowding.remove(reporter);
+            updateShown();
+        });
+    }
+    const qreal old = m_crowding.value(reporter, -1);
+    if (std::abs(old - needAtStandard) < 0.005) {
+        return;
+    }
+    m_crowding.insert(reporter, needAtStandard);
+    if (m_shrinkWhenFull && !m_dragging) {
+        updateShown();
     }
 }

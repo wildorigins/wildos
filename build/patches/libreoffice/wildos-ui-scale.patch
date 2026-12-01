@@ -14,8 +14,8 @@ Author: Wild OS Developers <dev@wildos.io>
 Forwarded: not-needed
 --- a/sc/source/ui/app/inputwin.cxx
 +++ b/sc/source/ui/app/inputwin.cxx
-@@ -902,10 +902,11 @@
-     }
+@@ -891,10 +891,11 @@ ScInputBarGroup::ScInputBarGroup(vcl::Window* pParent, ScTabViewShell* pViewSh)
+         mxButtonDown->show();
      else
      {
 -        mxBackground->set_margin_start(6);
@@ -30,7 +30,7 @@ Forwarded: not-needed
          // The scrolled window has its own one pixel frame; the rounded edge
          // drawn in Paint takes its place.
          for (vcl::Window* pChild = GetWindow(GetWindowType::FirstChild); pChild;
-@@ -950,15 +951,17 @@
+@@ -939,15 +940,17 @@ void ScInputBarGroup::Paint(vcl::RenderContext& rRenderContext, const tools::Rec
      aEdge.Merge(rStyleSettings.GetDialogTextColor(), 235);
      if (HasChildPathFocus())
          aEdge = rStyleSettings.GetAccentColor();
@@ -53,7 +53,7 @@ Forwarded: not-needed
  
 --- a/sfx2/source/sidebar/SidebarController.cxx
 +++ b/sfx2/source/sidebar/SidebarController.cxx
-@@ -435,6 +435,15 @@
+@@ -443,6 +443,15 @@ void SidebarController::NotifyResize()
      const sal_Int32 nWidth(mpParentWindow->GetSizePixel().Width());
      const sal_Int32 nHeight(mpParentWindow->GetSizePixel().Height());
  
@@ -71,7 +71,7 @@ Forwarded: not-needed
      if (mnSavedSidebarWidth <= 0)
 --- a/sfx2/source/sidebar/TabBar.cxx
 +++ b/sfx2/source/sidebar/TabBar.cxx
-@@ -78,6 +78,11 @@
+@@ -82,6 +82,11 @@ TabBar::TabBar(vcl::Window* pParentWindow,
      UpdateMenus();
  
      gDefaultWidth = m_xContainer->get_preferred_size().Width();
@@ -85,7 +85,7 @@ Forwarded: not-needed
      mxMeasureBox->hide();
 --- a/svtools/source/control/tabbar.cxx
 +++ b/svtools/source/control/tabbar.cxx
-@@ -150,7 +150,8 @@
+@@ -154,7 +154,8 @@ public:
      void drawWildOSTab(const Color& rBar, const Color& rInk, const Color& rAccent)
      {
          tools::Rectangle aPill(maRect);
@@ -95,7 +95,7 @@ Forwarded: not-needed
          aPill.AdjustTop(nInset);
          aPill.AdjustBottom(-nInset);
          mrRenderContext.SetLineColor();
-@@ -160,13 +161,13 @@
+@@ -164,13 +165,13 @@ public:
              if (!mbCustomColored)
                  aFill.Merge(rInk, 235);
              mrRenderContext.SetFillColor(aFill);
@@ -112,137 +112,9 @@ Forwarded: not-needed
          }
          if (mbProtect)
          {
---- a/svx/source/tbxctrls/StylesPreviewWindow.cxx
-+++ b/svx/source/tbxctrls/StylesPreviewWindow.cxx
-@@ -26,8 +26,16 @@
- #include <vcl/svapp.hxx>
- #include <o3tl/safeint.hxx>
- #include <algorithm>
-+#include <cmath>
- #include <vcl/layout.hxx>
- #include <vcl/settings.hxx>
-+
-+// Wild OS: the cards are the boards' pixels at 100 %; on a scaled screen
-+// (a 4K laptop at 250 %) they grow with everything else.
-+static tools::Long lcl_cpx(double fPixels)
-+{
-+    return std::lround(fPixels * Application::GetDefaultDevice()->GetDPIScaleFactor());
-+}
- #include <sfx2/objsh.hxx>
- #include <svl/itemset.hxx>
- #include <sfx2/tbxctrl.hxx>
-@@ -459,8 +467,8 @@
- 
-     if (m_bCards)
-     {
--        m_xStylesView->set_item_width(StyleItemController::CARD_WIDTH
--                                      + StyleItemController::CARD_GAP);
-+        m_xStylesView->set_item_width(lcl_cpx(StyleItemController::CARD_WIDTH)
-+                                      + lcl_cpx(StyleItemController::CARD_GAP));
-         m_xStylesView->connect_query_tooltip(LINK(this, StylesPreviewWindow_Base, CardTooltip));
-     }
- 
-@@ -483,8 +491,8 @@
- // one past the gallery's edge; the boards have 6 px.
- void StylesPreviewWindow_Base::SetCardsWidth()
- {
--    m_xStylesView->set_item_width(StyleItemController::CARD_WIDTH
--                                  + StyleItemController::CARD_GAP);
-+    m_xStylesView->set_item_width(lcl_cpx(StyleItemController::CARD_WIDTH)
-+                                  + lcl_cpx(StyleItemController::CARD_GAP));
- }
- 
- IMPL_LINK(StylesPreviewWindow_Base, Selected, weld::IconView&, rIconView, void)
-@@ -599,23 +607,24 @@
-     rRenderContext.Push(vcl::PushFlags::LINECOLOR | vcl::PushFlags::FILLCOLOR
-                         | vcl::PushFlags::FONT | vcl::PushFlags::TEXTCOLOR);
-     rRenderContext.SetAntialiasing(rRenderContext.GetAntialiasing() | AntialiasingFlags::Enable);
--    const tools::Rectangle aCard(Point(0, 0), Size(CARD_WIDTH, CARD_HEIGHT));
-+    const tools::Rectangle aCard(Point(0, 0), Size(lcl_cpx(CARD_WIDTH), lcl_cpx(CARD_HEIGHT)));
-     rRenderContext.SetLineColor();
-     if (bCurrent)
-     {
-         rRenderContext.SetFillColor(rSettings.GetAccentColor());
--        rRenderContext.DrawRect(aCard, 5, 5);
-+        rRenderContext.DrawRect(aCard, lcl_cpx(5), lcl_cpx(5));
-         rRenderContext.SetFillColor(aPaper);
--        rRenderContext.DrawRect(tools::Rectangle(Point(2, 2), Size(CARD_WIDTH - 4, CARD_HEIGHT - 4)), 3, 3);
-+        rRenderContext.DrawRect(tools::Rectangle(Point(lcl_cpx(2), lcl_cpx(2)), Size(lcl_cpx(CARD_WIDTH) - lcl_cpx(4), lcl_cpx(CARD_HEIGHT) - lcl_cpx(4))), lcl_cpx(3), lcl_cpx(3));
-     }
-     else
-     {
-         Color aEdge(aPaper);
-         aEdge.Merge(COL_BLACK, 230);
-         rRenderContext.SetFillColor(aEdge);
--        rRenderContext.DrawRect(aCard, 5, 5);
-+        rRenderContext.DrawRect(aCard, lcl_cpx(5), lcl_cpx(5));
-         rRenderContext.SetFillColor(aPaper);
--        rRenderContext.DrawRect(tools::Rectangle(Point(1, 1), Size(CARD_WIDTH - 2, CARD_HEIGHT - 2)), 4, 4);
-+        const tools::Long nEdge = std::max<tools::Long>(1, lcl_cpx(1));
-+        rRenderContext.DrawRect(tools::Rectangle(Point(nEdge, nEdge), Size(lcl_cpx(CARD_WIDTH) - 2 * nEdge, lcl_cpx(CARD_HEIGHT) - 2 * nEdge)), lcl_cpx(4), lcl_cpx(4));
-     }
- 
-     // "Aa" in the style's font, colour, weight and slant, its size kept
-@@ -633,7 +642,7 @@
-         {
-             Size aPixel(rRenderContext.LogicToPixel(Size(0, pHeightItem->GetHeight()),
-                                                     MapMode(pShell->GetMapUnit())));
--            aPixel.setHeight(std::clamp<tools::Long>(aPixel.Height(), 12, 18));
-+            aPixel.setHeight(std::clamp<tools::Long>(aPixel.Height(), lcl_cpx(12), lcl_cpx(18)));
-             aSample = GetFontFromItems(pFontItem, aPixel, pItemSet);
-             aSample.SetUnderline(LINESTYLE_NONE);
-             aSample.SetStrikeout(STRIKEOUT_NONE);
-@@ -647,10 +656,10 @@
-     aSample.SetTransparent(true);
-     rRenderContext.SetFont(aSample);
-     rRenderContext.SetTextColor(aSampleColor);
--    rRenderContext.DrawText(Point(8, 6), u"Aa"_ustr);
-+    rRenderContext.DrawText(Point(lcl_cpx(8), lcl_cpx(6)), u"Aa"_ustr);
- 
-     vcl::Font aLabel(rSettings.GetAppFont());
--    aLabel.SetFontSize(Size(0, 11));
-+    aLabel.SetFontSize(Size(0, lcl_cpx(11)));
-     aLabel.SetWeight(WEIGHT_NORMAL);
-     aLabel.SetItalic(ITALIC_NONE);
-     aLabel.SetAlignment(ALIGN_TOP);
-@@ -658,8 +667,8 @@
-     rRenderContext.SetFont(aLabel);
-     rRenderContext.SetTextColor(aQuiet);
-     rRenderContext.DrawText(
--        tools::Rectangle(Point(8, CARD_HEIGHT - 6 - rRenderContext.GetTextHeight()),
--                         Size(CARD_WIDTH - 14, rRenderContext.GetTextHeight())),
-+        tools::Rectangle(Point(lcl_cpx(8), lcl_cpx(CARD_HEIGHT) - lcl_cpx(6) - rRenderContext.GetTextHeight()),
-+                         Size(lcl_cpx(CARD_WIDTH) - lcl_cpx(14), rRenderContext.GetTextHeight())),
-         lcl_cardLabel(m_aStyleName), DrawTextFlags::Left | DrawTextFlags::EndEllipsis);
-     rRenderContext.Pop();
- }
-@@ -674,7 +683,7 @@
-         return aFound->second;
- 
-     VclPtr<VirtualDevice> pImg = VclPtr<VirtualDevice>::Create(DeviceFormat::WITH_ALPHA);
--    pImg->SetOutputSizePixel(Size(StyleItemController::CARD_WIDTH, StyleItemController::CARD_HEIGHT));
-+    pImg->SetOutputSizePixel(Size(lcl_cpx(StyleItemController::CARD_WIDTH), lcl_cpx(StyleItemController::CARD_HEIGHT)));
-     pImg->SetBackground(Wallpaper(COL_TRANSPARENT));
-     pImg->Erase();
-     StyleItemController aStyleController(rStyle);
-@@ -894,10 +903,10 @@
-                     || pChild->GetType() == WindowType::SCROLLBARBOX)
-                     pChild->Hide();
-             }
--            pView->set_width_request(nCount * (StyleItemController::CARD_WIDTH
--                                               + StyleItemController::CARD_GAP)
--                                     + StyleItemController::CARD_GAP);
--            pView->set_height_request(StyleItemController::CARD_HEIGHT + 10);
-+            pView->set_width_request(nCount * (lcl_cpx(StyleItemController::CARD_WIDTH)
-+                                               + lcl_cpx(StyleItemController::CARD_GAP))
-+                                     + lcl_cpx(StyleItemController::CARD_GAP));
-+            pView->set_height_request(lcl_cpx(StyleItemController::CARD_HEIGHT) + lcl_cpx(10));
-             ApplyCardsBackground();
-         }
-     }
 --- a/vcl/source/control/tabctrl.cxx
 +++ b/vcl/source/control/tabctrl.cxx
-@@ -46,6 +46,7 @@
+@@ -48,6 +48,7 @@
  #include <vcl/decoview.hxx>
  
  #include <algorithm>
@@ -250,7 +122,7 @@ Forwarded: not-needed
  #include <deque>
  #include <unordered_map>
  #include <vector>
-@@ -156,6 +157,18 @@
+@@ -158,6 +159,18 @@ const Color& TabControl::GetCanonicalTextColor( const StyleSettings& _rStyle ) c
      return _rStyle.GetTabTextColor();
  }
  
@@ -269,7 +141,7 @@ Forwarded: not-needed
  void TabControl::ImplInitSettings( bool bBackground )
  {
      Control::ImplInitSettings();
-@@ -587,7 +600,7 @@
+@@ -589,7 +602,7 @@ tools::Rectangle TabControl::ImplGetTabRect( sal_uInt16 nItemPos, tools::Long nW
          if (auto pNotebookbar = dynamic_cast<const NotebookbarTabControlBase*>(this);
              pNotebookbar && pNotebookbar->IsWildOS())
          {
@@ -278,7 +150,7 @@ Forwarded: not-needed
              return (nWidth > 0 && nHeight - nTop - 1 > 0)
                  ? tools::Rectangle(Point(0, nTop), Size(nWidth, nHeight - nTop - 1))
                  : tools::Rectangle();
-@@ -2408,10 +2421,10 @@
+@@ -2386,10 +2399,10 @@ protected:
          if (!HasFocus())
              return;
          tools::Rectangle aRing(Point(0, 0), GetOutputSizePixel());
@@ -291,7 +163,7 @@ Forwarded: not-needed
          rRenderContext.SetLineColor();
      }
  
-@@ -2438,9 +2451,9 @@
+@@ -2416,9 +2429,9 @@ public:
          OutputDevice* pDev = const_cast<WildOSFileButton*>(this)->GetOutDev();
          pDev->Push(vcl::PushFlags::FONT);
          pDev->SetFont(LabelFont(1.0, WEIGHT_SEMIBOLD));
@@ -303,7 +175,7 @@ Forwarded: not-needed
      }
  
      virtual void Paint(vcl::RenderContext& rRenderContext, const tools::Rectangle&) override
-@@ -2457,7 +2470,7 @@
+@@ -2435,7 +2448,7 @@ public:
          Begin(rRenderContext);
          const tools::Rectangle aRect(Point(0, 0), GetOutputSizePixel());
          rRenderContext.SetFillColor(lcl_mix(rAccent, rWindow.IsDark() ? COL_WHITE : COL_BLACK, fShift));
@@ -312,7 +184,7 @@ Forwarded: not-needed
          rRenderContext.SetFont(LabelFont(1.0, WEIGHT_SEMIBOLD));
          rRenderContext.SetTextColor(aOnAccent);
          rRenderContext.DrawText(aRect, GetText(),
-@@ -2480,7 +2493,7 @@
+@@ -2458,7 +2471,7 @@ public:
  
      virtual Size GetOptimalSize() const override
      {
@@ -321,7 +193,7 @@ Forwarded: not-needed
      }
  
      virtual void Paint(vcl::RenderContext& rRenderContext, const tools::Rectangle&) override
-@@ -2494,23 +2507,24 @@
+@@ -2472,23 +2485,24 @@ public:
          Begin(rRenderContext);
          const Size aSize(GetOutputSizePixel());
          rRenderContext.SetFillColor(lcl_mix(aRow, rInk, fFill));
@@ -353,7 +225,7 @@ Forwarded: not-needed
              DrawTextFlags::Left | DrawTextFlags::VCenter | DrawTextFlags::EndEllipsis);
          DrawFocusRing(rRenderContext, rStyle.GetAccentColor());
          rRenderContext.Pop();
-@@ -2654,13 +2668,13 @@
+@@ -2632,13 +2646,13 @@ bool NotebookbarTabControlBase::ImplPlaceTabs( tools::Long nWidth )
      {
          if (m_pShortcuts)
              m_pShortcuts->Hide();
@@ -370,7 +242,7 @@ Forwarded: not-needed
          }
  
          // Measured in the current tab's weight for every tab, so the row
-@@ -2677,9 +2691,9 @@
+@@ -2655,9 +2669,9 @@ bool NotebookbarTabControlBase::ImplPlaceTabs( tools::Long nWidth )
              if (!item.m_bVisible)
                  continue;
              const tools::Long nTabWidth
@@ -383,7 +255,7 @@ Forwarded: not-needed
              if (mbSmallInvalidate && item.maRect != aNewRect)
                  mbSmallInvalidate = false;
              item.maRect = aNewRect;
-@@ -2690,11 +2704,11 @@
+@@ -2668,11 +2682,11 @@ bool NotebookbarTabControlBase::ImplPlaceTabs( tools::Long nWidth )
          if (m_pWildOSSearch)
          {
              const Size aSize(m_pWildOSSearch->GetOptimalSize());
@@ -398,7 +270,7 @@ Forwarded: not-needed
          }
          return true;
      }
-@@ -2781,7 +2795,7 @@
+@@ -2759,7 +2773,7 @@ Size NotebookbarTabControlBase::calculateRequisition() const
      // The flat page sits straight under the row with a hairline below it,
      // not inset in a tab pane's frame.
      if (m_bWildOS)
@@ -407,7 +279,7 @@ Forwarded: not-needed
      return aSize;
  }
  
-@@ -2806,14 +2820,14 @@
+@@ -2784,14 +2798,14 @@ void NotebookbarTabControlBase::Paint(vcl::RenderContext& rRenderContext, const
      rRenderContext.SetAntialiasing(rRenderContext.GetAntialiasing() | AntialiasingFlags::Enable);
      rRenderContext.SetLineColor();
      rRenderContext.SetFillColor(lcl_wildosRowColor(rStyle));
@@ -425,7 +297,7 @@ Forwarded: not-needed
  
      const Point aPointer(GetPointerPosPixel());
      for (const auto& item : mpTabCtrlData->maItemList)
-@@ -2842,8 +2856,8 @@
+@@ -2820,8 +2834,8 @@ void NotebookbarTabControlBase::Paint(vcl::RenderContext& rRenderContext, const
          rRenderContext.SetFillColor(rAccent);
          rRenderContext.DrawRect(
              tools::Rectangle(Point(item.maRect.Left() + (item.maRect.GetWidth() - nTextWidth) / 2,
@@ -436,7 +308,7 @@ Forwarded: not-needed
              1, 1);
  
          if (HasFocus())
-@@ -2851,10 +2865,10 @@
+@@ -2829,10 +2843,10 @@ void NotebookbarTabControlBase::Paint(vcl::RenderContext& rRenderContext, const
              rRenderContext.SetFillColor();
              rRenderContext.SetLineColor(rAccent);
              tools::Rectangle aRing(item.maRect);
@@ -453,7 +325,7 @@ Forwarded: not-needed
      }
 --- a/vcl/source/window/builder.cxx
 +++ b/vcl/source/window/builder.cxx
-@@ -1955,7 +1955,13 @@
+@@ -1683,7 +1683,13 @@ VclPtr<vcl::Window> VclBuilder::makeObject(vcl::Window *pParent, const OUString
  
              if (!aCommand.isEmpty() && m_xFrame.is())
              {
@@ -470,7 +342,7 @@ Forwarded: not-needed
              else
 --- a/vcl/source/window/layout.cxx
 +++ b/vcl/source/window/layout.cxx
-@@ -385,7 +385,7 @@
+@@ -387,7 +387,7 @@ void VclBox::setAllocation(const Size &rAllocation)
  bool VclBox::set_property(const OUString &rKey, const OUString &rValue)
  {
      if (rKey == "spacing")
@@ -481,7 +353,7 @@ Forwarded: not-needed
      else
 --- a/vcl/source/window/window2.cxx
 +++ b/vcl/source/window/window2.cxx
-@@ -1627,17 +1627,17 @@
+@@ -1633,17 +1633,17 @@ bool Window::set_property(const OUString &rKey, const OUString &rValue)
      else if (rKey == "margin-start" || rKey == "margin-left")
      {
          assert(rKey == "margin-start" && "margin-left deprecated in favor of margin-start");

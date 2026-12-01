@@ -24,6 +24,9 @@ QDBusObjectPath path();
 // waits for the answer: whether to keep Windows apps' work when the
 // session ends (board 9.9), and whether a call app may have the camera and
 // microphone (board 9.10).
+//
+// KWin's sticky keys shortcut (wildos-shell) calls StickyKeysShortcut after
+// Shift is pressed five times.
 class DialogsService : public QObject, protected QDBusContext
 {
     Q_OBJECT
@@ -54,6 +57,7 @@ public Q_SLOTS:
     // from off rather than waking.
     Q_SCRIPTABLE void ShowWindowsStarting(const QString &appName, const QString &iconName, int seconds, bool cold);
     Q_SCRIPTABLE void HideWindowsStarting();
+    Q_SCRIPTABLE void StickyKeysShortcut();
 
 Q_SIGNALS:
     void securityRequested();
@@ -62,4 +66,5 @@ Q_SIGNALS:
     void windowsDevicesRequested(const QString &appName, const QString &devicesJson, const QDBusMessage &reply);
     void windowsStartingRequested(const QString &appName, const QString &iconName, int seconds, bool cold);
     void windowsStartingDone();
+    void stickyKeysShortcutRequested();
 };

@@ -18,6 +18,10 @@ TextField {
     property real iconSize: pill ? 15 : 14
     property real iconInset: pill ? 14 : 12
 
+    // Off where Escape should leave at once, as in Start (Windows closes
+    // Start on Escape whatever is typed).
+    property bool escapeClearsFirst: true
+
     signal escapePressed()
     signal downPressed()
 
@@ -38,7 +42,7 @@ TextField {
     }
 
     Keys.onEscapePressed: event => {
-        if (text.length > 0) {
+        if (text.length > 0 && escapeClearsFirst) {
             clear();
         } else {
             escapePressed();

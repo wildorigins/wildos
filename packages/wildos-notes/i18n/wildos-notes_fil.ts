@@ -542,12 +542,12 @@
             <translation>Naghahanda</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Mga tala, listahan at ideya</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Mga tala na nakatago bilang mga file sa PC na ito</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Walang umaalis sa PC na ito</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N para sa mabilisang tala</translation>
         </message>
     </context>
 </TS>

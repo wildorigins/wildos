@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1, %2 bıraktığınız gibi açılır.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Erişilebilirlik</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Yapışkan tuşlar kapalı</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Yeniden açmak için Shift tuşuna beş kez basın.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Güvenlik seçenekleri</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Yapışkan tuşlar açılsın mı?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Yapışkan tuşlar, Shift, Ctrl, Alt ve Super gibi bir kısayolun tuşlarına tek tek basmanızı sağlar. Shift tuşuna beş kez basmak bunları açar veya kapatır.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Klavye erişilebilirlik ayarları</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Hayır</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Aç</translation>
         </message>
     </context>
     <context>

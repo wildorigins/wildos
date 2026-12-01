@@ -911,8 +911,8 @@
             <translation>Hiljutised</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Ekraanid on sinu viimase seansi lõpust ja neid hoitakse ainult sellel arvutil</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Ekraanid on sinu viimase seansi lõpust</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Ühenda uuesti</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab nõustumiseks, jätka tippimist, et eirata. Ajalugu jääb sellesse arvutisse</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab nõustumiseks, jätka tippimist, et eirata</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Tuntud hostid</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Pilvesünkroonimist pole</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Hostid ja võtmed asuvad ainult sellel arvutil. Paroolid lähevad sinu võtmehoidlasse ja ainult siis, kui selle märgid.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Sätted</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Uus lõik</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Käsud, mida sageli käivitad, valmis terminali külgpaneelil ja pakutavad tippimise ajal. Need jäävad sellesse arvutisse.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Käsud, mida sageli käivitad, valmis terminali külgpaneelil ja pakutavad tippimise ajal.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminal ja kaugtöölaud ühes</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Pilvesünkroonimist pole</translation>
         </message>
     </context>
     <context>

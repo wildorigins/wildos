@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>تظهر هنا التسجيلات التي تجريها.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>يبقى على هذا الكمبيوتر</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>التسجيلات والنصوص المكتوبة</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>جارٍ التجهيز</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>التسجيلات والنصوص المكتوبة</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>سجّل وضع علامات وحوّل الكلام إلى نص</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>يبقى على هذا الكمبيوتر</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>نصوص مكتوبة تُنشأ على هذا الكمبيوتر</translation>
         </message>
     </context>
 </TS>

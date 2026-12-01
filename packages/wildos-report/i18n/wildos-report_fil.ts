@@ -749,14 +749,6 @@
             <source>Your choice how</source>
             <translation>Ikaw ang pipili kung paano</translation>
         </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>Walang ipinapadala para sa iyo</translation>
-        </message>
-        <message>
-            <source>There's no Wild OS server. You decide where it goes.</source>
-            <translation>Walang Wild OS server. Ikaw ang magpapasya kung saan ito mapupunta.</translation>
-        </message>
     </context>
     <context>
         <name>main</name>
@@ -767,10 +759,6 @@
         <message>
             <source>Tell us what went wrong</source>
             <translation>Sabihin sa amin ang nagkamali</translation>
-        </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>Walang ipinapadala para sa iyo</translation>
         </message>
     </context>
 </TS>

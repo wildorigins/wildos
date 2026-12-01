@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Rakaman yang anda buat dipaparkan di sini.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Kekal pada PC ini</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Rakaman dan transkrip</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Bersiap sedia</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Rakaman dan transkrip</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Rakam, tanda dan transkripsi</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Kekal pada PC ini</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Transkrip dibuat pada PC ini</translation>
         </message>
     </context>
 </TS>

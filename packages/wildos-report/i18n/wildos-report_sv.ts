@@ -749,14 +749,6 @@
             <source>Your choice how</source>
             <translation>Du väljer hur</translation>
         </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>Inget skickas åt dig</translation>
-        </message>
-        <message>
-            <source>There's no Wild OS server. You decide where it goes.</source>
-            <translation>Det finns ingen Wild OS-server. Du bestämmer vart det går.</translation>
-        </message>
     </context>
     <context>
         <name>main</name>
@@ -767,10 +759,6 @@
         <message>
             <source>Tell us what went wrong</source>
             <translation>Berätta vad som gick fel</translation>
-        </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>Inget skickas åt dig</translation>
         </message>
     </context>
 </TS>

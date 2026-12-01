@@ -12,6 +12,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from wildos_cooler import kraken  # noqa: E402
 
+kraken.HOLD_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+
 
 def status_report(liquid=34.5):
     msg = [0] * 64
@@ -59,7 +61,7 @@ class FakeDev:
         return self.queue.pop(0) if self.queue else status_report()
 
     def write(self, endpoint, data):
-        pass
+        self.commands.append(["bulk", len(data)])
 
 
 def cooler_with(dev):
@@ -68,6 +70,9 @@ def cooler_with(dev):
     cooler.size = 4
     cooler._next_slot = 0
     cooler._ring_ready = False
+    cooler._hold_ready = False
+    cooler._showing_hold = False
+    cooler.rotation = 0
     cooler._frame_bytes = 4 * 4 * 4
     cooler._slot_units = 1
     return cooler
@@ -112,6 +117,62 @@ class KrakenProtocol(unittest.TestCase):
         deleted = sorted(c[2] for c in dev.commands if c[:2] == [0x32, 0x02])
         self.assertEqual(deleted, list(range(kraken.SLOTS)))
         self.assertFalse(cooler._ring_ready)
+
+    def test_stored_picture_survives_the_ring_being_emptied(self):
+        dev = FakeDev()
+        cooler = cooler_with(dev)
+        cooler._hold_ready = True
+        cooler._ring_ready = True
+        cooler.show_liquid()
+        cooler.start_frames()
+        cooler.show_hold()
+        deleted = [c[2] for c in dev.commands if c[:2] == [0x32, 0x02]]
+        self.assertNotIn(kraken.HOLD_SLOT, deleted)
+        self.assertEqual(dev.commands[-1 - kraken.SLOTS], [0x38, 0x01, 0x04])
+
+    def test_way_out_never_sends_a_picture(self):
+        dev = FakeDev()
+        cooler = cooler_with(dev)
+        cooler._dev.bulk_device = dev
+        self.assertFalse(cooler.show_hold(store=False))
+        self.assertFalse(any(c[0] == "bulk" for c in dev.commands))
+        self.assertEqual(dev.commands[-1], [0x38, 0x01, 0x02])
+
+    def test_stored_picture_goes_in_and_shows(self):
+        dev = FakeDev()
+        cooler = cooler_with(dev)
+        cooler.size = 320
+        cooler._slot_units = 401
+        cooler._hold_gif = lambda: b"GIF89a" + bytes(1000)
+        self.assertTrue(cooler.show_hold())
+        self.assertTrue(dev.stored)
+        self.assertEqual(dev.commands[-1], [0x38, 0x01, 0x04])
+        # Never emptied while it is on the screen: off it first.
+        dev.commands.clear()
+        self.assertTrue(cooler.store_hold())
+        switch = dev.commands.index([0x38, 0x01, 0x02])
+        delete = next(i for i, c in enumerate(dev.commands) if c[:2] == [0x32, 0x02])
+        self.assertLess(switch, delete)
+
+    def test_after_a_restart_the_screen_leaves_the_slot_first(self):
+        # A new service doesn't know the screen is still playing the
+        # stored picture the last one left up.
+        dev = FakeDev()
+        cooler = cooler_with(dev)
+        cooler.size = 320
+        cooler._slot_units = 401
+        cooler._hold_gif = lambda: b"GIF89a" + bytes(1000)
+        self.assertTrue(cooler.store_hold())
+        switch = dev.commands.index([0x38, 0x01, 0x02])
+        delete = dev.commands.index([0x32, 0x02, kraken.HOLD_SLOT])
+        self.assertLess(switch, delete)
+
+    def test_rotated_picture_is_still_a_gif(self):
+        cooler = cooler_with(FakeDev())
+        cooler.size = 320
+        cooler.rotation = 90
+        data = cooler._hold_gif()
+        self.assertTrue(data.startswith(b"GIF8"))
 
     def test_silent_cooler_is_an_error_not_a_hang(self):
         dev = FakeDev()

@@ -829,8 +829,8 @@
             <translation>開啟封存檔或建立新的封存檔</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>可在此開啟 ZIP、7z、RAR、TAR 和 GZ 封存檔。任何內容都不會離開這部電腦。</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>可在此開啟 ZIP、7z、RAR、TAR 和 GZ 封存檔。</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP、7z、RAR、TAR 和 GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>任何內容都不會離開這部電腦</translation>
+            <source>Read only until you extract</source>
+            <translation>解壓縮前為唯讀</translation>
         </message>
     </context>
 </TS>

@@ -197,11 +197,24 @@ QtObject {
         }
         return out;
     }
+    // On dark Mica text on the accent is a deep navy, so an accent of your
+    // own that is too dark for it is lightened until that text reads (the
+    // six Wild OS accents are all well clear of it).
+    function lift(c, contrast) {
+        const ink = luminance(Qt.color("#0f1530")) + 0.05;
+        let l = c.hslLightness;
+        let out = c;
+        while (l < 0.95 && (luminance(out) + 0.05) / ink < contrast) {
+            l += 0.01;
+            out = Qt.hsla(Math.max(0, c.hslHue), c.hslSaturation, l, 1);
+        }
+        return out;
+    }
     readonly property bool glacier: Qt.colorEqual(systemAccent, "#8fb4ff")
     // A theme's own accent in its own mode is used as the theme gives it,
     // with the text colours the theme was checked with (WCAG AA).
     readonly property bool themeAccent: !contrast && Theme.themeAccent
-    readonly property color accent: contrast ? "#75e9fc" : dark || themeAccent ? systemAccent : glacier ? "#3563d8" : deepen(systemAccent, 0.676, 0.527, 4.5)
+    readonly property color accent: contrast ? "#75e9fc" : themeAccent ? systemAccent : dark ? lift(systemAccent, 4.5) : glacier ? "#3563d8" : deepen(systemAccent, 0.676, 0.527, 4.5)
     readonly property color textOnAccent: contrast ? "#000000" : themeAccent ? Theme.textOnAccent : dark ? "#0f1530" : "#ffffff"
     // A small fill on the accent (a checked radio's centre, an on switch's
     // knob) is a neutral dark, not the ink, so it never reads as navy.
@@ -384,12 +397,14 @@ QtObject {
     readonly property int motionFast: reducedMotion ? 0 : Math.round(120 * animationFactor)
     readonly property int motionNormal: reducedMotion ? 0 : Math.round(200 * animationFactor)
     readonly property int motionSlow: reducedMotion ? 0 : Math.round(300 * animationFactor)
-    // easing.type values: OutQuint is close to Fluent's decelerate
-    // (0.1, 0.9, 0.2, 1), InCubic to its accelerate, InOutCubic to its
-    // standard curve for something that moves from one place to another.
-    readonly property int easeEnter: Easing.OutQuint
+    // One ease out for everything that arrives, moves or settles, CSS
+    // cubic-bezier(.22, 1, .3, 1): quick to start, gentle to land, never
+    // past its target. Set it whole with `easing: Style.easeOut`; places
+    // that cannot reach this module write out easeOutCurve.
+    readonly property var easeOutCurve: [0.22, 1, 0.3, 1, 1, 1]
+    readonly property var easeOut: ({ type: Easing.BezierSpline, bezierCurve: easeOutCurve })
+    // easing.type for leaving: accelerates away, like Fluent's accelerate.
     readonly property int easeExit: Easing.InCubic
-    readonly property int easeStandard: Easing.InOutCubic
     // How far a surface slides as it arrives: a page or a list, a flyout
     // from its button, a panel from a screen edge.
     readonly property int travelSmall: reducedMotion ? 0 : 8

@@ -352,6 +352,7 @@ UI.AppWindow {
 
                 NavItem {
                     required property string modelData
+                    visible: Pages.exists(modelData)
                     iconName: Pages.page(modelData).icon
                     text: Pages.page(modelData).title
                     current: Pages.category(window.currentId) === modelData
@@ -373,7 +374,7 @@ UI.AppWindow {
         closePolicy: T.Popup.NoAutoClose
 
         enter: Transition {
-            NumberAnimation { property: "opacity"; from: 0; to: 1; duration: UI.Style.motionFast; easing.type: Easing.OutCubic }
+            NumberAnimation { property: "opacity"; from: 0; to: 1; duration: UI.Style.motionFast; easing: UI.Style.easeOut }
         }
         exit: Transition {
             NumberAnimation { property: "opacity"; from: 1; to: 0; duration: UI.Style.motionFast; easing.type: UI.Style.easeExit }
@@ -454,7 +455,7 @@ UI.AppWindow {
                     }
 
                     contentItem: Item {
-                        UI.Icon {
+                        PathIcon {
                             x: 10
                             y: column.y + (titleLabel.height - height) / 2
                             name: result.info.icon || "info"

@@ -21,6 +21,17 @@
         </message>
     </context>
     <context>
+        <name>KeyboardName</name>
+        <message>
+            <source>Vietnamese (Telex)</source>
+            <translation>Wietnamski (Telex)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (VNI)</source>
+            <translation>Wietnamski (VNI)</translation>
+        </message>
+    </context>
+    <context>
         <name>Panel</name>
         <message>
             <source>Show the desktop</source>
@@ -37,6 +48,45 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Ustawienia paska zadań</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>Rozmiar paska zadań</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Położenie</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Dół</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Góra</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Lewo</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Prawo</translation>
+        </message>
+    </context>
+    <context>
+        <name>TaskbarStyle</name>
+        <message>
+            <source>Small</source>
+            <translation>Mały</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>Duży</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Standardowy</translation>
         </message>
     </context>
     <context>

@@ -20,8 +20,8 @@
             <translation>Skjul listen</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Fortsætter, hvor du slap, kun på denne pc</translation>
+            <source>Picks up where you left off</source>
+            <translation>Fortsætter, hvor du slap</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Gør klar</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Dine videoer, på denne pc</translation>
+            <source>Plays almost any video file</source>
+            <translation>Afspiller næsten alle videofiler</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Intet streames</translation>
+            <source>Picks up where you left off</source>
+            <translation>Fortsætter, hvor du slap</translation>
         </message>
     </context>
 </TS>

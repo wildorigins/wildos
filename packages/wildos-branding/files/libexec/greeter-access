@@ -130,6 +130,24 @@ else
 fi
 copy_int kcminputrc Mouse cursorSize 24 16 256
 
+# Num Lock (Settings > Keyboard): 0 on, 1 off, 2 as it was. The sign-in
+# screen's KWin sets it as it starts, so a PIN can be typed on the number
+# pad straight away.
+copy_int kcminputrc Keyboard NumLock 2 0 2
+# And at the disk unlock prompt, before any account can be read: kept in
+# GRUB's environment on the unencrypted /boot, which the start-up menu
+# passes on (wildos-base's 10_wildos, wildos-branding's 93wildos-numlock).
+# Whoever signed in or out last decides, as with the sign-in screen.
+# Written only when it changes, so /boot is not touched at every sign-in.
+if [ -e /boot/grub/grubenv ] && command -v grub-editenv >/dev/null 2>&1; then
+    boot_numlock=$(grub-editenv /boot/grub/grubenv list 2>/dev/null | sed -n 's/^wildos_numlock=//p')
+    if [ "$value" = 0 ] && [ "$boot_numlock" != wildos.numlock=1 ]; then
+        grub-editenv /boot/grub/grubenv set wildos_numlock=wildos.numlock=1
+    elif [ "$value" != 0 ] && [ -n "$boot_numlock" ]; then
+        grub-editenv /boot/grub/grubenv unset wildos_numlock
+    fi
+fi
+
 # High contrast: the sign-in screen has no other colour settings, so its
 # kdeglobals is the scheme itself, or nothing.
 scheme=$(read_key kdeglobals General ColorScheme "")

@@ -30,6 +30,10 @@ class Compat32 : public QObject
     // "Show a performance overlay in games" (settings-game-overlay).
     Q_PROPERTY(bool overlay READ overlay NOTIFY changed)
     Q_PROPERTY(bool overlayBusy READ overlayBusy NOTIFY changed)
+    // GameMode for this account: on unless its service is masked. It only
+    // does anything while 32-bit apps are on (its helpers need them).
+    Q_PROPERTY(bool gameModeInstalled READ gameModeInstalled CONSTANT)
+    Q_PROPERTY(bool gameMode READ gameMode NOTIFY changed)
 
 public:
     explicit Compat32(QObject *parent = nullptr);
@@ -42,9 +46,12 @@ public:
     bool steamInstalled() const;
     bool overlay() const;
     bool overlayBusy() const { return m_overlayBusy; }
+    bool gameModeInstalled() const;
+    bool gameMode() const;
 
     Q_INVOKABLE void setEnabled(bool on);
     Q_INVOKABLE void setOverlay(bool on);
+    Q_INVOKABLE void setGameMode(bool on);
 
 Q_SIGNALS:
     void changed();

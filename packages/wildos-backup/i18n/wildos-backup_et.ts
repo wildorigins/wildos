@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Sätted</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Midagi ei lahku sellest arvutist</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Varukoopiad lähevad sinu enda draivile</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Ettevalmistamine</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Krüptitud, sinu enda draivil</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Varundab sinu enda draivile</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Midagi ei lahku sellest arvutist</translation>
+            <source>Encrypted</source>
+            <translation>Krüptitud</translation>
         </message>
     </context>
 </TS>

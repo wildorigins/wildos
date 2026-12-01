@@ -482,8 +482,6 @@ Item {
     component Caption: UI.Label {
         size: 12
         font.weight: UI.Style.weightBold
-        font.letterSpacing: 0.6
-        font.capitalization: Font.AllUppercase
         color: UI.Style.inkMuted
     }
 }

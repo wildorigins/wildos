@@ -490,6 +490,49 @@ done
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
+# Plasma's workspace, with the patches from build/patches/plasma-workspace:
+# notification pictures that Flatpak apps save in their own /tmp are found.
+# All of its packages are republished +wildosN, since they require each
+# other's exact version. Cached like Calamares.
+(
+    cd "$WORK"
+    version=$(apt-cache policy plasma-workspace | sed -n 's/^  Candidate: //p')
+    if [ -z "$version" ] || [ "$version" = "(none)" ]; then
+        apt-get update -qq
+        version=$(apt-cache policy plasma-workspace | sed -n 's/^  Candidate: //p')
+    fi
+    stamp=$(cat "$SRC"/build/patches/plasma-workspace/*.patch | sha256sum | cut -c1-12)
+    cached="$REBUILDS/plasma-workspace/$version$(wildos_suffix plasma-workspace)-$stamp"
+    if [ ! -d "$cached" ]; then
+        log "Building patched Plasma workspace $version"
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "plasma-workspace=$version" >/dev/null
+        rm -rf plasma-workspace-src && mkdir plasma-workspace-src && cd plasma-workspace-src
+        apt-get source -qq "plasma-workspace=$version" >/dev/null
+        cd plasma-workspace-*/
+        mkdir -p debian/patches
+        for patch in "$SRC"/build/patches/plasma-workspace/*.patch; do
+            cp "$patch" debian/patches/
+            basename "$patch" >> debian/patches/series
+        done
+        {
+            printf 'plasma-workspace (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix plasma-workspace)" "$SUITE"
+            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/plasma-workspace" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            cat debian/changelog
+        } > debian/changelog.new
+        mv debian/changelog.new debian/changelog
+        DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
+        fill="$cached.part.$BASHPID"
+        rm -rf "$fill" && mkdir -p "$fill"
+        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        rm -f "$fill"/*dbgsym*
+        cd "$WORK" && rm -rf plasma-workspace-src
+        mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
+    fi
+    cp "$cached"/*.deb "$WORK/repo/"
+)
 # LibreOffice, which Write, Tables and Slides are, with the patches from
 # build/patches/libreoffice: the Wild OS ribbon, style cards, Tables' formula
 # bar, sheet tabs and headings, the three apps' status bars, Slides' presenter
@@ -513,8 +556,28 @@ done
         apt-get update -qq
         version=$(apt-cache policy libreoffice-core | sed -n 's/^  Candidate: //p')
     fi
+    # build/hold/libreoffice names a Debian version to stay on while the
+    # patches are ported to a newer one. libreoffice-common from the newer
+    # version Breaks the held libreoffice-core, so an update would remove
+    # Write, Tables and Slides; Debian's own libreoffice-common and
+    # uiconfig-common at the held version are published beside the rebuild
+    # and the update pin keeps them. Debian's archive drops them once the
+    # newer version is out, so they are put in the cached rebuild by hand.
+    held=
+    if [ -s "$SRC/build/hold/libreoffice" ]; then
+        held=$(tr -d ' \n' < "$SRC/build/hold/libreoffice")
+        version=$held
+    fi
     stamp=$(cat "$SRC"/build/patches/libreoffice/*.patch | sha256sum | cut -c1-12)
     cached="$REBUILDS/libreoffice/$version$(wildos_suffix libreoffice)-$stamp"
+    if [ -n "$held" ]; then
+        for pkg in libreoffice-common libreoffice-uiconfig-common; do
+            if ! ls "$cached/${pkg}_${held#*:}_all.deb" >/dev/null 2>&1; then
+                echo "ERROR: LibreOffice is held at $held but $cached has no ${pkg}_${held#*:}_all.deb" >&2
+                exit 1
+            fi
+        done
+    fi
     if [ ! -d "$cached" ]; then
         log "Building patched LibreOffice $version"
         echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
@@ -563,25 +626,51 @@ done
         if [ -f "$tree/source.md5" ] && [ -d "$tree/$name/instdir" ]; then
             log "Updating the kept LibreOffice build to $version"
             fresh=$PWD
-            comm -23 <(sed 's/^[0-9a-f]*  //' "$tree/source.md5" | sort) <(sed 's/^[0-9a-f]*  //' "$WORK/lo-src.md5" | sort) \
-                | while IFS= read -r f; do rm -f "$tree/$name/$f"; done
             comm -13 <(sort "$tree/source.md5") <(sort "$WORK/lo-src.md5") | sed 's/^[0-9a-f]*  //' > "$WORK/lo-changed"
-            # Copied with a new modification time, so make sees each as changed.
-            while IFS= read -r f; do
-                mkdir -p "$tree/$name/$(dirname "$f")"
-                cp --preserve=mode "$fresh/$f" "$tree/$name/$f"
-            done < "$WORK/lo-changed"
-            log "$(wc -l < "$WORK/lo-changed") LibreOffice source files changed"
-            cd "$tree/$name"
-            # Debian's rules skip any step whose stamp is there; all but the
-            # first (links and permissions) run again.
-            find debian/stampdir -type f ! -name prepare -delete
-            rm -f ../*.deb ../*.ddeb ../*.changes ../*.buildinfo
-            if lo_build -nc; then
-                incremental=1
+            # The kept tree has every patch applied, so a patch that changed
+            # (Wild OS's or a new one of Debian's) would never be applied
+            # again: the patches from the first one that differs on are
+            # taken off first, from quilt's own copies of the files, and put
+            # back once the new ones are in.
+            requilt() {
+                local i=0 p prev=
+                mapfile -t applied < .pc/applied-patches
+                mapfile -t series < <(sed -e 's/[[:space:]]*#.*//' -e '/^[[:space:]]*$/d' "$fresh/debian/patches/series")
+                for p in "${applied[@]}"; do
+                    if [ "$p" != "${series[$i]:-}" ] || grep -qxF "debian/patches/$p" "$WORK/lo-changed"; then
+                        if [ -z "$prev" ]; then quilt pop -a -f -q; else quilt pop -f -q "$prev"; fi
+                        return
+                    fi
+                    prev=$p
+                    i=$((i + 1))
+                done
+            }
+            command -v quilt >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -qq quilt >/dev/null
+            if (cd "$tree/$name" && QUILT_PATCHES=debian/patches requilt >/dev/null); then
+                comm -23 <(sed 's/^[0-9a-f]*  //' "$tree/source.md5" | sort) <(sed 's/^[0-9a-f]*  //' "$WORK/lo-src.md5" | sort) \
+                    | while IFS= read -r f; do rm -f "$tree/$name/$f"; done
+                # Copied with a new modification time, so make sees each as changed.
+                while IFS= read -r f; do
+                    mkdir -p "$tree/$name/$(dirname "$f")"
+                    cp --preserve=mode "$fresh/$f" "$tree/$name/$f"
+                done < "$WORK/lo-changed"
+                log "$(wc -l < "$WORK/lo-changed") LibreOffice source files changed"
+                cd "$tree/$name"
+                # Debian's rules skip any step whose stamp is there; all but the
+                # first (links and permissions) run again.
+                find debian/stampdir -type f ! -name prepare -delete
+                rm -f ../*.deb ../*.ddeb ../*.changes ../*.buildinfo
+                # quilt says 2 when every patch was already on.
+                pushed=0
+                QUILT_PATCHES=debian/patches quilt push -a -q --fuzz=0 >/dev/null || pushed=$?
+                if { [ "$pushed" = 0 ] || [ "$pushed" = 2 ]; } && lo_build -nc; then
+                    incremental=1
+                else
+                    echo "WARNING: the incremental LibreOffice build failed; building it in full" >&2
+                    cd "$fresh"
+                fi
             else
-                echo "WARNING: the incremental LibreOffice build failed; building it in full" >&2
-                cd "$fresh"
+                echo "WARNING: the kept LibreOffice build's patches could not be taken off; building it in full" >&2
             fi
         fi
         if [ "$incremental" = 0 ]; then
@@ -673,6 +762,63 @@ COPYRIGHT
         cp ../*+wildos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym* "$fill"/*-tests_*
         cd "$WORK" && rm -rf libfprint-src
+        # Another build may have made the same one meanwhile; either copy is good.
+        mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
+    fi
+    cp "$cached"/*.deb "$WORK/repo/"
+)
+# libinput with the patch from build/patches/libinput: edge motion, so a
+# drag (a button or the clickpad held down, or tap-and-drag) keeps going
+# while the finger rests at the edge of the touchpad, as on Windows. Its
+# test suite needs input devices the builder doesn't give it, so it runs by
+# hand when the patch changes (nocheck here). Republished +wildos1 like KIO,
+# since its packages require each other's exact version. Cached like
+# Calamares.
+(
+    cd "$WORK"
+    version=$(apt-cache policy libinput10 | sed -n 's/^  Candidate: //p')
+    if [ -z "$version" ] || [ "$version" = "(none)" ]; then
+        apt-get update -qq
+        version=$(apt-cache policy libinput10 | sed -n 's/^  Candidate: //p')
+    fi
+    stamp=$(cat "$SRC"/build/patches/libinput/*.patch | sha256sum | cut -c1-12)
+    cached="$REBUILDS/libinput/$version$(wildos_suffix libinput)-$stamp"
+    if [ ! -d "$cached" ]; then
+        log "Building patched libinput $version"
+        # libinput's updates reach Debian through the security archive
+        # first, so its source is looked for there too.
+        printf 'deb-src http://deb.debian.org/debian %s main\ndeb-src http://deb.debian.org/debian-security %s-security main\n' "$SUITE" "$SUITE" > /etc/apt/sources.list.d/wildos-src.list
+        apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "libinput=$version" >/dev/null
+        rm -rf libinput-src && mkdir libinput-src && cd libinput-src
+        apt-get source -qq "libinput=$version" >/dev/null
+        cd libinput-*/
+        mkdir -p debian/patches
+        for patch in "$SRC"/build/patches/libinput/*.patch; do
+            cp "$patch" debian/patches/
+            basename "$patch" >> debian/patches/series
+        done
+        cat >> debian/copyright <<'COPYRIGHT'
+
+Added by Wild OS: src/evdev-mt-touchpad-edge-motion.c, based on the edge
+motion in https://github.com/qwertysd-cmd/my_libinput (branch edge-motion).
+Copyright © 2014-2015 QWERTYSD-CMD, © 2026 Wild OS Developers, under the
+same MIT licence as the rest of libinput.
+COPYRIGHT
+        {
+            printf 'libinput (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix libinput)" "$SUITE"
+            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/libinput" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            cat debian/changelog
+        } > debian/changelog.new
+        mv debian/changelog.new debian/changelog
+        # noudeb: the installer's udeb is no use to Wild OS.
+        DEB_BUILD_PROFILES=noudeb DEB_BUILD_OPTIONS="nocheck parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
+        fill="$cached.part.$BASHPID"
+        rm -rf "$fill" && mkdir -p "$fill"
+        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        rm -f "$fill"/*dbgsym*
+        cd "$WORK" && rm -rf libinput-src
         # Another build may have made the same one meanwhile; either copy is good.
         mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
     fi
@@ -896,6 +1042,50 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         cp ../*+wildos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf kactivitymanagerd-src
+        # Another build may have made the same one meanwhile; either copy is good.
+        mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
+    fi
+    cp "$cached"/*.deb "$WORK/repo/"
+)
+# libksysguard, behind Task Manager's process list, with the patch from
+# build/patches/libksysguard: its network helper (per-app network use)
+# exits on SIGTERM instead of hanging, which held up every restart and
+# sign-out by 90 seconds after Task Manager had been open.
+(
+    cd "$WORK"
+    version=$(apt-cache policy libksysguard-bin | sed -n 's/^  Candidate: //p')
+    if [ -z "$version" ] || [ "$version" = "(none)" ]; then
+        apt-get update -qq
+        version=$(apt-cache policy libksysguard-bin | sed -n 's/^  Candidate: //p')
+    fi
+    stamp=$(cat "$SRC"/build/patches/libksysguard/*.patch | sha256sum | cut -c1-12)
+    cached="$REBUILDS/libksysguard/$version$(wildos_suffix libksysguard)-$stamp"
+    if [ ! -d "$cached" ]; then
+        log "Building patched libksysguard $version"
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "libksysguard=$version" >/dev/null
+        rm -rf libksysguard-src && mkdir libksysguard-src && cd libksysguard-src
+        apt-get source -qq "libksysguard=$version" >/dev/null
+        cd libksysguard-*/
+        mkdir -p debian/patches
+        for patch in "$SRC"/build/patches/libksysguard/*.patch; do
+            cp "$patch" debian/patches/
+            basename "$patch" >> debian/patches/series
+        done
+        {
+            printf 'libksysguard (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix libksysguard)" "$SUITE"
+            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/libksysguard" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            cat debian/changelog
+        } > debian/changelog.new
+        mv debian/changelog.new debian/changelog
+        DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
+        fill="$cached.part.$BASHPID"
+        rm -rf "$fill" && mkdir -p "$fill"
+        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        rm -f "$fill"/*dbgsym*
+        cd "$WORK" && rm -rf libksysguard-src
         # Another build may have made the same one meanwhile; either copy is good.
         mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
     fi

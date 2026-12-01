@@ -844,10 +844,6 @@ UI.AppWindow {
                         onCreateFolder: function (accountId) {
                             newFolderDialog.ask(accountId);
                         }
-                        onOpenPrivacy: {
-                            settingsPage.section = "privacy";
-                            window.showSettings = true;
-                        }
                         onFolderMenu: function (accountId, fullName, name, role, from) {
                             folderMenu.accountId = accountId;
                             folderMenu.fullName = fullName;
@@ -908,8 +904,8 @@ UI.AppWindow {
                         onVisibleChanged: if (visible) composeIn.restart()
                         ParallelAnimation {
                             id: composeIn
-                            NumberAnimation { target: composePane; property: "opacity"; from: 0; to: 1; duration: 180; easing.type: Easing.OutCubic }
-                            NumberAnimation { target: composePane; property: "scale"; from: UI.Style.reducedMotion ? 1 : 0.96; to: 1; duration: 180; easing.type: Easing.OutCubic }
+                            NumberAnimation { target: composePane; property: "opacity"; from: 0; to: 1; duration: 180; easing: UI.Style.easeOut }
+                            NumberAnimation { target: composePane; property: "scale"; from: UI.Style.reducedMotion ? 1 : 0.96; to: 1; duration: 180; easing: UI.Style.easeOut }
                         }
                         onClosed: window.composing = false
                         onProblem: function (text) {
@@ -931,8 +927,8 @@ UI.AppWindow {
                         onVisibleChanged: if (visible) settingsIn.restart()
                         ParallelAnimation {
                             id: settingsIn
-                            NumberAnimation { target: settingsPage; property: "opacity"; from: 0; to: 1; duration: 200; easing.type: Easing.OutCubic }
-                            NumberAnimation { target: settingsRise; property: "y"; from: UI.Style.reducedMotion ? 0 : 8; to: 0; duration: 200; easing.type: Easing.OutCubic }
+                            NumberAnimation { target: settingsPage; property: "opacity"; from: 0; to: 1; duration: 200; easing: UI.Style.easeOut }
+                            NumberAnimation { target: settingsRise; property: "y"; from: UI.Style.reducedMotion ? 0 : 8; to: 0; duration: 200; easing: UI.Style.easeOut }
                         }
                         readingPane: prefs.readingPane
                         onReadingPaneChanged: prefs.readingPane = readingPane
@@ -965,14 +961,6 @@ UI.AppWindow {
                             text: qsTr("Bring your mail to Wild OS")
                             size: 22
                             font.weight: UI.Style.weightSemiBold
-                        }
-                        UI.Label {
-                            Layout.fillWidth: true
-                            horizontalAlignment: Text.AlignHCenter
-                            wrapMode: Text.WordWrap
-                            text: qsTr("Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.")
-                            size: 13
-                            color: UI.Style.inkMuted
                         }
                         UI.Button {
                             Layout.alignment: Qt.AlignHCenter

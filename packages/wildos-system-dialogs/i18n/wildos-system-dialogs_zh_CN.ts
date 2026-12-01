@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 打开时，%2 与你离开时一样。</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>辅助功能</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>粘滞键已关闭</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>按 5 次 Shift 键可再次打开。</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>安全选项</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>要打开粘滞键吗？</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>使用粘滞键，可以逐个按下快捷键中的键，例如 Shift、Ctrl、Alt 和 Super。按 5 次 Shift 键可打开或关闭粘滞键。</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>键盘辅助功能设置</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>否</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>打开</translation>
         </message>
     </context>
     <context>

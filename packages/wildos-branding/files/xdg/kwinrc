@@ -26,10 +26,15 @@ org.wildos.pipEnabled=true
 # showing the desktop, so only one may run.
 windowapertureEnabled=false
 org.wildos.peekfadeEnabled=true
+org.wildos.flyoutslideEnabled=true
+org.wildos.snapglideEnabled=true
 # wildos-shell's fade between the old and new colours when the theme or
 # accent changes takes the place of KWin's, which flashed a darker shadow
 # round each window. Both answer the same D-Bus call, so only one may run.
 blendchangesEnabled=false
+# Windows doesn't grow the pointer when the mouse is shaken; KWin does by
+# default, so fast moves round a circle made it jump in size.
+shakecursorEnabled=false
 
 # Mica, as on Windows 11: the wallpaper behind glass is blurred until no shapes
 # show, only a soft gradient of its colours, under a mostly opaque tint

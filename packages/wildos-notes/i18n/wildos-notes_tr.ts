@@ -542,12 +542,12 @@
             <translation>Hazırlanıyor</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Notlar, listeler ve fikirler</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Bu bilgisayarda dosya olarak tutulan notlar</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Hiçbir şey bu bilgisayardan çıkmaz</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Hızlı not için Super+N</translation>
         </message>
     </context>
 </TS>

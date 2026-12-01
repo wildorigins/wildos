@@ -390,8 +390,8 @@
             <translation>Isara</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>ANG IYONG MGA LAGDA</translation>
+            <source>Your signatures</source>
+            <translation>Ang iyong mga lagda</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Magbasa, magpuno at lumagda</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Walang umaalis sa PC na ito</translation>
+            <source>The original stays as it is</source>
+            <translation>Nananatili ang orihinal kung ano ito</translation>
         </message>
     </context>
 </TS>

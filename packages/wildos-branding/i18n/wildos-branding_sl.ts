@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Iskanje</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Poiščite aplikacije, datoteke in nastavitve</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Mapa ali datoteka</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Spustite jo na vrstico ali jo izberite tukaj</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Zgodovina odložišča</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Zadnje kopirane stvari</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Posnetki zaslona in snemanje zaslona</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Zdaj se predvaja</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Kaj se predvaja, s kontrolniki</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Procesor</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Uporaba in temperatura</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Pomnilnik</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Koliko je v uporabi</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafika</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Hitrost omrežja</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Prenos in nalaganje prav zdaj</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Disk</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Dejavnost in prosti prostor</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Baterija</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Napolnjenost in preostali čas</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Še ena ura</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Mesto v drugem časovnem pasu</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Vreme</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>Danes tam, kjer ste</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Temperatura tekočine, črpalka in ventilatorji</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Dodaj na sredino</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Dodaj na desno</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Dodaj na levo</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Domača mapa</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Projekti</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Namizje</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Dokumenti</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Prenosi</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Slike</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Glasba</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Videoposnetki</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Izberite mapo za zgornjo vrstico</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Izberite datoteko za zgornjo vrstico</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Poiščite, kaj dodati</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Ničesar s tem imenom ni mogoče dati na vrstico.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Izberite mapo</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Katera koli mapa v tem računalniku ali na pogonu</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Izberite datoteko</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>Odpre se v običajni aplikaciji</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Nazaj</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Mapa %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Izberite okno ali pritisnite Esc, da preostalo ostane prazno.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Dodajte kaj sem</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Dodaj na levo</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Dodaj na sredino</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Dodaj na desno</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>Na bateriji</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Povsem napolnjeno</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Priključeno, ne polni se</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Polnjenje</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Baterija</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Baterija %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>%1 do polne</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>Še %1</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Baterija %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Nastavitve porabe energije</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Stanje</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Čas do polne</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Preostali čas</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Približno %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Capture (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Zgodovina odložišča</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Zgodovina odložišča (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Odložišče</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Šifrirano in zaklenjeno</translation>
+            <source>%1 time %2</source>
+            <translation>%1, čas %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Nazaj</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Še ena ura</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Poiščite mesto</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Mesta s tem imenom ni. Poskusite z državo ali bližnjim mestom.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Tekočina %1°</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Tekočina %1°, grafika %2°</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Črpalka</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Ventilatorji</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafika</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Tekočina</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Temperatura tekočine v zadnji minuti</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Odpri Cooler</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Grafika %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Procesor</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Uporaba procesorja v zadnji minuti</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatura</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Ni sporočeno</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Največ uporablja</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Preverjanje</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Hitrost</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Disk</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 prosto</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Disk, %1 prosto, dejavnost %2</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Dejavnost diska v zadnji minuti</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Branje</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Pisanje</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Prosti prostor</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 od %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Največ uporablja</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Preverjanje</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Ime mape</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Možnosti napajanja</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 minuta</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 min</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 ura</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 h</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 min</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 h</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 h %2 min</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafika</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Grafika, na tem računalniku ni sporočeno</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Preverjanje</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Ni sporočeno</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Uporaba grafike v zadnji minuti</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatura</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Največ uporablja</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Hitrost</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Na tem računalniku ni sporočeno</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Nobena aplikacija je ne uporablja</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Več</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mapa</translation>
         </message>
     </context>
     <context>
@@ -1032,10 +1622,6 @@
             <translation>Uporabniško ime</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Geslo ali PIN</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Geslo</translation>
         </message>
@@ -1107,13 +1693,17 @@
             <source>Power</source>
             <translation>Napajanje</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Prijava z</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Geslo ali PIN</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Geslo</translation>
@@ -1149,6 +1739,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Tipkovnica</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Prijava z</translation>
         </message>
     </context>
     <context>
@@ -1207,6 +1805,95 @@
         <message>
             <source>Next track</source>
             <translation>Naslednja skladba</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Brez naslova</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Zdaj se predvaja</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Zdaj se predvaja: %1, izvajalec %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Zdaj se predvaja: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Prejšnja skladba</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Začasno ustavi</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Predvajaj</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Naslednja skladba</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Pomnilnik</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Pomnilnik v uporabi v zadnji minuti</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>V uporabi</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Na voljo</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Največ uporablja</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Preverjanje</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Hitrost omrežja, prenos %1, nalaganje %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Hitrost omrežja</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Hitrost prenosa v zadnji minuti</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Prenos</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Nalaganje</translation>
         </message>
     </context>
     <context>
@@ -1493,6 +2180,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>Mapa %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 ni več tam</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1507,10 +2205,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Odpri upravitelja opravil</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Odstrani iz zgornje vrstice</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Uredi zgornjo vrstico</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Odpri upravitelja opravil</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>Z desnim klikom prikažete možnosti</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>Pred 60 sekundami</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Zdaj</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Išči aplikacije, datoteke in nastavitve</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Iskanje</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Iskanje (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1590,6 +2337,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Poskusite z možnostjo Vse, da preiščete vse.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Nazaj</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Nazaj na Start</translation>
         </message>
     </context>
     <context>
@@ -1774,10 +2529,6 @@
         <message>
             <source>Shut down</source>
             <translation>Zaustavi</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>Iskanje ostane v tem računalniku. Nič, kar vtipkate, se ne pošlje v splet.</translation>
         </message>
     </context>
     <context>
@@ -1981,6 +2732,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Na tem računalniku ni sporočeno</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Preverjanje</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Ni odprtih aplikacij</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2172,6 +2942,88 @@
         <message>
             <source>VPN settings</source>
             <translation>Nastavitve VPN</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>London</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Delno oblačno</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>Vreme: %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>Vreme: %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>Vreme: %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Celotna napoved</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Vreme</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Čakanje na napoved</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Zdaj</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Danes</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Najvišja %1, najnižja %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Vlažnost</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Prikaži v °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Prikaži v °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Vreme za kateri kraj?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Poiščite kraj</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Iskanje</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Ni najdenih krajev. Preverite črkovanje ali poskusite z večjim mestom v bližini.</translation>
         </message>
     </context>
     <context>
@@ -3613,6 +4465,34 @@
             <source>Holding no memory</source>
             <translation>Ne zadržuje pomnilnika</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Odstrani iz zgornje vrstice</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Uredi zgornjo vrstico</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Nastavitve zgornje vrstice</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Povlecite, da premaknete elemente. Povlecite z vrstice, da jih odstranite.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Zavrzi</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Shrani</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Odpri mesto datoteke</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3647,6 +4527,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Dotaknite se bralnika prstnih odtisov</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>Ta PIN ni deloval</translation>
         </message>
     </context>
 </TS>

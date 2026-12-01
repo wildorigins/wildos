@@ -1,3 +1,307 @@
+wildos-settings (0.1.145) trixie; urgency=medium
+
+  * Animations use one ease out and settle on their target without
+    overshooting or springing back.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:18:44 +0000
+
+wildos-settings (0.1.144) trixie; urgency=medium
+
+  * Small labels read in sentence case with ordinary letter spacing,
+    instead of spaced-out capitals.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:13:44 +0000
+
+wildos-settings (0.1.143) trixie; urgency=medium
+
+  * History and the firewall's activity say how long they keep things,
+    without repeating that nothing is sent.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:30:05 +0000
+
+wildos-settings (0.1.142) trixie; urgency=medium
+
+  * Gaming > Anti-cheat checks what games with Easy Anti-Cheat for Linux
+    need (Secure Boot, TPM 2.0, IOMMU, kernel lockdown and signed drivers),
+    signs the NVIDIA driver with a key made for this PC, and shows the
+    firmware steps for the rest.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 16:00:00 +0000
+
+wildos-settings (0.1.141) trixie; urgency=medium
+
+  * Steam and games has a Windows games section: install Wild OS Proton,
+    use it for every Windows game, HDR in games, and play the Steam games
+    on a Windows drive without copying them.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 20:35:00 +0000
+
+wildos-settings (0.1.140) trixie; urgency=medium
+
+  * Groundwork for something new.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 17:00:00 +0000
+
+wildos-settings (0.1.138) trixie; urgency=medium
+
+  * Advanced protection: Test going cold runs the set-up's sleep test again
+    whenever you like.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 14:20:23 +0000
+
+wildos-settings (0.1.137) trixie; urgency=medium
+
+  * Update: Check again stays on the page when updates are waiting.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 14:02:52 +0000
+
+wildos-settings (0.1.136) trixie; urgency=medium
+
+  * Protect this PC: Make a new recovery key stays inside its card.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 13:45:59 +0000
+
+wildos-settings (0.1.135) trixie; urgency=medium
+
+  * Advanced protection: Protect this PC's card leads the page on its own,
+    its two buttons line up, and Reset to defaults moves to the foot of the
+    page.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 13:37:08 +0000
+
+wildos-settings (0.1.134) trixie; urgency=medium
+
+  * Personalisation > Widgets: widgets along the edges of the screen on or off, Cards or Bare, and whether windows cover them or stop at them.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 14:00:00 +0000
+
+wildos-settings (0.1.133) trixie; urgency=medium
+
+  * Protect this PC: Advanced protection shows how hard this PC is to get into, and a guided set-up adds a YubiKey or the TPM chip with a PIN, Lockdown, sleep that turns cold and a check of your recovery key.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 12:00:00 +0000
+
+wildos-settings (0.1.132) trixie; urgency=medium
+
+  * Advanced protection's password check is now called "Fingerprint and PIN
+    need your password sometimes" and says the sign-in screen asks for the
+    password instead of the PIN while it is on. Sign-in options says so on
+    the PIN row too.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 12:40:00 +0000
+
+wildos-settings (0.1.130) trixie; urgency=medium
+
+  * Adding a printer that needs a driver lists every maker and model Wild OS
+    can download a driver for, not only drivers already installed, and
+    downloads the one picked when the printer is added. On a fresh install
+    the list had no Canon at all.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 11:00:00 +0000
+
+wildos-settings (0.1.129) trixie; urgency=medium
+
+  * Personalisation lists Colours again, where the folder colour and your
+    own accent and folder colours are.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 00:10:00 +0000
+
+wildos-settings (0.1.128) trixie; urgency=medium
+
+  * Your own colour, the colour picker and its fields in every language.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 00:00:00 +0000
+
+wildos-settings (0.1.127) trixie; urgency=medium
+
+  * Accent colour has a seventh choice, your own: a picker with a square
+    of shades, a hue strip, and the colour as a hex code or red, green
+    and blue. Home, Personalisation and Colours all have it.
+  * Folder colour has a tenth choice, your own, from the same picker: the
+    folders are redrawn in it as a small icon theme of your own.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 23:40:00 +0000
+
+wildos-settings (0.1.126) trixie; urgency=medium
+
+  * Where it sits, the taskbar's size and their descriptions in every
+    language; Left and Right in Taskbar position read as screen edges,
+    apart from the Left of Taskbar layout.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 23:20:00 +0000
+
+wildos-settings (0.1.125) trixie; urgency=medium
+
+  * Personalisation > Taskbar has Where it sits: Bottom, Left or Right.
+    The size previews and the hiding descriptions follow the side, and
+    Personalisation's Taskbar position lists Left and Right too.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 23:00:00 +0000
+
+wildos-settings (0.1.124) trixie; urgency=medium
+
+  * Searching Settings for "folder" finds the folder colour on the
+    Colours page.
+  * Personalisation > Taskbar has a Size row: Small, Standard or Large,
+    with switches for resizing by dragging the taskbar's top edge and for
+    going a size smaller when open apps run out of room.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 21:50:00 +0000
+
+wildos-settings (0.1.123) trixie; urgency=medium
+
+  * Settings > Updates shows the Orbit ring in its status banner while
+    checking and installing, following the real download and install
+    progress, and keeps the tick once it is done.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 20:53:44 +0000
+
+wildos-settings (0.1.122) trixie; urgency=medium
+
+  * When a PC's Intel sound chip fails to start with the SOF driver, as on
+    some ThinkPads, the driver check switches it to the HDA driver and asks
+    for a restart, so the speakers and headphone jack work.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 20:25:22 +0000
+
+wildos-settings (0.1.120) trixie; urgency=medium
+
+  * Settings > Graphics driver offers NVIDIA's driver as NVIDIA builds it,
+    from NVIDIA's own repository, in the version you choose (620, 615,
+    610 or 595), beside Debian's build (550) and the open driver. It brings
+    HDR and variable refresh rate on the desktop, for GeForce GTX 16 and
+    RTX 20 series cards and newer.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 18:49:21 +0000
+
+wildos-settings (0.1.119) trixie; urgency=medium
+
+  * History no longer says the system disk had trouble reading or writing
+    when Btrfs only notes it won't scrub the swap file. Those entries are
+    taken out.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 17:46:01 +0000
+
+wildos-settings (0.1.118) trixie; urgency=medium
+
+  * Valve's own Steam package installs from the Store: steam-devices is
+    recommended rather than depended on, so it can make way for Valve's
+    copy of the same rules. Valve's rules, which it puts under /lib, are
+    kept aside like Debian's and linked into udev only while Steam and
+    32-bit apps are on.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 16:00:12 +0000
+
+wildos-settings (0.1.117) trixie; urgency=medium
+
+  * Accessibility: a switch for the sticky keys keyboard shortcut (Shift
+    pressed five times), which now lives in KWin; the lock and sign-in
+    screens follow it too, and the Shift x5 hint shows only while it is on.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 13:44:40 +0000
+
+wildos-settings (0.1.116) trixie; urgency=medium
+
+  * Settings offers the Vietnamese download again when the piece that lets
+    apps on XWayland type through Lotus is missing.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 12:20:48 +0000
+
+wildos-settings (0.1.115) trixie; urgency=medium
+
+  * The USB lock and session helpers moved to wildos-helpers.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 08:49:02 +0000
+
+wildos-settings (0.1.114) trixie; urgency=medium
+
+  * Opening Settings no longer starts Windows mode on a PC where it was
+    never set up.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 08:01:13 +0000
+
+wildos-settings (0.1.113) trixie; urgency=medium
+
+  * Settings > Top bar offers the Taskbar look beside Glass and Clear.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 07:57:55 +0000
+
+wildos-settings (0.1.112) trixie; urgency=medium
+
+  * Updates shows the build number beside the Wild OS version.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 19:39:48 +0000
+
+wildos-settings (0.1.111) trixie; urgency=medium
+
+  * A Gaming section gathers Steam and 32-bit games, GameMode, the
+    performance overlay, the graphics driver, game controllers and the
+    power mode in one place; each also stays where it was.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 13:55:20 +0000
+
+wildos-settings (0.1.110) trixie; urgency=medium
+
+  * Picking Tor for the clock in Date and time switches Tor on, and
+    picking a time server switches it off again.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 10:09:15 +0000
+
+wildos-settings (0.1.109) trixie; urgency=medium
+
+  * Settings > Colours has a folder colour: yellow, orange, red, pink, purple,
+    blue, teal, green or grey. Light and dark mode keep the colour.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 09:54:46 +0000
+
+wildos-settings (0.1.108) trixie; urgency=medium
+
+  * Notifications from apps lists Vivaldi, Chrome, Edge and Brave from
+    Flathub as soon as they are installed.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 14:29:40 +0000
+
+wildos-settings (0.1.107) trixie; urgency=medium
+
+  * Notifications from apps lists browsers from Flathub once they have sent
+    a notification.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 12:26:58 +0000
+
+wildos-settings (0.1.106) trixie; urgency=medium
+
+  * Settings > System > Notifications opens again.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 11:30:49 +0000
+
+wildos-settings (0.1.105) trixie; urgency=medium
+
+  * Settings > Personalisation > Top bar: show it, edit what is on it,
+    size, position, hiding, other displays and look. Taskbar settings no
+    longer touch any panel but the taskbar.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 10:11:45 +0000
+
+wildos-settings (0.1.104) trixie; urgency=medium
+
+  * Settings > System > Notifications can show notification banners top
+    right or bottom right.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 09:59:08 +0000
+
+wildos-settings (0.1.103) trixie; urgency=medium
+
+  * Night light strength keeps showing the value you let go at.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 09:02:19 +0000
+
+wildos-settings (0.1.102) trixie; urgency=medium
+
+  * Settings > Taskbar has a Start button choice: the app grid or the
+    Wild OS logo.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 08:51:41 +0000
+
 wildos-settings (0.1.101) trixie; urgency=medium
 
   * The window menu's Configure special window and application settings

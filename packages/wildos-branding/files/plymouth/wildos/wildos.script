@@ -219,6 +219,7 @@ quitting = 0;
 in_password = 0;
 submitted = 0;
 last_prompt = "";
+last_kind = "";
 typed = 0;
 question_sprite = NULL;
 answer_sprite = NULL;
@@ -226,6 +227,11 @@ answer_sprite = NULL;
 # clock. The glide and the loop after it run from there.
 unlocked = 0;
 unlocked_at = 0;
+# Between Enter and the answer: the field holds, its dots pulse. The glide
+# only starts once the disk has opened; a wrong answer shakes the field.
+checking = 0;
+checking_at = 0;
+shake_at = -10;
 
 fun approach(value, goal, step) {
     if (value < goal)
@@ -328,10 +334,22 @@ fun draw_intro(t, alpha) {
     status_i.SetOpacity(0.75 * segment(t, 1.0, 1.3) * alpha);
 }
 
+# A wrong answer: the field and its prompt shake side to side, as on a Mac,
+# fading out over 0.45 s.
+fun shake_dx() {
+    a = global.t - global.shake_at;
+    if (a < 0 || a > 0.45)
+        return 0;
+    return 14 * Math.Sin(a * 2 * Math.Pi * 6) * (1 - a / 0.45);
+}
+
 fun draw_unlock(alpha) {
+    dx = shake_dx();
     tile.SetOpacity(alpha);
     name.SetOpacity(alpha);
     shift(name, -100, -95, 0);
+    shift(prompt, -200 + dx, -35, 0);
+    shift(field, -160 + dx, 0, 0);
     prompt.SetOpacity(alpha);
     field.SetOpacity(alpha);
     hint.SetOpacity(alpha);
@@ -339,9 +357,13 @@ fun draw_unlock(alpha) {
         caps.SetOpacity(alpha);
     else
         caps.SetOpacity(0);
+    dots = alpha;
+    if (global.checking)
+        dots = alpha * (0.6 + 0.4 * Math.Cos((global.t - global.checking_at) * 2 * Math.Pi / 1.1));
     for (i = 0; i < BULLET_MAX; i++) {
+        shift(bullets[i], -145 + 10 * i + dx, 20, 0);
         if (i < global.typed)
-            bullets[i].SetOpacity(alpha);
+            bullets[i].SetOpacity(dots);
         else
             bullets[i].SetOpacity(0);
     }
@@ -428,6 +450,11 @@ fun refresh_callback() {
     if (!global.booting)
         global.brand = approach(global.brand, 1, step / 0.4);
 
+    # No word from the start-up after a while: glide anyway rather than
+    # hold the prompt for ever.
+    if (global.checking && global.t - global.checking_at > 60)
+        accepted();
+
     if (global.unlocked) {
         draw_after_unlock(global.t - global.unlocked_at + 1.6);
         return;
@@ -454,13 +481,55 @@ fun progress_callback(duration, progress) {
 }
 Plymouth.SetBootProgressFunction(progress_callback);
 
+# Which secret is being asked for, from the words systemd-cryptsetup (and
+# wildos-cold, on waking from a sleep with the key wiped) asks with: the
+# TPM's PIN, a security key's PIN, the lockdown password or the disk
+# password. Each has its own line above the field.
+# Plymouth's scripts have SubString and CharAt but no search, so this looks
+# at every position; a prompt naming a long disk can run past 200
+# characters, and past its end SubString gives nothing that matches.
+fun contains(text, word, length) {
+    for (i = 0; i < 400; i++) {
+        if (text.SubString(i, i + length) == word)
+            return 1;
+    }
+    return 0;
+}
+
+fun prompt_kind(text) {
+    if (contains(text, "TPM2 PIN", 8) || contains(text, "LUKS2 token PIN", 15))
+        return "pin";
+    if (contains(text, "security token", 14))
+        return "key";
+    if (contains(text, "lockdown", 8))
+        return "lockdown";
+    return "";
+}
+
+fun accepted() {
+    global.checking = 0;
+    global.unlocked = 1;
+    global.unlocked_at = global.t;
+}
+
 fun password_callback(prompt_text, bullet_count) {
     if (!global.in_password) {
-        # systemd asks again with the same prompt when the passphrase was wrong.
-        if (global.submitted && prompt_text == global.last_prompt)
-            global.prompt_file = "prompt-retry.png";
+        # Asked again while the last answer was being checked: it was wrong.
+        if (global.checking) {
+            global.checking = 0;
+            global.shake_at = global.t;
+        }
+        global.touching = 0;
+        kind = prompt_kind(prompt_text);
+        if (kind != "")
+            kind = "-" + kind;
+        # systemd asks again with the same kind of prompt when what was typed
+        # was wrong (for a security key the words change, so match the kind).
+        if (global.submitted && kind == global.last_kind)
+            global.prompt_file = "prompt" + kind + "-retry.png";
         else
-            global.prompt_file = "prompt.png";
+            global.prompt_file = "prompt" + kind + ".png";
+        global.last_kind = kind;
         prompt.SetImage(Image(dir + global.prompt_file));
         global.in_password = 1;
         global.submitted = 0;
@@ -482,18 +551,48 @@ fun normal_callback() {
     if (global.in_password) {
         global.submitted = 1;
         global.in_password = 0;
-        # The password went in from the prompt on screen: glide out of it.
-        if (global.unlock_alpha > 0.5) {
-            global.unlocked = 1;
-            global.unlocked_at = global.t;
+        # A security key's PIN is only half of it: the key then waits for a
+        # touch, so the prompt stays and says so instead of gliding away.
+        if (global.last_kind == "-key") {
+            show_touch();
+        } else if (global.unlock_alpha > 0.5) {
+            # The password went in from the prompt on screen: it holds there
+            # until the disk has opened.
+            global.checking = 1;
+            global.checking_at = global.t;
         }
     }
-    if (!global.unlocked)
+    if (!global.unlocked && !global.checking)
         global.typed = 0;
-    global.want_unlock = 0;
+    if (!global.touching && !global.checking)
+        global.want_unlock = 0;
     clear_question();
 }
 Plymouth.SetDisplayNormalFunction(normal_callback);
+
+# systemd names each unit it starts. The root filesystem's mount only starts
+# once the disk has opened, so that is the sign the answer was right.
+fun status_callback(status) {
+    if (global.checking && (contains(status, "sysroot.mount", 13) || contains(status, "initrd-root-fs", 14)))
+        accepted();
+}
+Plymouth.SetUpdateStatusFunction(status_callback);
+
+touching = 0;
+fun show_touch() {
+    global.touching = 1;
+    global.want_unlock = 1;
+    global.prompt_file = "prompt-touch.png";
+    prompt.SetImage(Image(dir + global.prompt_file));
+}
+
+# wildos-cold sends this after a security key's PIN when waking from a
+# sleep with the key wiped; at start-up the PIN's own submit does it.
+fun message_callback(text) {
+    if (text == "wildos:touch-key")
+        show_touch();
+}
+Plymouth.SetMessageFunction(message_callback);
 
 fun clear_question() {
     if (global.question_sprite) {

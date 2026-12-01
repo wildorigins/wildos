@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Zoeken</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Apps, bestanden en instellingen zoeken</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Een map of bestand</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Sleep er een op de balk of kies het hier</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Klembordgeschiedenis</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Het laatst gekopieerde</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Vastleggen</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Schermafbeeldingen en schermopnamen</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Nu aan het afspelen</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Wat er speelt, met bediening</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Processor</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Gebruik en temperatuur</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Geheugen</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Hoeveel er in gebruik is</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafische kaart</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Netwerksnelheid</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Downloaden en uploaden op dit moment</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Schijf</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Activiteit en vrije ruimte</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Batterij</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Lading en resterende tijd</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Een andere klok</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Een stad in een andere tijdzone</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Weer</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>Vandaag waar je bent</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Vloeistoftemperatuur, pomp en ventilatoren</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Toevoegen in het midden</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Rechts toevoegen</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Links toevoegen</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Persoonlijke map</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Projecten</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Bureaublad</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Documenten</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Downloads</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Afbeeldingen</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Muziek</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Video's</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Kies een map voor de bovenbalk</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Kies een bestand voor de bovenbalk</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Zoek iets om toe te voegen</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Niets met die naam kan op de balk.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Kies een map</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Elke map op deze pc of een station</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Kies een bestand</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>Het opent in de gebruikelijke app</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Terug</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Map %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Kies een venster, of druk op Esc om de rest leeg te laten.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Hier iets toevoegen</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Links toevoegen</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>In het midden toevoegen</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Rechts toevoegen</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>Op batterij</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Volledig opgeladen</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Aangesloten, wordt niet opgeladen</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Wordt opgeladen</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Batterij</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Batterij %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>Nog %1 tot vol</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>Nog %1</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Batterij %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Energie-instellingen</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Status</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Tijd tot vol</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Resterende tijd</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Ongeveer %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Vastleggen</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Vastleggen (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Klembordgeschiedenis</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Klembordgeschiedenis (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Klembord</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Versleuteld en vergrendeld</translation>
+            <source>%1 time %2</source>
+            <translation>%1 tijd %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Terug</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Een andere klok</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Een stad zoeken</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Geen stad met die naam. Probeer het land of een stad in de buurt.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Vloeistof %1 graden</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Vloeistof %1 graden, grafische kaart %2 graden</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Pomp</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Ventilatoren</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafische kaart</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Vloeistof</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Vloeistoftemperatuur van de afgelopen minuut</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Cooler openen</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Grafische kaart %1 graden</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Processor</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Processorgebruik van de afgelopen minuut</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatuur</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Niet gemeld</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Gebruikt het meest</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Controleren</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Snelheid</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Schijf</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 vrij</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Schijf, %1 vrij, %2 activiteit</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Schijfactiviteit van de afgelopen minuut</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Lezen</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Schrijven</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Vrije ruimte</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 van %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Gebruikt het meest</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Controleren</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Mapnaam</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Energieopties</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 tpm</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 minuut</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 minuten</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 uur</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 uur</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 min</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 u</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 u %2 min</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafische kaart</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Grafische kaart, niet gemeld op deze pc</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Controleren</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Niet gemeld</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Gebruik van de grafische kaart in de afgelopen minuut</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatuur</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Gebruikt het meest</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Snelheid</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Niet gemeld op deze pc</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Geen app gebruikt hem</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Meer</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Map</translation>
         </message>
     </context>
     <context>
@@ -1030,10 +1620,6 @@
             <translation>Gebruikersnaam</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Wachtwoord of pincode</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Wachtwoord</translation>
         </message>
@@ -1105,13 +1691,17 @@
             <source>Power</source>
             <translation>Aan/uit</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>Pincode</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Aanmelden met</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Wachtwoord of pincode</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Wachtwoord</translation>
@@ -1147,6 +1737,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Toetsenbord</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>Pincode</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Aanmelden met</translation>
         </message>
     </context>
     <context>
@@ -1205,6 +1803,95 @@
         <message>
             <source>Next track</source>
             <translation>Volgend nummer</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Zonder titel</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Nu aan het afspelen</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Nu aan het afspelen: %1 van %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Nu aan het afspelen: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Vorige</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Onderbreken</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Afspelen</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Volgende</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Geheugen</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Geheugengebruik van de afgelopen minuut</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>In gebruik</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Beschikbaar</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Gebruikt het meest</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Controleren</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Netwerksnelheid, download %1, upload %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Netwerksnelheid</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Downloadsnelheid van de afgelopen minuut</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Download</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Upload</translation>
         </message>
     </context>
     <context>
@@ -1491,6 +2178,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>Map %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 bestaat niet meer</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1505,10 +2203,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Taakbeheer openen</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Van de bovenbalk verwijderen</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>De bovenbalk bewerken</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Taakbeheer openen</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>Klik met de rechtermuisknop voor opties</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60 seconden geleden</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Nu</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Zoek naar apps, bestanden en instellingen</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Zoeken</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Zoeken (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1588,6 +2335,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Probeer Alles om overal te zoeken.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Terug</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Terug naar Start</translation>
         </message>
     </context>
     <context>
@@ -1772,10 +2527,6 @@
         <message>
             <source>Shut down</source>
             <translation>Afsluiten</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>Zoeken blijft op deze computer. Wat je typt wordt nergens online naartoe gestuurd.</translation>
         </message>
     </context>
     <context>
@@ -1977,6 +2728,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Niet gemeld op deze pc</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Controleren</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Geen apps geopend</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2168,6 +2938,88 @@
         <message>
             <source>VPN settings</source>
             <translation>VPN-instellingen</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>Londen</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Half bewolkt</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>Weer in %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>Weer in %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>Weer in %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Volledige weersverwachting</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Weer</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Wachten op de weersverwachting</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Nu</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Vandaag</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Max. %1, min. %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Luchtvochtigheid</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Weergeven in °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Weergeven in °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Weer voor welke plaats?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Een plaats zoeken</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Zoeken</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Geen plaatsen gevonden. Controleer de spelling of probeer een grotere plaats in de buurt.</translation>
         </message>
     </context>
     <context>
@@ -3609,6 +4461,34 @@
             <source>Add to desktop</source>
             <translation>Toevoegen aan bureaublad</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Van de bovenbalk verwijderen</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>De bovenbalk bewerken</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Instellingen voor de bovenbalk</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Sleep om dingen te verplaatsen. Sleep van de balk af om te verwijderen.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Verwerpen</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Opslaan</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Bestandslocatie openen</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3643,6 +4523,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Raak de vingerafdruklezer aan</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>Die pincode werkte niet</translation>
         </message>
     </context>
 </TS>

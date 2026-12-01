@@ -1552,18 +1552,6 @@
             <translation>Tambah akaun</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 penjejak disekat</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 penjejak disekat</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Minggu ini, merentas semua mel</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Alih ke atas</translation>
         </message>
@@ -2390,10 +2378,6 @@
             <translation>Bawa mel anda ke Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Mel anda kekal bersama pembekal anda dan pada PC ini. Gambar yang menjejaki anda disekat, dan tiada apa-apa berjalan di dalam mesej.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Tambah akaun</translation>
         </message>
@@ -2603,10 +2587,6 @@ Alih akaun ke atas atau bawah: Alt+Up, Alt+Down</translation>
         <message>
             <source>Show all</source>
             <translation>Tunjukkan semua</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Dicari pada PC ini. Tiada apa-apa dihantar ke mana-mana.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3083,18 +3063,6 @@ Subjek: %4</translation>
             <translation>Kumpulan baharu</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Disegerakkan dengan akaun anda</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Disimpan pada PC ini</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Disimpan pada PC ini, tidak pernah dengan kami</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Isih Z hingga A</translation>
         </message>
@@ -3395,6 +3363,14 @@ Subjek: %4</translation>
         <message>
             <source>Copy the message's text</source>
             <translation>Salin teks mesej</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4679,10 +4655,6 @@ Subjek: %4</translation>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud dan akaun IMAP lain</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Penjejak disekat</translation>
         </message>
     </context>
     <context>

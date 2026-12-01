@@ -1177,14 +1177,6 @@ Tartsa meg mindent, amit csinál.</translation>
             <translation>Alkalmazások keresése, vagy a korábban használt Windows-alkalmazás</translation>
         </message>
         <message>
-            <source>No account needed</source>
-            <translation>Nincs szükség fiókra</translation>
-        </message>
-        <message>
-            <source>The Store never asks who you are. Flathub sees your IP address when you download, like any website.</source>
-            <translation>A Store soha nem kérdezi meg, ki Ön. A Flathub letöltéskor látja az IP-címet, mint bármely webhely.</translation>
-        </message>
-        <message>
             <source>Uninstall %1?</source>
             <translation>Eltávolítja: %1?</translation>
         </message>
@@ -1754,8 +1746,8 @@ Tartsa meg mindent, amit csinál.</translation>
     <context>
         <name>WildOSPage</name>
         <message>
-            <source>The apps we make. They come with Wild OS, cost nothing and need no account.</source>
-            <translation>Az általunk készített alkalmazások. A Wild OS-szel érkeznek, ingyenesek, és nincs szükség fiókra.</translation>
+            <source>The apps we make. They come with Wild OS.</source>
+            <translation>Az általunk készített alkalmazások. A Wild OS-szel érkeznek.</translation>
         </message>
         <message>
             <source>Reinstall all</source>

@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Maghanap</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Maghanap ng mga app, file, at setting</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Folder o file</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>I-drop ito sa bar, o piliin dito</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Kasaysayan ng clipboard</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Ang mga huling kinopya mo</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Mga screenshot at screen recording</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Kasalukuyang tumutugtog</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Kung ano ang tumutugtog, may mga kontrol</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Processor</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Paggamit at temperatura</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Memory</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Gaano karami ang ginagamit</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Graphics</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Bilis ng network</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Download at upload ngayon</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Disk</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Aktibidad at libreng espasyo</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Baterya</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Charge at natitirang oras</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Isa pang orasan</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Isang lungsod sa ibang time zone</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Panahon</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>Ngayong araw kung nasaan ka</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Temperatura ng liquid, pump, at mga fan</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Idagdag sa gitna</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Idagdag sa kanan</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Idagdag sa kaliwa</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Home</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Mga Proyekto</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Desktop</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Mga Dokumento</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Mga Download</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Mga Larawan</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Musika</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Mga Video</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Pumili ng folder para sa top bar</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Pumili ng file para sa top bar</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Maghanap ng idadagdag</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Walang may ganoong pangalan na puwedeng ilagay sa bar.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Pumili ng folder</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Anumang folder sa PC na ito o sa isang drive</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Pumili ng file</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>Bubukas ito sa karaniwang app nito</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Bumalik</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Folder na %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Pumili ng window, o pindutin ang Esc para iwang walang laman ang iba.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Magdagdag ng kahit ano rito</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Idagdag sa kaliwa</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Idagdag sa gitna</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Idagdag sa kanan</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>Gumagamit ng baterya</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Fully charged</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Nakasaksak, hindi nagcha-charge</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Nagcha-charge</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Baterya</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Baterya %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>%1 hanggang mapuno</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 ang natitira</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Baterya %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Mga setting ng power</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Status</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Oras hanggang mapuno</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Natitirang oras</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Mga %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Capture (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Kasaysayan ng clipboard</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Kasaysayan ng clipboard (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Clipboard</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Naka-encrypt at naka-lock</translation>
+            <source>%1 time %2</source>
+            <translation>Oras sa %1: %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Bumalik</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Isa pang orasan</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Maghanap ng lungsod</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Walang lungsod na may ganoong pangalan. Subukan ang bansa o isang kalapit na lungsod.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Liquid %1 degree</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Liquid %1 degree, graphics %2 degree</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Pump</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Mga fan</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Graphics</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Liquid</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Temperatura ng liquid sa nakaraang minuto</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Buksan ang Cooler</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Graphics %1 degree</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Processor</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Paggamit ng processor sa nakaraang minuto</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatura</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Hindi iniulat</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Pinakamaraming gumagamit</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Sinusuri</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Bilis</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Disk</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 ang libre</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Disk, %1 ang libre, %2 na aktibidad</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Aktibidad ng disk sa nakaraang minuto</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Read</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Write</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Libreng espasyo</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 sa %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Pinakamaraming gumagamit</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Sinusuri</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Pangalan ng folder</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Mga opsyon sa power</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 minuto</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 minuto</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 oras</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 oras</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 min</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 h</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 h %2 min</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Graphics</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Graphics, hindi iniulat sa PC na ito</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Sinusuri</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Hindi iniulat</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Paggamit ng graphics sa nakaraang minuto</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatura</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Pinakamaraming gumagamit</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Bilis</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Hindi iniulat sa PC na ito</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Walang app na gumagamit nito</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Higit pa</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Folder</translation>
         </message>
     </context>
     <context>
@@ -1030,10 +1620,6 @@
             <translation>Username</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Password o PIN</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Password</translation>
         </message>
@@ -1105,13 +1691,17 @@
             <source>Power</source>
             <translation>Power</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Mag-sign in gamit ang</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Password o PIN</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Password</translation>
@@ -1147,6 +1737,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Keyboard</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Mag-sign in gamit ang</translation>
         </message>
     </context>
     <context>
@@ -1205,6 +1803,95 @@
         <message>
             <source>Next track</source>
             <translation>Susunod na track</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Walang pamagat</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Kasalukuyang tumutugtog</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Kasalukuyang tumutugtog: %1 ni %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Kasalukuyang tumutugtog: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Nauna</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>I-pause</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>I-play</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Susunod</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Memory</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Memory na ginagamit sa nakaraang minuto</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>Ginagamit</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Available</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Pinakamaraming gumagamit</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Sinusuri</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Bilis ng network, download %1, upload %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Bilis ng network</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Bilis ng download sa nakaraang minuto</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Download</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Upload</translation>
         </message>
     </context>
     <context>
@@ -1491,6 +2178,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>Folder na %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>Wala na ang %1</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1505,10 +2203,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Buksan ang Task Manager</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Alisin sa top bar</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>I-edit ang top bar</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Buksan ang Task Manager</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>I-right-click para sa mga opsyon</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60 segundo ang nakalipas</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Ngayon</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Maghanap ng mga app, file at setting</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Maghanap</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Maghanap (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1588,6 +2335,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Subukan ang Lahat para hanapin ang lahat.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Bumalik</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Bumalik sa Start</translation>
         </message>
     </context>
     <context>
@@ -1772,10 +2527,6 @@
         <message>
             <source>Shut down</source>
             <translation>I-shut down</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>Nananatili sa computer na ito ang paghahanap. Walang ipinapadala online sa anumang tina-type mo.</translation>
         </message>
     </context>
     <context>
@@ -1977,6 +2728,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Hindi iniulat sa PC na ito</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Sinusuri</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Walang nakabukas na app</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2168,6 +2938,88 @@
         <message>
             <source>VPN settings</source>
             <translation>Mga setting ng VPN</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>London</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Bahagyang maulap</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>Panahon sa %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>Panahon sa %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>Panahon sa %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Buong forecast</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Panahon</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Naghihintay ng forecast</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Ngayon</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Ngayong araw</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Pinakamataas %1, pinakamababa %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Halumigmig</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Ipakita sa °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Ipakita sa °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Panahon sa anong lugar?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Maghanap ng lugar</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Naghahanap</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Walang nakitang lugar. Tingnan ang spelling, o subukan ang mas malaking bayan na malapit.</translation>
         </message>
     </context>
     <context>
@@ -3609,6 +4461,34 @@
             <source>Holding no memory</source>
             <translation>Walang hawak na memory</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Alisin sa top bar</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>I-edit ang top bar</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Mga setting ng top bar</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>I-drag para ilipat. I-drag palabas ng bar para alisin.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Itapon</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>I-save</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Buksan ang lokasyon ng file</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3643,6 +4523,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Hawakan ang fingerprint reader</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>Hindi gumana ang PIN na iyon</translation>
         </message>
     </context>
 </TS>

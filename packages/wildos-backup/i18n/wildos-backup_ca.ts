@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Configuració</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Res no surt d'aquest PC</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Les còpies de seguretat van a la teva pròpia unitat</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>S'està preparant</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Xifrat, a la teva pròpia unitat</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Fa còpies de seguretat a la teva pròpia unitat</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Res no surt d'aquest PC</translation>
+            <source>Encrypted</source>
+            <translation>Xifrat</translation>
         </message>
     </context>
 </TS>

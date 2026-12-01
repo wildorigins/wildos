@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Ieškoti</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Raskite programas, failus ir nustatymus</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Aplankas arba failas</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Nuvilkite vieną į juostą arba pasirinkite čia</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Iškarpinės istorija</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Paskutiniai nukopijuoti dalykai</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Užfiksuoti</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Ekrano nuotraukos ir ekrano įrašymas</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Dabar groja</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Kas groja, su valdikliais</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Procesorius</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Apkrova ir temperatūra</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Atmintis</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Kiek naudojama</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafika</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Tinklo sparta</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Dabartinis atsisiuntimas ir išsiuntimas</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Diskas</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Veikla ir laisva vieta</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Akumuliatorius</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Įkrova ir likęs laikas</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Kitas laikrodis</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Miestas kitoje laiko juostoje</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Orai</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>Šiandien ten, kur esate</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Aušintuvas</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Skysčio temperatūra, siurblys ir ventiliatoriai</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Pridėti viduryje</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Pridėti dešinėje</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Pridėti kairėje</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Asmeninis aplankas</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Projektai</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Darbalaukis</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Dokumentai</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Atsisiuntimai</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Paveikslėliai</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Muzika</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Vaizdo įrašai</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Pasirinkite aplanką viršutinei juostai</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Pasirinkite failą viršutinei juostai</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Raskite, ką pridėti</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Nieko tokiu pavadinimu negalima dėti į juostą.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Pasirinkite aplanką</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Bet kuris šio kompiuterio ar disko aplankas</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Pasirinkite failą</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>Atidaromas įprastoje programoje</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Atgal</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Aplankas %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Pasirinkite langą arba paspauskite Esc, kad likusieji liktų tušti.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Pridėkite ką nors čia</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Pridėti kairėje</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Pridėti viduryje</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Pridėti dešinėje</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>Veikia iš akumuliatoriaus</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Visiškai įkrautas</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Prijungta, neįkraunama</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Įkraunama</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Akumuliatorius</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Akumuliatorius %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>%1 iki pilno įkrovimo</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>Liko %1</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Akumuliatorius %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Energijos nustatymai</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Būsena</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Laikas iki pilno įkrovimo</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Likęs laikas</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Apie %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Užfiksuoti</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Užfiksuoti (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Iškarpinės istorija</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Iškarpinės istorija (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Iškarpinė</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Šifruota ir užrakinta</translation>
+            <source>%1 time %2</source>
+            <translation>%1 laikas %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Atgal</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Kitas laikrodis</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Raskite miestą</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Tokio pavadinimo miesto nėra. Išbandykite šalį arba netoliese esantį miestą.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Skystis: %1°</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Skystis: %1°, grafika: %2°</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Siurblys</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Ventiliatoriai</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafika</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Skystis</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Skysčio temperatūra per pastarąją minutę</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Atidaryti Cooler</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Grafika: %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Procesorius</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Procesoriaus apkrova per pastarąją minutę</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatūra</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Duomenų nėra</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Daugiausia naudoja</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Tikrinama</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Sparta</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Diskas</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 laisva</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Diskas, %1 laisva, veikla %2</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Disko veikla per pastarąją minutę</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Skaitymas</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Rašymas</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Laisva vieta</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 iš %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Daugiausia naudoja</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Tikrinama</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Aplanko pavadinimas</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Maitinimo parinktys</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 minutė</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 min.</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 valanda</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 val.</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 min.</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 val.</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 val. %2 min.</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafika</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Grafika, šiame kompiuteryje duomenų nėra</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Tikrinama</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Duomenų nėra</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Grafikos apkrova per pastarąją minutę</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatūra</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Daugiausia naudoja</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Sparta</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Šiame kompiuteryje duomenų nėra</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Jo nenaudoja jokia programa</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Daugiau</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Aplankas</translation>
         </message>
     </context>
     <context>
@@ -1031,10 +1621,6 @@
             <translation>Naudotojo vardas</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Slaptažodis arba PIN kodas</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Slaptažodis</translation>
         </message>
@@ -1106,13 +1692,17 @@
             <source>Power</source>
             <translation>Maitinimas</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN kodas</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Prisijungti naudojant</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Slaptažodis arba PIN kodas</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Slaptažodis</translation>
@@ -1148,6 +1738,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Klaviatūra</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN kodas</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Prisijungti naudojant</translation>
         </message>
     </context>
     <context>
@@ -1206,6 +1804,95 @@
         <message>
             <source>Next track</source>
             <translation>Kitas kūrinys</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Be pavadinimo</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Dabar groja</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Dabar groja: %1, atlikėjas %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Dabar groja: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Ankstesnis</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Pristabdyti</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Groti</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Kitas</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Atmintis</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Naudojama atmintis per pastarąją minutę</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>Naudojama</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Prieinama</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Daugiausia naudoja</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Tikrinama</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Tinklo sparta, atsisiuntimas %1, išsiuntimas %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Tinklo sparta</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Atsisiuntimo sparta per pastarąją minutę</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Atsisiuntimas</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Išsiuntimas</translation>
         </message>
     </context>
     <context>
@@ -1492,6 +2179,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>%1 aplankas</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 nebėra</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1506,10 +2204,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Atidaryti užduočių tvarkytuvę</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Pašalinti iš viršutinės juostos</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Redaguoti viršutinę juostą</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Atidaryti užduočių tvarkytuvę</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>Spustelėkite dešiniuoju pelės mygtuku, kad pamatytumėte parinktis</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>Prieš 60 sekundžių</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Dabar</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Ieškoti programų, failų ir nustatymų</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Ieškoti</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Ieškoti (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1589,6 +2336,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Pasirinkite Viskas, kad ieškotumėte visur.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Atgal</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Atgal į Pradžią</translation>
         </message>
     </context>
     <context>
@@ -1773,10 +2528,6 @@
         <message>
             <source>Shut down</source>
             <translation>Išjungti</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>Paieška lieka šiame kompiuteryje. Niekas, ką įvedate, nesiunčiama į internetą.</translation>
         </message>
     </context>
     <context>
@@ -1979,6 +2730,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Šiame kompiuteryje duomenų nėra</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Tikrinama</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Nėra atidarytų programų</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2170,6 +2940,88 @@
         <message>
             <source>VPN settings</source>
             <translation>VPN nustatymai</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>Londonas</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Debesuota su pragiedruliais</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>Orai: %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>Orai: %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>Orai: %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Visa prognozė</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Orai</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Laukiama prognozės</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Dabar</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Šiandien</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Aukščiausia %1, žemiausia %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Drėgmė</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Rodyti °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Rodyti °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Kokios vietos orai?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Raskite vietą</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Ieškoma</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Vietų nerasta. Patikrinkite rašybą arba išbandykite didesnį netoliese esantį miestą.</translation>
         </message>
     </context>
     <context>
@@ -3611,6 +4463,34 @@
             <source>Holding no memory</source>
             <translation>Atmintis neužimta</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Pašalinti iš viršutinės juostos</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Redaguoti viršutinę juostą</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Viršutinės juostos nustatymai</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Vilkite, kad perkeltumėte elementus. Nuvilkite nuo juostos, kad pašalintumėte.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Atmesti</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Įrašyti</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Atidaryti failo vietą</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3645,6 +4525,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Palieskite piršto atspaudų skaitytuvą</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>Šis PIN kodas netiko</translation>
         </message>
     </context>
 </TS>

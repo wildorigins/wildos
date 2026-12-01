@@ -31,6 +31,11 @@ class Updates : public QObject
     Q_PROPERTY(QVariantList history READ history NOTIFY historyChanged)
     Q_PROPERTY(int progress READ progress NOTIFY progressChanged)
     Q_PROPERTY(QString detail READ detail NOTIFY progressChanged)
+    // While installing: "download", then "install" once the packages are
+    // being unpacked and set up. stageProgress is that stage's own 0 to 100
+    // (PackageKit's apt backend counts each from 0), -1 when unknown.
+    Q_PROPERTY(QString stage READ stage NOTIFY progressChanged)
+    Q_PROPERTY(int stageProgress READ stageProgress NOTIFY progressChanged)
     // Another install (usually the automatic security updates) holds the
     // package system, and the check or install waits for it.
     Q_PROPERTY(bool waiting READ waiting NOTIFY progressChanged)
@@ -74,6 +79,8 @@ public:
     QVariantList history() const { return m_history; }
     int progress() const { return m_progress; }
     QString detail() const { return m_detail; }
+    QString stage() const { return m_stage; }
+    int stageProgress() const { return m_stageProgress; }
     bool waiting() const { return m_waiting; }
     bool clockWaiting() const { return m_clockBehind > 0; }
     QString clockBehind() const;
@@ -151,6 +158,8 @@ private:
     QString m_historyPath;
     int m_progress = 0;
     QString m_detail;
+    QString m_stage = QStringLiteral("download");
+    int m_stageProgress = -1;
     QString m_error;
     bool m_checkFailed = false;
     QString m_errorDetails;

@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>検索</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>アプリ、ファイル、設定を検索</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>フォルダーまたはファイル</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>バーにドロップするか、ここで選択します</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>クリップボードの履歴</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>最近コピーした項目</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>キャプチャ</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>スクリーンショットと画面録画</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>再生中</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>再生中の内容とコントロール</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>プロセッサ</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>使用率と温度</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>メモリ</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>使用中の量</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>グラフィックス</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>ネットワーク速度</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>現在のダウンロードとアップロード</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>ディスク</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>アクティビティと空き領域</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>バッテリー</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>充電量と残り時間</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>もう 1 つの時計</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>別のタイム ゾーンの都市</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>天気</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>現在地の今日の天気</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>液温、ポンプ、ファン</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>中央に追加</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>右に追加</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>左に追加</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>ホーム</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>プロジェクト</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>デスクトップ</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>ドキュメント</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>ダウンロード</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>ピクチャ</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>ミュージック</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>ビデオ</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>トップバーに置くフォルダーを選択</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>トップバーに置くファイルを選択</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>追加する項目を検索</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>その名前の項目はバーに追加できません。</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>フォルダーを選択</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>この PC またはドライブ上の任意のフォルダー</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>ファイルを選択</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>通常使うアプリで開きます</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>戻る</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>フォルダー %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>ウィンドウを選択してください。残りを空にするには Esc キーを押します。</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>ここに追加</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>左に追加</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>中央に追加</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>右に追加</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>バッテリー駆動</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>フル充電</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>接続中、充電していません</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>充電中</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>バッテリー</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>バッテリー %1、%2、%3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>満充電まで %1</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>残り %1</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>バッテリー %1、%2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>電源設定</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>状態</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>満充電までの時間</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>残り時間</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>約 %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>キャプチャ</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>キャプチャ (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>クリップボードの履歴</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>クリップボードの履歴 (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>クリップボード</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>暗号化済み、ロック済み</translation>
+            <source>%1 time %2</source>
+            <translation>%1 の時刻 %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1、%2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>戻る</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>もう 1 つの時計</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>都市を検索</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>その名前の都市はありません。国名か近くの都市を試してください。</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1、%2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>液温 %1 度</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>液温 %1 度、グラフィックス %2 度</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>ポンプ</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>ファン</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>グラフィックス</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>液体</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>直近 1 分間の液温</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Cooler を開く</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>グラフィックス %1 度</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>プロセッサ</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>直近 1 分間のプロセッサ使用率</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>温度</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>取得できません</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>使用量が最も多いもの</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>確認中</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>速度</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>ディスク</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>空き %1</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>ディスク、空き %1、アクティビティ %2</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>直近 1 分間のディスク アクティビティ</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>読み取り</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>書き込み</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>空き領域</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 / %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>使用量が最も多いもの</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>確認中</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>フォルダー名</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>電源オプション</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 分</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 分</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 時間</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 時間</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 分</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 時間</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 時間 %2 分</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>グラフィックス</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>グラフィックス、この PC では取得できません</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>確認中</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>取得できません</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>直近 1 分間のグラフィックス使用率</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>温度</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>使用量が最も多いもの</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>速度</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>この PC では取得できません</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>使用中のアプリはありません</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1、%2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>もっと見る</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>フォルダー</translation>
         </message>
     </context>
     <context>
@@ -1029,10 +1619,6 @@
             <translation>ユーザー名</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>パスワードまたは PIN</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>パスワード</translation>
         </message>
@@ -1104,13 +1690,17 @@
             <source>Power</source>
             <translation>電源</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>サインイン方法</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>パスワードまたは PIN</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>パスワード</translation>
@@ -1146,6 +1736,14 @@
         <message>
             <source>Keyboard</source>
             <translation>キーボード</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>サインイン方法</translation>
         </message>
     </context>
     <context>
@@ -1204,6 +1802,95 @@
         <message>
             <source>Next track</source>
             <translation>次のトラック</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>無題</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>再生中</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>再生中: %1 (%2)</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>再生中: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>前へ</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>一時停止</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>再生</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>次へ</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>メモリ</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>直近 1 分間のメモリ使用量</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>使用中</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>利用可能</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>使用量が最も多いもの</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>確認中</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>ネットワーク速度、ダウンロード %1、アップロード %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>ネットワーク速度</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>直近 1 分間のダウンロード速度</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>ダウンロード</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>アップロード</translation>
         </message>
     </context>
     <context>
@@ -1490,6 +2177,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>%1 フォルダー</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 は存在しません</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1504,10 +2202,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>タスク マネージャーを開く</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>トップバーから削除</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>トップバーを編集</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>タスク マネージャーを開く</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>右クリックでオプションを表示</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60 秒前</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>現在</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>アプリ、ファイル、設定を検索</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>検索</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>検索 (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1587,6 +2334,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>「すべて」を選ぶと、すべてを検索できます。</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>戻る</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>スタートに戻る</translation>
         </message>
     </context>
     <context>
@@ -1771,10 +2526,6 @@
         <message>
             <source>Shut down</source>
             <translation>シャットダウン</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>検索はこの PC 内で完結します。入力した内容がオンラインに送信されることはありません。</translation>
         </message>
     </context>
     <context>
@@ -1975,6 +2726,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>この PC では取得できません</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>確認中</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>開いているアプリはありません</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1、%2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2166,6 +2936,88 @@
         <message>
             <source>VPN settings</source>
             <translation>VPN の設定</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>ロンドン</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>一部曇り</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>%1 の天気</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>%1 の天気、%2、%3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>%1 の天気、%2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>詳細な予報</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>天気</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>予報を待機中</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>現在</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>今日</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>最高 %1、最低 %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>湿度</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>°C で表示</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>°F で表示</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>どの場所の天気を表示しますか？</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>場所を検索</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>検索中</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>場所が見つかりません。スペルを確認するか、近くの大きな町を試してください。</translation>
         </message>
     </context>
     <context>
@@ -3607,6 +4459,34 @@
             <source>Add to desktop</source>
             <translation>デスクトップに追加</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>トップバーから削除</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>トップバーを編集</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>トップバーの設定</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>ドラッグして移動します。バーの外にドラッグすると削除されます。</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>破棄</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>ファイルの場所を開く</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3641,6 +4521,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>指紋リーダーに触れてください</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>PIN が正しくありません</translation>
         </message>
     </context>
 </TS>

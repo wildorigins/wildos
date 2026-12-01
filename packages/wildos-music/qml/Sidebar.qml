@@ -1,12 +1,11 @@
 import QtQuick
 import QtQuick.Templates as T
-import QtQuick.Layouts
 import WildOS.Music
 import WildOS.UI as UI
 
 // The left column (AppMusic.dc): Search and Home, the library by songs,
-// albums, artists and folders with the song count, then Liked songs and
-// the playlists, New playlist, and the Music folder card at the foot.
+// albums, artists and folders with the song count, then Liked songs, the
+// playlists and New playlist.
 Rectangle {
     id: sidebar
 
@@ -46,7 +45,7 @@ Rectangle {
         id: flick
         anchors.top: parent.top
         anchors.topMargin: 4
-        anchors.bottom: card.top
+        anchors.bottom: parent.bottom
         anchors.bottomMargin: 8
         width: parent.width - 1
         contentHeight: column.implicitHeight
@@ -138,81 +137,6 @@ Rectangle {
                 text: qsTr("New playlist")
                 onClicked: sidebar.newPlaylist()
             }
-        }
-    }
-
-    // Opens the Music folder in Files: the songs are plain files there,
-    // and nothing here comes from anywhere else.
-    Rectangle {
-        id: card
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.leftMargin: 12
-        anchors.rightMargin: 13
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: 12
-        height: cardRow.implicitHeight + 22
-        radius: 10
-        // Fades in on hover and clears at once, so moving along a list
-        // never lights two items. It comes before the colour so it sees
-        // the change in hover first.
-        Behavior on color {
-            enabled: cardMouse.containsMouse
-            ColorAnimation { duration: UI.Style.hoverDuration }
-        }
-        color: cardMouse.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceRaised
-        border.width: 1
-        border.color: UI.Style.borderSubtle
-        Accessible.role: Accessible.Button
-        Accessible.name: cardTitle.text + ". " + cardText.text
-
-        RowLayout {
-            id: cardRow
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.leftMargin: 12
-            anchors.rightMargin: 12
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 10
-
-            MusicIcon {
-                name: "folder-open"
-                size: 18
-                color: UI.Style.inkMuted
-            }
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 2
-
-                UI.Label {
-                    id: cardTitle
-                    Layout.fillWidth: true
-                    text: qsTr("Music folder")
-                    size: 12
-                    font.weight: UI.Style.weightSemiBold
-                }
-                UI.Label {
-                    id: cardText
-                    Layout.fillWidth: true
-                    text: qsTr("Your files, nothing streamed")
-                    size: 11
-                    color: UI.Style.inkMuted
-                    wrapMode: Text.Wrap
-                }
-            }
-        }
-
-        MouseArea {
-            id: cardMouse
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: Library.openMusicFolder()
-        }
-
-        UI.Tooltip {
-            text: qsTr("Open the Music folder in Files")
-            visible: cardMouse.containsMouse
         }
     }
 }

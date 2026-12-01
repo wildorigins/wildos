@@ -31,6 +31,11 @@ always let through: Windows mode's own table (wildos_win) limits it, and a
 drop here would be final whatever that table allows. Nothing outgoing is
 limited.
 
+The phone link (wildos-link) is let in from Home networks and from a
+phone's own USB cable network, which is only ever that phone; never from a
+public one. Its sessions take only the paired phone's key, and its
+pairing port answers only while pairing is open in Settings.
+
 Files in /etc/wildos/firewall.d/*.rules add rule lines of their own to the
 input chain on every network (dev access lets one PC's SSH in that way).
 """
@@ -86,6 +91,19 @@ SERVICES = {
         "binary": "/usr/bin/krdpserver",
     },
 }
+
+PHONE_LINK = "/usr/libexec/wildos/wildos-link"
+PHONE_LINK_PORTS = (("tcp", 1716), ("tcp", 1717))
+
+
+def usb_link(dev):
+    """A network over a USB cable: a phone sharing its connection, or the
+    link Wild OS Mobile makes when plugged in."""
+    try:
+        return "/usb" in os.path.realpath("/sys/class/net/%s/device" % dev)
+    except OSError:
+        return False
+
 
 # mDNS, as Wild OS has always let in: how printers, Chromecasts and AirPlay
 # speakers are found and announce themselves. SSDP and WS-Discovery replies
@@ -352,6 +370,9 @@ def ruleset(cfg, level, nets, session, extras):
         trust = cfg["networks"].get(net["uuid"])
         if trust == "public":
             continue
+        if os.path.exists(PHONE_LINK) and (trust == "home" or usb_link(dev)):
+            for proto, port in PHONE_LINK_PORTS:
+                body += accept_lines(dev, net, proto, port, "network")
         if cfg["discovery"] and level != "maximum":
             body.append('iifname "%s" udp dport { %s } accept' % (dev, ", ".join(str(p) for p in DISCOVERY)))
         if trust != "home":

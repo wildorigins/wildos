@@ -274,6 +274,16 @@ void setStickyKeys(bool on)
     pokeKaccess();
 }
 
+bool stickyShortcut()
+{
+    return readAccess("Keyboard", "WildOSStickyShortcut", true);
+}
+
+void setStickyShortcut(bool on)
+{
+    writeAccess("Keyboard", "WildOSStickyShortcut", on);
+}
+
 bool slowKeys()
 {
     return readAccess("Keyboard", "SlowKeys", false);

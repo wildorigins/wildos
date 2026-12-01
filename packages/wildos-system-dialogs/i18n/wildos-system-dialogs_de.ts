@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 öffnet sich mit %2 genau so, wie Sie sie verlassen haben.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Barrierefreiheit</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Die Einrastfunktion ist ausgeschaltet</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Drücken Sie fünfmal die Umschalttaste, um sie wieder einzuschalten.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Sicherheitsoptionen</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Einrastfunktion einschalten?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Mit der Einrastfunktion drücken Sie die Tasten einer Tastenkombination, etwa Umschalt, Strg, Alt und Super, nacheinander. Fünfmal die Umschalttaste schaltet sie ein oder aus.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Barrierefreiheitseinstellungen für die Tastatur</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Nein</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Einschalten</translation>
         </message>
     </context>
     <context>

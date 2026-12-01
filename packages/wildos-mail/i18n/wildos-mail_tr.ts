@@ -1552,18 +1552,6 @@
             <translation>Hesap ekle</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 izleyici engellendi</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 izleyici engellendi</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Bu hafta, tüm postalarda</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Yukarı taşı</translation>
         </message>
@@ -2390,10 +2378,6 @@
             <translation>Postanızı Wild OS'a getirin</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Postanız sağlayıcınızda ve bu bilgisayarda kalır. Sizi izleyen resimler engellenir ve bir iletinin içinde hiçbir şey çalışmaz.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Hesap ekle</translation>
         </message>
@@ -2603,10 +2587,6 @@ Hesabı yukarı ya da aşağı taşı: Alt+Yukarı, Alt+Aşağı</translation>
         <message>
             <source>Show all</source>
             <translation>Tümünü göster</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Bu bilgisayarda arandı. Hiçbir şey hiçbir yere gönderilmez.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3083,18 +3063,6 @@ Konu: %4</translation>
             <translation>Yeni grup</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Hesaplarınızla eşitlendi</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Bu bilgisayarda tutulur</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Bu bilgisayarda saklanır, bizde asla</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Z'den A'ya sırala</translation>
         </message>
@@ -3395,6 +3363,14 @@ Konu: %4</translation>
         <message>
             <source>Copy the message's text</source>
             <translation>İletinin metnini kopyala</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4679,10 +4655,6 @@ Konu: %4</translation>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud ve diğer IMAP hesapları</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Engellenen izleyiciler</translation>
         </message>
     </context>
     <context>

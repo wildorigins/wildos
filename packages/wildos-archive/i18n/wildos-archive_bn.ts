@@ -829,8 +829,8 @@
             <translation>একটি আর্কাইভ খুলুন বা নতুন তৈরি করুন</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>ZIP, 7z, RAR, TAR ও GZ আর্কাইভ এখানে খোলে। কিছুই এই পিসি থেকে বাইরে যায় না।</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>ZIP, 7z, RAR, TAR ও GZ আর্কাইভ এখানে খোলে।</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR ও GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>কিছুই এই পিসি থেকে বাইরে যায় না</translation>
+            <source>Read only until you extract</source>
+            <translation>এক্সট্র্যাক্ট না করা পর্যন্ত শুধু পড়া যায়</translation>
         </message>
     </context>
 </TS>

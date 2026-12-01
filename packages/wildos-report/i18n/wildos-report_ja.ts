@@ -749,14 +749,6 @@
             <source>Your choice how</source>
             <translation>送信方法はご自身で選択</translation>
         </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>自動では何も送信されません</translation>
-        </message>
-        <message>
-            <source>There's no Wild OS server. You decide where it goes.</source>
-            <translation>Wild OS のサーバーはありません。送信先はご自身で決めます。</translation>
-        </message>
     </context>
     <context>
         <name>main</name>
@@ -767,10 +759,6 @@
         <message>
             <source>Tell us what went wrong</source>
             <translation>問題の内容を教えてください</translation>
-        </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>自動では何も送信されません</translation>
         </message>
     </context>
 </TS>

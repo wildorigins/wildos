@@ -22,7 +22,9 @@
 #include <scene/windowitem.h>
 
 #include <QDBusConnection>
+#include <QEasingCurve>
 #include <QFile>
+#include <QPointF>
 #include <QTimer>
 #include <QVector3D>
 
@@ -43,7 +45,10 @@ static const QString s_interface = QStringLiteral("org.kde.KWin.BlendChanges");
 
 ColourFadeEffect::ColourFadeEffect()
 {
-    m_timeline.setEasingCurve(QEasingCurve::InOutCubic);
+    // Wild OS's one ease out, cubic-bezier(.22, 1, .3, 1).
+    QEasingCurve curve(QEasingCurve::BezierSpline);
+    curve.addCubicBezierSegment(QPointF(0.22, 1.0), QPointF(0.3, 1.0), QPointF(1.0, 1.0));
+    m_timeline.setEasingCurve(curve);
 
     // KWin's own Blend Changes holds the path while it is loaded; Wild OS
     // turns it off in /etc/xdg/kwinrc. If someone turns it back on, theirs

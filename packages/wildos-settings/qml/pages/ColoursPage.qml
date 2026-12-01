@@ -55,4 +55,44 @@ PageScroll {
             }
         }
     }
+
+    ColumnLayout {
+        Layout.fillWidth: true
+        spacing: 10
+
+        SectionTitle {
+            text: qsTr("Folder colour")
+        }
+
+        UI.Label {
+            Layout.fillWidth: true
+            text: qsTr("For folders in Files and on the desktop.")
+            color: UI.Style.inkMuted
+            wrapMode: Text.Wrap
+            elide: Text.ElideNone
+        }
+
+        UI.Card {
+            Layout.fillWidth: true
+            padding: 18
+            clipContent: false
+
+            RowLayout {
+                spacing: 20
+
+                FolderColourPicker {
+                    id: folders
+                    Layout.leftMargin: 5
+                    Layout.topMargin: 5
+                    Layout.bottomMargin: 5
+                }
+
+                UI.Label {
+                    Layout.fillWidth: true
+                    text: folders.nameOf(System.folderColour)
+                    color: UI.Style.inkMuted
+                }
+            }
+        }
+    }
 }

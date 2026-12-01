@@ -542,12 +542,12 @@
             <translation>Notiek sagatavošana</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Piezīmes, saraksti un idejas</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Piezīmes, kas glabājas kā faili šajā datorā</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nekas neiziet no šī datora</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N ātrajai piezīmei</translation>
         </message>
     </context>
 </TS>

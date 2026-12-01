@@ -149,10 +149,9 @@ T.AbstractButton {
 
             UI.Label {
                 visible: card.eyebrow.length > 0
-                text: card.eyebrow.toUpperCase()
+                text: card.eyebrow
                 size: 11.5
                 font.weight: UI.Style.weightBold
-                font.letterSpacing: 0.92
                 color: Metrics.onPhotoAlpha(0.75)
             }
 

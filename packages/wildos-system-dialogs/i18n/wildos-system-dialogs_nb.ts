@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 åpnes med %2 akkurat slik du forlot dem.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Tilgjengelighet</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Fastlåste taster er slått av</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Trykk på Skift fem ganger for å slå dem på igjen.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Sikkerhetsalternativer</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Vil du slå på fastlåste taster?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Med fastlåste taster kan du trykke tastene i en snarvei, for eksempel Skift, Ctrl, Alt og Super, én om gangen. Trykk på Skift fem ganger for å slå dem på eller av.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Innstillinger for tilgjengelighet for tastaturet</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Nei</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Slå på</translation>
         </message>
     </context>
     <context>

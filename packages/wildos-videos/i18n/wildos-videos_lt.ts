@@ -20,8 +20,8 @@
             <translation>Slėpti sąrašą</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Tęsia ten, kur baigėte, tik šiame kompiuteryje</translation>
+            <source>Picks up where you left off</source>
+            <translation>Tęsia ten, kur baigėte</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Ruošiama</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Jūsų vaizdo įrašai šiame kompiuteryje</translation>
+            <source>Plays almost any video file</source>
+            <translation>Paleidžia beveik bet kurį vaizdo įrašo failą</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Nieko netransliuojama</translation>
+            <source>Picks up where you left off</source>
+            <translation>Tęsia ten, kur baigėte</translation>
         </message>
     </context>
 </TS>

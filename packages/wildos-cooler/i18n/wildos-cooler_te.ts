@@ -1364,9 +1364,5 @@
             <source>Screen, pump and fans</source>
             <translation>స్క్రీన్, పంప్ మరియు ఫ్యాన్‌లు</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>ఏదీ ఈ PC నుండి బయటకు వెళ్లదు</translation>
-        </message>
     </context>
 </TS>

@@ -20,8 +20,8 @@
             <translation>ซ่อนรายการ</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>เล่นต่อจากที่ค้างไว้ บนพีซีเครื่องนี้เท่านั้น</translation>
+            <source>Picks up where you left off</source>
+            <translation>เล่นต่อจากที่ค้างไว้</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>กำลังเตรียมพร้อม</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>วิดีโอของคุณบนพีซีเครื่องนี้</translation>
+            <source>Plays almost any video file</source>
+            <translation>เล่นไฟล์วิดีโอได้แทบทุกชนิด</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>ไม่มีการสตรีม</translation>
+            <source>Picks up where you left off</source>
+            <translation>เล่นต่อจากที่ค้างไว้</translation>
         </message>
     </context>
 </TS>

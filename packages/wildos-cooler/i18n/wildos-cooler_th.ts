@@ -1362,9 +1362,5 @@
             <source>Screen, pump and fans</source>
             <translation>หน้าจอ ปั๊ม และพัดลม</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>ไม่มีสิ่งใดออกจากพีซีเครื่องนี้</translation>
-        </message>
     </context>
 </TS>

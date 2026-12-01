@@ -1177,14 +1177,6 @@ Giữ nguyên mọi thứ bạn làm.</translation>
             <translation>Tìm ứng dụng, hoặc ứng dụng Windows bạn đã dùng trước đây</translation>
         </message>
         <message>
-            <source>No account needed</source>
-            <translation>Không cần tài khoản</translation>
-        </message>
-        <message>
-            <source>The Store never asks who you are. Flathub sees your IP address when you download, like any website.</source>
-            <translation>Store không bao giờ hỏi bạn là ai. Flathub thấy địa chỉ IP của bạn khi bạn tải xuống, như mọi trang web.</translation>
-        </message>
-        <message>
             <source>Uninstall %1?</source>
             <translation>Gỡ cài đặt %1?</translation>
         </message>
@@ -1754,8 +1746,8 @@ Giữ nguyên mọi thứ bạn làm.</translation>
     <context>
         <name>WildOSPage</name>
         <message>
-            <source>The apps we make. They come with Wild OS, cost nothing and need no account.</source>
-            <translation>Các ứng dụng do chúng tôi làm. Chúng đi kèm Wild OS, miễn phí và không cần tài khoản.</translation>
+            <source>The apps we make. They come with Wild OS.</source>
+            <translation>Các ứng dụng do chúng tôi làm. Chúng đi kèm Wild OS.</translation>
         </message>
         <message>
             <source>Reinstall all</source>

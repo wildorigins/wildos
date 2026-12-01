@@ -911,8 +911,8 @@
             <translation>Recent</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Schermen zijn van het einde van je laatste sessie en worden alleen op deze pc bewaard</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Schermen zijn van het einde van je laatste sessie</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Opnieuw verbinden</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab om te accepteren, blijf typen om te negeren. De geschiedenis blijft op deze pc</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab om te accepteren, blijf typen om te negeren</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Bekende hosts</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Geen cloudsynchronisatie</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Hosts en sleutels staan alleen op deze pc. Wachtwoorden komen in je sleutelhanger, en alleen als je dat aanvinkt.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Instellingen</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Nieuw fragment</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Opdrachten die je vaak uitvoert, klaar in het zijpaneel van de terminal en aangeboden terwijl je typt. Ze blijven op deze pc.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Opdrachten die je vaak uitvoert, klaar in het zijpaneel van de terminal en aangeboden terwijl je typt.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminal en extern bureaublad in één</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Geen cloudsynchronisatie</translation>
         </message>
     </context>
     <context>

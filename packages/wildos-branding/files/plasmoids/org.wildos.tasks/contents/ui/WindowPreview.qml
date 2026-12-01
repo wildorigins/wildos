@@ -18,6 +18,10 @@
     would lose it. A button with the keyboard on it opens its preview with
     the up arrow and drives it from there (keyPressed), and currentIndex
     marks the window the keys are on.
+
+    With the taskbar a rail on the left or right, the preview opens beside
+    it, level with the button, and the pictures run down in a column; the
+    arrow pointing away from the screen edge opens it.
 */
 
 pragma ComponentBehavior: Bound
@@ -87,9 +91,18 @@ PlasmaCore.Dialog {
         const screen = tasksModel.screenGeometry;
         return (screen.width > 0 ? screen.width : 1920) - 32 - 2 * (glassBorder + pad);
     }
+    // Beside a rail the pictures run down the screen, so its height is the
+    // room they share.
+    readonly property int roomDown: {
+        const screen = tasksModel.screenGeometry;
+        return (screen.height > 0 ? screen.height : 1080) - 32 - 2 * (glassBorder + pad);
+    }
+    readonly property int tileChrome: tilePad + headerHeight + 4 + tilePad
     // Past the number of pictures that fit across the screen at their
     // smallest, the windows are listed by title.
-    readonly property bool listMode: sizedCount > Math.max(1, Math.floor((room + tileGap) / (minimumPicture + 2 * tilePad + tileGap)))
+    readonly property bool listMode: Style.vertical
+        ? sizedCount > Math.max(1, Math.floor((roomDown + tileGap) / (Math.round(minimumPicture * 9 / 16) + tileChrome + tileGap)))
+        : sizedCount > Math.max(1, Math.floor((room + tileGap) / (minimumPicture + 2 * tilePad + tileGap)))
     readonly property int listWidth: 320
     readonly property int rowHeight: 36
     readonly property int rowGap: 2
@@ -105,6 +118,10 @@ PlasmaCore.Dialog {
     // across the screen.
     readonly property int pictureWidth: {
         const n = sizedCount;
+        if (Style.vertical) {
+            const tall = Math.floor((roomDown + tileGap) / n - tileGap);
+            return Math.max(minimumPicture, Math.min(200, Math.floor((tall - tileChrome) * 16 / 9)));
+        }
         const tile = Math.floor((room + tileGap) / n - tileGap);
         return Math.max(minimumPicture, Math.min(200, tile - 2 * tilePad));
     }
@@ -113,9 +130,10 @@ PlasmaCore.Dialog {
     readonly property int tileHeight: tilePad + headerHeight + 4 + pictureHeight + tilePad
 
     readonly property real glassWidth: 2 * (glassBorder + pad)
-        + (listMode ? listWidth : sizedCount * tileWidth + (sizedCount - 1) * tileGap)
+        + (listMode ? listWidth : Style.vertical ? tileWidth : sizedCount * tileWidth + (sizedCount - 1) * tileGap)
     readonly property real glassHeight: 2 * (glassBorder + pad)
-        + (listMode ? listRows * rowHeight + (listRows - 1) * rowGap : tileHeight)
+        + (listMode ? listRows * rowHeight + (listRows - 1) * rowGap
+            : Style.vertical ? sizedCount * tileHeight + (sizedCount - 1) * tileGap : tileHeight)
 
     // A notification-type window is placed exactly where it is told, never
     // takes keyboard focus, and KWin's highlight effect leaves it unfaded.
@@ -154,11 +172,25 @@ PlasmaCore.Dialog {
 
     // Centred over the button, its foot 12 px above the taskbar's window and
     // kept 8 px inside the screen; with the taskbar at the top, 12 px below.
+    // Beside a rail on the left or right: 12 px from the bar's window,
+    // level with the button and kept 8 px inside the screen.
     function place(): void {
         if (!task) {
             return;
         }
         const rect = backend.globalRect(task);
+        if (Style.vertical) {
+            const barLeft = rect.x - task.mapToItem(null, 0, 0).x;
+            const barWidth = task.Window.window ? task.Window.window.width : 0;
+            const screen = tasksModel.screenGeometry;
+            let top = Math.round(rect.y + rect.height / 2 - height / 2);
+            if (screen.height > 0) {
+                top = Math.max(screen.y + 8, Math.min(top, screen.y + screen.height - 8 - height));
+            }
+            x = Style.leftEdge ? Math.round(barLeft + barWidth + gap) : Math.round(barLeft - gap - width);
+            y = top;
+            return;
+        }
         const barTop = rect.y - task.mapToItem(null, 0, 0).y;
         const barHeight = task.Window.window ? task.Window.window.height : 0;
         const screen = tasksModel.screenGeometry;
@@ -228,16 +260,21 @@ PlasmaCore.Dialog {
 
     // Keys from the taskbar button the preview belongs to, while the
     // keyboard drives it. Pictures run left to right; the list runs down
-    // to the taskbar, so going down past its last row leaves it.
+    // to the taskbar, so going down past its last row leaves it. Beside a
+    // rail both run down, and the arrow back towards the screen edge
+    // leaves.
     function keyPressed(key: int): bool {
-        const back = listMode ? Qt.Key_Up : Qt.Key_Left;
-        const on = listMode ? Qt.Key_Down : Qt.Key_Right;
+        const vertical = Style.vertical;
+        const towardBar = Style.leftEdge ? Qt.Key_Left : Qt.Key_Right;
+        const awayFromBar = Style.leftEdge ? Qt.Key_Right : Qt.Key_Left;
+        const back = listMode || vertical ? Qt.Key_Up : Qt.Key_Left;
+        const on = listMode || vertical ? Qt.Key_Down : Qt.Key_Right;
         if (key === back) {
             currentIndex = Math.max(0, currentIndex - 1);
         } else if (key === on) {
             if (currentIndex < windowCount - 1) {
                 currentIndex++;
-            } else if (listMode) {
+            } else if (listMode && !vertical) {
                 tasksRoot.hidePreview();
             }
         } else if (key === Qt.Key_Home) {
@@ -250,13 +287,14 @@ PlasmaCore.Dialog {
             closeWindow(currentIndex);
         } else if (key === Qt.Key_Menu) {
             showWindowMenu(currentIndex, true);
-        } else if (key === Qt.Key_Escape || key === Qt.Key_Down) {
+        } else if (key === Qt.Key_Escape || key === (vertical ? towardBar : Qt.Key_Down)) {
             tasksRoot.hidePreview();
-        } else if (key === Qt.Key_Up) {
+        } else if (key === (vertical ? awayFromBar : Qt.Key_Up)) {
             return true;
         } else {
             // Moving on along the taskbar leaves the preview behind.
-            if ([Qt.Key_Left, Qt.Key_Right, Qt.Key_Tab, Qt.Key_Backtab].indexOf(key) >= 0) {
+            const along = vertical ? [Qt.Key_Tab, Qt.Key_Backtab] : [Qt.Key_Left, Qt.Key_Right, Qt.Key_Tab, Qt.Key_Backtab];
+            if (along.indexOf(key) >= 0) {
                 tasksRoot.hidePreview();
             }
             return false;
@@ -286,10 +324,13 @@ PlasmaCore.Dialog {
             id: hover
         }
 
-        Row {
+        // A row of pictures, or a column of them beside a rail.
+        Grid {
             visible: !preview.listMode
             x: preview.glassBorder + preview.pad - frame.margins.left
             y: preview.glassBorder + preview.pad - frame.margins.top
+            rows: Style.vertical ? -1 : 1
+            columns: Style.vertical ? 1 : -1
             spacing: preview.tileGap
 
             Repeater {

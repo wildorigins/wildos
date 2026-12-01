@@ -1177,14 +1177,6 @@ Behold alt du gjør.</translation>
             <translation>Søk etter apper, eller Windows-appen du brukte før</translation>
         </message>
         <message>
-            <source>No account needed</source>
-            <translation>Ingen konto nødvendig</translation>
-        </message>
-        <message>
-            <source>The Store never asks who you are. Flathub sees your IP address when you download, like any website.</source>
-            <translation>Store spør aldri hvem du er. Flathub ser IP-adressen din når du laster ned, som alle nettsteder.</translation>
-        </message>
-        <message>
             <source>Uninstall %1?</source>
             <translation>Avinstallere %1?</translation>
         </message>
@@ -1754,8 +1746,8 @@ Behold alt du gjør.</translation>
     <context>
         <name>WildOSPage</name>
         <message>
-            <source>The apps we make. They come with Wild OS, cost nothing and need no account.</source>
-            <translation>Appene vi lager. De følger med Wild OS, koster ingenting og trenger ingen konto.</translation>
+            <source>The apps we make. They come with Wild OS.</source>
+            <translation>Appene vi lager. De følger med Wild OS.</translation>
         </message>
         <message>
             <source>Reinstall all</source>

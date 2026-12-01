@@ -113,6 +113,18 @@
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/wildos/settings-graphics-driver</annotate>
   </action>
 
+  <action id="org.wildos.settings.anticheat">
+    <description>Sign the drivers built on this PC</description>
+    <message>Sign the drivers built on this PC so the firmware can trust them?</message>
+    <icon_name>security-high</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/wildos/settings-anticheat</annotate>
+  </action>
+
   <action id="org.wildos.settings.wifi-driver">
     <description>Install a Wi-Fi driver</description>
     <message>Download and install Broadcom's driver for your Wi-Fi?</message>

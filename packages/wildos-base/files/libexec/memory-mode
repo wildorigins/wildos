@@ -1,0 +1,15 @@
+#!/bin/sh
+# Debian's kernel backs app memory with 2 MB huge pages whenever it can
+# ("always"), which pads every app out to whole 2 MB pages: on a desktop
+# that is hundreds of MB more in use for a little speed. Wild OS gives
+# huge pages only to apps that ask for them ("madvise", as Fedora does),
+# and to everything in the Best performance power mode.
+set -eu
+THP=/sys/kernel/mm/transparent_hugepage/enabled
+STATE=/var/lib/power-profiles-daemon/state.ini
+[ -w "$THP" ] || exit 0
+mode=madvise
+if [ -r "$STATE" ] && grep -qx 'Profile=performance' "$STATE"; then
+    mode=always
+fi
+echo "$mode" > "$THP"

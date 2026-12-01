@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>검색</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>앱, 파일, 설정 찾기</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>폴더 또는 파일</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>표시줄에 끌어다 놓거나 여기에서 선택하세요</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>클립보드 기록</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>최근에 복사한 항목</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>캡처</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>스크린샷 및 화면 녹화</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>지금 재생 중</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>재생 중인 항목과 컨트롤</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>프로세서</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>사용량 및 온도</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>메모리</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>사용 중인 양</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>그래픽</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>네트워크 속도</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>현재 다운로드 및 업로드</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>디스크</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>활동 및 여유 공간</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>배터리</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>충전량 및 남은 시간</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>다른 시계</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>다른 표준 시간대의 도시</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>날씨</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>현재 위치의 오늘 날씨</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>쿨러</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>냉각수 온도, 펌프, 팬</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>가운데에 추가</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>오른쪽에 추가</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>왼쪽에 추가</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>홈</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>프로젝트</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>바탕 화면</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>문서</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>다운로드</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>사진</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>음악</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>비디오</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>상단 표시줄에 둘 폴더 선택</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>상단 표시줄에 둘 파일 선택</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>추가할 항목 찾기</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>해당 이름의 항목은 표시줄에 둘 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>폴더 선택</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>이 PC 또는 드라이브의 모든 폴더</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>파일 선택</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>평소 사용하는 앱에서 열립니다</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>뒤로</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>폴더 %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>창을 선택하거나 Esc 키를 눌러 나머지를 비워 두세요.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>여기에 항목 추가</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>왼쪽에 추가</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>가운데에 추가</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>오른쪽에 추가</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>배터리 사용 중</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>완전히 충전됨</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>연결됨, 충전 안 됨</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>충전 중</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>배터리</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>배터리 %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>완충까지 %1</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 남음</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>배터리 %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>전원 설정</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>상태</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>완충까지 남은 시간</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>남은 시간</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>약 %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>캡처</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>캡처 (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>클립보드 기록</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>클립보드 기록 (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>클립보드</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>암호화되고 잠김</translation>
+            <source>%1 time %2</source>
+            <translation>%1 시간 %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>뒤로</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>다른 시계</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>도시 찾기</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>해당 이름의 도시가 없습니다. 국가 이름이나 가까운 도시로 검색해 보세요.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>냉각수 %1도</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>냉각수 %1도, 그래픽 %2도</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>펌프</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>팬</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>그래픽</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>냉각수</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>최근 1분간 냉각수 온도</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Cooler 열기</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>그래픽 %1도</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>프로세서</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>최근 1분간 프로세서 사용량</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>온도</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>보고되지 않음</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>사용량이 가장 많은 항목</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>확인 중</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>속도</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>디스크</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 사용 가능</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>디스크, %1 사용 가능, 활동 %2</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>최근 1분간 디스크 활동</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>읽기</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>쓰기</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>여유 공간</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 / %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>사용량이 가장 많은 항목</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>확인 중</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>폴더 이름</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>전원 옵션</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1분</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1분</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1시간</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1시간</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1분</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1시간</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1시간 %2분</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>그래픽</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>그래픽, 이 PC에서 보고되지 않음</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>확인 중</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>보고되지 않음</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>최근 1분간 그래픽 사용량</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>온도</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>사용량이 가장 많은 항목</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>속도</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>이 PC에서 보고되지 않음</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>사용 중인 앱 없음</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>더 보기</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>폴더</translation>
         </message>
     </context>
     <context>
@@ -1029,10 +1619,6 @@
             <translation>사용자 이름</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>암호 또는 PIN</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>암호</translation>
         </message>
@@ -1104,13 +1690,17 @@
             <source>Power</source>
             <translation>전원</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>로그인 방법</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>암호 또는 PIN</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>암호</translation>
@@ -1146,6 +1736,14 @@
         <message>
             <source>Keyboard</source>
             <translation>키보드</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>로그인 방법</translation>
         </message>
     </context>
     <context>
@@ -1204,6 +1802,95 @@
         <message>
             <source>Next track</source>
             <translation>다음 트랙</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>제목 없음</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>지금 재생 중</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>지금 재생 중: %2의 %1</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>지금 재생 중: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>이전</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>일시 중지</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>재생</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>다음</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>메모리</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>최근 1분간 메모리 사용량</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>사용 중</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>사용 가능</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>사용량이 가장 많은 항목</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>확인 중</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>네트워크 속도, 다운로드 %1, 업로드 %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>네트워크 속도</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>최근 1분간 다운로드 속도</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>다운로드</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>업로드</translation>
         </message>
     </context>
     <context>
@@ -1490,6 +2177,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>%1 폴더</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 항목이 더 이상 없습니다</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1504,10 +2202,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>작업 관리자 열기</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>상단 표시줄에서 제거</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>상단 표시줄 편집</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>작업 관리자 열기</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>마우스 오른쪽 단추를 클릭하면 옵션이 표시됩니다</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60초 전</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>지금</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>앱, 파일, 설정 검색</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>검색</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>검색 (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1587,6 +2334,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>모두 탭에서 전체를 검색해 보세요.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>뒤로</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>시작으로 돌아가기</translation>
         </message>
     </context>
     <context>
@@ -1771,10 +2526,6 @@
         <message>
             <source>Shut down</source>
             <translation>시스템 종료</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>검색은 이 컴퓨터에서만 이루어집니다. 입력한 내용은 온라인으로 전송되지 않습니다.</translation>
         </message>
     </context>
     <context>
@@ -1975,6 +2726,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>이 PC에서 보고되지 않음</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>확인 중</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>열려 있는 앱 없음</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2166,6 +2936,88 @@
         <message>
             <source>VPN settings</source>
             <translation>VPN 설정</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>런던</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>구름 조금</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>%1 날씨</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>%1 날씨, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>%1 날씨, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>전체 예보</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>날씨</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>예보를 기다리는 중</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>지금</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>오늘</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>최고 %1, 최저 %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>습도</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>°C로 표시</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>°F로 표시</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>어느 지역의 날씨를 표시할까요?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>지역 찾기</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>검색 중</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>지역을 찾을 수 없습니다. 철자를 확인하거나 근처의 더 큰 도시로 검색해 보세요.</translation>
         </message>
     </context>
     <context>
@@ -3607,6 +4459,34 @@
             <source>Add to desktop</source>
             <translation>바탕 화면에 추가</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>상단 표시줄에서 제거</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>상단 표시줄 편집</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>상단 표시줄 설정</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>끌어서 항목을 이동하세요. 표시줄 밖으로 끌면 제거됩니다.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>취소</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>파일 위치 열기</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3641,6 +4521,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>지문 판독기에 손가락을 대세요</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>PIN이 올바르지 않습니다</translation>
         </message>
     </context>
 </TS>

@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>ضع علاماتك، ثم احفظ أو شارك</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>لقطات الشاشة وتسجيلات الشاشة</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>لا شيء يغادر هذا الكمبيوتر</translation>
+            <source>Saves to Pictures</source>
+            <translation>يحفظ في الصور</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>إلغاء الأمر</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>تبقى المسوحات الضوئية على هذا الكمبيوتر.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

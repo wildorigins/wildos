@@ -1553,18 +1553,6 @@
             <translation>Προσθήκη λογαριασμού</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 ανιχνευτής αποκλείστηκε</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 ανιχνευτές αποκλείστηκαν</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Αυτή την εβδομάδα, σε όλη την αλληλογραφία</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Μετακίνηση προς τα πάνω</translation>
         </message>
@@ -2393,10 +2381,6 @@
             <translation>Φέρτε την αλληλογραφία σας στο Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Η αλληλογραφία σας μένει στον πάροχό σας και σε αυτόν τον υπολογιστή. Οι εικόνες που σας παρακολουθούν αποκλείονται και τίποτα δεν εκτελείται μέσα σε ένα μήνυμα.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Προσθήκη λογαριασμού</translation>
         </message>
@@ -2606,10 +2590,6 @@ Move an account up or down: Alt+Up, Alt+Down</source>
         <message>
             <source>Show all</source>
             <translation>Εμφάνιση όλων</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Η αναζήτηση έγινε σε αυτόν τον υπολογιστή. Τίποτα δεν αποστέλλεται πουθενά.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3086,18 +3066,6 @@ Subject: %4</source>
             <translation>Νέα ομάδα</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Συγχρονισμένο με τους λογαριασμούς σας</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Φυλάσσεται σε αυτόν τον υπολογιστή</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Αποθηκεύεται σε αυτόν τον υπολογιστή, ποτέ σε εμάς</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Ταξινόμηση Ω έως Α</translation>
         </message>
@@ -3398,6 +3366,14 @@ Subject: %4</source>
         <message>
             <source>Copy the message's text</source>
             <translation>Αντιγραφή του κειμένου του μηνύματος</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4682,10 +4658,6 @@ Subject: %4</source>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud και άλλοι λογαριασμοί IMAP</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Αποκλείστηκαν ανιχνευτές</translation>
         </message>
     </context>
     <context>

@@ -24,7 +24,6 @@ QtObject {
     readonly property color divider: UI.Style.tone(0.08)
     readonly property color sidebar: UI.Style.tone(0.03)
     readonly property color card: UI.Style.tone(0.045)
-    readonly property color privacyCard: UI.Style.tone(0.04)
     readonly property color buttonFill: UI.Style.tone(0.10)
     readonly property color buttonHover: UI.Style.tone(0.14)
     readonly property color buttonPressed: UI.Style.tone(0.18)

@@ -39,6 +39,12 @@ class System : public QObject
     Q_PROPERTY(bool locationServices READ locationServices CONSTANT)
 
     Q_PROPERTY(QColor accent READ accent NOTIFY accentChanged)
+    // The folder colour from Settings > Colours: yellow (the Wild OS
+    // default), blue, green, grey, orange, pink, purple, red or teal.
+    Q_PROPERTY(QString folderColour READ folderColour NOTIFY folderColourChanged)
+    // A folder colour of your own ("custom-rrggbb" in folderColour), or
+    // invalid while one of the nine is in use.
+    Q_PROPERTY(QColor folderCustomColour READ folderCustomColour NOTIFY folderColourChanged)
     Q_PROPERTY(QString colourScheme READ colourScheme NOTIFY colourSchemeChanged)
     // On while wildos-auto-theme picks the theme by time of day.
     Q_PROPERTY(bool automaticTheme READ automaticTheme NOTIFY colourSchemeChanged)
@@ -50,6 +56,9 @@ class System : public QObject
     Q_PROPERTY(bool taskbarFloating READ taskbarFloating NOTIFY taskbarFloatingChanged)
     // The taskbar along the top of the screen instead of the bottom.
     Q_PROPERTY(bool taskbarTop READ taskbarTop NOTIFY taskbarTopChanged)
+    // The screen edge the taskbar sits on: "bottom", "top", "left" or
+    // "right" (wildosrc [Taskbar] Position). The taskbar moves itself to it.
+    Q_PROPERTY(QString taskbarPosition READ taskbarPosition WRITE setTaskbarPosition NOTIFY taskbarTopChanged)
     // The taskbar shows windows from every desktop, not only the one in
     // use. Read on demand, as it costs a call to plasmashell.
     Q_PROPERTY(bool taskbarAllDesktops READ taskbarAllDesktops NOTIFY taskbarAllDesktopsChanged)
@@ -64,6 +73,14 @@ class System : public QObject
     // away (wildosrc [Taskbar], which the panel in wildos-shell follows).
     Q_PROPERTY(bool taskbarShowDesktop READ taskbarShowDesktop WRITE setTaskbarShowDesktop NOTIFY taskbarShowDesktopChanged)
     Q_PROPERTY(bool taskbarPeek READ taskbarPeek WRITE setTaskbarPeek NOTIFY taskbarShowDesktopChanged)
+    // The taskbar's size (40, 52 or 64 px docked), whether dragging its top
+    // edge resizes it, and whether it drops a size while its apps don't fit
+    // (wildosrc [Taskbar] Size, EdgeResize, ShrinkWhenFull). The panel's
+    // right-click menu and edge drag change the size too, so it follows the
+    // file.
+    Q_PROPERTY(int taskbarSize READ taskbarSize WRITE setTaskbarSize NOTIFY taskbarSizeChanged)
+    Q_PROPERTY(bool taskbarEdgeResize READ taskbarEdgeResize WRITE setTaskbarEdgeResize NOTIFY taskbarSizeChanged)
+    Q_PROPERTY(bool taskbarShrinkWhenFull READ taskbarShrinkWhenFull WRITE setTaskbarShrinkWhenFull NOTIFY taskbarSizeChanged)
     Q_PROPERTY(QString wallpaperName READ wallpaperName NOTIFY wallpaperChanged)
     Q_PROPERTY(bool slideshow READ slideshow NOTIFY wallpaperChanged)
     Q_PROPERTY(QString slideshowFolder READ slideshowFolder NOTIFY wallpaperChanged)
@@ -88,6 +105,11 @@ class System : public QObject
     // (an action), the same with Key after them (a key to hold), Delay (ms)
     // and SkipFullScreen.
     Q_PROPERTY(QVariantMap hotCorners READ hotCorners NOTIFY hotCornersChanged)
+    // Personalisation > Top bar (board 4.19), from wildosrc [TopBar]:
+    // enabled, size, position, autoHide, displays, look, layout (the main
+    // display's, as JSON text) and positions ({connector: position} for
+    // each display with its own bar).
+    Q_PROPERTY(QVariantMap topBar READ topBar NOTIFY topBarChanged)
 
     Q_PROPERTY(QString timeZone READ timeZone CONSTANT)
     Q_PROPERTY(QString region READ region CONSTANT)
@@ -116,6 +138,8 @@ public:
     bool locationServices() const;
 
     QColor accent() const { return m_accent; }
+    QString folderColour() const { return m_folderColour; }
+    QColor folderCustomColour() const;
     QString colourScheme() const { return m_colourScheme; }
     bool automaticTheme() const { return m_automaticTheme; }
     QString wallpaper() const { return m_wallpaper; }
@@ -124,6 +148,8 @@ public:
     bool taskbarCentred() const { return m_taskbarCentred; }
     bool taskbarFloating() const { return m_taskbarFloating; }
     bool taskbarTop() const { return m_taskbarTop; }
+    QString taskbarPosition() const { return m_taskbarPosition; }
+    void setTaskbarPosition(const QString &position);
     bool taskbarAllDesktops() const { return m_taskbarAllDesktops; }
     bool desktopWidgets() const { return m_desktopWidgets; }
     bool taskbarWidgets() const { return m_taskbarWidgets; }
@@ -133,6 +159,12 @@ public:
     void setTaskbarShowDesktop(bool on);
     bool taskbarPeek() const;
     void setTaskbarPeek(bool on);
+    int taskbarSize() const;
+    void setTaskbarSize(int size);
+    bool taskbarEdgeResize() const;
+    void setTaskbarEdgeResize(bool on);
+    bool taskbarShrinkWhenFull() const;
+    void setTaskbarShrinkWhenFull(bool on);
     QString wallpaperName() const;
     bool slideshow() const { return m_slideshow; }
     QString slideshowFolder() const { return m_slideshowFolder; }
@@ -155,6 +187,22 @@ public:
     bool altTabAllDesktops() const;
     void setAltTabAllDesktops(bool on);
     QVariantMap hotCorners() const;
+    QVariantMap topBar() const { return m_topBar; }
+
+    // Reads where the top bars really are from Plasma and brings wildosrc
+    // in line with it (a bar can be gone after a Plasma reset).
+    Q_INVOKABLE void readTopBar();
+    // key is one of wildosrc [TopBar]'s: Enabled, Size, Position, AutoHide,
+    // Displays or Look. The panels follow at once.
+    Q_INVOKABLE void setTopBar(const QString &key, const QVariant &value);
+    // Displays=each: where the bar sits on one display, by connector name.
+    Q_INVOKABLE void setTopBarScreenPosition(const QString &screen, const QString &position);
+    // Settings' "Edit the top bar": turns the bar on if it is off, then asks
+    // the bar on the main display to open its edit mode.
+    Q_INVOKABLE void editTopBar();
+    // The folder the default layout pins: ~/Projects when it exists,
+    // otherwise Documents, as the bar itself picks it.
+    Q_INVOKABLE QString topBarProjectsFolder() const;
     Q_INVOKABLE void setHotCorner(const QString &key, const QVariant &value);
     Q_INVOKABLE void resetHotCorners();
 
@@ -179,6 +227,8 @@ public:
     // A scheme and an accent together (a theme), applied one after the
     // other so neither undoes the other.
     Q_INVOKABLE void setColours(const QString &name, const QColor &accent);
+    Q_INVOKABLE void setFolderColour(const QString &colour);
+    Q_INVOKABLE void setFolderCustomColour(const QColor &colour);
     Q_INVOKABLE void setAutomaticTheme();
     Q_INVOKABLE void setTaskbarHiding(int mode);
     Q_INVOKABLE void setTaskbarCentred(bool centred);
@@ -226,6 +276,7 @@ Q_SIGNALS:
     void securityChanged();
     void securityCheckingChanged();
     void accentChanged();
+    void folderColourChanged();
     void colourSchemeChanged();
     void wallpaperChanged();
     void lockWallpaperChanged();
@@ -239,6 +290,7 @@ Q_SIGNALS:
     void addedTaskbarWidgetsChanged();
     void taskbarWinModeStatusChanged();
     void taskbarShowDesktopChanged();
+    void taskbarSizeChanged();
     void transparencyChanged();
     void textScaleChanged();
     void updatePolicyChanged();
@@ -252,11 +304,13 @@ Q_SIGNALS:
     void kwinChanged();
     void hotCornersChanged();
     void binEmptied();
+    void topBarChanged();
 
 private:
     void readOsRelease();
     void readHardware();
     void readAccent();
+    void readFolderColour();
     void readColourScheme();
     void setThemeMode(const QString &mode);
     void readWallpaper();
@@ -280,6 +334,7 @@ private:
     bool m_securityChecking = false;
 
     QColor m_accent;
+    QString m_folderColour;
     QString m_colourScheme;
     bool m_automaticTheme = false;
     QString m_wallpaper;
@@ -288,6 +343,7 @@ private:
     bool m_taskbarCentred = true;
     bool m_taskbarFloating = false;
     bool m_taskbarTop = false;
+    QString m_taskbarPosition = QStringLiteral("bottom");
     bool m_taskbarAllDesktops = false;
     bool m_desktopWidgets = false;
     bool m_taskbarWidgets = false;
@@ -306,4 +362,9 @@ private:
     QStringList m_powerProfiles;
 
     KConfigWatcher::Ptr m_globals;
+
+    KConfigWatcher::Ptr m_wildos;
+    void readTopBarConfig();
+    void applyTopBar();
+    QVariantMap m_topBar;
 };

@@ -911,8 +911,8 @@
             <translation>সাম্প্রতিক</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>স্ক্রিনগুলি আপনার শেষ সেশনের শেষ থেকে নেওয়া, শুধু এই পিসিতে রাখা</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>স্ক্রিনগুলি আপনার শেষ সেশনের শেষ থেকে নেওয়া</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>পুনরায় সংযুক্ত করুন</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>গ্রহণ করতে Tab, উপেক্ষা করতে টাইপ করতে থাকুন। ইতিহাস এই পিসিতেই থাকে</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>গ্রহণ করতে Tab, উপেক্ষা করতে টাইপ করতে থাকুন</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>পরিচিত হোস্ট</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>ক্লাউড সিঙ্ক নেই</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>হোস্ট ও কী শুধু এই পিসিতে থাকে। পাসওয়ার্ড আপনার কীরিংয়ে যায়, এবং শুধু আপনি টিক দিলে।</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>সেটিংস</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>নতুন স্নিপেট</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>যে কমান্ড প্রায়ই চালান, টার্মিনালের পাশের প্যানেলে তৈরি রাখা হয় এবং টাইপ করার সময় প্রস্তাব করা হয়। এগুলি এই পিসিতেই থাকে।</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>যে কমান্ড প্রায়ই চালান, টার্মিনালের পাশের প্যানেলে তৈরি রাখা হয় এবং টাইপ করার সময় প্রস্তাব করা হয়।</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>টার্মিনাল ও রিমোট ডেস্কটপ একসাথে</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>ক্লাউড সিঙ্ক নেই</translation>
         </message>
     </context>
     <context>

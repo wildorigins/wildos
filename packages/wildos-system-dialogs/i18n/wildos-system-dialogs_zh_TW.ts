@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 會開啟 %2，就和您離開時一樣。</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>協助工具</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>相黏鍵已關閉</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>按 Shift 鍵 5 次即可再次開啟。</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>安全性選項</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>要開啟相黏鍵嗎？</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>相黏鍵可讓您一次按一個快速鍵中的按鍵，例如 Shift、Ctrl、Alt 和 Super。按 Shift 鍵 5 次可開啟或關閉相黏鍵。</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>鍵盤協助工具設定</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>否</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>開啟</translation>
         </message>
     </context>
     <context>

@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(GNUInstallDirs)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets DBus Network Qml Quick QuickControls2)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets DBus Network Qml Quick QuickControls2 PrintSupport)
 find_package(KF6KCMUtils REQUIRED)
 find_package(KF6Config REQUIRED)
 find_package(KF6Archive REQUIRED)
@@ -41,6 +41,7 @@ set_source_files_properties(qml/components/Navigator.qml PROPERTIES QT_QML_SINGL
 set_source_files_properties(qml/components/Format.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 set_source_files_properties(qml/components/Protection.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 set_source_files_properties(qml/components/HistoryWords.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+set_source_files_properties(qml/protect/ProtectSetup.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
 qt_add_qml_module(wildos-settings
     URI WildOS.Settings
@@ -56,7 +57,9 @@ qt_add_qml_module(wildos-settings
         src/windowsusb.cpp src/windowsusb.h
         src/processor.cpp src/processor.h
         src/compat32.cpp src/compat32.h
+        src/windowsgames.cpp src/windowsgames.h
         src/graphics.cpp src/graphics.h
+        src/anticheat.cpp src/anticheat.h
         src/wifidriver.cpp src/wifidriver.h
         src/typingmethods.h
         src/inputdevices.cpp src/inputdevices.h
@@ -75,6 +78,7 @@ qt_add_qml_module(wildos-settings
         src/poweroptions.cpp src/poweroptions.h
         src/appnotifications.cpp src/appnotifications.h
         src/desktops.cpp src/desktops.h
+        src/edgewidgets.cpp src/edgewidgets.h
         src/gestures.cpp src/gestures.h
         src/shortcuts.cpp src/shortcuts.h
         src/autoplay.cpp src/autoplay.h
@@ -82,6 +86,8 @@ qt_add_qml_module(wildos-settings
         src/thunderbolt.cpp src/thunderbolt.h
         src/spelling.cpp src/spelling.h
         src/fonts.cpp src/fonts.h
+        src/protectpc.cpp src/protectpc.h
+        src/protectprint.cpp src/protectprint.h
         src/display.cpp src/display.h
         src/filesearch.cpp src/filesearch.h
         src/activityhistory.cpp src/activityhistory.h
@@ -92,6 +98,7 @@ qt_add_qml_module(wildos-settings
         src/osklangs.cpp src/osklangs.h
         src/recovery.cpp src/recovery.h
         src/startupdisk.cpp src/startupdisk.h
+        src/phonelink.cpp src/phonelink.h
         src/freespace.cpp src/freespace.h
         src/firewall.cpp src/firewall.h
         src/advanced.cpp src/advanced.h
@@ -111,7 +118,7 @@ qt_add_resources(wildos-settings "fluent"
 )
 
 target_link_libraries(wildos-settings PRIVATE
-    Qt6::Widgets Qt6::DBus Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2
+    Qt6::Widgets Qt6::DBus Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::PrintSupport
     KF6::KCMUtils KF6::KCMUtilsQuick KF6::ConfigCore KF6::CoreAddons KF6::Service KF6::I18n KF6::ColorScheme KF6::SonnetCore
     KF6::WindowSystem
     KF6::GlobalAccel KF6::GuiAddons
@@ -131,7 +138,7 @@ install(TARGETS wildos-settings RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES data/org.wildos.settings.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 # The helpers are looked up by these exact paths (polkit pins the update
 # helper to it), so they do not follow the distribution's libexec layout.
-install(PROGRAMS data/settings-update-policy data/settings-users data/settings-locale data/settings-protection data/settings-firewall data/settings-firewall-off data/settings-history data/settings-devices data/settings-network data/settings-cpu-threads data/settings-32bit data/settings-game-overlay data/settings-graphics-driver data/settings-wifi-driver data/settings-input-method data/graphics-driver-trial data/nvidia-kernel-check data/settings-brave-spelling data/settings-fingerprint data/settings-free-space data/settings-advanced data/advanced-protection-apply data/settings-time-source DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
+install(PROGRAMS data/settings-update-policy data/settings-users data/settings-locale data/settings-protection data/settings-firewall data/settings-firewall-off data/settings-history data/settings-devices data/settings-network data/settings-cpu-threads data/settings-32bit data/settings-game-overlay data/settings-graphics-driver data/settings-anticheat data/anticheat-check data/settings-wifi-driver data/settings-input-method data/graphics-driver-trial data/nvidia-kernel-check data/settings-brave-spelling data/settings-fingerprint data/settings-free-space data/settings-advanced data/advanced-protection-apply data/settings-time-source DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
 install(FILES data/org.wildos.settings.policy DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/actions)
 # Not in polkit's own folder: settings-32bit links it in while Steam and
 # 32-bit apps are on.
@@ -142,7 +149,7 @@ install(FILES data/50-wildos-gamemode.rules DESTINATION ${CMAKE_INSTALL_DATADIR}
 install(PROGRAMS data/advanced-protection.d/usb_locked data/advanced-protection.d/radios_idle_off data/advanced-protection.d/dns
     data/advanced-protection.d/dns_provider data/advanced-protection.d/dns_strict data/advanced-protection.d/vpn_only
     DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/wildos/advanced-protection.d)
-install(PROGRAMS data/wildos-usb-lock data/wildos-radios-idle data/wildos-advanced-session DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
+install(PROGRAMS data/wildos-radios-idle DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
 install(FILES data/wildos-usb-lock.service data/wildos-radios-idle.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
 install(FILES data/wildos-advanced-session.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
 # Opened from About > Credits. Not under /usr/share/doc, which the ISO
@@ -219,7 +226,7 @@ install(FILES data/fprintd-wildos-history.conf DESTINATION ${CMAKE_INSTALL_PREFI
 # (printer-driver): before and after CUPS's own set-up of a plugged-in
 # printer, and from Printers and scanners for one added by hand.
 install(PROGRAMS data/printer-driver DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
-install(FILES data/printer-drivers.tsv DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos)
+install(FILES data/printer-drivers.tsv data/printer-catalogue.tsv DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos)
 install(FILES data/configure-printer-wildos.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system/configure-printer@.service.d
     RENAME wildos-printer-driver.conf)
 install(FILES data/71-wildos-printers.rules DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/udev/rules.d)
@@ -227,6 +234,9 @@ install(FILES data/71-wildos-printers.rules DESTINATION ${CMAKE_INSTALL_PREFIX}/
 # (driver-check), a minute after start-up and when a device is plugged in.
 install(PROGRAMS data/driver-check DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
 install(FILES data/firmware-packages.tsv data/nvidia-supported.ids DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos)
+# NVIDIA's key for its own Debian 13 repository (fingerprint 0218 2E60 104F
+# CDC2 6EAE 1B85 97A5 D4CB 8793 F200), for settings-graphics-driver nvidia-own.
+install(FILES data/nvidia-debian13.gpg DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/nvidia)
 install(FILES data/wildos-driver-check.service data/wildos-driver-check.timer DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
 install(FILES data/72-wildos-driver-check.rules DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/udev/rules.d)
 

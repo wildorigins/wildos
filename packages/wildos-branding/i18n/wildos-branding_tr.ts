@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Ara</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Uygulamaları, dosyaları ve ayarları bulun</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Bir klasör veya dosya</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Çubuğa bırakın veya buradan seçin</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Pano geçmişi</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>En son kopyaladıklarınız</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Yakala</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Ekran görüntüleri ve ekran kaydı</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Şimdi çalıyor</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Çalan içerik, denetimlerle</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>İşlemci</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Kullanım ve sıcaklık</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Bellek</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Ne kadarı kullanımda</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafikler</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Ağ hızı</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Şu anki indirme ve yükleme</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Disk</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Etkinlik ve boş alan</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Pil</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Şarj ve kalan süre</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Başka bir saat</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Farklı bir saat dilimindeki şehir</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Hava durumu</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>Bulunduğunuz yerde bugün</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Soğutucu</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Sıvı sıcaklığı, pompa ve fanlar</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Ortaya ekle</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Sağa ekle</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Sola ekle</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Kişisel klasör</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Projeler</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Masaüstü</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Belgeler</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>İndirilenler</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Resimler</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Müzik</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Videolar</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Üst çubuk için bir klasör seçin</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Üst çubuk için bir dosya seçin</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Eklenecek bir şey bulun</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Bu adla çubuğa eklenebilecek bir şey yok.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Klasör seçin</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Bu bilgisayardaki veya bir sürücüdeki herhangi bir klasör</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Dosya seçin</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>Her zamanki uygulamasında açılır</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Geri</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Klasör %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Bir pencere seçin ya da geri kalanı boş bırakmak için Esc'ye basın.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Buraya bir şey ekleyin</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Sola ekle</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Ortaya ekle</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Sağa ekle</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>Pille çalışıyor</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Tamamen şarj oldu</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Takılı, şarj olmuyor</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Şarj oluyor</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Pil</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Pil %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>Dolmasına %1</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 kaldı</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Pil %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Güç ayarları</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Durum</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Dolmaya kalan süre</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Kalan süre</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Yaklaşık %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Yakala</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Yakala (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Pano geçmişi</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Pano geçmişi (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Pano</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Şifreli ve kilitli</translation>
+            <source>%1 time %2</source>
+            <translation>%1 saati %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Geri</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Başka bir saat</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Şehir bul</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Bu adda bir şehir yok. Ülkeyi veya yakındaki bir şehri deneyin.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Sıvı %1 derece</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Sıvı %1 derece, grafikler %2 derece</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Pompa</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Fanlar</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafikler</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Sıvı</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Son bir dakikadaki sıvı sıcaklığı</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Cooler'ı aç</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Grafikler %1 derece</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>İşlemci</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Son bir dakikadaki işlemci kullanımı</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Sıcaklık</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Bildirilmiyor</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>En çok kullanan</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Denetleniyor</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Hız</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Disk</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 boş</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Disk, %1 boş, %2 etkinlik</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Son bir dakikadaki disk etkinliği</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Okuma</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Yazma</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Boş alan</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 / %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>En çok kullanan</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Denetleniyor</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Klasör adı</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Güç seçenekleri</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 dakika</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 dakika</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 saat</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 saat</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 dk</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 sa</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 sa %2 dk</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafikler</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Grafikler, bu bilgisayarda bildirilmiyor</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Denetleniyor</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Bildirilmiyor</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Son bir dakikadaki grafik kullanımı</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Sıcaklık</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>En çok kullanan</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Hız</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Bu bilgisayarda bildirilmiyor</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Hiçbir uygulama kullanmıyor</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Diğer</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Klasör</translation>
         </message>
     </context>
     <context>
@@ -1029,10 +1619,6 @@
             <translation>Kullanıcı adı</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Parola veya PIN</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Parola</translation>
         </message>
@@ -1104,13 +1690,17 @@
             <source>Power</source>
             <translation>Güç</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Şununla oturum aç</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Parola veya PIN</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Parola</translation>
@@ -1146,6 +1736,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Klavye</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Şununla oturum aç</translation>
         </message>
     </context>
     <context>
@@ -1204,6 +1802,95 @@
         <message>
             <source>Next track</source>
             <translation>Sonraki parça</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Adsız</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Şimdi çalıyor</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Şimdi çalıyor: %2 - %1</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Şimdi çalıyor: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Önceki</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Duraklat</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Oynat</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Sonraki</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Bellek</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Son bir dakikada kullanımdaki bellek</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>Kullanımda</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Kullanılabilir</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>En çok kullanan</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Denetleniyor</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Ağ hızı, indirme %1, yükleme %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Ağ hızı</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Son bir dakikadaki indirme hızı</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>İndirme</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Yükleme</translation>
         </message>
     </context>
     <context>
@@ -1490,6 +2177,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>%1 klasörü</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 artık yok</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1504,10 +2202,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Görev Yöneticisi'ni aç</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Üst çubuktan kaldır</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Üst çubuğu düzenle</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Görev Yöneticisi'ni aç</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>Seçenekler için sağ tıklayın</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60 saniye önce</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Şimdi</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Uygulamalarda, dosyalarda ve ayarlarda ara</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Ara</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Ara (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1587,6 +2334,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Her şeyi aramak için Tümü'nü deneyin.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Geri</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Başlat'a dön</translation>
         </message>
     </context>
     <context>
@@ -1771,10 +2526,6 @@
         <message>
             <source>Shut down</source>
             <translation>Kapat</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>Arama bu bilgisayarda kalır. Yazdığınız hiçbir şey çevrimiçi gönderilmez.</translation>
         </message>
     </context>
     <context>
@@ -1975,6 +2726,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Bu bilgisayarda bildirilmiyor</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Denetleniyor</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Açık uygulama yok</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2166,6 +2936,88 @@
         <message>
             <source>VPN settings</source>
             <translation>VPN ayarları</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>Londra</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Parçalı bulutlu</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>%1 hava durumu</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>%1 hava durumu, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>%1 hava durumu, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Tam tahmin</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Hava durumu</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Tahmin bekleniyor</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Şimdi</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Bugün</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>En yüksek %1, en düşük %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Nem</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>°C olarak göster</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>°F olarak göster</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Hangi yerin hava durumu?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Yer bul</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Aranıyor</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Yer bulunamadı. Yazımı denetleyin veya yakındaki daha büyük bir kasabayı deneyin.</translation>
         </message>
     </context>
     <context>
@@ -3607,6 +4459,34 @@
             <source>Add to desktop</source>
             <translation>Masaüstüne ekle</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Üst çubuktan kaldır</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Üst çubuğu düzenle</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Üst çubuk ayarları</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Taşımak için sürükleyin. Kaldırmak için çubuğun dışına sürükleyin.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>At</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Kaydet</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Dosya konumunu aç</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3641,6 +4521,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Parmak izi okuyucuya dokunun</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>Bu PIN işe yaramadı</translation>
         </message>
     </context>
 </TS>

@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>குறியிடவும், பிறகு சேமிக்கவும் அல்லது பகிரவும்</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>திரைப்பிடிப்புகள் மற்றும் திரைப் பதிவுகள்</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>எதுவும் இந்தக் கணினியை விட்டு வெளியேறாது</translation>
+            <source>Saves to Pictures</source>
+            <translation>படங்கள் இல் சேமிக்கும்</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>ரத்துசெய்</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>ஸ்கேன்கள் இந்தக் கணினியிலேயே இருக்கும்.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

@@ -13,5 +13,5 @@ InputPanel {
     width: parent ? parent.width : 0
     y: active ? parent.height - height : parent.height
 
-    Behavior on y { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
+    Behavior on y { NumberAnimation { duration: 220; easing.type: Easing.BezierSpline; easing.bezierCurve: [0.22, 1, 0.3, 1, 1, 1] } }
 }

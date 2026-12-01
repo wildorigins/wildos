@@ -154,6 +154,9 @@ private:
         QString ppd;
         QString make;
         QString model;
+        // From printer-catalogue.tsv: not installed yet, downloaded when
+        // a printer is added with it.
+        bool download = false;
     };
 
     bool m_available = false;

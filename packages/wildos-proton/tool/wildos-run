@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+# Steam runs this, inside its runtime container, in place of Proton's own
+# script. It sets a game up the way it would run on Windows, then hands over
+# to the Proton in ge/ with the same arguments.
+#
+# Whatever a person sets in a game's launch options reaches us in the
+# environment first and is left alone: this only fills in what is unset.
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+import hashlib
+
+TOOL = os.path.dirname(os.path.abspath(sys.argv[0]))
+PROTON = os.path.join(TOOL, "ge", "proton")
+HOME = os.path.expanduser("~")
+CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.join(HOME, ".cache")), "wildos-proton")
+CONFIG = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.join(HOME, ".config")), "wildos")
+
+# DLLs that Windows loads from the game's own folder before its system copy,
+# which is how mod loaders get in: Ultimate ASI Loader (version, winmm,
+# dinput8), RED4ext (winmm), ReShade (dxgi, d3d9, d3d11, opengl32), SKSE-style
+# proxies (winhttp, dsound). Proton loads its own copies unless told, so these
+# are set native first, as Windows would. Left out on purpose: DLLs games ship
+# for themselves (dbghelp, d3d12 and the Agility SDK), where Proton's own copy
+# is what works.
+LOADER_DLLS = ("winmm", "version", "dxgi", "dinput8", "d3d9", "d3d11", "winhttp",
+               "dsound", "xinput1_3", "xinput1_4")
+
+# Microsoft's versioned link for 14.44.35211, the same file winetricks pins.
+# 14.40 is the first runtime whose std::mutex works with code built by Visual
+# Studio 17.10 and later; older ones crash such mods as they load.
+VCREDIST_URL = ("https://download.visualstudio.microsoft.com/download/pr/e9604e21-4b79-4096-a4b3-1b63d4b55b4d/"
+                "CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B/VC_redist.x64.exe")
+VCREDIST_SHA256 = "cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b"
+VCREDIST_MIN = (14, 40)
+
+# Folders of a Windows profile that belong to Windows itself, never a game's.
+PROFILE_SKIP = {"microsoft", "temp", "packages", "connecteddevicesplatform", "d3dscache", "crashdumps",
+                "virtualstore", "comms", "peerdistrepub", "nvidia", "nvidia corporation", "steam",
+                "programs", "desktop.ini", "my music", "my pictures", "my videos"}
+
+log_lines = []
+
+
+def log(message):
+    log_lines.append(message)
+
+
+def settings():
+    try:
+        with open(os.path.join(CONFIG, "proton.json")) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def file_version(path):
+    """The FileVersion of a PE file, read from its VS_FIXEDFILEINFO."""
+    try:
+        with open(path, "rb") as f:
+            data = f.read()
+    except OSError:
+        return None
+    at = data.find(b"\xbd\x04\xef\xfe")
+    if at < 0 or at + 16 > len(data):
+        return None
+    ms = int.from_bytes(data[at + 8:at + 12], "little")
+    ls = int.from_bytes(data[at + 12:at + 16], "little")
+    return (ms >> 16, ms & 0xFFFF, ls >> 16, ls & 0xFFFF)
+
+
+def game_exe(args):
+    for arg in args:
+        if arg.lower().endswith(".exe") and os.path.isfile(arg):
+            return arg
+    return None
+
+
+def program_folders(root, depth=3):
+    """Folders in the game that hold a program. What Steam starts is often a
+    launcher (REDprelauncher.exe, say) that starts the game from a folder
+    further down, and the loaders sit next to the game itself."""
+    folders = []
+    stack = [(root, 0)]
+    while stack:
+        folder, level = stack.pop()
+        try:
+            entries = list(os.scandir(folder))
+        except OSError:
+            continue
+        if any(e.name.lower().endswith(".exe") and e.is_file() for e in entries):
+            folders.append(folder)
+        if level < depth:
+            stack.extend((e.path, level + 1) for e in entries if e.is_dir(follow_symlinks=False))
+    return folders
+
+
+def dll_overrides(env, exe, install_path):
+    present = set()
+    roots = [install_path] if install_path and os.path.isdir(install_path) else []
+    folders = program_folders(roots[0]) if roots else []
+    if exe and os.path.dirname(exe) not in folders:
+        folders.append(os.path.dirname(exe))
+    for folder in folders:
+        try:
+            present |= {name.lower() for name in os.listdir(folder)}
+        except OSError:
+            pass
+    already = env.get("WINEDLLOVERRIDES", "")
+    named = {part.split("=")[0].strip().lower() for part in already.replace(";", ",").split(",")}
+    found = [dll for dll in LOADER_DLLS if dll + ".dll" in present and dll not in named]
+    if not found:
+        return
+    ours = ",".join(found) + "=n,b"
+    env["WINEDLLOVERRIDES"] = ours + (";" + already if already else "")
+    log("loaders: " + ours)
+
+
+def nvidia_fixes(env):
+    if not os.path.exists("/proc/driver/nvidia"):
+        return
+    # Ray-traced DirectX 12 games hang NVIDIA GPUs under vkd3d-proton with
+    # Xid 109 (CTX SWITCH TIMEOUT) a few minutes in while opacity micromaps
+    # are on; without them the same scenes run.
+    if "VKD3D_DISABLE_EXTENSIONS" not in env:
+        env["VKD3D_DISABLE_EXTENSIONS"] = "VK_KHR_opacity_micromap"
+        log("nvidia: opacity micromaps off")
+
+
+def hdr_on():
+    """Whether KDE is driving any screen in HDR, from KWin's saved layout."""
+    path = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.join(HOME, ".config")), "kwinoutputconfig.json")
+    try:
+        with open(path) as f:
+            entries = json.load(f)
+    except (OSError, ValueError):
+        return False
+    for entry in entries if isinstance(entries, list) else []:
+        for output in entry.get("data", []) if isinstance(entry, dict) else []:
+            if isinstance(output, dict) and output.get("highDynamicRange") is True:
+                return True
+    return False
+
+
+def hdr(env, prefs):
+    if prefs.get("hdr", "auto") == "off" or "PROTON_ENABLE_WAYLAND" in env:
+        return
+    # HDR reaches KDE only through Wine's Wayland driver. On an SDR desktop
+    # the X11 path stays, being the better-trodden one.
+    if hdr_on():
+        env["PROTON_ENABLE_WAYLAND"] = "1"
+        env.setdefault("PROTON_ENABLE_HDR", "1")
+        log("hdr: wayland + hdr")
+
+
+def download(url, sha256, target):
+    if os.path.exists(target):
+        return True
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    part = target + ".part"
+    try:
+        digest = hashlib.sha256()
+        with urllib.request.urlopen(url, timeout=30) as response, open(part, "wb") as out:
+            while True:
+                block = response.read(1 << 20)
+                if not block:
+                    break
+                digest.update(block)
+                out.write(block)
+        if digest.hexdigest() != sha256:
+            os.unlink(part)
+            log("vcredist: checksum mismatch, not used")
+            return False
+        os.replace(part, target)
+        return True
+    except OSError as error:
+        log("vcredist: download failed: %s" % error)
+        try:
+            os.unlink(part)
+        except OSError:
+            pass
+        return False
+
+
+def run_in_prefix(env, *command):
+    subprocess.run([PROTON, "run", *command], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def vc_runtime(env, prefix):
+    version = file_version(os.path.join(prefix, "drive_c", "windows", "system32", "msvcp140.dll"))
+    if version and version[:2] >= VCREDIST_MIN:
+        return
+    installer = os.path.join(CACHE, "VC_redist.x64-14.44.35211.exe")
+    if not download(VCREDIST_URL, VCREDIST_SHA256, installer):
+        return
+    # The installer never goes backwards, so a game's own older redist later
+    # leaves this one in place.
+    run_in_prefix(dict(env), installer, "/install", "/quiet", "/norestart")
+    log("vcredist: %s -> %s" % (".".join(map(str, version)) if version else "none",
+                                ".".join(map(str, file_version(os.path.join(
+                                    prefix, "drive_c", "windows", "system32", "msvcp140.dll")) or ()))))
+
+
+def windows_profile(install_path):
+    """The Windows user folder whose settings and saves this game should use,
+    when the game itself lives on a Windows drive Wild OS set up."""
+    try:
+        with open(os.path.join(CONFIG, "windows-games.json")) as f:
+            drives = json.load(f).get("drives", [])
+    except (OSError, ValueError):
+        return None
+    real = os.path.realpath(install_path)
+    for drive in drives:
+        mount, user = drive.get("mount"), drive.get("user")
+        if mount and user and (real == mount or real.startswith(mount.rstrip("/") + "/")):
+            profile = os.path.join(mount, "Users", user)
+            return profile if os.path.isdir(profile) else None
+    return None
+
+
+def link_profile(prefix, profile):
+    """Points the prefix's empty profile at the Windows one, folder by folder,
+    so a game finds the settings and saves it had on Windows. Anything the
+    prefix already has is kept."""
+    user = os.path.join(prefix, "drive_c", "users", "steamuser")
+    documents = os.path.join(profile, "Documents")
+    onedrive = os.path.join(profile, "OneDrive", "Documents")
+    if (not os.path.isdir(documents) or not os.listdir(documents)) and os.path.isdir(onedrive):
+        documents = onedrive
+    pairs = [(os.path.join(profile, "AppData", "Local"), os.path.join(user, "AppData", "Local")),
+             (os.path.join(profile, "AppData", "LocalLow"), os.path.join(user, "AppData", "LocalLow")),
+             (os.path.join(profile, "AppData", "Roaming"), os.path.join(user, "AppData", "Roaming")),
+             (os.path.join(profile, "Saved Games"), os.path.join(user, "Saved Games")),
+             (documents, os.path.join(user, "Documents"))]
+    linked = 0
+    for source, target in pairs:
+        try:
+            names = os.listdir(source)
+        except OSError:
+            continue
+        os.makedirs(target, exist_ok=True)
+        for name in names:
+            if name.lower() in PROFILE_SKIP or not os.path.isdir(os.path.join(source, name)):
+                continue
+            place = os.path.join(target, name)
+            if os.path.lexists(place):
+                continue
+            os.symlink(os.path.join(source, name), place)
+            linked += 1
+    if linked:
+        log("profile: %d folders from %s" % (linked, profile))
+
+
+def write_log(appid):
+    if not log_lines:
+        return
+    try:
+        os.makedirs(CACHE, exist_ok=True)
+        with open(os.path.join(CACHE, "launch-%s.log" % appid), "w") as f:
+            f.write(time.strftime("%Y-%m-%d %H:%M:%S") + "\n" + "\n".join(log_lines) + "\n")
+    except OSError:
+        pass
+
+
+def main():
+    if len(sys.argv) < 2 or not os.path.exists(PROTON):
+        sys.stderr.write("wildos-run: Wild OS Proton is not fully installed\n")
+        return 1
+    verb, args = sys.argv[1], sys.argv[2:]
+    env = os.environ
+    # Path lookups and other quick verbs go straight through.
+    if verb == "waitforexitandrun":
+        prefs = settings()
+        exe = game_exe(args)
+        dll_overrides(env, exe, env.get("STEAM_COMPAT_INSTALL_PATH"))
+        nvidia_fixes(env)
+        hdr(env, prefs)
+        data = env.get("STEAM_COMPAT_DATA_PATH")
+        if data:
+            prefix = os.path.join(data, "pfx")
+            profile = windows_profile(env.get("STEAM_COMPAT_INSTALL_PATH") or (exe and os.path.dirname(exe)) or "")
+            if profile and not os.path.isdir(os.path.join(prefix, "drive_c", "users", "steamuser")):
+                run_in_prefix(dict(env), "cmd.exe", "/c", "exit")
+            if prefs.get("vcredist", True):
+                vc_runtime(env, prefix)
+            if profile:
+                link_profile(prefix, profile)
+        write_log(env.get("SteamAppId") or env.get("SteamGameId") or "game")
+    os.execv(PROTON, [PROTON, verb] + args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

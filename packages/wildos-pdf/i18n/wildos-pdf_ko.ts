@@ -390,7 +390,7 @@
             <translation>닫기</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
+            <source>Your signatures</source>
             <translation>내 서명</translation>
         </message>
         <message>
@@ -527,8 +527,8 @@
             <translation>읽기, 작성 및 서명</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>어떤 것도 이 PC 밖으로 나가지 않습니다</translation>
+            <source>The original stays as it is</source>
+            <translation>원본은 그대로 유지됩니다</translation>
         </message>
     </context>
 </TS>

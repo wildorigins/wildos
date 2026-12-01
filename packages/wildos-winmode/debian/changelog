@@ -1,3 +1,10 @@
+wildos-winmode (0.3.31) trixie; urgency=medium
+
+  * Until Windows is set up, Windows mode's two services close two minutes
+    after their last use instead of staying in memory all session.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 10:17:01 +0000
+
 wildos-winmode (0.3.30) trixie; urgency=medium
 
   * Windows programs started from Downloads or Documents wait for drive Z:

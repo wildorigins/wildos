@@ -10,18 +10,89 @@
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
+#include <QQmlComponent>
+#include <QPointer>
+#include <QTimer>
 #include <QQuickStyle>
 #include <QTextStream>
 #include <QUrl>
 
+#include <functional>
+#include <malloc.h>
 #include <memory>
+
+namespace
+{
+// A prompt window made when it is needed and dropped a minute after the
+// last one closed, instead of being kept for the whole session: once shown,
+// its interface held about 30 MB. A closed one is never shown again: the
+// next request gets a new one, which picks up the request already waiting.
+class OnDemand : public QObject
+{
+public:
+    OnDemand(QQmlEngine *engine, const char *type, std::function<bool()> needed, QObject *parent)
+        : QObject(parent)
+        , m_engine(engine)
+        , m_type(type)
+        , m_needed(std::move(needed))
+    {
+        m_drop.setSingleShot(true);
+        m_drop.setInterval(60 * 1000);
+        connect(&m_drop, &QTimer::timeout, this, [this] {
+            if (m_object && !m_needed()) {
+                delete m_object.data();
+                // The allocator keeps freed memory for reuse; hand it back.
+                QTimer::singleShot(0, [] { malloc_trim(0); });
+            }
+        });
+    }
+
+    void update()
+    {
+        if (!m_needed()) {
+            if (m_object) {
+                m_drop.start();
+            }
+            return;
+        }
+        if (m_object) {
+            if (!m_drop.isActive()) {
+                return;
+            }
+            // It closed and was waiting to be dropped: a fresh one is made
+            // instead of showing the hidden one again. Shown again within
+            // the minute, its window drew nothing on NVIDIA under Wayland
+            // (eglSwapBuffers failed with EGL_BAD_SURFACE, as Surface::hide
+            // gives its graphics back), so the password prompt never
+            // appeared and the request was cancelled unseen.
+            m_drop.stop();
+            delete m_object.data();
+        }
+        m_drop.stop();
+        QQmlComponent component(m_engine);
+        component.loadFromModule("WildOS.SystemDialogs", QString::fromLatin1(m_type));
+        m_object = component.create();
+        if (!m_object) {
+            qWarning("wildos-dialogs: %s did not load: %s", m_type, qPrintable(component.errorString()));
+        }
+    }
+
+private:
+    QQmlEngine *m_engine;
+    const char *m_type;
+    std::function<bool()> m_needed;
+    QPointer<QObject> m_object;
+    QTimer m_drop;
+};
+}
 
 // One program for every Wild OS system dialog:
 //
 //   wildos-dialogs --session        the session service (systemd user unit):
 //                                   permission prompts, Ctrl+Alt+Del kept
 //                                   loaded so it opens at once, battery and
-//                                   restart prompts
+//                                   restart prompts, the sticky keys
+//                                   shortcut's prompt
 //   wildos-dialogs security         Ctrl+Alt+Del (KWin's shortcut)
 //   wildos-dialogs restart          the restart prompt (Settings > Updates)
 //   wildos-dialogs windows-mode     from the App Bridge
@@ -157,33 +228,15 @@ int main(int argc, char *argv[])
         QObject::connect(service, &DialogsService::windowsDevicesRequested, prompts, &Prompts::askWindowsDevices);
         QObject::connect(service, &DialogsService::windowsStartingRequested, prompts, &Prompts::windowsStarting);
         QObject::connect(service, &DialogsService::windowsStartingDone, prompts, &Prompts::windowsStartingDone);
+        QObject::connect(service, &DialogsService::stickyKeysShortcutRequested, prompts, &Prompts::stickyKeysShortcut);
         // Ctrl+Alt+Del is loaded now, so it opens at once however busy the
-        // PC is. The permission prompt and the other prompts are loaded the
-        // first time one is needed, then kept: most sessions never show
-        // them, and each held a full-screen window for the whole session.
-        // Both pick up a request already waiting when they load.
+        // PC is. The permission prompt and the other prompts are made when
+        // one is needed and dropped a minute after the last closes (OnDemand).
         engine.loadFromModule("WildOS.SystemDialogs", "SecurityScreen");
-        auto loadOnce = [&engine](const char *name) {
-            auto loaded = std::make_shared<bool>(false);
-            return [&engine, name, loaded] {
-                if (!*loaded) {
-                    *loaded = true;
-                    engine.loadFromModule("WildOS.SystemDialogs", name);
-                }
-            };
-        };
-        auto permission = loadOnce("PermissionPrompt");
-        QObject::connect(agent, &Agent::activeChanged, &app, [agent, permission] {
-            if (agent->active()) {
-                permission();
-            }
-        });
-        auto promptWindow = loadOnce("PromptWindow");
-        QObject::connect(prompts, &Prompts::showingChanged, &app, [prompts, promptWindow] {
-            if (!prompts->showing().isEmpty()) {
-                promptWindow();
-            }
-        });
+        auto *permission = new OnDemand(&engine, "PermissionPrompt", [agent] { return agent->active(); }, &app);
+        QObject::connect(agent, &Agent::activeChanged, permission, &OnDemand::update);
+        auto *promptWindow = new OnDemand(&engine, "PromptWindow", [prompts] { return !prompts->showing().isEmpty(); }, &app);
+        QObject::connect(prompts, &Prompts::showingChanged, promptWindow, &OnDemand::update);
         agent->start();
         prompts->watch();
         return app.exec();

@@ -35,9 +35,15 @@ public Q_SLOTS:
         Q_EMIT notifications(x, y);
     }
 
+    Q_SCRIPTABLE void TaskbarHidden(int x, int y, bool hidden)
+    {
+        Q_EMIT taskbarHidden(x, y, hidden);
+    }
+
 Q_SIGNALS:
     void allApps(int x, int y);
     void notifications(int x, int y);
+    void taskbarHidden(int x, int y, bool hidden);
 };
 }
 
@@ -46,6 +52,7 @@ ShellRequests::ShellRequests(QObject *parent)
 {
     connect(Hub::self(), &Hub::allApps, this, &ShellRequests::allAppsRequested);
     connect(Hub::self(), &Hub::notifications, this, &ShellRequests::notificationsRequested);
+    connect(Hub::self(), &Hub::taskbarHidden, this, &ShellRequests::taskbarHiddenChanged);
 }
 
 #include "shellrequests.moc"

@@ -51,10 +51,9 @@ Item {
         }
 
         UI.Label {
-            text: qsTr("YOUR SIGNATURES")
+            text: qsTr("Your signatures")
             size: 12
             font.weight: UI.Style.weightSemiBold
-            font.letterSpacing: 0.24
             color: UI.Style.inkSubtle
         }
 

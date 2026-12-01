@@ -911,8 +911,8 @@
             <translation>Πρόσφατα</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Οι οθόνες προέρχονται από το τέλος της τελευταίας συνεδρίας σας και φυλάσσονται μόνο σε αυτόν τον υπολογιστή</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Οι οθόνες προέρχονται από το τέλος της τελευταίας συνεδρίας σας</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Επανασύνδεση</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab για αποδοχή, συνεχίστε να πληκτρολογείτε για να το αγνοήσετε. Το ιστορικό παραμένει σε αυτόν τον υπολογιστή</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab για αποδοχή, συνεχίστε να πληκτρολογείτε για να το αγνοήσετε</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Γνωστοί κεντρικοί υπολογιστές</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Χωρίς συγχρονισμό στο cloud</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Οι κεντρικοί υπολογιστές και τα κλειδιά φυλάσσονται μόνο σε αυτόν τον υπολογιστή. Οι κωδικοί πρόσβασης αποθηκεύονται στην κλειδοθήκη σας και μόνο αν το επιλέξετε.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Ρυθμίσεις</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Νέο απόσπασμα</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Εντολές που εκτελείτε συχνά, έτοιμες στο πλευρικό πλαίσιο του τερματικού και προτεινόμενες όσο πληκτρολογείτε. Παραμένουν σε αυτόν τον υπολογιστή.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Εντολές που εκτελείτε συχνά, έτοιμες στο πλευρικό πλαίσιο του τερματικού και προτεινόμενες όσο πληκτρολογείτε.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Τερματικό και απομακρυσμένη επιφάνεια εργασίας σε ένα</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Χωρίς συγχρονισμό στο cloud</translation>
         </message>
     </context>
     <context>

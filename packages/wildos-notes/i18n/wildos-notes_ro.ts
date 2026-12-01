@@ -542,12 +542,12 @@
             <translation>Se pregătește</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Note, liste și idei</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Notițe păstrate ca fișiere pe acest PC</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nimic nu părăsește acest PC</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N pentru o notiță rapidă</translation>
         </message>
     </context>
 </TS>

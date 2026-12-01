@@ -829,8 +829,8 @@
             <translation>Öppna ett arkiv eller skapa ett nytt</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>ZIP-, 7z-, RAR-, TAR- och GZ-arkiv öppnas här. Ingenting lämnar den här datorn.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>ZIP-, 7z-, RAR-, TAR- och GZ-arkiv öppnas här.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR och GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Ingenting lämnar den här datorn</translation>
+            <source>Read only until you extract</source>
+            <translation>Skrivskyddat tills du extraherar</translation>
         </message>
     </context>
 </TS>

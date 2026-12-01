@@ -26,7 +26,7 @@ Item {
     property real shown: progress
     Behavior on shown {
         enabled: !UI.Style.reducedMotion
-        NumberAnimation { duration: 600; easing.type: Easing.OutCubic }
+        NumberAnimation { duration: 600; easing: UI.Style.easeOut }
     }
 
     implicitWidth: size

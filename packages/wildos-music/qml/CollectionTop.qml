@@ -4,7 +4,7 @@ import WildOS.Music
 import WildOS.UI as UI
 
 // The top of an album, artist or playlist page (AppMusic.dc): the 200px
-// cover, a small capitals label, the 42px title, a line of facts, then
+// cover, a small label, the 42px title, a line of facts, then
 // Play, Shuffle, the heart and More.
 Item {
     id: head
@@ -51,10 +51,9 @@ Item {
 
             UI.Label {
                 Layout.fillWidth: true
-                text: head.label.toUpperCase()
+                text: head.label
                 size: 12
                 font.weight: UI.Style.weightSemiBold
-                font.letterSpacing: UI.Style.px(12) * 0.06
                 color: UI.Style.inkSubtle
             }
             UI.Label {

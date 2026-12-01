@@ -1177,14 +1177,6 @@ Keep everything you do.</source>
             <translation>Αναζητήστε εφαρμογές ή την εφαρμογή Windows που χρησιμοποιούσατε</translation>
         </message>
         <message>
-            <source>No account needed</source>
-            <translation>Δεν χρειάζεται λογαριασμός</translation>
-        </message>
-        <message>
-            <source>The Store never asks who you are. Flathub sees your IP address when you download, like any website.</source>
-            <translation>Το Store δεν ρωτά ποτέ ποιος είστε. Το Flathub βλέπει τη διεύθυνση IP σας όταν κάνετε λήψη, όπως κάθε ιστότοπος.</translation>
-        </message>
-        <message>
             <source>Uninstall %1?</source>
             <translation>Να απεγκατασταθεί το %1;</translation>
         </message>
@@ -1754,8 +1746,8 @@ Keep everything you do.</source>
     <context>
         <name>WildOSPage</name>
         <message>
-            <source>The apps we make. They come with Wild OS, cost nothing and need no account.</source>
-            <translation>Οι εφαρμογές που φτιάχνουμε. Συνοδεύουν το Wild OS, δεν κοστίζουν τίποτα και δεν χρειάζονται λογαριασμό.</translation>
+            <source>The apps we make. They come with Wild OS.</source>
+            <translation>Οι εφαρμογές που φτιάχνουμε. Συνοδεύουν το Wild OS.</translation>
         </message>
         <message>
             <source>Reinstall all</source>

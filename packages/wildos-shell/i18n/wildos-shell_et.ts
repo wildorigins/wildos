@@ -21,6 +21,17 @@
         </message>
     </context>
     <context>
+        <name>KeyboardName</name>
+        <message>
+            <source>Vietnamese (Telex)</source>
+            <translation>Vietnami (Telex)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (VNI)</source>
+            <translation>Vietnami (VNI)</translation>
+        </message>
+    </context>
+    <context>
         <name>Panel</name>
         <message>
             <source>Show the desktop</source>
@@ -37,6 +48,45 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Tegumiriba sätted</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>Tegumiriba suurus</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Asukoht</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>All</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Üleval</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Vasakul</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Paremal</translation>
+        </message>
+    </context>
+    <context>
+        <name>TaskbarStyle</name>
+        <message>
+            <source>Small</source>
+            <translation>Väike</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>Suur</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Tavaline</translation>
         </message>
     </context>
     <context>

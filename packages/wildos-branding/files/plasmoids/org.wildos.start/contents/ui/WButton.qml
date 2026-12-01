@@ -30,12 +30,16 @@ T.AbstractButton {
 
     background: Rectangle {
         radius: button.radius
+        // Fades in on hover and clears at once, so moving down the command
+        // rows never lights two. It comes before the colour so it sees the
+        // change in hover first.
+        Behavior on color {
+            enabled: button.hovered || button.down || button.highlighted
+            ColorAnimation { duration: UI.Style.hoverDuration }
+        }
         color: button.down || button.highlighted ? UI.Style.surfacePressed
              : button.hovered ? UI.Style.surfaceHover
              : button.baseColor
-        Behavior on color {
-            ColorAnimation { duration: UI.Style.hoverDuration }
-        }
 
         UI.FocusRing {
             visible: button.visualFocus || (button.activeFocus && Nav.keyboard)

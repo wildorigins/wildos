@@ -21,7 +21,6 @@ import org.kde.plasma.plasmoid 2.0
 import Qt5Compat.GraphicalEffects
 import QtQuick.Templates as T
 import Qt.labs.folderlistmodel
-import org.kde.plasma.plasma5support as P5Support
 import org.kde.plasma.workspace.dbus as DBus
 import org.wildos.shell as WildOS
 import WildOS.UI as UI
@@ -40,38 +39,227 @@ Item {
     // above the screen edge (76 px thick in all). Both come from a single
     // panel because two Plasma panels on one edge stack on top of each other
     // on Wayland.
-    readonly property bool usePills: !verticalPanel
+    // On the left or right of the screen (Settings > Personalisation >
+    // Taskbar > Where it sits) the same bar stands upright as a narrow rail
+    // of icons, its thickness the same three sizes.
+    readonly property bool usePills: !topBar
     readonly property bool docked: !WildOS.TaskbarStyle.floating
-    readonly property int pillHeight: docked ? 52 : 62
+    // The height the bar is drawn at (Settings > Personalisation > Taskbar >
+    // Size: 40, 52 or 64 px docked), live while it moves to a new size or its
+    // edge is dragged. Floating pills keep their 62 to 52 proportion and
+    // their 14 px gap.
+    readonly property real barHeight: WildOS.TaskbarStyle.height
+    readonly property int pillHeight: docked ? Math.round(barHeight) : Math.round(barHeight * 62 / 52)
+    readonly property int wantedThickness: docked ? pillHeight : pillHeight + 14
     readonly property int pillRadius: docked ? 0 : 20
-    // Floating at the top of the screen, the 14 px gap to the screen edge is
-    // above the pills instead of below, so their band moves down.
+    // The pills' band keeps to the screen edge the taskbar sits on, with
+    // the floating 14 px gap between, so for the moment the panel is still
+    // catching up with a new size the bar stays put on that edge.
     readonly property bool topEdge: containment?.plasmoid?.location === PlasmaCore.Types.TopEdge
-    readonly property int pillTop: topEdge && !docked ? Math.max(0, height - pillHeight) : 0
+    readonly property bool leftEdge: containment?.plasmoid?.location === PlasmaCore.Types.LeftEdge
+    readonly property int gap: docked ? 0 : 14
+    // Where the band starts across the bar: from the top or left edge of the
+    // panel when the bar sits on that screen edge, otherwise measured back
+    // from the far side, so it stays on the screen edge while the panel is
+    // a moment behind a new size.
+    readonly property int pillTop: verticalPanel ? 0 : topEdge ? gap : height - pillHeight - gap
+    readonly property int pillLeft: !verticalPanel ? 0 : leftEdge ? gap : width - pillHeight - gap
     onPillTopChanged: pillTimer.restart()
-    // The panel's own height (52 docked, 76 floating) is what keeps
-    // maximised windows clear of the taskbar. Settings sets it through
-    // Plasma's panel scripting when the style changes; setting it from
-    // here while the view is being built crashes plasmashell.
+    // The panel's own height (52 docked, 76 floating at Standard) is what
+    // keeps maximised windows clear of the taskbar, so it follows the bar as
+    // it changes size and windows take up or give back the room. Setting it
+    // while the view is being built crashes plasmashell, so nothing is set
+    // until the panel's widgets have settled, and then at most once a frame.
     onDockedChanged: pillTimer.restart()
+    onPillHeightChanged: pillTimer.restart()
+    property bool settled: false
+    Timer {
+        interval: 1500
+        running: root.kindKnown && !root.settled
+        onTriggered: {
+            root.settled = true;
+            root.syncThickness();
+            root.syncLocation();
+            root.placeLeadingSpacer();
+        }
+    }
+    onWantedThicknessChanged: if (settled && !thicknessFrame.running) thicknessFrame.start()
+    Timer {
+        id: thicknessFrame
+        interval: 16
+        onTriggered: root.syncThickness()
+    }
+    // Where it sits: every taskbar follows wildosrc [Taskbar] Position, so a
+    // choice in Settings or the taskbar's menu moves the bar on every
+    // display. It fades out, moves and fades back in, 140 ms each way.
+    readonly property int wantedLocation: {
+        switch (WildOS.TaskbarStyle.edge) {
+        case "top": return PlasmaCore.Types.TopEdge;
+        case "left": return PlasmaCore.Types.LeftEdge;
+        case "right": return PlasmaCore.Types.RightEdge;
+        default: return PlasmaCore.Types.BottomEdge;
+        }
+    }
+    onWantedLocationChanged: syncLocation()
+    function syncLocation(): void {
+        if (!settled || topBar || !kindKnown || !containment || moveFade.running) {
+            return;
+        }
+        if (containment.plasmoid.location !== wantedLocation) {
+            moveFade.start();
+        }
+    }
+    SequentialAnimation {
+        id: moveFade
+        NumberAnimation { target: root; property: "opacity"; to: 0; duration: 140; easing: UI.Style.easeOut }
+        ScriptAction {
+            script: {
+                panel.location = root.wantedLocation;
+                pillTimer.restart();
+            }
+        }
+        PauseAnimation { duration: 60 }
+        NumberAnimation { target: root; property: "opacity"; to: 1; duration: 140; easing: UI.Style.easeOut }
+        onFinished: root.syncLocation()
+    }
+
+    // Upright, Start sits at the top of the rail with the apps under it
+    // whether the bar is centred or not, so the spacer before Start, which
+    // centres them along the bottom, is set aside.
+    function placeLeadingSpacer(): void {
+        const layout = containment?.layoutManager?.layout;
+        if (!layout || topBar) {
+            return;
+        }
+        placeWinMode(layout);
+        const children = Array.from(layout.children).filter(c => c.applet);
+        for (let i = 0; i + 1 < children.length; i++) {
+            if (children[i].applet.plasmoid?.pluginName === "org.kde.plasma.panelspacer"
+                    && children[i + 1].applet.plasmoid?.pluginName === "org.wildos.start") {
+                children[i].visible = !verticalPanel;
+                return;
+            }
+        }
+    }
+
+    // Start leads the rail, so upright Windows mode's chip goes under Task
+    // view rather than above Start. Only the items move, not the saved
+    // order, so the bar along the bottom keeps the chip at its left end.
+    Item { id: reorderHolder; visible: false }
+    property bool reordering: false
+    function placeWinMode(layout): void {
+        if (reordering) {
+            return;
+        }
+        const all = Array.from(layout.children);
+        const name = c => c.applet?.plasmoid?.pluginName;
+        const chip = all.find(c => name(c) === "org.wildos.winmode");
+        const view = all.find(c => name(c) === "org.wildos.taskview") ?? all.find(c => name(c) === "org.wildos.start");
+        if (!chip || !view) {
+            return;
+        }
+        const rest = all.filter(c => c !== chip);
+        const at = verticalPanel ? rest.indexOf(view) + 1 : rest.findIndex(c => c.applet);
+        rest.splice(at, 0, chip);
+        const first = rest.findIndex((c, i) => c !== all[i]);
+        if (first < 0) {
+            return;
+        }
+        // An item set back on its parent goes to the end, so everything
+        // from the first change on is lifted off and put back in order.
+        const tail = rest.slice(first);
+        reordering = true;
+        tail.forEach(c => c.parent = reorderHolder);
+        tail.forEach(c => c.parent = layout);
+        reordering = false;
+    }
+    onVerticalPanelChanged: placeLeadingSpacer()
+
+    function syncThickness(): void {
+        if (root.settled && root.usePills && !root.topBar && panel.thickness !== root.wantedThickness) {
+            panel.thickness = root.wantedThickness;
+        }
+    }
     property var pillRects: []
     property var watched: []
     // KWin's underglow lights the floating pills' top edges from these.
+    // Only the taskbar's: the top bar's panel has the same screen name and
+    // would overwrite them, so nothing is published until the panel's
+    // widgets say which bar it is.
     readonly property string screenName: Screen.name
     function publishPills() {
-        WildOS.PillMask.publish(screenName, pillRects, pillRadius);
+        if (kindKnown && !topBar) {
+            WildOS.PillMask.publish(screenName, pillRects, pillRadius);
+        }
     }
     onPillRectsChanged: publishPills()
     onScreenNameChanged: publishPills()
+    onKindKnownChanged: publishPills()
+
+    // Wild OS has two kinds of panel: the taskbar, and the top bar
+    // (Settings > Personalisation > Top bar), a panel on each screen holding
+    // only org.wildos.topbar. That widget draws the whole bar, glass and
+    // all, so its panel draws nothing: no pills, no background, no padding,
+    // and the widget fills it. The panel still gives it the reserved space,
+    // hiding at the edge and the blur behind the glass.
+    property bool kindKnown: false
+    property bool topBar: false
+    // The widget's root item, which says how thick the bar wants to be
+    // (wantedThickness: 32 Standard, 24 Compact, 42 in edit mode) and how
+    // it looks (look: "glass", "clear" or "taskbar").
+    property Item topBarItem: null
+    readonly property int topBarThickness: topBarItem?.wantedThickness ?? 0
+    readonly property bool topBarClear: topBar && (topBarItem?.look ?? "glass") === "clear"
+    function updateKind() {
+        const layout = containment?.layoutManager?.layout;
+        let found = false;
+        let item = null;
+        for (const child of Array.from(layout?.children ?? [])) {
+            if (!child.applet) {
+                continue;
+            }
+            found = true;
+            if (child.applet.plasmoid?.pluginName === "org.wildos.topbar") {
+                item = child.applet;
+                break;
+            }
+        }
+        topBarItem = item;
+        topBar = item !== null;
+        kindKnown = found;
+    }
+    // A widget's item can be handed to its slot after the slot is made,
+    // which changes no list, so keep looking until one turns up.
+    Timer {
+        interval: 250
+        repeat: true
+        running: root.containment !== null && !root.kindKnown
+        onTriggered: root.updateKind()
+    }
+
+    // Setting the thickness while the view is still being built crashes
+    // plasmashell (see the taskbar's height above), so it waits until the
+    // widget has settled.
+    onTopBarThicknessChanged: thicknessTimer.restart()
+    Timer {
+        id: thicknessTimer
+        interval: 200
+        onTriggered: {
+            if (root.topBar && root.topBarThickness > 0 && panel.thickness !== root.topBarThickness) {
+                panel.thickness = root.topBarThickness;
+            }
+        }
+    }
 
     function updatePills() {
+        updateKind();
         const layout = containment?.layoutManager?.layout;
         if (!usePills || !layout) {
             pillRects = [];
             return;
         }
         if (docked) {
-            pillRects = [Qt.rect(0, pillTop, width, pillHeight)];
+            pillRects = [verticalPanel ? Qt.rect(pillLeft, 0, pillHeight, height) : Qt.rect(0, pillTop, width, pillHeight)];
             return;
         }
         const runs = [];
@@ -83,10 +271,14 @@ Item {
                 watched.push(child);
                 child.xChanged.connect(pillTimer.restart);
                 child.widthChanged.connect(pillTimer.restart);
+                child.yChanged.connect(pillTimer.restart);
+                child.heightChanged.connect(pillTimer.restart);
                 child.visibleChanged.connect(pillTimer.restart);
             }
         }
-        const children = Array.from(layout.children).filter(c => c.visible && c.width > 0).sort((a, b) => a.x - b.x);
+        // Along the bar: x when it lies along the bottom or top, y upright.
+        const v = verticalPanel;
+        const children = Array.from(layout.children).filter(c => c.visible && (v ? c.height : c.width) > 0).sort((a, b) => v ? a.y - b.y : a.x - b.x);
         for (const child of children) {
             const plugin = child.applet?.plasmoid?.pluginName;
             if (!child.applet || plugin === "org.kde.plasma.panelspacer") {
@@ -94,11 +286,13 @@ Item {
                 continue;
             }
             const p = child.mapToItem(root, 0, 0);
+            const start = v ? p.y : p.x;
+            const end = start + (v ? child.height : child.width);
             if (!run) {
-                run = { left: p.x, right: p.x + child.width, first: plugin };
+                run = { left: start, right: end, first: plugin };
                 runs.push(run);
             } else {
-                run.right = p.x + child.width;
+                run.right = end;
             }
         }
         // The status pill at the right end has 6 px inside its left edge and
@@ -110,14 +304,48 @@ Item {
             const winmode = i === 0 && runs.length > 2 && r.first === "org.wildos.winmode";
             const left = Math.round(r.left - (last ? 6 : winmode ? -5 : 9));
             const right = Math.round(r.right + (last ? 8 : winmode ? 6 : 9));
-            return Qt.rect(left, pillTop, right - left, pillHeight);
+            return v ? Qt.rect(pillLeft, left, pillHeight, right - left) : Qt.rect(left, pillTop, right - left, pillHeight);
         });
     }
 
     Timer {
         id: pillTimer
         interval: 0
-        onTriggered: root.updatePills()
+        onTriggered: {
+            root.updatePills();
+            root.reportCrowding();
+        }
+    }
+
+    // For "Go smaller when it fills up": how much of the bar's width its
+    // widgets would want at Standard. Every widget scales with the bar, so
+    // what they ask for now, divided by the scale, is what they would ask
+    // for at Standard. The app buttons ask for their full width even while
+    // the panel is narrowing them to fit.
+    function reportCrowding(): void {
+        const layout = containment?.layoutManager?.layout;
+        const length = verticalPanel ? height : width;
+        if (!usePills || topBar || !kindKnown || !layout || length <= 0) {
+            return;
+        }
+        let want = docked ? 0 : 48;
+        for (const child of Array.from(layout.children)) {
+            if (!child.visible || !child.applet || child.applet.plasmoid?.pluginName === "org.kde.plasma.panelspacer") {
+                continue;
+            }
+            const preferred = (verticalPanel ? child.Layout?.preferredHeight : child.Layout?.preferredWidth) ?? -1;
+            want += (preferred > 0 ? preferred : verticalPanel ? child.height : child.width) + 4;
+        }
+        WildOS.TaskbarStyle.reportCrowding(root, want / WildOS.TaskbarStyle.scale / length);
+    }
+    // Apps opening and closing change the app buttons' width, which the
+    // docked bar does not otherwise watch, so look again every second while
+    // the setting is on.
+    Timer {
+        interval: 1000
+        repeat: true
+        running: WildOS.TaskbarStyle.shrinkWhenFull && root.usePills && !root.topBar
+        onTriggered: root.reportCrowding()
     }
     onWidthChanged: pillTimer.restart()
     // The containment fills in its layout after it is handed to this view,
@@ -135,7 +363,7 @@ Item {
     }
     Connections {
         target: root.containment?.layoutManager?.layout ?? null
-        function onChildrenChanged() { pillTimer.restart(); }
+        function onChildrenChanged() { pillTimer.restart(); root.placeLeadingSpacer(); }
         function onWidthChanged() { pillTimer.restart(); }
     }
 
@@ -308,9 +536,10 @@ Item {
             }
             Rectangle {
                 visible: root.docked
-                y: root.containment?.plasmoid?.location === PlasmaCore.Types.TopEdge ? parent.height - 1 : 0
-                width: parent.width
-                height: 1
+                x: root.verticalPanel && root.leftEdge ? parent.width - 1 : 0
+                y: !root.verticalPanel && root.topEdge ? parent.height - 1 : 0
+                width: root.verticalPanel ? 1 : parent.width
+                height: root.verticalPanel ? parent.height : 1
                 color: UI.Style.dark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(46 / 255, 48 / 255, 52 / 255, 0.10)
             }
         }
@@ -349,13 +578,17 @@ Item {
     readonly property int fixedRightFloatingPadding: floating && (floatingPrefix ? floatingPanelSvg.fixedMargins.right  : 8)
     readonly property int fixedTopFloatingPadding: floating && (floatingPrefix ? floatingPanelSvg.fixedMargins.top    : 8)
 
-    readonly property int topPadding: Math.round(Math.min(thickPanelSvg.fixedMargins.top + Kirigami.Units.smallSpacing, spacingAtMinSize));
-    readonly property int bottomPadding: Math.round(Math.min(thickPanelSvg.fixedMargins.bottom + Kirigami.Units.smallSpacing, spacingAtMinSize));
-    readonly property int leftPadding: Math.round(Math.min(thickPanelSvg.fixedMargins.left + Kirigami.Units.smallSpacing, spacingAtMinSize));
+    // Upright, the rail keeps a tenth of its width clear above Start and
+    // below the clock, as the design does; the theme's padding does not
+    // follow the bar's size.
+    readonly property int railPadding: Math.round(pillHeight * 0.1)
+    readonly property int topPadding: topBar ? 0 : usePills && verticalPanel ? railPadding : Math.round(Math.min(thickPanelSvg.fixedMargins.top + Kirigami.Units.smallSpacing, spacingAtMinSize));
+    readonly property int bottomPadding: topBar || (usePills && verticalPanel && WildOS.TaskbarStyle.showDesktop) ? 0 : usePills && verticalPanel ? railPadding : Math.round(Math.min(thickPanelSvg.fixedMargins.bottom + Kirigami.Units.smallSpacing, spacingAtMinSize));
+    readonly property int leftPadding: topBar ? 0 : Math.round(Math.min(thickPanelSvg.fixedMargins.left + Kirigami.Units.smallSpacing, spacingAtMinSize));
     // Plasma's panel moves every pointer event inside these paddings onto
     // the nearest widget, so the show desktop sliver in the last 8 px would
     // never see the pointer. With the sliver on, nothing is padded there.
-    readonly property int rightPadding: usePills && WildOS.TaskbarStyle.showDesktop ? 0 : Math.round(Math.min(thickPanelSvg.fixedMargins.right + Kirigami.Units.smallSpacing, spacingAtMinSize));
+    readonly property int rightPadding: topBar || (usePills && !verticalPanel && WildOS.TaskbarStyle.showDesktop) ? 0 : Math.round(Math.min(thickPanelSvg.fixedMargins.right + Kirigami.Units.smallSpacing, spacingAtMinSize));
 
     readonly property int minPanelHeight: translucentItem.minimumDrawingHeight
     readonly property int minPanelWidth: translucentItem.minimumDrawingWidth
@@ -366,7 +599,10 @@ Item {
     property real rightShadowMargin: -(width - floatingTranslucentItem.width - floatingTranslucentItem.x)
     property real bottomShadowMargin: -(height - floatingTranslucentItem.height - floatingTranslucentItem.y)
 
-    property var panelMask: usePills ? WildOS.PillMask.region(pillRects, pillRadius) : floatingness === 0 ? (panelOpacity === 1 ? opaqueItem.mask : translucentItem.mask) : (panelOpacity === 1 ? floatingOpaqueItem.mask : floatingTranslucentItem.mask)
+    // The top bar's blur covers exactly the bar; a Clear bar has none (its
+    // background hints, below).
+    property var panelMask: topBar ? WildOS.PillMask.region([Qt.rect(0, 0, width, height)], 0)
+        : usePills ? WildOS.PillMask.region(pillRects, pillRadius) : floatingness === 0 ? (panelOpacity === 1 ? opaqueItem.mask : translucentItem.mask) : (panelOpacity === 1 ? floatingOpaqueItem.mask : floatingTranslucentItem.mask)
 
     // The point is read from panelview.cpp and is used as an offset for the mask
     readonly property point floatingTranslucentItemOffset: Qt.point(floatingTranslucentItem.x, floatingTranslucentItem.y)
@@ -438,7 +674,7 @@ Item {
     Behavior on panelOpacity {
         NumberAnimation {
             duration: Kirigami.Units.longDuration
-            easing.type: Easing.OutCubic
+            easing: UI.Style.easeOut
         }
     }
 
@@ -447,7 +683,7 @@ Item {
         visible: floatingness === 0 && panelOpacity !== 1
         enabledBorders: panel.enabledBorders
         anchors.fill: floatingTranslucentItem
-        imagePath: root.usePills || containment?.plasmoid?.backgroundHints === PlasmaCore.Types.NoBackground ? "" : "widgets/panel-background"
+        imagePath: root.usePills || root.topBar || containment?.plasmoid?.backgroundHints === PlasmaCore.Types.NoBackground ? "" : "widgets/panel-background"
     }
     KSvg.FrameSvgItem {
         id: floatingTranslucentItem
@@ -457,14 +693,14 @@ Item {
         width: verticalPanel ? panel.thickness : parent.width - leftFloatingPadding - rightFloatingPadding
         height: verticalPanel ? parent.height - topFloatingPadding - bottomFloatingPadding : panel.thickness
 
-        imagePath: root.usePills || containment?.plasmoid?.backgroundHints === PlasmaCore.Types.NoBackground ? "" : "widgets/panel-background"
+        imagePath: root.usePills || root.topBar || containment?.plasmoid?.backgroundHints === PlasmaCore.Types.NoBackground ? "" : "widgets/panel-background"
     }
     KSvg.FrameSvgItem {
         id: floatingOpaqueItem
         visible: floatingness !== 0 && panelOpacity !== 0
         opacity: panelOpacity
         anchors.fill: floatingTranslucentItem
-        imagePath: root.usePills || containment?.plasmoid?.backgroundHints === PlasmaCore.Types.NoBackground ? "" : "solid/widgets/panel-background"
+        imagePath: root.usePills || root.topBar || containment?.plasmoid?.backgroundHints === PlasmaCore.Types.NoBackground ? "" : "solid/widgets/panel-background"
     }
     KSvg.FrameSvgItem {
         id: opaqueItem
@@ -472,7 +708,7 @@ Item {
         opacity: panelOpacity
         enabledBorders: panel.enabledBorders
         anchors.fill: floatingTranslucentItem
-        imagePath: root.usePills || containment?.plasmoid?.backgroundHints === PlasmaCore.Types.NoBackground ? "" : "solid/widgets/panel-background"
+        imagePath: root.usePills || root.topBar || containment?.plasmoid?.backgroundHints === PlasmaCore.Types.NoBackground ? "" : "solid/widgets/panel-background"
     }
 
     Keys.onEscapePressed: {
@@ -485,11 +721,11 @@ Item {
     property bool floating: panel.floating
     property bool hasCompositing: KWindowSystem.isPlatformX11 ? KX11Extras.compositingActive : true
     readonly property bool screenCovered: touchingWindow && panel.visibilityMode == Panel.Global.NormalPanel
-    property var stateTriggers: [floating, screenCovered, isOpaque, isAdaptive, isTransparent, hasCompositing, containment]
+    property var stateTriggers: [floating, screenCovered, isOpaque, isAdaptive, isTransparent, hasCompositing, containment, topBar]
     onStateTriggersChanged: {
         // The pills stay glass and keep their place whether or not a window
-        // touches the panel, as the Windows taskbar does.
-        if (usePills) {
+        // touches the panel, as the Windows taskbar does; so does the top bar.
+        if (usePills || topBar) {
             panelOpacity = 0
             floatingnessTarget = 0
             if (containment) {
@@ -570,6 +806,7 @@ Item {
         containment.anchors.fill = containmentParent;
         containment.plasmoid.locationChanged.connect(adjustPrefix);
         adjustPrefix();
+        updateKind();
         pillTimer.restart();
     }
 
@@ -613,7 +850,7 @@ Item {
                 return;
             }
 
-            return containment.plasmoid.backgroundHints;
+            return root.topBarClear ? PlasmaCore.Types.NoBackground : containment.plasmoid.backgroundHints;
         }
         restoreMode: Binding.RestoreBinding
     }
@@ -636,7 +873,8 @@ Item {
             ? (root.verticalPanel ?  Math.min(panel.activeFocusItem.height, panel.activeFocusItem.height) : translucentItem.height)
             : 0
 
-        visible: panel.active && panel.activeFocusItem
+        // The top bar draws its own focus on the item the keyboard is on.
+        visible: !root.topBar && panel.active && panel.activeFocusItem
 
         imagePath: "widgets/tabbar"
         prefix: {
@@ -665,13 +903,15 @@ Item {
     }
     Item {
         id: containmentParent
-        anchors.centerIn: root.usePills ? undefined : (isOpaque ? floatingOpaqueItem : floatingTranslucentItem)
+        anchors.centerIn: root.usePills || root.topBar ? undefined : (isOpaque ? floatingOpaqueItem : floatingTranslucentItem)
         // In pill mode the widgets sit in the pills' band: 62 px floating,
         // with the 14 px gap to the screen edge below it (above it when the
-        // taskbar is at the top), or the whole 52 px docked bar.
+        // taskbar is at the top), or the whole 52 px docked bar. The top bar
+        // fills its panel.
+        x: root.usePills ? root.pillLeft : 0
         y: root.usePills ? root.pillTop : 0
-        width: root.verticalPanel ? panel.thickness : root.width - fixedLeftFloatingPadding - fixedRightFloatingPadding
-        height: root.verticalPanel ? root.height - fixedBottomFloatingPadding - fixedTopFloatingPadding : (root.usePills ? root.pillHeight : panel.thickness)
+        width: root.topBar ? root.width : root.verticalPanel ? (root.usePills ? root.pillHeight : panel.thickness) : root.width - fixedLeftFloatingPadding - fixedRightFloatingPadding
+        height: root.topBar ? root.height : root.verticalPanel ? (root.usePills ? root.height : root.height - fixedBottomFloatingPadding - fixedTopFloatingPadding) : (root.usePills ? root.pillHeight : panel.thickness)
     }
 
     // Wild OS: a right click on the taskbar's empty space (around the pills,
@@ -719,16 +959,102 @@ Item {
         return true;
     }
 
+    // Resizing by dragging the bar's inner edge (its top edge along the
+    // bottom of the screen, the side facing the desktop on the left or
+    // right): within 5 px of it the pointer becomes a resize arrow and a
+    // short grip shows. The bar follows the
+    // pointer between 34 and 74 px, a label above it names the size it will
+    // land on, and on release it settles on the nearest of the three.
+    // Settings > Personalisation > Taskbar turns it off.
+    MouseArea {
+        id: edgeDrag
+        z: 10
+        visible: root.usePills && root.settled && WildOS.TaskbarStyle.edgeResize
+        x: !root.verticalPanel ? 0 : root.leftEdge ? root.pillLeft + root.pillHeight - width : root.pillLeft
+        y: root.verticalPanel ? 0 : root.topEdge ? root.pillTop + root.pillHeight - height : root.pillTop
+        width: root.verticalPanel ? 5 : root.width
+        height: root.verticalPanel ? root.height : 5
+        hoverEnabled: true
+        acceptedButtons: Qt.LeftButton
+        cursorShape: root.verticalPanel ? Qt.SizeHorCursor : Qt.SizeVerCursor
+        preventStealing: true
+        // From the pointer to the screen edge the bar sits on, in the
+        // docked bar's px: the panel is anchored to that edge, so this
+        // holds while the panel itself grows and shrinks under the drag.
+        function heightAt(mouseX: real, mouseY: real): real {
+            const p = mapToItem(root, mouseX, mouseY);
+            const reach = root.verticalPanel ? (root.leftEdge ? p.x : root.width - p.x)
+                : root.topEdge ? p.y : root.height - p.y;
+            return root.docked ? reach : (reach - 14) * 52 / 62;
+        }
+        onPressed: mouse => {
+            WildOS.TaskbarStyle.startDrag();
+            sizeLabel.open();
+        }
+        onPositionChanged: mouse => {
+            if (pressed) {
+                WildOS.TaskbarStyle.dragTo(heightAt(mouse.x, mouse.y));
+            }
+        }
+        onReleased: {
+            sizeLabel.close();
+            WildOS.TaskbarStyle.endDrag();
+        }
+        onCanceled: {
+            sizeLabel.close();
+            WildOS.TaskbarStyle.endDrag();
+        }
+
+        Rectangle {
+            readonly property bool shown: edgeDrag.containsMouse || edgeDrag.pressed
+            x: !root.verticalPanel ? Math.round((parent.width - width) / 2) : root.leftEdge ? parent.width - 4 : 1
+            y: root.verticalPanel ? Math.round((parent.height - height) / 2) : root.topEdge ? parent.height - 4 : 1
+            width: root.verticalPanel ? 3 : 44
+            height: root.verticalPanel ? 44 : 3
+            radius: 1.5
+            color: UI.Style.dark ? "#ffffff" : UI.Style.ink
+            opacity: shown ? 0.75 : 0
+            Behavior on opacity {
+                NumberAnimation { duration: 150; easing: UI.Style.easeOut }
+            }
+        }
+    }
+
+    T.Popup {
+        id: sizeLabel
+        popupType: T.Popup.Window
+        closePolicy: T.Popup.NoAutoClose
+        x: !root.verticalPanel ? Math.round((root.width - width) / 2)
+            : root.leftEdge ? root.pillLeft + root.pillHeight + 12 : root.pillLeft - 12 - width
+        y: root.verticalPanel ? Math.round((root.height - height) / 2)
+            : root.topEdge ? root.pillTop + root.pillHeight + 12 : root.pillTop - 12 - height
+        padding: 0
+        background: Rectangle {
+            radius: 8
+            color: UI.Style.dark ? "#262a35" : "#ffffff"
+            border.width: 1
+            border.color: UI.Style.dark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(46 / 255, 48 / 255, 52 / 255, 0.12)
+        }
+        contentItem: UI.Label {
+            leftPadding: 12
+            rightPadding: 12
+            topPadding: 6
+            bottomPadding: 6
+            text: WildOS.TaskbarStyle.sizeName(WildOS.TaskbarStyle.nearest(WildOS.TaskbarStyle.height))
+        }
+    }
+
     MouseArea {
         anchors.fill: parent
         enabled: root.usePills
         acceptedButtons: Qt.RightButton
         onPressed: mouse => mouse.accepted = root.emptyAt(mouse.x, mouse.y)
-        onClicked: mouse => root.openTaskbarMenu(mouse.x)
+        onClicked: mouse => root.openTaskbarMenu(mouse.x, mouse.y)
     }
 
-    // Show desktop, as on Windows: the last 8 px of the bar, down to the
-    // screen's corner pixel, so a flick of the pointer into the corner finds
+    // Show desktop, as on Windows: the last 8 px of the bar (its bottom end
+    // when it stands on the left or right), down to the screen's corner
+    // pixel, so a flick of the pointer into the corner finds
     // it. Clicking minimises every window and clicking again brings the same
     // windows back (the wildos_gestures KWin effect, also on Win+D).
     // With peek on, resting the pointer there fades the windows out until it
@@ -737,10 +1063,10 @@ Item {
     MouseArea {
         id: showDesktopCorner
         visible: root.usePills && WildOS.TaskbarStyle.showDesktop
-        x: root.width - width
-        y: 0
-        width: 8
-        height: root.height
+        x: root.verticalPanel ? 0 : root.width - width
+        y: root.verticalPanel ? root.height - height : 0
+        width: root.verticalPanel ? root.width : 8
+        height: root.verticalPanel ? 8 : root.height
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton
         Accessible.role: Accessible.Button
@@ -810,10 +1136,10 @@ Item {
         // can reach into the sliver, so the line sits nearer the screen edge.
         Rectangle {
             visible: showDesktopCorner.containsMouse
-            x: root.docked ? 0 : 5
-            y: Math.round((root.pillHeight - height) / 2)
-            width: 1
-            height: 24
+            x: root.verticalPanel ? root.pillLeft + Math.round((root.pillHeight - width) / 2) : root.docked ? 0 : 5
+            y: root.verticalPanel ? (root.docked ? 0 : 2) : Math.round((root.pillHeight - height) / 2)
+            width: root.verticalPanel ? 24 : 1
+            height: root.verticalPanel ? 1 : 24
             color: UI.Style.dark ? Qt.rgba(1, 1, 1, 0.35) : Qt.rgba(46 / 255, 48 / 255, 52 / 255, 0.35)
         }
     }
@@ -830,22 +1156,48 @@ Item {
         });
     }
 
-    function openTaskbarMenu(x: real): void {
+    function openTaskbarMenu(x: real, y: real): void {
         const entries = [];
         if (taskManagerEntry.count > 0) {
             entries.push({ text: qsTr("Task Manager"), icon: "menu-task-manager", shortcut: qsTr("Ctrl+Shift+Esc"),
-                run: () => runner.connectSource("kstart --application org.wildos.taskmanager") });
+                run: () => WildOS.AppLauncher.start(root, "org.wildos.taskmanager", ["wildos-taskmanager"]) });
             entries.push({ separator: true });
+        }
+        // Top stays listed only for a taskbar already there, so it can be
+        // seen and left; Bottom, Left and Right are the three on offer.
+        entries.push({ header: qsTr("Where it sits") });
+        const edges = [{ edge: "bottom", text: qsTr("Bottom") }];
+        if (WildOS.TaskbarStyle.edge === "top") {
+            edges.push({ edge: "top", text: qsTr("Top") });
+        }
+        edges.push({ edge: "left", text: qsTr("Left") }, { edge: "right", text: qsTr("Right") });
+        for (const choice of edges) {
+            entries.push({ text: choice.text, radio: true, checked: WildOS.TaskbarStyle.edge === choice.edge,
+                run: () => WildOS.TaskbarStyle.setEdge(choice.edge) });
+        }
+        entries.push({ separator: true });
+        entries.push({ header: qsTr("Taskbar size") });
+        for (const size of [40, 52, 64]) {
+            entries.push({ text: WildOS.TaskbarStyle.sizeName(size), radio: true,
+                checked: WildOS.TaskbarStyle.size === size,
+                run: () => WildOS.TaskbarStyle.setSize(size) });
         }
         if (settingsEntry.count > 0) {
             entries.push({ text: qsTr("Taskbar settings"), icon: "menu-settings",
-                run: () => runner.connectSource("kstart --desktopfile org.wildos.settings -- wildos-settings --page taskbar") });
+                run: () => WildOS.AppLauncher.start(root, "org.wildos.settings", ["wildos-settings", "--page", "taskbar"]) });
         }
+        entries.push({ separator: true });
         entries.push({ text: qsTr("Show the desktop"), icon: "menu-desktop", shortcut: "Win+D",
             run: () => root.toggleDesktop() });
         taskbarMenu.entries = entries;
-        taskbarMenu.x = Math.round(Math.max(8, Math.min(root.width - taskbarMenu.implicitWidth - 8, x)));
-        taskbarMenu.y = -12 - taskbarMenu.implicitHeight;
+        if (WildOS.TaskbarStyle.edge !== "bottom") {
+            const at = WildOS.TaskbarStyle.popupPosition(root, taskbarMenu.implicitWidth, taskbarMenu.implicitHeight, x, y);
+            taskbarMenu.x = Math.round(at.x);
+            taskbarMenu.y = Math.round(at.y);
+        } else {
+            taskbarMenu.x = Math.round(Math.max(8, Math.min(root.width - taskbarMenu.implicitWidth - 8, x)));
+            taskbarMenu.y = -12 - taskbarMenu.implicitHeight;
+        }
         taskbarMenu.open();
     }
 
@@ -868,11 +1220,5 @@ Item {
         folder: "file:///usr/share/applications"
         nameFilters: ["org.wildos.settings.desktop"]
         showDirs: false
-    }
-
-    P5Support.DataSource {
-        id: runner
-        engine: "executable"
-        onNewData: source => disconnectSource(source)
     }
 }

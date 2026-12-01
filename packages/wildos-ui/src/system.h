@@ -47,6 +47,10 @@ public:
     // Advanced protection's "Fingerprint needs your password sometimes" is
     // off (pam_wildos_pin sends the PIN to the password while it is on).
     Q_INVOKABLE bool pinSignIn(const QString &userName) const;
+    // How many digits that account's PIN has, so the sign-in and lock
+    // screens can go ahead as the last one is typed; 0 when not known
+    // (an empty name means the account running this).
+    Q_INVOKABLE int pinLength(const QString &userName) const;
 
     // A PC with two graphics cards, usually a laptop with a power-saving
     // one for the desktop and a faster one that stays off until asked for.
@@ -67,4 +71,11 @@ public:
     // dragging it out of Start does on Windows. A second one beside the
     // first is numbered, as on Windows. False when the app or the desktop folder cannot be found.
     Q_INVOKABLE bool addToDesktop(const QString &target) const;
+    // The program file an app (its .desktop file, by id or path, with or
+    // without "applications:") or a program starts, with links followed,
+    // for Windows' "Open file location". Empty for apps that have no file
+    // of their own to show, such as Store apps, which Flatpak runs.
+    Q_INVOKABLE QString programFile(const QString &target) const;
+    // Opens a Files window on the folder holding the file, with it selected.
+    Q_INVOKABLE bool showInFolder(const QString &path) const;
 };

@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Otsing</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Leia rakendusi, faile ja sätteid</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Kaust või fail</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Lohista see ribale või vali siit</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Lõikelaua ajalugu</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Viimased kopeeritud asjad</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Hõive</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Ekraanipildid ja ekraani salvestamine</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Praegu mängib</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Mis mängib, koos juhtnuppudega</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Protsessor</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Kasutus ja temperatuur</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Mälu</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Kui palju on kasutusel</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Graafika</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Võrgu kiirus</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Allalaadimine ja üleslaadimine praegu</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Ketas</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Tegevus ja vaba ruum</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Aku</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Laetus ja järelejäänud aeg</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Teine kell</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Linn teises ajavööndis</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Ilm</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>Täna seal, kus sa oled</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Jahuti</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Vedeliku temperatuur, pump ja ventilaatorid</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Lisa keskele</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Lisa paremale</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Lisa vasakule</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Kodu</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Projektid</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Töölaud</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Dokumendid</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Allalaadimised</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Pildid</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Muusika</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Videod</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Vali ülariba jaoks kaust</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Vali ülariba jaoks fail</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Leia lisamiseks midagi</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Selle nimega asja ei saa ribale panna.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Vali kaust</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Mis tahes kaust sellest arvutist või draivilt</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Vali fail</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>See avatakse tavalises rakenduses</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Tagasi</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Kaust %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Vali aken või vajuta Esc, et ülejäänu tühjaks jätta.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Lisa siia midagi</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Lisa vasakule</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Lisa keskele</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Lisa paremale</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>Akutoitel</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Täis laetud</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Ühendatud, ei lae</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Laeb</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Aku</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Aku %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>%1 täislaadimiseni</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 jäänud</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Aku %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Toitesätted</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Olek</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Aeg täislaadimiseni</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Järelejäänud aeg</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Umbes %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Hõive</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Hõive (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Lõikelaua ajalugu</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Lõikelaua ajalugu (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Lõikelaud</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Krüptitud ja lukustatud</translation>
+            <source>%1 time %2</source>
+            <translation>%1 aeg %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Tagasi</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Teine kell</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Leia linn</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Selle nimega linna pole. Proovi riiki või lähedalasuvat linna.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Vedelik %1 kraadi</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Vedelik %1 kraadi, graafika %2 kraadi</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Pump</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Ventilaatorid</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Graafika</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Vedelik</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Vedeliku temperatuur viimase minuti jooksul</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Ava Jahutus</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Graafika %1 kraadi</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Protsessor</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Protsessori kasutus viimase minuti jooksul</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatuur</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Pole teada</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Kasutab kõige rohkem</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Kontrollimine</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Kiirus</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Ketas</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 vaba</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Ketas, %1 vaba, %2 tegevust</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Ketta tegevus viimase minuti jooksul</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Lugemine</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Kirjutamine</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Vaba ruum</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 / %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Kasutab kõige rohkem</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Kontrollimine</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Kausta nimi</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Toitevalikud</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 p/min</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 minut</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 minutit</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 tund</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 tundi</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 min</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 t</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 t %2 min</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Graafika</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Graafika, selles arvutis pole teada</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Kontrollimine</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Pole teada</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Graafika kasutus viimase minuti jooksul</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatuur</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Kasutab kõige rohkem</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Kiirus</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Selles arvutis pole teada</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Ükski rakendus seda ei kasuta</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Veel</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Kaust</translation>
         </message>
     </context>
     <context>
@@ -1030,10 +1620,6 @@
             <translation>Kasutajanimi</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Parool või PIN-kood</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Parool</translation>
         </message>
@@ -1105,13 +1691,17 @@
             <source>Power</source>
             <translation>Toide</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN-kood</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Logi sisse kasutades</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Parool või PIN-kood</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Parool</translation>
@@ -1147,6 +1737,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Klaviatuur</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN-kood</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Logi sisse kasutades</translation>
         </message>
     </context>
     <context>
@@ -1205,6 +1803,95 @@
         <message>
             <source>Next track</source>
             <translation>Järgmine lugu</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Nimetu</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Praegu mängib</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Praegu mängib: %1, esitaja %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Praegu mängib: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Eelmine</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Peata ajutiselt</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Esita</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Järgmine</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Mälu</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Kasutatud mälu viimase minuti jooksul</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>Kasutusel</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Saadaval</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Kasutab kõige rohkem</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Kontrollimine</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Võrgu kiirus, allalaadimine %1, üleslaadimine %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Võrgu kiirus</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Allalaadimiskiirus viimase minuti jooksul</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Allalaadimine</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Üleslaadimine</translation>
         </message>
     </context>
     <context>
@@ -1491,6 +2178,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>Kaust %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 pole enam olemas</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1505,10 +2203,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Ava Tegumihaldur</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Eemalda ülaribalt</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Muuda ülariba</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Ava Tegumihaldur</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>Valikute nägemiseks tee paremklõps</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60 sekundit tagasi</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Praegu</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Otsi rakendusi, faile ja sätteid</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Otsing</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Otsing (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1588,6 +2335,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Kõige otsimiseks proovi valikut Kõik.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Tagasi</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Tagasi menüüsse Start</translation>
         </message>
     </context>
     <context>
@@ -1772,10 +2527,6 @@
         <message>
             <source>Shut down</source>
             <translation>Lülita välja</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>Otsing jääb sellesse arvutisse. Midagi, mida sisestad, ei saadeta võrku.</translation>
         </message>
     </context>
     <context>
@@ -1977,6 +2728,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Selles arvutis pole teada</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Kontrollimine</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Ühtegi rakendust pole avatud</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2168,6 +2938,88 @@
         <message>
             <source>VPN settings</source>
             <translation>VPN-i sätted</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>London</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Osaliselt pilves</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>Ilm: %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>Ilm: %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>Ilm: %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Täielik ilmateade</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Ilm</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Ootan ilmateadet</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Praegu</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Täna</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Maksimum %1, miinimum %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Niiskus</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Näita ühikutes °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Näita ühikutes °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Mis koha ilma soovid?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Leia koht</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Otsimine</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Kohti ei leitud. Kontrolli õigekirja või proovi lähedalasuvat suuremat asulat.</translation>
         </message>
     </context>
     <context>
@@ -3609,6 +4461,34 @@
             <source>Holding no memory</source>
             <translation>Mälu ei hoita</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Eemalda ülaribalt</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Muuda ülariba</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Ülariba sätted</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Liigutamiseks lohista. Eemaldamiseks lohista ribalt välja.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Loobu</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvesta</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Ava faili asukoht</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3643,6 +4523,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Puuduta sõrmejäljelugejat</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>See PIN-kood ei töötanud</translation>
         </message>
     </context>
 </TS>

@@ -911,8 +911,8 @@
             <translation>Naujausi</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Ekranai paimti iš paskutinio seanso pabaigos ir laikomi tik šiame kompiuteryje</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Ekranai paimti iš paskutinio seanso pabaigos</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Prisijungti iš naujo</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab, kad priimtumėte, rašykite toliau, kad nepaisytumėte. Istorija lieka šiame kompiuteryje</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab, kad priimtumėte, rašykite toliau, kad nepaisytumėte</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Žinomi kompiuteriai</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Be debesies sinchronizavimo</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Kompiuteriai ir raktai laikomi tik šiame kompiuteryje. Slaptažodžiai įrašomi į jūsų raktinę, ir tik jei tai pažymėsite.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Nustatymai</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Naujas fragmentas</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Komandos, kurias vykdote dažnai, paruoštos terminalo šoniniame skydelyje ir siūlomos jums rašant. Jos lieka šiame kompiuteryje.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Komandos, kurias vykdote dažnai, paruoštos terminalo šoniniame skydelyje ir siūlomos jums rašant.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminal ir nuotolinis darbalaukis viename</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Be debesies sinchronizavimo</translation>
         </message>
     </context>
     <context>

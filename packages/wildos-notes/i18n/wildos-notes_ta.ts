@@ -542,12 +542,12 @@
             <translation>தயாராகிறது</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>குறிப்புகள், பட்டியல்கள் மற்றும் யோசனைகள்</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>இந்தக் கணினியில் கோப்புகளாக வைக்கப்படும் குறிப்புகள்</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>எதுவும் இந்தக் கணினியை விட்டு வெளியேறாது</translation>
+            <source>Super+N for a quick note</source>
+            <translation>விரைவுக் குறிப்புக்கு Super+N</translation>
         </message>
     </context>
 </TS>

@@ -1,0 +1,877 @@
+#include "service.h"
+
+#include "connection.h"
+#include "crypto.h"
+#include "pairing.h"
+#include "payload.h"
+
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusMetaType>
+#include <QDateTime>
+#include <QFile>
+#include <QProcess>
+#include <QHostInfo>
+#include <QJsonDocument>
+#include <QSslSocket>
+#include <QTcpServer>
+#include <QTcpSocket>
+#include <QTimer>
+#include <QUuid>
+
+#include <unistd.h>
+
+namespace
+{
+constexpr quint16 PairingPort = 1717;
+constexpr int PairingMs = 2 * 60 * 1000;
+constexpr int MaxApprovalSeconds = 60;
+const QString ErrorPrefix = QStringLiteral("org.wildos.Link.Error.");
+
+QString defaultName(const QString &type)
+{
+    const QString host = QHostInfo::localHostName();
+    return host.isEmpty() ? (type == QLatin1String("phone") ? QStringLiteral("Phone") : QStringLiteral("Computer")) : host;
+}
+
+qint64 now()
+{
+    return QDateTime::currentMSecsSinceEpoch();
+}
+
+// Hands each incoming connection over as a QSslSocket that has not started
+// its handshake, so Connection sets it up and checks the peer itself.
+class SessionListener : public QTcpServer
+{
+public:
+    using QTcpServer::QTcpServer;
+
+protected:
+    void incomingConnection(qintptr descriptor) override
+    {
+        auto *socket = new QSslSocket(this);
+        if (socket->setSocketDescriptor(descriptor)) {
+            addPendingConnection(socket);
+        } else {
+            delete socket;
+        }
+    }
+};
+}
+
+Service::Service(Store *store, const QString &deviceType, quint16 port, QObject *parent)
+    : QObject(parent)
+    , m_store(store)
+    , m_deviceName(defaultName(deviceType))
+    , m_deviceType(deviceType)
+    , m_port(port)
+{
+    qDBusRegisterMetaType<DeviceList>();
+}
+
+bool Service::start(bool onBus)
+{
+    m_server = new SessionListener(this);
+    connect(m_server, &QTcpServer::newConnection, this, [this] {
+        while (QTcpSocket *raw = m_server->nextPendingConnection()) {
+            auto *socket = qobject_cast<QSslSocket *>(raw);
+            if (!socket) {
+                raw->deleteLater();
+                continue;
+            }
+            auto *connection = new Connection(socket, m_store, m_deviceName, m_deviceType, this);
+            adopt(connection);
+            connection->startServer();
+        }
+    });
+    if (!m_server->listen(QHostAddress::Any, m_port)) {
+        qWarning("wildos-link: could not listen on port %u: %s", m_port, qPrintable(m_server->errorString()));
+    }
+
+    m_dialTimer = new QTimer(this);
+    m_dialTimer->setInterval(30 * 1000);
+    connect(m_dialTimer, &QTimer::timeout, this, &Service::dialAll);
+    m_dialTimer->start();
+    QTimer::singleShot(0, this, &Service::dialAll);
+
+    m_pairingTimer = new QTimer(this);
+    m_pairingTimer->setSingleShot(true);
+    connect(m_pairingTimer, &QTimer::timeout, this, [this] {
+        closePairing(QStringLiteral("timeout"));
+    });
+
+    if (!onBus) {
+        return true;
+    }
+    QDBusConnection bus = m_deviceType == QLatin1String("phone") ? QDBusConnection::systemBus() : QDBusConnection::sessionBus();
+    if (!bus.registerObject(QStringLiteral("/org/wildos/Link"), this,
+                            QDBusConnection::ExportAllSlots | QDBusConnection::ExportAllSignals | QDBusConnection::ExportAllProperties)
+        || !bus.registerService(QStringLiteral("org.wildos.Link"))) {
+        qWarning("wildos-link: org.wildos.Link is taken or the bus is not there");
+        return false;
+    }
+    return true;
+}
+
+QString Service::featureOf(const QString &type)
+{
+    static const QList<QPair<QString, QString>> prefixes = {
+        {QStringLiteral("kdeconnect.notification"), QStringLiteral("notifications")},
+        {QStringLiteral("kdeconnect.sms"), QStringLiteral("sms")},
+        {QStringLiteral("kdeconnect.telephony"), QStringLiteral("telephony")},
+        {QStringLiteral("wildos.call."), QStringLiteral("telephony")},
+        {QStringLiteral("kdeconnect.clipboard"), QStringLiteral("clipboard")},
+        {QStringLiteral("kdeconnect.share"), QStringLiteral("share")},
+        {QStringLiteral("wildos.files."), QStringLiteral("share")},
+        {QStringLiteral("wildos.hotspot."), QStringLiteral("hotspot")},
+        {QStringLiteral("wildos.camera."), QStringLiteral("camera")},
+        {QStringLiteral("kdeconnect.findmyphone"), QStringLiteral("findmyphone")},
+        {QStringLiteral("kdeconnect.mpris"), QStringLiteral("mpris")},
+        {QStringLiteral("kdeconnect.battery"), QStringLiteral("battery")},
+        {QStringLiteral("wildos.approve."), QStringLiteral("approve")},
+        {QStringLiteral("wildos.lock."), QStringLiteral("lock")},
+        {QStringLiteral("wildos.duress"), QStringLiteral("lock")},
+        {QStringLiteral("wildos.live."), QStringLiteral("live")},
+        {QStringLiteral("wildos.handoff."), QStringLiteral("handoff")},
+        {QStringLiteral("wildos.appstream."), QStringLiteral("appstream")},
+        {QStringLiteral("wildos.sync."), QStringLiteral("sync")},
+        {QStringLiteral("wildos.backup."), QStringLiteral("backup")},
+        {QStringLiteral("wildos.manage."), QStringLiteral("manage")},
+        {QStringLiteral("wildos.automations."), QStringLiteral("automations")},
+    };
+    for (const auto &[prefix, feature] : prefixes) {
+        if (type.startsWith(prefix)) {
+            return feature;
+        }
+    }
+    return {};
+}
+
+void Service::error(const QString &name, const QString &message)
+{
+    if (calledFromDBus()) {
+        sendErrorReply(ErrorPrefix + name, message);
+    }
+}
+
+QVariantMap Service::describe(const DeviceRecord &record) const
+{
+    Connection *connection = connectionFor(record.id);
+    const bool reachable = connection && connection->ready();
+    QStringList usableNow;
+    QVariantMap enabled;
+    for (const QString &feature : Store::features()) {
+        enabled.insert(feature, record.enabled.value(feature));
+        if (reachable && usable(record.id, feature)) {
+            usableNow.append(feature);
+        }
+    }
+    return {
+        {QStringLiteral("id"), record.id},
+        {QStringLiteral("name"), record.name},
+        {QStringLiteral("type"), record.type},
+        {QStringLiteral("paired"), true},
+        {QStringLiteral("reachable"), reachable},
+        {QStringLiteral("presence"), reachable ? QStringLiteral("near") : QStringLiteral("unknown")},
+        {QStringLiteral("protocolVersion"), uint(reachable ? connection->peerProtocolVersion() : 0)},
+        {QStringLiteral("features"), usableNow},
+        {QStringLiteral("enabled"), enabled},
+        {QStringLiteral("battery"), m_battery.value(record.id, -1)},
+        {QStringLiteral("charging"), m_charging.value(record.id)},
+        {QStringLiteral("lastSeen"), record.lastSeen},
+        {QStringLiteral("identityKey"), QString::fromLatin1(record.identityKey.toBase64())},
+    };
+}
+
+Connection *Service::connectionFor(const QString &id) const
+{
+    const auto it = m_connections.constFind(id);
+    return it == m_connections.cend() ? nullptr : it->data();
+}
+
+bool Service::usable(const QString &id, const QString &feature) const
+{
+    if (feature.isEmpty()) {
+        return true;
+    }
+    const DeviceRecord *record = m_store->device(id);
+    Connection *connection = connectionFor(id);
+    return record && connection && connection->ready() && record->enabled.value(feature) && connection->peerFeatures().contains(feature);
+}
+
+DeviceList Service::Devices()
+{
+    DeviceList list;
+    for (const DeviceRecord &record : m_store->devices()) {
+        list.append(describe(record));
+    }
+    return list;
+}
+
+QVariantMap Service::Device(const QString &id)
+{
+    const DeviceRecord *record = m_store->device(id);
+    if (!record) {
+        error(QStringLiteral("UnknownDevice"), id);
+        return {};
+    }
+    return describe(*record);
+}
+
+void Service::adopt(Connection *connection)
+{
+    connection->setListenPort(m_port);
+    connect(connection, &Connection::streamRequested, this, [this, connection](const Packet &first) {
+        const QString id = connection->deviceId();
+        QSslSocket *socket = connection->takeSocket();
+        m_unidentified.removeAll(connection);
+        connection->disconnect(this);
+        connection->deleteLater();
+        if (!socket) {
+            return;
+        }
+        if (!m_streamHandler || !usable(id, featureOf(first.type))) {
+            socket->abort();
+            socket->deleteLater();
+            return;
+        }
+        m_streamHandler(id, first, socket);
+    });
+    m_unidentified.append(connection);
+    connect(connection, &Connection::established, this, [this, connection] {
+        m_unidentified.removeAll(connection);
+        const QString id = connection->deviceId();
+        // Both sides may dial at once; the newest session wins and the
+        // other is closed.
+        if (Connection *old = connectionFor(id); old && old != connection) {
+            old->disconnect(this);
+            old->close();
+            old->deleteLater();
+        }
+        m_connections.insert(id, connection);
+        m_store->setAddress(id, connection->peerAddress());
+        m_store->setLastSeen(id, now());
+        announce(id);
+        Q_EMIT PresenceChanged(id, QStringLiteral("near"));
+    });
+    connect(connection, &Connection::payloadRequested, this, [this, connection](qint64 packetId) {
+        servePayload(connection, packetId);
+    });
+    connect(connection, &Connection::featuresChanged, this, [this, connection] {
+        announce(connection->deviceId());
+    });
+    connect(connection, &Connection::packetReceived, this, [this, connection](const Packet &packet) {
+        onPacket(connection, packet);
+    });
+    connect(connection, &Connection::closed, this, [this, connection] {
+        m_unidentified.removeAll(connection);
+        const QString id = connection->deviceId();
+        if (!id.isEmpty() && connectionFor(id) == connection) {
+            m_connections.remove(id);
+            announce(id);
+            Q_EMIT PresenceChanged(id, QStringLiteral("unknown"));
+        }
+        connection->deleteLater();
+    });
+}
+
+void Service::dialAll()
+{
+    for (const DeviceRecord &record : m_store->devices()) {
+        if (record.address.isEmpty() || connectionFor(record.id)) {
+            continue;
+        }
+        auto *socket = new QSslSocket;
+        auto *connection = new Connection(socket, m_store, m_deviceName, m_deviceType, this);
+        adopt(connection);
+        connection->startClient(record.address, m_peerPort);
+    }
+}
+
+void Service::announce(const QString &id)
+{
+    if (const DeviceRecord *record = m_store->device(id)) {
+        Q_EMIT DeviceChanged(id, describe(*record));
+    }
+}
+
+void Service::onPacket(Connection *connection, const Packet &packet)
+{
+    const QString id = connection->deviceId();
+    m_store->setLastSeen(id, now());
+    if (packet.type == PacketType::Unpair) {
+        forget(id, false);
+        return;
+    }
+    const QString feature = featureOf(packet.type);
+    // A packet for a feature this side has switched off is dropped.
+    if (!feature.isEmpty() && !m_store->device(id)->enabled.value(feature)) {
+        return;
+    }
+    if (packet.type == PacketType::ApproveResponse) {
+        onApprovalResponse(id, packet);
+        return;
+    }
+    if (packet.type == PacketType::ApproveRequest) {
+        onApprovalRequest(id, packet);
+        return;
+    }
+    if (packet.type == PacketType::Battery) {
+        m_battery.insert(id, packet.body.value(QStringLiteral("currentCharge")).toInt(-1));
+        m_charging.insert(id, packet.body.value(QStringLiteral("isCharging")).toBool());
+        announce(id);
+    }
+    if (packet.payloadSize > 0) {
+        const quint16 port = quint16(packet.payloadTransferInfo.value(QStringLiteral("port")).toInt(m_peerPort));
+        m_incoming.insert(id + QLatin1Char(':') + QString::number(packet.id), {packet.payloadSize, port, now() + 60 * 1000});
+        for (auto it = m_incoming.begin(); it != m_incoming.end();) {
+            it = it->expiresAt < now() ? m_incoming.erase(it) : std::next(it);
+        }
+    }
+    Q_EMIT PacketReceived(packet.type, id, QString::fromUtf8(QJsonDocument(packet.body).toJson(QJsonDocument::Compact)), packet.id,
+                          packet.payloadSize != 0);
+}
+
+QString Service::Pair(const QString &transport)
+{
+    if (transport == QLatin1String("bluetooth")) {
+        error(QStringLiteral("InvalidArgument"), QStringLiteral("Pairing over Bluetooth LE is not in this build yet; use \"usb\""));
+        return {};
+    }
+    if (transport != QLatin1String("usb")) {
+        error(QStringLiteral("InvalidArgument"), QStringLiteral("transport is \"bluetooth\" or \"usb\""));
+        return {};
+    }
+    if (m_pairingOpen) {
+        m_pairingTimer->start(PairingMs);
+        return m_pairingId;
+    }
+    m_pairingServer = new QTcpServer(this);
+    if (!m_pairingServer->listen(QHostAddress::Any, PairingPort)) {
+        error(QStringLiteral("Busy"), m_pairingServer->errorString());
+        m_pairingServer->deleteLater();
+        m_pairingServer = nullptr;
+        return {};
+    }
+    m_pairingId = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    m_pairingOpen = true;
+    m_pairingTimer->start(PairingMs);
+    const QString pairingId = m_pairingId;
+    connect(m_pairingServer, &QTcpServer::newConnection, this, [this, pairingId] {
+        while (QTcpSocket *socket = m_pairingServer ? m_pairingServer->nextPendingConnection() : nullptr) {
+            // One pairing at a time; later callers are turned away.
+            if (m_pairing) {
+                socket->abort();
+                socket->deleteLater();
+                continue;
+            }
+            m_pairing = new Pairing(socket, false, m_store->identity(), m_deviceName, m_deviceType, this);
+            connect(m_pairing, &Pairing::codeReady, this, [this, pairingId](const QString &code, const QString &name, const QString &type) {
+                Q_EMIT PairingCode(pairingId, code, name, type);
+            });
+            connect(m_pairing, &Pairing::succeeded, this, [this, pairingId](const PairedPeer &peer) {
+                DeviceRecord record;
+                record.id = peer.id;
+                record.name = peer.name;
+                record.type = peer.type;
+                record.identityKey = peer.identityKey;
+                record.pairSecret = peer.pairSecret;
+                record.address = peer.address;
+                m_store->add(record);
+                announce(peer.id);
+                Q_EMIT PairingFinished(pairingId, peer.id, QString());
+                closePairing(QString());
+                QTimer::singleShot(500, this, &Service::dialAll);
+            });
+            connect(m_pairing, &Pairing::failed, this, [this, pairingId](const QString &reason) {
+                Q_EMIT PairingFinished(pairingId, QString(), reason);
+                if (m_pairing) {
+                    m_pairing->deleteLater();
+                }
+            });
+            m_pairing->start();
+        }
+    });
+    Q_EMIT PairingChanged(true);
+    return m_pairingId;
+}
+
+void Service::ConfirmPairing(const QString &pairingId, bool accept)
+{
+    if (!m_pairingOpen || pairingId != m_pairingId || !m_pairing) {
+        error(QStringLiteral("NoPairing"), pairingId);
+        return;
+    }
+    m_pairing->confirm(accept);
+}
+
+void Service::CancelPairing()
+{
+    closePairing(QStringLiteral("cancelled"));
+}
+
+void Service::closePairing(const QString &reason)
+{
+    if (!m_pairingOpen) {
+        return;
+    }
+    if (m_pairing && !reason.isEmpty()) {
+        Q_EMIT PairingFinished(m_pairingId, QString(), reason);
+    }
+    if (m_pairing) {
+        m_pairing->disconnect(this);
+        m_pairing->deleteLater();
+    }
+    if (m_pairingServer) {
+        m_pairingServer->close();
+        m_pairingServer->deleteLater();
+        m_pairingServer = nullptr;
+    }
+    m_pairingTimer->stop();
+    m_pairingOpen = false;
+    Q_EMIT PairingChanged(false);
+}
+
+void Service::Unpair(const QString &id)
+{
+    if (!m_store->device(id)) {
+        error(QStringLiteral("UnknownDevice"), id);
+        return;
+    }
+    forget(id, true);
+}
+
+void Service::forget(const QString &id, bool tellPeer)
+{
+    if (Connection *connection = connectionFor(id)) {
+        if (tellPeer) {
+            connection->send(Packet::make(PacketType::Unpair));
+        }
+        m_connections.remove(id);
+        connection->disconnect(this);
+        connection->close();
+        connection->deleteLater();
+    }
+    m_store->remove(id);
+    // A phone that may approve admin prompts stops being able to the
+    // moment it is unpaired, from either side (no password needed to take
+    // that away), so pairing it again never brings the approval back.
+    const QString approver = QStringLiteral("/etc/wildos/link-approvers/%1/%2.pub").arg(::getuid()).arg(id);
+    if (m_deviceType == QLatin1String("desktop") && QFile::exists(approver)) {
+        QProcess::startDetached(QStringLiteral("pkexec"), {QStringLiteral("/usr/libexec/wildos/wildos-link-approvers-remove"), id});
+    }
+    Q_EMIT DeviceRemoved(id);
+}
+
+void Service::SetFeature(const QString &id, const QString &feature, bool enabled)
+{
+    if (!m_store->device(id)) {
+        error(QStringLiteral("UnknownDevice"), id);
+        return;
+    }
+    if (!Store::features().contains(feature)) {
+        error(QStringLiteral("InvalidArgument"), feature);
+        return;
+    }
+    m_store->setEnabled(id, feature, enabled);
+    // The peer learns the new set from a fresh identity packet.
+    if (Connection *connection = connectionFor(id)) {
+        connection->resendIdentity();
+    }
+    announce(id);
+}
+
+void Service::SetDeviceName(const QString &name)
+{
+    const QString tidy = name.simplified().left(64);
+    if (tidy.isEmpty()) {
+        error(QStringLiteral("InvalidArgument"), name);
+        return;
+    }
+    m_deviceName = tidy;
+}
+
+qint64 Service::Send(const QString &id, const QString &type, const QString &body)
+{
+    if (!m_store->device(id)) {
+        error(QStringLiteral("UnknownDevice"), id);
+        return 0;
+    }
+    Connection *connection = connectionFor(id);
+    if (!connection || !connection->ready()) {
+        error(QStringLiteral("NotReachable"), id);
+        return 0;
+    }
+    if (type == PacketType::Identity || type == PacketType::Unpair || type.startsWith(QLatin1String("wildos.pair.")) || type.startsWith(QLatin1String("wildos.approve."))) {
+        error(QStringLiteral("InvalidArgument"), QStringLiteral("%1 is sent by the daemon itself").arg(type));
+        return 0;
+    }
+    if (!usable(id, featureOf(type))) {
+        error(QStringLiteral("FeatureOff"), type);
+        return 0;
+    }
+    QJsonParseError parse;
+    const QJsonDocument document = QJsonDocument::fromJson(body.toUtf8(), &parse);
+    if (parse.error != QJsonParseError::NoError || !document.isObject()) {
+        error(QStringLiteral("InvalidArgument"), QStringLiteral("body is not a JSON object"));
+        return 0;
+    }
+    const Packet packet = Packet::make(type, document.object());
+    connection->send(packet);
+    for (const SendObserver &observer : std::as_const(m_sendObservers)) {
+        observer(id, packet);
+    }
+    return packet.id;
+}
+
+bool Service::sendPacket(const QString &id, const Packet &packet)
+{
+    Connection *connection = connectionFor(id);
+    if (!connection || !connection->ready() || !usable(id, featureOf(packet.type))) {
+        return false;
+    }
+    return connection->send(packet);
+}
+
+qint64 Service::sendWithPayload(const QString &id, Packet packet, QIODevice *source, qint64 size)
+{
+    Connection *connection = connectionFor(id);
+    if (!connection || !connection->ready() || !usable(id, featureOf(packet.type)) || size <= 0) {
+        delete source;
+        return 0;
+    }
+    while (m_outgoing.contains(packet.id)) {
+        ++packet.id;
+    }
+    packet.payloadSize = size;
+    packet.payloadTransferInfo = {{QStringLiteral("port"), int(m_port)}};
+    source->setParent(this);
+    m_outgoing.insert(packet.id, {id, source, size});
+    // Not fetched in ten minutes, it is dropped.
+    const qint64 packetId = packet.id;
+    QTimer::singleShot(10 * 60 * 1000, this, [this, packetId] {
+        const auto it = m_outgoing.find(packetId);
+        if (it != m_outgoing.end()) {
+            delete it->source;
+            m_outgoing.erase(it);
+        }
+    });
+    connection->send(packet);
+    return packet.id;
+}
+
+void Service::servePayload(Connection *connection, qint64 packetId)
+{
+    const auto it = m_outgoing.find(packetId);
+    // Only the device it was sent to may fetch it, and only once.
+    if (it == m_outgoing.end() || it->deviceId != connection->deviceId()) {
+        connection->close();
+        return;
+    }
+    const Outgoing out = it.value();
+    m_outgoing.erase(it);
+    connection->streamPayload(out.source, out.size);
+}
+
+void Service::fetchPayload(const QString &id, qint64 packetId, QIODevice *target, std::function<void(bool, const QString &)> done)
+{
+    const QString key = id + QLatin1Char(':') + QString::number(packetId);
+    const auto it = m_incoming.constFind(key);
+    const DeviceRecord *device = m_store->device(id);
+    if (it == m_incoming.cend() || it->expiresAt < now() || !device) {
+        done(false, QStringLiteral("That payload is gone"));
+        return;
+    }
+    const Incoming incoming = it.value();
+    m_incoming.remove(key);
+    Connection *connection = connectionFor(id);
+    const QString host = connection ? connection->peerAddress() : device->address;
+    auto *fetch = new PayloadFetch(m_store, m_deviceName, device->identityKey, host, incoming.port, packetId, incoming.size, target, this);
+    connect(fetch, &PayloadFetch::finished, this, [done](bool ok, const QString &message) {
+        done(ok, message);
+    });
+    fetch->start();
+}
+
+void Service::openStream(const QString &id, const Packet &first, std::function<void(QSslSocket *)> done)
+{
+    Connection *connection = connectionFor(id);
+    const DeviceRecord *device = m_store->device(id);
+    if (!connection || !connection->ready() || !device || !usable(id, featureOf(first.type))) {
+        done(nullptr);
+        return;
+    }
+    const QByteArray key = device->identityKey;
+    const quint16 port = connection->peerListenPort() ? connection->peerListenPort() : m_peerPort;
+    auto *socket = new QSslSocket(this);
+    socket->setSslConfiguration(Connection::tlsConfiguration(m_store, m_deviceName));
+    auto finished = std::make_shared<bool>(false);
+    auto finish = [socket, done, finished](bool ok) {
+        if (*finished) {
+            return;
+        }
+        *finished = true;
+        socket->disconnect();
+        if (!ok) {
+            socket->abort();
+            socket->deleteLater();
+        }
+        done(ok ? socket : nullptr);
+    };
+    connect(socket, &QSslSocket::sslErrors, socket, [socket] {
+        socket->ignoreSslErrors();
+    });
+    connect(socket, &QSslSocket::encrypted, this, [socket, key, first, finish] {
+        if (Crypto::certificatePublicRaw(socket->peerCertificate()) != key) {
+            finish(false);
+            return;
+        }
+        socket->write(first.serialise());
+        finish(true);
+    });
+    connect(socket, &QSslSocket::errorOccurred, this, [finish] {
+        finish(false);
+    });
+    QTimer::singleShot(10000, socket, [finish] {
+        finish(false);
+    });
+    socket->connectToHostEncrypted(connection->peerAddress(), port, QStringLiteral("wildos-link"));
+}
+
+qint64 Service::SendPayload(const QString &id, const QString &type, const QString &body, const QDBusUnixFileDescriptor &payload, qint64 size)
+{
+    if (!m_store->device(id)) {
+        error(QStringLiteral("UnknownDevice"), id);
+        return 0;
+    }
+    if (size <= 0 || !payload.isValid()) {
+        error(QStringLiteral("InvalidArgument"), QStringLiteral("A payload needs a file and its size; streams come with the camera"));
+        return 0;
+    }
+    if (!usable(id, featureOf(type))) {
+        error(connectionFor(id) ? QStringLiteral("FeatureOff") : QStringLiteral("NotReachable"), type);
+        return 0;
+    }
+    const QJsonDocument document = QJsonDocument::fromJson(body.toUtf8());
+    if (!document.isObject()) {
+        error(QStringLiteral("InvalidArgument"), QStringLiteral("body is not a JSON object"));
+        return 0;
+    }
+    auto *file = new QFile;
+    if (!file->open(::dup(payload.fileDescriptor()), QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) {
+        delete file;
+        error(QStringLiteral("InvalidArgument"), QStringLiteral("The file cannot be read"));
+        return 0;
+    }
+    return sendWithPayload(id, Packet::make(type, document.object()), file, size);
+}
+
+void Service::FetchPayload(const QString &id, qint64 packetId, const QDBusUnixFileDescriptor &target)
+{
+    auto *file = new QFile(this);
+    if (!target.isValid() || !file->open(::dup(target.fileDescriptor()), QIODevice::WriteOnly, QFileDevice::AutoCloseHandle)) {
+        delete file;
+        error(QStringLiteral("InvalidArgument"), QStringLiteral("The target cannot be written"));
+        return;
+    }
+    // The reply waits until the payload is written.
+    setDelayedReply(true);
+    const QDBusMessage call = message();
+    QDBusConnection bus = connection();
+    fetchPayload(id, packetId, file, [call, file, bus](bool ok, const QString &message) mutable {
+        file->close();
+        file->deleteLater();
+        bus.send(ok ? call.createReply() : call.createErrorReply(ErrorPrefix + QStringLiteral("NotReachable"), message));
+    });
+}
+
+QString Service::RequestApproval(const QString &kind, const QString &title, const QString &changes, const QString &source, uint timeout)
+{
+    static const QStringList kinds = {QStringLiteral("admin"), QStringLiteral("signin"), QStringLiteral("unlock"), QStringLiteral("ssh")};
+    if (!kinds.contains(kind) || title.isEmpty()) {
+        error(QStringLiteral("InvalidArgument"), QStringLiteral("kind is admin, signin, unlock or ssh, and title is needed"));
+        return {};
+    }
+    QString phone;
+    for (const DeviceRecord &record : m_store->devices()) {
+        if (record.type == QLatin1String("phone") && usable(record.id, QStringLiteral("approve"))) {
+            phone = record.id;
+            break;
+        }
+    }
+    if (phone.isEmpty()) {
+        error(QStringLiteral("NotReachable"), QStringLiteral("No paired phone with approval on is reachable"));
+        return {};
+    }
+    const int seconds = int(qBound(5u, timeout, uint(MaxApprovalSeconds)));
+    const QString reqId = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    const QJsonObject request{
+        {QStringLiteral("reqId"), reqId},
+        {QStringLiteral("nonce"), QString::fromLatin1(Crypto::randomBytes(32).toBase64())},
+        {QStringLiteral("kind"), kind},
+        {QStringLiteral("title"), title.left(200)},
+        {QStringLiteral("changes"), changes.left(500)},
+        {QStringLiteral("source"), source.left(200)},
+        {QStringLiteral("expiresAt"), now() + seconds * 1000},
+    };
+    PendingApproval pending;
+    pending.deviceId = phone;
+    pending.request = request;
+    pending.timer = new QTimer(this);
+    pending.timer->setSingleShot(true);
+    connect(pending.timer, &QTimer::timeout, this, [this, reqId] {
+        finishApproval(reqId, QStringLiteral("timeout"));
+    });
+    pending.timer->start(seconds * 1000);
+    m_pendingApprovals.insert(reqId, pending);
+    connectionFor(phone)->send(Packet::make(PacketType::ApproveRequest, request));
+    return reqId;
+}
+
+QString Service::RelayApproval(const QString &deviceId, const QString &request)
+{
+    const QJsonObject body = QJsonDocument::fromJson(request.toUtf8()).object();
+    const QString reqId = body.value(QStringLiteral("reqId")).toString();
+    const qint64 expiresAt = body.value(QStringLiteral("expiresAt")).toInteger();
+    static const QStringList kinds = {QStringLiteral("admin"), QStringLiteral("signin"), QStringLiteral("unlock"), QStringLiteral("ssh")};
+    if (reqId.isEmpty() || reqId.size() > 64 || m_relayed.contains(reqId) || m_pendingApprovals.contains(reqId)
+        || QByteArray::fromBase64(body.value(QStringLiteral("nonce")).toString().toLatin1()).size() != 32
+        || !kinds.contains(body.value(QStringLiteral("kind")).toString()) || expiresAt <= now()
+        || expiresAt > now() + MaxApprovalSeconds * 1000) {
+        error(QStringLiteral("InvalidArgument"), QStringLiteral("Not a complete approval request"));
+        return {};
+    }
+    const DeviceRecord *device = m_store->device(deviceId);
+    if (!device || device->type != QLatin1String("phone")) {
+        error(QStringLiteral("UnknownDevice"), deviceId);
+        return {};
+    }
+    if (!usable(deviceId, QStringLiteral("approve"))) {
+        error(QStringLiteral("NotReachable"), deviceId);
+        return {};
+    }
+    setDelayedReply(true);
+    RelayedApproval relayed;
+    relayed.deviceId = deviceId;
+    relayed.call = message();
+    relayed.bus = connection();
+    relayed.timer = new QTimer(this);
+    relayed.timer->setSingleShot(true);
+    connect(relayed.timer, &QTimer::timeout, this, [this, reqId] {
+        const auto it = m_relayed.find(reqId);
+        if (it == m_relayed.end()) {
+            return;
+        }
+        it->bus.send(it->call.createErrorReply(ErrorPrefix + QStringLiteral("Denied"), QStringLiteral("The phone did not answer in time")));
+        it->timer->deleteLater();
+        m_relayed.erase(it);
+    });
+    relayed.timer->start(int(expiresAt - now()));
+    m_relayed.insert(reqId, relayed);
+    connectionFor(deviceId)->send(Packet::make(PacketType::ApproveRequest, body));
+    return {};
+}
+
+void Service::CancelApproval(const QString &reqId)
+{
+    if (const auto it = m_relayed.find(reqId); it != m_relayed.end()) {
+        it->bus.send(it->call.createErrorReply(ErrorPrefix + QStringLiteral("Denied"), QStringLiteral("Withdrawn")));
+        it->timer->deleteLater();
+        m_relayed.erase(it);
+        return;
+    }
+    finishApproval(reqId, QStringLiteral("cancelled"));
+}
+
+void Service::finishApproval(const QString &reqId, const QString &decision)
+{
+    const auto it = m_pendingApprovals.find(reqId);
+    if (it == m_pendingApprovals.end()) {
+        return;
+    }
+    it->timer->deleteLater();
+    m_pendingApprovals.erase(it);
+    m_usedApprovals.insert(reqId);
+    Q_EMIT ApprovalFinished(reqId, decision);
+}
+
+// The desktop accepts only a response with a matching reqId and nonce, from
+// the phone the request went to, signed by that phone's identity key over
+// the canonical request body followed by the decision, not expired and
+// used once. Anything else counts as deny.
+void Service::onApprovalResponse(const QString &deviceId, const Packet &packet)
+{
+    const QString reqId = packet.body.value(QStringLiteral("reqId")).toString();
+    // A relayed request goes back to its root helper as it came, unchecked:
+    // the helper checks the signature against the key it holds.
+    if (const auto relay = m_relayed.find(reqId); relay != m_relayed.end() && relay->deviceId == deviceId) {
+        RelayedApproval relayed = relay.value();
+        m_relayed.erase(relay);
+        relayed.timer->deleteLater();
+        relayed.bus.send(relayed.call.createReply(QString::fromUtf8(QJsonDocument(packet.body).toJson(QJsonDocument::Compact))));
+        return;
+    }
+    const auto it = m_pendingApprovals.constFind(reqId);
+    if (it == m_pendingApprovals.cend() || m_usedApprovals.contains(reqId)) {
+        return;
+    }
+    const QJsonObject request = it->request;
+    const QString decision = packet.body.value(QStringLiteral("decision")).toString();
+    const QByteArray signature = QByteArray::fromBase64(packet.body.value(QStringLiteral("sig")).toString().toLatin1());
+    const DeviceRecord *phone = m_store->device(deviceId);
+    const bool valid = phone && it->deviceId == deviceId
+        && packet.body.value(QStringLiteral("nonce")).toString() == request.value(QStringLiteral("nonce")).toString()
+        && now() <= request.value(QStringLiteral("expiresAt")).toInteger()
+        && (decision == QLatin1String("approve") || decision == QLatin1String("deny"))
+        && Crypto::verify(phone->identityKey, Crypto::canonicalJson(request) + decision.toUtf8(), signature);
+    finishApproval(reqId, valid && decision == QLatin1String("approve") ? QStringLiteral("approve") : QStringLiteral("deny"));
+}
+
+void Service::onApprovalRequest(const QString &deviceId, const Packet &packet)
+{
+    const QJsonObject request = packet.body;
+    const QString reqId = request.value(QStringLiteral("reqId")).toString();
+    const qint64 expiresAt = request.value(QStringLiteral("expiresAt")).toInteger();
+    // At most 60 seconds ahead, with a little room for clocks that differ.
+    if (reqId.isEmpty() || expiresAt < now() || expiresAt > now() + (MaxApprovalSeconds + 5) * 1000
+        || QByteArray::fromBase64(request.value(QStringLiteral("nonce")).toString().toLatin1()).size() != 32
+        || m_incomingApprovals.contains(reqId)) {
+        return;
+    }
+    m_incomingApprovals.insert(reqId, {deviceId, request});
+    QTimer::singleShot(int(qMax<qint64>(0, expiresAt - now())), this, [this, reqId] {
+        m_incomingApprovals.remove(reqId);
+    });
+    QVariantMap shown = request.toVariantMap();
+    shown.remove(QStringLiteral("nonce"));
+    shown.insert(QStringLiteral("from"), deviceId);
+    Q_EMIT ApprovalRequested(reqId, shown);
+}
+
+void Service::RespondApproval(const QString &reqId, const QString &decision)
+{
+    const auto it = m_incomingApprovals.constFind(reqId);
+    if (it == m_incomingApprovals.cend()) {
+        error(QStringLiteral("InvalidArgument"), QStringLiteral("No open request %1").arg(reqId));
+        return;
+    }
+    if (decision != QLatin1String("approve") && decision != QLatin1String("deny")) {
+        error(QStringLiteral("InvalidArgument"), decision);
+        return;
+    }
+    const IncomingApproval incoming = it.value();
+    m_incomingApprovals.remove(reqId);
+    Connection *connection = connectionFor(incoming.deviceId);
+    if (!connection || !connection->ready()) {
+        error(QStringLiteral("NotReachable"), incoming.deviceId);
+        return;
+    }
+    const QByteArray signature = Crypto::sign(m_store->identity(), Crypto::canonicalJson(incoming.request) + decision.toUtf8());
+    connection->send(Packet::make(PacketType::ApproveResponse, {
+        {QStringLiteral("reqId"), reqId},
+        {QStringLiteral("nonce"), incoming.request.value(QStringLiteral("nonce"))},
+        {QStringLiteral("decision"), decision},
+        {QStringLiteral("decidedAt"), now()},
+        {QStringLiteral("sig"), QString::fromLatin1(signature.toBase64())},
+    }));
+}

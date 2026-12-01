@@ -1,0 +1,11 @@
+[Unit]
+Description=Wild OS: sleep with the disk's key wiped (%i)
+# Lockdown (%i = lockdown) and sleep that turns cold (%i = sleep). It needs
+# the whole system: it switches the screen, freezes everyone signed in and
+# suspends the disk, so it runs as its own unit outside wildos-protectd.
+DefaultDependencies=no
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/wildos/wildos-cold %i

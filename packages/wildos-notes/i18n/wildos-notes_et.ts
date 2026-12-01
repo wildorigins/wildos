@@ -542,12 +542,12 @@
             <translation>Ettevalmistamine</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Märkmed, loendid ja ideed</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Märkmed failidena selles arvutis</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Midagi ei lahku sellest arvutist</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N kiirmärkme jaoks</translation>
         </message>
     </context>
 </TS>

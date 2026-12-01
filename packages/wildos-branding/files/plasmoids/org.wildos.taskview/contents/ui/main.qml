@@ -6,6 +6,7 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
 import WildOS.UI as UI
+import org.wildos.shell as WildOS
 
 // The Task view button beside Start: opens KWin's Overview, which shows every
 // window and the virtual desktops, as Win+Tab does. It shares Start's 46 px
@@ -19,8 +20,11 @@ PlasmoidItem {
     toolTipMainText: qsTr("Task view")
     toolTipSubText: "Win+Tab"
 
-    Layout.minimumWidth: 46
-    Layout.maximumWidth: 46
+    // The taskbar's size: 1 at Standard, everything here in proportion.
+    readonly property real s: WildOS.TaskbarStyle.scale
+
+    Layout.minimumWidth: Math.round(46 * s)
+    Layout.maximumWidth: Math.round(46 * s)
 
     // KWin's Overview is a global shortcut; invoking it through the shortcut
     // service toggles it exactly as the keys would.
@@ -42,10 +46,10 @@ PlasmoidItem {
     fullRepresentation: MouseArea {
         id: button
 
-        Layout.minimumWidth: 46
-        Layout.preferredWidth: 46
-        Layout.minimumHeight: 46
-        Layout.preferredHeight: 46
+        Layout.minimumWidth: Math.round(46 * root.s)
+        Layout.preferredWidth: Math.round(46 * root.s)
+        Layout.minimumHeight: Math.round(46 * root.s)
+        Layout.preferredHeight: Math.round(46 * root.s)
 
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.RightButton
@@ -56,7 +60,7 @@ PlasmoidItem {
         onPressed: label.hideImmediately()
         onClicked: mouse => {
             if (mouse.button === Qt.RightButton) {
-                openMenu(mouse.x);
+                openMenu(mouse.x, mouse.y);
             } else {
                 root.toggleOverview();
             }
@@ -65,18 +69,25 @@ PlasmoidItem {
         Keys.onReturnPressed: root.toggleOverview()
         Keys.onEnterPressed: root.toggleOverview()
         Keys.onSpacePressed: root.toggleOverview()
-        Keys.onMenuPressed: openMenu(width / 2)
+        Keys.onMenuPressed: openMenu(width / 2, height / 2)
 
         // It opens in a window of its own, above the taskbar, as the
-        // taskbar is too short to hold it.
-        function openMenu(px: real): void {
+        // taskbar is too short to hold it. On a rail at the left or right it
+        // opens beside the bar instead, level with where it was clicked.
+        function openMenu(px: real, py: real): void {
             menu.entries = [
                 { text: qsTr("Task view"), icon: "multitasking", shortcut: "Win+Tab", run: () => root.toggleOverview() },
                 { text: qsTr("Multitasking settings"), icon: "menu-settings", run: () => root.openSettings() }
             ];
-            const scene = button.mapToItem(null, 0, 0);
-            menu.x = Math.round(px - menu.implicitWidth / 2);
-            menu.y = Math.round(-scene.y - 12 - menu.implicitHeight);
+            if (WildOS.TaskbarStyle.vertical) {
+                const at = WildOS.TaskbarStyle.popupPosition(button, menu.implicitWidth, menu.implicitHeight, px, py);
+                menu.x = Math.round(at.x);
+                menu.y = Math.round(at.y);
+            } else {
+                const scene = button.mapToItem(null, 0, 0);
+                menu.x = Math.round(px - menu.implicitWidth / 2);
+                menu.y = Math.round(-scene.y - 12 - menu.implicitHeight);
+            }
             menu.open();
         }
 
@@ -116,9 +127,9 @@ PlasmoidItem {
 
         Rectangle {
             anchors.centerIn: parent
-            width: 40
-            height: 40
-            radius: 8
+            width: Math.round(40 * root.s)
+            height: Math.round(40 * root.s)
+            radius: 8 * root.s
             // Fades in on hover and clears at once, so moving along a list
             // never lights two items. It comes before the colour so it sees
             // the change in hover first.
@@ -145,15 +156,14 @@ PlasmoidItem {
 
         SequentialAnimation {
             id: dip
-            NumberAnimation { target: button; property: "glyphScale"; to: 0.86; duration: 35; easing.type: Easing.OutCubic }
-            NumberAnimation { target: button; property: "glyphScale"; to: 1.04; duration: 35; easing.type: Easing.OutCubic }
-            NumberAnimation { target: button; property: "glyphScale"; to: 1; duration: 30; easing.type: Easing.InOutQuad }
+            NumberAnimation { target: button; property: "glyphScale"; to: 0.86; duration: 35; easing: UI.Style.easeOut }
+            NumberAnimation { target: button; property: "glyphScale"; to: 1; duration: 65; easing: UI.Style.easeOut }
         }
 
         Kirigami.Icon {
             anchors.centerIn: parent
-            width: 26
-            height: 26
+            width: Math.round(26 * root.s)
+            height: Math.round(26 * root.s)
             roundToIconSize: false
             source: Plasmoid.icon
             scale: button.glyphScale

@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>设置</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>内容不会离开此电脑</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>备份会保存到你自己的驱动器</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>正在准备</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>已加密，保存在你自己的驱动器上</translation>
+            <source>Backs up to your own drive</source>
+            <translation>备份到你自己的驱动器</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>内容不会离开此电脑</translation>
+            <source>Encrypted</source>
+            <translation>已加密</translation>
         </message>
     </context>
 </TS>

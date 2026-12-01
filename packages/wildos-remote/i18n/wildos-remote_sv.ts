@@ -911,8 +911,8 @@
             <translation>Senaste</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Skärmarna är från slutet av din senaste session och sparas bara på den här datorn</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Skärmarna är från slutet av din senaste session</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Anslut igen</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab för att godta, fortsätt skriva för att ignorera. Historiken stannar på den här datorn</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab för att godta, fortsätt skriva för att ignorera</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Kända värdar</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Ingen molnsynkronisering</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Värdar och nycklar finns bara på den här datorn. Lösenord sparas i din nyckelring, och bara om du kryssar i det.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Inställningar</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Nytt kodavsnitt</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Kommandon som du kör ofta, redo i terminalens sidopanel och föreslagna medan du skriver. De stannar på den här datorn.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Kommandon som du kör ofta, redo i terminalens sidopanel och föreslagna medan du skriver.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminal och fjärrskrivbord i ett</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Ingen molnsynkronisering</translation>
         </message>
     </context>
     <context>

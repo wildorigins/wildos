@@ -1,3 +1,12 @@
+wildos-notes (0.1.10) trixie; urgency=medium
+
+  * The loading screen says what the app does, instead of repeating that
+    nothing leaves the PC.
+  * Its description in the Store no longer ends with a privacy promise; the
+    Store's Tracking list covers that.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:28:07 +0000
+
 wildos-notes (0.1.9) trixie; urgency=medium
 
   * In light mode a hover highlight fades in cleanly, without a grey

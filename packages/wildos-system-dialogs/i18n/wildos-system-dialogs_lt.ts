@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 atsidaro su %2, kaip palikote.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Pritaikymas neįgaliesiems</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Lipnieji klavišai išjungti</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Norėdami vėl juos įjungti, penkis kartus paspauskite Shift.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Saugos parinktys</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Įjungti lipniuosius klavišus?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Lipnieji klavišai leidžia sparčiųjų klavišų klavišus, pvz., Shift, Ctrl, Alt ir Super, spausti po vieną. Penkis kartus paspaudus Shift jie įjungiami arba išjungiami.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Klaviatūros pritaikymo neįgaliesiems parametrai</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Ne</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Įjungti</translation>
         </message>
     </context>
     <context>

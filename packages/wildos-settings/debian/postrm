@@ -19,6 +19,8 @@ if [ "$1" = "remove" ] || [ "$1" = "purge" ] || [ "$1" = "abort-install" ]; then
         fi
         dpkg-divert --package wildos-settings --remove --rename \
             --divert "/usr/share/wildos/steam-devices/$rule" "/usr/lib/udev/rules.d/$rule" >/dev/null || true
+        dpkg-divert --package wildos-settings --remove --rename \
+            --divert "/usr/share/wildos/steam-devices/valve/$rule" "/lib/udev/rules.d/$rule" >/dev/null || true
     done
     if [ -L /etc/polkit-1/rules.d/50-wildos-gamemode.rules ]; then
         rm -f /etc/polkit-1/rules.d/50-wildos-gamemode.rules

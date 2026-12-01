@@ -542,12 +542,12 @@
             <translation>S'està preparant</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Notes, llistes i idees</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Notes desades com a fitxers en aquest PC</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Res no surt d'aquest PC</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N per a una nota ràpida</translation>
         </message>
     </context>
 </TS>

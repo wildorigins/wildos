@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Posnetki, ki jih naredite, se prikažejo tukaj.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Ostane v tem računalniku</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Posnetki in prepisi</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Priprava</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Posnetki in prepisi</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Snemajte, označujte in prepisujte</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Ostane v tem računalniku</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Prepisi, narejeni v tem računalniku</translation>
         </message>
     </context>
 </TS>

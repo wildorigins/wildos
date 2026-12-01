@@ -210,7 +210,9 @@ PageScroll {
                         size: 20
                     }
                     title: qsTr("PIN")
-                    description: Pin.isSet ? qsTr("Signs you in and unlocks the lock screen. Your password still works.")
+                    description: Pin.isSet && Advanced.available && Advanced.values.fingerprint_hours > 0
+                        ? qsTr("Unlocks the lock screen. The sign-in screen asks for your password while Advanced protection's \"Fingerprint and PIN need your password sometimes\" is on.")
+                        : Pin.isSet ? qsTr("Signs you in and unlocks the lock screen. Your password still works.")
                         : qsTr("A short number that signs you in and unlocks the lock screen instead of your password")
 
                     Row {

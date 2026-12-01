@@ -1,10 +1,9 @@
 import QtQuick
 import QtQuick.Templates as T
 
-// The small capitals over a group of menu rows, "Pinned" and "Recent" in a
-// taskbar jump list (MenusShell.dc): 28px, 11px 600 text in capitals with
-// 0.04em tracking, 10px in. Menus pass over it like a separator, so arrow
-// keys never stop on it.
+// The small label over a group of menu rows, "Pinned" and "Recent" in a
+// taskbar jump list (MenusShell.dc): 28px, 11px 600 text, 10px in. Menus
+// pass over it like a separator, so arrow keys never stop on it.
 T.MenuSeparator {
     id: control
 
@@ -25,8 +24,6 @@ T.MenuSeparator {
             text: control.text
             size: 11
             font.weight: Style.weightSemiBold
-            font.capitalization: Font.AllUppercase
-            font.letterSpacing: Style.px(11) * 0.04
             color: Style.inkPlaceholder
         }
     }

@@ -1554,18 +1554,6 @@
             <translation>Pievienot kontu</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 izsekotājs bloķēts</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 izsekotāji bloķēti</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Šonedēļ, visā pastā</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Pārvietot uz augšu</translation>
         </message>
@@ -2396,10 +2384,6 @@
             <translation>Atnes savu pastu uz Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Jūsu pasts paliek pie jūsu pakalpojumu sniedzēja un šajā datorā. Attēli, kas jūs izseko, tiek bloķēti, un ziņas iekšpusē nekas nedarbojas.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Pievienot kontu</translation>
         </message>
@@ -2609,10 +2593,6 @@ Pārvietot kontu uz augšu vai uz leju: Alt+Up, Alt+Down</translation>
         <message>
             <source>Show all</source>
             <translation>Rādīt visu</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Meklēts šajā datorā. Nekas netiek sūtīts nekur citur.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3089,18 +3069,6 @@ Tēma: %4</translation>
             <translation>Jauna grupa</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Sinhronizēts ar jūsu kontiem</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Glabājas šajā datorā</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Glabājas šajā datorā, nekad pie mums</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Kārtot no Z līdz A</translation>
         </message>
@@ -3401,6 +3369,14 @@ Tēma: %4</translation>
         <message>
             <source>Copy the message's text</source>
             <translation>Kopēt ziņas tekstu</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4685,10 +4661,6 @@ Tēma: %4</translation>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud un citi IMAP konti</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Izsekotāji bloķēti</translation>
         </message>
     </context>
     <context>

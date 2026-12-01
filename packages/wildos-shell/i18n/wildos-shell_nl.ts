@@ -21,6 +21,17 @@
         </message>
     </context>
     <context>
+        <name>KeyboardName</name>
+        <message>
+            <source>Vietnamese (Telex)</source>
+            <translation>Vietnamees (Telex)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (VNI)</source>
+            <translation>Vietnamees (VNI)</translation>
+        </message>
+    </context>
+    <context>
         <name>Panel</name>
         <message>
             <source>Show the desktop</source>
@@ -37,6 +48,45 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Taakbalkinstellingen</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>Grootte van de taakbalk</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Positie</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Onder</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Boven</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Links</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Rechts</translation>
+        </message>
+    </context>
+    <context>
+        <name>TaskbarStyle</name>
+        <message>
+            <source>Small</source>
+            <translation>Klein</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>Groot</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Standaard</translation>
         </message>
     </context>
     <context>

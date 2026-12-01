@@ -37,6 +37,10 @@ class HtmlView : public QQuickPaintedItem, private litehtml::document_container
     Q_PROPERTY(int contentHeight READ contentHeight NOTIFY contentHeightChanged)
     Q_PROPERTY(int contentWidth READ contentWidth NOTIFY contentHeightChanged)
     Q_PROPERTY(QString hoveredLink READ hoveredLink NOTIFY hoveredLinkChanged)
+    // Text chosen with the mouse (drag, double-click for a word, three
+    // clicks for a line) or Ctrl+A, for Ctrl+C and the menu's Copy.
+    Q_PROPERTY(bool hasSelection READ hasSelection NOTIFY selectionChanged)
+    Q_PROPERTY(QColor selectionColor READ selectionColor WRITE setSelectionColor NOTIFY coloursChanged)
 
 public:
     explicit HtmlView(QQuickItem *parent = nullptr);
@@ -99,6 +103,20 @@ public:
     {
         return m_hoveredLink;
     }
+    bool hasSelection() const
+    {
+        return m_anchor != m_focus;
+    }
+    QColor selectionColor() const
+    {
+        return m_selectionColor;
+    }
+    void setSelectionColor(const QColor &c);
+
+    Q_INVOKABLE QString selectedText();
+    Q_INVOKABLE void copy();
+    Q_INVOKABLE void selectAll();
+    Q_INVOKABLE void clearSelection();
 
     void paint(QPainter *painter) override;
 
@@ -117,6 +135,7 @@ Q_SIGNALS:
     void contentYChanged();
     void contentHeightChanged();
     void hoveredLinkChanged();
+    void selectionChanged();
     void linkActivated(const QString &url);
     // A right click, with the link under the pointer if there is one.
     void contextRequested(const QString &link, qreal x, qreal y);
@@ -127,6 +146,9 @@ protected:
     void hoverLeaveEvent(QHoverEvent *event) override;
     void mousePressEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
+    void mouseDoubleClickEvent(QMouseEvent *event) override;
+    void keyPressEvent(QKeyEvent *event) override;
 
 private:
     // litehtml::document_container
@@ -166,6 +188,31 @@ private:
     void fetch(const QString &url);
     QFont fontFor(litehtml::uint_ptr handle) const;
 
+    // A place in the text: which run, and how many characters into it.
+    struct Caret {
+        int run = 0;
+        int offset = 0;
+        bool operator==(const Caret &o) const
+        {
+            return run == o.run && offset == o.offset;
+        }
+        bool operator<(const Caret &o) const
+        {
+            return run < o.run || (run == o.run && offset < o.offset);
+        }
+    };
+    // A word (or space) litehtml drew, where it is in the whole message.
+    struct Run {
+        QString text;
+        QRectF rect;
+        QFont font;
+    };
+    void collectRuns();
+    Caret caretAt(QPointF docPoint);
+    qreal xOf(const Run &run, int offset) const;
+    void setSelection(const Caret &anchor, const Caret &focus);
+    void drawSelection(QPainter *painter);
+
     QString m_html;
     QPointer<MessageView> m_message;
     bool m_allowRemote = false;
@@ -180,6 +227,15 @@ private:
     int m_renderedWidth = -1;
     QString m_hoveredLink;
     QString m_pressedLink;
+    QColor m_selectionColor = QColor(143, 180, 255, 90);
+    QList<Run> m_runs;
+    QList<Run> *m_collecting = nullptr;
+    bool m_runsStale = true;
+    Caret m_anchor;
+    Caret m_focus;
+    bool m_selecting = false;
+    // Three clicks in a row take the whole line.
+    qint64 m_lastDoubleClick = 0;
 
     std::unique_ptr<litehtml::context> m_context;
     litehtml::document::ptr m_document;

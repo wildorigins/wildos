@@ -1177,14 +1177,6 @@ Keep everything you do.</source>
             <translation>アプリ、または以前使っていた Windows アプリを検索</translation>
         </message>
         <message>
-            <source>No account needed</source>
-            <translation>アカウントは不要です</translation>
-        </message>
-        <message>
-            <source>The Store never asks who you are. Flathub sees your IP address when you download, like any website.</source>
-            <translation>Store が利用者を尋ねることはありません。Flathub には、他の Web サイトと同様に、ダウンロード時に IP アドレスが見えます。</translation>
-        </message>
-        <message>
             <source>Uninstall %1?</source>
             <translation>%1 をアンインストールしますか?</translation>
         </message>
@@ -1754,8 +1746,8 @@ Keep everything you do.</source>
     <context>
         <name>WildOSPage</name>
         <message>
-            <source>The apps we make. They come with Wild OS, cost nothing and need no account.</source>
-            <translation>私たちが作ったアプリです。Wild OS に付属し、無料で、アカウントは不要です。</translation>
+            <source>The apps we make. They come with Wild OS.</source>
+            <translation>私たちが作ったアプリです。Wild OS に付属しています。</translation>
         </message>
         <message>
             <source>Reinstall all</source>

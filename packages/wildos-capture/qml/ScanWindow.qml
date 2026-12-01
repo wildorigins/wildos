@@ -427,15 +427,6 @@ UI.AppWindow {
                         enabled: !win.scanner.cancelling
                         onClicked: win.scanner.cancel()
                     }
-
-                    UI.Label {
-                        Layout.fillWidth: true
-                        size: 12
-                        color: UI.Style.inkMuted
-                        wrapMode: Text.Wrap
-                        lineHeight: 1.25
-                        text: qsTr("Scans stay on this PC.")
-                    }
                 }
             }
 

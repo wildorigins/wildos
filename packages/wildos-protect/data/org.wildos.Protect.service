@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.wildos.Protect
+Exec=/bin/false
+User=root
+SystemdService=wildos-protectd.service

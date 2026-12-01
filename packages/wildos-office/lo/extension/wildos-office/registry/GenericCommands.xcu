@@ -6,7 +6,6 @@
       <node oor:name=".uno:AddDirect">
         <prop oor:name="Label"><value xml:lang="en-US">New</value><value xml:lang="en-GB">New</value></prop>
         <prop oor:name="PopupLabel"><value xml:lang="en-US">New</value><value xml:lang="en-GB">New</value></prop>
-        <prop oor:name="ContextLabel"><value xml:lang="en-US">New</value><value xml:lang="en-GB">New</value></prop>
       </node>
       <node oor:name=".uno:ArrowShapes">
         <prop oor:name="Label"><value xml:lang="en-US">Arrows</value><value xml:lang="en-GB">Arrows</value></prop>
@@ -94,6 +93,10 @@
       </node>
       <node oor:name=".uno:FontworkGalleryFloater">
         <prop oor:name="Label"><value xml:lang="en-US">Word art</value><value xml:lang="en-GB">Word art</value></prop>
+      </node>
+      <node oor:name=".uno:FormatPaintbrush">
+        <prop oor:name="Label"><value xml:lang="en-US">Clone</value><value xml:lang="en-GB">Clone</value></prop>
+        <prop oor:name="ContextLabel"><value xml:lang="en-US">Clone Formatting</value></prop>
       </node>
       <node oor:name=".uno:FullScreen">
         <prop oor:name="Label"><value xml:lang="en-US">Full screen</value><value xml:lang="en-GB">Full screen</value></prop>

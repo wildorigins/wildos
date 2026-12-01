@@ -911,8 +911,8 @@
             <translation>Recenti</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Gli schermi sono quelli della fine dell'ultima sessione, conservati solo su questo PC</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Gli schermi sono quelli della fine dell'ultima sessione</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Riconnetti</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Premi Tab per accettare, continua a digitare per ignorare. La cronologia resta su questo PC</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Premi Tab per accettare, continua a digitare per ignorare</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Host noti</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Nessuna sincronizzazione nel cloud</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Host e chiavi restano solo su questo PC. Le password vanno nel tuo portachiavi, e solo se lo selezioni.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Impostazioni</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Nuovo snippet</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Comandi che esegui spesso, pronti nel pannello laterale del terminale e proposti mentre digiti. Restano su questo PC.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Comandi che esegui spesso, pronti nel pannello laterale del terminale e proposti mentre digiti.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminal e desktop remoto in uno</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Nessuna sincronizzazione nel cloud</translation>
         </message>
     </context>
     <context>

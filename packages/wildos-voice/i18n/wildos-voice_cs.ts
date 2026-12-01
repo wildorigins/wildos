@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Nahrávky, které pořídíte, se zobrazí zde.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Zůstává v tomto počítači</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Nahrávky a přepisy</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Příprava</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Nahrávky a přepisy</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Nahrávejte, označujte a přepisujte</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Zůstává v tomto počítači</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Přepisy vytvořené v tomto počítači</translation>
         </message>
     </context>
 </TS>

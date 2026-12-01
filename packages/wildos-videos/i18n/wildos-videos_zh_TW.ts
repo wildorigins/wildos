@@ -20,8 +20,8 @@
             <translation>隱藏清單</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>從您上次停止的地方繼續，僅限這部電腦</translation>
+            <source>Picks up where you left off</source>
+            <translation>從您上次停止的地方繼續</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>正在準備</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>您的影片，在這部電腦上</translation>
+            <source>Plays almost any video file</source>
+            <translation>幾乎能播放任何影片檔案</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>不串流任何內容</translation>
+            <source>Picks up where you left off</source>
+            <translation>從您上次停止的地方繼續</translation>
         </message>
     </context>
 </TS>

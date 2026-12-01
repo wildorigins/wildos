@@ -1,0 +1,14 @@
+[Unit]
+Description=Wild OS phone link
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.wildos.Link
+ExecStart=/usr/libexec/wildos/wildos-link --type desktop
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

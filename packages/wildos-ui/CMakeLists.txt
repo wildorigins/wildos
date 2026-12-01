@@ -44,6 +44,7 @@ qt_add_qml_module(wildosui
         src/secretcopy.cpp src/secretcopy.h
         src/timeformat.cpp src/timeformat.h src/clockformat.h
         src/translations.cpp
+        src/smoothwheel.cpp
 )
 
 target_include_directories(wildosui PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)

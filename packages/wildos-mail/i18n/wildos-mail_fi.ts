@@ -1553,18 +1553,6 @@
             <translation>Lisää tili</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 seuranta estetty</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 seurantaa estetty</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Tällä viikolla, kaikesta sähköpostista</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Siirrä ylös</translation>
         </message>
@@ -2393,10 +2381,6 @@
             <translation>Tuo sähköpostisi Wild OS:ään</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Sähköpostisi pysyy palveluntarjoajallasi ja tässä tietokoneessa. Sinua seuraavat kuvat estetään, eikä viestin sisällä suoriteta mitään.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Lisää tili</translation>
         </message>
@@ -2606,10 +2590,6 @@ Siirrä tiliä ylös tai alas: Alt+Ylös, Alt+Alas</translation>
         <message>
             <source>Show all</source>
             <translation>Näytä kaikki</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Haettu tästä tietokoneesta. Mitään ei lähetetä minnekään.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3086,18 +3066,6 @@ Aihe: %4</translation>
             <translation>Uusi ryhmä</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Synkronoitu tiliesi kanssa</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Säilytetään tässä tietokoneessa</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Tallennettu tähän tietokoneeseen, ei koskaan meille</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Lajittelu Ö-A</translation>
         </message>
@@ -3398,6 +3366,14 @@ Aihe: %4</translation>
         <message>
             <source>Copy the message's text</source>
             <translation>Kopioi viestin teksti</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4682,10 +4658,6 @@ Aihe: %4</translation>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud ja muut IMAP-tilit</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Seurannat estetty</translation>
         </message>
     </context>
     <context>

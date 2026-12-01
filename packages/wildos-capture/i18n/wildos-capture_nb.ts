@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Marker det, og lagre eller del</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Skjermbilder og skjermopptak</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Ingenting forlater denne PC-en</translation>
+            <source>Saves to Pictures</source>
+            <translation>Lagrer i Bilder</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Avbryt</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Skanninger blir på denne PC-en.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

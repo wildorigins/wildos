@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>Naujas grojaraštis</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>Aplankas Muzika</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>Jūsų failai, niekas netransliuojama</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>Atidaryti aplanką Muzika programoje Failai</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>Ruošiama</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>Jūsų dainos, šiame kompiuteryje</translation>
+            <source>Plays the music on this PC</source>
+            <translation>Groja šiame kompiuteryje esančią muziką</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

@@ -2075,6 +2075,7 @@ def main():
     Gio.bus_own_name_on_connection(bus, config.BUS_NAME, Gio.BusNameOwnerFlags.NONE,
                                    lambda conn, name: log(f"winmoded: serving {name}"), lost)
     GLib.unix_signal_add(GLib.PRIORITY_HIGH, 15, loop.quit)
+    dbusutil.exit_when_unused(loop)
     loop.run()
     # Stopped as the PC shuts down while Windows is being saved: half a save
     # would not load back, so it is let finish (systemd allows 120 s and,

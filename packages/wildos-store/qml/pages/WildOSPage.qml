@@ -22,7 +22,7 @@ PageFlick {
 
     PageTitle {
         title: "Wild OS"
-        subtitle: qsTr("The apps we make. They come with Wild OS, cost nothing and need no account.")
+        subtitle: qsTr("The apps we make. They come with Wild OS.")
 
         PillButton {
             visible: page.removed.length > 0 || page.putting.length > 0

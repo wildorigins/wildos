@@ -1366,9 +1366,5 @@
             <source>Screen, pump and fans</source>
             <translation>Ekranas, siurblys ir ventiliatoriai</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Niekas nepalieka šio kompiuterio</translation>
-        </message>
     </context>
 </TS>

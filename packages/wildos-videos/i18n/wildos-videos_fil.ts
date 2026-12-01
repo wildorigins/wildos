@@ -20,8 +20,8 @@
             <translation>Itago ang listahan</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Nagpapatuloy kung saan ka huminto, sa PC na ito lang</translation>
+            <source>Picks up where you left off</source>
+            <translation>Nagpapatuloy kung saan ka huminto</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Naghahanda</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Ang mga video mo, sa PC na ito</translation>
+            <source>Plays almost any video file</source>
+            <translation>Pinapatugtog ang halos anumang video file</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Walang na-stream</translation>
+            <source>Picks up where you left off</source>
+            <translation>Nagpapatuloy kung saan ka huminto</translation>
         </message>
     </context>
 </TS>

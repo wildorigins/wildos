@@ -59,8 +59,8 @@ QObject *makeSplash(QQmlEngine *engine)
         {QStringLiteral("accent"), QColor(QStringLiteral("#ffd040"))},
         {QStringLiteral("accentDeep"), QColor(QStringLiteral("#e08c00"))},
         {QStringLiteral("status"), QCoreApplication::translate("main", "Getting ready")},
-        {QStringLiteral("noteStart"), QCoreApplication::translate("main", "Notes, lists and ideas")},
-        {QStringLiteral("noteEnd"), QCoreApplication::translate("main", "Nothing leaves this PC")},
+        {QStringLiteral("noteStart"), QCoreApplication::translate("main", "Notes kept as files on this PC")},
+        {QStringLiteral("noteEnd"), QCoreApplication::translate("main", "Super+N for a quick note")},
         {QStringLiteral("showDelay"), 0},
         {QStringLiteral("minimumTime"), 900},
     };

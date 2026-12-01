@@ -1,0 +1,166 @@
+#!/usr/bin/python3
+# Windows drives for games, for Settings > Gaming.
+#
+#   list          JSON: the NTFS partitions, where each is mounted, and which
+#                 are set up to mount at start-up (runs as the user)
+#   add UUID      mount it at start-up for the person asking (pkexec)
+#   remove UUID   stop mounting it (pkexec)
+#
+# A drive is added as an /etc/fstab line, so it is there before anyone signs
+# in and Steam's links to its games always resolve. Windows marks a drive
+# hibernated when Fast Startup is on (the default), and writing to it then
+# can lose what Windows has open, so such a drive is refused (exit 14) and
+# Settings says how to turn Fast Startup off.
+
+import json
+import os
+import pwd
+import re
+import subprocess
+import sys
+
+MARK = "# Wild OS: Windows games"
+FSTAB = "/etc/fstab"
+
+
+def partitions():
+    out = subprocess.run(["lsblk", "-J", "-b", "-o", "UUID,LABEL,FSTYPE,SIZE,MOUNTPOINTS,PATH"],
+                         capture_output=True, text=True)
+    found = []
+
+    def walk(devices):
+        for dev in devices:
+            if dev.get("fstype") == "ntfs" and dev.get("uuid"):
+                found.append(dev)
+            walk(dev.get("children") or [])
+
+    walk(json.loads(out.stdout or "{}").get("blockdevices", []))
+    return found
+
+
+def fstab_lines():
+    try:
+        with open(FSTAB) as f:
+            return f.read().splitlines()
+    except OSError:
+        return []
+
+
+def fstab_entry(uuid):
+    """The fstab line for this drive, whoever wrote it, and its mount point."""
+    for line in fstab_lines():
+        fields = line.split()
+        if len(fields) >= 2 and not line.lstrip().startswith("#") and fields[0] in ("UUID=" + uuid,
+                                                                                     "/dev/disk/by-uuid/" + uuid):
+            return fields[1].replace("\\040", " ")
+    return None
+
+
+def list_drives():
+    drives = []
+    for dev in partitions():
+        mounts = [m for m in (dev.get("mountpoints") or []) if m]
+        size = int(dev.get("size") or 0)
+        # Windows' recovery partition and other small system ones hold no games.
+        if size < 8 * 10**9:
+            continue
+        mount = mounts[0] if mounts else ""
+        drives.append({"uuid": dev["uuid"], "label": dev.get("label") or "", "sizeGB": round(size / 1e9),
+                       "mount": mount, "startup": fstab_entry(dev["uuid"]) or "",
+                       "windows": bool(mount) and os.path.isdir(os.path.join(mount, "Windows", "System32"))})
+    print(json.dumps(drives))
+    return 0
+
+
+def free_mount_point():
+    for name in ["windows"] + ["windows-%d" % n for n in range(2, 20)]:
+        path = "/mnt/" + name
+        if not os.path.exists(path) or (os.path.isdir(path) and not os.listdir(path)
+                                        and subprocess.run(["mountpoint", "-q", path]).returncode != 0):
+            return path
+    return None
+
+
+def caller():
+    uid = int(os.environ.get("PKEXEC_UID", "-1"))
+    if uid < 1000:
+        return None
+    try:
+        return pwd.getpwuid(uid)
+    except KeyError:
+        return None
+
+
+def add(uuid):
+    if not re.fullmatch(r"[0-9A-Fa-f]{16}", uuid):
+        return 2
+    user = caller()
+    if not user:
+        return 2
+    dev = next((d for d in partitions() if d["uuid"] == uuid), None)
+    if not dev:
+        return 2
+    if fstab_entry(uuid):
+        return 0
+    # The probe asks the driver itself: 14 is hibernated (Fast Startup),
+    # 15 not shut down cleanly.
+    probe = subprocess.run(["ntfs-3g.probe", "--readwrite", dev["path"]], capture_output=True)
+    if probe.returncode in (14, 15):
+        return probe.returncode
+    # A manual mount (Files, say) is undone first; it may be read-only.
+    for mount in [m for m in (dev.get("mountpoints") or []) if m]:
+        subprocess.run(["umount", mount])
+    target = free_mount_point()
+    if not target:
+        return 4
+    os.makedirs(target, exist_ok=True)
+    options = "uid=%d,gid=%d,windows_names,big_writes,noatime,nofail,x-systemd.device-timeout=10s" % (
+        user.pw_uid, user.pw_gid)
+    lines = fstab_lines()
+    lines += [MARK, "UUID=%s %s ntfs-3g %s 0 0" % (uuid, target, options)]
+    with open(FSTAB + ".wildos-new", "w") as f:
+        f.write("\n".join(lines) + "\n")
+    os.replace(FSTAB + ".wildos-new", FSTAB)
+    subprocess.run(["systemctl", "daemon-reload"])
+    if subprocess.run(["mount", target]).returncode != 0:
+        remove(uuid)
+        return 5
+    return 0
+
+
+def remove(uuid):
+    if not re.fullmatch(r"[0-9A-Fa-f]{16}", uuid):
+        return 2
+    target = fstab_entry(uuid)
+    lines = fstab_lines()
+    kept = []
+    for line in lines:
+        fields = line.split()
+        if fields[:1] == ["UUID=" + uuid] and not line.lstrip().startswith("#"):
+            if kept and kept[-1] == MARK:
+                kept.pop()
+            continue
+        kept.append(line)
+    if kept != lines:
+        with open(FSTAB + ".wildos-new", "w") as f:
+            f.write("\n".join(kept) + "\n")
+        os.replace(FSTAB + ".wildos-new", FSTAB)
+        subprocess.run(["systemctl", "daemon-reload"])
+    if target and subprocess.run(["mountpoint", "-q", target]).returncode == 0:
+        subprocess.run(["umount", target])
+    return 0
+
+
+def main(argv):
+    if len(argv) >= 2 and argv[1] == "list":
+        return list_drives()
+    if len(argv) >= 3 and argv[1] == "add":
+        return add(argv[2])
+    if len(argv) >= 3 and argv[1] == "remove":
+        return remove(argv[2])
+    sys.stderr.write("usage: settings-windows-drives list | add UUID | remove UUID\n")
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

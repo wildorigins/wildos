@@ -1,0 +1,490 @@
+#!/usr/bin/python3
+# Wild OS Proton for the person signed in: installs the pinned GE-Proton as a
+# Steam compatibility tool with Wild OS's launcher in front, makes it Steam's
+# default, and adds games installed on Windows drives to Steam without
+# copying them. Settings > Gaming runs it; so does a login service, which
+# keeps everything in step after updates and after time spent in Windows.
+#
+#   status            JSON for Settings
+#   install           download and set up the pinned version (prints progress N)
+#   ensure            what the login service runs: update, sync, apply
+#   default on|off    Wild OS Proton for every Windows game
+#   hdr auto|off      HDR in games when the desktop is in HDR
+#   sync              link games from Windows drives into Steam
+#   apply [--wait]    write what Steam's config needs (waits for Steam to close)
+
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+
+SHARE = os.environ.get("WILDOS_PROTON_SHARE", "/usr/share/wildos-proton")
+HOME = os.path.expanduser("~")
+CONFIG = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.join(HOME, ".config")), "wildos")
+STATE = os.path.join(os.environ.get("XDG_STATE_HOME", os.path.join(HOME, ".local", "state")), "wildos-proton")
+CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.join(HOME, ".cache")), "wildos-proton")
+TOOL_NAME = "wildos-proton"
+DISPLAY_NAME = "Wild OS Proton"
+
+# Windows-only runtimes and tools a Windows Steam library holds; Linux Steam
+# brings its own.
+SKIP_APPS = {"228980", "1070560", "1391110", "1628350", "1493710", "2180100", "2348590", "4183110"}
+SKIP_DIRS = {"steamworks shared", "steam controller configs", "steamlinuxruntime", "steamlinuxruntime_sniper",
+             "steamlinuxruntime_soldier", "proton - experimental"}
+SYSTEM_USERS = {"public", "default", "default user", "all users", "defaultapppool", "wdagutilityaccount"}
+
+
+def pinned():
+    with open(os.path.join(SHARE, "pinned.json")) as f:
+        return json.load(f)
+
+
+# Valve's KeyValues text format, as Steam writes it: quoted keys, quoted
+# values or braced blocks. Order is kept so a rewrite changes only our keys.
+
+def vdf_load(text):
+    tokens = re.findall(r'"((?:[^"\\]|\\.)*)"|([{}])', re.sub(r"//[^\n]*", "", text))
+    stack = [{}]
+    key = None
+    for quoted, brace in tokens:
+        if brace == "{":
+            block = {}
+            stack[-1][key] = block
+            stack.append(block)
+            key = None
+        elif brace == "}":
+            stack.pop()
+        elif key is None:
+            key = quoted
+        else:
+            stack[-1][key] = quoted.replace('\\"', '"').replace("\\\\", "\\")
+            key = None
+    return stack[0]
+
+
+def vdf_dump(data, depth=0):
+    out = []
+    pad = "\t" * depth
+    for key, value in data.items():
+        if isinstance(value, dict):
+            out.append('%s"%s"\n%s{\n%s%s}\n' % (pad, key, pad, vdf_dump(value, depth + 1), pad))
+        else:
+            out.append('%s"%s"\t\t"%s"\n' % (pad, key, value.replace("\\", "\\\\").replace('"', '\\"')))
+    return "".join(out)
+
+
+def vdf_read(path):
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            return vdf_load(f.read())
+    except OSError:
+        return None
+
+
+def write_file(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    part = path + ".wildos-new"
+    with open(part, "w", encoding="utf-8") as f:
+        f.write(text)
+    os.replace(part, path)
+
+
+def read_json(path, default):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def write_json(path, data):
+    write_file(path, json.dumps(data, indent=2) + "\n")
+
+
+def steam_root():
+    for path in (os.path.join(HOME, ".local", "share", "Steam"), os.path.join(HOME, ".steam", "debian-installation"),
+                 os.path.join(HOME, ".steam", "steam")):
+        if os.path.isfile(os.path.join(path, "steam.sh")) or os.path.isdir(os.path.join(path, "steamapps")):
+            return os.path.realpath(path)
+    return None
+
+
+def steam_running():
+    try:
+        with open(os.path.join(HOME, ".steam", "steam.pid")) as f:
+            pid = int(f.read().strip())
+        with open("/proc/%d/comm" % pid) as f:
+            return f.read().strip() in ("steam", "steamwebhelper")
+    except (OSError, ValueError):
+        return False
+
+
+def tool_dir(root):
+    return os.path.join(root, "compatibilitytools.d", TOOL_NAME)
+
+
+def installed_version(root):
+    try:
+        with open(os.path.join(tool_dir(root), "version")) as f:
+            return f.read().strip()
+    except (OSError, TypeError):
+        return None
+
+
+def prefs():
+    return read_json(os.path.join(CONFIG, "proton.json"), {})
+
+
+def set_pref(key, value):
+    data = prefs()
+    data[key] = value
+    write_json(os.path.join(CONFIG, "proton.json"), data)
+
+
+# Installing
+
+def write_tool_files(root):
+    """The parts of the tool that are Wild OS's, copied rather than linked:
+    Steam's container sees the host's /usr only under /run/host."""
+    tool = tool_dir(root)
+    shutil.copy2(os.path.join(SHARE, "wildos-run"), os.path.join(tool, "wildos-run"))
+    os.chmod(os.path.join(tool, "wildos-run"), 0o755)
+    runtime = "4183110"
+    ge_manifest = vdf_read(os.path.join(tool, "ge", "toolmanifest.vdf"))
+    if ge_manifest and ge_manifest.get("manifest", {}).get("require_tool_appid"):
+        runtime = ge_manifest["manifest"]["require_tool_appid"]
+    write_file(os.path.join(tool, "toolmanifest.vdf"), vdf_dump({"manifest": {
+        "version": "2", "commandline": "/wildos-run %verb%", "require_tool_appid": runtime,
+        "use_sessions": "1", "compatmanager_layer_name": "proton"}}))
+    write_file(os.path.join(tool, "compatibilitytool.vdf"), vdf_dump({"compatibilitytools": {"compat_tools": {
+        TOOL_NAME: {"install_path": ".", "display_name": DISPLAY_NAME,
+                    "from_oslist": "windows", "to_oslist": "linux"}}}}))
+
+
+def install():
+    root = steam_root()
+    if not root:
+        print("error nosteam", flush=True)
+        return 3
+    pin = pinned()
+    tool = tool_dir(root)
+    if installed_version(root) == pin["version"]:
+        write_tool_files(root)
+        return 0
+    os.makedirs(CACHE, exist_ok=True)
+    tarball = os.path.join(CACHE, pin["file"])
+    digest = hashlib.sha512()
+    try:
+        with urllib.request.urlopen(pin["url"], timeout=60) as response, open(tarball + ".part", "wb") as out:
+            total = int(response.headers.get("Content-Length") or pin.get("size") or 0)
+            done, shown = 0, -1
+            while True:
+                block = response.read(1 << 20)
+                if not block:
+                    break
+                digest.update(block)
+                out.write(block)
+                done += len(block)
+                percent = done * 100 // total if total else 0
+                if percent != shown:
+                    print("progress %d" % percent, flush=True)
+                    shown = percent
+    except OSError as error:
+        print("error download %s" % error, flush=True)
+        return 4
+    if digest.hexdigest() != pin["sha512"]:
+        os.unlink(tarball + ".part")
+        print("error checksum", flush=True)
+        return 5
+    os.replace(tarball + ".part", tarball)
+    print("progress unpack", flush=True)
+    staging = tool + ".wildos-new"
+    shutil.rmtree(staging, ignore_errors=True)
+    os.makedirs(staging)
+    if subprocess.run(["tar", "-xzf", tarball, "-C", staging, "--no-same-owner"]).returncode != 0:
+        shutil.rmtree(staging, ignore_errors=True)
+        print("error unpack", flush=True)
+        return 6
+    top = [name for name in os.listdir(staging) if os.path.isdir(os.path.join(staging, name))]
+    if len(top) != 1 or not os.path.isfile(os.path.join(staging, top[0], "proton")):
+        shutil.rmtree(staging, ignore_errors=True)
+        print("error unpack", flush=True)
+        return 6
+    os.rename(os.path.join(staging, top[0]), os.path.join(staging, "ge"))
+    with open(os.path.join(staging, "version"), "w") as f:
+        f.write(pin["version"] + "\n")
+    old = tool + ".wildos-old"
+    shutil.rmtree(old, ignore_errors=True)
+    if os.path.exists(tool):
+        os.rename(tool, old)
+    os.rename(staging, tool)
+    shutil.rmtree(old, ignore_errors=True)
+    write_tool_files(root)
+    os.unlink(tarball)
+    print("progress done", flush=True)
+    return 0
+
+
+# Windows drives
+
+def fstab_mounts():
+    """Windows drives mounted at every start-up, from /etc/fstab: only these
+    are safe to link games from, as a link to a drive mounted by hand breaks
+    at the next start-up."""
+    out = subprocess.run(["findmnt", "--fstab", "-J", "-o", "TARGET,SOURCE,FSTYPE"], capture_output=True, text=True)
+    try:
+        entries = json.loads(out.stdout).get("filesystems", [])
+    except ValueError:
+        return []
+    return [e["target"] for e in entries if e.get("fstype") in ("ntfs-3g", "ntfs", "ntfs3", "fuseblk")]
+
+
+def mounted(path):
+    return subprocess.run(["mountpoint", "-q", path]).returncode == 0
+
+
+def windows_user(mount):
+    users = os.path.join(mount, "Users")
+    try:
+        names = [n for n in os.listdir(users) if n.lower() not in SYSTEM_USERS
+                 and os.path.isdir(os.path.join(users, n)) and not n.startswith(".")]
+    except OSError:
+        return None
+    # The account used last: its registry hive is written at every sign-out.
+    def last_used(name):
+        try:
+            return os.path.getmtime(os.path.join(users, name, "NTUSER.DAT"))
+        except OSError:
+            return 0
+    names.sort(key=last_used, reverse=True)
+    return names[0] if names and last_used(names[0]) else None
+
+
+def windows_libraries(mounts):
+    """Every Steam library on the drives, including those Windows Steam knows
+    by a drive letter, found by their path under each drive."""
+    found = []
+    relative = {"Program Files (x86)/Steam", "Program Files/Steam", "SteamLibrary", "Steam", "Games/SteamLibrary",
+                "Games/Steam"}
+    for mount in mounts:
+        for base in ("Program Files (x86)/Steam", "Program Files/Steam"):
+            folders = vdf_read(os.path.join(mount, base, "steamapps", "libraryfolders.vdf")) or {}
+            for entry in (folders.get("libraryfolders") or {}).values():
+                if isinstance(entry, dict) and entry.get("path"):
+                    path = entry["path"].replace("\\\\", "\\")
+                    relative.add(re.sub(r"^[A-Za-z]:\\?", "", path).replace("\\", "/"))
+    for mount in mounts:
+        for rel in sorted(relative):
+            apps = os.path.join(mount, rel, "steamapps")
+            if os.path.isdir(apps) and os.path.realpath(apps) not in [os.path.realpath(f) for f in found]:
+                found.append(apps)
+    return found
+
+
+def linux_libraries(root):
+    folders = vdf_read(os.path.join(root, "steamapps", "libraryfolders.vdf")) or {}
+    paths = [os.path.join(root, "steamapps")]
+    for entry in (folders.get("libraryfolders") or {}).values():
+        if isinstance(entry, dict) and entry.get("path"):
+            apps = os.path.join(entry["path"], "steamapps")
+            if os.path.realpath(apps) not in [os.path.realpath(p) for p in paths]:
+                paths.append(apps)
+    return paths
+
+
+def sync():
+    root = steam_root()
+    if not root:
+        return 3
+    mounts = [m for m in fstab_mounts() if mounted(m)]
+    drives = [{"mount": m, "user": windows_user(m)} for m in mounts]
+    write_json(os.path.join(CONFIG, "windows-games.json"), {"drives": drives})
+    state_path = os.path.join(STATE, "linked.json")
+    linked = read_json(state_path, {})
+    target_apps = os.path.join(root, "steamapps")
+    os.makedirs(os.path.join(target_apps, "common"), exist_ok=True)
+    ours = {os.path.realpath(p) for p in linux_libraries(root)}
+    seen = set()
+    for library in windows_libraries(mounts):
+        if os.path.realpath(library) in ours:
+            continue
+        for name in sorted(os.listdir(library)):
+            match = re.fullmatch(r"appmanifest_(\d+)\.acf", name)
+            if not match or match.group(1) in SKIP_APPS:
+                continue
+            appid = match.group(1)
+            manifest = vdf_read(os.path.join(library, name)) or {}
+            state = manifest.get("AppState") or {}
+            installdir = state.get("installdir", "")
+            game = os.path.join(library, "common", installdir)
+            # Bit 4 is "fully installed"; anything mid-update stays in Windows.
+            try:
+                flags = int(state.get("StateFlags", "0"))
+            except ValueError:
+                flags = 0
+            if not installdir or installdir.lower() in SKIP_DIRS or not flags & 4 or not os.path.isdir(game):
+                continue
+            seen.add(appid)
+            if appid in linked:
+                continue
+            link = os.path.join(target_apps, "common", installdir)
+            # Linked by hand before Wild OS did it: taken over as is.
+            if os.path.islink(link) and os.path.realpath(link) == os.path.realpath(game) \
+                    and os.path.exists(os.path.join(target_apps, name)):
+                linked[appid] = {"name": state.get("name", installdir), "link": link, "target": os.readlink(link),
+                                 "manifest": os.path.join(target_apps, name)}
+                continue
+            if any(os.path.exists(os.path.join(lib, name)) for lib in linux_libraries(root)):
+                continue
+            if os.path.lexists(link):
+                continue
+            os.symlink(game, link)
+            state.pop("LauncherPath", None)
+            write_file(os.path.join(target_apps, name), vdf_dump({"AppState": state}))
+            linked[appid] = {"name": state.get("name", installdir), "link": link, "target": game,
+                             "manifest": os.path.join(target_apps, name)}
+    for appid in list(linked):
+        entry = linked[appid]
+        if appid in seen and os.path.isdir(entry["target"]):
+            continue
+        # Gone from Windows, or its drive is no longer set up: remove only
+        # what is still ours.
+        if os.path.islink(entry["link"]) and os.readlink(entry["link"]) == entry["target"]:
+            os.unlink(entry["link"])
+            try:
+                os.unlink(entry["manifest"])
+            except OSError:
+                pass
+        del linked[appid]
+    write_json(state_path, linked)
+    return 0
+
+
+# Steam's config
+
+def apply(wait):
+    """CompatToolMapping in Steam's config.vdf: "0" is the default for every
+    Windows game, and games linked from Windows are pinned to Wild OS Proton
+    so Steam never swaps their Windows files for a Linux build. Steam keeps
+    this file in memory and writes it back as it closes, so it is changed
+    only while Steam is closed."""
+    root = steam_root()
+    if not root:
+        return 3
+    while steam_running():
+        if not wait:
+            return 2
+        time.sleep(5)
+    path = os.path.join(root, "config", "config.vdf")
+    config = vdf_read(path)
+    if config is None:
+        return 0
+    steam = config.setdefault("InstallConfigStore", {}).setdefault("Software", {}).setdefault(
+        "Valve", {}).setdefault("Steam", {})
+    mapping = steam.setdefault("CompatToolMapping", {})
+    data = prefs()
+    tool_ready = installed_version(root) is not None
+    before = json.dumps(mapping, sort_keys=True)
+    default = mapping.get("0", {})
+    if data.get("default", True) and tool_ready:
+        if default.get("name") != TOOL_NAME:
+            if default.get("name"):
+                set_pref("previous_default", default.get("name"))
+            mapping["0"] = {"name": TOOL_NAME, "config": "", "priority": "75"}
+    elif default.get("name") == TOOL_NAME:
+        previous = data.get("previous_default")
+        if previous:
+            mapping["0"] = {"name": previous, "config": "", "priority": "75"}
+        else:
+            del mapping["0"]
+    linked = read_json(os.path.join(STATE, "linked.json"), {})
+    for appid in linked:
+        if tool_ready and appid not in mapping:
+            mapping[appid] = {"name": TOOL_NAME, "config": "", "priority": "250"}
+    for appid in [a for a, v in mapping.items() if a != "0" and isinstance(v, dict) and v.get("name") == TOOL_NAME]:
+        if appid not in linked:
+            del mapping[appid]
+    if json.dumps(mapping, sort_keys=True) != before:
+        shutil.copy2(path, path + ".wildos-backup")
+        write_file(path, vdf_dump(config))
+    return 0
+
+
+def apply_later():
+    """Hands the config change to a user service, so it still happens after
+    Settings closes, once Steam does."""
+    if apply(False) == 2:
+        subprocess.run(["systemd-run", "--user", "--collect", "--quiet", "--unit", "wildos-proton-apply",
+                        "/usr/bin/wildos-proton", "apply", "--wait"],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def status():
+    root = steam_root()
+    pin = pinned()
+    data = prefs()
+    linked = read_json(os.path.join(STATE, "linked.json"), {})
+    drives = read_json(os.path.join(CONFIG, "windows-games.json"), {}).get("drives", [])
+    config = vdf_read(os.path.join(root, "config", "config.vdf")) if root else None
+    mapping = (((((config or {}).get("InstallConfigStore") or {}).get("Software") or {}).get("Valve") or {})
+               .get("Steam") or {}).get("CompatToolMapping") or {}
+    print(json.dumps({
+        "steam": bool(root),
+        "steamRunning": steam_running(),
+        "installed": installed_version(root) if root else None,
+        "pinned": pin["version"],
+        "sizeMB": pin.get("size", 0) // (1024 * 1024),
+        "default": data.get("default", True),
+        "defaultApplied": (mapping.get("0") or {}).get("name") == TOOL_NAME,
+        "hdr": data.get("hdr", "auto"),
+        "drives": [{"mount": d["mount"], "user": d.get("user") or "",
+                    "games": sorted(v["name"] for v in linked.values() if v["target"].startswith(d["mount"] + "/"))}
+                   for d in drives],
+    }))
+    return 0
+
+
+def main(argv):
+    command = argv[1] if len(argv) > 1 else "status"
+    if command == "status":
+        return status()
+    if command == "install":
+        code = install()
+        if code == 0:
+            apply_later()
+        return code
+    if command == "ensure":
+        root = steam_root()
+        if not root:
+            return 0
+        if installed_version(root) and installed_version(root) != pinned()["version"]:
+            install()
+        elif installed_version(root):
+            write_tool_files(root)
+        sync()
+        apply_later()
+        return 0
+    if command == "default" and len(argv) > 2:
+        set_pref("default", argv[2] == "on")
+        apply_later()
+        return 0
+    if command == "hdr" and len(argv) > 2:
+        set_pref("hdr", "off" if argv[2] == "off" else "auto")
+        return 0
+    if command == "sync":
+        code = sync()
+        apply_later()
+        return code
+    if command == "apply":
+        return apply("--wait" in argv)
+    sys.stderr.write(__doc__ if __doc__ else "usage: wildos-proton status|install|ensure|default|hdr|sync|apply\n")
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

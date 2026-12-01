@@ -1,3 +1,9 @@
+wildos-welcome (0.1.12) trixie; urgency=medium
+
+  * Setup finds the taskbar by its widgets, not as the first panel.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 10:11:45 +0000
+
 wildos-welcome (0.1.11) trixie; urgency=medium
 
   * The language and time zone on the first start have search boxes, so

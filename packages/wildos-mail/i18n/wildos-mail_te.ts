@@ -1553,18 +1553,6 @@
             <translation>ఖాతాను జోడించు</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 ట్రాకర్ బ్లాక్ చేయబడింది</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 ట్రాకర్‌లు బ్లాక్ చేయబడ్డాయి</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>ఈ వారం, అన్ని మెయిల్‌లలో</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>పైకి జరుపు</translation>
         </message>
@@ -2393,10 +2381,6 @@
             <translation>మీ మెయిల్‌ను Wild OSకి తీసుకురండి</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>మీ మెయిల్ మీ ప్రొవైడర్ దగ్గర మరియు ఈ PCలో ఉంటుంది. మిమ్మల్ని ట్రాక్ చేసే చిత్రాలు బ్లాక్ చేయబడతాయి, మరియు సందేశం లోపల ఏదీ నడవదు.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>ఖాతాను జోడించు</translation>
         </message>
@@ -2606,10 +2590,6 @@ Move an account up or down: Alt+Up, Alt+Down</source>
         <message>
             <source>Show all</source>
             <translation>అన్నీ చూపించు</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>ఈ PCలో శోధించబడింది. ఏదీ ఎక్కడికీ పంపబడదు.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3086,18 +3066,6 @@ Subject: %4</source>
             <translation>కొత్త గ్రూప్</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>మీ ఖాతాలతో సమకాలీకరించబడింది</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>ఈ PCలో ఉంచబడింది</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>ఈ PCలో నిల్వ చేయబడింది, మా దగ్గర ఎప్పుడూ కాదు</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Z నుండి A వరకు క్రమబద్ధీకరించు</translation>
         </message>
@@ -3398,6 +3366,14 @@ Subject: %4</source>
         <message>
             <source>Copy the message's text</source>
             <translation>సందేశం వచనాన్ని కాపీ చేయి</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4682,10 +4658,6 @@ Subject: %4</source>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud మరియు ఇతర IMAP ఖాతాలు</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>ట్రాకర్‌లు బ్లాక్ చేయబడ్డాయి</translation>
         </message>
     </context>
     <context>

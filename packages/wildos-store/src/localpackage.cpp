@@ -168,11 +168,42 @@ QString dependsProblem(const QString &details)
     return QCoreApplication::translate("LocalPackage", "It needs %1, which Wild OS doesn't have. %2").arg(listText(missing), elsewhereText());
 }
 
+// PackageKit passes apt's refusal on: "You are trying to remove the
+// following essential packages: foo (due to bar) baz". The package would
+// take the place of a part of Wild OS that other parts need, and no update
+// of the system changes that, so the page says so rather than "try again".
+QString replacesProblem(const QString &details)
+{
+    QStringList parts;
+    const int colon = details.indexOf(QLatin1String("packages:"));
+    if (colon >= 0) {
+        static const QRegularExpression name(QStringLiteral("([a-z0-9][a-z0-9.+-]+)(?:\\s*\\(due to [^)]*\\))?"));
+        auto it = name.globalMatch(details.mid(colon + 9));
+        while (it.hasNext()) {
+            const QString part = it.next().captured(1);
+            if (!parts.contains(part)) {
+                parts << part;
+            }
+        }
+    }
+    if (parts.isEmpty()) {
+        return QCoreApplication::translate("LocalPackage",
+                                           "It would replace a part of Wild OS that other parts need, so it can't be installed. "
+                                           "Look for the app in the Store instead.");
+    }
+    return QCoreApplication::translate("LocalPackage",
+                                       "It would replace %1, a part of Wild OS that other parts need, so it can't be installed. "
+                                       "Look for the app in the Store instead.")
+        .arg(listText(parts));
+}
+
 QString debError(Transaction::Error error, const QString &details)
 {
     switch (error) {
     case Transaction::ErrorDepResolutionFailed:
         return dependsProblem(details);
+    case Transaction::ErrorCannotRemoveSystemPackage:
+        return replacesProblem(details);
     case Transaction::ErrorIncompatibleArchitecture:
         return QCoreApplication::translate("LocalPackage", "This package is made for another kind of computer, so it can't run on this one.");
     case Transaction::ErrorInvalidPackageFile:

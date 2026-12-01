@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Čia atsiranda jūsų daromi įrašai.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Lieka šiame kompiuteryje</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Įrašai ir nuorašai</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Ruošiama</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Įrašai ir nuorašai</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Įrašykite, žymėkite ir perrašykite</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Lieka šiame kompiuteryje</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Nuorašai, sukurti šiame kompiuteryje</translation>
         </message>
     </context>
 </TS>

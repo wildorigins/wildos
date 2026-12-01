@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 avautuu: %2 juuri kuten jätit ne.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Esteettömyys</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Kiinnitysnäppäimet ovat pois käytöstä</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Ota ne uudelleen käyttöön painamalla Vaihto-näppäintä viisi kertaa.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Suojausasetukset</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Otetaanko kiinnitysnäppäimet käyttöön?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Kiinnitysnäppäimillä voit painaa pikanäppäimen näppäimet, kuten Vaihto, Ctrl, Alt ja Super, yksi kerrallaan. Vaihto-näppäimen painaminen viisi kertaa ottaa ne käyttöön tai poistaa ne käytöstä.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Näppäimistön esteettömyysasetukset</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Ei</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Ota käyttöön</translation>
         </message>
     </context>
     <context>

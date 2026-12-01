@@ -21,6 +21,17 @@
         </message>
     </context>
     <context>
+        <name>KeyboardName</name>
+        <message>
+            <source>Vietnamese (Telex)</source>
+            <translation>Vietnameză (Telex)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (VNI)</source>
+            <translation>Vietnameză (VNI)</translation>
+        </message>
+    </context>
+    <context>
         <name>Panel</name>
         <message>
             <source>Show the desktop</source>
@@ -37,6 +48,45 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Setările barei de activități</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>Dimensiunea barei de activități</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Poziție</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Jos</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Sus</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Stânga</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Dreapta</translation>
+        </message>
+    </context>
+    <context>
+        <name>TaskbarStyle</name>
+        <message>
+            <source>Small</source>
+            <translation>Mică</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>Mare</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Standard</translation>
         </message>
     </context>
     <context>

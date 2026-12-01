@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Označite, a zatim spremite ili podijelite</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Snimke zaslona i videozapisi zaslona</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Ništa ne napušta ovo računalo</translation>
+            <source>Saves to Pictures</source>
+            <translation>Sprema u Slike</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Odustani</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Skeniranja ostaju na ovom računalu.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

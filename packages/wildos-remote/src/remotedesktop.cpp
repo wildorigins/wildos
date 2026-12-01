@@ -11,12 +11,31 @@
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QScreen>
+#include <QWindow>
 
 namespace
 {
 QByteArray arg(const QString &text)
 {
     return text.toUtf8();
+}
+
+// A screen's real scale. On Wayland a screen reports its scale rounded up
+// to a whole number (105% reads as 2, 225% as 3); only a window on it gets
+// the fractional one. Remote's own window is open whenever a desktop is
+// started, so it says what the screen is really set to.
+double scaleOf(QScreen *screen)
+{
+    if (!screen) {
+        return 1.0;
+    }
+    const QWindowList windows = QGuiApplication::topLevelWindows();
+    for (QWindow *window : windows) {
+        if (window->isVisible() && window->screen() == screen) {
+            return window->devicePixelRatio();
+        }
+    }
+    return screen->devicePixelRatio();
 }
 
 // What FreeRDP's names for an ending mean to the person.
@@ -205,7 +224,7 @@ void RemoteDesktop::start(const QString &password)
     QScreen *screen = QGuiApplication::primaryScreen();
     const QVariantMap d = m_host.value(QStringLiteral("desktop")).toMap();
     const QString scaling = d.value(QStringLiteral("scaling"), QStringLiteral("auto")).toString();
-    const double dpr = screen ? screen->devicePixelRatio() : 1.0;
+    const double dpr = scaleOf(screen);
     const double scale = scaling == QLatin1String("auto") ? dpr : scaling.toDouble() / 100.0;
     if (m_display == QLatin1String("all") && QGuiApplication::screens().size() > 1) {
         // The primary screen first; each in its own pixels, beside the same
@@ -219,7 +238,7 @@ void RemoteDesktop::start(const QString &password)
             Monitor m;
             m.name = s->name();
             m.logical = s->geometry();
-            m.scale = s->devicePixelRatio();
+            m.scale = scaleOf(s);
             layout.append(m);
         }
         layout = monitors::arrange(layout);

@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Asetukset</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Mikään ei poistu tästä tietokoneesta</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Varmuuskopiot tallennetaan omalle asemallesi</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Valmistellaan</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Salattu, omalla asemallasi</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Varmuuskopioi omalle asemallesi</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Mikään ei poistu tästä tietokoneesta</translation>
+            <source>Encrypted</source>
+            <translation>Salattu</translation>
         </message>
     </context>
 </TS>

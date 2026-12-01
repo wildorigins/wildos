@@ -829,8 +829,8 @@
             <translation>Arşiv açın ya da yeni bir tane oluşturun</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>ZIP, 7z, RAR, TAR ve GZ arşivleri burada açılır. Hiçbir şey bu bilgisayardan çıkmaz.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>ZIP, 7z, RAR, TAR ve GZ arşivleri burada açılır.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR ve GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Hiçbir şey bu bilgisayardan çıkmaz</translation>
+            <source>Read only until you extract</source>
+            <translation>Ayıklayana kadar salt okunur</translation>
         </message>
     </context>
 </TS>

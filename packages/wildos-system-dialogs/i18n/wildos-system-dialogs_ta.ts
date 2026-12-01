@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 நீங்கள் விட்டுச் சென்றபடியே %2 உடன் திறக்கும்.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>அணுகல்தன்மை</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>ஒட்டும் விசைகள் முடக்கப்பட்டுள்ளன</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>அவற்றை மீண்டும் இயக்க Shift-ஐ ஐந்து முறை அழுத்தவும்.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>பாதுகாப்பு விருப்பங்கள்</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>ஒட்டும் விசைகளை இயக்கவா?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>ஒட்டும் விசைகள் மூலம் Shift, Ctrl, Alt, Super போன்ற குறுக்குவழியின் விசைகளை ஒவ்வொன்றாக அழுத்தலாம். Shift-ஐ ஐந்து முறை அழுத்தினால் அவை இயக்கப்படும் அல்லது முடக்கப்படும்.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>விசைப்பலகை அணுகல்தன்மை அமைப்புகள்</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>இல்லை</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>இயக்கு</translation>
         </message>
     </context>
     <context>

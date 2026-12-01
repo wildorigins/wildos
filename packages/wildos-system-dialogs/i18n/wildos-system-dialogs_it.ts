@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 si apre con %2 proprio come l'hai lasciato.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Accessibilità</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>I tasti permanenti sono disattivati</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Premi Maiusc cinque volte per riattivarli.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Opzioni di sicurezza</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Attivare i tasti permanenti?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>I tasti permanenti ti permettono di premere i tasti di una scorciatoia, come Maiusc, Ctrl, Alt e Super, uno alla volta. Premere Maiusc cinque volte li attiva o li disattiva.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Impostazioni di accessibilità della tastiera</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>No</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Attiva</translation>
         </message>
     </context>
     <context>

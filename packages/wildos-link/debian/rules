@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	dh_auto_configure -- -Wno-dev -DBUILD_TESTING=ON
+
+# The service starts on D-Bus activation, so a PC that never pairs a phone
+# never runs it; installing it enables nothing.
+override_dh_installsystemduser:
+	dh_installsystemduser --no-enable

@@ -1553,18 +1553,6 @@
             <translation>खाते जोडा</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 ट्रॅकर ब्लॉक केला</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 ट्रॅकर्स ब्लॉक केले</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>या आठवड्यात, सर्व मेलमध्ये</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>वर हलवा</translation>
         </message>
@@ -2393,10 +2381,6 @@
             <translation>तुमचा मेल Wild OS वर आणा</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>तुमचा मेल तुमच्या प्रदात्याकडे आणि या PC वर राहतो. तुमचा मागोवा घेणारी चित्रे ब्लॉक केली जातात, आणि संदेशाच्या आत काहीही चालत नाही.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>खाते जोडा</translation>
         </message>
@@ -2606,10 +2590,6 @@ Move an account up or down: Alt+Up, Alt+Down</source>
         <message>
             <source>Show all</source>
             <translation>सर्व दाखवा</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>या PC वर शोधले. काहीही कुठेही पाठवले जात नाही.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3086,18 +3066,6 @@ Subject: %4</source>
             <translation>नवीन गट</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>तुमच्या खात्यांशी सिंक केलेले</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>या PC वर ठेवलेले</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>या PC वर साठवलेले, आमच्याकडे कधीच नाही</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Z ते A क्रमवारी</translation>
         </message>
@@ -3398,6 +3366,14 @@ Subject: %4</source>
         <message>
             <source>Copy the message's text</source>
             <translation>संदेशाचा मजकूर कॉपी करा</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4682,10 +4658,6 @@ Subject: %4</source>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud आणि इतर IMAP खाती</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>ट्रॅकर्स ब्लॉक केले</translation>
         </message>
     </context>
     <context>

@@ -390,8 +390,8 @@
             <translation>Zamknij</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>TWOJE PODPISY</translation>
+            <source>Your signatures</source>
+            <translation>Twoje podpisy</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Czytaj, wypełniaj i podpisuj</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nic nie opuszcza tego komputera</translation>
+            <source>The original stays as it is</source>
+            <translation>Oryginał pozostaje bez zmian</translation>
         </message>
     </context>
 </TS>

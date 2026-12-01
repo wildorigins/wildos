@@ -53,7 +53,7 @@ CardButton {
             return jobProgress.item ? jobProgress.item.stops() : [];
         }
         const list = [];
-        if (hasDefault) {
+        if (opensSomething) {
             list.push(item);
         }
         if (expandButton.visible) {
@@ -85,7 +85,9 @@ CardButton {
 
     implicitHeight: (runningJob ? jobProgress.implicitHeight : content.implicitHeight) + (toast ? 0 : 28)
     radius: Metrics.itemRadius
-    clickable: hasDefault && !runningJob
+    // Without an action of its own, a click opens the app that sent it.
+    readonly property bool opensSomething: hasDefault || String(n?.desktopEntry || "").length > 0
+    clickable: opensSomething && !runningJob
     baseColor: toast ? "transparent" : tinted ? UI.Style.accentSoft : UI.Style.surfaceControl
     hoverColor: toast ? UI.Style.tone(0.04) : tinted ? UI.Style.fillSelected(0.16, 0.13) : UI.Style.surfaceHover
     accessibleName: (appName.length > 0 && appName !== title ? appName + ". " : "") + title + ". " + body.text.replace(/<[^>]*>/g, "")

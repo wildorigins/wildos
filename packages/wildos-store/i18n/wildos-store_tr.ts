@@ -1177,14 +1177,6 @@ Yaptığınız her şeyi koruyun.</translation>
             <translation>Uygulama arayın veya önceden kullandığınız Windows uygulamasını</translation>
         </message>
         <message>
-            <source>No account needed</source>
-            <translation>Hesap gerekmez</translation>
-        </message>
-        <message>
-            <source>The Store never asks who you are. Flathub sees your IP address when you download, like any website.</source>
-            <translation>Store kim olduğunuzu asla sormaz. Flathub, her web sitesi gibi, indirdiğinizde IP adresinizi görür.</translation>
-        </message>
-        <message>
             <source>Uninstall %1?</source>
             <translation>%1 kaldırılsın mı?</translation>
         </message>
@@ -1754,8 +1746,8 @@ Yaptığınız her şeyi koruyun.</translation>
     <context>
         <name>WildOSPage</name>
         <message>
-            <source>The apps we make. They come with Wild OS, cost nothing and need no account.</source>
-            <translation>Bizim yaptığımız uygulamalar. Wild OS ile birlikte gelir, bedavadır ve hesap gerektirmez.</translation>
+            <source>The apps we make. They come with Wild OS.</source>
+            <translation>Bizim yaptığımız uygulamalar. Wild OS ile birlikte gelir.</translation>
         </message>
         <message>
             <source>Reinstall all</source>

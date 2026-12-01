@@ -1553,18 +1553,6 @@
             <translation>Añadir cuenta</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 rastreador bloqueado</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 rastreadores bloqueados</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Esta semana, en todo el correo</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Subir</translation>
         </message>
@@ -2393,10 +2381,6 @@
             <translation>Trae tu correo a Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Tu correo se queda con tu proveedor y en este PC. Las imágenes que te rastrean se bloquean y nada se ejecuta dentro de un mensaje.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Añadir una cuenta</translation>
         </message>
@@ -2606,10 +2590,6 @@ Mover una cuenta arriba o abajo: Alt+Arriba, Alt+Abajo</translation>
         <message>
             <source>Show all</source>
             <translation>Mostrar todo</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Búsqueda hecha en este PC. No se envía nada a ningún sitio.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3086,18 +3066,6 @@ Asunto: %4</translation>
             <translation>Grupo nuevo</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Sincronizados con tus cuentas</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Guardados en este PC</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Se guarda en este PC, nunca con nosotros</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Ordenar de Z a A</translation>
         </message>
@@ -3398,6 +3366,14 @@ Asunto: %4</translation>
         <message>
             <source>Copy the message's text</source>
             <translation>Copiar el texto del mensaje</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4682,10 +4658,6 @@ Asunto: %4</translation>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud y otras cuentas IMAP</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Rastreadores bloqueados</translation>
         </message>
     </context>
     <context>

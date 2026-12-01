@@ -749,14 +749,6 @@
             <source>Your choice how</source>
             <translation>எப்படி என்பது உங்கள் விருப்பம்</translation>
         </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>உங்களுக்காக எதுவும் அனுப்பப்படாது</translation>
-        </message>
-        <message>
-            <source>There's no Wild OS server. You decide where it goes.</source>
-            <translation>Wild OS சேவையகம் எதுவும் இல்லை. எங்கே செல்ல வேண்டும் என்பதை நீங்கள் முடிவு செய்கிறீர்கள்.</translation>
-        </message>
     </context>
     <context>
         <name>main</name>
@@ -767,10 +759,6 @@
         <message>
             <source>Tell us what went wrong</source>
             <translation>என்ன தவறு நடந்தது என்று சொல்லவும்</translation>
-        </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>உங்களுக்காக எதுவும் அனுப்பப்படாது</translation>
         </message>
     </context>
 </TS>

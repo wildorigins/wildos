@@ -1177,14 +1177,6 @@ Säilita kõik, mida teed.</translation>
             <translation>Otsi rakendusi või varem kasutatud Windowsi rakendust</translation>
         </message>
         <message>
-            <source>No account needed</source>
-            <translation>Kontot pole vaja</translation>
-        </message>
-        <message>
-            <source>The Store never asks who you are. Flathub sees your IP address when you download, like any website.</source>
-            <translation>Store ei küsi kunagi, kes sa oled. Flathub näeb allalaadimisel sinu IP-aadressi, nagu iga veebisait.</translation>
-        </message>
-        <message>
             <source>Uninstall %1?</source>
             <translation>Kas desinstallida %1?</translation>
         </message>
@@ -1754,8 +1746,8 @@ Säilita kõik, mida teed.</translation>
     <context>
         <name>WildOSPage</name>
         <message>
-            <source>The apps we make. They come with Wild OS, cost nothing and need no account.</source>
-            <translation>Rakendused, mille me teeme. Need tulevad Wild OS-iga, on tasuta ega vaja kontot.</translation>
+            <source>The apps we make. They come with Wild OS.</source>
+            <translation>Rakendused, mille me teeme. Need tulevad Wild OS-iga.</translation>
         </message>
         <message>
             <source>Reinstall all</source>

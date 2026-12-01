@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 se abre con %2 tal como los dejaste.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Accesibilidad</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Las teclas especiales están desactivadas</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Pulsa Mayús cinco veces para volver a activarlas.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Opciones de seguridad</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>¿Activar las teclas especiales?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Las teclas especiales te permiten pulsar las teclas de un atajo, como Mayús, Ctrl, Alt y Super, de una en una. Pulsar Mayús cinco veces las activa o las desactiva.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Configuración de accesibilidad del teclado</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>No</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Activar</translation>
         </message>
     </context>
     <context>

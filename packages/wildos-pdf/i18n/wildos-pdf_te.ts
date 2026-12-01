@@ -390,7 +390,7 @@
             <translation>మూసివేయి</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
+            <source>Your signatures</source>
             <translation>మీ సంతకాలు</translation>
         </message>
         <message>
@@ -527,8 +527,8 @@
             <translation>చదవండి, నింపండి మరియు సంతకం చేయండి</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>ఏదీ ఈ PC నుండి బయటకు వెళ్లదు</translation>
+            <source>The original stays as it is</source>
+            <translation>అసలు ఫైల్ అలాగే ఉంటుంది</translation>
         </message>
     </context>
 </TS>

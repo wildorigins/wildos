@@ -390,8 +390,8 @@
             <translation>Stäng</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>DINA SIGNATURER</translation>
+            <source>Your signatures</source>
+            <translation>Dina signaturer</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Läs, fyll i och signera</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Ingenting lämnar den här datorn</translation>
+            <source>The original stays as it is</source>
+            <translation>Originalet förblir som det är</translation>
         </message>
     </context>
 </TS>

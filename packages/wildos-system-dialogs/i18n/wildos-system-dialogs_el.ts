@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>Το %1 ανοίγει με %2 ακριβώς όπως τα αφήσατε.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Προσβασιμότητα</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Τα πλήκτρα κολλήματος είναι απενεργοποιημένα</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Πατήστε Shift πέντε φορές για να τα ενεργοποιήσετε ξανά.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Επιλογές ασφαλείας</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Ενεργοποίηση πλήκτρων κολλήματος;</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Τα πλήκτρα κολλήματος σάς επιτρέπουν να πατάτε τα πλήκτρα μιας συντόμευσης, όπως Shift, Ctrl, Alt και Super, ένα προς ένα. Με πέντε πατήματα του Shift ενεργοποιούνται ή απενεργοποιούνται.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Ρυθμίσεις προσβασιμότητας πληκτρολογίου</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Όχι</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Ενεργοποίηση</translation>
         </message>
     </context>
     <context>

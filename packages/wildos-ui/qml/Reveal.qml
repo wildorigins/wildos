@@ -76,7 +76,7 @@ Translate {
             properties: "x,y"
             to: 0
             duration: reveal.duration
-            easing.type: Style.easeEnter
+            easing: Style.easeOut
         }
         NumberAnimation {
             target: reveal.item
@@ -85,7 +85,7 @@ Translate {
             // Opacity settles before the slide does, so the page is
             // readable while it finishes moving.
             duration: Math.round(reveal.duration * 0.75)
-            easing.type: Easing.OutCubic
+            easing: Style.easeOut
         }
     }
 }

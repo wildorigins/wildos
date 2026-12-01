@@ -17,8 +17,8 @@ import WildOS.Settings
 QtObject {
     id: pages
 
-    readonly property var navigation: ["home", "system", "devices", "network", "personalisation", "apps",
-        "windowsapps", "accounts", "time", "accessibility", "privacy", "update"]
+    readonly property var navigation: ["home", "system", "devices", "phone", "network", "personalisation", "apps",
+        "windowsapps", "accounts", "time", "gaming", "accessibility", "privacy", "update"]
 
     readonly property var all: ({
         "home": { title: QT_TR_NOOP("Home"), icon: "home", component: "HomePage",
@@ -81,6 +81,11 @@ QtObject {
             description: QT_TR_NOOP("Device specifications, rename this PC"),
             keywords: "device name rename pc computer name hostname specifications specs system information system info pc info processor cpu memory ram graphics gpu model version build operating system os wild os secure boot" },
 
+        // Only on a PC with wildos-link (exists).
+        "phone": { title: QT_TR_NOOP("Phone"), icon: "phone", component: "PhonePage",
+            description: QT_TR_NOOP("Link your phone for notifications, texts, calls and files"),
+            keywords: "phone mobile smartphone link phone link your phone phone companion wild os mobile pair phone pairing notifications texts sms messages calls answer calls clipboard shared clipboard copy paste files photos send files hotspot instant hotspot tethering webcam phone as webcam camera ring phone find my phone battery unpair continuity" },
+
         "devices": { title: QT_TR_NOOP("Bluetooth and devices"), icon: "bluetooth", component: "CategoryPage",
             children: ["bluetooth", "mouse", "touchpad", "touchscreen", "pen", "keyboard", "printers", "gamecontrollers", "autoplay", "thunderbolt"],
             keywords: "devices peripherals hardware usb" },
@@ -141,8 +146,8 @@ QtObject {
             keywords: "802.1x eap enterprise wpa2 enterprise eduroam certificate bond bridge vlan team openconnect anyconnect l2tp pptp ipsec" },
 
         "personalisation": { title: QT_TR_NOOP("Personalisation"), icon: "palette", component: "PersonalisationPage",
-            children: ["themes", "background", "colours", "lockscreen", "taskbar", "fonts"],
-            keywords: "personalize personalise customise customize theme look appearance light dark dark mode light mode dark theme light theme night mode wallpaper background slideshow accent colour color transparency transparent glass blur taskbar layout taskbar style centred left aligned floating docked font fonts text size bigger widget widgets desktop widgets gadgets" },
+            children: ["themes", "background", "colours", "lockscreen", "taskbar", "topbar", "edgewidgets", "fonts"],
+            keywords: "personalize personalise customise customize theme look appearance light dark dark mode light mode dark theme light theme night mode wallpaper background slideshow accent colour color transparency transparent glass blur taskbar layout taskbar style centred left aligned floating docked top bar topbar menu bar font fonts text size bigger widget widgets desktop widgets gadgets" },
         "themes": { title: QT_TR_NOOP("Themes"), parent: "personalisation", icon: "brush", component: "ThemesPage",
             description: QT_TR_NOOP("Wallpaper, light or dark, accent and glass in one go"),
             keywords: "theme themes look style appearance dawn orchard graphite overclock ember estuary gaming neon glass tint rgb lighting underglow glow keyboard lighting mouse lighting openrgb accent custom colour" },
@@ -151,13 +156,19 @@ QtObject {
             keywords: "wallpaper background desktop background desktop picture photo image change wallpaper set wallpaper" },
         "colours": { title: QT_TR_NOOP("Colours"), parent: "personalisation", icon: "drop", component: "ColoursPage",
             description: QT_TR_NOOP("Accent colour"),
-            keywords: "accent colour color colors highlight theme custom colour" },
+            keywords: "accent colour color colors highlight theme custom colour folder folders folder colour folder color icons yellow" },
         "lockscreen": { title: QT_TR_NOOP("Lock screen"), parent: "personalisation", icon: "lock", component: "LockScreenPage",
             description: QT_TR_NOOP("Lock screen picture and screen lock"),
             keywords: "lock screen picture wallpaper background login screen sign in screen" },
         "taskbar": { title: QT_TR_NOOP("Taskbar"), parent: "personalisation", icon: "taskbar", component: "TaskbarPage",
             description: QT_TR_NOOP("Hiding the taskbar, End task, Windows mode status"),
-            keywords: "taskbar panel auto hide autohide hide taskbar clock seconds full date battery percentage show desktop peek end task kill force close force quit not responding frozen hung windows mode status virtual machine widget widgets network speed traffic monitor plasmoid unlock taskbar" },
+            keywords: "taskbar panel auto hide autohide hide taskbar clock seconds full date battery percentage show desktop peek end task kill force close force quit not responding frozen hung windows mode status virtual machine widget widgets network speed traffic monitor plasmoid unlock taskbar taskbar size small taskbar large taskbar bigger taskbar smaller taskbar resize taskbar taller shorter height dock size small icons big icons" },
+        "topbar": { title: QT_TR_NOOP("Top bar"), parent: "personalisation", icon: "topbar", component: "TopBarPage",
+            description: QT_TR_NOOP("Shortcuts, what is playing and live readings along the top"),
+            keywords: "top bar topbar menu bar menubar status bar second bar second panel top panel panel at the top bar at the top mac gnome shortcuts launcher pinned folder clipboard capture screenshot now playing music media controls processor cpu memory ram graphics gpu usage network speed disk battery second clock world clock time zone weather cooler liquid temperature readings monitor meters stats hide auto hide autohide left right vertical compact slim glass clear transparent edit customise customize" },
+        "edgewidgets": { title: QT_TR_NOOP("Widgets"), parent: "personalisation", icon: "edge-widgets", component: "EdgeWidgetsPage",
+            description: QT_TR_NOOP("Clock, weather and live readings along the edges of the screen"),
+            keywords: "widget widgets gadgets edge edges side sidebar stack clock weather calendar notifications now playing processor cpu memory ram graphics gpu temperature network disks battery notes security windows mode cards bare plate on the desktop beside the taskbar edit widgets add widgets remove widgets" },
         "fonts": { title: QT_TR_NOOP("Fonts"), parent: "personalisation", icon: "font", component: "FontsPage",
             description: QT_TR_NOOP("Install and remove fonts"),
             keywords: "font fonts typeface install font remove font ttf otf typography" },
@@ -198,6 +209,22 @@ QtObject {
         "otherusers": { title: QT_TR_NOOP("Other users"), parent: "accounts", icon: "people", component: "OtherUsersPage",
             description: QT_TR_NOOP("Add and remove the people who share this computer"),
             keywords: "add user new user other users family administrator admin standard user account type remove account delete account" },
+
+        // Every gaming setting in one place, as Windows 11 has it. Each page
+        // also stays where it was (Graphics driver under Display, Game
+        // controllers under Bluetooth and devices, Steam in Privacy and
+        // security, Power under System).
+        "gaming": { title: QT_TR_NOOP("Gaming"), icon: "games", component: "CategoryPage",
+            children: ["steamgames", "graphicsdriver", "gamecontrollers", "power", "anticheat"],
+            keywords: "gaming games game steam play gamer gamemode game mode performance fps" },
+        "steamgames": { title: QT_TR_NOOP("Steam and games"), parent: "gaming", icon: "games", component: "SteamGamesPage",
+            description: QT_TR_NOOP("Steam, Windows games, GameMode and the performance overlay"),
+            keywords: "wild os proton ge-proton windows games hdr in games mods mod loader reshade windows drive fast startup steam 32-bit 32 bit i386 multiarch proton games gamemode game mode feral performance overlay mangohud fps counter frame rate frametime older games lutris heroic" },
+        // Whether games with Easy Anti-Cheat for Linux (version 2) can start
+        // here, and getting the PC ready for them.
+        "anticheat": { title: QT_TR_NOOP("Anti-cheat"), parent: "gaming", icon: "shield-check", component: "AntiCheatPage",
+            description: QT_TR_NOOP("Whether this PC can run games with Easy Anti-Cheat"),
+            keywords: "anti-cheat anticheat anti cheat easy anti-cheat eac eac v2 fortnite epic games multiplayer online games secure boot tpm tpm 2.0 iommu vt-d amd-vi kernel lockdown signed drivers driver signing mok mok manager enroll key nvidia signing blue screen firmware bios uefi" },
 
         "time": { title: QT_TR_NOOP("Time and language"), icon: "clock", component: "TimePage",
             keywords: "time date clock language region" },
@@ -386,6 +413,12 @@ QtObject {
         }
         if (id === "startupdisk") {
             return StartupDisk.installed;
+        }
+        if (id === "edgewidgets") {
+            return EdgeWidgets.installed;
+        }
+        if (id === "phone") {
+            return PhoneLink.installed;
         }
         return true;
     }

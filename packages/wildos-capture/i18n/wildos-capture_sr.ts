@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Означите га, па сачувајте или поделите</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Снимци екрана и видео снимци екрана</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Ништа не напушта овај рачунар</translation>
+            <source>Saves to Pictures</source>
+            <translation>Чува у Слике</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Откажи</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Скенирања остају на овом рачунару.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

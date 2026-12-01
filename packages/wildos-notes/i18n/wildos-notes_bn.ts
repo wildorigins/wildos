@@ -542,12 +542,12 @@
             <translation>প্রস্তুত হচ্ছে</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>নোট, তালিকা ও ভাবনা</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>এই পিসিতে ফাইল হিসেবে রাখা নোট</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>কিছুই এই পিসি থেকে বাইরে যায় না</translation>
+            <source>Super+N for a quick note</source>
+            <translation>দ্রুত নোটের জন্য Super+N</translation>
         </message>
     </context>
 </TS>

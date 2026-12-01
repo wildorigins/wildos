@@ -15,8 +15,7 @@
       It reads titles, cover art and lyrics from the files themselves and
       keeps playlists as .m3u8 files in Music/Playlists, so any other player
       can open them. The media keys and the media controls in the taskbar
-      work with it. Nothing is streamed or looked up online: no accounts and
-      no tracking.
+      work with it.
     </p>
   </description>
   <launchable type="desktop-id">org.wildos.music.desktop</launchable>

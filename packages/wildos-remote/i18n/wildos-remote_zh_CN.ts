@@ -911,8 +911,8 @@
             <translation>最近</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>屏幕来自你上次会话结束时，仅保存在这台电脑上</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>屏幕来自你上次会话结束时</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>重新连接</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>按 Tab 接受，继续输入则忽略。历史记录仅保存在这台电脑上</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>按 Tab 接受，继续输入则忽略</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>已知主机</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>无云同步</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>主机和密钥只保存在这台电脑上。密码只有在你勾选后才会保存到密钥环中。</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>设置</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>新建代码片段</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>你经常运行的命令，可在终端的侧边面板中随时使用，并会在你输入时给出建议。它们只保存在这台电脑上。</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>你经常运行的命令，可在终端的侧边面板中随时使用，并会在你输入时给出建议。</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>终端和远程桌面二合一</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>无云同步</translation>
         </message>
     </context>
     <context>

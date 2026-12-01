@@ -121,7 +121,7 @@ FocusScope {
             width: 16
             height: 16
             sourceSize: Qt.size(16, 16)
-            source: address.folder ? "image://icon/" + encodeURIComponent(address.folder.iconName) : ""
+            source: address.folder ? "image://icon/" + App.iconRevision + "/" + encodeURIComponent(address.folder.iconName) : ""
         }
 
         Repeater {

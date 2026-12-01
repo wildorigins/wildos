@@ -9,8 +9,9 @@ import org.wildos.shell as WildOS
 // taskbar (104px from the bottom of the screen over the floating taskbar the
 // board draws, 80px over the docked one). A 20px glyph, the level as a
 // 4px accent bar and the number at the right; switches such as Wi-Fi or a
-// keyboard layout show a short line of words instead. It fades 1.5 seconds
-// after the last key press and lets clicks through.
+// keyboard layout show a short line of words instead (a keyboard switch
+// above the taskbar's right end). It fades 1.5 seconds after the last key
+// press and lets clicks through.
 //
 // Plasma loads this file for its OSD service (org.kde.osdService, called
 // by the audio shortcuts, power management, KWin and the network and
@@ -27,6 +28,10 @@ Window {
     property bool showingProgress: false
 
     readonly property int level: showingProgress ? Math.round(Number(osdValue) || 0) : 0
+    // Win+Space: Windows shows the keyboards in a small list above the
+    // taskbar's right end, out of the way of what is being typed, so the
+    // keyboard switch sits there rather than in the middle.
+    readonly property bool layoutSwitch: icon === "keyboard-layout"
 
     width: Math.max(300, words.visible ? words.implicitWidth + 70 : 300)
     height: 52
@@ -39,9 +44,10 @@ Window {
     OverlayPlacement {
         id: placement
         window: osd
-        edges: OverlayPlacement.Bottom
+        edges: osd.layoutSwitch ? OverlayPlacement.Bottom | OverlayPlacement.Right : OverlayPlacement.Bottom
         fromScreenEdge: true
-        marginBottom: (WildOS.TaskbarStyle.floating ? 76 : 52) + 28
+        marginBottom: (WildOS.TaskbarStyle.floating ? 76 : 52) + (osd.layoutSwitch ? 12 : 28)
+        marginRight: 12
         layer: OverlayPlacement.Overlay
         keyboard: OverlayPlacement.NoKeyboard
         // Rises from the bottom edge, as the Windows volume flyout does.
@@ -78,6 +84,12 @@ Window {
             "speedometer": qsTr("Balanced"),
             "battery-profile-performance": qsTr("Best performance")
         };
+        if (icon === "keyboard-layout") {
+            // Undefined between an update and the next sign-in, while the
+            // shell running is the one from before KeyboardName existed.
+            const named = WildOS.KeyboardName ? WildOS.KeyboardName.name : "";
+            return named || String(text || "");
+        }
         return known[icon] || String(text || "");
     }
 
@@ -171,7 +183,7 @@ Window {
         property: "opacity"
         to: 1
         duration: UI.Style.motionFast
-        easing.type: Easing.OutCubic
+        easing: UI.Style.easeOut
     }
 
     NumberAnimation {

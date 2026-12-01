@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Opptak du gjør, vises her.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Blir på denne PC-en</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Opptak og transkripsjoner</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Gjør klar</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Opptak og transkripsjoner</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Ta opp, marker og transkriber</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Blir på denne PC-en</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Transkripsjoner laget på denne PC-en</translation>
         </message>
     </context>
 </TS>

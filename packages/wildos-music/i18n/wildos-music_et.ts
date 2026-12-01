@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>Uus esitusloend</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>Kaust Muusika</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>Sinu failid, midagi ei voogedastata</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>Ava kaust Muusika rakenduses Failid</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>Ettevalmistamine</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>Sinu lood, sellel arvutil</translation>
+            <source>Plays the music on this PC</source>
+            <translation>Mängib sellel arvutil olevat muusikat</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

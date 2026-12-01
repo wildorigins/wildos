@@ -207,7 +207,7 @@ Item {
         // there rather than appearing all at once on an empty page.
         opacity: Processes.ready ? 1 : 0
         Behavior on opacity {
-            NumberAnimation { duration: UI.Style.motionNormal; easing.type: Easing.OutCubic }
+            NumberAnimation { duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
         }
 
         delegate: ProcessRow {

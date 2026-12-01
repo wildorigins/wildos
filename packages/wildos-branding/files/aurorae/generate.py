@@ -54,6 +54,8 @@ VARIANTS = {
 CLOSE_HOVER = "#c4463f"
 CLOSE_PRESSED = "#a63a34"
 SHADOW_RGB = (10, 12, 16)
+# How dark a background window's shadow is next to the active one's.
+INACTIVE_SHADOW = 0.45
 SHADOW_Y = 30
 SIGMA = 40.0  # CSS blur radius 80 is a Gaussian with sigma 40
 
@@ -106,7 +108,7 @@ def png(w, h, pixels):
     )
 
 
-def shadow_image(x0, y0, w, h):
+def shadow_image(x0, y0, w, h, strength=1.0):
     """Shadow pixels for a piece.
 
     The shadow continues under the window: KWin leaves the window rectangle
@@ -122,7 +124,7 @@ def shadow_image(x0, y0, w, h):
         row = bytearray()
         for i in range(w):
             x = x0 + i + 0.5
-            a = int(round(255 * V["shadow_alpha"] * profile(x, wx0, wx1) * gy))
+            a = int(round(255 * V["shadow_alpha"] * strength * profile(x, wx0, wx1) * gy))
             row.extend((SHADOW_RGB[0], SHADOW_RGB[1], SHADOW_RGB[2], a))
         rows.append(row)
     data = base64.b64encode(png(w, h, rows)).decode("ascii")
@@ -204,6 +206,12 @@ def decoration_svg():
     groups = []
     for name, (x, y, w, h, vec) in pieces.items():
         groups.append('<g id="decoration-%s">%s%s</g>' % (name, shadow_image(x, y, w, h), vec))
+    # Windows in the background cast a lighter shadow than the one in use, as
+    # on Windows 11, so the window in front stands out. The decoration fades
+    # between the two as focus moves (wildos-shell's aurorae.qml).
+    for name, (x, y, w, h, vec) in pieces.items():
+        groups.append('<g id="decoration-inactive-%s">%s%s</g>' % (name, shadow_image(x, y, w, h, INACTIVE_SHADOW), vec))
+    groups.append('<g id="decoration-inactive-center">%s</g>' % rect(CW, CTH, mid_w, mid_h, "#000000", 0))
     groups.append('<g id="decoration-center">%s</g>' % rect(CW, CTH, mid_w, mid_h, "#000000", 0))
 
     # Maximised windows: the bare title bar, no edge, corners or shadow.

@@ -39,8 +39,17 @@ Item {
     readonly property bool orphaned: model.IsLauncher === true && String(model.AppId || "") === ""
 
     visible: !orphaned
-    width: tasksRoot.buttonWidth
-    height: Style.button
+    // Arriving: a new app's button grows and fades in (main.qml's add
+    // transition). Buttons made as the taskbar loads, and an app's button
+    // taking over from its starting button or pin, are simply there.
+    property bool arriveQuietly: true
+    // The icon last shown, for the button's leaving animation once the
+    // model has already let go of it.
+    property var lastIcon: null
+    // Down the rail on the left or right, where the button narrows along
+    // its height instead.
+    width: Style.vertical ? Style.button : tasksRoot.buttonWidth
+    height: Style.vertical ? tasksRoot.buttonWidth : Style.button
 
     activeFocusOnTab: !orphaned
 
@@ -186,6 +195,7 @@ Item {
     property QtObject smartLauncher: null
 
     Component.onCompleted: {
+        arriveQuietly = !tasksRoot.loaded || tasksRoot.launchedRecently(launchKeys);
         if (!isStartup) {
             const component = Qt.createComponent("org.kde.plasma.private.taskmanager", "SmartLauncherItem");
             if (component.status === Component.Ready) {
@@ -219,6 +229,8 @@ Item {
 
     onXChanged: publishGeometry.restart()
     onWidthChanged: publishGeometry.restart()
+    onYChanged: if (Style.vertical) publishGeometry.restart()
+    onHeightChanged: if (Style.vertical) publishGeometry.restart()
 
     Timer {
         id: publishGeometry
@@ -231,8 +243,8 @@ Item {
     }
 
     // The press dip from the LaunchStates keyframes, run on the press itself
-    // so it never waits on the app or the model: down to 0.86, a spring past
-    // full size to 1.04, and back, 100 ms in all.
+    // so it never waits on the app or the model: down to 0.86 and back to
+    // full size, 100 ms in all.
     onPressedChanged: {
         if (pressed) {
             nameTip.hideImmediately();
@@ -247,9 +259,8 @@ Item {
 
     SequentialAnimation {
         id: dip
-        NumberAnimation { target: icon; property: "scale"; to: Style.dipScale; duration: 35; easing.type: Easing.OutCubic }
-        NumberAnimation { target: icon; property: "scale"; to: Style.dipOvershoot; duration: 35; easing.type: Easing.OutCubic }
-        NumberAnimation { target: icon; property: "scale"; to: 1; duration: 30; easing.type: Easing.InOutQuad }
+        NumberAnimation { target: icon; property: "scale"; to: Style.dipScale; duration: 35; easing: UI.Style.easeOut }
+        NumberAnimation { target: icon; property: "scale"; to: 1; duration: 65; easing: UI.Style.easeOut }
     }
 
     Rectangle {
@@ -297,30 +308,37 @@ Item {
         width: Style.icon
         height: Style.icon
         source: task.model.decoration
+        onSourceChanged: if (source) task.lastIcon = source
     }
 
     // The line under the icon. Starting: a pale accent, stretching from 6 to
     // 22 px and back. Running: 6 px of the ink at 70%. In front: 18 px in the
     // accent. Progress that an app reports (a download, a copy) fills a
-    // wider track in its place.
+    // wider track in its place. On a rail on the left or right the line
+    // stands upright on the screen edge side of the icon, so its length
+    // runs down the button.
     readonly property real restingMarkWidth: starting ? Style.markWidth
         : isActive ? Style.markFocusedWidth : Style.markWidth
 
     Rectangle {
         id: mark
         visible: (task.isWindow || task.starting) && !progress.visible
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: Style.markBottom
-        height: Style.markHeight
+        property real length: task.restingMarkWidth
+        // Placed by x and y, not anchors: anchors switched over while the
+        // bar moves between the bottom and a rail can hold on to both sides
+        // and stretch the line across the button.
+        x: !Style.vertical ? Math.round((parent.width - width) / 2)
+            : Style.leftEdge ? Style.markBottom : parent.width - width - Style.markBottom
+        y: Style.vertical ? Math.round((parent.height - height) / 2) : parent.height - height - Style.markBottom
+        height: Style.vertical ? length : Style.markHeight
         radius: 2
-        width: task.restingMarkWidth
+        width: Style.vertical ? Style.markHeight : length
         color: task.starting ? Style.startingMark
              : task.demandsAttention ? Style.warning
              : task.isActive ? Style.accent : Style.mark
-        Behavior on width {
+        Behavior on length {
             enabled: !stretch.running && !task.reducedMotion
-            NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
+            NumberAnimation { duration: 200; easing: UI.Style.easeOut }
         }
         Behavior on color {
             enabled: !task.reducedMotion
@@ -336,15 +354,15 @@ Item {
         onRunningChanged: {
             if (!running) {
                 mark.opacity = 1;
-                mark.width = Qt.binding(() => task.restingMarkWidth);
+                mark.length = Qt.binding(() => task.restingMarkWidth);
             }
         }
         ParallelAnimation {
-            NumberAnimation { target: mark; property: "width"; from: Style.markWidth; to: Style.startingWidth; duration: Style.startingCycle * 0.6; easing.type: Easing.InOutSine }
+            NumberAnimation { target: mark; property: "length"; from: Style.markWidth; to: Style.startingWidth; duration: Style.startingCycle * 0.6; easing.type: Easing.InOutSine }
             NumberAnimation { target: mark; property: "opacity"; from: 0.5; to: 1; duration: Style.startingCycle * 0.6; easing.type: Easing.InOutSine }
         }
         ParallelAnimation {
-            NumberAnimation { target: mark; property: "width"; from: Style.startingWidth; to: Style.markWidth; duration: Style.startingCycle * 0.4; easing.type: Easing.InOutSine }
+            NumberAnimation { target: mark; property: "length"; from: Style.startingWidth; to: Style.markWidth; duration: Style.startingCycle * 0.4; easing.type: Easing.InOutSine }
             NumberAnimation { target: mark; property: "opacity"; from: 1; to: 0.5; duration: Style.startingCycle * 0.4; easing.type: Easing.InOutSine }
         }
     }
@@ -353,11 +371,17 @@ Item {
     Item {
         id: progress
         visible: task.isWindow && task.smartLauncher !== null && task.smartLauncher.progressVisible
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: Style.markBottom
-        width: 24
-        height: Style.markHeight
+        // Upright on a rail, in the mark's place, filling from the top.
+        // Placed by x and y, not anchors: anchors switched over while the
+        // bar moves between the bottom and a rail can hold on to both sides
+        // and stretch the line across the button.
+        x: !Style.vertical ? Math.round((parent.width - width) / 2)
+            : Style.leftEdge ? Style.markBottom : parent.width - width - Style.markBottom
+        y: Style.vertical ? Math.round((parent.height - height) / 2) : parent.height - height - Style.markBottom
+        width: Style.vertical ? Style.markHeight : Math.round(24 * Style.s)
+        height: Style.vertical ? Math.round(24 * Style.s) : Style.markHeight
+
+        readonly property real fraction: Math.max(0, Math.min(100, task.smartLauncher ? task.smartLauncher.progress : 0)) / 100
 
         Rectangle {
             anchors.fill: parent
@@ -365,8 +389,8 @@ Item {
             color: Style.progressTrack
         }
         Rectangle {
-            width: parent.width * Math.max(0, Math.min(100, task.smartLauncher ? task.smartLauncher.progress : 0)) / 100
-            height: parent.height
+            width: Style.vertical ? parent.width : parent.width * progress.fraction
+            height: Style.vertical ? parent.height * progress.fraction : parent.height
             radius: 2
             color: Style.accent
         }
@@ -380,7 +404,7 @@ Item {
         anchors.top: parent.top
         anchors.topMargin: 1
         anchors.rightMargin: 1
-        height: Math.max(16, countText.implicitHeight + 2)
+        height: Math.max(Math.round(16 * Style.s), countText.implicitHeight + 2)
         width: Math.max(height, countText.implicitWidth + 8)
         radius: height / 2
         color: Style.accent
@@ -391,8 +415,8 @@ Item {
             text: !task.smartLauncher ? "" : task.smartLauncher.count > 99 ? "99+" : String(task.smartLauncher.count)
             color: Style.textOnAccent
             font.family: Style.fontFamily
-            font.letterSpacing: Style.tracking(Style.px(10))
-            font.pixelSize: Style.px(10)
+            font.letterSpacing: Style.tracking(Style.px(10 * Style.s))
+            font.pixelSize: Style.px(10 * Style.s)
             font.weight: UI.Style.weightSemiBold
         }
     }
@@ -450,9 +474,9 @@ Item {
         anchors.bottom: parent.bottom
         anchors.rightMargin: 1
         anchors.bottomMargin: 1
-        width: 18
-        height: 18
-        radius: 9
+        width: Math.round(18 * Style.s)
+        height: width
+        radius: width / 2
         color: audioMouse.containsMouse ? Style.badgeHover : Style.badge
         border.width: 1
         border.color: Style.badgeBorder
@@ -464,8 +488,8 @@ Item {
 
         Glyph {
             anchors.centerIn: parent
-            width: 12
-            height: 12
+            width: Math.round(12 * Style.s)
+            height: width
             strokeWidth: 2.2
             path: task.muted ? "M4 9.5h4l5-4v13l-5-4H4zM16 9.5l5 5M21 9.5l-5 5"
                              : "M4 9.5h4l5-4v13l-5-4H4zM16.5 9a4.5 4.5 0 0 1 0 6"
@@ -580,10 +604,48 @@ Item {
         }
     }
 
+    // The arrows on a rail on the left or right: up and down move along it
+    // (with Ctrl+Shift, the app moves), and the arrow pointing away from
+    // the screen edge opens the preview, which opens on that side. False
+    // for any other key, which the bar's own handling takes.
+    function railKey(event: var): bool {
+        const intoPreview = Style.leftEdge ? Qt.Key_Right : Qt.Key_Left;
+        if (event.key === intoPreview) {
+            if (isWindow) {
+                Nav.keyboard = true;
+                tasksRoot.keyboardPreview(task);
+                event.accepted = true;
+            } else {
+                event.accepted = false;
+            }
+            return true;
+        }
+        if (event.key === Qt.Key_Left || event.key === Qt.Key_Right) {
+            event.accepted = false;
+            return true;
+        }
+        if (event.key === Qt.Key_Up || event.key === Qt.Key_Down) {
+            Nav.keyboard = true;
+            const step = event.key === Qt.Key_Up ? -1 : 1;
+            if ((event.modifiers & Qt.ControlModifier) && (event.modifiers & Qt.ShiftModifier)) {
+                tasksModel.move(index, index + step);
+                tasksModel.syncLaunchers();
+            } else {
+                nextItemInFocusChain(step > 0)?.forceActiveFocus(Qt.TabFocusReason);
+            }
+            event.accepted = true;
+            return true;
+        }
+        return false;
+    }
+
     Keys.onPressed: event => {
         if (tasksRoot.previewKey(task, event.key)) {
             Nav.keyboard = true;
             event.accepted = true;
+            return;
+        }
+        if (Style.vertical && railKey(event)) {
             return;
         }
         switch (event.key) {

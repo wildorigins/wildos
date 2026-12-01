@@ -911,8 +911,8 @@
             <translation>हाल के</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>स्क्रीन आपके पिछले सत्र के अंत की हैं, और केवल इसी PC पर रखी जाती हैं</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>स्क्रीन आपके पिछले सत्र के अंत की हैं</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>फिर से कनेक्ट करें</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>स्वीकार करने के लिए Tab दबाएँ, अनदेखा करने के लिए टाइप करते रहें। इतिहास इसी PC पर रहता है</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>स्वीकार करने के लिए Tab दबाएँ, अनदेखा करने के लिए टाइप करते रहें</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>ज्ञात होस्ट</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>कोई क्लाउड सिंक नहीं</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>होस्ट और कुंजियाँ केवल इसी PC पर रहते हैं। पासवर्ड आपकी कीरिंग में जाते हैं, और केवल तब जब आप उसे चुनें।</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>सेटिंग</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>नया स्निपेट</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>जो कमांड आप अक्सर चलाते हैं, वे टर्मिनल के साइड पैनल में तैयार रहते हैं और टाइप करते समय सुझाए जाते हैं। वे इसी PC पर रहते हैं।</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>जो कमांड आप अक्सर चलाते हैं, वे टर्मिनल के साइड पैनल में तैयार रहते हैं और टाइप करते समय सुझाए जाते हैं।</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>टर्मिनल और रिमोट डेस्कटॉप एक साथ</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>कोई क्लाउड सिंक नहीं</translation>
         </message>
     </context>
     <context>

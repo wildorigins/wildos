@@ -181,7 +181,7 @@ T.Popup {
                 property real shown: dialog.progress
                 Behavior on shown {
                     enabled: ring.animated
-                    NumberAnimation { duration: 250; easing.type: Easing.OutCubic }
+                    NumberAnimation { duration: 250; easing: UI.Style.easeOut }
                 }
 
                 visible: dialog.step > 1
@@ -438,7 +438,7 @@ T.Popup {
                         radius: 3
                         color: index + 1 <= dialog.step ? UI.Style.accent : UI.Style.tone(0.2)
                         Behavior on width {
-                            NumberAnimation { duration: UI.Style.motionNormal; easing.type: Easing.OutCubic }
+                            NumberAnimation { duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
                         }
                     }
                 }

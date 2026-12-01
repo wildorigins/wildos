@@ -31,7 +31,16 @@ FocusScope {
     readonly property alias mainPasswordBox: pill.field
     readonly property var keyboardLayout: layoutSwitcher !== null ? layoutSwitcher.keyboardLayout : null
     readonly property bool hasLayouts: layoutSwitcher !== null && layoutSwitcher.hasMultipleKeyboardLayouts
-    readonly property bool hasOptions: canSwitchUser || hasLayouts
+    // As on Windows, an account with a PIN is asked for the PIN alone, and
+    // Sign-in options switches to the password. An older WildOS.UI cannot
+    // say whether one is set.
+    readonly property bool pinSet: UI.System.pinSet !== undefined && UI.System.pinSet()
+    property bool usePassword: false
+    readonly property bool pinMode: pinSet && !usePassword
+    // Known once the PIN has been set or used under this version; then the
+    // last digit unlocks without Enter.
+    readonly property int pinLength: pinMode && UI.System.pinLength !== undefined ? UI.System.pinLength("") : 0
+    readonly property bool hasOptions: canSwitchUser || hasLayouts || pinSet
 
     // How far down the screen the virtual keyboard must leave visible.
     readonly property real visibleBoundary: column.y + pill.y + pill.height + 12
@@ -98,14 +107,16 @@ FocusScope {
             anchors.horizontalCenter: parent.horizontalCenter
             backdrop: block.backdrop
             focus: true
-            // The PIN from Settings > Accounts > Sign-in options goes in
-            // the same box. An older WildOS.UI cannot say whether one is set.
-            placeholder: UI.System.pinSet !== undefined && UI.System.pinSet() ? qsTr("Password or PIN") : qsTr("Password")
+            placeholder: block.pinMode ? qsTr("PIN") : qsTr("Password")
+            digits: block.pinMode
             submitLabel: qsTr("Unlock")
             enabled: !authenticator.graceLocked
             // The field is focused even while the prompt is faded out, so it
             // can wake the screen; only treat Enter as an unlock when visible.
             onSubmitted: if (block.lockScreenUiVisible) block.startLogin()
+            // Only the screen being typed on goes ahead: the text is shared
+            // with the other screens' prompts.
+            onTextChanged: if (block.pinLength > 0 && text.length === block.pinLength && field.activeFocus && block.lockScreenUiVisible) block.startLogin()
 
             // Every screen has its own prompt; sharing the text through this
             // singleton keeps what was typed when the pointer changes screen.
@@ -164,7 +175,24 @@ FocusScope {
             spacing: 8
             visible: opacity > 0
             opacity: block.optionsOpen && block.hasOptions ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: UI.Style.motionFast; easing.type: Easing.OutCubic } }
+            Behavior on opacity { NumberAnimation { duration: UI.Style.motionFast; easing: UI.Style.easeOut } }
+
+            ChoiceRow {
+                visible: block.pinSet
+                backdrop: block.backdrop
+                iconName: "lock"
+                label: qsTr("Sign in with")
+                value: block.usePassword ? qsTr("Password") : qsTr("PIN")
+                choices: [false, true].map(password => ({
+                    text: password ? qsTr("Password") : qsTr("PIN"),
+                    checked: block.usePassword === password,
+                    run: () => {
+                        block.usePassword = password;
+                        PasswordSync.password = "";
+                        pill.field.forceActiveFocus();
+                    }
+                }))
+            }
 
             ChoiceRow {
                 visible: block.canSwitchUser

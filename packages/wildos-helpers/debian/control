@@ -1,0 +1,27 @@
+Source: wildos-helpers
+Section: admin
+Priority: optional
+Maintainer: Wild OS Developers <dev@wildos.io>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ qt6-base-dev,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: wildos-helpers
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+# Its programs were scripts in these packages before.
+Replaces:
+ wildos-settings (<< 0.1.115),
+ wildos-branding (<< 0.1.128),
+Breaks:
+ wildos-settings (<< 0.1.115),
+ wildos-branding (<< 0.1.128),
+Description: Wild OS background helpers
+ The small programs behind Advanced protection's USB lock and session
+ options, finishing lid and power button shutdowns, and the camera and
+ microphone lights on the taskbar.

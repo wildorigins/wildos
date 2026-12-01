@@ -829,8 +829,8 @@
             <translation>ఆర్కైవ్‌ను తెరవండి లేదా కొత్తది తయారు చేయండి</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>ZIP, 7z, RAR, TAR మరియు GZ ఆర్కైవ్‌లు ఇక్కడ తెరుచుకుంటాయి. ఏదీ ఈ PC నుండి బయటకు వెళ్లదు.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>ZIP, 7z, RAR, TAR మరియు GZ ఆర్కైవ్‌లు ఇక్కడ తెరుచుకుంటాయి.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR మరియు GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>ఏదీ ఈ PC నుండి బయటకు వెళ్లదు</translation>
+            <source>Read only until you extract</source>
+            <translation>సంగ్రహించే వరకు చదవడానికి మాత్రమే</translation>
         </message>
     </context>
 </TS>

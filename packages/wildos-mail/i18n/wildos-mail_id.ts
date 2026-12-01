@@ -1552,18 +1552,6 @@
             <translation>Tambahkan akun</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 pelacak diblokir</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 pelacak diblokir</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Minggu ini, di semua surat</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Naikkan</translation>
         </message>
@@ -2390,10 +2378,6 @@
             <translation>Bawa surat Anda ke Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Surat Anda tetap bersama penyedia Anda dan di PC ini. Gambar yang melacak Anda diblokir, dan tidak ada yang berjalan di dalam pesan.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Tambahkan akun</translation>
         </message>
@@ -2603,10 +2587,6 @@ Pindahkan akun ke atas atau bawah: Alt+Up, Alt+Down</translation>
         <message>
             <source>Show all</source>
             <translation>Tampilkan semua</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Dicari di PC ini. Tidak ada yang dikirim ke mana pun.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3083,18 +3063,6 @@ Subjek: %4</translation>
             <translation>Grup baru</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Disinkronkan dengan akun Anda</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Disimpan di PC ini</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Disimpan di PC ini, bukan di server kami</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Urutkan Z ke A</translation>
         </message>
@@ -3395,6 +3363,14 @@ Subjek: %4</translation>
         <message>
             <source>Copy the message's text</source>
             <translation>Salin teks pesan</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4679,10 +4655,6 @@ Subjek: %4</translation>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud, dan akun IMAP lainnya</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Pelacak diblokir</translation>
         </message>
     </context>
     <context>

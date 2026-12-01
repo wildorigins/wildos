@@ -20,8 +20,8 @@
             <translation>Скриване на списъка</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Продължава откъдето сте спрели, само на този компютър</translation>
+            <source>Picks up where you left off</source>
+            <translation>Продължава откъдето сте спрели</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Подготовка</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Вашите видеоклипове, на този компютър</translation>
+            <source>Plays almost any video file</source>
+            <translation>Пуска почти всеки видеофайл</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Нищо не е предавано</translation>
+            <source>Picks up where you left off</source>
+            <translation>Продължава откъдето сте спрели</translation>
         </message>
     </context>
 </TS>

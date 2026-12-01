@@ -390,7 +390,7 @@
             <translation>ปิด</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
+            <source>Your signatures</source>
             <translation>ลายเซ็นของคุณ</translation>
         </message>
         <message>
@@ -527,8 +527,8 @@
             <translation>อ่าน กรอก และเซ็นชื่อ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>ไม่มีสิ่งใดออกจากพีซีเครื่องนี้</translation>
+            <source>The original stays as it is</source>
+            <translation>ต้นฉบับจะไม่เปลี่ยนแปลง</translation>
         </message>
     </context>
 </TS>

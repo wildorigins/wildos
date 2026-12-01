@@ -749,14 +749,6 @@
             <source>Your choice how</source>
             <translation>由您選擇方式</translation>
         </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>不會替您傳送任何內容</translation>
-        </message>
-        <message>
-            <source>There's no Wild OS server. You decide where it goes.</source>
-            <translation>沒有 Wild OS 伺服器。由您決定要傳送到哪裡。</translation>
-        </message>
     </context>
     <context>
         <name>main</name>
@@ -767,10 +759,6 @@
         <message>
             <source>Tell us what went wrong</source>
             <translation>告訴我們哪裡出了問題</translation>
-        </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>不會替您傳送任何內容</translation>
         </message>
     </context>
 </TS>

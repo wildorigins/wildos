@@ -10,8 +10,8 @@ Frames for the screen do not go over the bus. OpenFrames hands back one end
 of a socket; whoever draws the faces writes whole frames into it and this
 side sends the newest to the cooler as fast as the cooler takes them,
 dropping any it has no time for. When the socket closes, the cooler goes
-back to its own liquid temperature screen rather than freezing on a face
-whose readings are no longer true.
+back to the picture it keeps in its own memory (the glass W) rather than
+freezing on a face whose readings are no longer true.
 """
 
 from __future__ import annotations
@@ -153,6 +153,14 @@ class Service(dbus.service.Object):
                     self._cooler.set_curve(channel, [tuple(p) for p in points])
                 except Exception:
                     log.exception("putting back the %s curve", channel)
+            # Our picture until someone signs in and the faces take over: the
+            # cooler keeps showing the last thing it was given, so after a
+            # restart its screen sat on the last frame of the session before.
+            # Stored now, so stopping later only has to switch to it.
+            try:
+                self._cooler.show_hold()
+            except Exception:
+                log.exception("showing the stored picture")
 
     def _lost(self):
         log.warning("the cooler stopped answering")
@@ -268,8 +276,17 @@ class Service(dbus.service.Object):
 
     @dbus.service.method(IFACE, in_signature="i", sender_keyword="sender")
     def SetRotation(self, degrees, sender=None):
-        self._do(sender, lambda cooler: cooler.set_rotation(int(degrees)))
+        self._do(sender, lambda cooler: self._turn(cooler, int(degrees)))
         self.Changed()
+
+    def _turn(self, cooler, degrees):
+        cooler.set_rotation(degrees)
+        # The stored picture is kept turned, so it goes in again now, not on
+        # the way out.
+        if self._frames is None:
+            cooler.show_hold()
+        else:
+            cooler.store_hold()
 
     @dbus.service.method(IFACE, in_signature="sa(ii)", sender_keyword="sender")
     def SetCurve(self, channel, points, sender=None):
@@ -341,7 +358,6 @@ class Service(dbus.service.Object):
         self.Changed()
 
     def shutdown(self):
-        streaming = self._frames is not None
         self._stop_frames()
         # Nothing may reach the cooler after this: a process that ends in the
         # middle of a picture transfer leaves the cooler waiting for the rest,
@@ -350,11 +366,14 @@ class Service(dbus.service.Object):
         with self._lock:
             if self._cooler is None:
                 return
-            if streaming:
-                try:
-                    self._cooler.show_liquid()
-                except Exception:
-                    log.exception("going back to the liquid screen")
+            # Whether or not faces were streaming at this moment: the stream
+            # may have ended already and left its last frame up, and that
+            # frame would stay through the restart, its readings frozen. Only
+            # switched to, never sent, on the way out.
+            try:
+                self._cooler.show_hold(store=False)
+            except Exception:
+                log.exception("going back to the stored picture")
             self._cooler.close()
             self._cooler = None
 
@@ -384,9 +403,9 @@ class Service(dbus.service.Object):
         with self._lock:
             if self._cooler is not None:
                 try:
-                    self._cooler.show_liquid()
+                    self._cooler.show_hold()
                 except Exception:
-                    log.exception("going back to the liquid screen")
+                    log.exception("going back to the stored picture")
 
 
 class _FramePump:

@@ -911,8 +911,8 @@
             <translation>الأحدث</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>اللقطات من نهاية جلستك الأخيرة، وتُحفظ على هذا الكمبيوتر فقط</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>اللقطات من نهاية جلستك الأخيرة</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>إعادة الاتصال</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>اضغط Tab للقبول، وواصل الكتابة للتجاهل. يبقى السجل على هذا الكمبيوتر</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>اضغط Tab للقبول، وواصل الكتابة للتجاهل</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>المضيفون المعروفون</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>لا مزامنة سحابية</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>المضيفون والمفاتيح موجودة على هذا الكمبيوتر فقط. تُحفظ كلمات المرور في سلسلة المفاتيح، وفقط إذا حددت ذلك.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>الإعدادات</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>مقتطف جديد</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>أوامر تشغّلها كثيرًا، جاهزة في اللوحة الجانبية لـ Terminal، وتُقترح أثناء الكتابة. تبقى على هذا الكمبيوتر.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>أوامر تشغّلها كثيرًا، جاهزة في اللوحة الجانبية لـ Terminal، وتُقترح أثناء الكتابة.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminal وسطح مكتب بعيد في تطبيق واحد</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>لا مزامنة سحابية</translation>
         </message>
     </context>
     <context>

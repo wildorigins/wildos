@@ -390,8 +390,8 @@
             <translation>Zapri</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>VAŠI PODPISI</translation>
+            <source>Your signatures</source>
+            <translation>Vaši podpisi</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Berite, izpolnjujte in podpisujte</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Nič ne zapusti tega računalnika</translation>
+            <source>The original stays as it is</source>
+            <translation>Izvirnik ostane nespremenjen</translation>
         </message>
     </context>
 </TS>

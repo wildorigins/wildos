@@ -1362,9 +1362,5 @@
             <source>Screen, pump and fans</source>
             <translation>画面、ポンプ、ファン</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>データが PC の外に出ることはありません</translation>
-        </message>
     </context>
 </TS>

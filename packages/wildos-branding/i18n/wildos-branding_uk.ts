@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Пошук</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Знаходьте програми, файли та параметри</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Папка або файл</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Перетягніть на панель або виберіть тут</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Журнал буфера обміну</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Останнє, що ви скопіювали</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Захоплення</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Знімки екрана й запис екрана</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Зараз відтворюється</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Що відтворюється, з елементами керування</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Процесор</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Використання й температура</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Пам'ять</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Скільки використовується</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Графіка</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Швидкість мережі</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Завантаження й вивантаження зараз</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Диск</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Активність і вільне місце</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Акумулятор</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Заряд і залишок часу</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Інший годинник</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Місто в іншому часовому поясі</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Погода</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>Сьогодні там, де ви</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Охолоджувач</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Температура рідини, помпа й вентилятори</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Додати посередині</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Додати праворуч</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Додати ліворуч</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Домашня папка</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Проєкти</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Робочий стіл</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Документи</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Завантаження</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Зображення</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Музика</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Відео</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Виберіть папку для верхньої панелі</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Виберіть файл для верхньої панелі</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Знайдіть, що додати</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Нічого з такою назвою не можна додати на панель.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Виберіть папку</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Будь-яка папка на цьому ПК або диску</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Виберіть файл</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>Відкривається у звичній програмі</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Назад</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Папка %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Виберіть вікно або натисніть Esc, щоб залишити решту порожньою.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Додайте щось сюди</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Додати ліворуч</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Додати посередині</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Додати праворуч</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>Від акумулятора</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Повністю заряджено</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Підключено, не заряджається</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Заряджається</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Акумулятор</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Акумулятор %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>До повного заряду %1</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>Залишилося %1</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Акумулятор %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Параметри живлення</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Стан</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>До повного заряду</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Залишилося часу</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Близько %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Захоплення</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Захоплення (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Журнал буфера обміну</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Журнал буфера обміну (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Буфер обміну</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Зашифровано й заблоковано</translation>
+            <source>%1 time %2</source>
+            <translation>%1, час %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Назад</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Інший годинник</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Знайти місто</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Міста з такою назвою немає. Спробуйте вказати країну або сусіднє місто.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Рідина %1°</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Рідина %1°, графіка %2°</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Помпа</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Вентилятори</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Графіка</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Рідина</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Температура рідини за останню хвилину</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Відкрити Cooler</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Графіка %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Процесор</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Використання процесора за останню хвилину</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Температура</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Немає даних</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Найбільше використовує</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Перевірка</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Швидкість</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Диск</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>Вільно %1</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Диск, вільно %1, активність %2</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Активність диска за останню хвилину</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Читання</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Запис</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Вільне місце</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 з %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Найбільше використовує</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Перевірка</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Назва папки</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Параметри живлення</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 ГБ</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 ТБ</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 МБ</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 ГГц</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 МГц</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 об/хв</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>ГБ/с</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>МБ/с</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>КБ/с</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 хвилина</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 хв</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 година</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 год</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 хв</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 год</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 год %2 хв</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Графіка</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Графіка, на цьому ПК немає даних</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Перевірка</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Немає даних</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Використання графіки за останню хвилину</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Температура</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Найбільше використовує</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Швидкість</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>На цьому ПК немає даних</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Жоден застосунок її не використовує</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Ще</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Папка</translation>
         </message>
     </context>
     <context>
@@ -1031,10 +1621,6 @@
             <translation>Ім'я користувача</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Пароль або PIN-код</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Пароль</translation>
         </message>
@@ -1106,13 +1692,17 @@
             <source>Power</source>
             <translation>Живлення</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN-код</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Спосіб входу</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Пароль або PIN-код</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Пароль</translation>
@@ -1148,6 +1738,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Клавіатура</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN-код</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Спосіб входу</translation>
         </message>
     </context>
     <context>
@@ -1206,6 +1804,95 @@
         <message>
             <source>Next track</source>
             <translation>Наступна композиція</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Без назви</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Зараз відтворюється</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Зараз відтворюється: %1, виконавець %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Зараз відтворюється: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Попередня</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Призупинити</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Відтворити</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Наступна</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Пам'ять</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Використання пам'яті за останню хвилину</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>Використовується</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Доступно</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Найбільше використовує</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Перевірка</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Швидкість мережі, завантаження %1, вивантаження %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Швидкість мережі</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Швидкість завантаження за останню хвилину</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Завантаження</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Вивантаження</translation>
         </message>
     </context>
     <context>
@@ -1492,6 +2179,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>Папка %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 більше не існує</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1506,10 +2204,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Відкрити диспетчер завдань</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Прибрати з верхньої панелі</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Редагувати верхню панель</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Відкрити диспетчер завдань</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>Клацніть правою кнопкою для параметрів</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60 секунд тому</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Зараз</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Пошук програм, файлів і параметрів</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Пошук</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Пошук (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1589,6 +2336,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Виберіть «Усе», щоб шукати всюди.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Назад</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Назад до «Пуск»</translation>
         </message>
     </context>
     <context>
@@ -1773,10 +2528,6 @@
         <message>
             <source>Shut down</source>
             <translation>Завершення роботи</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>Пошук залишається на цьому комп'ютері. Нічого з того, що ви вводите, не надсилається в інтернет.</translation>
         </message>
     </context>
     <context>
@@ -1979,6 +2730,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>На цьому ПК немає даних</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Перевірка</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Немає відкритих програм</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2170,6 +2940,88 @@
         <message>
             <source>VPN settings</source>
             <translation>Параметри VPN</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>Лондон</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Мінлива хмарність</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>Погода: %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>Погода: %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>Погода: %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Повний прогноз</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Погода</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Очікування прогнозу</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Зараз</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Сьогодні</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Макс. %1, мін. %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Вологість</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Показувати в °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Показувати в °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Погода для якого місця?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Знайти місце</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Пошук</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Місць не знайдено. Перевірте написання або спробуйте більше місто поблизу.</translation>
         </message>
     </context>
     <context>
@@ -3611,6 +4463,34 @@
             <source>Add to desktop</source>
             <translation>Додати на робочий стіл</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Прибрати з верхньої панелі</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Редагувати верхню панель</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Параметри верхньої панелі</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Перетягуйте, щоб переміщати. Перетягніть за межі панелі, щоб видалити.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Скасувати</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Зберегти</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Відкрити розташування файлу</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3645,6 +4525,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Торкніться сканера відбитків пальців</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>Цей PIN-код не підійшов</translation>
         </message>
     </context>
 </TS>

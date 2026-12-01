@@ -1364,9 +1364,5 @@
             <source>Screen, pump and fans</source>
             <translation>Näyttö, pumppu ja tuulettimet</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Mikään ei poistu tästä tietokoneesta</translation>
-        </message>
     </context>
 </TS>

@@ -30,6 +30,9 @@
 #include <KX11Extras>
 #include <QClipboard>
 #include <QCoreApplication>
+#include <QDBusPendingCall>
+#include <QDBusConnection>
+#include <QDBusMessage>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -152,6 +155,11 @@ QVariantMap appEntry(const KService::Ptr &service)
 QString filesConfigPath()
 {
     return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/wildosfilesrc");
+}
+
+QString edgeConfigPath()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/wildosedgewidgetsrc");
 }
 }
 
@@ -340,14 +348,26 @@ DeskOps::DeskOps(QObject *parent)
     // is watched.
     readView();
     KDirWatch::self()->addFile(filesConfigPath());
+    // The widgets' layout, for the icons to keep clear of the stacks.
+    readEdgeStacks();
+    KDirWatch::self()->addFile(edgeConfigPath());
     connect(KDirWatch::self(), &KDirWatch::dirty, this, [this](const QString &path) {
         if (path == filesConfigPath()) {
             readView();
+        } else if (path == edgeConfigPath()) {
+            readEdgeStacks();
         }
     });
     connect(KDirWatch::self(), &KDirWatch::created, this, [this](const QString &path) {
         if (path == filesConfigPath()) {
             readView();
+        } else if (path == edgeConfigPath()) {
+            readEdgeStacks();
+        }
+    });
+    connect(KDirWatch::self(), &KDirWatch::deleted, this, [this](const QString &path) {
+        if (path == edgeConfigPath()) {
+            readEdgeStacks();
         }
     });
 
@@ -371,6 +391,37 @@ DeskOps::DeskOps(QObject *parent)
     connect(m_bin, &KCoreDirLister::clear, this, recount);
     connect(m_bin, &KCoreDirLister::completed, this, recount);
     m_bin->openUrl(QUrl(QStringLiteral("trash:/")));
+}
+
+void DeskOps::readEdgeStacks()
+{
+    QVariantMap stacks;
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosedgewidgetsrc"), KConfig::SimpleConfig);
+    config->reparseConfiguration();
+    const KConfigGroup general(config, QStringLiteral("General"));
+    // With Reserve on the stacks take their space from the screen like the
+    // taskbar does, so the area the icons get is already clear of them.
+    if (edgeWidgets() && general.readEntry("Enabled", false) && !general.readEntry("Reserve", false)) {
+        const KConfigGroup displays(config, QStringLiteral("Display"));
+        for (const QString &display : displays.groupList()) {
+            const KConfigGroup group = displays.group(display);
+            // A side stack is 232 wide and a strip along the top or bottom
+            // 110 high, gaps included (wildos-edgewidgets EdgeMetrics).
+            const auto reach = [&group](const char *key, int size) {
+                return group.readEntry(key, QStringList()).isEmpty() ? 0 : size;
+            };
+            stacks.insert(display, QVariantMap{
+                {QStringLiteral("left"), reach("Left", 232)},
+                {QStringLiteral("right"), reach("Right", 232)},
+                {QStringLiteral("top"), reach("Top", 110)},
+                {QStringLiteral("bottom"), reach("Bottom", 110)},
+            });
+        }
+    }
+    if (stacks != m_edgeStacks) {
+        m_edgeStacks = stacks;
+        Q_EMIT edgeStacksChanged();
+    }
 }
 
 void DeskOps::readView()
@@ -647,6 +698,27 @@ void DeskOps::openSettings(const QString &page)
         }
     });
     job->start();
+}
+
+bool DeskOps::edgeWidgets() const
+{
+    return QFile::exists(QStringLiteral("/usr/bin/wildos-edgewidgets"));
+}
+
+void DeskOps::editEdgeWidgets()
+{
+    // Written first: the widgets' service only starts while this is on.
+    KSharedConfig::Ptr config = KSharedConfig::openConfig(QStringLiteral("wildosedgewidgetsrc"), KConfig::SimpleConfig);
+    KConfigGroup general = config->group(QStringLiteral("General"));
+    if (!general.readEntry("Enabled", false)) {
+        general.writeEntry("Enabled", true, KConfig::Notify);
+        config->sync();
+    }
+    // The app's D-Bus activation file starts its user service if it is not
+    // running yet.
+    QDBusConnection::sessionBus().asyncCall(QDBusMessage::createMethodCall(QStringLiteral("org.wildos.EdgeWidgets"),
+                                                                           QStringLiteral("/org/wildos/EdgeWidgets"),
+                                                                           QStringLiteral("org.wildos.EdgeWidgets"), QStringLiteral("Edit")));
 }
 
 bool DeskOps::canPaste() const

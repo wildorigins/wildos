@@ -390,8 +390,8 @@
             <translation>Sule</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>SINU ALLKIRJAD</translation>
+            <source>Your signatures</source>
+            <translation>Sinu allkirjad</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Loe, täida ja allkirjasta</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Midagi ei lahku sellest arvutist</translation>
+            <source>The original stays as it is</source>
+            <translation>Originaal jääb muutmata</translation>
         </message>
     </context>
 </TS>

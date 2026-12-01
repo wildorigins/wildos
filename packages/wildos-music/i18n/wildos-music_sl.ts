@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>Nov seznam predvajanja</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>Mapa Glasba</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>Vaše datoteke, nič ni pretočeno</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>Odpri mapo Glasba v Datotekah</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>Priprava</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>Vaše skladbe, v tem računalniku</translation>
+            <source>Plays the music on this PC</source>
+            <translation>Predvaja glasbo v tem računalniku</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

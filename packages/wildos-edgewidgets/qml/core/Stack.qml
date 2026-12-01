@@ -1,0 +1,220 @@
+import QtQuick
+import QtQuick.Shapes
+import WildOS.UI as UI
+import org.wildos.edgewidgets
+
+// One edge's widgets in their saved order: cards down a side, strips along
+// the top or bottom. A stack longer than the screen scrolls.
+//
+// The item is the stack's thickness plus the shadow bleed on its inner
+// side; `frame` is the stack itself. In edit mode it draws the dashed drop
+// area and, while something is dragged over it, the marker where the
+// widget will land.
+Item {
+    id: stack
+
+    property string edge: "right"
+    property var ids: []
+    property bool animate: false
+    property bool editing: false
+    property bool bare: false
+    property var controller: null
+    // Drag feedback, set by the edit overlay: the widget being dragged out
+    // of this stack (hidden here) and where a drop would put it, counted
+    // without it. -1 shows no marker.
+    property string draggedId: ""
+    property int dropIndex: -1
+    property bool hot: false
+
+    readonly property bool vertical: EdgeMetrics.vertical(edge)
+    readonly property int thickness: EdgeMetrics.thickness(edge)
+    readonly property int pad: EdgeMetrics.padding
+    readonly property int inner: edge === "right" || edge === "bottom" ? EdgeMetrics.bleed : 0
+    // The stack inside the item, in the item's coordinates.
+    readonly property rect frame: vertical ? Qt.rect(inner, 0, thickness, height) : Qt.rect(0, inner, width, thickness)
+    // How much of the frame the widgets fill, for the window's input region.
+    readonly property real usedLength: Math.min(vertical ? height : width, vertical ? flick.contentHeight : flick.contentWidth)
+    // Widgets in the stack, leaving out the one being dragged out of it.
+    readonly property int shownCount: ids.filter(id => id !== draggedId).length
+
+    // Where a widget dropped at `point` (in this item's coordinates) would
+    // go: its index in the list without the dragged widget.
+    function indexAt(point) {
+        let index = 0;
+        for (let i = 0; i < slots.count; ++i) {
+            const slot = slots.itemAt(i);
+            if (!slot || slot.collapsed) {
+                continue;
+            }
+            if (slot.visible) {
+                const r = slot.hostItem.mapToItem(stack, 0, 0, slot.hostItem.width, slot.hostItem.height);
+                if (vertical ? point.y < r.y + r.height / 2 : point.x < r.x + r.width / 2) {
+                    return index;
+                }
+            }
+            ++index;
+        }
+        return index;
+    }
+    function frameContains(point) {
+        return point.x >= frame.x && point.x <= frame.x + frame.width && point.y >= frame.y && point.y <= frame.y + frame.height;
+    }
+
+    // The dashed drop area (the model's `#st.edit .rail`).
+    Rectangle {
+        visible: stack.editing
+        x: stack.frame.x + 4
+        y: stack.frame.y + 4
+        width: stack.frame.width - 8
+        height: stack.frame.height - 8
+        radius: 14
+        color: Qt.alpha(UI.Style.accent, stack.hot ? 0.18 : 0.07)
+
+        DashedOutline {
+            anchors.fill: parent
+            radius: 14
+            strokeWidth: 1.5
+            color: Qt.alpha(UI.Style.accent, 0.7)
+        }
+    }
+
+    UI.Label {
+        visible: stack.editing && stack.shownCount === 0 && stack.dropIndex < 0
+        anchors.centerIn: frameArea
+        rotation: stack.vertical ? 90 : 0
+        text: qsTr("Drop widgets here")
+        size: 12.5
+        color: UI.Style.inkMuted
+    }
+
+    Item {
+        id: frameArea
+        x: stack.frame.x
+        y: stack.frame.y
+        width: stack.frame.width
+        height: stack.frame.height
+    }
+
+    Flickable {
+        id: flick
+        anchors.fill: parent
+        clip: true
+        flickableDirection: stack.vertical ? Flickable.VerticalFlick : Flickable.HorizontalFlick
+        boundsBehavior: Flickable.StopAtBounds
+        // Dragging in edit mode moves widgets, not the stack; the wheel
+        // still scrolls it.
+        interactive: !stack.editing && (stack.vertical ? contentHeight > height : contentWidth > width)
+        contentWidth: stack.vertical ? width : line.width + 2 * stack.pad
+        contentHeight: stack.vertical ? line.height + 2 * stack.pad : height
+
+        WheelHandler {
+            enabled: stack.editing
+            onWheel: (event) => {
+                const delta = event.angleDelta.y !== 0 ? event.angleDelta.y : event.angleDelta.x;
+                if (stack.vertical) {
+                    flick.contentY = Math.max(0, Math.min(flick.contentHeight - flick.height, flick.contentY - delta));
+                } else {
+                    flick.contentX = Math.max(0, Math.min(flick.contentWidth - flick.width, flick.contentX - delta));
+                }
+            }
+        }
+
+        // A wheel over a strip scrolls it sideways, as a mouse has no
+        // sideways wheel.
+        WheelHandler {
+            enabled: !stack.editing && !stack.vertical
+            acceptedDevices: PointerDevice.Mouse
+            onWheel: (event) => {
+                flick.contentX = Math.max(0, Math.min(flick.contentWidth - flick.width, flick.contentX - event.angleDelta.y));
+            }
+        }
+
+        // Each slot carries the gap before it, so the slot of a widget
+        // being dragged can shrink to nothing while its handle keeps the
+        // pointer (hiding it would end the drag).
+        Grid {
+            id: line
+            x: stack.vertical ? stack.inner + stack.pad : stack.pad
+            y: stack.vertical ? stack.pad : stack.inner + stack.pad
+            columns: stack.vertical ? 1 : Math.max(1, slots.count + 1)
+
+            Repeater {
+                id: slots
+                model: stack.ids
+
+                Item {
+                    id: slot
+
+                    required property string modelData
+                    required property int index
+                    readonly property Item hostItem: host
+                    readonly property bool collapsed: modelData === stack.draggedId
+                    // Its index in the list without the dragged widget.
+                    readonly property int shownIndex: {
+                        let n = 0;
+                        for (let i = 0; i < index; ++i) {
+                            if (stack.ids[i] !== stack.draggedId) {
+                                ++n;
+                            }
+                        }
+                        return n;
+                    }
+                    readonly property bool marked: !collapsed && stack.dropIndex >= 0 && stack.dropIndex === shownIndex
+                    readonly property real lead: shownIndex > 0 ? EdgeMetrics.spacing : 0
+                    readonly property real markerLength: marked ? (stack.vertical ? marker.height : marker.width) + EdgeMetrics.spacing : 0
+                    readonly property real length: collapsed ? 0 : lead + markerLength + (stack.vertical ? host.height : host.width)
+
+                    visible: host.available
+                    clip: collapsed
+                    width: stack.vertical ? host.width : length
+                    height: stack.vertical ? length : host.height
+
+                    DropMarker {
+                        id: marker
+                        visible: slot.marked
+                        vertical: stack.vertical
+                        x: stack.vertical ? 0 : slot.lead
+                        y: stack.vertical ? slot.lead : 0
+                    }
+
+                    WidgetHost {
+                        id: host
+                        x: stack.vertical ? 0 : slot.lead + slot.markerLength
+                        y: stack.vertical ? slot.lead + slot.markerLength : 0
+                        width: implicitWidth
+                        height: implicitHeight
+                        widgetId: slot.modelData
+                        edge: stack.edge
+                        shape: stack.vertical ? "card" : "strip"
+                        animate: stack.animate
+                        editing: stack.editing
+                        bare: stack.bare
+                        controller: stack.controller
+                    }
+                }
+            }
+
+            // The marker after the last widget.
+            Item {
+                readonly property real lead: stack.shownCount > 0 ? EdgeMetrics.spacing : 0
+                visible: stack.dropIndex >= 0 && stack.dropIndex >= stack.shownCount
+                width: stack.vertical ? endMarker.width : lead + endMarker.width
+                height: stack.vertical ? lead + endMarker.height : endMarker.height
+
+                DropMarker {
+                    id: endMarker
+                    x: stack.vertical ? 0 : parent.lead
+                    y: stack.vertical ? parent.lead : 0
+                    vertical: stack.vertical
+                }
+            }
+        }
+    }
+
+    // A right click between widgets still offers to edit them.
+    TapHandler {
+        enabled: !stack.editing && stack.controller !== null
+        acceptedButtons: Qt.RightButton
+        onTapped: (point) => stack.controller.openMenu(null, point.position.x, point.position.y)
+    }
+}

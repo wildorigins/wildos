@@ -4,6 +4,8 @@
 
 #include <algorithm>
 
+#include <KConfigGroup>
+#include <KSharedConfig>
 #include <KWindowSystem>
 #include <QDir>
 #include <QFileInfo>
@@ -112,7 +114,14 @@ App *App::create(QQmlEngine *, QJSEngine *)
 
 App::App(QObject *parent)
     : QObject(parent)
+    , m_globals(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("kdeglobals"))))
 {
+    connect(m_globals.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+        if (group.name() == QLatin1String("Icons")) {
+            ++m_iconRevision;
+            Q_EMIT iconRevisionChanged();
+        }
+    });
 }
 
 void App::Open(const QStringList &urls)

@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "dev@wildos.io",
+                "Name": "Wild OS"
+            }
+        ],
+        "Category": "Windows and Tasks",
+        "Description": "Shortcuts, what is playing and live readings along the top of the screen",
+        "EnabledByDefault": true,
+        "Icon": "preferences-desktop",
+        "Id": "org.wildos.topbar",
+        "License": "GPL-3.0-or-later",
+        "Name": "Top bar",
+        "Version": "1.0.0",
+        "Website": "https://wildos.io"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

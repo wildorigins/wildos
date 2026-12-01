@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Märgi üles, siis salvesta või jaga</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Ekraanipildid ja ekraanisalvestised</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Midagi ei lahku sellest arvutist</translation>
+            <source>Saves to Pictures</source>
+            <translation>Salvestab kausta Pildid</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Loobu</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Skannid jäävad sellesse arvutisse.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

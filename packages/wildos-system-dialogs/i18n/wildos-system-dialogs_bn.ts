@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 আপনার রেখে যাওয়া অবস্থায় %2 সহ খোলে।</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>অ্যাক্সেসিবিলিটি</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>স্টিকি কী বন্ধ আছে</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>আবার চালু করতে Shift পাঁচবার চাপুন।</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>নিরাপত্তার বিকল্প</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>স্টিকি কী চালু করবেন?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>স্টিকি কী দিয়ে আপনি কোনো শর্টকাটের কী, যেমন Shift, Ctrl, Alt এবং Super, একটি একটি করে চাপতে পারেন। Shift পাঁচবার চাপলে এটি চালু বা বন্ধ হয়।</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>কীবোর্ড অ্যাক্সেসিবিলিটি সেটিংস</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>না</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>চালু করুন</translation>
         </message>
     </context>
     <context>

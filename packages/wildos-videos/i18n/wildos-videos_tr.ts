@@ -20,8 +20,8 @@
             <translation>Listeyi gizle</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Kaldığınız yerden devam eder, yalnızca bu bilgisayarda</translation>
+            <source>Picks up where you left off</source>
+            <translation>Kaldığınız yerden devam eder</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Hazırlanıyor</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Videolarınız, bu bilgisayarda</translation>
+            <source>Plays almost any video file</source>
+            <translation>Neredeyse her video dosyasını oynatır</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Hiçbir şey akış olarak oynatılmaz</translation>
+            <source>Picks up where you left off</source>
+            <translation>Kaldığınız yerden devam eder</translation>
         </message>
     </context>
 </TS>

@@ -7,6 +7,7 @@
 
 const wrongPassword = qsTr("That password did not work");
 const wrongPasswordOrPin = qsTr("That password or PIN did not work");
+const wrongPin = qsTr("That PIN did not work");
 const unavailable = qsTr("You can't sign in right now. Try again in a moment.");
 const fingerprintFailed = qsTr("That fingerprint wasn't recognised. Try again, or type your password");
 

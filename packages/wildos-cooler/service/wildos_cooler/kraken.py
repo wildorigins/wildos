@@ -14,6 +14,13 @@ again is quicker (20 frames a second against 13 on a Kraken Z, firmware
 5.11.0) and the cooler acknowledges every frame, but the picture rolls: do
 not bring that shortcut back without watching a real screen.
 
+The last slot is not part of that ring. It keeps the picture the cooler
+plays by itself whenever no face is being sent (while the PC starts, at the
+sign-in screen, when locked, after shutting down): the boot screen's glass W
+with its light lapping the outline, as a GIF. It is stored when the service
+starts, never on the way out, as a transfer cut off by the process ending
+leaves the cooler waiting for the rest until its power is cut.
+
 Every command waits for its own reply. The cooler answers a command with
 the command's first byte plus one and the same second byte (0x74 0x01 gets
 0x75 0x01), and sends status reports of its own in between. liquidctl's
@@ -25,8 +32,10 @@ screen was switched before the cooler said it had stored the picture.
 from __future__ import annotations
 
 import dataclasses
+import io
 import logging
 import math
+import os
 import sys
 import time
 
@@ -42,8 +51,12 @@ MODELS = {
     0x3014: ("Kraken Plus", 240),
 }
 
-SLOTS = 16
+# Slots for streamed frames; the one after them keeps the stored picture.
+SLOTS = 15
+HOLD_SLOT = SLOTS
+HOLD_DIR = os.environ.get("WILDOS_COOLER_HOLD_DIR", "/usr/share/wildos-cooler")
 _TRANSFER_HEADER = bytes([0x12, 0xFA, 0x01, 0xE8, 0xAB, 0xCD, 0xEF, 0x98, 0x76, 0x54, 0x32, 0x10])
+_KIND_GIF = 0x01
 _KIND_PICTURE = 0x02
 _SHOW_PICTURE = 0x04
 _SHOW_LIQUID = 0x02
@@ -87,6 +100,8 @@ class Kraken:
         self.rotation = 0
         self._next_slot = 0
         self._ring_ready = False
+        self._hold_ready = False
+        self._showing_hold = False
         self._frame_bytes = self.size * self.size * 4
         # Slot sizes and places are counted in units of 1024 bytes.
         self._slot_units = math.ceil((len(_TRANSFER_HEADER) + 8 + self._frame_bytes) / 1024)
@@ -151,20 +166,93 @@ class Kraken:
         if degrees not in (0, 90, 180, 270):
             raise CoolerError("rotation is 0, 90, 180 or 270")
         self._dev.set_screen("lcd", "orientation", degrees)
+        if degrees != self.rotation:
+            # The stored picture is kept turned, so it has to go in again.
+            self._hold_ready = False
         self.rotation = degrees
 
     def show_liquid(self):
-        """The cooler's own liquid temperature screen, which needs no PC.
-        The picture slots are emptied too, so no frame of ours stays in the
-        cooler's memory: after a session of faces, a restart used to leave
-        the last frame frozen on the screen and the cooler unseen by any
-        system until the power was cut."""
+        """The cooler's own liquid temperature screen, which needs no PC."""
         if not self._switch(0, _SHOW_LIQUID):
             log.warning("the cooler did not confirm its liquid screen")
+        self._showing_hold = False
+        self._clear_ring()
+
+    def _clear_ring(self):
+        # No face of ours stays in the cooler's memory once faces stop:
+        # after a session of faces, a restart used to leave the last frame
+        # frozen on the screen and the cooler unseen by any system until the
+        # power was cut. The stored picture's slot is not in the ring.
         if self._ring_ready:
             for slot in range(SLOTS):
                 self._delete(slot)
         self._ring_ready = False
+
+    def _hold_gif(self) -> bytes | None:
+        """The stored picture for this screen, turned to its rotation."""
+        path = os.path.join(HOLD_DIR, "hold-%d.gif" % self.size)
+        try:
+            with open(path, "rb") as handle:
+                data = handle.read()
+        except OSError:
+            return None
+        if not self.rotation:
+            return data
+        from PIL import Image, ImageSequence
+
+        # Faces are turned clockwise; Pillow turns the other way.
+        turn = {90: Image.Transpose.ROTATE_270, 180: Image.Transpose.ROTATE_180, 270: Image.Transpose.ROTATE_90}
+        picture = Image.open(io.BytesIO(data))
+        frames = [frame.copy().transpose(turn[self.rotation]) for frame in ImageSequence.Iterator(picture)]
+        out = io.BytesIO()
+        frames[0].save(out, format="GIF", save_all=True, append_images=frames[1:], loop=0,
+                       duration=picture.info.get("duration", 40))
+        return out.getvalue()
+
+    def store_hold(self) -> bool:
+        """Puts the stored picture in its slot, without showing it. False when
+        this screen has none or the cooler did not take it."""
+        if not self.can_stream:
+            return False
+        data = self._hold_gif()
+        if data is None:
+            return False
+        units = math.ceil((len(_TRANSFER_HEADER) + 8 + len(data)) / 1024)
+        if units > self._slot_units:
+            log.warning("the stored picture is larger than a slot")
+            return False
+        # Never empty the slot the screen is playing from. Off it first
+        # whatever this process thinks is showing: after a restart (an
+        # update restarts the service) the screen is still playing the
+        # picture the last one left up, and emptying it under the screen
+        # turned the screen off until its brightness was sent again.
+        self.show_liquid()
+        self._hold_ready = False
+        self._request([0x36, 0x03])
+        self._delete(HOLD_SLOT)
+        if not self._setup(HOLD_SLOT, units):
+            return False
+        self._request([0x36, 0x01, HOLD_SLOT])
+        self._bulk(_TRANSFER_HEADER + bytes([_KIND_GIF, 0, 0, 0]) + len(data).to_bytes(4, "little"))
+        self._bulk(data)
+        self._hold_ready = self._ack([0x36, 0x02])
+        # The screen's light back on, in case anything above turned it off.
+        try:
+            self._dev.set_screen("lcd", "brightness", self.brightness)
+        except Exception:
+            log.warning("could not set the screen's brightness again", exc_info=True)
+        return self._hold_ready
+
+    def show_hold(self, store: bool = True) -> bool:
+        """The stored picture, which the cooler plays by itself; its liquid
+        temperature screen when there is none. With store False it is only
+        switched to, never sent: for the way out."""
+        if (self._hold_ready or (store and self.store_hold())) and self._switch(HOLD_SLOT, _SHOW_PICTURE):
+            self._showing_hold = True
+            self._clear_ring()
+            return True
+        self.show_liquid()
+        return False
 
     # Frames
 
@@ -189,9 +277,9 @@ class Kraken:
     def _delete(self, slot: int) -> bool:
         return self._ack([0x32, 0x02, slot])
 
-    def _setup(self, slot: int) -> bool:
+    def _setup(self, slot: int, units: int | None = None) -> bool:
         place = (slot * self._slot_units).to_bytes(2, "little")
-        length = self._slot_units.to_bytes(2, "little")
+        length = (units or self._slot_units).to_bytes(2, "little")
         return self._ack([0x32, 0x01, slot, slot + 1, place[0], place[1], length[0], length[1], 0x01])
 
     def _bulk(self, data: bytes):
@@ -201,7 +289,13 @@ class Kraken:
         """Empties the cooler's picture memory, ready for send_frame."""
         if not self.can_stream:
             raise CoolerError("the screen's USB interface could not be opened")
-        self._switch(0, _SHOW_LIQUID)
+        # Off the ring's slots before emptying them, onto the stored picture
+        # when there is one, so the screen never shows a slot being emptied.
+        if self._hold_ready and self._switch(HOLD_SLOT, _SHOW_PICTURE):
+            self._showing_hold = True
+        else:
+            self._switch(0, _SHOW_LIQUID)
+            self._showing_hold = False
         for slot in range(SLOTS):
             self._delete(slot)
         self._next_slot = 0
@@ -227,7 +321,10 @@ class Kraken:
         # Only once the cooler says the picture is stored is it shown.
         if not self._ack([0x36, 0x02]):
             return False
-        return self._switch(slot, _SHOW_PICTURE)
+        shown = self._switch(slot, _SHOW_PICTURE)
+        if shown:
+            self._showing_hold = False
+        return shown
 
 
 def _self_test(seconds: float):

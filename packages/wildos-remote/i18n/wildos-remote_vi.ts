@@ -911,8 +911,8 @@
             <translation>Gần đây</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Ảnh màn hình lấy từ cuối phiên trước của bạn, chỉ được lưu trên PC này</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Ảnh màn hình lấy từ cuối phiên trước của bạn</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Kết nối lại</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Nhấn Tab để chấp nhận, tiếp tục gõ để bỏ qua. Lịch sử chỉ lưu trên PC này</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Nhấn Tab để chấp nhận, tiếp tục gõ để bỏ qua</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Máy chủ đã biết</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Không đồng bộ đám mây</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Máy chủ và khóa chỉ lưu trên PC này. Mật khẩu được lưu trong chuỗi khóa, và chỉ khi bạn đánh dấu chọn.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Cài đặt</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Đoạn mã mới</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Các lệnh bạn hay chạy, có sẵn trong bảng bên của Terminal, và được gợi ý khi bạn gõ. Chúng chỉ lưu trên PC này.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Các lệnh bạn hay chạy, có sẵn trong bảng bên của Terminal, và được gợi ý khi bạn gõ.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminal và máy tính từ xa trong một</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Không đồng bộ đám mây</translation>
         </message>
     </context>
     <context>

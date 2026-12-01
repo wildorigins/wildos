@@ -1364,9 +1364,5 @@
             <source>Screen, pump and fans</source>
             <translation>Skjerm, pumpe og vifter</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Ingenting forlater denne PC-en</translation>
-        </message>
     </context>
 </TS>

@@ -542,12 +542,12 @@
             <translation>Підготовка</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Нотатки, списки й ідеї</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Нотатки зберігаються як файли на цьому ПК</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Нічого не залишає цей ПК</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N для швидкої нотатки</translation>
         </message>
     </context>
 </TS>

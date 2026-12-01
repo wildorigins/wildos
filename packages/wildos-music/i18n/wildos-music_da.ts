@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>Ny afspilningsliste</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>Mappen Musik</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>Dine filer, intet streames</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>Åbn mappen Musik i Filer</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>Gør klar</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>Dine sange, på denne pc</translation>
+            <source>Plays the music on this PC</source>
+            <translation>Afspiller musikken på denne pc</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

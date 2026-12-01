@@ -1557,18 +1557,6 @@
             <translation>إضافة حساب</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>تم حظر متتبع واحد</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>تم حظر %1 متتبع</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>هذا الأسبوع، في كل البريد</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>نقل لأعلى</translation>
         </message>
@@ -2405,10 +2393,6 @@
             <translation>انقل بريدك إلى Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>يبقى بريدك لدى مزوّدك وعلى هذا الكمبيوتر. تُحظر الصور التي تتتبعك، ولا شيء يعمل داخل الرسالة.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>إضافة حساب</translation>
         </message>
@@ -2618,10 +2602,6 @@ Move an account up or down: Alt+Up, Alt+Down</source>
         <message>
             <source>Show all</source>
             <translation>إظهار الكل</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>تم البحث على هذا الكمبيوتر. لا يُرسل شيء إلى أي مكان.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3098,18 +3078,6 @@ Subject: %4</source>
             <translation>مجموعة جديدة</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>متزامنة مع حساباتك</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>محفوظة على هذا الكمبيوتر</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>مخزنة على هذا الكمبيوتر، وليس لدينا أبدًا</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>فرز من ي إلى أ</translation>
         </message>
@@ -3410,6 +3378,14 @@ Subject: %4</source>
         <message>
             <source>Copy the message's text</source>
             <translation>نسخ نص الرسالة</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4694,10 +4670,6 @@ Subject: %4</source>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>حسابات Gmail وiCloud وحسابات IMAP الأخرى</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>المتتبعات المحظورة</translation>
         </message>
     </context>
     <context>

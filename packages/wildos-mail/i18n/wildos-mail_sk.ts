@@ -1554,18 +1554,6 @@
             <translation>Pridať účet</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 sledovač zablokovaný</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>Zablokované sledovače: %1</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Tento týždeň, vo všetkej pošte</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Posunúť nahor</translation>
         </message>
@@ -2396,10 +2384,6 @@
             <translation>Preneste svoju poštu do Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Vaša pošta zostáva u vášho poskytovateľa a v tomto počítači. Obrázky, ktoré vás sledujú, sú zablokované a v správe sa nič nespúšťa.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Pridať účet</translation>
         </message>
@@ -2609,10 +2593,6 @@ Presunúť účet nahor alebo nadol: Alt+Šípka nahor, Alt+Šípka nadol</trans
         <message>
             <source>Show all</source>
             <translation>Zobraziť všetko</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Hľadá sa v tomto počítači. Nič sa nikam neodosiela.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3089,18 +3069,6 @@ Predmet: %4</translation>
             <translation>Nová skupina</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Synchronizované s vašimi účtami</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Uložené v tomto počítači</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Uložené v tomto počítači, nikdy u nás</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Zoradiť od Z po A</translation>
         </message>
@@ -3401,6 +3369,14 @@ Predmet: %4</translation>
         <message>
             <source>Copy the message's text</source>
             <translation>Kopírovať text správy</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4685,10 +4661,6 @@ Predmet: %4</translation>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud a ďalšie účty IMAP</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Zablokované sledovače</translation>
         </message>
     </context>
     <context>

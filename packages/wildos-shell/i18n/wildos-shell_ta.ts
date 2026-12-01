@@ -21,6 +21,17 @@
         </message>
     </context>
     <context>
+        <name>KeyboardName</name>
+        <message>
+            <source>Vietnamese (Telex)</source>
+            <translation>வியட்நாமீஸ் (Telex)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (VNI)</source>
+            <translation>வியட்நாமீஸ் (VNI)</translation>
+        </message>
+    </context>
+    <context>
         <name>Panel</name>
         <message>
             <source>Show the desktop</source>
@@ -37,6 +48,45 @@
         <message>
             <source>Taskbar settings</source>
             <translation>பணிப்பட்டி அமைப்புகள்</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>பணிப்பட்டியின் அளவு</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>இடம்</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>கீழே</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>மேலே</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>இடது</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>வலது</translation>
+        </message>
+    </context>
+    <context>
+        <name>TaskbarStyle</name>
+        <message>
+            <source>Small</source>
+            <translation>சிறியது</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>பெரியது</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>நிலையானது</translation>
         </message>
     </context>
     <context>

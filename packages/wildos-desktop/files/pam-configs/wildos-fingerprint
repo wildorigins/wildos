@@ -1,9 +1,10 @@
-Name: Fingerprint for the sign-in screen, sudo and administrator prompts (Wild OS)
+Name: Fingerprint and phone for the sign-in screen, sudo and administrator prompts (Wild OS)
 Default: yes
 Priority: 400
 Conflicts: fprintd
 Auth-Type: Primary
 Auth:
+	[success=3 ignore=ignore abort=die auth_err=die default=ignore]	pam_wildos_phone.so
 	[success=2 ignore=ignore abort=die auth_err=die default=ignore]	pam_wildos_fingerprint.so
 	[success=ok default=2]	pam_exec.so quiet seteuid expose_authtok /usr/libexec/wildos/fingerprint-turn
 	[success=ok default=die]	pam_fprintd.so max-tries=3 timeout=30

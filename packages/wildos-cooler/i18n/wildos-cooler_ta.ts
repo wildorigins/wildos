@@ -1364,9 +1364,5 @@
             <source>Screen, pump and fans</source>
             <translation>திரை, பம்ப் மற்றும் ஃபேன்கள்</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>எதுவும் இந்தக் கணினியை விட்டு வெளியேறாது</translation>
-        </message>
     </context>
 </TS>

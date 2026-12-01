@@ -390,7 +390,7 @@
             <translation>மூடு</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
+            <source>Your signatures</source>
             <translation>உங்கள் கையொப்பங்கள்</translation>
         </message>
         <message>
@@ -527,8 +527,8 @@
             <translation>படித்து, நிரப்பி, கையொப்பமிடவும்</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>எதுவும் இந்தக் கணினியை விட்டு வெளியேறாது</translation>
+            <source>The original stays as it is</source>
+            <translation>அசல் அப்படியே இருக்கும்</translation>
         </message>
     </context>
 </TS>

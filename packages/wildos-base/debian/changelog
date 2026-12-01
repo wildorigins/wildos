@@ -1,3 +1,40 @@
+wildos-base (0.1.26) trixie; urgency=medium
+
+  * Apps that don't close when asked no longer hold shut down and sign out
+    for 90 seconds: they get 10, then are closed.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 10:30:00 +0000
+
+wildos-base (0.1.25) trixie; urgency=medium
+
+  * Wild OS starts in the screen mode that wildos-branding chooses for a
+    screen the firmware would stretch.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 17:46:01 +0000
+
+wildos-base (0.1.24) trixie; urgency=medium
+
+  * The EFI partition is mounted with nofail, so a PC whose EFI partition got
+    a new ID (a Windows partition app, a firmware update) still starts.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 16:06:15 +0000
+
+wildos-base (0.1.23) trixie; urgency=medium
+
+  * The clock is set from a time server by default, and Tor no longer runs
+    in the background unless Tor is picked in Settings > Date and time.
+  * Huge pages only for apps that ask for them, and for everything in the
+    Best performance power mode, so less memory is in use.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 10:09:11 +0000
+
+wildos-base (0.1.22) trixie; urgency=medium
+
+  * The start-up menu passes on whether Num Lock should be on at the disk
+    unlock prompt.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 11:40:46 +0000
+
 wildos-base (0.1.21) trixie; urgency=medium
 
   * ThinkPad T460s laptops wake from sleep: the IOMMU, which this model's

@@ -1,0 +1,11 @@
+[Unit]
+Description=Huge pages for apps only in the Best performance power mode
+# Also run by wildos-memory-mode.path whenever the power mode changes.
+After=power-profiles-daemon.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/wildos/memory-mode
+
+[Install]
+WantedBy=multi-user.target

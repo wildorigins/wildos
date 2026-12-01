@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>নতুন প্লেলিস্ট</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>সংগীত ফোল্ডার</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>আপনার ফাইল, কিছুই স্ট্রিম হয় না</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>ফাইলে সংগীত ফোল্ডার খুলুন</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>প্রস্তুত হচ্ছে</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>আপনার গান, এই পিসিতে</translation>
+            <source>Plays the music on this PC</source>
+            <translation>এই পিসির গান বাজায়</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

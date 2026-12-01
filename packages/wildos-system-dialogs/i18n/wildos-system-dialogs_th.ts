@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 จะเปิดพร้อม %2 ตามที่คุณทิ้งไว้</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>การช่วยการเข้าถึง</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>ปิดปุ่มค้างแล้ว</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>กด Shift ห้าครั้งเพื่อเปิดอีกครั้ง</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>ตัวเลือกความปลอดภัย</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>เปิดปุ่มค้างหรือไม่</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>ปุ่มค้างช่วยให้คุณกดแป้นของแป้นลัด เช่น Shift, Ctrl, Alt และ Super ทีละปุ่มได้ การกด Shift ห้าครั้งจะเปิดหรือปิดปุ่มค้าง</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>การตั้งค่าการช่วยการเข้าถึงของแป้นพิมพ์</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>ไม่</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>เปิด</translation>
         </message>
     </context>
     <context>

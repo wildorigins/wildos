@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+
+override_dh_auto_install:
+
+# Windows checkouts lose the executable bit; these must run.
+execute_after_dh_fixperms:
+	chmod 0755 debian/wildos-proton/usr/bin/wildos-proton
+	chmod 0755 debian/wildos-proton/usr/libexec/wildos/settings-windows-drives
+	chmod 0755 debian/wildos-proton/usr/share/wildos-proton/wildos-run

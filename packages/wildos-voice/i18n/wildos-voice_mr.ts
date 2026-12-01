@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>तुम्ही केलेली रेकॉर्डिंग येथे दिसतात.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>या PC वरच राहते</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>रेकॉर्डिंग आणि ट्रान्सक्रिप्ट</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>तयारी सुरू आहे</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>रेकॉर्डिंग आणि ट्रान्सक्रिप्ट</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>रेकॉर्ड करा, खूण करा आणि ट्रान्सक्राइब करा</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>या PC वरच राहते</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>या PC वर तयार केलेले ट्रान्सक्रिप्ट</translation>
         </message>
     </context>
 </TS>

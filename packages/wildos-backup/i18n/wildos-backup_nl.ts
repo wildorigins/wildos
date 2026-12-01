@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Instellingen</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Er verlaat niets deze pc</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Back-ups gaan naar je eigen schijf</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Voorbereiden</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Versleuteld, op je eigen schijf</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Maakt back-ups op je eigen schijf</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Er verlaat niets deze pc</translation>
+            <source>Encrypted</source>
+            <translation>Versleuteld</translation>
         </message>
     </context>
 </TS>

@@ -1,0 +1,574 @@
+Description: Edge motion while dragging
+ While something is dragged on a touchpad (a button or the clickpad held
+ down, or tap-and-drag) and the dragging finger rests in a band along the
+ touchpad's edge, the pointer keeps moving towards that edge, as Windows
+ precision touchpads and the xf86-input-synaptics driver do. A drag then
+ carries on past the end of the touchpad and windows scroll while a file or
+ a selection is dragged against their edge. Without a drag nothing changes.
+ .
+ The band is 7 mm wide (at most 15% of the touchpad on small ones). The
+ push starts slow at the inside of the band and reaches full speed 2 mm
+ from the rim, 20 to 60 mm/s of finger travel turned into pointer motion
+ without acceleration (about 200 to 600 pixels a second at the default
+ speed). It follows the one finger moving the pointer; a finger resting on
+ a software button or pinned by a click doesn't count, and with two fingers
+ moving nothing is pushed. An edge pushes only once the finger has come to
+ it from further in, so a drag that starts at the edge behaves as before.
+ Moving out of the band, lifting the finger or ending the drag stops it.
+ .
+ Based on the edge motion in qwertysd-cmd/my_libinput, branch edge-motion
+ (MIT, Copyright 2014-2015 QWERTYSD-CMD): a timer that adds pointer motion,
+ faster the closer the finger is to the edge. Wild OS changes: state kept
+ per touchpad instead of in one global (which broke with two touchpads and
+ freed its timer when any touchpad went away), button and clickpad drags
+ as well as tap-and-drag, the speed rising smoothly through the band
+ instead of in three steps, the touchpad's axis minimum honoured, motion
+ kept out of the acceleration filter's history, a late timer capped
+ instead of leaping, and tests.
+Origin: https://github.com/qwertysd-cmd/my_libinput/tree/edge-motion
+Bug: https://gitlab.freedesktop.org/libinput/libinput/-/issues/131
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: not-needed
+---
+diff --git a/meson.build b/meson.build
+index 0c02b0d..091d293 100644
+--- a/meson.build
++++ b/meson.build
+@@ -373,6 +373,7 @@ src_libinput = src_libfilter + [
+ 	'src/evdev-mt-touchpad-thumb.c',
+ 	'src/evdev-mt-touchpad-buttons.c',
+ 	'src/evdev-mt-touchpad-edge-scroll.c',
++	'src/evdev-mt-touchpad-edge-motion.c',
+ 	'src/evdev-mt-touchpad-gestures.c',
+ 	'src/evdev-tablet.c',
+ 	'src/evdev-tablet-pad.c',
+diff --git a/src/evdev-mt-touchpad-edge-motion.c b/src/evdev-mt-touchpad-edge-motion.c
+new file mode 100644
+index 0000000..bb458e1
+--- /dev/null
++++ b/src/evdev-mt-touchpad-edge-motion.c
+@@ -0,0 +1,308 @@
++/*
++ * Copyright © 2014-2015 QWERTYSD-CMD.
++ * Copyright © 2026 Wild OS Developers
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining a
++ * copy of this software and associated documentation files (the "Software"),
++ * to deal in the Software without restriction, including without limitation
++ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
++ * and/or sell copies of the Software, and to permit persons to whom the
++ * Software is furnished to do so, subject to the following conditions:
++ *
++ * The above copyright notice and this permission notice (including the next
++ * paragraph) shall be included in all copies or substantial portions of the
++ * Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
++ * THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
++ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
++ * DEALINGS IN THE SOFTWARE.
++ */
++
++/*
++ * Edge motion: while something is being dragged (a button held down, or
++ * tap-and-drag) and the dragging finger rests in a band along the edge of
++ * the touchpad, the pointer keeps moving towards that edge. A drag can then
++ * carry on past the end of the touchpad, and windows scroll while a file or
++ * a selection is dragged against their edge. Windows precision touchpads and
++ * the xf86-input-synaptics driver have always done this.
++ *
++ * Based on the edge motion in qwertysd-cmd/my_libinput (branch
++ * edge-motion): a timer that adds pointer motion, faster the closer the
++ * finger is to the edge.
++ */
++
++#include "config.h"
++
++#include "evdev-mt-touchpad.h"
++
++/* Wide enough for a fingertip pressed against the rim, whose reported
++ * centre sits several mm in from it. */
++#define EDGE_MOTION_ZONE_MM 7.0
++/* On a small touchpad the bands must leave most of it for ordinary
++ * dragging. */
++#define EDGE_MOTION_ZONE_MAX_SHARE 0.15
++/* A finger's centre rarely gets closer to the rim than this, so full
++ * speed is reached here rather than at the very edge. */
++#define EDGE_MOTION_FULL_SPEED_MM 2.0
++/* Speeds as finger travel, turned into pointer motion the way a finger
++ * moving that fast without acceleration would be: roughly 200 to 600
++ * pixels a second at the default pointer speed. Slow at the inside of the
++ * band so a target near the edge of a window can still be hit. */
++#define EDGE_MOTION_MIN_SPEED_MM_S 20.0
++#define EDGE_MOTION_MAX_SPEED_MM_S 60.0
++#define EDGE_MOTION_INTERVAL ms2us(10)
++/* A late timer (a busy compositor) catches up by at most this much, so
++ * the pointer never leaps. */
++#define EDGE_MOTION_MAX_STEP ms2us(40)
++
++enum edge_motion_edge {
++	EDGE_MOTION_LEFT = bit(0),
++	EDGE_MOTION_RIGHT = bit(1),
++	EDGE_MOTION_TOP = bit(2),
++	EDGE_MOTION_BOTTOM = bit(3),
++	EDGE_MOTION_ALL = 0xf,
++};
++
++static bool
++tp_edge_motion_dragging(const struct tp_dispatch *tp)
++{
++	return tp_tap_dragging(tp) || tp->buttons.state != 0;
++}
++
++/* The finger moving the pointer in the drag, if there is exactly one. With
++ * two fingers moving the pointer neither says where the drag is heading;
++ * a finger resting on a software button or pinned by a click is not
++ * active, so it does not count. */
++static struct tp_touch *
++tp_edge_motion_touch(const struct tp_dispatch *tp)
++{
++	struct tp_touch *t, *found = NULL;
++
++	if (tp->device->is_suspended ||
++	    tp->palm.trackpoint_active ||
++	    tp->dwt.keyboard_active)
++		return NULL;
++
++	if (!tp_edge_motion_dragging(tp))
++		return NULL;
++
++	tp_for_each_touch(tp, t) {
++		if (!tp_touch_active(tp, t))
++			continue;
++		if (found)
++			return NULL;
++		found = t;
++	}
++
++	return found;
++}
++
++static double
++tp_edge_motion_speed(double distance, double zone)
++{
++	double depth;
++
++	if (distance >= zone)
++		return 0.0;
++
++	depth = (zone - distance) / max(zone - EDGE_MOTION_FULL_SPEED_MM, 1.0);
++	depth = min(max(depth, 0.0), 1.0);
++
++	return EDGE_MOTION_MIN_SPEED_MM_S +
++	       depth * (EDGE_MOTION_MAX_SPEED_MM_S - EDGE_MOTION_MIN_SPEED_MM_S);
++}
++
++/* Which bands the touch is in, and the speed each axis moves at in mm/s
++ * (negative towards the left or top). */
++static uint32_t
++tp_edge_motion_bands(const struct tp_dispatch *tp,
++		     const struct tp_touch *t,
++		     struct phys_coords *speed)
++{
++	const struct input_absinfo *ax = tp->device->abs.absinfo_x;
++	const struct input_absinfo *ay = tp->device->abs.absinfo_y;
++	const struct phys_coords zone = tp->edge_motion.zone;
++	double left = (t->point.x - ax->minimum) / (double)ax->resolution;
++	double right = (ax->maximum - t->point.x) / (double)ax->resolution;
++	double top = (t->point.y - ay->minimum) / (double)ay->resolution;
++	double bottom = (ay->maximum - t->point.y) / (double)ay->resolution;
++	uint32_t bands = 0;
++
++	speed->x = 0.0;
++	speed->y = 0.0;
++
++	if (left < zone.x) {
++		bands |= EDGE_MOTION_LEFT;
++		speed->x = -tp_edge_motion_speed(left, zone.x);
++	} else if (right < zone.x) {
++		bands |= EDGE_MOTION_RIGHT;
++		speed->x = tp_edge_motion_speed(right, zone.x);
++	}
++
++	if (top < zone.y) {
++		bands |= EDGE_MOTION_TOP;
++		speed->y = -tp_edge_motion_speed(top, zone.y);
++	} else if (bottom < zone.y) {
++		bands |= EDGE_MOTION_BOTTOM;
++		speed->y = tp_edge_motion_speed(bottom, zone.y);
++	}
++
++	return bands;
++}
++
++static bool
++tp_edge_motion_is_followed(const struct tp_dispatch *tp,
++			   const struct tp_touch *t)
++{
++	return tp->edge_motion.following &&
++	       tp->edge_motion.touch_index == t->index &&
++	       tp->edge_motion.touch_time == t->initial_time;
++}
++
++/* The speed the pointer is pushed at, zero when it isn't. Only edges the
++ * finger came to from further in push: a drag that starts with the finger
++ * already in a band, such as a click by a finger resting near the rim,
++ * behaves as it always has. */
++static struct phys_coords
++tp_edge_motion_push(const struct tp_dispatch *tp, const struct tp_touch *t)
++{
++	struct phys_coords speed;
++	uint32_t bands = tp_edge_motion_bands(tp, t, &speed);
++	uint32_t pushing = bands & tp->edge_motion.armed;
++
++	if (!(pushing & (EDGE_MOTION_LEFT | EDGE_MOTION_RIGHT)))
++		speed.x = 0.0;
++	if (!(pushing & (EDGE_MOTION_TOP | EDGE_MOTION_BOTTOM)))
++		speed.y = 0.0;
++
++	return speed;
++}
++
++static void
++tp_edge_motion_stop(struct tp_dispatch *tp)
++{
++	if (!tp->edge_motion.running)
++		return;
++
++	libinput_timer_cancel(&tp->edge_motion.timer);
++	tp->edge_motion.running = false;
++}
++
++static void
++tp_edge_motion_timeout(uint64_t now, void *data)
++{
++	struct tp_dispatch *tp = data;
++	struct tp_touch *t;
++	struct phys_coords speed;
++	struct device_float_coords raw, unaccel;
++	struct normalized_coords delta;
++	double seconds;
++
++	tp->edge_motion.running = false;
++
++	/* Rechecked here, not only per frame: a drag can end without a
++	 * frame, when the tap-and-drag timeout releases the button. */
++	t = tp_edge_motion_touch(tp);
++	if (!t || !tp_edge_motion_is_followed(tp, t))
++		return;
++
++	speed = tp_edge_motion_push(tp, t);
++	if (speed.x == 0.0 && speed.y == 0.0)
++		return;
++
++	seconds = min(now - tp->edge_motion.last_time,
++		      EDGE_MOTION_MAX_STEP) / 1000000.0;
++	raw.x = speed.x * seconds * tp->device->abs.absinfo_x->resolution;
++	raw.y = speed.y * seconds * tp->device->abs.absinfo_y->resolution;
++
++	/* Unaccelerated, and kept out of the acceleration filter's motion
++	 * history, so the steady push neither speeds up nor changes how the
++	 * finger's own next movement is accelerated. */
++	delta = tp_filter_motion_unaccelerated(tp, &raw, now);
++	unaccel = tp_scale_to_xaxis(tp, raw);
++	if (!normalized_is_zero(delta))
++		pointer_notify_motion(&tp->device->base, now, &delta, &unaccel);
++
++	tp->edge_motion.last_time = now;
++	tp->edge_motion.running = true;
++	libinput_timer_set(&tp->edge_motion.timer, now + EDGE_MOTION_INTERVAL);
++}
++
++void
++tp_edge_motion_handle_state(struct tp_dispatch *tp, uint64_t time)
++{
++	struct tp_touch *t;
++	struct phys_coords speed;
++	uint32_t bands;
++
++	if (!tp_edge_motion_dragging(tp)) {
++		tp->edge_motion.following = false;
++		tp_edge_motion_stop(tp);
++		return;
++	}
++
++	t = tp_edge_motion_touch(tp);
++	if (!t) {
++		tp_edge_motion_stop(tp);
++		return;
++	}
++
++	if (!tp_edge_motion_is_followed(tp, t)) {
++		tp->edge_motion.following = true;
++		tp->edge_motion.touch_index = t->index;
++		tp->edge_motion.touch_time = t->initial_time;
++		tp->edge_motion.armed = 0;
++	}
++
++	bands = tp_edge_motion_bands(tp, t, &speed);
++	tp->edge_motion.armed |= EDGE_MOTION_ALL & ~bands;
++
++	speed = tp_edge_motion_push(tp, t);
++	if (speed.x == 0.0 && speed.y == 0.0) {
++		tp_edge_motion_stop(tp);
++		return;
++	}
++
++	if (!tp->edge_motion.running) {
++		tp->edge_motion.last_time = time;
++		tp->edge_motion.running = true;
++		libinput_timer_set(&tp->edge_motion.timer,
++				   time + EDGE_MOTION_INTERVAL);
++	}
++}
++
++void
++tp_init_edge_motion(struct tp_dispatch *tp)
++{
++	const struct input_absinfo *ax = tp->device->abs.absinfo_x;
++	const struct input_absinfo *ay = tp->device->abs.absinfo_y;
++	double width = (ax->maximum - ax->minimum) / (double)ax->resolution;
++	double height = (ay->maximum - ay->minimum) / (double)ay->resolution;
++	char timer_name[64];
++
++	tp->edge_motion.zone.x = min(EDGE_MOTION_ZONE_MM,
++				     width * EDGE_MOTION_ZONE_MAX_SHARE);
++	tp->edge_motion.zone.y = min(EDGE_MOTION_ZONE_MM,
++				     height * EDGE_MOTION_ZONE_MAX_SHARE);
++	tp->edge_motion.running = false;
++	tp->edge_motion.following = false;
++
++	snprintf(timer_name,
++		 sizeof(timer_name),
++		 "%s edge motion",
++		 evdev_device_get_sysname(tp->device));
++	libinput_timer_init(&tp->edge_motion.timer,
++			    tp_libinput_context(tp),
++			    timer_name,
++			    tp_edge_motion_timeout, tp);
++}
++
++void
++tp_remove_edge_motion(struct tp_dispatch *tp)
++{
++	tp_edge_motion_stop(tp);
++}
+diff --git a/src/evdev-mt-touchpad.c b/src/evdev-mt-touchpad.c
+index 909e8f0..f22a33d 100644
+--- a/src/evdev-mt-touchpad.c
++++ b/src/evdev-mt-touchpad.c
+@@ -1906,6 +1906,7 @@ tp_handle_state(struct tp_dispatch *tp,
+ 	tp_pre_process_state(tp, time);
+ 	tp_process_state(tp, time);
+ 	tp_post_events(tp, time);
++	tp_edge_motion_handle_state(tp, time);
+ 	tp_post_process_state(tp, time);
+ 
+ 	tp_clickpad_middlebutton_apply_config(tp->device);
+@@ -2011,6 +2012,7 @@ tp_interface_remove(struct evdev_dispatch *dispatch)
+ 	tp_remove_sendevents(tp);
+ 	tp_remove_edge_scroll(tp);
+ 	tp_remove_gesture(tp);
++	tp_remove_edge_motion(tp);
+ }
+ 
+ static void
+@@ -2025,6 +2027,7 @@ tp_interface_destroy(struct evdev_dispatch *dispatch)
+ 	libinput_timer_destroy(&tp->gesture.finger_count_switch_timer);
+ 	libinput_timer_destroy(&tp->gesture.hold_timer);
+ 	libinput_timer_destroy(&tp->gesture.drag_3fg_timer);
++	libinput_timer_destroy(&tp->edge_motion.timer);
+ 	free(tp->touches);
+ 	free(tp);
+ }
+@@ -3786,6 +3789,7 @@ tp_init(struct tp_dispatch *tp,
+ 	tp_init_sendevents(tp, device);
+ 	tp_init_scroll(tp, device);
+ 	tp_init_gesture(tp);
++	tp_init_edge_motion(tp);
+ 	tp_init_thumb(tp);
+ 
+ 	/* Lenovo X1 Gen6 buffers the events in a weird way, making jump
+diff --git a/src/evdev-mt-touchpad.h b/src/evdev-mt-touchpad.h
+index 34dd576..66d0286 100644
+--- a/src/evdev-mt-touchpad.h
++++ b/src/evdev-mt-touchpad.h
+@@ -448,6 +448,20 @@ struct tp_dispatch {
+ 		unsigned int nfingers_down;	/* number of fingers down for tapping (excl. thumb/palm) */
+ 	} tap;
+ 
++	struct {
++		struct libinput_timer timer;
++		bool running;
++		uint64_t last_time;
++		struct phys_coords zone;	/* band along each edge, in mm */
++
++		/* The touch doing the drag, and the edges it has been away
++		 * from since the drag began */
++		bool following;
++		unsigned int touch_index;
++		uint64_t touch_time;
++		uint32_t armed;
++	} edge_motion;
++
+ 	struct {
+ 		struct libinput_device_config_3fg_drag config;
+ 		size_t nfingers;
+@@ -723,6 +737,15 @@ tp_edge_scroll_touch_active(const struct tp_dispatch *tp,
+ uint32_t
+ tp_touch_get_edge(const struct tp_dispatch *tp, const struct tp_touch *t);
+ 
++void
++tp_init_edge_motion(struct tp_dispatch *tp);
++
++void
++tp_remove_edge_motion(struct tp_dispatch *tp);
++
++void
++tp_edge_motion_handle_state(struct tp_dispatch *tp, uint64_t time);
++
+ void
+ tp_init_gesture(struct tp_dispatch *tp);
+ 
+diff --git a/test/test-touchpad.c b/test/test-touchpad.c
+index 8e09b98..a7f22d4 100644
+--- a/test/test-touchpad.c
++++ b/test/test-touchpad.c
+@@ -83,6 +83,124 @@ START_TEST(touchpad_1fg_motion)
+ }
+ END_TEST
+ 
++/* Waits with the finger held still, so any motion comes from edge motion,
++ * and counts the motion events. Each has to head along x the way given. */
++static int
++edge_motion_count(struct libinput *li, int xdir)
++{
++	struct libinput_event *event;
++	int count = 0;
++
++	for (int i = 0; i < 10; i++) {
++		msleep(15);
++		litest_dispatch(li);
++		while ((event = libinput_get_event(li))) {
++			struct libinput_event_pointer *ptrev;
++			double dx;
++
++			ptrev = litest_is_motion_event(event);
++			dx = libinput_event_pointer_get_dx(ptrev);
++			if (xdir > 0)
++				litest_assert_double_gt(dx, 0.0);
++			else
++				litest_assert_double_lt(dx, 0.0);
++			litest_assert_double_eq(libinput_event_pointer_get_dy(ptrev), 0.0);
++			libinput_event_destroy(event);
++			count++;
++		}
++	}
++
++	return count;
++}
++
++START_TEST(touchpad_edge_motion_button_drag)
++{
++	struct litest_device *dev = litest_current_device();
++	struct libinput *li = dev->libinput;
++
++	litest_disable_tap(dev->libinput_device);
++	litest_disable_hold_gestures(dev->libinput_device);
++	litest_drain_events(li);
++
++	/* A drag that begins with the finger already at the edge waits for
++	 * the finger to come back to it */
++	litest_touch_down(dev, 0, 50, 50);
++	litest_touch_move_to(dev, 0, 50, 50, 99, 50, 20);
++	litest_drain_events(li);
++	litest_button_click_debounced(dev, li, BTN_LEFT, true);
++	/* Middle button emulation holds the press back until it times out */
++	litest_timeout_middlebutton();
++	litest_drain_events(li);
++	litest_assert_int_eq(edge_motion_count(li, 1), 0);
++
++	litest_touch_move_to(dev, 0, 99, 50, 50, 50, 20);
++	litest_touch_move_to(dev, 0, 50, 50, 99, 50, 20);
++	litest_drain_events(li);
++	litest_assert_int_ge(edge_motion_count(li, 1), 3);
++
++	litest_touch_move_to(dev, 0, 99, 50, 50, 50, 20);
++	litest_drain_events(li);
++	litest_assert_int_eq(edge_motion_count(li, 1), 0);
++
++	litest_touch_move_to(dev, 0, 50, 50, 1, 50, 20);
++	litest_drain_events(li);
++	litest_assert_int_ge(edge_motion_count(li, -1), 3);
++
++	litest_button_click_debounced(dev, li, BTN_LEFT, false);
++	litest_drain_events(li);
++	litest_assert_int_eq(edge_motion_count(li, -1), 0);
++
++	litest_touch_up(dev, 0);
++	litest_drain_events(li);
++}
++END_TEST
++
++START_TEST(touchpad_edge_motion_tap_drag)
++{
++	struct litest_device *dev = litest_current_device();
++	struct libinput *li = dev->libinput;
++
++	litest_enable_tap(dev->libinput_device);
++	litest_disable_drag_lock(dev->libinput_device);
++	litest_disable_hold_gestures(dev->libinput_device);
++	litest_drain_events(li);
++
++	litest_touch_down(dev, 0, 50, 50);
++	litest_touch_up(dev, 0);
++	litest_touch_down(dev, 0, 50, 50);
++	litest_touch_move_to(dev, 0, 50, 50, 99, 50, 20);
++	litest_dispatch(li);
++	litest_assert_button_event(li, BTN_LEFT, LIBINPUT_BUTTON_STATE_PRESSED);
++	litest_drain_events(li);
++
++	litest_assert_int_ge(edge_motion_count(li, 1), 3);
++
++	litest_touch_up(dev, 0);
++	litest_dispatch(li);
++	litest_assert_button_event(li, BTN_LEFT, LIBINPUT_BUTTON_STATE_RELEASED);
++	litest_assert_int_eq(edge_motion_count(li, 1), 0);
++}
++END_TEST
++
++START_TEST(touchpad_edge_motion_needs_drag)
++{
++	struct litest_device *dev = litest_current_device();
++	struct libinput *li = dev->libinput;
++
++	litest_disable_tap(dev->libinput_device);
++	litest_disable_hold_gestures(dev->libinput_device);
++	litest_drain_events(li);
++
++	litest_touch_down(dev, 0, 50, 50);
++	litest_touch_move_to(dev, 0, 50, 50, 99, 50, 20);
++	litest_drain_events(li);
++	litest_assert_int_eq(edge_motion_count(li, 1), 0);
++
++	litest_touch_up(dev, 0);
++	litest_drain_events(li);
++}
++END_TEST
++
+ START_TEST(touchpad_2fg_no_motion)
+ {
+ 	struct litest_device *dev = litest_current_device();
+@@ -7264,6 +7382,9 @@ TEST_COLLECTION(touchpad)
+ {
+ 	litest_add(touchpad_1fg_motion, LITEST_TOUCHPAD, LITEST_ANY);
+ 	litest_add(touchpad_2fg_no_motion, LITEST_TOUCHPAD, LITEST_SINGLE_TOUCH);
++	litest_add(touchpad_edge_motion_button_drag, LITEST_TOUCHPAD|LITEST_BUTTON, LITEST_ANY);
++	litest_add(touchpad_edge_motion_tap_drag, LITEST_TOUCHPAD, LITEST_ANY);
++	litest_add(touchpad_edge_motion_needs_drag, LITEST_TOUCHPAD, LITEST_ANY);
+ 
+ 	litest_add(touchpad_2fg_scroll, LITEST_TOUCHPAD, LITEST_SINGLE_TOUCH|LITEST_SEMI_MT);
+ 	litest_add(touchpad_2fg_scroll_initially_diagonal, LITEST_TOUCHPAD, LITEST_SINGLE_TOUCH|LITEST_SEMI_MT);

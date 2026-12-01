@@ -21,6 +21,17 @@
         </message>
     </context>
     <context>
+        <name>KeyboardName</name>
+        <message>
+            <source>Vietnamese (Telex)</source>
+            <translation>Vietnamiečių (Telex)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (VNI)</source>
+            <translation>Vietnamiečių (VNI)</translation>
+        </message>
+    </context>
+    <context>
         <name>Panel</name>
         <message>
             <source>Show the desktop</source>
@@ -37,6 +48,45 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Užduočių juostos nustatymai</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>Užduočių juostos dydis</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Padėtis</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Apačioje</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Viršuje</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Kairėje</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Dešinėje</translation>
+        </message>
+    </context>
+    <context>
+        <name>TaskbarStyle</name>
+        <message>
+            <source>Small</source>
+            <translation>Mažas</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>Didelis</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Standartinis</translation>
         </message>
     </context>
     <context>

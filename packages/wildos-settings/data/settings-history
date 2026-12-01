@@ -970,8 +970,7 @@ class Journal:
             self.store.add("oom", t, {"app": app, "program": comm}, [tech_line(t, "kernel", msg)], owner,
                            event_id("oom", m.group(1), t))
             return
-        m = (re.search(r"I/O error, dev ([\w-]+), sector", msg) or re.search(r"Buffer I/O error on dev ([\w-]+)", msg)
-             or re.search(r"(?:EXT4-fs|BTRFS) (?:error|critical|warning).*?\(device (\w[\w-]*)\)", msg))
+        m = disk_trouble(msg)
         if m:
             self.disk_error(t, m.group(1), msg)
 
@@ -1590,6 +1589,25 @@ def collect_firewall(store, state):
 
 # ------------------------------------------------------------ the run
 
+def disk_trouble(msg):
+    """The disk a kernel line says could not be read or written, as a match.
+    A file system's warnings are mostly notes, such as Btrfs saying it won't
+    scrub the swap file's block groups at every start, which History showed
+    as the system disk failing; only those about data it couldn't read or
+    check count."""
+    return (re.search(r"I/O error, dev ([\w-]+), sector", msg) or re.search(r"Buffer I/O error on dev ([\w-]+)", msg)
+            or re.search(r"(?:EXT4-fs|BTRFS) (?:error|critical).*?\(device (\w[\w-]*)\)", msg)
+            or re.search(r"BTRFS warning \(device (\w[\w-]*)\).*(?:csum|checksum|i/o error|read error|bad tree block)",
+                         msg, re.IGNORECASE))
+
+
+def forget_false_disk_errors(store):
+    """Disk errors recorded from lines disk_trouble no longer counts."""
+    for eid, e in list(store.events.items()):
+        if e["kind"] == "disk-error" and not any(disk_trouble(line[2]) for line in e.get("tech", []) if len(line) > 2):
+            store.remove(eid)
+
+
 def collect():
     os.makedirs(DIR, mode=0o755, exist_ok=True)
     lock = open(LOCK, "w")
@@ -1598,6 +1616,7 @@ def collect():
     store = Store()
     store.load()
     store.prune()
+    forget_false_disk_errors(store)
     # Settings shows the name of what failed, in words; the error itself
     # goes to the system log.
     problems = []

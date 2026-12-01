@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Opnamen die je maakt, verschijnen hier.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Blijft op deze pc</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Opnamen en transcripten</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Voorbereiden</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Opnamen en transcripten</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Opnemen, markeren en uitschrijven</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Blijft op deze pc</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Transcripten gemaakt op deze pc</translation>
         </message>
     </context>
 </TS>

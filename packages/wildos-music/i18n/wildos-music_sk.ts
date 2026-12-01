@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>Nový zoznam skladieb</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>Priečinok Hudba</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>Vaše súbory, nič sa nestreamuje</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>Otvoriť priečinok Hudba v aplikácii Súbory</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>Pripravuje sa</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>Vaše skladby v tomto počítači</translation>
+            <source>Plays the music on this PC</source>
+            <translation>Prehráva hudbu v tomto počítači</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

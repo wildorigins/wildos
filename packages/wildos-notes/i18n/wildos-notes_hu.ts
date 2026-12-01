@@ -542,12 +542,12 @@
             <translation>Előkészítés</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>Jegyzetek, listák és ötletek</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>Jegyzetek fájlként ezen a számítógépen</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Semmi nem hagyja el ezt a számítógépet</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N egy gyorsjegyzethez</translation>
         </message>
     </context>
 </TS>

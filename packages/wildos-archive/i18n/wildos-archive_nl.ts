@@ -829,8 +829,8 @@
             <translation>Een archief openen of een nieuw maken</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>ZIP-, 7z-, RAR-, TAR- en GZ-archieven openen hier. Er verlaat niets deze pc.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>ZIP-, 7z-, RAR-, TAR- en GZ-archieven openen hier.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR en GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Er verlaat niets deze pc</translation>
+            <source>Read only until you extract</source>
+            <translation>Alleen-lezen tot je uitpakt</translation>
         </message>
     </context>
 </TS>

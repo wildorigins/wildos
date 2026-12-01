@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Параметри</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Нічого не залишає цей ПК</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Резервні копії зберігаються на вашому диску</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Підготовка</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Зашифровано, на вашому власному диску</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Створює резервні копії на вашому власному диску</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Нічого не залишає цей ПК</translation>
+            <source>Encrypted</source>
+            <translation>Зашифровано</translation>
         </message>
     </context>
 </TS>

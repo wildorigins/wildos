@@ -1,3 +1,39 @@
+wildos-mail (0.2.18) trixie; urgency=medium
+
+  * Animations use one ease out and settle on their target without
+    overshooting or springing back.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:18:44 +0000
+
+wildos-mail (0.2.17) trixie; urgency=medium
+
+  * The loading screen no longer repeats a privacy promise.
+  * The folder pane no longer has the trackers blocked card, People no
+    longer has the Kept on this PC card, and the first screen no longer
+    repeats where mail is kept.
+  * Search results no longer end with Searched on this PC.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:28:07 +0000
+
+wildos-mail (0.2.16) trixie; urgency=medium
+
+  * Text in a message can be chosen with the mouse (drag, double-click for
+    a word, three clicks for a line) and copied with Ctrl+C or the menu's
+    Copy; Ctrl+A and the menu choose all of it.
+  * Clicking a new mail notification in the notification list opens the
+    message, also after its pop-up timed out or Mail's window opened since,
+    and Mail's window comes to the front.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 20:53:44 +0000
+
+wildos-mail (0.2.15) trixie; urgency=medium
+
+  * Opening a message from a new mail notification shows Mail's window.
+    It used to open where it couldn't be seen, and Mail then wouldn't open
+    from Start until the next sign-in.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 17:46:01 +0000
+
 wildos-mail (0.2.14) trixie; urgency=medium
 
   * In light mode a hover highlight fades in cleanly, without a grey

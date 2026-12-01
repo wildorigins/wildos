@@ -15,6 +15,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Templates as T
 
+import org.wildos.shell as WildOS
 import WildOS.UI as UI
 
 UI.Menu {
@@ -113,8 +114,16 @@ UI.Menu {
     }
 
     // Centred over the button, with the menu's foot 12 px above the top of
-    // the taskbar's window; the compositor keeps it on the screen.
+    // the taskbar's window; the compositor keeps it on the screen. On a
+    // rail on the left or right it opens 12 px beside the bar instead,
+    // level with the button and kept on the screen.
     function place(): void {
+        if (WildOS.TaskbarStyle.vertical) {
+            const at = WildOS.TaskbarStyle.popupPosition(task, implicitWidth, implicitHeight, task.width / 2, task.height / 2);
+            x = Math.round(at.x);
+            y = Math.round(at.y);
+            return;
+        }
         const scene = task.mapToItem(null, 0, 0);
         x = Math.round(task.width / 2 - implicitWidth / 2);
         y = Math.round(-scene.y - gap - implicitHeight);

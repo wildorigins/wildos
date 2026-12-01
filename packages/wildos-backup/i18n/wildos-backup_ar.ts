@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>الإعدادات</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>لا شيء يغادر هذا الكمبيوتر</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>تُحفظ النسخ الاحتياطية على محرك الأقراص الخاص بك</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>جارٍ التجهيز</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>مشفّر، على محرك الأقراص الخاص بك</translation>
+            <source>Backs up to your own drive</source>
+            <translation>ينسخ احتياطيًا إلى محرك الأقراص الخاص بك</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>لا شيء يغادر هذا الكمبيوتر</translation>
+            <source>Encrypted</source>
+            <translation>مشفّر</translation>
         </message>
     </context>
 </TS>

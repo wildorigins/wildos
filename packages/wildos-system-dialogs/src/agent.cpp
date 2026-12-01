@@ -9,6 +9,7 @@
 #include <QDBusObjectPath>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
+#include <QDir>
 #include <QFile>
 #include <QThread>
 
@@ -69,6 +70,15 @@ void Agent::start()
     if (!registered) {
         qWarning("wildos-dialogs: polkit did not accept the permission prompt yet, trying again");
         m_retry.start();
+        return;
+    }
+    // Tells pam_wildos_phone that this session's prompt answers its
+    // question. A prompt from before phone approvals were installed, still
+    // running until the next sign-in, would show the question as a text box
+    // and never reach the fingerprint reader.
+    QFile marker(QStringLiteral("/run/user/%1/wildos-phone-prompts").arg(getuid()));
+    if (marker.open(QIODevice::WriteOnly)) {
+        marker.close();
     }
 }
 
@@ -203,6 +213,25 @@ void Agent::begin(const Request &request)
     m_autoFinger = true;
     checkFingerprint();
     startSession();
+    startPhoneSession();
+}
+
+namespace
+{
+// pam_wildos_phone's question, word for word.
+const QString PhoneQuestion = QStringLiteral("Approve on your phone? Type y, or press Enter to use your password:");
+
+bool isPhoneQuestion(const QString &text)
+{
+    return text.trimmed() == PhoneQuestion;
+}
+
+// A phone key in the system's approvers list for this account.
+bool phoneApproves(uint uid)
+{
+    const QDir dir(QStringLiteral("/etc/wildos/link-approvers/%1").arg(uid));
+    return QFile::exists(QStringLiteral("/usr/libexec/wildos/wildos-link-approve")) && !dir.entryList({QStringLiteral("*.pub")}, QDir::Files).isEmpty();
+}
 }
 
 void Agent::startSession()
@@ -217,7 +246,13 @@ void Agent::startSession()
     }
     const Person &who = m_people.at(m_person);
     m_session = new PolkitQt1::Agent::Session(PolkitQt1::UnixUserIdentity(who.uid), m_request.cookie, m_request.result, this);
-    connect(m_session, &PolkitQt1::Agent::Session::request, this, [this](const QString &, bool echo) {
+    connect(m_session, &PolkitQt1::Agent::Session::request, this, [this](const QString &text, bool echo) {
+        // The phone has its own session; this one goes straight on to the
+        // password or finger.
+        if (isPhoneQuestion(text)) {
+            m_session->setResponse(QString());
+            return;
+        }
         m_prompted = true;
         m_promptEcho = echo;
         if (m_hasPending) {
@@ -237,6 +272,65 @@ void Agent::startSession()
         onMessage(text.trimmed(), false);
     });
     m_session->initiate();
+}
+
+// The phone's session: answers "y", then waits for the phone. Only for
+// you, as the phone can only speak for its own account.
+void Agent::startPhoneSession()
+{
+    dropPhoneSession();
+    if (m_demo || m_people.isEmpty() || m_people.at(m_person).uid != getuid() || !phoneApproves(getuid())) {
+        return;
+    }
+    m_phoneSession = new PolkitQt1::Agent::Session(PolkitQt1::UnixUserIdentity(getuid()), m_request.cookie, nullptr, this);
+    connect(m_phoneSession, &PolkitQt1::Agent::Session::request, this, [this](const QString &text, bool) {
+        if (!isPhoneQuestion(text)) {
+            // The phone module stepped aside (not in reach): this session
+            // has nothing more to offer.
+            dropPhoneSession();
+            return;
+        }
+        m_phoneWaiting = true;
+        m_phoneSession->setResponse(QStringLiteral("y"));
+        if (m_error.isEmpty()) {
+            m_info = fingerprint() ? tr("Approve on your phone, touch the fingerprint reader, or type your password.")
+                                   : tr("Approve on your phone, or type your password.");
+        }
+        Q_EMIT stateChanged();
+    });
+    connect(m_phoneSession, &PolkitQt1::Agent::Session::showError, this, [this](const QString &text) {
+        if (text.trimmed() == QLatin1String("Not approved on your phone.")) {
+            m_error = tr("Not approved on your phone. You can still type your password.");
+            m_info.clear();
+            Q_EMIT stateChanged();
+        }
+    });
+    connect(m_phoneSession, &PolkitQt1::Agent::Session::completed, this, [this](bool gained) {
+        const bool wasWaiting = m_phoneWaiting;
+        dropPhoneSession();
+        if (gained && m_active) {
+            if (m_request.result) {
+                m_request.result->setCompleted();
+            }
+            finish();
+            return;
+        }
+        if (wasWaiting && m_info.startsWith(tr("Approve on your phone"))) {
+            m_info.clear();
+            Q_EMIT stateChanged();
+        }
+    });
+    m_phoneSession->initiate();
+}
+
+void Agent::dropPhoneSession()
+{
+    m_phoneWaiting = false;
+    if (m_phoneSession) {
+        m_phoneSession->disconnect(this);
+        m_phoneSession->deleteLater();
+        m_phoneSession = nullptr;
+    }
 }
 
 // Deleting the session sends its helper SIGTERM (polkit's finalize), and
@@ -451,6 +545,7 @@ void Agent::onCompleted(bool gained)
 void Agent::finish()
 {
     dropSession();
+    dropPhoneSession();
     m_listening = false;
     m_autoFinger = false;
     m_wait.stop();
@@ -481,6 +576,7 @@ void Agent::choose(int index)
     Q_EMIT stateChanged();
     if (!m_demo) {
         startSession();
+        startPhoneSession();
     }
 }
 

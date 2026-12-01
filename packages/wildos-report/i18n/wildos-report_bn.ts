@@ -749,14 +749,6 @@
             <source>Your choice how</source>
             <translation>কীভাবে, আপনার পছন্দ</translation>
         </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>আপনার হয়ে কিছুই পাঠানো হয় না</translation>
-        </message>
-        <message>
-            <source>There's no Wild OS server. You decide where it goes.</source>
-            <translation>কোনো Wild OS সার্ভার নেই। এটি কোথায় যাবে তা আপনি ঠিক করেন।</translation>
-        </message>
     </context>
     <context>
         <name>main</name>
@@ -767,10 +759,6 @@
         <message>
             <source>Tell us what went wrong</source>
             <translation>কী ভুল হয়েছে আমাদের জানান</translation>
-        </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>আপনার হয়ে কিছুই পাঠানো হয় না</translation>
         </message>
     </context>
 </TS>

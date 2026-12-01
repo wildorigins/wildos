@@ -158,7 +158,7 @@ Item {
         Component.onCompleted: opacity = 1
 
         Behavior on opacity {
-            NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
+            NumberAnimation { duration: 200; easing: UI.Style.easeOut }
         }
     }
 
@@ -178,8 +178,8 @@ Item {
 
         ParallelAnimation {
             running: true
-            NumberAnimation { target: content; property: "opacity"; to: 1; duration: 220; easing.type: Easing.OutCubic }
-            NumberAnimation { target: content; property: "scale"; to: 1; duration: 260; easing.type: Easing.OutCubic }
+            NumberAnimation { target: content; property: "opacity"; to: 1; duration: 220; easing: UI.Style.easeOut }
+            NumberAnimation { target: content; property: "scale"; to: 1; duration: 260; easing: UI.Style.easeOut }
         }
 
         UI.Avatar {
@@ -211,7 +211,7 @@ Item {
             visible: !root.showAllOptions
 
             Behavior on opacity {
-                NumberAnimation { duration: 200; easing.type: Easing.InOutQuad }
+                NumberAnimation { duration: 200; easing: UI.Style.easeOut }
             }
         }
 

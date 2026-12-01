@@ -14,7 +14,7 @@ Forwarded: not-needed
 
 --- a/vcl/inc/qt5/QtFrame.hxx
 +++ b/vcl/inc/qt5/QtFrame.hxx
-@@ -102,6 +102,9 @@
+@@ -99,6 +99,9 @@ class VCLPLUG_QT_PUBLIC QtFrame : public QObject, public SalFrame
      bool m_bFullScreenSpanAll;
      sal_uInt32 m_nRestoreScreen;
      QRect m_aRestoreGeometry;
@@ -22,24 +22,24 @@ Forwarded: not-needed
 +    // that was not on screen yet.
 +    QString m_sAppId;
  
- #if !defined EMSCRIPTEN
+ #if defined LINUX || defined __sun || defined FREEBSD || defined OPENBSD
      SessionManagerInhibitor m_SessionManagerInhibitor;
 --- a/vcl/qt5/QtFrame.cxx
 +++ b/vcl/qt5/QtFrame.cxx
-@@ -360,6 +360,12 @@
-     QIcon aIcon = QIcon::fromTheme(appicon);
+@@ -292,6 +292,12 @@ void QtFrame::SetIcon(sal_uInt16 nIcon)
+         aIcon = loadQPixmapIcon(IconHelper::GetInternalAppIconName(nIcon));
      m_pQWidget->window()->setWindowIcon(aIcon);
  
 +    // Wild OS: a document's window is shown only once the document is in it,
 +    // after its icon is set here, so Show gives it this app_id. Without it the
 +    // window came up as libreoffice-startcenter and sat apart from its
 +    // app's taskbar button.
-+    m_sAppId = appicon;
++    m_sAppId = sAppIcon;
 +
      if (QGuiApplication::platformName() == "wayland" && m_pQWidget->window()->isVisible())
      {
          // Qt currently doesn't provide API to directly set the app_id for a single
-@@ -414,7 +420,16 @@
+@@ -346,7 +352,16 @@ void QtFrame::Show(bool bVisible, bool bNoActivate)
      SetDefaultSize();
  
      QWidget* const pChild = asChild();

@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Jūsu veiktie ieraksti parādās šeit.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Paliek šajā datorā</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Ieraksti un transkripcijas</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>Notiek sagatavošana</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Ieraksti un transkripcijas</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Ierakstiet, atzīmējiet un transkribējiet</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Paliek šajā datorā</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Transkripcijas, kas izveidotas šajā datorā</translation>
         </message>
     </context>
 </TS>

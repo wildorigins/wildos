@@ -911,8 +911,8 @@
             <translation>Nylige</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Skjermbildene er fra slutten av den siste økten din og lagres bare på denne PC-en</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Skjermbildene er fra slutten av den siste økten din</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Koble til igjen</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab for å godta, fortsett å skrive for å ignorere. Loggen blir på denne PC-en</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab for å godta, fortsett å skrive for å ignorere</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Kjente verter</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Ingen skysynkronisering</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Verter og nøkler lagres bare på denne PC-en. Passord havner i nøkkelringen din, og bare hvis du huker av for det.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Innstillinger</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Ny snutt</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Kommandoer du kjører ofte, klare i sidepanelet til terminalen og foreslått mens du skriver. De blir på denne PC-en.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Kommandoer du kjører ofte, klare i sidepanelet til terminalen og foreslått mens du skriver.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminal og eksternt skrivebord i ett</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Ingen skysynkronisering</translation>
         </message>
     </context>
     <context>

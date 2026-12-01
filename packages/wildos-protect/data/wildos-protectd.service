@@ -1,0 +1,26 @@
+[Unit]
+Description=Wild OS Protect this PC
+# Started by the bus when Settings asks, it leaves again when nobody has
+# asked anything for a few minutes. A step cut short last time is undone
+# when it starts.
+
+[Service]
+Type=dbus
+BusName=org.wildos.Protect
+ExecStart=/usr/libexec/wildos/wildos-protectd
+StateDirectory=wildos-protect
+StateDirectoryMode=0700
+# It changes the disk's key slots, /etc/crypttab and the start-up image,
+# so it can't be shut away from the system; it still never needs the
+# network or anyone's home folder.
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+ProtectHome=read-only
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native

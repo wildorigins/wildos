@@ -3,6 +3,11 @@ set -e
 
 SHIM=/usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen/LockScreen.qml
 
+# Breeze Light's resize pointers, replaced by Windows' long double arrow
+# (tools/resize-cursors.py). Breeze keeps its own under another name.
+RESIZE_CURSORS="size_hor left_side right_side size_ver top_side bottom_side size_fdiag top_left_corner bottom_right_corner size_bdiag top_right_corner bottom_left_corner"
+BREEZE=/usr/share/icons/Breeze_Light
+
 if [ "$1" = "remove" ] || [ "$1" = "purge" ] || [ "$1" = "abort-install" ]; then
     dpkg-divert --package wildos-branding --remove --rename \
         --divert "$SHIM.plasma" "$SHIM" >/dev/null || true
@@ -10,6 +15,12 @@ if [ "$1" = "remove" ] || [ "$1" = "purge" ] || [ "$1" = "abort-install" ]; then
         --divert /etc/xdg/arkrc.ark /etc/xdg/arkrc >/dev/null || true
     dpkg-divert --package wildos-branding --remove --rename \
         --divert /etc/xdg/taskmanagerrulesrc.plasma /etc/xdg/taskmanagerrulesrc >/dev/null || true
+    for name in $RESIZE_CURSORS; do
+        for file in "$BREEZE/cursors/$name" "$BREEZE/cursors_scalable/$name/$name.svg" \
+            "$BREEZE/cursors_scalable/$name/metadata.json"; do
+            dpkg-divert --package wildos-branding --remove --rename --divert "$file.breeze" "$file" >/dev/null || true
+        done
+    done
 fi
 
 if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then

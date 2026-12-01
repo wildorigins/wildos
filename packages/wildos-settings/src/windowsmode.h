@@ -97,7 +97,11 @@ private:
     QString call(const QString &method, const QVariantList &args = {}, int timeoutMs = 25000);
     void callAsync(const QString &method, int timeoutMs, void (WindowsMode::*done)(const QString &));
 
-    QDBusInterface *m_service = nullptr;
+    // Made on first use: building it introspects the service, which would
+    // start Windows mode on a PC where it was never set up.
+    QDBusInterface *serviceInterface() const;
+    static bool setUp();
+    mutable QDBusInterface *m_service = nullptr;
     QVariantMap m_status;
     bool m_activating = false;
     QString m_powerAction;

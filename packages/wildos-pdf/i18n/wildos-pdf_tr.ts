@@ -390,8 +390,8 @@
             <translation>Kapat</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>İMZALARINIZ</translation>
+            <source>Your signatures</source>
+            <translation>İmzalarınız</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Oku, doldur ve imzala</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Hiçbir şey bu bilgisayardan çıkmaz</translation>
+            <source>The original stays as it is</source>
+            <translation>Özgün dosya olduğu gibi kalır</translation>
         </message>
     </context>
 </TS>

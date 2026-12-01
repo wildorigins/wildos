@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Ayarlar</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Hiçbir şey bu bilgisayardan çıkmaz</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Yedekler kendi sürücünüze gider</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Hazırlanıyor</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Şifreli, kendi sürücünüzde</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Kendi sürücünüze yedekler</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Hiçbir şey bu bilgisayardan çıkmaz</translation>
+            <source>Encrypted</source>
+            <translation>Şifreli</translation>
         </message>
     </context>
 </TS>

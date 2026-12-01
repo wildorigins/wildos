@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>يفتح %1 مع %2 تمامًا كما تركتها.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>إمكانية الوصول</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>تم إيقاف تشغيل المفاتيح اللاصقة</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>اضغط على Shift خمس مرات لتشغيلها مرة أخرى.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>خيارات الأمان</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>هل تريد تشغيل المفاتيح اللاصقة؟</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>تتيح لك المفاتيح اللاصقة الضغط على مفاتيح الاختصار، مثل Shift وCtrl وAlt وSuper، واحدًا تلو الآخر. الضغط على Shift خمس مرات يشغّلها أو يوقفها.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>إعدادات إمكانية الوصول للوحة المفاتيح</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>لا</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>تشغيل</translation>
         </message>
     </context>
     <context>

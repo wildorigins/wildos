@@ -152,9 +152,6 @@ TerminalView::TerminalView(const QVariantMap &profile, const QString &directory,
     connect(this, &QTermWidget::termGetFocus, this, &TerminalView::focused);
     connect(this, &QTermWidget::titleChanged, this, &TerminalView::titleUpdated);
     connect(this, &QTermWidget::finished, this, &TerminalView::closed);
-    connect(this, &QTermWidget::copyAvailable, this, [this](bool) {
-        m_copiedByCtrlC = false;
-    });
 
     startShellProgram();
 }
@@ -319,11 +316,18 @@ bool TerminalView::eventFilter(QObject *watched, QEvent *event)
         }
         if (mods == Qt::ControlModifier && Config::instance()->ctrlCopyPaste()) {
             if (key->key() == Qt::Key_C) {
+                // As in Windows Terminal: with text selected, Ctrl+C copies it
+                // and clears the selection, so the next Ctrl+C stops the
+                // running command. QTermWidget has no public way to clear a
+                // selection; its noMatchFound slot does exactly that, and the
+                // display is redrawn since no output will prompt it.
                 const QString text = selectedText(true);
-                if (!text.isEmpty() && !(m_copiedByCtrlC && text == m_copiedText)) {
+                if (!text.isEmpty()) {
                     QApplication::clipboard()->setText(text, QClipboard::Clipboard);
-                    m_copiedText = text;
-                    m_copiedByCtrlC = true;
+                    QMetaObject::invokeMethod(this, "noMatchFound");
+                    if (m_display) {
+                        QMetaObject::invokeMethod(m_display, "updateImage");
+                    }
                     return true;
                 }
             } else if (key->key() == Qt::Key_V) {
@@ -336,10 +340,8 @@ bool TerminalView::eventFilter(QObject *watched, QEvent *event)
         if (mouse->button() == Qt::LeftButton && Config::instance()->copyOnSelect()) {
             // The widget finishes the selection in its own release handler,
             // which runs after this filter.
-            // Copying on select doesn't count as the Ctrl+C copy: selecting
-            // and then pressing Ctrl+C sent the shell ^C, as if the copy had
-            // been the first press. As in Windows Terminal, Ctrl+C with text
-            // selected copies, and only a second Ctrl+C stops the command.
+            // Copying on select leaves the selection, so a Ctrl+C after it
+            // still copies (and clears it) rather than stopping the command.
             QTimer::singleShot(0, this, [this] {
                 copy();
             });

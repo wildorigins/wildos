@@ -5,6 +5,7 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.private.sessions as Sessions
 import org.kde.kirigami as Kirigami
 import WildOS.UI as UI
+import org.wildos.shell as WildOS
 
 MouseArea {
     id: button
@@ -12,11 +13,14 @@ MouseArea {
     required property PlasmoidItem launcher
 
     property bool wasExpanded: false
+    // The taskbar's size (Settings > Personalisation > Taskbar): 1 at
+    // Standard, and everything here in proportion.
+    readonly property real s: WildOS.TaskbarStyle.scale
 
-    Layout.minimumWidth: 46
-    Layout.preferredWidth: 46
-    Layout.minimumHeight: 46
-    Layout.preferredHeight: 46
+    Layout.minimumWidth: Math.round(46 * s)
+    Layout.preferredWidth: Math.round(46 * s)
+    Layout.minimumHeight: Math.round(46 * s)
+    Layout.preferredHeight: Math.round(46 * s)
 
     hoverEnabled: true
     acceptedButtons: Qt.LeftButton | Qt.RightButton
@@ -80,9 +84,18 @@ MouseArea {
         entries.push({ text: qsTr("Shut down or sign out"), icon: "menu-power", submenu: power, submenuWidth: 200 });
 
         shortcutMenu.entries = entries;
-        const scene = button.mapToItem(null, 0, 0);
-        shortcutMenu.x = 0;
-        shortcutMenu.y = Math.round(-scene.y - 12 - shortcutMenu.implicitHeight);
+        // On a rail at the left or right it opens beside the bar, level
+        // with the button, as there is nothing above Start to open into.
+        if (WildOS.TaskbarStyle.vertical) {
+            const at = WildOS.TaskbarStyle.popupPosition(button, shortcutMenu.implicitWidth, shortcutMenu.implicitHeight,
+                button.width / 2, button.height / 2);
+            shortcutMenu.x = Math.round(at.x);
+            shortcutMenu.y = Math.round(at.y);
+        } else {
+            const scene = button.mapToItem(null, 0, 0);
+            shortcutMenu.x = 0;
+            shortcutMenu.y = Math.round(-scene.y - 12 - shortcutMenu.implicitHeight);
+        }
         shortcutMenu.open();
     }
 
@@ -98,9 +111,9 @@ MouseArea {
     // holding it down the deeper one the clock and quick settings show.
     Rectangle {
         anchors.centerIn: parent
-        width: 40
-        height: 40
-        radius: 8
+        width: Math.round(40 * button.s)
+        height: Math.round(40 * button.s)
+        radius: 8 * button.s
         color: button.pressed ? Style.pressed
              : button.launcher.expanded ? Style.accentTint
              : button.containsMouse ? Style.hover
@@ -111,9 +124,9 @@ MouseArea {
     }
 
     // The press dip the taskbar's app buttons share (LaunchStates artboard):
-    // on the press itself the glyph goes down to 0.86, springs past full size
-    // to 1.04 and settles, 100 ms in all. Skipped when KDE's animation speed
-    // is set to instant, Wild OS's reduced motion.
+    // on the press itself the glyph goes down to 0.86 and back to full size,
+    // 100 ms in all. Skipped when KDE's animation speed is set to instant,
+    // Wild OS's reduced motion.
     property real logoScale: 1
 
     onPressedChanged: {
@@ -124,16 +137,17 @@ MouseArea {
 
     SequentialAnimation {
         id: dip
-        NumberAnimation { target: button; property: "logoScale"; to: 0.86; duration: 35; easing.type: Easing.OutCubic }
-        NumberAnimation { target: button; property: "logoScale"; to: 1.04; duration: 35; easing.type: Easing.OutCubic }
-        NumberAnimation { target: button; property: "logoScale"; to: 1; duration: 30; easing.type: Easing.InOutQuad }
+        NumberAnimation { target: button; property: "logoScale"; to: 0.86; duration: 35; easing: UI.Style.easeOut }
+        NumberAnimation { target: button; property: "logoScale"; to: 1; duration: 65; easing: UI.Style.easeOut }
     }
 
     // Plasma centres the popup on its visual parent. This invisible strip has
     // the button's height but sits at the middle of the screen, so Start rises
     // from the centre of the taskbar as the design shows, wherever the button
     // is in the centred group. With the taskbar aligned left it sits on the
-    // button instead, and Start opens above it, as on Windows.
+    // button instead, and Start opens above it, as on Windows. On a rail at
+    // the left or right it sits on the button too, so Start opens beside the
+    // bar level with the button rather than halfway down the screen.
     Item {
         id: screenCentre
         y: 0
@@ -141,7 +155,7 @@ MouseArea {
         height: button.height
 
         function recentre(): void {
-            if (launcher.taskbarLeftAligned()) {
+            if (WildOS.TaskbarStyle.vertical || launcher.taskbarLeftAligned()) {
                 x = (button.width - width) / 2;
                 return;
             }
@@ -152,14 +166,17 @@ MouseArea {
 
     Component.onCompleted: launcher.popupAnchor = screenCentre
 
-    // The app grid glyph at 30 px. A custom icon set in the widget's
-    // settings still wins; the default follows light and dark mode.
+    // The app grid glyph at 30 px, or the W logo when Settings > Taskbar
+    // asks for it. Both follow light and dark mode; any other icon set in
+    // the widget's settings is shown as it is.
+    readonly property var lightVariants: ["wildos-start", "wildos-start-logo"]
+
     Kirigami.Icon {
         anchors.centerIn: parent
-        width: 30
-        height: 30
+        width: Math.round(30 * button.s)
+        height: Math.round(30 * button.s)
         roundToIconSize: false
-        source: Plasmoid.icon === "wildos-start" && !UI.Style.dark ? "wildos-start-light" : Plasmoid.icon
+        source: button.lightVariants.includes(Plasmoid.icon) && !UI.Style.dark ? Plasmoid.icon + "-light" : Plasmoid.icon
         scale: button.logoScale
     }
 }

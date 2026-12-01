@@ -5,6 +5,7 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.notificationmanager as NotificationManager
+import org.kde.taskmanager as TaskManager
 import org.wildos.shell as WildOS
 import WildOS.UI as UI
 import "Formats.js" as Formats
@@ -145,9 +146,44 @@ PlasmoidItem {
         model.close(index);
     }
 
+    // A click on a notification opens what it is about. One that no longer
+    // has an action to run (it timed out, or the app that sent it has
+    // closed since) opens its app instead, as Windows does.
     function invokeDefault(model: var, index: var, resident: bool): void {
-        model.invokeDefaultAction(index,
-            resident ? NotificationManager.Notifications.None : NotificationManager.Notifications.Close);
+        if (model.data(index, NotificationManager.Notifications.HasDefaultActionRole)) {
+            model.invokeDefaultAction(index,
+                resident ? NotificationManager.Notifications.None : NotificationManager.Notifications.Close);
+            return;
+        }
+        const entry = String(model.data(index, NotificationManager.Notifications.DesktopEntryRole) || "");
+        if (entry.length === 0) {
+            return;
+        }
+        openApp(entry);
+        if (!resident) {
+            model.close(index);
+        }
+        clock.expanded = false;
+    }
+
+    // Every window on every desktop, for bringing an app's window forward.
+    TaskManager.TasksModel {
+        id: appWindows
+        groupMode: TaskManager.TasksModel.GroupDisabled
+    }
+
+    // The app's window when it has one open, else the app started.
+    function openApp(desktopEntry: string): void {
+        const entry = desktopEntry.replace(/\.desktop$/, "");
+        for (let row = 0; row < appWindows.count; row++) {
+            const index = appWindows.index(row, 0);
+            const appId = String(appWindows.data(index, TaskManager.AbstractTasksModel.AppId) || "").replace(/\.desktop$/, "");
+            if (appId.toLowerCase() === entry.toLowerCase()) {
+                appWindows.requestActivate(index);
+                return;
+            }
+        }
+        shell.connectSource("setsid -f kstart --application " + shellQuote(entry) + " >/dev/null 2>&1");
     }
 
     function invokeAction(model: var, index: var, name: string, resident: bool): void {

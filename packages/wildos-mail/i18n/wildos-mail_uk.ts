@@ -1554,18 +1554,6 @@
             <translation>Додати обліковий запис</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>Заблоковано 1 трекер</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>Заблоковано трекерів: %1</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Цього тижня, у всій пошті</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Перемістити вгору</translation>
         </message>
@@ -2396,10 +2384,6 @@
             <translation>Перенесіть свою пошту до Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>Ваша пошта залишається у вашого постачальника й на цьому ПК. Зображення, що стежать за вами, блокуються, і ніщо не виконується всередині повідомлення.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Додати обліковий запис</translation>
         </message>
@@ -2609,10 +2593,6 @@ Move an account up or down: Alt+Up, Alt+Down</source>
         <message>
             <source>Show all</source>
             <translation>Показати все</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Пошук на цьому ПК. Нічого нікуди не надсилається.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3089,18 +3069,6 @@ Subject: %4</source>
             <translation>Нова група</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Синхронізовано з вашими обліковими записами</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Зберігається на цьому ПК</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Зберігається на цьому ПК, ніколи в нас</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Сортувати від Я до А</translation>
         </message>
@@ -3401,6 +3369,14 @@ Subject: %4</source>
         <message>
             <source>Copy the message's text</source>
             <translation>Копіювати текст повідомлення</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4685,10 +4661,6 @@ Subject: %4</source>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud та інші облікові записи IMAP</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Трекерів заблоковано</translation>
         </message>
     </context>
     <context>

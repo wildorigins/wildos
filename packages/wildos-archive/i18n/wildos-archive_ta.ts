@@ -829,8 +829,8 @@
             <translation>ஒரு காப்பகத்தைத் திற அல்லது புதியதை உருவாக்கு</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>ZIP, 7z, RAR, TAR மற்றும் GZ காப்பகங்கள் இங்கே திறக்கும். எதுவும் இந்தக் கணினியை விட்டு வெளியேறாது.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>ZIP, 7z, RAR, TAR மற்றும் GZ காப்பகங்கள் இங்கே திறக்கும்.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR மற்றும் GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>எதுவும் இந்தக் கணினியை விட்டு வெளியேறாது</translation>
+            <source>Read only until you extract</source>
+            <translation>பிரித்தெடுக்கும் வரை படிக்க மட்டும்</translation>
         </message>
     </context>
 </TS>

@@ -52,7 +52,7 @@ Window {
     SequentialAnimation {
         id: fade
         PauseAnimation { duration: 1300 }
-        NumberAnimation { target: pill; property: "opacity"; to: 0; duration: 200; easing.type: Easing.OutCubic }
+        NumberAnimation { target: pill; property: "opacity"; to: 0; duration: 200; easing: UI.Style.easeOut }
         ScriptAction { script: toast.visible = false }
     }
 }

@@ -829,8 +829,8 @@
             <translation>打开压缩包或新建一个</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>ZIP、7z、RAR、TAR 和 GZ 压缩包可在此打开。内容不会离开此电脑。</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>ZIP、7z、RAR、TAR 和 GZ 压缩包可在此打开。</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP、7z、RAR、TAR 和 GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>内容不会离开此电脑</translation>
+            <source>Read only until you extract</source>
+            <translation>解压前为只读</translation>
         </message>
     </context>
 </TS>

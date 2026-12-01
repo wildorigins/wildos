@@ -749,14 +749,6 @@
             <source>Your choice how</source>
             <translation>Ön választja meg, hogyan</translation>
         </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>Semmi sem kerül elküldésre</translation>
-        </message>
-        <message>
-            <source>There's no Wild OS server. You decide where it goes.</source>
-            <translation>Nincs Wild OS-kiszolgáló. Ön dönti el, hová kerül.</translation>
-        </message>
     </context>
     <context>
         <name>main</name>
@@ -767,10 +759,6 @@
         <message>
             <source>Tell us what went wrong</source>
             <translation>Mondja el, mi ment rosszul</translation>
-        </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>Semmi sem kerül elküldésre</translation>
         </message>
     </context>
 </TS>

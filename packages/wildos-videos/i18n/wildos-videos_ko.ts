@@ -20,8 +20,8 @@
             <translation>목록 숨기기</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>이 PC에서만 마지막으로 본 위치부터 이어서 재생합니다</translation>
+            <source>Picks up where you left off</source>
+            <translation>마지막으로 본 위치부터 이어서 재생합니다</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>준비 중</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>이 PC의 내 비디오</translation>
+            <source>Plays almost any video file</source>
+            <translation>거의 모든 동영상 파일을 재생합니다</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>스트리밍 없음</translation>
+            <source>Picks up where you left off</source>
+            <translation>마지막으로 본 위치부터 이어서 재생합니다</translation>
         </message>
     </context>
 </TS>

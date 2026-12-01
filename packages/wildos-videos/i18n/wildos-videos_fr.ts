@@ -16,8 +16,8 @@
             <translation>Masquer la liste</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Reprend là où vous vous êtes arrêté, sur ce PC uniquement</translation>
+            <source>Picks up where you left off</source>
+            <translation>Reprend là où vous vous êtes arrêté</translation>
         </message>
         <message>
             <source>Queue</source>
@@ -360,12 +360,12 @@
             <translation>Préparation</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Vos vidéos, sur ce PC</translation>
+            <source>Plays almost any video file</source>
+            <translation>Lit presque tous les fichiers vidéo</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Aucun streaming</translation>
+            <source>Picks up where you left off</source>
+            <translation>Reprend là où vous vous êtes arrêté</translation>
         </message>
     </context>
 </TS>

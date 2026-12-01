@@ -46,6 +46,8 @@ FocusScope {
     }
 
     signal leaveUp()
+    // The back arrow before the filters: out of search, to Start's own page.
+    signal backRequested()
     signal menuRequested(var entries, Item item, real x, real y)
 
     readonly property var filters: [
@@ -354,8 +356,22 @@ FocusScope {
         visible: false
     }
 
+    // As in Windows' Start: an arrow back out of search, before the
+    // filters, so Escape is not the only way back (it closes Start).
+    UI.IconButton {
+        id: backButton
+        width: 30
+        height: 30
+        radius: 15
+        iconName: "back"
+        tip: qsTr("Back")
+        Accessible.name: qsTr("Back to Start")
+        onClicked: search.backRequested()
+    }
+
     Row {
         id: chips
+        x: backButton.width + 6
         spacing: 6
         height: 30
 

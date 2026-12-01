@@ -390,8 +390,8 @@
             <translation>Sluiten</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>JOUW HANDTEKENINGEN</translation>
+            <source>Your signatures</source>
+            <translation>Jouw handtekeningen</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Lezen, invullen en ondertekenen</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Er verlaat niets deze pc</translation>
+            <source>The original stays as it is</source>
+            <translation>Het origineel blijft ongewijzigd</translation>
         </message>
     </context>
 </TS>

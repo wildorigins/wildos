@@ -829,8 +829,8 @@
             <translation>افتح أرشيفًا أو أنشئ أرشيفًا جديدًا</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>تُفتح هنا أرشيفات ZIP و7z و RAR و TAR و GZ. لا شيء يغادر هذا الكمبيوتر.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>تُفتح هنا أرشيفات ZIP و7z و RAR و TAR و GZ.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP و7z و RAR و TAR و GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>لا شيء يغادر هذا الكمبيوتر</translation>
+            <source>Read only until you extract</source>
+            <translation>للقراءة فقط حتى تستخرج الملفات</translation>
         </message>
     </context>
 </TS>

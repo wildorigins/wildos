@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>सेटिंग</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>कुछ भी इस PC से बाहर नहीं जाता</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>बैकअप आपकी अपनी ड्राइव पर जाते हैं</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>तैयार हो रहा है</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>एन्क्रिप्टेड, आपकी अपनी ड्राइव पर</translation>
+            <source>Backs up to your own drive</source>
+            <translation>आपकी अपनी ड्राइव पर बैकअप लेता है</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>कुछ भी इस PC से बाहर नहीं जाता</translation>
+            <source>Encrypted</source>
+            <translation>एन्क्रिप्टेड</translation>
         </message>
     </context>
 </TS>

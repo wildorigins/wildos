@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 se odpre z %2 točno tako, kot ste ju pustili.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Dostopnost</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Lepljive tipke so izklopljene</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Za ponovni vklop petkrat pritisnite Shift.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Varnostne možnosti</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Želite vklopiti lepljive tipke?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Z lepljivimi tipkami lahko tipke bližnjice, kot so Shift, Ctrl, Alt in Super, pritiskate eno za drugo. Petkratni pritisk tipke Shift jih vklopi ali izklopi.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Nastavitve dostopnosti tipkovnice</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Ne</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Vklopi</translation>
         </message>
     </context>
     <context>

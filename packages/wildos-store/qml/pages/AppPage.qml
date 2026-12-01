@@ -68,8 +68,8 @@ PageFlick {
             // A small hop when the app has just arrived.
             SequentialAnimation {
                 id: bounce
-                NumberAnimation { target: bigIcon; property: "scale"; to: 1.07; duration: 140; easing.type: Easing.OutQuad }
-                NumberAnimation { target: bigIcon; property: "scale"; to: 1; duration: 420; easing.type: Easing.OutBack; easing.overshoot: 2.6 }
+                NumberAnimation { target: bigIcon; property: "scale"; to: 1.07; duration: 140; easing: UI.Style.easeOut }
+                NumberAnimation { target: bigIcon; property: "scale"; to: 1; duration: 280; easing: UI.Style.easeOut }
             }
         }
 
@@ -168,7 +168,7 @@ PageFlick {
                         property real shown: page.app ? Math.max(0, page.app.progress) : 0
                         Behavior on shown {
                             enabled: !UI.Style.reducedMotion
-                            NumberAnimation { duration: 600; easing.type: Easing.OutCubic }
+                            NumberAnimation { duration: 600; easing: UI.Style.easeOut }
                         }
 
                         Rectangle {

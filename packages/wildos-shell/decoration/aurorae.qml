@@ -39,12 +39,18 @@ Decoration {
         maximizedBorders.bottom = Qt.binding(function() { return Math.max(0, auroraeTheme.borderBottomMaximized);});
         maximizedBorders.top    = Qt.binding(function() { return Math.max(0, auroraeTheme.borderTopMaximized);});
         // Wild OS: the frame is one pixel, too thin to catch with the
-        // pointer. As on Windows 11, a band just outside the sides and the
-        // bottom of the window resizes it and draws nothing. Not on a
-        // maximised edge, where the band would lie on the next screen.
-        extendedBorders.left   = Qt.binding(function() { return decoration.client.maximizedHorizontally ? 0 : 8; });
-        extendedBorders.right  = Qt.binding(function() { return decoration.client.maximizedHorizontally ? 0 : 8; });
-        extendedBorders.bottom = Qt.binding(function() { return decoration.client.maximizedVertically ? 0 : 8; });
+        // pointer. As on Windows, 7 px just outside every edge resizes the
+        // window and draws nothing, so with the frame the edge is 8 px wide
+        // (Windows' figure at 100%; KWin's pixels already follow the
+        // display's scaling, as Windows' does). Windows' top strip is inside
+        // the title bar, which Aurorae gives wholly to moving, so here it is
+        // just above it, at the same line. The corners take 20 px along each
+        // edge (KDecoration's 2 x largeSpacing), close to Windows' own. Not
+        // on a maximised edge, where the band would lie on the next screen.
+        extendedBorders.left   = Qt.binding(function() { return decoration.client.maximizedHorizontally ? 0 : 7; });
+        extendedBorders.right  = Qt.binding(function() { return decoration.client.maximizedHorizontally ? 0 : 7; });
+        extendedBorders.top    = Qt.binding(function() { return decoration.client.maximizedVertically ? 0 : 7; });
+        extendedBorders.bottom = Qt.binding(function() { return decoration.client.maximizedVertically ? 0 : 7; });
         padding.left   = auroraeTheme.paddingLeft;
         padding.right  = auroraeTheme.paddingRight;
         padding.bottom = auroraeTheme.paddingBottom;

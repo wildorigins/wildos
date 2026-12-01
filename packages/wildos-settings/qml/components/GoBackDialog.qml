@@ -91,7 +91,7 @@ RecoveryDialog {
             spacing: 10
 
             UI.Label {
-                text: qsTr("GOES BACK")
+                text: qsTr("Goes back")
                 size: 12.5
                 font.weight: UI.Style.weightSemiBold
                 color: UI.Style.inkSubtle
@@ -133,7 +133,7 @@ RecoveryDialog {
             spacing: 10
 
             UI.Label {
-                text: qsTr("STAYS AS IT IS")
+                text: qsTr("Stays as it is")
                 size: 12.5
                 font.weight: UI.Style.weightSemiBold
                 color: UI.Style.inkSubtle

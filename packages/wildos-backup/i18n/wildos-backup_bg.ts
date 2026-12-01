@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Настройки</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Нищо не напуска този компютър</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Резервните копия отиват на собственото ви устройство</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Подготовка</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Шифровано, на собствено устройство</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Архивира на собствено устройство</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Нищо не напуска този компютър</translation>
+            <source>Encrypted</source>
+            <translation>Шифровано</translation>
         </message>
     </context>
 </TS>

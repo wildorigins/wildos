@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Pencarian</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Temukan aplikasi, berkas, dan pengaturan</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Folder atau berkas</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Seret ke bilah, atau pilih di sini</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Riwayat papan klip</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Hal terakhir yang Anda salin</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Tangkap</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Tangkapan layar dan perekaman layar</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Sedang diputar</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Yang sedang diputar, dengan kontrol</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Prosesor</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Penggunaan dan suhu</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Memori</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Berapa banyak yang digunakan</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafis</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Kecepatan jaringan</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Unduhan dan unggahan saat ini</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Disk</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Aktivitas dan ruang kosong</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Baterai</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Daya dan waktu tersisa</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Jam lain</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Kota di zona waktu berbeda</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Cuaca</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>Hari ini di tempat Anda berada</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Suhu cairan, pompa, dan kipas</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Tambahkan ke tengah</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Tambahkan ke kanan</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Tambahkan ke kiri</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Folder beranda</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Proyek</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Desktop</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Dokumen</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Unduhan</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Gambar</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Musik</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Video</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Pilih folder untuk bilah atas</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Pilih berkas untuk bilah atas</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Cari yang ingin ditambahkan</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Tidak ada yang bernama itu yang dapat ditaruh di bilah.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Pilih folder</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Folder apa pun di PC ini atau drive</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Pilih berkas</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>Dibuka di aplikasi yang biasa</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Kembali</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Folder %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Pilih jendela, atau tekan Esc untuk membiarkan sisanya kosong.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Tambahkan sesuatu di sini</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Tambahkan ke kiri</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Tambahkan ke tengah</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Tambahkan ke kanan</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>Menggunakan baterai</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Terisi penuh</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Terhubung, tidak mengisi daya</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Mengisi daya</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Baterai</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Baterai %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>%1 hingga penuh</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 tersisa</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Baterai %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Pengaturan daya</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Status</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Waktu hingga penuh</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Waktu tersisa</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Sekitar %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Tangkap</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Tangkap (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Riwayat papan klip</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Riwayat papan klip (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Papan klip</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Terenkripsi dan terkunci</translation>
+            <source>%1 time %2</source>
+            <translation>Waktu %1 %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Kembali</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Jam lain</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Cari kota</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Tidak ada kota dengan nama itu. Coba nama negara atau kota terdekat.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Cairan %1 derajat</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Cairan %1 derajat, grafis %2 derajat</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Pompa</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Kipas</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafis</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Cairan</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Suhu cairan dalam satu menit terakhir</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Buka Cooler</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Grafis %1 derajat</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Prosesor</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Penggunaan prosesor dalam satu menit terakhir</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Suhu</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Tidak dilaporkan</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Paling banyak memakai</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Memeriksa</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Kecepatan</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Disk</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 kosong</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Disk, %1 kosong, aktivitas %2</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Aktivitas disk dalam satu menit terakhir</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Baca</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Tulis</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Ruang kosong</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 dari %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Paling banyak memakai</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Memeriksa</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Nama folder</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Opsi daya</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 menit</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 menit</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 jam</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 jam</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 mnt</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 j</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 j %2 mnt</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafis</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Grafis, tidak dilaporkan di PC ini</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Memeriksa</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Tidak dilaporkan</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Penggunaan grafis dalam satu menit terakhir</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Suhu</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Paling banyak memakai</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Kecepatan</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Tidak dilaporkan di PC ini</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Tidak ada aplikasi yang memakainya</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Lainnya</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Folder</translation>
         </message>
     </context>
     <context>
@@ -1029,10 +1619,6 @@
             <translation>Nama pengguna</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Kata sandi atau PIN</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Kata sandi</translation>
         </message>
@@ -1104,13 +1690,17 @@
             <source>Power</source>
             <translation>Daya</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Masuk dengan</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Kata sandi atau PIN</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Kata sandi</translation>
@@ -1146,6 +1736,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Keyboard</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Masuk dengan</translation>
         </message>
     </context>
     <context>
@@ -1204,6 +1802,95 @@
         <message>
             <source>Next track</source>
             <translation>Trek berikutnya</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Tanpa judul</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Sedang diputar</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Sedang diputar: %1 oleh %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Sedang diputar: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Sebelumnya</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Jeda</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Putar</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Berikutnya</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Memori</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Memori yang digunakan dalam satu menit terakhir</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>Digunakan</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Tersedia</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Paling banyak memakai</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Memeriksa</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Kecepatan jaringan, unduh %1, unggah %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Kecepatan jaringan</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Kecepatan unduh dalam satu menit terakhir</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Unduh</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Unggah</translation>
         </message>
     </context>
     <context>
@@ -1490,6 +2177,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>Folder %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 sudah tidak ada</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1504,10 +2202,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Buka Pengelola Tugas</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Hapus dari bilah atas</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Edit bilah atas</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Buka Pengelola Tugas</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>Klik kanan untuk opsi</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60 detik lalu</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Sekarang</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Cari aplikasi, berkas, dan pengaturan</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Pencarian</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Pencarian (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1587,6 +2334,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Coba Semua untuk mencari di semuanya.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Kembali</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Kembali ke Start</translation>
         </message>
     </context>
     <context>
@@ -1771,10 +2526,6 @@
         <message>
             <source>Shut down</source>
             <translation>Matikan</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>Pencarian tetap di komputer ini. Tidak ada yang Anda ketik yang dikirim ke internet.</translation>
         </message>
     </context>
     <context>
@@ -1975,6 +2726,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Tidak dilaporkan di PC ini</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Memeriksa</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Tidak ada aplikasi terbuka</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2166,6 +2936,88 @@
         <message>
             <source>VPN settings</source>
             <translation>Pengaturan VPN</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>London</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Berawan sebagian</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>Cuaca di %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>Cuaca di %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>Cuaca di %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Prakiraan lengkap</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Cuaca</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Menunggu prakiraan</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Sekarang</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Hari ini</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Tertinggi %1, terendah %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Kelembapan</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Tampilkan dalam °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Tampilkan dalam °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Cuaca untuk tempat mana?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Cari tempat</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Mencari</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Tempat tidak ditemukan. Periksa ejaan, atau coba kota yang lebih besar di dekatnya.</translation>
         </message>
     </context>
     <context>
@@ -3607,6 +4459,34 @@
             <source>Add to desktop</source>
             <translation>Tambahkan ke desktop</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Hapus dari bilah atas</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Edit bilah atas</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Pengaturan bilah atas</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Seret untuk memindahkan. Seret keluar dari bilah untuk menghapus.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Buang</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Simpan</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Buka lokasi berkas</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3641,6 +4521,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Sentuh pembaca sidik jari</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>PIN itu tidak berhasil</translation>
         </message>
     </context>
 </TS>

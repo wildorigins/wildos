@@ -38,6 +38,14 @@
 // reader fails, the prompt stops listening, and an empty password with Yes
 // tries again. A reader that only saw no touch in time is listened to
 // again. The reader's own messages come through as plain words.
+//
+// Phones: with Approve with your phone on in Settings > Phone and the
+// person chosen being you, a second polkit session for the same request
+// runs beside the first and answers pam_wildos_phone's question with "y",
+// so the phone is asked while the password or finger is taken. Whichever
+// session succeeds first completes the request. The password session
+// answers that question with nothing, so it never shows. A phone that says
+// no only says so; the password still works.
 class Agent : public PolkitQt1::Agent::Listener
 {
     Q_OBJECT
@@ -132,6 +140,8 @@ private:
     void begin(const Request &request);
     void startSession();
     void dropSession();
+    void startPhoneSession();
+    void dropPhoneSession();
     void onCompleted(bool gained);
     void finish();
     void setError(const QString &text);
@@ -145,6 +155,8 @@ private:
     QList<Person> m_people;
     int m_person = 0;
     QPointer<PolkitQt1::Agent::Session> m_session;
+    QPointer<PolkitQt1::Agent::Session> m_phoneSession;
+    bool m_phoneWaiting = false;
     bool m_active = false;
     bool m_cancelled = false;
     bool m_prompted = false;

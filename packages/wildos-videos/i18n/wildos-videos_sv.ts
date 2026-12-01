@@ -20,8 +20,8 @@
             <translation>Dölj listan</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Fortsätter där du slutade, bara på den här datorn</translation>
+            <source>Picks up where you left off</source>
+            <translation>Fortsätter där du slutade</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Gör redo</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Dina videor, på den här datorn</translation>
+            <source>Plays almost any video file</source>
+            <translation>Spelar upp nästan alla videofiler</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Inget strömmas</translation>
+            <source>Picks up where you left off</source>
+            <translation>Fortsätter där du slutade</translation>
         </message>
     </context>
 </TS>

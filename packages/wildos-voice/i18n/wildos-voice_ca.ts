@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>Els enregistraments que facis apareixen aquí.</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>Es queda en aquest PC</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>Enregistraments i transcripcions</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>S'està preparant</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>Enregistraments i transcripcions</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>Enregistra, marca i transcriu</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>Es queda en aquest PC</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>Transcripcions fetes en aquest PC</translation>
         </message>
     </context>
 </TS>

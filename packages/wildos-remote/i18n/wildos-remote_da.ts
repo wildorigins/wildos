@@ -911,8 +911,8 @@
             <translation>Seneste</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Skærmbillederne er fra slutningen af din sidste session og gemmes kun på denne pc</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Skærmbillederne er fra slutningen af din sidste session</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Opret forbindelse igen</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab for at acceptere, fortsæt med at skrive for at ignorere. Historikken bliver på denne pc</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab for at acceptere, fortsæt med at skrive for at ignorere</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Kendte værter</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Ingen cloudsynkronisering</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Værter og nøgler findes kun på denne pc. Adgangskoder lægges i din nøglering, og kun hvis du markerer det.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Indstillinger</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Nyt uddrag</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Kommandoer, du kører ofte, klar i terminalens sidepanel og foreslået, mens du skriver. De bliver på denne pc.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Kommandoer, du kører ofte, klar i terminalens sidepanel og foreslået, mens du skriver.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminal og fjernskrivebord i ét</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Ingen cloudsynkronisering</translation>
         </message>
     </context>
     <context>

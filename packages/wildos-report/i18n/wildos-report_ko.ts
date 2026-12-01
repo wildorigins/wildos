@@ -749,14 +749,6 @@
             <source>Your choice how</source>
             <translation>보내는 방법 선택</translation>
         </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>자동으로 전송되는 것은 없습니다</translation>
-        </message>
-        <message>
-            <source>There's no Wild OS server. You decide where it goes.</source>
-            <translation>Wild OS 서버는 없습니다. 어디로 보낼지는 직접 결정하세요.</translation>
-        </message>
     </context>
     <context>
         <name>main</name>
@@ -767,10 +759,6 @@
         <message>
             <source>Tell us what went wrong</source>
             <translation>무엇이 잘못되었는지 알려 주세요</translation>
-        </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>자동으로 전송되는 것은 없습니다</translation>
         </message>
     </context>
 </TS>

@@ -911,8 +911,8 @@
             <translation>Terbaru</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Tampilan layar berasal dari akhir sesi terakhir Anda, hanya disimpan di PC ini</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Tampilan layar berasal dari akhir sesi terakhir Anda</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Sambung ulang</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab untuk menerima, terus mengetik untuk mengabaikan. Riwayat tetap di PC ini</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab untuk menerima, terus mengetik untuk mengabaikan</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Host yang dikenal</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Tanpa sinkronisasi cloud</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Host dan kunci hanya ada di PC ini. Kata sandi masuk ke gantungan kunci Anda, dan hanya jika Anda mencentangnya.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Pengaturan</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Cuplikan baru</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Perintah yang sering Anda jalankan, siap di panel samping terminal, dan ditawarkan saat Anda mengetik. Tetap ada di PC ini.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Perintah yang sering Anda jalankan, siap di panel samping terminal, dan ditawarkan saat Anda mengetik.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminal dan desktop jarak jauh dalam satu</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Tanpa sinkronisasi cloud</translation>
         </message>
     </context>
     <context>

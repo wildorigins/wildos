@@ -41,10 +41,9 @@ RecoveryDialog {
 
             UI.Label {
                 Layout.fillWidth: true
-                text: part.modelData.heading.toUpperCase()
+                text: part.modelData.heading
                 size: 12.5
                 font.weight: UI.Style.weightBold
-                font.letterSpacing: 0.25
                 color: UI.Style.inkSubtle
             }
 
@@ -66,10 +65,9 @@ RecoveryDialog {
 
         UI.Label {
             Layout.fillWidth: true
-            text: qsTr("TECHNICAL DETAIL")
+            text: qsTr("Technical detail")
             size: 12.5
             font.weight: UI.Style.weightBold
-            font.letterSpacing: 0.25
             color: UI.Style.inkSubtle
         }
 

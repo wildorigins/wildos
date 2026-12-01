@@ -102,8 +102,8 @@ QtObject {
             iconSource: "file:///usr/share/icons/hicolor/scalable/apps/wildos-capture.svg"
             accent: "#7d8cff"
             accentDeep: "#3a40d4"
-            noteStart: qsTr("Mark it up, then save or share")
-            noteEnd: qsTr("Nothing leaves this PC")
+            noteStart: qsTr("Screenshots and screen recordings")
+            noteEnd: qsTr("Saves to Pictures")
             showDelay: 333
         }
     }

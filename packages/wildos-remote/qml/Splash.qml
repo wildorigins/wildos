@@ -11,7 +11,6 @@ UI.LoadingSplash {
     accentDeep: "#e2700f"
     status: qsTr("Opening your hosts")
     noteStart: qsTr("Terminal and remote desktop in one")
-    noteEnd: qsTr("No cloud sync")
     showDelay: 0
     minimumTime: 1000
 }

@@ -1362,9 +1362,5 @@
             <source>Screen, pump and fans</source>
             <translation>Màn hình, bơm và quạt</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Không có gì rời khỏi PC này</translation>
-        </message>
     </context>
 </TS>

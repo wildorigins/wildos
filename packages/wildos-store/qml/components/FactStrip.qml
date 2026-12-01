@@ -56,10 +56,9 @@ Item {
                     UI.Label {
                         width: parent.width
                         horizontalAlignment: Text.AlignHCenter
-                        text: cell.modelData.label.toUpperCase()
+                        text: cell.modelData.label
                         size: 10.5
                         font.weight: UI.Style.weightBold
-                        font.letterSpacing: 0.74
                         color: Metrics.inkTertiary
                     }
 

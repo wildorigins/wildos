@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Beállítások</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Semmi nem hagyja el ezt a számítógépet</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>A biztonsági mentések a saját meghajtójára kerülnek</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Előkészítés</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Titkosítva, a saját meghajtóján</translation>
+            <source>Backs up to your own drive</source>
+            <translation>A saját meghajtójára készít biztonsági mentést</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Semmi nem hagyja el ezt a számítógépet</translation>
+            <source>Encrypted</source>
+            <translation>Titkosítva</translation>
         </message>
     </context>
 </TS>

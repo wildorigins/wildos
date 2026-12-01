@@ -390,8 +390,8 @@
             <translation>Lukk</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>SIGNATURENE DINE</translation>
+            <source>Your signatures</source>
+            <translation>Signaturene dine</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Les, fyll ut og signer</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Ingenting forlater denne PC-en</translation>
+            <source>The original stays as it is</source>
+            <translation>Originalen forblir som den er</translation>
         </message>
     </context>
 </TS>

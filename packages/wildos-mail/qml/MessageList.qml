@@ -124,12 +124,12 @@ Rectangle {
             }
             add: Transition {
                 ParallelAnimation {
-                    NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 200; easing.type: Easing.OutCubic }
-                    NumberAnimation { property: "scale"; from: UI.Style.reducedMotion ? 1 : 0.98; to: 1; duration: 200; easing.type: Easing.OutCubic }
+                    NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 200; easing: UI.Style.easeOut }
+                    NumberAnimation { property: "scale"; from: UI.Style.reducedMotion ? 1 : 0.98; to: 1; duration: 200; easing: UI.Style.easeOut }
                 }
             }
             displaced: Transition {
-                NumberAnimation { properties: "x,y"; duration: 160; easing.type: Easing.OutCubic }
+                NumberAnimation { properties: "x,y"; duration: 160; easing: UI.Style.easeOut }
             }
 
             Keys.onUpPressed: pane.moveSelection(-1)
@@ -187,24 +187,7 @@ Rectangle {
 
             footer: Item {
                 width: list.width
-                height: pane.inSearch && list.count > 0 ? 44 : 8
-
-                RowLayout {
-                    visible: pane.inSearch && list.count > 0
-                    anchors.centerIn: parent
-                    spacing: 6
-
-                    MailIcon {
-                        name: "lock"
-                        size: 13
-                        color: UI.Style.inkMuted
-                    }
-                    UI.Label {
-                        text: qsTr("Searched on this PC. Nothing is sent anywhere.")
-                        size: 12
-                        color: UI.Style.inkMuted
-                    }
-                }
+                height: 8
             }
         }
     }

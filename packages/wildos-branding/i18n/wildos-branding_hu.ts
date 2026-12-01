@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Keresés</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Alkalmazások, fájlok és beállítások keresése</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Mappa vagy fájl</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Húzható a sávra, vagy kiválasztható itt</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Vágólap-előzmények</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Az utoljára másolt elemek</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Rögzítés</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Képernyőképek és képernyőfelvétel</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Lejátszás alatt</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Az éppen játszott tartalom, vezérlőkkel</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Processzor</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Terhelés és hőmérséklet</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Memória</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Mennyi van használatban</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafika</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Hálózati sebesség</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Letöltés és feltöltés éppen most</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Lemez</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Aktivitás és szabad hely</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Akkumulátor</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Töltöttség és hátralévő idő</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Másik óra</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Egy város egy másik időzónában</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Időjárás</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>A mai nap a tartózkodási helyen</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Folyadék hőmérséklete, szivattyú és ventilátorok</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Hozzáadás középre</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Hozzáadás jobbra</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Hozzáadás balra</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Saját mappa</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Projektek</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Asztal</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Dokumentumok</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Letöltések</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Képek</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Zene</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Videók</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Mappa választása a felső sávhoz</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Fájl választása a felső sávhoz</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Hozzáadandó elem keresése</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Ilyen nevű elem nem kerülhet a sávra.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Mappa választása</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Bármely mappa ezen a gépen vagy egy meghajtón</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Fájl választása</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>A szokásos alkalmazásában nyílik meg</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Vissza</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>%1 mappa</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Válasszon ki egy ablakot, vagy nyomja meg az Esc billentyűt, hogy a többi üres maradjon.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Elem hozzáadása ide</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Hozzáadás balra</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Hozzáadás középre</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Hozzáadás jobbra</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>Akkumulátorról működik</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Teljesen feltöltve</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Csatlakoztatva, nem tölt</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Töltés</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Akkumulátor</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Akkumulátor: %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>%1 a teljes feltöltésig</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 van hátra</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Akkumulátor: %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Energiaellátási beállítások</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Állapot</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Idő a teljes feltöltésig</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Hátralévő idő</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Körülbelül %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Rögzítés</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Rögzítés (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Vágólap-előzmények</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Vágólap-előzmények (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Vágólap</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Titkosítva és zárolva</translation>
+            <source>%1 time %2</source>
+            <translation>%1 ideje: %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Vissza</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Másik óra</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Város keresése</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Nincs ilyen nevű város. Az ország vagy egy közeli város neve is megadható.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Folyadék: %1 fok</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Folyadék: %1 fok, grafika: %2 fok</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Szivattyú</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Ventilátorok</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafika</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Folyadék</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>A folyadék hőmérséklete az elmúlt percben</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Cooler megnyitása</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Grafika: %1 fok</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Processzor</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Processzorhasználat az elmúlt percben</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Hőmérséklet</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Nincs adat</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Legtöbbet használja</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Ellenőrzés</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Sebesség</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Lemez</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 szabad</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Lemez, %1 szabad, %2 aktivitás</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Lemezaktivitás az elmúlt percben</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Olvasás</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Írás</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Szabad hely</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 / %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Legtöbbet használja</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Ellenőrzés</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Mappa neve</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Bekapcsolási lehetőségek</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 perc</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 perc</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 óra</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 óra</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 p</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 ó</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 ó %2 p</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafika</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Grafika, nincs adat ezen a gépen</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Ellenőrzés</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Nincs adat</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Grafikai terhelés az elmúlt percben</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Hőmérséklet</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Legtöbbet használja</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Sebesség</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Nincs adat ezen a gépen</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Egy alkalmazás sem használja</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Továbbiak</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mappa</translation>
         </message>
     </context>
     <context>
@@ -1029,10 +1619,6 @@
             <translation>Felhasználónév</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Jelszó vagy PIN-kód</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Jelszó</translation>
         </message>
@@ -1104,13 +1690,17 @@
             <source>Power</source>
             <translation>Be/ki</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN-kód</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Bejelentkezés ezzel</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Jelszó vagy PIN-kód</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Jelszó</translation>
@@ -1146,6 +1736,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Billentyűzet</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN-kód</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Bejelentkezés ezzel</translation>
         </message>
     </context>
     <context>
@@ -1204,6 +1802,95 @@
         <message>
             <source>Next track</source>
             <translation>Következő szám</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Névtelen</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Lejátszás alatt</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Lejátszás alatt: %1, előadó: %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Lejátszás alatt: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Előző</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Szüneteltetés</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Lejátszás</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Következő</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Memória</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Használt memória az elmúlt percben</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>Használatban</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Elérhető</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Legtöbbet használja</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Ellenőrzés</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Hálózati sebesség, letöltés: %1, feltöltés: %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Hálózati sebesség</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Letöltési sebesség az elmúlt percben</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Letöltés</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Feltöltés</translation>
         </message>
     </context>
     <context>
@@ -1490,6 +2177,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>%1 mappa</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 már nincs ott</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1504,10 +2202,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Feladatkezelő megnyitása</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Eltávolítás a felső sávról</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Felső sáv szerkesztése</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Feladatkezelő megnyitása</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>További lehetőségek jobb gombbal kattintva</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60 másodperccel ezelőtt</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Most</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Alkalmazások, fájlok és beállítások keresése</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Keresés</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Keresés (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1587,6 +2334,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>A Mind lehetőséggel mindenben kereshet.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Vissza</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Vissza a Start menübe</translation>
         </message>
     </context>
     <context>
@@ -1771,10 +2526,6 @@
         <message>
             <source>Shut down</source>
             <translation>Leállítás</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>A keresés ezen a számítógépen marad. Semmi, amit beír, nem kerül az internetre.</translation>
         </message>
     </context>
     <context>
@@ -1975,6 +2726,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Nincs adat ezen a gépen</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Ellenőrzés</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Nincs megnyitott alkalmazás</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2166,6 +2936,88 @@
         <message>
             <source>VPN settings</source>
             <translation>VPN-beállítások</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>London</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Részben felhős</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>Időjárás: %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>Időjárás: %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>Időjárás: %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Teljes előrejelzés</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Időjárás</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Várakozás az előrejelzésre</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Most</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Ma</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Legmagasabb: %1, legalacsonyabb: %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Páratartalom</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Megjelenítés °C-ban</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Megjelenítés °F-ban</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Melyik hely időjárása legyen látható?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Hely keresése</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Keresés</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Nincs találat. A helyesírás ellenőrizhető, vagy megpróbálható egy közeli nagyobb város.</translation>
         </message>
     </context>
     <context>
@@ -3607,6 +4459,34 @@
             <source>Add to desktop</source>
             <translation>Hozzáadás az asztalhoz</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Eltávolítás a felső sávról</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Felső sáv szerkesztése</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Felső sáv beállításai</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Húzással áthelyezhetők az elemek. A sávról lehúzva eltávolíthatók.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Elvetés</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Mentés</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Fájl helyének megnyitása</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3641,6 +4521,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Érintse meg az ujjlenyomat-olvasót</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>Ez a PIN-kód nem működött</translation>
         </message>
     </context>
 </TS>

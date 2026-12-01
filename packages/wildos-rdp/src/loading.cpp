@@ -451,10 +451,10 @@ void LoadingView::paintMark(QPainter &p, const QPointF &origin, double x, double
         p.setOpacity(o);
     }
 
-    // wldia: the spark pops in, pulses when the app is ready, and goes.
+    // wldia: the spark grows in, pulses when the app is ready, and goes.
     const double dia = m_still ? 1 : keyframes(x, {{3, 0}, {6.5, 1}, {69, 1}, {74, 0}});
     if (dia > 0) {
-        const double s = m_still ? 1 : keyframes(x, {{3, 0}, {6.5, 1.3}, {8.5, 1}, {63, 1}, {66.5, 1.35}, {69, 1}, {74, 0.6}});
+        const double s = m_still ? 1 : keyframes(x, {{3, 0}, {6.5, 1}, {63, 1}, {66.5, 1.35}, {69, 1}, {74, 0.6}});
         const double turn = m_still ? 0 : keyframes(x, {{3, -45}, {6.5, 0}});
         const double shift = m_still ? 0 : keyframes(x, {{69, 0}, {74, 1}});
         p.save();

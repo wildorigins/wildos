@@ -829,8 +829,8 @@
             <translation>Buka arkib atau buat yang baharu</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>Arkib ZIP, 7z, RAR, TAR dan GZ dibuka di sini. Tiada apa-apa yang keluar daripada PC ini.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>Arkib ZIP, 7z, RAR, TAR dan GZ dibuka di sini.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR dan GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Tiada apa-apa yang keluar daripada PC ini</translation>
+            <source>Read only until you extract</source>
+            <translation>Baca sahaja sehingga anda mengekstrak</translation>
         </message>
     </context>
 </TS>

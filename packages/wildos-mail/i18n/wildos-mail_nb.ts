@@ -1553,18 +1553,6 @@
             <translation>Legg til konto</translation>
         </message>
         <message>
-            <source>1 tracker blocked</source>
-            <translation>1 sporer blokkert</translation>
-        </message>
-        <message>
-            <source>%1 trackers blocked</source>
-            <translation>%1 sporere blokkert</translation>
-        </message>
-        <message>
-            <source>This week, across all mail</source>
-            <translation>Denne uken, på tvers av all e-post</translation>
-        </message>
-        <message>
             <source>Move up</source>
             <translation>Flytt opp</translation>
         </message>
@@ -2393,10 +2381,6 @@
             <translation>Ta med e-posten din til Wild OS</translation>
         </message>
         <message>
-            <source>Your mail stays with your provider and on this PC. Pictures that track you are blocked, and nothing runs inside a message.</source>
-            <translation>E-posten din blir hos leverandøren din og på denne PC-en. Bilder som sporer deg, blokkeres, og ingenting kjører inni en melding.</translation>
-        </message>
-        <message>
             <source>Add an account</source>
             <translation>Legg til en konto</translation>
         </message>
@@ -2606,10 +2590,6 @@ Flytt en konto opp eller ned: Alt+oppil, Alt+nedpil</translation>
         <message>
             <source>Show all</source>
             <translation>Vis alle</translation>
-        </message>
-        <message>
-            <source>Searched on this PC. Nothing is sent anywhere.</source>
-            <translation>Søkt på denne PC-en. Ingenting sendes noe sted.</translation>
         </message>
         <message>
             <source>Nothing found</source>
@@ -3086,18 +3066,6 @@ Emne: %4</translation>
             <translation>Ny gruppe</translation>
         </message>
         <message>
-            <source>Synced with your accounts</source>
-            <translation>Synkronisert med kontoene dine</translation>
-        </message>
-        <message>
-            <source>Kept on this PC</source>
-            <translation>Lagret på denne PC-en</translation>
-        </message>
-        <message>
-            <source>Stored on this PC, never with us</source>
-            <translation>Lagret på denne PC-en, aldri hos oss</translation>
-        </message>
-        <message>
             <source>Sort Z to A</source>
             <translation>Sorter Å til A</translation>
         </message>
@@ -3398,6 +3366,14 @@ Emne: %4</translation>
         <message>
             <source>Copy the message's text</source>
             <translation>Kopier teksten i meldingen</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4682,10 +4658,6 @@ Emne: %4</translation>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud og andre IMAP-kontoer</translation>
-        </message>
-        <message>
-            <source>Trackers blocked</source>
-            <translation>Sporere blokkert</translation>
         </message>
     </context>
     <context>

@@ -911,8 +911,8 @@
             <translation>Son kullanılanlar</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Ekranlar son oturumunuzun sonundan alınır ve yalnızca bu bilgisayarda tutulur</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Ekranlar son oturumunuzun sonundan alınır</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Yeniden bağlan</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Kabul etmek için Tab, yok saymak için yazmaya devam edin. Geçmiş yalnızca bu bilgisayarda kalır</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Kabul etmek için Tab, yok saymak için yazmaya devam edin</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Bilinen ana bilgisayarlar</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Bulut eşitleme yok</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Ana bilgisayarlar ve anahtarlar yalnızca bu bilgisayarda durur. Parolalar anahtarlığınıza gider ve yalnızca işaretlerseniz.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Ayarlar</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Yeni kod parçacığı</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Sık çalıştırdığınız komutlar, terminalin yan panelinde hazır bekler ve yazarken önerilir. Bu bilgisayarda kalırlar.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Sık çalıştırdığınız komutlar, terminalin yan panelinde hazır bekler ve yazarken önerilir.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminal ve uzak masaüstü bir arada</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Bulut eşitleme yok</translation>
         </message>
     </context>
     <context>

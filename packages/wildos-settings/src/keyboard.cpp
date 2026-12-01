@@ -423,7 +423,7 @@ void Keyboard::add(const QString &layout, const QString &variant, const QString 
 bool Keyboard::methodMissing() const
 {
     return std::any_of(m_layouts.cbegin(), m_layouts.cend(), [](const Layout &l) {
-        return !l.method.isEmpty() && !TypingMethods::installed(TypingMethods::engine(l.method));
+        return !l.method.isEmpty() && !TypingMethods::complete(TypingMethods::engine(l.method));
     });
 }
 
@@ -442,7 +442,7 @@ void Keyboard::download()
     QString engine;
     for (const Layout &l : std::as_const(m_layouts)) {
         const QString e = TypingMethods::engine(l.method);
-        if (!e.isEmpty() && !TypingMethods::installed(e)) {
+        if (!e.isEmpty() && !TypingMethods::complete(e)) {
             engine = e;
             break;
         }

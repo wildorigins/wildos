@@ -1,0 +1,14 @@
+wildos_protect/*.py usr/lib/wildos-protect/wildos_protect
+data/cold-resume.sh usr/lib/wildos-protect
+data/wildos-protectd usr/libexec/wildos
+data/wildos-cold usr/libexec/wildos
+data/wildos-protectd.service usr/lib/systemd/system
+data/wildos-cold@.service usr/lib/systemd/system
+data/wildos-sleep-cold usr/lib/systemd/system-sleep
+data/org.wildos.Protect.service usr/share/dbus-1/system-services
+data/org.wildos.Protect.conf usr/share/dbus-1/system.d
+data/org.wildos.protect.policy usr/share/polkit-1/actions
+data/50-wildos-protect.conf usr/lib/dracut/dracut.conf.d
+data/wildos-protect-relock.path usr/lib/systemd/system
+data/wildos-protect-relock.service usr/lib/systemd/system
+data/wildos-protect-release.service usr/lib/systemd/system

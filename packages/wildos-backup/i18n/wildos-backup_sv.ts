@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Inställningar</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Ingenting lämnar den här datorn</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Säkerhetskopior sparas på din egen enhet</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Gör redo</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Krypterade, på din egen enhet</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Säkerhetskopierar till din egen enhet</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Ingenting lämnar den här datorn</translation>
+            <source>Encrypted</source>
+            <translation>Krypterade</translation>
         </message>
     </context>
 </TS>

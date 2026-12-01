@@ -16,8 +16,7 @@
       Pick any backup by date to browse it, search it, and put files back
       where they were or in a folder you choose. Old backups are thinned
       out over a year, oldest first when the drive is nearly full. The
-      password is made for you and kept in your keyring. Nothing leaves
-      the PC: no cloud and no network.
+      password is made for you and kept in your keyring.
     </p>
   </description>
   <launchable type="desktop-id">org.wildos.backup.desktop</launchable>

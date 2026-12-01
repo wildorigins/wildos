@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 dibuka dengan %2 sama seperti yang anda tinggalkan.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Kebolehcapaian</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Kekunci lekat dimatikan</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Tekan Shift lima kali untuk menghidupkannya semula.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Pilihan keselamatan</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Hidupkan kekunci lekat?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Kekunci lekat membolehkan anda menekan kekunci pintasan, seperti Shift, Ctrl, Alt dan Super, satu demi satu. Menekan Shift lima kali menghidupkan atau mematikannya.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Tetapan kebolehcapaian papan kekunci</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Tidak</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Hidupkan</translation>
         </message>
     </context>
     <context>

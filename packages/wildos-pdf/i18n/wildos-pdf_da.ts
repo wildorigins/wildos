@@ -390,8 +390,8 @@
             <translation>Luk</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>DINE SIGNATURER</translation>
+            <source>Your signatures</source>
+            <translation>Dine signaturer</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Læs, udfyld og underskriv</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Intet forlader denne pc</translation>
+            <source>The original stays as it is</source>
+            <translation>Originalen forbliver uændret</translation>
         </message>
     </context>
 </TS>

@@ -1177,14 +1177,6 @@ Paturiet visu, ko darāt.</translation>
             <translation>Meklēt lietotnes vai Windows lietotni, ko izmantojāt iepriekš</translation>
         </message>
         <message>
-            <source>No account needed</source>
-            <translation>Konts nav nepieciešams</translation>
-        </message>
-        <message>
-            <source>The Store never asks who you are. Flathub sees your IP address when you download, like any website.</source>
-            <translation>Store nekad nevaicā, kas jūs esat. Flathub redz jūsu IP adresi, kad lejupielādējat, tāpat kā jebkura tīmekļa vietne.</translation>
-        </message>
-        <message>
             <source>Uninstall %1?</source>
             <translation>Vai atinstalēt %1?</translation>
         </message>
@@ -1754,8 +1746,8 @@ Paturiet visu, ko darāt.</translation>
     <context>
         <name>WildOSPage</name>
         <message>
-            <source>The apps we make. They come with Wild OS, cost nothing and need no account.</source>
-            <translation>Lietotnes, ko veidojam mēs. Tās nāk kopā ar Wild OS, ir bez maksas un neprasa kontu.</translation>
+            <source>The apps we make. They come with Wild OS.</source>
+            <translation>Lietotnes, ko veidojam mēs. Tās nāk kopā ar Wild OS.</translation>
         </message>
         <message>
             <source>Reinstall all</source>

@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>作成した録音がここに表示されます。</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>この PC に保存されます</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>録音と文字起こし</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>準備しています</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>録音と文字起こし</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>録音、マーク、文字起こし</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>この PC に保存されます</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>文字起こしはこの PC で作成</translation>
         </message>
     </context>
 </TS>

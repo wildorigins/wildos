@@ -25,8 +25,10 @@ namespace
 {
 QString smallIconPath(const QString &name)
 {
+    // Per theme, as a folder colour or light and dark mode changes it.
     static QHash<QString, QString> cache;
-    const auto it = cache.constFind(name);
+    const QString key = QIcon::themeName() + QLatin1Char('/') + name;
+    const auto it = cache.constFind(key);
     if (it != cache.constEnd()) {
         return it.value();
     }
@@ -44,7 +46,7 @@ QString smallIconPath(const QString &name)
             break;
         }
     }
-    cache.insert(name, found);
+    cache.insert(key, found);
     return found;
 }
 
@@ -81,7 +83,14 @@ QPixmap IconProvider::requestPixmap(const QString &id, QSize *size, const QSize 
     if (size) {
         *size = QSize(side, side);
     }
-    const QStringList names = candidates(QUrl::fromPercentEncoding(id.toUtf8()));
+    // Addresses start with App.iconRevision and a slash ("3/folder"), which
+    // only tells the image cache a new theme is in; the name follows.
+    QString wanted = id;
+    const auto slash = wanted.indexOf(QLatin1Char('/'));
+    if (slash >= 0) {
+        wanted = wanted.mid(slash + 1);
+    }
+    const QStringList names = candidates(QUrl::fromPercentEncoding(wanted.toUtf8()));
     if (side <= 24) {
         for (const QString &name : names) {
             const QString path = smallIconPath(name);

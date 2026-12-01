@@ -390,8 +390,8 @@
             <translation>Tutup</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>TANDA TANGAN ANDA</translation>
+            <source>Your signatures</source>
+            <translation>Tanda tangan Anda</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Baca, isi, dan tanda tangani</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Tidak ada yang keluar dari PC ini</translation>
+            <source>The original stays as it is</source>
+            <translation>Berkas asli tetap seperti semula</translation>
         </message>
     </context>
 </TS>

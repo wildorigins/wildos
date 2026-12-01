@@ -1362,9 +1362,5 @@
             <source>Screen, pump and fans</source>
             <translation>화면, 펌프, 팬</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>어떤 것도 이 PC 밖으로 나가지 않습니다</translation>
-        </message>
     </context>
 </TS>

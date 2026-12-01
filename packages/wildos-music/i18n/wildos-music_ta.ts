@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>புதிய பிளேலிஸ்ட்</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>இசைக் கோப்புறை</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>உங்கள் கோப்புகள், எதுவும் ஸ்ட்ரீம் செய்யப்படவில்லை</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>கோப்புகளில் இசைக் கோப்புறையைத் திற</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>தயாராகிறது</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>உங்கள் பாடல்கள், இந்தக் கணினியில்</translation>
+            <source>Plays the music on this PC</source>
+            <translation>இந்தக் கணினியில் உள்ள இசையை இயக்கும்</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

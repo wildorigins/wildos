@@ -87,7 +87,12 @@ PageScroll {
 
     readonly property bool working: Updates.state === "checking" || Updates.state === "installing"
     readonly property var policy: System.updatePolicy
-    readonly property string version: System.osName + (System.osVersion.length > 0 ? " " + System.osVersion : "") + "."
+    // "Wild OS 0.1 Beta 2, build 1024.": the build is what changes from day
+    // to day, so it is shown with the version.
+    readonly property string version: {
+        const name = System.osName + (System.osVersion.length > 0 ? " " + System.osVersion : "");
+        return Updates.installedBuild > 0 ? qsTr("%1, build %2.").arg(name).arg(Updates.installedBuild) : name + ".";
+    }
     readonly property string lastChecked: {
         page.now;
         // PackageKit may not have refreshed yet when apt was refreshed some
@@ -201,6 +206,7 @@ PageScroll {
     }
 
     StatusCard {
+        id: statusBanner
         flat: true
         iconCircle: 56
         iconSize: 28
@@ -211,7 +217,27 @@ PageScroll {
         readonly property bool restartWaiting: Updates.restartNeeded && !working && Updates.state !== "error"
         readonly property bool done: !restartWaiting && ((Updates.state === "uptodate" && !unchecked) || Updates.state === "installed")
         iconStroke: done ? 2.6 : 2.2
-        spinning: Updates.state === "checking"
+        // The taskbar's Orbit ring while checking or installing, closing
+        // into a tick when it is done. Opened on an update that finished
+        // earlier, the tick is already there.
+        property bool ranHere: false
+        onWorkingChanged: if (working) ranHere = true
+        customIcon: working || done ? orbitIcon : null
+
+        Component {
+            id: orbitIcon
+            UI.UpdateOrbit {
+                width: 30
+                height: 30
+                color: statusBanner.iconColor
+                stage: statusBanner.done ? "done"
+                    : Updates.state === "installing" ? (Updates.waiting ? "download" : Updates.stage)
+                    : "checking"
+                stageProgress: Updates.state === "installing" ? Updates.stageProgress / 100 : -1
+                running: !Updates.waiting
+                settled: statusBanner.done && !statusBanner.ranHere
+            }
+        }
         tone: done ? "success"
             : restartWaiting || Updates.state === "error" || (Updates.state === "available" && Updates.securityCount > 0) ? "warning"
             : "accent"
@@ -279,11 +305,15 @@ PageScroll {
             onClicked: Updates.install()
         }
 
+        // Stays beside Install now, so a list found a while ago can be
+        // brought up to date before installing it.
         UI.Button {
-            visible: Updates.state !== "available" && Updates.state !== "installing"
+            visible: Updates.state !== "installing"
             enabled: Updates.available && !page.busy
             text: Updates.state === "checking" ? (Updates.clockWaiting ? qsTr("Waiting for the clock") : qsTr("Checking"))
-                : Updates.state === "error" && Updates.checkFailed ? qsTr("Try again") : qsTr("Check now")
+                : Updates.state === "error" && Updates.checkFailed ? qsTr("Try again")
+                : Updates.state === "available" || (Updates.state === "uptodate" && page.lastChecked.length > 0) ? qsTr("Check again")
+                : qsTr("Check now")
             onClicked: Updates.check()
         }
 

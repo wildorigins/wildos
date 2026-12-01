@@ -148,7 +148,7 @@ Item {
             // it draws its first full frame only once something above it lets
             // it show, about a third of a second on software rendering.
             Behavior on opacity {
-                NumberAnimation { duration: 400; easing.type: Easing.InOutQuad }
+                NumberAnimation { duration: 400; easing.type: Easing.BezierSpline; easing.bezierCurve: [0.22, 1, 0.3, 1, 1, 1] }
             }
 
             Rectangle {
@@ -234,7 +234,7 @@ Item {
             property: "opacity"
             to: 0
             duration: 450
-            easing.type: Easing.InOutQuad
+            easing.type: Easing.BezierSpline; easing.bezierCurve: [0.22, 1, 0.3, 1, 1, 1]
         }
     }
 }

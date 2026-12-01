@@ -1,0 +1,1 @@
+usr/lib/systemd/user/wildos-edgewidgets.service usr/lib/systemd/user/plasma-workspace.target.wants/wildos-edgewidgets.service

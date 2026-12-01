@@ -1,3 +1,10 @@
+wildos-terminal (0.1.11) trixie; urgency=medium
+
+  * Ctrl+C with text selected copies it and clears the selection, as in
+    Windows Terminal, so the next Ctrl+C stops the running command.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 14:25:54 +0000
+
 wildos-terminal (0.1.10) trixie; urgency=medium
 
   * Selecting text and pressing Ctrl+C copies it instead of stopping the

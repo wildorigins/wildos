@@ -21,6 +21,17 @@
         </message>
     </context>
     <context>
+        <name>KeyboardName</name>
+        <message>
+            <source>Vietnamese (Telex)</source>
+            <translation>Vietnámi (Telex)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (VNI)</source>
+            <translation>Vietnámi (VNI)</translation>
+        </message>
+    </context>
+    <context>
         <name>Panel</name>
         <message>
             <source>Show the desktop</source>
@@ -37,6 +48,45 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Tálcabeállítások</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>Tálca mérete</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Elhelyezkedés</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Alul</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Felül</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Balra</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Jobbra</translation>
+        </message>
+    </context>
+    <context>
+        <name>TaskbarStyle</name>
+        <message>
+            <source>Small</source>
+            <translation>Kicsi</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>Nagy</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Normál</translation>
         </message>
     </context>
     <context>

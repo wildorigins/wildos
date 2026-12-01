@@ -288,14 +288,6 @@
             <source>Recordings you make appear here.</source>
             <translation>การบันทึกเสียงที่คุณทำจะปรากฏที่นี่</translation>
         </message>
-        <message>
-            <source>Stays on this PC</source>
-            <translation>อยู่บนพีซีเครื่องนี้เท่านั้น</translation>
-        </message>
-        <message>
-            <source>Recordings and transcripts</source>
-            <translation>การบันทึกเสียงและข้อความถอดเสียง</translation>
-        </message>
     </context>
     <context>
         <name>TranscriberWorker</name>
@@ -416,12 +408,12 @@
             <translation>กำลังเตรียมพร้อม</translation>
         </message>
         <message>
-            <source>Recordings and transcripts</source>
-            <translation>การบันทึกเสียงและข้อความถอดเสียง</translation>
+            <source>Record, mark and transcribe</source>
+            <translation>บันทึก ทำเครื่องหมาย และถอดเสียง</translation>
         </message>
         <message>
-            <source>Stays on this PC</source>
-            <translation>อยู่บนพีซีเครื่องนี้เท่านั้น</translation>
+            <source>Transcripts made on this PC</source>
+            <translation>ข้อความถอดเสียงสร้างบนพีซีเครื่องนี้</translation>
         </message>
     </context>
 </TS>

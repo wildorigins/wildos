@@ -10,7 +10,9 @@
 #
 # /etc/wildos/time-server is the choice: wildos-base's drop-ins start
 # systemd-timesyncd only while it is there and sdwdate only while it is
-# not, so the two never run together, at start-up included.
+# not, so the two never run together, at start-up included. Tor runs only
+# for sdwdate, so it is switched on and off with it; /etc/wildos/time-tor
+# records that Tor was picked, so an update keeps it.
 
 set -eu
 PATH=/usr/sbin:/usr/bin:/sbin:/bin
@@ -22,7 +24,11 @@ case "${1:-}" in
     tor)
         [ $# -eq 1 ] || exit 2
         rm -f "$CHOICE"
+        mkdir -p /etc/wildos
+        : > /etc/wildos/time-tor
+        chmod 644 /etc/wildos/time-tor
         systemctl stop systemd-timesyncd.service || true
+        systemctl enable --now tor.service >/dev/null 2>&1 || true
         for unit in sdwdate-start-anondate-set-file-watcher.service sdwdate.service; do
             if systemctl -q is-enabled "$unit" 2>/dev/null; then
                 systemctl start --no-block "$unit" || true
@@ -52,7 +58,9 @@ case "${1:-}" in
         fi
         : > "$CHOICE"
         chmod 644 "$CHOICE"
+        rm -f /etc/wildos/time-tor
         systemctl stop sdwdate-start-anondate-set-file-watcher.service sdwdate.service || true
+        systemctl disable --now tor.service >/dev/null 2>&1 || true
         systemctl enable systemd-timesyncd.service >/dev/null 2>&1 || true
         systemctl restart systemd-timesyncd.service
         ;;

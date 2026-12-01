@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>Uusi soittolista</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>Musiikki-kansio</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>Omat tiedostosi, ei suoratoistoa</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>Avaa Musiikki-kansio Tiedostoissa</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>Valmistellaan</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>Kappaleesi tässä tietokoneessa</translation>
+            <source>Plays the music on this PC</source>
+            <translation>Toistaa tämän tietokoneen musiikkia</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

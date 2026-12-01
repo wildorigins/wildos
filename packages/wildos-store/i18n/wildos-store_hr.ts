@@ -1177,14 +1177,6 @@ Zadržite sve što radite.</translation>
             <translation>Pretražite aplikacije ili Windows aplikaciju koju ste prije koristili</translation>
         </message>
         <message>
-            <source>No account needed</source>
-            <translation>Račun nije potreban</translation>
-        </message>
-        <message>
-            <source>The Store never asks who you are. Flathub sees your IP address when you download, like any website.</source>
-            <translation>Store nikad ne pita tko ste. Flathub vidi vašu IP adresu kada preuzimate, kao i svako web-mjesto.</translation>
-        </message>
-        <message>
             <source>Uninstall %1?</source>
             <translation>Deinstalirati %1?</translation>
         </message>
@@ -1754,8 +1746,8 @@ Zadržite sve što radite.</translation>
     <context>
         <name>WildOSPage</name>
         <message>
-            <source>The apps we make. They come with Wild OS, cost nothing and need no account.</source>
-            <translation>Aplikacije koje izrađujemo. Dolaze sa sustavom Wild OS, ne koštaju ništa i ne trebaju račun.</translation>
+            <source>The apps we make. They come with Wild OS.</source>
+            <translation>Aplikacije koje izrađujemo. Dolaze sa sustavom Wild OS.</translation>
         </message>
         <message>
             <source>Reinstall all</source>

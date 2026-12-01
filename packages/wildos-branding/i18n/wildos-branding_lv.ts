@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Meklēt</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Atrod lietotnes, failus un iestatījumus</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Mape vai fails</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Velc uz joslas vai izvēlies šeit</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Starpliktuves vēsture</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Pēdējais nokopētais</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Tveršana</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Ekrānuzņēmumi un ekrāna ierakstīšana</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Tagad skan</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Kas tiek atskaņots, ar vadīklām</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Procesors</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Noslodze un temperatūra</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Atmiņa</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Cik tiek izmantots</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafika</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Tīkla ātrums</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Lejupielāde un augšupielāde šobrīd</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Disks</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Aktivitāte un brīvā vieta</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Akumulators</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Uzlāde un atlikušais laiks</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Cits pulkstenis</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Pilsēta citā laika joslā</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Laikapstākļi</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>Šodien tur, kur esi</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Dzesētājs</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Šķidruma temperatūra, sūknis un ventilatori</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Pievienot vidū</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Pievienot pa labi</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Pievienot pa kreisi</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Mājas mape</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Projekti</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Darbvirsma</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Dokumenti</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Lejupielādes</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Attēli</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Mūzika</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Video</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Izvēlies mapi augšējai joslai</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Izvēlies failu augšējai joslai</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Atrodi, ko pievienot</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Ar šādu nosaukumu uz joslas neko nevar pievienot.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Izvēlies mapi</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Jebkura mape šajā datorā vai diskā</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Izvēlies failu</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>Tas tiek atvērts savā parastajā lietotnē</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Atpakaļ</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Mape %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Izvēlieties logu vai nospiediet Esc, lai pārējo atstātu tukšu.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Pievienot kaut ko šeit</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Pievienot pa kreisi</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Pievienot vidū</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Pievienot pa labi</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>No akumulatora</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Pilnībā uzlādēts</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Pievienots, neuzlādējas</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Uzlādējas</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Akumulators</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Akumulators %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>%1 līdz pilnai uzlādei</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>Atlicis %1</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Akumulators %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Barošanas iestatījumi</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Stāvoklis</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Laiks līdz pilnai uzlādei</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Atlikušais laiks</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Apmēram %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Tveršana</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Tveršana (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Starpliktuves vēsture</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Starpliktuves vēsture (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Starpliktuve</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Šifrēts un bloķēts</translation>
+            <source>%1 time %2</source>
+            <translation>%1 laiks %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Atpakaļ</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Cits pulkstenis</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Atrodi pilsētu</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Ar šādu nosaukumu pilsētas nav. Pamēģini norādīt valsti vai tuvāku pilsētu.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Šķidrums %1°</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Šķidrums %1°, grafika %2°</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Sūknis</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Ventilatori</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafika</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Šķidrums</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Šķidruma temperatūra pēdējās minūtes laikā</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Atvērt Dzesētāju</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Grafika %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Procesors</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Procesora noslodze pēdējās minūtes laikā</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatūra</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Nav ziņots</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Visvairāk izmanto</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Notiek pārbaude</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Ātrums</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Disks</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 brīvs</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Disks, %1 brīvs, aktivitāte %2</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Diska aktivitāte pēdējās minūtes laikā</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Lasīšana</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Rakstīšana</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Brīvā vieta</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 no %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Visvairāk izmanto</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Notiek pārbaude</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Mapes nosaukums</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Barošanas opcijas</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 apgr./min</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 minūte</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 minūtes</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 stunda</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 stundas</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 min</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 h</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 h %2 min</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Grafika</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Grafika, šajā datorā nav ziņots</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Notiek pārbaude</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Nav ziņots</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Grafikas noslodze pēdējās minūtes laikā</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Temperatūra</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Visvairāk izmanto</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Ātrums</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Šajā datorā nav ziņots</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>To neizmanto neviena lietotne</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Vairāk</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mape</translation>
         </message>
     </context>
     <context>
@@ -1031,10 +1621,6 @@
             <translation>Lietotājvārds</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Parole vai PIN</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Parole</translation>
         </message>
@@ -1106,13 +1692,17 @@
             <source>Power</source>
             <translation>Barošana</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Pierakstīties ar</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Parole vai PIN</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Parole</translation>
@@ -1148,6 +1738,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Tastatūra</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Pierakstīties ar</translation>
         </message>
     </context>
     <context>
@@ -1206,6 +1804,95 @@
         <message>
             <source>Next track</source>
             <translation>Nākamais ieraksts</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Bez nosaukuma</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Tagad skan</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Tagad skan: %1, izpilda %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Tagad skan: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Iepriekšējais</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Pauze</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Atskaņot</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Nākamais</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Atmiņa</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Izmantotā atmiņa pēdējās minūtes laikā</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>Izmanto</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Pieejama</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Visvairāk izmanto</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Notiek pārbaude</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Tīkla ātrums, lejupielāde %1, augšupielāde %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Tīkla ātrums</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Lejupielādes ātrums pēdējās minūtes laikā</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Lejupielāde</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Augšupielāde</translation>
         </message>
     </context>
     <context>
@@ -1492,6 +2179,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>%1 mape</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>%1 vairs nav</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1506,10 +2204,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Atvērt uzdevumu pārvaldnieku</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Noņemt no augšējās joslas</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Rediģēt augšējo joslu</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Atvērt uzdevumu pārvaldnieku</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>Ar peles labo pogu atver opcijas</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>Pirms 60 sekundēm</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Tagad</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Meklēt lietotnes, failus un iestatījumus</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Meklēt</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Meklēt (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1589,6 +2336,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Mēģiniet ar Visi, lai meklētu visur.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Atpakaļ</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Atpakaļ uz Sākt</translation>
         </message>
     </context>
     <context>
@@ -1773,10 +2528,6 @@
         <message>
             <source>Shut down</source>
             <translation>Izslēgt</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>Meklēšana paliek šajā datorā. Nekas, ko ieraksti, netiek sūtīts tiešsaistē.</translation>
         </message>
     </context>
     <context>
@@ -1979,6 +2730,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Šajā datorā nav ziņots</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Notiek pārbaude</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Nav atvērtu lietotņu</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2170,6 +2940,88 @@
         <message>
             <source>VPN settings</source>
             <translation>VPN iestatījumi</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>Londona</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Daļēji mākoņains</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>Laikapstākļi: %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>Laikapstākļi: %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>Laikapstākļi: %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Pilnā prognoze</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Laikapstākļi</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Gaida prognozi</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Tagad</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Šodien</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Augstākā %1, zemākā %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Mitrums</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Rādīt °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Rādīt °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Laikapstākļi kādā vietā?</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Atrodi vietu</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Meklē</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Vietas nav atrastas. Pārbaudi pareizrakstību vai pamēģini tuvāku lielāku pilsētu.</translation>
         </message>
     </context>
     <context>
@@ -3611,6 +4463,34 @@
             <source>Holding no memory</source>
             <translation>Atmiņa netiek aizņemta</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Noņemt no augšējās joslas</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Rediģēt augšējo joslu</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Augšējās joslas iestatījumi</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Velc, lai pārvietotu. Velc ārpus joslas, lai noņemtu.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Atmest</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Saglabāt</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Atvērt faila atrašanās vietu</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3645,6 +4525,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Pieskarieties pirkstu nospiedumu lasītājam</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>Šis PIN nederēja</translation>
         </message>
     </context>
 </TS>

@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>添加标记，然后保存或共享</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>截图和屏幕录制</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>内容不会离开此电脑</translation>
+            <source>Saves to Pictures</source>
+            <translation>保存到“图片”</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>取消</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>扫描件会保留在这台电脑上。</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

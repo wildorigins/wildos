@@ -390,8 +390,8 @@
             <translation>Bezárás</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
-            <translation>AZ ÖN ALÁÍRÁSAI</translation>
+            <source>Your signatures</source>
+            <translation>Az Ön aláírásai</translation>
         </message>
         <message>
             <source>Typed signature</source>
@@ -527,8 +527,8 @@
             <translation>Olvasás, kitöltés és aláírás</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Semmi nem hagyja el ezt a számítógépet</translation>
+            <source>The original stays as it is</source>
+            <translation>Az eredeti változatlan marad</translation>
         </message>
     </context>
 </TS>

@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>Αναζήτηση</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>Βρείτε εφαρμογές, αρχεία και ρυθμίσεις</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>Φάκελος ή αρχείο</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>Αφήστε ένα στη γραμμή ή επιλέξτε το εδώ</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Ιστορικό προχείρου</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>Τα τελευταία που αντιγράψατε</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Καταγραφή</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>Στιγμιότυπα και εγγραφή οθόνης</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Τώρα αναπαράγεται</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>Τι παίζει, με στοιχεία ελέγχου</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>Επεξεργαστής</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>Χρήση και θερμοκρασία</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Μνήμη</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>Πόση χρησιμοποιείται</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Γραφικά</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Ταχύτητα δικτύου</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>Λήψη και αποστολή αυτή τη στιγμή</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>Δίσκος</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>Δραστηριότητα και ελεύθερος χώρος</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Μπαταρία</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>Φόρτιση και υπολειπόμενος χρόνος</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Άλλο ρολόι</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>Μια πόλη σε διαφορετική ζώνη ώρας</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Καιρός</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>Σήμερα εκεί που βρίσκεστε</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Ψύκτρα</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>Θερμοκρασία υγρού, αντλία και ανεμιστήρες</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Προσθήκη στο κέντρο</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Προσθήκη δεξιά</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Προσθήκη αριστερά</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Αρχική</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>Έργα</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Επιφάνεια εργασίας</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Έγγραφα</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>Λήψεις</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Εικόνες</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Μουσική</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Βίντεο</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>Επιλέξτε φάκελο για την επάνω γραμμή</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>Επιλέξτε αρχείο για την επάνω γραμμή</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>Βρείτε κάτι για προσθήκη</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>Τίποτα με αυτό το όνομα δεν μπορεί να μπει στη γραμμή.</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Επιλογή φακέλου</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>Οποιοσδήποτε φάκελος σε αυτόν τον υπολογιστή ή σε μονάδα δίσκου</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Επιλογή αρχείου</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>Ανοίγει στη συνήθη εφαρμογή του</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Πίσω</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>Φάκελος %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>Επιλέξτε ένα παράθυρο ή πατήστε Esc για να αφήσετε τα υπόλοιπα κενά.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>Προσθέστε κάτι εδώ</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>Προσθήκη αριστερά</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>Προσθήκη στο κέντρο</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>Προσθήκη δεξιά</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>Με μπαταρία</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>Πλήρως φορτισμένη</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>Συνδεδεμένη, χωρίς φόρτιση</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>Φόρτιση</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>Μπαταρία</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>Μπαταρία %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>%1 έως την πλήρη φόρτιση</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>%1 απομένουν</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>Μπαταρία %1, %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>Ρυθμίσεις ενέργειας</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>Κατάσταση</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>Χρόνος έως την πλήρη φόρτιση</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>Υπολειπόμενος χρόνος</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>Περίπου %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>Καταγραφή</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>Καταγραφή (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>Ιστορικό προχείρου</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>Ιστορικό προχείρου (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Πρόχειρο</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>Κρυπτογραφημένο και κλειδωμένο</translation>
+            <source>%1 time %2</source>
+            <translation>%1 ώρα %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>Πίσω</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>Άλλο ρολόι</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>Βρείτε μια πόλη</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>Δεν υπάρχει πόλη με αυτό το όνομα. Δοκιμάστε τη χώρα ή μια κοντινή πόλη.</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>Υγρό %1 βαθμοί</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>Υγρό %1 βαθμοί, γραφικά %2 βαθμοί</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>Αντλία</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>Ανεμιστήρες</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>Γραφικά</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>Υγρό</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>Θερμοκρασία υγρού το τελευταίο λεπτό</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>Άνοιγμα Ψύκτρας</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>Γραφικά %1 βαθμοί</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>Επεξεργαστής</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>Χρήση επεξεργαστή το τελευταίο λεπτό</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Θερμοκρασία</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Δεν αναφέρεται</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Μεγαλύτερη χρήση</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Έλεγχος</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Ταχύτητα</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>Δίσκος</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>%1 ελεύθερα</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>Δίσκος, %1 ελεύθερα, %2 δραστηριότητα</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>Δραστηριότητα δίσκου το τελευταίο λεπτό</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>Ανάγνωση</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Εγγραφή</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>Ελεύθερος χώρος</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 από %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Μεγαλύτερη χρήση</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Έλεγχος</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>Όνομα φακέλου</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>Επιλογές τροφοδοσίας</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 λεπτό</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 λεπτά</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 ώρα</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 ώρες</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 λ.</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 ώ.</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 ώ. %2 λ.</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>Γραφικά</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>Γραφικά, δεν αναφέρονται σε αυτόν τον υπολογιστή</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Έλεγχος</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>Δεν αναφέρεται</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>Χρήση γραφικών το τελευταίο λεπτό</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Θερμοκρασία</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Μεγαλύτερη χρήση</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>Ταχύτητα</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Δεν αναφέρεται σε αυτόν τον υπολογιστή</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>Καμία εφαρμογή δεν τη χρησιμοποιεί</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>Περισσότερα</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Φάκελος</translation>
         </message>
     </context>
     <context>
@@ -1030,10 +1620,6 @@
             <translation>Όνομα χρήστη</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>Κωδικός πρόσβασης ή PIN</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>Κωδικός πρόσβασης</translation>
         </message>
@@ -1105,13 +1691,17 @@
             <source>Power</source>
             <translation>Τροφοδοσία</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Σύνδεση με</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>Κωδικός πρόσβασης ή PIN</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>Κωδικός πρόσβασης</translation>
@@ -1147,6 +1737,14 @@
         <message>
             <source>Keyboard</source>
             <translation>Πληκτρολόγιο</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>Σύνδεση με</translation>
         </message>
     </context>
     <context>
@@ -1205,6 +1803,95 @@
         <message>
             <source>Next track</source>
             <translation>Επόμενο κομμάτι</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>Χωρίς τίτλο</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>Τώρα αναπαράγεται</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>Τώρα αναπαράγεται: %1 από %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>Τώρα αναπαράγεται: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>Προηγούμενο</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>Παύση</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Αναπαραγωγή</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Επόμενο</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>Μνήμη</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>Μνήμη σε χρήση το τελευταίο λεπτό</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>Σε χρήση</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Διαθέσιμη</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>Μεγαλύτερη χρήση</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Έλεγχος</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>Ταχύτητα δικτύου, λήψη %1, αποστολή %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>Ταχύτητα δικτύου</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>Ταχύτητα λήψης το τελευταίο λεπτό</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Λήψη</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>Αποστολή</translation>
         </message>
     </context>
     <context>
@@ -1491,6 +2178,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>Φάκελος %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>Το στοιχείο %1 δεν υπάρχει πια</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1505,10 +2203,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Άνοιγμα της Διαχείρισης εργασιών</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Κατάργηση από την επάνω γραμμή</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Επεξεργασία της επάνω γραμμής</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>Άνοιγμα της Διαχείρισης εργασιών</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>Κάντε δεξί κλικ για επιλογές</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>Πριν από 60 δευτερόλεπτα</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Τώρα</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>Αναζήτηση εφαρμογών, αρχείων και ρυθμίσεων</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>Αναζήτηση</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>Αναζήτηση (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1588,6 +2335,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>Δοκιμάστε το Όλα για να αναζητήσετε τα πάντα.</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Πίσω</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>Επιστροφή στην Έναρξη</translation>
         </message>
     </context>
     <context>
@@ -1772,10 +2527,6 @@
         <message>
             <source>Shut down</source>
             <translation>Τερματισμός λειτουργίας</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>Η αναζήτηση μένει σε αυτόν τον υπολογιστή. Τίποτα από όσα πληκτρολογείτε δεν αποστέλλεται στο διαδίκτυο.</translation>
         </message>
     </context>
     <context>
@@ -1977,6 +2728,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>Δεν αναφέρεται σε αυτόν τον υπολογιστή</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Έλεγχος</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>Δεν υπάρχουν ανοιχτές εφαρμογές</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2168,6 +2938,88 @@
         <message>
             <source>VPN settings</source>
             <translation>Ρυθμίσεις VPN</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>Λονδίνο</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>Εν μέρει συννεφιά</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>Καιρός: %1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>Καιρός: %1, %2, %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>Καιρός: %1, %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>Πλήρης πρόγνωση</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>Καιρός</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>Αναμονή για την πρόγνωση</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>Τώρα</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Σήμερα</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>Μέγιστη %1, ελάχιστη %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>Υγρασία</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>Εμφάνιση σε °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>Εμφάνιση σε °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>Καιρός για ποιο μέρος;</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>Βρείτε ένα μέρος</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>Αναζήτηση</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>Δεν βρέθηκαν μέρη. Ελέγξτε την ορθογραφία ή δοκιμάστε μια μεγαλύτερη κοντινή πόλη.</translation>
         </message>
     </context>
     <context>
@@ -3609,6 +4461,34 @@
             <source>Add to desktop</source>
             <translation>Προσθήκη στην επιφάνεια εργασίας</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>Κατάργηση από την επάνω γραμμή</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>Επεξεργασία της επάνω γραμμής</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>Ρυθμίσεις επάνω γραμμής</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>Σύρετε για μετακίνηση. Σύρετε εκτός γραμμής για κατάργηση.</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>Απόρριψη</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Αποθήκευση</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>Άνοιγμα θέσης αρχείου</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3643,6 +4523,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>Αγγίξτε τη συσκευή ανάγνωσης δακτυλικών αποτυπωμάτων</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>Αυτό το PIN δεν λειτούργησε</translation>
         </message>
     </context>
 </TS>

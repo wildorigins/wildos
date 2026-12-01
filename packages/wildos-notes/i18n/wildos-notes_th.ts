@@ -542,12 +542,12 @@
             <translation>กำลังเตรียมพร้อม</translation>
         </message>
         <message>
-            <source>Notes, lists and ideas</source>
-            <translation>โน้ต รายการ และไอเดีย</translation>
+            <source>Notes kept as files on this PC</source>
+            <translation>โน้ตที่เก็บเป็นไฟล์ในพีซีเครื่องนี้</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>ไม่มีสิ่งใดออกจากพีซีเครื่องนี้</translation>
+            <source>Super+N for a quick note</source>
+            <translation>Super+N สำหรับบันทึกด่วน</translation>
         </message>
     </context>
 </TS>

@@ -16,8 +16,7 @@
       Every note is a Markdown file in the Notes folder in your home
       folder, one folder per notebook, so any text editor can read them.
       Notes saves as you type. Super+N opens a quick note from anywhere,
-      even when Notes is closed. Nothing is sent anywhere: no accounts, no
-      sync and no tracking.
+      even when Notes is closed.
     </p>
   </description>
   <launchable type="desktop-id">org.wildos.notes.desktop</launchable>

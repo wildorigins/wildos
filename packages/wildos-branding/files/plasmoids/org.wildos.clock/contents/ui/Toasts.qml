@@ -6,12 +6,17 @@ import org.kde.plasma.plasmoid
 import org.kde.notificationmanager as NotificationManager
 import WildOS.UI as UI
 import org.wildos.overlays
+import org.wildos.shell as WildOS
 
 // New notifications as toasts in the top right corner (Overlays.dc): 380
 // wide, the flyouts' glass and 22px corners, 18px in from the edges, the
-// newest on top and older ones below. Each slides in from the right, stays 6 seconds
+// newest on top and older ones below. Settings > System > Notifications can
+// put them bottom right instead, as on Windows: above the taskbar, the
+// newest at the bottom and older ones above it. Each slides in from the right, stays 6 seconds
 // (the pointer on it holds it there), then goes to the notification list in
 // the clock flyout. Buttons sit under the text, the main one on the right.
+// With the taskbar a rail down the right edge they move to the left side
+// and slide in from the left, so they never sit under it.
 // They follow Plasma's notification settings for which apps may pop up and
 // for do not disturb, and stay hidden while the flyout is open, since the
 // same notifications are listed there.
@@ -22,6 +27,56 @@ Item {
     required property var settings
 
     readonly property int edgeMargin: 18
+    // At the bottom they sit above the taskbar, measured from the screen
+    // edge, since floating pills keep no space free for them and they would
+    // cover the clock. The bar's own window is the room it takes, the gap
+    // under the pills included. A taskbar set to hide (Plasma's AutoHide and
+    // DodgeWindows) is out of the way, so they go down to the edge, as
+    // Windows puts them with an auto-hiding taskbar.
+    readonly property var taskbarWindow: clock.Window.window
+    readonly property bool taskbarHides: taskbarWindow !== null && taskbarWindow.visibilityMode !== undefined
+        && (taskbarWindow.visibilityMode === 1 || taskbarWindow.visibilityMode === 2)
+    // While a hiding taskbar slides in (KWin's org.wildos.taskbarreveal says
+    // so) they rise above it, and drop back to the edge when it goes.
+    property bool taskbarShowing: false
+    // A rail down the side takes nothing from the bottom: its window is
+    // the screen's whole height.
+    readonly property int taskbarRoom: (taskbarHides && !taskbarShowing) || WildOS.TaskbarStyle.vertical ? 0 : taskbarWindow ? taskbarWindow.height : 52
+    // The room glides with the taskbar rather than jumping.
+    property real lift: taskbarRoom
+    Behavior on lift {
+        NumberAnimation {
+            duration: UI.Style.motionNormal
+            easing: UI.Style.easeOut
+        }
+    }
+
+    Connections {
+        target: WildOS.ShellRequests
+        function onTaskbarHiddenChanged(x: int, y: int, hidden: bool): void {
+            const g = Plasmoid.containment ? Plasmoid.containment.screenGeometry : null;
+            if (g && x >= g.x && y >= g.y && x < g.x + g.width && y < g.y + g.height) {
+                toasts.taskbarShowing = !hidden;
+            }
+        }
+    }
+    readonly property bool onLeft: WildOS.TaskbarStyle.edge === "right"
+    // Measured from the screen edge, they also keep clear of a top bar
+    // standing on the right edge.
+    readonly property int rightBar: sideBar("right")
+    readonly property int leftBar: sideBar("left")
+
+    function sideBar(side: string): int {
+        const bar = WildOS.TopBarSettings;
+        if (!bar || !bar.enabled || bar.autoHide) {
+            return 0;
+        }
+        const name = screenInfo ? screenInfo.name : "";
+        return bar.positionFor(name) === side ? bar.thicknessFor(name) : 0;
+    }
+    readonly property bool atBottom: settings.popupPosition === NotificationManager.Settings.BottomRight
+        || settings.popupPosition === NotificationManager.Settings.BottomCenter
+        || settings.popupPosition === NotificationManager.Settings.BottomLeft
     // Overlays.dc puts the second toast's top 130px below the first's.
     readonly property int gap: 24
 
@@ -80,7 +135,7 @@ Item {
                 cards.push(windows.objectAt(i));
             }
         }
-        // The newest sits in the corner and pushes older ones down.
+        // The newest sits in the corner and pushes older ones away from it.
         cards.sort((a, b) => b.created - a.created);
         let top = edgeMargin;
         for (const toast of cards) {
@@ -108,12 +163,14 @@ Item {
                 enabled: toast.visible
                 NumberAnimation {
                     duration: UI.Style.motionNormal
-                    easing.type: UI.Style.easeStandard
+                    easing: UI.Style.easeOut
                 }
             }
             // The compositor takes the new margin with the window's next
             // frame, and nothing else in the toast changes while it moves.
             onOffsetChanged: toast.update()
+            readonly property int lift: Math.round(toasts.lift)
+            onLiftChanged: toast.update()
 
             readonly property int timeout: {
                 // A copy still going stays up, as Windows' copy window does.
@@ -139,14 +196,17 @@ Item {
             OverlayPlacement {
                 id: placement
                 window: toast
-                edges: OverlayPlacement.Top | OverlayPlacement.Right
-                marginTop: toast.offset
-                marginRight: toasts.edgeMargin
+                edges: (toasts.atBottom ? OverlayPlacement.Bottom : OverlayPlacement.Top) | (toasts.onLeft ? OverlayPlacement.Left : OverlayPlacement.Right)
+                marginTop: toasts.atBottom ? 0 : toast.offset
+                marginBottom: toasts.atBottom ? toast.lift + toast.offset : 0
+                fromScreenEdge: toasts.atBottom
+                marginRight: toasts.onLeft ? 0 : toasts.edgeMargin + (toasts.atBottom ? toasts.rightBar : 0)
+                marginLeft: toasts.onLeft ? toasts.edgeMargin + (toasts.atBottom ? toasts.leftBar : 0) : 0
                 // Critical ones stay above full screen apps, as Windows'
                 // alarms and calls do.
                 layer: toast.critical ? OverlayPlacement.Overlay : OverlayPlacement.AboveWindows
                 keyboard: OverlayPlacement.NoKeyboard
-                slideFrom: UI.Style.reducedMotion ? OverlayPlacement.NoEdge : OverlayPlacement.Right
+                slideFrom: UI.Style.reducedMotion ? OverlayPlacement.NoEdge : toasts.onLeft ? OverlayPlacement.Left : OverlayPlacement.Right
                 scope: "wildos-toast"
             }
 

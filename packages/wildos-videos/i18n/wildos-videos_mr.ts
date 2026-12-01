@@ -20,8 +20,8 @@
             <translation>यादी लपवा</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>तुम्ही जिथे थांबला होता तिथून सुरू होते, फक्त या PC वर</translation>
+            <source>Picks up where you left off</source>
+            <translation>तुम्ही जिथे थांबला होता तिथून सुरू होते</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>तयारी सुरू आहे</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>तुमचे व्हिडिओ, या PC वर</translation>
+            <source>Plays almost any video file</source>
+            <translation>जवळपास कोणतीही व्हिडिओ फाइल चालवते</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>काहीही स्ट्रीम केलेले नाही</translation>
+            <source>Picks up where you left off</source>
+            <translation>तुम्ही जिथे थांबला होता तिथून सुरू होते</translation>
         </message>
     </context>
 </TS>

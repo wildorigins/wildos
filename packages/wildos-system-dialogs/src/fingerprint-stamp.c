@@ -43,6 +43,7 @@
 #include <unistd.h>
 
 #define STAMPS "/run/wildos/fingerprint"
+#define LOCKDOWN "/run/wildos/lockdown"
 #define SOCKET_PATH "/run/wildos/fingerprint-stamp.socket"
 #define CHKPWD "/usr/sbin/unix_chkpwd"
 // PAM_MAX_RESP_SIZE, the most pam_exec hands over.
@@ -156,6 +157,9 @@ static int write_stamp(const char *user)
         unlink(tmp);
         return -1;
     }
+    // A lockdown (Protect this PC) turns the finger down until a password
+    // has been typed again; this is that password.
+    unlink(LOCKDOWN);
     return 0;
 }
 

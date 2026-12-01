@@ -253,12 +253,12 @@
             <translation>Capture</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Merkitse ja tallenna tai jaa</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Kuvakaappaukset ja näyttötallenteet</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Mikään ei poistu tästä tietokoneesta</translation>
+            <source>Saves to Pictures</source>
+            <translation>Tallentaa kansioon Kuvat</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Peruuta</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Skannaukset pysyvät tässä tietokoneessa.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

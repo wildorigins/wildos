@@ -390,7 +390,7 @@
             <translation>關閉</translation>
         </message>
         <message>
-            <source>YOUR SIGNATURES</source>
+            <source>Your signatures</source>
             <translation>您的簽名</translation>
         </message>
         <message>
@@ -527,8 +527,8 @@
             <translation>閱讀、填寫與簽署</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>任何內容都不會離開這部電腦</translation>
+            <source>The original stays as it is</source>
+            <translation>原始檔案維持不變</translation>
         </message>
     </context>
 </TS>

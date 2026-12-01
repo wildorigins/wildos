@@ -253,12 +253,12 @@
             <translation>క్యాప్చర్</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>గుర్తులు పెట్టి, ఆపై సేవ్ చేయండి లేదా షేర్ చేయండి</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>స్క్రీన్‌షాట్‌లు మరియు స్క్రీన్ రికార్డింగ్‌లు</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>ఏదీ ఈ PC నుండి బయటకు వెళ్లదు</translation>
+            <source>Saves to Pictures</source>
+            <translation>చిత్రాలులో సేవ్ చేస్తుంది</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>రద్దు చేయి</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>స్కాన్‌లు ఈ PCలోనే ఉంటాయి.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

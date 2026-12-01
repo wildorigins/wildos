@@ -17,7 +17,7 @@ PlasmaCore.ToolTipArea {
     mainText: text
     textFormat: Text.PlainText
     // The taskbar's own edge, so the tip opens away from it.
-    location: Plasmoid.location
+    location: Style.vertical ? (Style.leftEdge ? PlasmaCore.Types.LeftEdge : PlasmaCore.Types.RightEdge) : Plasmoid.location
     // Plasma sizes the tooltip to whole pixels and the label's own width is
     // a fraction more, which was enough to cut the end off the text. So the
     // size is rounded up and the label never shortens itself.

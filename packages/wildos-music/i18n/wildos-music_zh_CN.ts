@@ -636,18 +636,6 @@
             <source>New playlist</source>
             <translation>新建播放列表</translation>
         </message>
-        <message>
-            <source>Music folder</source>
-            <translation>音乐文件夹</translation>
-        </message>
-        <message>
-            <source>Your files, nothing streamed</source>
-            <translation>你自己的文件，无流媒体</translation>
-        </message>
-        <message>
-            <source>Open the Music folder in Files</source>
-            <translation>在“文件”中打开音乐文件夹</translation>
-        </message>
     </context>
     <context>
         <name>TrackHeader</name>
@@ -690,8 +678,8 @@
             <translation>正在准备</translation>
         </message>
         <message>
-            <source>Your songs, on this PC</source>
-            <translation>你的歌曲，在这台电脑上</translation>
+            <source>Plays the music on this PC</source>
+            <translation>播放这台电脑上的音乐</translation>
         </message>
         <message>
             <source>Nothing streamed</source>

@@ -749,14 +749,6 @@
             <source>Your choice how</source>
             <translation>Bạn chọn cách gửi</translation>
         </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>Không có gì được gửi thay bạn</translation>
-        </message>
-        <message>
-            <source>There's no Wild OS server. You decide where it goes.</source>
-            <translation>Không có máy chủ Wild OS. Bạn quyết định nơi gửi.</translation>
-        </message>
     </context>
     <context>
         <name>main</name>
@@ -767,10 +759,6 @@
         <message>
             <source>Tell us what went wrong</source>
             <translation>Cho chúng tôi biết đã xảy ra lỗi gì</translation>
-        </message>
-        <message>
-            <source>Nothing is sent for you</source>
-            <translation>Không có gì được gửi thay bạn</translation>
         </message>
     </context>
 </TS>

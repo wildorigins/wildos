@@ -20,8 +20,8 @@
             <translation>Peida loend</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Jätkab sealt, kus pooleli jäid, ainult selles arvutis</translation>
+            <source>Picks up where you left off</source>
+            <translation>Jätkab sealt, kus pooleli jäid</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Ettevalmistamine</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Sinu videod selles arvutis</translation>
+            <source>Plays almost any video file</source>
+            <translation>Mängib peaaegu iga videofaili</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Midagi pole voogedastatud</translation>
+            <source>Picks up where you left off</source>
+            <translation>Jätkab sealt, kus pooleli jäid</translation>
         </message>
     </context>
 </TS>

@@ -9,32 +9,30 @@ Description: Wild OS status bars for Write and Tables
 Author: Wild OS Developers <dev@wildos.io>
 Forwarded: not-needed
 
---- a/sw/uiconfig/swriter/statusbar/statusbar.xml
-+++ b/sw/uiconfig/swriter/statusbar/statusbar.xml
-@@ -18,17 +18,10 @@
-  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
- -->
- <statusbar:statusbar xmlns:statusbar="http://openoffice.org/2001/statusbar" xmlns:xlink="http://www.w3.org/1999/xlink">
-- <statusbar:statusbaritem xlink:href=".uno:ModifiedStatus" statusbar:align="center" statusbar:ownerdraw="true" statusbar:mandatory="true" statusbar:width="16"/>
-- <statusbar:statusbaritem xlink:href=".uno:StatePageNumber" statusbar:align="left" statusbar:autosize="true" statusbar:mandatory="true" statusbar:width="54"/>
-- <statusbar:statusbaritem xlink:href=".uno:StateWordCount" statusbar:align="left" statusbar:autosize="true"/>
-- <statusbar:statusbaritem xlink:href=".uno:StateAccessibilityCheck" statusbar:align="left" statusbar:ownerdraw="true" statusbar:width="32"/>
-- <statusbar:statusbaritem xlink:href=".uno:PageStyleName" statusbar:align="left" statusbar:autosize="true" statusbar:width="79"/>
-- <statusbar:statusbaritem xlink:href=".uno:LanguageStatus" statusbar:align="center" statusbar:autosize="true" statusbar:mandatory="false" statusbar:width="100"/>
-- <statusbar:statusbaritem xlink:href=".uno:InsertMode" statusbar:align="center" statusbar:mandatory="false" statusbar:width="55"/>
-- <statusbar:statusbaritem xlink:href=".uno:SelectionMode" statusbar:align="center" statusbar:ownerdraw="true" statusbar:mandatory="false" statusbar:width="32"/>
-- <statusbar:statusbaritem xlink:href=".uno:Signature" statusbar:align="center" statusbar:ownerdraw="true" statusbar:mandatory="false" statusbar:width="16"/>
-- <statusbar:statusbaritem xlink:href=".uno:Size" statusbar:align="left" statusbar:autosize="true" statusbar:mandatory="false" statusbar:ownerdraw="true" statusbar:width="10"/>
-- <statusbar:statusbaritem xlink:href=".uno:ViewLayout" statusbar:align="center" statusbar:ownerdraw="true" statusbar:width="74"/> <!-- 12+6+24+6+26 -->
-- <statusbar:statusbaritem xlink:href=".uno:ZoomSlider" statusbar:align="center" statusbar:ownerdraw="true" statusbar:mandatory="true" statusbar:width="130"/>
-- <statusbar:statusbaritem xlink:href=".uno:Zoom" statusbar:align="center" statusbar:mandatory="true" statusbar:width="35"/>
-+ <statusbar:statusbaritem xlink:href=".uno:StatePageNumber" statusbar:align="left" statusbar:mandatory="true" statusbar:width="70" statusbar:offset="20"/>
-+ <statusbar:statusbaritem xlink:href=".uno:StateWordCount" statusbar:align="left" statusbar:width="150" statusbar:offset="20"/>
-+ <statusbar:statusbaritem xlink:href=".uno:ParaStyle" statusbar:align="left" statusbar:width="60" statusbar:offset="20"/>
-+ <statusbar:statusbaritem xlink:href=".uno:LanguageStatus" statusbar:align="left" statusbar:autosize="true" statusbar:mandatory="false" statusbar:width="80"/>
-+ <statusbar:statusbaritem xlink:href=".uno:ZoomSlider" statusbar:align="center" statusbar:ownerdraw="true" statusbar:mandatory="true" statusbar:width="160"/>
-+ <statusbar:statusbaritem xlink:href=".uno:Zoom" statusbar:align="right" statusbar:mandatory="true" statusbar:width="40"/>
- </statusbar:statusbar>
+--- a/sc/source/ui/view/tabvwsha.cxx
++++ b/sc/source/ui/view/tabvwsha.cxx
+@@ -91,7 +91,11 @@ bool ScTabViewShell::GetFunction( OUString& rFuncStr, FormulaError nErrCode )
+     ScMarkData& rMark       = rViewData.GetMarkData();
+     bool bIgnoreError = (rMark.IsMarked() || rMark.IsMultiMarked());
+     bool bFirst = true;
+-    for ( sal_uInt16 nFunc = 0; nFunc < 32; nFunc++ )
++    std::vector<sal_uInt16> aOrder{ SUBTOTAL_FUNC_SUM };
++    for (sal_uInt16 n = 0; n < 32; n++)
++        if (n != SUBTOTAL_FUNC_SUM)
++            aOrder.push_back(n);
++    for (sal_uInt16 nFunc : aOrder)
+     {
+         if ( !(nFuncs & (1U << nFunc)) )
+             continue;
+@@ -171,7 +175,7 @@ bool ScTabViewShell::GetFunction( OUString& rFuncStr, FormulaError nErrCode )
+                 bFirst = false;
+             }
+             else
+-                rFuncStr += "; " + aStr;
++                rFuncStr += (comphelper::LibreOfficeKit::isActive() ? u"; "_ustr : u"    "_ustr) + aStr;
+         }
+     }
+ 
 --- a/sc/uiconfig/scalc/statusbar/statusbar.xml
 +++ b/sc/uiconfig/scalc/statusbar/statusbar.xml
 @@ -18,16 +18,9 @@
@@ -59,9 +57,19 @@ Forwarded: not-needed
 + <statusbar:statusbaritem xlink:href=".uno:ZoomSlider" statusbar:align="center" statusbar:ownerdraw="true" statusbar:width="160"/>
 + <statusbar:statusbaritem xlink:href=".uno:Zoom" statusbar:align="right" statusbar:width="40"/>
  </statusbar:statusbar>
+--- a/sw/source/uibase/app/swmodule.cxx
++++ b/sw/source/uibase/app/swmodule.cxx
+@@ -294,6 +294,7 @@ void SwDLL::RegisterControls()
+     SvxSelectionModeControl::RegisterControl(FN_STAT_SELMODE, pMod );
+     XmlSecStatusBarControl::RegisterControl( SID_SIGNATURE, pMod );
+     SwWordCountStatusBarControl::RegisterControl(FN_STAT_WORDCOUNT, pMod);
++    SwParaStyleStatusBarControl::RegisterControl(SID_STYLE_FAMILY2, pMod);
+     sw::AccessibilityStatusBarControl::RegisterControl(FN_STAT_ACCESSIBILITY_CHECK, pMod);
+ 
+     SwBookmarkControl::RegisterControl(FN_STAT_PAGE, pMod );
 --- a/sw/source/uibase/inc/wordcountctrl.hxx
 +++ b/sw/source/uibase/inc/wordcountctrl.hxx
-@@ -31,6 +31,20 @@
+@@ -31,6 +31,20 @@ public:
                                                  const SfxPoolItem* pState) override;
  };
  
@@ -98,7 +106,7 @@ Forwarded: not-needed
  
  SwWordCountStatusBarControl::SwWordCountStatusBarControl(
          sal_uInt16 _nSlotId,
-@@ -42,4 +47,34 @@
+@@ -42,4 +47,34 @@ void SwWordCountStatusBarControl::StateChangedAtStatusBarControl(
      }
  }
  
@@ -133,37 +141,29 @@ Forwarded: not-needed
 +}
 +
  /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
---- a/sw/source/uibase/app/swmodule.cxx
-+++ b/sw/source/uibase/app/swmodule.cxx
-@@ -290,6 +290,7 @@
-     SvxSelectionModeControl::RegisterControl(FN_STAT_SELMODE, pMod );
-     XmlSecStatusBarControl::RegisterControl( SID_SIGNATURE, pMod );
-     SwWordCountStatusBarControl::RegisterControl(FN_STAT_WORDCOUNT, pMod);
-+    SwParaStyleStatusBarControl::RegisterControl(SID_STYLE_FAMILY2, pMod);
-     sw::AccessibilityStatusBarControl::RegisterControl(FN_STAT_ACCESSIBILITY_CHECK, pMod);
- 
-     SwBookmarkControl::RegisterControl(FN_STAT_PAGE, pMod );
---- a/sc/source/ui/view/tabvwsha.cxx
-+++ b/sc/source/ui/view/tabvwsha.cxx
-@@ -89,7 +89,11 @@
-     ScMarkData& rMark       = rViewData.GetMarkData();
-     bool bIgnoreError = (rMark.IsMarked() || rMark.IsMultiMarked());
-     bool bFirst = true;
--    for ( sal_uInt16 nFunc = 0; nFunc < 32; nFunc++ )
-+    std::vector<sal_uInt16> aOrder{ SUBTOTAL_FUNC_SUM };
-+    for (sal_uInt16 n = 0; n < 32; n++)
-+        if (n != SUBTOTAL_FUNC_SUM)
-+            aOrder.push_back(n);
-+    for (sal_uInt16 nFunc : aOrder)
-     {
-         if ( !(nFuncs & (1U << nFunc)) )
-             continue;
-@@ -169,7 +173,7 @@
-                 bFirst = false;
-             }
-             else
--                rFuncStr += "; " + aStr;
-+                rFuncStr += (comphelper::LibreOfficeKit::isActive() ? u"; "_ustr : u"    "_ustr) + aStr;
-         }
-     }
- 
+--- a/sw/uiconfig/swriter/statusbar/statusbar.xml
++++ b/sw/uiconfig/swriter/statusbar/statusbar.xml
+@@ -18,17 +18,10 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+ -->
+ <statusbar:statusbar xmlns:statusbar="http://openoffice.org/2001/statusbar" xmlns:xlink="http://www.w3.org/1999/xlink">
+- <statusbar:statusbaritem xlink:href=".uno:ModifiedStatus" statusbar:align="center" statusbar:ownerdraw="true" statusbar:mandatory="true" statusbar:width="16"/>
+- <statusbar:statusbaritem xlink:href=".uno:StatePageNumber" statusbar:align="left" statusbar:autosize="true" statusbar:mandatory="true" statusbar:width="54"/>
+- <statusbar:statusbaritem xlink:href=".uno:StateWordCount" statusbar:align="left" statusbar:autosize="true"/>
+- <statusbar:statusbaritem xlink:href=".uno:StateAccessibilityCheck" statusbar:align="left" statusbar:ownerdraw="true" statusbar:width="32"/>
+- <statusbar:statusbaritem xlink:href=".uno:PageStyleName" statusbar:align="left" statusbar:autosize="true" statusbar:width="79"/>
+- <statusbar:statusbaritem xlink:href=".uno:LanguageStatus" statusbar:align="center" statusbar:autosize="true" statusbar:mandatory="false" statusbar:width="100"/>
+- <statusbar:statusbaritem xlink:href=".uno:InsertMode" statusbar:align="center" statusbar:mandatory="false" statusbar:width="55"/>
+- <statusbar:statusbaritem xlink:href=".uno:SelectionMode" statusbar:align="center" statusbar:ownerdraw="true" statusbar:mandatory="false" statusbar:width="32"/>
+- <statusbar:statusbaritem xlink:href=".uno:Signature" statusbar:align="center" statusbar:ownerdraw="true" statusbar:mandatory="false" statusbar:width="16"/>
+- <statusbar:statusbaritem xlink:href=".uno:Size" statusbar:align="left" statusbar:autosize="true" statusbar:mandatory="false" statusbar:ownerdraw="true" statusbar:width="10"/>
+- <statusbar:statusbaritem xlink:href=".uno:ViewLayout" statusbar:align="center" statusbar:ownerdraw="true" statusbar:width="74"/> <!-- 12+6+24+6+26 -->
+- <statusbar:statusbaritem xlink:href=".uno:ZoomSlider" statusbar:align="center" statusbar:ownerdraw="true" statusbar:mandatory="true" statusbar:width="130"/>
+- <statusbar:statusbaritem xlink:href=".uno:Zoom" statusbar:align="center" statusbar:mandatory="true" statusbar:width="35"/>
++ <statusbar:statusbaritem xlink:href=".uno:StatePageNumber" statusbar:align="left" statusbar:mandatory="true" statusbar:width="70" statusbar:offset="20"/>
++ <statusbar:statusbaritem xlink:href=".uno:StateWordCount" statusbar:align="left" statusbar:width="150" statusbar:offset="20"/>
++ <statusbar:statusbaritem xlink:href=".uno:ParaStyle" statusbar:align="left" statusbar:width="60" statusbar:offset="20"/>
++ <statusbar:statusbaritem xlink:href=".uno:LanguageStatus" statusbar:align="left" statusbar:autosize="true" statusbar:mandatory="false" statusbar:width="80"/>
++ <statusbar:statusbaritem xlink:href=".uno:ZoomSlider" statusbar:align="center" statusbar:ownerdraw="true" statusbar:mandatory="true" statusbar:width="160"/>
++ <statusbar:statusbaritem xlink:href=".uno:Zoom" statusbar:align="right" statusbar:mandatory="true" statusbar:width="40"/>
+ </statusbar:statusbar>

@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.wildos.Link
+Exec=/usr/libexec/wildos/wildos-link --type desktop
+SystemdService=wildos-link.service

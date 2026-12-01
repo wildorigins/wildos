@@ -1,0 +1,5 @@
+qt_add_executable(wildos-usb-lock main.cpp)
+target_link_libraries(wildos-usb-lock PRIVATE Qt6::Core Qt6::DBus)
+target_compile_options(wildos-usb-lock PRIVATE -Wall -Wextra)
+target_compile_definitions(wildos-usb-lock PRIVATE QT_NO_CAST_FROM_ASCII)
+install(TARGETS wildos-usb-lock RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/wildos)

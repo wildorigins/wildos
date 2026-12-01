@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Paramètres</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Rien ne quitte ce PC</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Les sauvegardes vont sur votre propre lecteur</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Préparation</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Chiffrées, sur votre propre lecteur</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Sauvegarde sur votre propre lecteur</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Rien ne quitte ce PC</translation>
+            <source>Encrypted</source>
+            <translation>Chiffrées</translation>
         </message>
     </context>
 </TS>

@@ -1,0 +1,49 @@
+Description: Notification pictures from Flatpak apps
+ A Flatpak app has a /tmp of its own, kept on the host as
+ $XDG_RUNTIME_DIR/.flatpak/<app id>/tmp. Browsers from Flathub save a site's
+ picture there and send its path as the sandbox sees it, which does not exist
+ outside, so the banner showed no picture. A /tmp path that is missing is
+ looked for in each Flatpak app's /tmp.
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: no
+
+--- a/libnotificationmanager/notification.cpp
++++ b/libnotificationmanager/notification.cpp
+@@ -13,8 +13,11 @@
+ 
+ #include <QDBusArgument>
+ #include <QDebug>
++#include <QDir>
++#include <QFileInfo>
+ #include <QImageReader>
+ #include <QRegularExpression>
++#include <QStandardPaths>
+ #include <QXmlStreamReader>
+ 
+ #include <KApplicationTrader>
+@@ -243,7 +246,24 @@
+         return;
+     }
+ 
+-    QImageReader reader(imageUrl.toLocalFile());
++    QString localPath = imageUrl.toLocalFile();
++    // A Flatpak app has a /tmp of its own, which Flatpak keeps on the host
++    // as $XDG_RUNTIME_DIR/.flatpak/<app id>/tmp. Browsers from Flathub save
++    // a site's picture there and pass the path as they see it, which does
++    // not exist outside the sandbox, so look for it in each app's /tmp.
++    if (localPath.startsWith(QLatin1String("/tmp/")) && !QFileInfo::exists(localPath)) {
++        const QDir flatpaks(QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QLatin1String("/.flatpak"));
++        const QStringList apps = flatpaks.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
++        for (const QString &app : apps) {
++            const QString candidate = flatpaks.filePath(app) + localPath;
++            if (QFileInfo(candidate).isFile()) {
++                localPath = candidate;
++                break;
++            }
++        }
++    }
++
++    QImageReader reader(localPath);
+     reader.setAutoTransform(true);
+ 
+     if (QSize imageSize = reader.size(); imageSize.isValid()) {

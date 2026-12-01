@@ -911,8 +911,8 @@
             <translation>Kamakailan</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Ang mga screen ay mula sa katapusan ng iyong huling session, nakatago sa PC na ito lang</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Ang mga screen ay mula sa katapusan ng iyong huling session</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Kumonekta ulit</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab para tanggapin, ituloy ang pag-type para balewalain. Nananatili sa PC na ito ang history</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab para tanggapin, ituloy ang pag-type para balewalain</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Mga known host</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Walang cloud sync</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Sa PC na ito lang ang mga host at key. Napupunta ang mga password sa iyong keyring, at kung lagyan mo lang ng tsek.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Mga Setting</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Bagong snippet</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Mga command na madalas mong patakbuhin, handa sa side panel ng terminal, at iniaalok habang nagta-type ka. Nananatili ang mga ito sa PC na ito.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Mga command na madalas mong patakbuhin, handa sa side panel ng terminal, at iniaalok habang nagta-type ka.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Terminal at remote desktop sa isa</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Walang cloud sync</translation>
         </message>
     </context>
     <context>

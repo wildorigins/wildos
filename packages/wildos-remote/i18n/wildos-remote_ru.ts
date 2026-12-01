@@ -911,8 +911,8 @@
             <translation>Последние</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>Экраны взяты с конца вашего последнего сеанса и хранятся только на этом компьютере</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>Экраны взяты с конца вашего последнего сеанса</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>Подключиться снова</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>Tab, чтобы принять, или продолжайте вводить, чтобы пропустить. История хранится на этом компьютере</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>Tab, чтобы принять, или продолжайте вводить, чтобы пропустить</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>Известные узлы</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>Без облачной синхронизации</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>Узлы и ключи хранятся только на этом компьютере. Пароли попадают в вашу связку ключей, и только если вы это отметили.</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>Параметры</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>Новый фрагмент</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>Команды, которые вы часто выполняете, под рукой на боковой панели терминала и в подсказках при вводе. Они хранятся на этом компьютере.</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>Команды, которые вы часто выполняете, под рукой на боковой панели терминала и в подсказках при вводе.</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>Терминал и удалённый рабочий стол в одном приложении</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>Без облачной синхронизации</translation>
         </message>
     </context>
     <context>

@@ -151,7 +151,7 @@ FocusScope {
         Component.onCompleted: opacity = 1
 
         Behavior on opacity {
-            NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
+            NumberAnimation { duration: 150; easing: UI.Style.easeOut }
         }
     }
 
@@ -194,10 +194,10 @@ FocusScope {
         }
 
         Behavior on opacity {
-            NumberAnimation { duration: 140; easing.type: Easing.OutCubic }
+            NumberAnimation { duration: 140; easing: UI.Style.easeOut }
         }
         Behavior on scale {
-            NumberAnimation { duration: 140; easing.type: Easing.OutCubic }
+            NumberAnimation { duration: 140; easing: UI.Style.easeOut }
         }
     }
 

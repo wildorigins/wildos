@@ -17,8 +17,7 @@
       with the time of each line. They're made on this PC with whisper.cpp:
       the speech model is downloaded once and checked, and nothing you say
       ever leaves your PC. Recordings, markers and transcripts are plain
-      files beside each other, so any app can open them. No accounts and no
-      tracking.
+      files beside each other, so any app can open them.
     </p>
   </description>
   <launchable type="desktop-id">org.wildos.voice.desktop</launchable>

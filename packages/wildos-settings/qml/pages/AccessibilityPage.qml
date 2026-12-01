@@ -443,8 +443,20 @@ PageScroll {
                             title: qsTr("Sticky keys")
                             description: qsTr("Press shortcuts one at a time")
                             status: page.onOff(Accessibility.stickyKeys)
-                            below: UI.ShortcutKeys {
-                                keys: [qsTr("Shift ×5")]
+                            // A hidden child alone leaves the row as tall as
+                            // before; a holder that goes to no height lets it
+                            // shrink when the shortcut is turned off.
+                            below: Item {
+                                implicitWidth: shiftKeys.implicitWidth
+                                implicitHeight: Accessibility.stickyShortcut ? shiftKeys.implicitHeight : 0
+                                width: implicitWidth
+                                height: implicitHeight
+
+                                UI.ShortcutKeys {
+                                    id: shiftKeys
+                                    visible: Accessibility.stickyShortcut
+                                    keys: [qsTr("Shift ×5")]
+                                }
                             }
 
                             UI.Toggle {
@@ -452,6 +464,18 @@ PageScroll {
                                 checked: Accessibility.stickyKeys
                                 Accessible.name: qsTr("Sticky keys")
                                 onToggled: Accessibility.setStickyKeys(checked)
+                            }
+                        }
+
+                        UI.SettingRow {
+                            title: qsTr("Keyboard shortcut for sticky keys")
+                            description: qsTr("Press Shift five times to turn sticky keys on or off")
+
+                            UI.Toggle {
+                                anchors.verticalCenter: parent.verticalCenter
+                                checked: Accessibility.stickyShortcut
+                                Accessible.name: qsTr("Keyboard shortcut for sticky keys")
+                                onToggled: Accessibility.setStickyShortcut(checked)
                             }
                         }
 

@@ -1,4 +1,5 @@
 import QtQuick
+import WildOS.Files
 
 // A file's icon from the Wild OS theme, replaced by a preview of the
 // picture, video or document once KIO has made one.
@@ -21,7 +22,7 @@ Item {
         anchors.fill: parent
         visible: thumb.status !== Image.Ready
         sourceSize: Qt.size(icon.size, icon.size)
-        source: icon.iconName.length > 0 ? "image://icon/" + encodeURIComponent(icon.iconName) : ""
+        source: icon.iconName.length > 0 ? "image://icon/" + App.iconRevision + "/" + encodeURIComponent(icon.iconName) : ""
         smooth: true
     }
 

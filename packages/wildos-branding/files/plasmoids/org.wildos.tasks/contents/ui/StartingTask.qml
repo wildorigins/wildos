@@ -23,8 +23,10 @@ Item {
     required property var modelData
     required property Item tasksRoot
 
-    width: tasksRoot.buttonWidth
-    height: Style.button
+    // Down the rail on the left or right, where the button narrows along
+    // its height instead.
+    width: Style.vertical ? Style.button : tasksRoot.buttonWidth
+    height: Style.vertical ? tasksRoot.buttonWidth : Style.button
 
     readonly property bool reducedMotion: Kirigami.Units.longDuration <= 1
 
@@ -79,14 +81,20 @@ Item {
         text: starting.modelData.name || ""
     }
 
+    // Under the icon, or upright on the screen edge side of it on a rail;
+    // length is the line's extent either way, which the stretch animates.
     Rectangle {
         id: mark
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: Style.markBottom
-        height: Style.markHeight
+        property real length: Style.markWidth
+        // Placed by x and y, not anchors: anchors switched over while the
+        // bar moves between the bottom and a rail can hold on to both sides
+        // and stretch the line across the button.
+        x: !Style.vertical ? Math.round((parent.width - width) / 2)
+            : Style.leftEdge ? Style.markBottom : parent.width - width - Style.markBottom
+        y: Style.vertical ? Math.round((parent.height - height) / 2) : parent.height - height - Style.markBottom
+        height: Style.vertical ? length : Style.markHeight
         radius: 2
-        width: Style.markWidth
+        width: Style.vertical ? Style.markHeight : length
         color: Style.startingMark
     }
 
@@ -94,11 +102,11 @@ Item {
         running: starting.visible && !starting.reducedMotion
         loops: Animation.Infinite
         ParallelAnimation {
-            NumberAnimation { target: mark; property: "width"; from: Style.markWidth; to: Style.startingWidth; duration: Style.startingCycle * 0.6; easing.type: Easing.InOutSine }
+            NumberAnimation { target: mark; property: "length"; from: Style.markWidth; to: Style.startingWidth; duration: Style.startingCycle * 0.6; easing.type: Easing.InOutSine }
             NumberAnimation { target: mark; property: "opacity"; from: 0.5; to: 1; duration: Style.startingCycle * 0.6; easing.type: Easing.InOutSine }
         }
         ParallelAnimation {
-            NumberAnimation { target: mark; property: "width"; from: Style.startingWidth; to: Style.markWidth; duration: Style.startingCycle * 0.4; easing.type: Easing.InOutSine }
+            NumberAnimation { target: mark; property: "length"; from: Style.startingWidth; to: Style.markWidth; duration: Style.startingCycle * 0.4; easing.type: Easing.InOutSine }
             NumberAnimation { target: mark; property: "opacity"; from: 1; to: 0.5; duration: Style.startingCycle * 0.4; easing.type: Easing.InOutSine }
         }
     }

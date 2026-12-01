@@ -5,7 +5,9 @@ import WildOS.UI as UI
 import org.wildos.shell as WildOS
 
 // The tray button from the design's taskbar: network, volume and battery
-// glyphs together in one 44 px tall button with 12 px padding and gaps.
+// glyphs together in one 44 px tall button with 12 px padding and gaps. On a
+// rail down the left or right edge they stack instead, in a button about
+// 44 px wide and as tall as the stack and its padding.
 MouseArea {
     id: button
 
@@ -15,11 +17,16 @@ MouseArea {
 
     readonly property bool showVolume: quick.audio !== null && quick.audio.available
     readonly property bool showBattery: quick.power !== null && quick.power.hasBattery
+    // The taskbar's size: 1 at Standard, the button in proportion.
+    readonly property real s: WildOS.TaskbarStyle.scale
+    readonly property bool vertical: WildOS.TaskbarStyle.vertical
 
-    Layout.minimumWidth: row.implicitWidth + 24
-    Layout.preferredWidth: Layout.minimumWidth
-    Layout.maximumWidth: Layout.minimumWidth
-    Layout.minimumHeight: 44
+    Layout.minimumWidth: vertical ? 0 : row.implicitWidth + Math.round(24 * s)
+    Layout.preferredWidth: vertical ? -1 : Layout.minimumWidth
+    Layout.maximumWidth: vertical ? Number.POSITIVE_INFINITY : Layout.minimumWidth
+    Layout.minimumHeight: vertical ? row.implicitHeight + Math.round(24 * s) : Math.round(44 * s)
+    Layout.preferredHeight: vertical ? Layout.minimumHeight : -1
+    Layout.maximumHeight: vertical ? Layout.minimumHeight : Number.POSITIVE_INFINITY
 
     hoverEnabled: true
     acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
@@ -34,7 +41,7 @@ MouseArea {
         if (mouse.button === Qt.MiddleButton) {
             quick.audio?.toggleMute();
         } else if (mouse.button === Qt.RightButton) {
-            openMenu(mouse.x);
+            openMenu(mouse.x, mouse.y);
         } else {
             quick.expanded = !wasExpanded;
         }
@@ -42,8 +49,9 @@ MouseArea {
 
     // MenusShell.dc "Tray icon": the sound outputs and Sound settings. A left
     // click still opens quick settings. Wild OS has no per-app volume mixer
-    // yet, so the board's Volume mixer row is left out.
-    function openMenu(px: real): void {
+    // yet, so the board's Volume mixer row is left out. On a rail it opens
+    // beside the bar, level with the click.
+    function openMenu(px: real, py: real): void {
         const entries = [];
         const outputs = showVolume ? quick.audio.outputs() : [];
         if (outputs.length > 0) {
@@ -56,9 +64,15 @@ MouseArea {
         }
         entries.push({ text: qsTr("Sound settings"), icon: "menu-settings", run: () => quick.openSettings("sound") });
         menu.entries = entries;
-        const scene = button.mapToItem(null, 0, 0);
-        menu.x = Math.round(px - menu.implicitWidth / 2);
-        menu.y = Math.round(-scene.y - 12 - menu.implicitHeight);
+        if (vertical) {
+            const place = WildOS.TaskbarStyle.popupPosition(button, menu.implicitWidth, menu.implicitHeight, px, py);
+            menu.x = Math.round(place.x);
+            menu.y = Math.round(place.y);
+        } else {
+            const scene = button.mapToItem(null, 0, 0);
+            menu.x = Math.round(px - menu.implicitWidth / 2);
+            menu.y = Math.round(-scene.y - 12 - menu.implicitHeight);
+        }
         menu.open();
     }
 
@@ -81,9 +95,9 @@ MouseArea {
 
     Rectangle {
         anchors.centerIn: parent
-        width: parent.width
-        height: 44
-        radius: 12
+        width: button.vertical ? Math.min(parent.width, Math.round(44 * button.s)) : parent.width
+        height: button.vertical ? parent.height : Math.round(44 * button.s)
+        radius: 12 * button.s
         // Fades in on hover and clears at once, so moving along a list
         // never lights two items. It comes before the colour so it sees
         // the change in hover first.
@@ -94,14 +108,19 @@ MouseArea {
         color: button.pressed ? UI.Style.surfacePressed : quick.expanded ? UI.Style.surfaceSelected : button.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
     }
 
-    RowLayout {
+    // A grid of one row, or of one column on a rail. Left to right with no
+    // column limit it lays out exactly as a row does.
+    GridLayout {
         id: row
         anchors.centerIn: parent
-        spacing: 12
+        flow: button.vertical ? GridLayout.TopToBottom : GridLayout.LeftToRight
+        columnSpacing: Math.round(12 * button.s)
+        rowSpacing: Math.round(12 * button.s)
 
         Item {
-            Layout.preferredWidth: 18
-            Layout.preferredHeight: 18
+            Layout.alignment: button.vertical ? Qt.AlignHCenter : 0
+            Layout.preferredWidth: Math.round(18 * button.s)
+            Layout.preferredHeight: Math.round(18 * button.s)
 
             WifiGlyph {
                 anchors.fill: parent
@@ -133,8 +152,9 @@ MouseArea {
 
         // Always there, with a cross when there is nothing to play sound on.
         VolumeGlyph {
-            Layout.preferredWidth: 18
-            Layout.preferredHeight: 18
+            Layout.alignment: button.vertical ? Qt.AlignHCenter : 0
+            Layout.preferredWidth: Math.round(18 * button.s)
+            Layout.preferredHeight: Math.round(18 * button.s)
             percent: button.quick.audio ? button.quick.audio.percent : 0
             muted: !button.showVolume || button.quick.audio.muted
             color: UI.Style.iconInk
@@ -142,8 +162,9 @@ MouseArea {
 
         BatteryGlyph {
             visible: button.showBattery
-            Layout.preferredWidth: 22
-            Layout.preferredHeight: 18
+            Layout.alignment: button.vertical ? Qt.AlignHCenter : 0
+            Layout.preferredWidth: Math.round(22 * button.s)
+            Layout.preferredHeight: Math.round(18 * button.s)
             percent: button.quick.power ? button.quick.power.percent : 0
             // The bolt shows whenever the charger is in, as on Windows: a full
             // battery, or one held at a charge limit, isn't charging but is
@@ -154,9 +175,13 @@ MouseArea {
 
         UI.Label {
             visible: button.showBattery && WildOS.TaskbarStyle.batteryPercent
-            Layout.leftMargin: -4
+            // Under the battery on a rail, closer to it than the gap between
+            // glyphs, as it is beside it on a bar.
+            Layout.alignment: button.vertical ? Qt.AlignHCenter : 0
+            Layout.leftMargin: button.vertical ? 0 : Math.round(-4 * button.s)
+            Layout.topMargin: button.vertical ? Math.round(-6 * button.s) : 0
             text: (button.quick.power ? button.quick.power.percent : 0) + "%"
-            size: 12
+            size: 12 * button.s
             font.features: { "tnum": 1 }
             color: UI.Style.iconInk
         }

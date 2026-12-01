@@ -20,8 +20,8 @@
             <translation>তালিকা লুকান</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>যেখানে ছেড়েছিলেন সেখান থেকে শুরু হয়, শুধু এই পিসিতে</translation>
+            <source>Picks up where you left off</source>
+            <translation>যেখানে ছেড়েছিলেন সেখান থেকে শুরু হয়</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>প্রস্তুত হচ্ছে</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>আপনার ভিডিও, এই পিসিতে</translation>
+            <source>Plays almost any video file</source>
+            <translation>প্রায় যেকোনো ভিডিও ফাইল চালায়</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>কিছুই স্ট্রিম করা হয় না</translation>
+            <source>Picks up where you left off</source>
+            <translation>যেখানে ছেড়েছিলেন সেখান থেকে শুরু হয়</translation>
         </message>
     </context>
 </TS>

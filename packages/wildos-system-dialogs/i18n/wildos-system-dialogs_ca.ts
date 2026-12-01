@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>%1 s'obre amb %2 tal com ho vas deixar.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Accessibilitat</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>Les tecles apegaloses estan desactivades</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Prem Maj cinc vegades per tornar-les a activar.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Opcions de seguretat</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Vols activar les tecles apegaloses?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>Les tecles apegaloses et permeten prémer les tecles d'una drecera, com ara Maj, Ctrl, Alt i Super, una a una. Prémer Maj cinc vegades les activa o les desactiva.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>Configuració d'accessibilitat del teclat</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>No</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Activa</translation>
         </message>
     </context>
     <context>

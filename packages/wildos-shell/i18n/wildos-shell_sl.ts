@@ -21,6 +21,17 @@
         </message>
     </context>
     <context>
+        <name>KeyboardName</name>
+        <message>
+            <source>Vietnamese (Telex)</source>
+            <translation>Vietnamščina (Telex)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (VNI)</source>
+            <translation>Vietnamščina (VNI)</translation>
+        </message>
+    </context>
+    <context>
         <name>Panel</name>
         <message>
             <source>Show the desktop</source>
@@ -37,6 +48,45 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Nastavitve opravilne vrstice</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>Velikost opravilne vrstice</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Položaj</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Spodaj</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Zgoraj</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Levo</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Desno</translation>
+        </message>
+    </context>
+    <context>
+        <name>TaskbarStyle</name>
+        <message>
+            <source>Small</source>
+            <translation>Majhna</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>Velika</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Standardna</translation>
         </message>
     </context>
     <context>

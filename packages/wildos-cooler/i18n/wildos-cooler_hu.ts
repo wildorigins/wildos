@@ -1362,9 +1362,5 @@
             <source>Screen, pump and fans</source>
             <translation>Képernyő, szivattyú és ventilátorok</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Semmi nem hagyja el ezt a számítógépet</translation>
-        </message>
     </context>
 </TS>

@@ -353,6 +353,25 @@ int sm_scan(const struct sm_host *host, struct sm_target *out, int max)
         snprintf(t->where, sizeof t->where, "%s", ordinal(t->disk_rank));
     }
 
+    /* One Windows per disk. A second EFI partition on the same disk can
+     * hold another copy of its boot manager (left by a recovery tool or
+     * another system's installer), and both copies start the same Windows.
+     * Keep the one the firmware has an entry for, else the first found. */
+    for (int i = 1; i < n; i++) {
+        if (out[i].kind != K_WINDOWS || out[i].removable)
+            continue;
+        for (int j = i + 1; j < n; j++) {
+            if (out[j].kind != K_WINDOWS || out[j].removable || strcmp(out[i].disk, out[j].disk))
+                continue;
+            if (out[i].boot_num < 0 && out[j].boot_num >= 0)
+                out[i] = out[j];
+            out[i].bitlocker = out[i].bitlocker || out[j].bitlocker;
+            memmove(&out[j], &out[j + 1], (size_t)(n - j - 1) * sizeof *out);
+            n--;
+            j--;
+        }
+    }
+
     /* Windows before other systems, USB sticks last. */
     for (int i = 1; i < n; i++)
         for (int j = i + 1; j < n; j++)

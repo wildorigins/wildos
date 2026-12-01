@@ -1177,14 +1177,6 @@ Kekalkan semua yang anda lakukan.</translation>
             <translation>Cari apl, atau apl Windows yang anda gunakan sebelum ini</translation>
         </message>
         <message>
-            <source>No account needed</source>
-            <translation>Tiada akaun diperlukan</translation>
-        </message>
-        <message>
-            <source>The Store never asks who you are. Flathub sees your IP address when you download, like any website.</source>
-            <translation>Store tidak pernah bertanya siapa anda. Flathub melihat alamat IP anda semasa anda memuat turun, seperti mana-mana tapak web.</translation>
-        </message>
-        <message>
             <source>Uninstall %1?</source>
             <translation>Nyahpasang %1?</translation>
         </message>
@@ -1754,8 +1746,8 @@ Kekalkan semua yang anda lakukan.</translation>
     <context>
         <name>WildOSPage</name>
         <message>
-            <source>The apps we make. They come with Wild OS, cost nothing and need no account.</source>
-            <translation>Apl yang kami buat. Ia datang bersama Wild OS, tidak berbayar dan tidak memerlukan akaun.</translation>
+            <source>The apps we make. They come with Wild OS.</source>
+            <translation>Apl yang kami buat. Ia datang bersama Wild OS.</translation>
         </message>
         <message>
             <source>Reinstall all</source>

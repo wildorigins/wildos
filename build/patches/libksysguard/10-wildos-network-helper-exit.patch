@@ -1,0 +1,31 @@
+Description: The network helper exits at once on SIGTERM
+ Its accumulator destructor joined a thread blocked until the next packet,
+ so on a quiet network a SIGTERM left it hanging until systemd killed it
+ 90 seconds later, holding up restart and sign-out.
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: no
+
+--- a/processcore/plugins/network/helper/main.cpp
++++ b/processcore/plugins/network/helper/main.cpp
+@@ -5,6 +5,7 @@
+ */
+ 
+ #include <atomic>
++#include <cstdlib>
+ #include <csignal>
+ #include <iomanip>
+ #include <iostream>
+@@ -86,5 +87,12 @@
+         std::this_thread::sleep_for(std::chrono::seconds(1));
+     }
+ 
+-    return 0;
++    // Leave at once. Unwinding would run the accumulator destructor, which
++    // joins a thread blocked in Capture::nextPacket() until the next packet
++    // arrives: on a quiet network that is never, so a SIGTERM (systemd
++    // stopping the app that started this helper, at sign-out or shutdown)
++    // left it hanging until systemd killed it 90 seconds later. Everything
++    // worth keeping has been written already.
++    std::cout.flush();
++    std::_Exit(0);
+ }

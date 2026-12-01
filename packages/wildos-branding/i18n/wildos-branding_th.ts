@@ -36,6 +36,197 @@
         </message>
     </context>
     <context>
+        <name>AddPanel</name>
+        <message>
+            <source>Search</source>
+            <translation>ค้นหา</translation>
+        </message>
+        <message>
+            <source>Find apps, files and settings</source>
+            <translation>ค้นหาแอป ไฟล์ และการตั้งค่า</translation>
+        </message>
+        <message>
+            <source>A folder or file</source>
+            <translation>โฟลเดอร์หรือไฟล์</translation>
+        </message>
+        <message>
+            <source>Drop one on the bar, or choose it here</source>
+            <translation>วางลงบนแถบ หรือเลือกที่นี่</translation>
+        </message>
+        <message>
+            <source>Clipboard history</source>
+            <translation>ประวัติคลิปบอร์ด</translation>
+        </message>
+        <message>
+            <source>The last things you copied</source>
+            <translation>สิ่งที่คุณคัดลอกล่าสุด</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>จับภาพ</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen recording</source>
+            <translation>ภาพหน้าจอและการบันทึกหน้าจอ</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>กำลังเล่น</translation>
+        </message>
+        <message>
+            <source>What is playing, with controls</source>
+            <translation>สิ่งที่กำลังเล่น พร้อมปุ่มควบคุม</translation>
+        </message>
+        <message>
+            <source>Processor</source>
+            <translation>โปรเซสเซอร์</translation>
+        </message>
+        <message>
+            <source>Use and temperature</source>
+            <translation>การใช้งานและอุณหภูมิ</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>หน่วยความจำ</translation>
+        </message>
+        <message>
+            <source>How much is in use</source>
+            <translation>ใช้งานอยู่เท่าไร</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>กราฟิก</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>ความเร็วเครือข่าย</translation>
+        </message>
+        <message>
+            <source>Download and upload right now</source>
+            <translation>ดาวน์โหลดและอัปโหลดขณะนี้</translation>
+        </message>
+        <message>
+            <source>Disk</source>
+            <translation>ดิสก์</translation>
+        </message>
+        <message>
+            <source>Activity and free space</source>
+            <translation>กิจกรรมและพื้นที่ว่าง</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>แบตเตอรี่</translation>
+        </message>
+        <message>
+            <source>Charge and time left</source>
+            <translation>ระดับประจุและเวลาที่เหลือ</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>นาฬิกาอีกเรือน</translation>
+        </message>
+        <message>
+            <source>A city in a different time zone</source>
+            <translation>เมืองในเขตเวลาอื่น</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>สภาพอากาศ</translation>
+        </message>
+        <message>
+            <source>Today where you are</source>
+            <translation>วันนี้ที่ที่คุณอยู่</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>Liquid temperature, pump and fans</source>
+            <translation>อุณหภูมิของเหลว ปั๊ม และพัดลม</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>เพิ่มตรงกลาง</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>เพิ่มทางขวา</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>เพิ่มทางซ้าย</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>โฟลเดอร์หลัก</translation>
+        </message>
+        <message>
+            <source>Projects</source>
+            <translation>โปรเจกต์</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>เดสก์ท็อป</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>เอกสาร</translation>
+        </message>
+        <message>
+            <source>Downloads</source>
+            <translation>ดาวน์โหลด</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>รูปภาพ</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>เพลง</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>วิดีโอ</translation>
+        </message>
+        <message>
+            <source>Choose a folder for the top bar</source>
+            <translation>เลือกโฟลเดอร์สำหรับแถบด้านบน</translation>
+        </message>
+        <message>
+            <source>Choose a file for the top bar</source>
+            <translation>เลือกไฟล์สำหรับแถบด้านบน</translation>
+        </message>
+        <message>
+            <source>Find something to add</source>
+            <translation>ค้นหาสิ่งที่จะเพิ่ม</translation>
+        </message>
+        <message>
+            <source>Nothing by that name can go on the bar.</source>
+            <translation>ไม่มีรายการชื่อนั้นที่วางบนแถบได้</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>เลือกโฟลเดอร์</translation>
+        </message>
+        <message>
+            <source>Any folder on this PC or a drive</source>
+            <translation>โฟลเดอร์ใดก็ได้บนพีซีเครื่องนี้หรือไดรฟ์</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>เลือกไฟล์</translation>
+        </message>
+        <message>
+            <source>It opens in its usual app</source>
+            <translation>เปิดในแอปที่ใช้ตามปกติ</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>ย้อนกลับ</translation>
+        </message>
+    </context>
+    <context>
         <name>AllAppsView</name>
         <message>
             <source>All apps</source>
@@ -51,6 +242,13 @@
         </message>
     </context>
     <context>
+        <name>AppTile</name>
+        <message>
+            <source>Folder %1</source>
+            <translation>โฟลเดอร์ %1</translation>
+        </message>
+    </context>
+    <context>
         <name>AssistLayer</name>
         <message>
             <source>Fill the %1</source>
@@ -59,6 +257,84 @@
         <message>
             <source>Pick a window, or press Esc to leave the rest empty.</source>
             <translation>เลือกหน้าต่าง หรือกด Esc เพื่อเว้นส่วนที่เหลือว่างไว้</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarView</name>
+        <message>
+            <source>Add something here</source>
+            <translation>เพิ่มบางอย่างที่นี่</translation>
+        </message>
+        <message>
+            <source>Add to the left</source>
+            <translation>เพิ่มทางซ้าย</translation>
+        </message>
+        <message>
+            <source>Add to the middle</source>
+            <translation>เพิ่มตรงกลาง</translation>
+        </message>
+        <message>
+            <source>Add to the right</source>
+            <translation>เพิ่มทางขวา</translation>
+        </message>
+    </context>
+    <context>
+        <name>BatteryItem</name>
+        <message>
+            <source>On battery</source>
+            <translation>ใช้แบตเตอรี่</translation>
+        </message>
+        <message>
+            <source>Fully charged</source>
+            <translation>ชาร์จเต็มแล้ว</translation>
+        </message>
+        <message>
+            <source>Plugged in, not charging</source>
+            <translation>เสียบปลั๊กอยู่ ไม่ได้ชาร์จ</translation>
+        </message>
+        <message>
+            <source>Charging</source>
+            <translation>กำลังชาร์จ</translation>
+        </message>
+        <message>
+            <source>Battery</source>
+            <translation>แบตเตอรี่</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2, %3</source>
+            <translation>แบตเตอรี่ %1 %2 %3</translation>
+        </message>
+        <message>
+            <source>%1 until full</source>
+            <translation>อีก %1 จะเต็ม</translation>
+        </message>
+        <message>
+            <source>%1 left</source>
+            <translation>เหลือ %1</translation>
+        </message>
+        <message>
+            <source>Battery %1, %2</source>
+            <translation>แบตเตอรี่ %1 %2</translation>
+        </message>
+        <message>
+            <source>Power settings</source>
+            <translation>การตั้งค่าพลังงาน</translation>
+        </message>
+        <message>
+            <source>Status</source>
+            <translation>สถานะ</translation>
+        </message>
+        <message>
+            <source>Time to full</source>
+            <translation>เวลาที่ชาร์จจนเต็ม</translation>
+        </message>
+        <message>
+            <source>Time left</source>
+            <translation>เวลาที่เหลือ</translation>
+        </message>
+        <message>
+            <source>About %1</source>
+            <translation>ประมาณ %1</translation>
         </message>
     </context>
     <context>
@@ -240,6 +516,17 @@
         </message>
     </context>
     <context>
+        <name>CaptureItem</name>
+        <message>
+            <source>Capture</source>
+            <translation>จับภาพ</translation>
+        </message>
+        <message>
+            <source>Capture (Win+Shift+S)</source>
+            <translation>จับภาพ (Win+Shift+S)</translation>
+        </message>
+    </context>
+    <context>
         <name>Chip</name>
         <message>
             <source>Security: %1</source>
@@ -279,6 +566,21 @@
         </message>
     </context>
     <context>
+        <name>ClipboardItem</name>
+        <message>
+            <source>Clipboard history</source>
+            <translation>ประวัติคลิปบอร์ด</translation>
+        </message>
+        <message>
+            <source>Clipboard history (Win+V)</source>
+            <translation>ประวัติคลิปบอร์ด (Win+V)</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>คลิปบอร์ด</translation>
+        </message>
+    </context>
+    <context>
         <name>ClockButton</name>
         <message>
             <source>Date, time and notifications</source>
@@ -294,11 +596,158 @@
         </message>
     </context>
     <context>
-        <name>EncryptedChip</name>
+        <name>ClockItem</name>
         <message>
-            <source>Encrypted and locked</source>
-            <translation>เข้ารหัสและล็อกอยู่</translation>
+            <source>%1 time %2</source>
+            <translation>เวลา %1 %2</translation>
         </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>ClockSetup</name>
+        <message>
+            <source>Back</source>
+            <translation>ย้อนกลับ</translation>
+        </message>
+        <message>
+            <source>Another clock</source>
+            <translation>นาฬิกาอีกเรือน</translation>
+        </message>
+        <message>
+            <source>Find a city</source>
+            <translation>ค้นหาเมือง</translation>
+        </message>
+        <message>
+            <source>No city by that name. Try the country or a nearby city.</source>
+            <translation>ไม่พบเมืองชื่อนั้น ลองใช้ชื่อประเทศหรือเมืองใกล้เคียง</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerItem</name>
+        <message>
+            <source>Liquid %1 degrees</source>
+            <translation>ของเหลว %1 องศา</translation>
+        </message>
+        <message>
+            <source>Liquid %1 degrees, graphics %2 degrees</source>
+            <translation>ของเหลว %1 องศา กราฟิก %2 องศา</translation>
+        </message>
+        <message>
+            <source>Pump</source>
+            <translation>ปั๊ม</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Fans</source>
+            <translation>พัดลม</translation>
+        </message>
+        <message>
+            <source>Graphics</source>
+            <translation>กราฟิก</translation>
+        </message>
+        <message>
+            <source>Liquid</source>
+            <translation>ของเหลว</translation>
+        </message>
+        <message>
+            <source>Liquid temperature over the last minute</source>
+            <translation>อุณหภูมิของเหลวในช่วงนาทีที่ผ่านมา</translation>
+        </message>
+        <message>
+            <source>Open Cooler</source>
+            <translation>เปิด Cooler</translation>
+        </message>
+        <message>
+            <source>Graphics %1 degrees</source>
+            <translation>กราฟิก %1 องศา</translation>
+        </message>
+    </context>
+    <context>
+        <name>CpuItem</name>
+        <message>
+            <source>Processor</source>
+            <translation>โปรเซสเซอร์</translation>
+        </message>
+        <message>
+            <source>Processor use over the last minute</source>
+            <translation>การใช้งานโปรเซสเซอร์ในช่วงนาทีที่ผ่านมา</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>อุณหภูมิ</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>ไม่มีรายงาน</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>ใช้มากที่สุด</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>กำลังตรวจสอบ</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>ความเร็ว</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiskItem</name>
+        <message>
+            <source>Disk</source>
+            <translation>ดิสก์</translation>
+        </message>
+        <message>
+            <source>%1 free</source>
+            <translation>ว่าง %1</translation>
+        </message>
+        <message>
+            <source>Disk, %1 free, %2 activity</source>
+            <translation>ดิสก์ ว่าง %1 กิจกรรม %2</translation>
+        </message>
+        <message>
+            <source>Disk activity over the last minute</source>
+            <translation>กิจกรรมของดิสก์ในช่วงนาทีที่ผ่านมา</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation>อ่าน</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>เขียน</translation>
+        </message>
+        <message>
+            <source>Free space</source>
+            <translation>พื้นที่ว่าง</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 จาก %2</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>ใช้มากที่สุด</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>กำลังตรวจสอบ</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptedChip</name>
     </context>
     <context>
         <name>Flyout</name>
@@ -646,6 +1095,13 @@
         </message>
     </context>
     <context>
+        <name>FolderView</name>
+        <message>
+            <source>Folder name</source>
+            <translation>ชื่อโฟลเดอร์</translation>
+        </message>
+    </context>
+    <context>
         <name>Footer</name>
         <message>
             <source>Account options for %1</source>
@@ -662,6 +1118,136 @@
         <message>
             <source>Power options</source>
             <translation>ตัวเลือกพลังงาน</translation>
+        </message>
+    </context>
+    <context>
+        <name>Format</name>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>%1°</source>
+            <translation>%1°</translation>
+        </message>
+        <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
+            <source>%1 TB</source>
+            <translation>%1 TB</translation>
+        </message>
+        <message>
+            <source>%1 MB</source>
+            <translation>%1 MB</translation>
+        </message>
+        <message>
+            <source>%1 GHz</source>
+            <translation>%1 GHz</translation>
+        </message>
+        <message>
+            <source>%1 MHz</source>
+            <translation>%1 MHz</translation>
+        </message>
+        <message>
+            <source>%1 RPM</source>
+            <translation>%1 RPM</translation>
+        </message>
+        <message>
+            <source>GB/s</source>
+            <translation>GB/s</translation>
+        </message>
+        <message>
+            <source>MB/s</source>
+            <translation>MB/s</translation>
+        </message>
+        <message>
+            <source>KB/s</source>
+            <translation>KB/s</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>1 minute</source>
+            <translation>1 นาที</translation>
+        </message>
+        <message>
+            <source>%1 minutes</source>
+            <translation>%1 นาที</translation>
+        </message>
+        <message>
+            <source>1 hour</source>
+            <translation>1 ชั่วโมง</translation>
+        </message>
+        <message>
+            <source>%1 hours</source>
+            <translation>%1 ชั่วโมง</translation>
+        </message>
+        <message>
+            <source>%1 min</source>
+            <translation>%1 นาที</translation>
+        </message>
+        <message>
+            <source>%1 h</source>
+            <translation>%1 ชม.</translation>
+        </message>
+        <message>
+            <source>%1 h %2 min</source>
+            <translation>%1 ชม. %2 นาที</translation>
+        </message>
+    </context>
+    <context>
+        <name>GpuItem</name>
+        <message>
+            <source>Graphics</source>
+            <translation>กราฟิก</translation>
+        </message>
+        <message>
+            <source>Graphics, not reported on this PC</source>
+            <translation>กราฟิก ไม่มีรายงานบนพีซีเครื่องนี้</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>กำลังตรวจสอบ</translation>
+        </message>
+        <message>
+            <source>Not reported</source>
+            <translation>ไม่มีรายงาน</translation>
+        </message>
+        <message>
+            <source>Graphics use over the last minute</source>
+            <translation>การใช้งานกราฟิกในช่วงนาทีที่ผ่านมา</translation>
+        </message>
+        <message>
+            <source>Temperature</source>
+            <translation>อุณหภูมิ</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>ใช้มากที่สุด</translation>
+        </message>
+        <message>
+            <source>Speed</source>
+            <translation>ความเร็ว</translation>
+        </message>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>ไม่มีรายงานบนพีซีเครื่องนี้</translation>
+        </message>
+        <message>
+            <source>No app is using it</source>
+            <translation>ไม่มีแอปที่ใช้อยู่</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
         </message>
     </context>
     <context>
@@ -693,6 +1279,10 @@
         <message>
             <source>More</source>
             <translation>เพิ่มเติม</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>โฟลเดอร์</translation>
         </message>
     </context>
     <context>
@@ -1029,10 +1619,6 @@
             <translation>ชื่อผู้ใช้</translation>
         </message>
         <message>
-            <source>Password or PIN</source>
-            <translation>รหัสผ่านหรือ PIN</translation>
-        </message>
-        <message>
             <source>Password</source>
             <translation>รหัสผ่าน</translation>
         </message>
@@ -1104,13 +1690,17 @@
             <source>Power</source>
             <translation>พลังงาน</translation>
         </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>ลงชื่อเข้าใช้ด้วย</translation>
+        </message>
     </context>
     <context>
         <name>MainBlock</name>
-        <message>
-            <source>Password or PIN</source>
-            <translation>รหัสผ่านหรือ PIN</translation>
-        </message>
         <message>
             <source>Password</source>
             <translation>รหัสผ่าน</translation>
@@ -1146,6 +1736,14 @@
         <message>
             <source>Keyboard</source>
             <translation>คีย์บอร์ด</translation>
+        </message>
+        <message>
+            <source>PIN</source>
+            <translation>PIN</translation>
+        </message>
+        <message>
+            <source>Sign in with</source>
+            <translation>ลงชื่อเข้าใช้ด้วย</translation>
         </message>
     </context>
     <context>
@@ -1204,6 +1802,95 @@
         <message>
             <source>Next track</source>
             <translation>แทร็กถัดไป</translation>
+        </message>
+    </context>
+    <context>
+        <name>MediaItem</name>
+        <message>
+            <source>Untitled</source>
+            <translation>ไม่มีชื่อ</translation>
+        </message>
+        <message>
+            <source>Now playing</source>
+            <translation>กำลังเล่น</translation>
+        </message>
+        <message>
+            <source>Now playing: %1 by %2</source>
+            <translation>กำลังเล่น: %1 โดย %2</translation>
+        </message>
+        <message>
+            <source>Now playing: %1</source>
+            <translation>กำลังเล่น: %1</translation>
+        </message>
+        <message>
+            <source>Previous</source>
+            <translation>ก่อนหน้า</translation>
+        </message>
+        <message>
+            <source>Pause</source>
+            <translation>หยุดชั่วคราว</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>เล่น</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>ถัดไป</translation>
+        </message>
+    </context>
+    <context>
+        <name>MemoryItem</name>
+        <message>
+            <source>Memory</source>
+            <translation>หน่วยความจำ</translation>
+        </message>
+        <message>
+            <source>Memory in use over the last minute</source>
+            <translation>หน่วยความจำที่ใช้ในช่วงนาทีที่ผ่านมา</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>ใช้งานอยู่</translation>
+        </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>ว่างอยู่</translation>
+        </message>
+        <message>
+            <source>Using the most</source>
+            <translation>ใช้มากที่สุด</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>กำลังตรวจสอบ</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkItem</name>
+        <message>
+            <source>Network speed, download %1, upload %2</source>
+            <translation>ความเร็วเครือข่าย ดาวน์โหลด %1 อัปโหลด %2</translation>
+        </message>
+        <message>
+            <source>Network speed</source>
+            <translation>ความเร็วเครือข่าย</translation>
+        </message>
+        <message>
+            <source>Download speed over the last minute</source>
+            <translation>ความเร็วดาวน์โหลดในช่วงนาทีที่ผ่านมา</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>ดาวน์โหลด</translation>
+        </message>
+        <message>
+            <source>Upload</source>
+            <translation>อัปโหลด</translation>
         </message>
     </context>
     <context>
@@ -1490,6 +2177,17 @@
         </message>
     </context>
     <context>
+        <name>PathItem</name>
+        <message>
+            <source>%1 folder</source>
+            <translation>โฟลเดอร์ %1</translation>
+        </message>
+        <message>
+            <source>%1 is not there any more</source>
+            <translation>ไม่พบ %1 แล้ว</translation>
+        </message>
+    </context>
+    <context>
         <name>PickerScene</name>
         <message>
             <source>Use the arrow keys to pick a zone, then press Enter.</source>
@@ -1504,10 +2202,59 @@
         </message>
     </context>
     <context>
+        <name>ReadingItem</name>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>เปิดตัวจัดการงาน</translation>
+        </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>ลบออกจากแถบด้านบน</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>แก้ไขแถบด้านบน</translation>
+        </message>
+    </context>
+    <context>
+        <name>ReadingPanel</name>
+        <message>
+            <source>Open Task Manager</source>
+            <translation>เปิดตัวจัดการงาน</translation>
+        </message>
+        <message>
+            <source>Right-click for options</source>
+            <translation>คลิกขวาเพื่อดูตัวเลือก</translation>
+        </message>
+        <message>
+            <source>60 seconds ago</source>
+            <translation>60 วินาทีที่แล้ว</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>ตอนนี้</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchBox</name>
         <message>
             <source>Search apps, files and settings</source>
             <translation>ค้นหาแอป ไฟล์ และการตั้งค่า</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchItem</name>
+        <message>
+            <source>Search</source>
+            <translation>ค้นหา</translation>
+        </message>
+        <message>
+            <source>Search (Win+S)</source>
+            <translation>ค้นหา (Win+S)</translation>
         </message>
     </context>
     <context>
@@ -1587,6 +2334,14 @@
         <message>
             <source>Try All to search everything.</source>
             <translation>ลองเลือกทั้งหมดเพื่อค้นหาทุกอย่าง</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>ย้อนกลับ</translation>
+        </message>
+        <message>
+            <source>Back to Start</source>
+            <translation>กลับไปที่เริ่ม</translation>
         </message>
     </context>
     <context>
@@ -1771,10 +2526,6 @@
         <message>
             <source>Shut down</source>
             <translation>ปิดเครื่อง</translation>
-        </message>
-        <message>
-            <source>Search stays on this computer. Nothing you type is sent online.</source>
-            <translation>การค้นหาอยู่ในคอมพิวเตอร์เครื่องนี้ สิ่งที่คุณพิมพ์จะไม่ถูกส่งออนไลน์</translation>
         </message>
     </context>
     <context>
@@ -1975,6 +2726,25 @@
         </message>
     </context>
     <context>
+        <name>TopApp</name>
+        <message>
+            <source>Not reported on this PC</source>
+            <translation>ไม่มีรายงานบนพีซีเครื่องนี้</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>กำลังตรวจสอบ</translation>
+        </message>
+        <message>
+            <source>No apps open</source>
+            <translation>ไม่มีแอปที่เปิดอยู่</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
         <name>TrayButton</name>
         <message>
             <source>Network, volume and battery</source>
@@ -2166,6 +2936,88 @@
         <message>
             <source>VPN settings</source>
             <translation>การตั้งค่า VPN</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherItem</name>
+        <message>
+            <source>London</source>
+            <translation>ลอนดอน</translation>
+        </message>
+        <message>
+            <source>Partly cloudy</source>
+            <translation>มีเมฆบางส่วน</translation>
+        </message>
+        <message>
+            <source>Weather in %1</source>
+            <translation>สภาพอากาศใน%1</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2, %3</source>
+            <translation>สภาพอากาศใน%1 %2 %3</translation>
+        </message>
+        <message>
+            <source>Weather in %1, %2</source>
+            <translation>สภาพอากาศใน%1 %2</translation>
+        </message>
+        <message>
+            <source>Full forecast</source>
+            <translation>พยากรณ์อากาศแบบเต็ม</translation>
+        </message>
+        <message>
+            <source>Weather</source>
+            <translation>สภาพอากาศ</translation>
+        </message>
+        <message>
+            <source>Waiting for the forecast</source>
+            <translation>กำลังรอข้อมูลพยากรณ์</translation>
+        </message>
+        <message>
+            <source>Now</source>
+            <translation>ตอนนี้</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>วันนี้</translation>
+        </message>
+        <message>
+            <source>High %1, low %2</source>
+            <translation>สูงสุด %1 ต่ำสุด %2</translation>
+        </message>
+        <message>
+            <source>Humidity</source>
+            <translation>ความชื้น</translation>
+        </message>
+        <message>
+            <source>14°C</source>
+            <translation>14°C</translation>
+        </message>
+        <message>
+            <source>Show in °C</source>
+            <translation>แสดงเป็น °C</translation>
+        </message>
+        <message>
+            <source>Show in °F</source>
+            <translation>แสดงเป็น °F</translation>
+        </message>
+    </context>
+    <context>
+        <name>WeatherSetup</name>
+        <message>
+            <source>Weather for which place?</source>
+            <translation>ดูสภาพอากาศของที่ไหน</translation>
+        </message>
+        <message>
+            <source>Find a place</source>
+            <translation>ค้นหาสถานที่</translation>
+        </message>
+        <message>
+            <source>Searching</source>
+            <translation>กำลังค้นหา</translation>
+        </message>
+        <message>
+            <source>No places found. Check the spelling, or try a larger town nearby.</source>
+            <translation>ไม่พบสถานที่ ตรวจสอบการสะกด หรือลองใช้เมืองใหญ่ที่อยู่ใกล้เคียง</translation>
         </message>
     </context>
     <context>
@@ -3607,6 +4459,34 @@
             <source>Holding no memory</source>
             <translation>ไม่ได้ถือหน่วยความจำ</translation>
         </message>
+        <message>
+            <source>Remove from the top bar</source>
+            <translation>ลบออกจากแถบด้านบน</translation>
+        </message>
+        <message>
+            <source>Edit the top bar</source>
+            <translation>แก้ไขแถบด้านบน</translation>
+        </message>
+        <message>
+            <source>Top bar settings</source>
+            <translation>การตั้งค่าแถบด้านบน</translation>
+        </message>
+        <message>
+            <source>Drag to move things. Drag off the bar to remove.</source>
+            <translation>ลากเพื่อย้าย ลากออกนอกแถบเพื่อลบ</translation>
+        </message>
+        <message>
+            <source>Discard</source>
+            <translation>ละทิ้ง</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>บันทึก</translation>
+        </message>
+        <message>
+            <source>Open file location</source>
+            <translation>เปิดตำแหน่งไฟล์</translation>
+        </message>
     </context>
     <context>
         <name>messages</name>
@@ -3641,6 +4521,10 @@
         <message>
             <source>Touch the fingerprint reader</source>
             <translation>แตะเครื่องอ่านลายนิ้วมือ</translation>
+        </message>
+        <message>
+            <source>That PIN did not work</source>
+            <translation>PIN นั้นใช้ไม่ได้</translation>
         </message>
     </context>
 </TS>

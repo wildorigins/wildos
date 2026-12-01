@@ -1240,14 +1240,6 @@
             <source>Settings</source>
             <translation>Ρυθμίσεις</translation>
         </message>
-        <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Τίποτα δεν φεύγει από αυτόν τον υπολογιστή</translation>
-        </message>
-        <message>
-            <source>Backups go to your own drive</source>
-            <translation>Τα αντίγραφα ασφαλείας αποθηκεύονται στη δική σας μονάδα</translation>
-        </message>
     </context>
     <context>
         <name>StatusCard</name>
@@ -1375,12 +1367,12 @@
             <translation>Προετοιμασία</translation>
         </message>
         <message>
-            <source>Encrypted, on your own drive</source>
-            <translation>Κρυπτογραφημένα, στη δική σας μονάδα</translation>
+            <source>Backs up to your own drive</source>
+            <translation>Δημιουργεί αντίγραφα ασφαλείας στη δική σας μονάδα</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Τίποτα δεν φεύγει από αυτόν τον υπολογιστή</translation>
+            <source>Encrypted</source>
+            <translation>Κρυπτογραφημένα</translation>
         </message>
     </context>
 </TS>

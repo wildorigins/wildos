@@ -20,8 +20,8 @@
             <translation>Piilota luettelo</translation>
         </message>
         <message>
-            <source>Picks up where you left off, on this PC only</source>
-            <translation>Jatkuu siitä, mihin jäit, vain tässä tietokoneessa</translation>
+            <source>Picks up where you left off</source>
+            <translation>Jatkuu siitä, mihin jäit</translation>
         </message>
     </context>
     <context>
@@ -360,12 +360,12 @@
             <translation>Valmistellaan</translation>
         </message>
         <message>
-            <source>Your videos, on this PC</source>
-            <translation>Videosi tässä tietokoneessa</translation>
+            <source>Plays almost any video file</source>
+            <translation>Toistaa lähes minkä tahansa videotiedoston</translation>
         </message>
         <message>
-            <source>Nothing streamed</source>
-            <translation>Mitään ei suoratoistettu</translation>
+            <source>Picks up where you left off</source>
+            <translation>Jatkuu siitä, mihin jäit</translation>
         </message>
     </context>
 </TS>

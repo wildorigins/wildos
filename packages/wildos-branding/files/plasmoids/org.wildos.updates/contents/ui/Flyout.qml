@@ -92,36 +92,43 @@ FocusScope {
                     color: flyout.attention ? UI.Style.warning : UI.Style.accent
 
                     readonly property bool done: flyout.updates.phase === "current" && !flyout.updates.restartNeeded
+                    // The Orbit ring while checking, downloading and
+                    // installing, closing into a tick at the end; up to date,
+                    // the closed ring and tick, as on Settings > Updates.
+                    readonly property bool moving: flyout.updates.busy || flyout.updates.finishing
 
                     UI.Icon {
-                        visible: flyout.updates.failed || badge.done
+                        visible: !badge.moving && flyout.updates.failed
                         anchors.centerIn: parent
-                        name: flyout.updates.failed ? "warning" : "check"
+                        name: "warning"
                         size: 24
-                        strokeWidth: badge.done ? 2.6 : 2.2
+                        strokeWidth: 2.2
                         color: UI.Style.textOnAccent
                     }
 
-                    // The taskbar's two-arrow icon.
+                    // The taskbar's two-arrow icon, while updates wait.
                     UI.Glyph {
-                        id: badgeIcon
-                        visible: !flyout.updates.failed && !badge.done
+                        visible: !badge.moving && !flyout.updates.failed && !badge.done
                         anchors.centerIn: parent
                         width: 22
                         height: 22
                         path: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"
                         strokeWidth: 2.2
                         color: UI.Style.textOnAccent
+                    }
 
-                        RotationAnimator {
-                            target: badgeIcon
-                            running: flyout.updates.busy && (flyout.updates.phase !== "installing" || flyout.updates.working)
-                            from: 0
-                            to: 360
-                            duration: 1200
-                            loops: Animation.Infinite
-                            onRunningChanged: if (!running) badgeIcon.rotation = 0
-                        }
+                    UI.UpdateOrbit {
+                        visible: badge.moving || badge.done
+                        anchors.centerIn: parent
+                        width: 24
+                        height: 24
+                        color: UI.Style.textOnAccent
+                        stage: flyout.updates.installing ? flyout.updates.stage
+                            : flyout.updates.phase === "checking" ? "checking"
+                            : "done"
+                        stageProgress: flyout.updates.installing ? flyout.updates.stageProgress : -1
+                        running: flyout.updates.phase !== "installing" || flyout.updates.working
+                        settled: !flyout.updates.ranHere
                     }
                 }
 

@@ -1,0 +1,32 @@
+#!/bin/sh
+# Sleep that turns cold (Protect this PC): after the time set in Settings,
+# a sleeping PC wakes for a moment and goes back to sleep with the disk's
+# key wiped, so a PC left asleep doesn't stay warm for days.
+#
+# systemd-sleep runs this with $1 = pre or post and $2 = the sleep type.
+# wildos-cold's own sleep doesn't come through systemd-sleep, so it never
+# sets the alarm again.
+
+minutes=$(sed -n 's/^sleep_cold_minutes=//p' /etc/wildos/protect.conf 2>/dev/null | tail -n 1)
+[ -n "$minutes" ] && [ "$minutes" -gt 0 ] 2>/dev/null || exit 0
+[ "$2" = suspend ] || exit 0
+alarm=/sys/class/rtc/rtc0/wakealarm
+[ -w "$alarm" ] || exit 0
+at=/run/wildos-sleep-at
+
+case $1 in
+pre)
+    date +%s > "$at"
+    echo 0 > "$alarm"
+    echo "+$((minutes * 60))" > "$alarm" ;;
+post)
+    echo 0 > "$alarm"
+    started=$(cat "$at" 2>/dev/null || echo 0)
+    rm -f "$at"
+    # Woken by the alarm, or by someone after the time was up: either way
+    # it has been asleep long enough to go cold.
+    if [ $(( $(date +%s) - started )) -ge $((minutes * 60 - 30)) ]; then
+        systemctl start --no-block wildos-cold@sleep.service
+    fi ;;
+esac
+exit 0

@@ -14,6 +14,9 @@
 //   ToggleAllApps(int x, int y)        Start at All apps, or closes Start
 //   ToggleNotifications(int x, int y)  the clock's notifications card, or
 //                                      closes it
+//   TaskbarHidden(int x, int y, bool)  KWin's org.wildos.taskbarreveal: an
+//                                      auto-hiding taskbar slid out (true)
+//                                      or in (false)
 //
 // x and y are a point in global (logical) coordinates; only the taskbar on
 // the screen holding that point answers, so each screen's Start and clock do
@@ -30,4 +33,5 @@ public:
 Q_SIGNALS:
     void allAppsRequested(int x, int y);
     void notificationsRequested(int x, int y);
+    void taskbarHiddenChanged(int x, int y, bool hidden);
 };

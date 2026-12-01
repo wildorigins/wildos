@@ -253,12 +253,12 @@
             <translation>Captura</translation>
         </message>
         <message>
-            <source>Mark it up, then save or share</source>
-            <translation>Marca-ho i després desa-ho o comparteix-ho</translation>
+            <source>Screenshots and screen recordings</source>
+            <translation>Captures i enregistraments de pantalla</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Res no surt d'aquest PC</translation>
+            <source>Saves to Pictures</source>
+            <translation>Desa a Imatges</translation>
         </message>
     </context>
     <context>
@@ -470,10 +470,6 @@
         <message>
             <source>Cancel</source>
             <translation>Cancel·la</translation>
-        </message>
-        <message>
-            <source>Scans stay on this PC.</source>
-            <translation>Els escaneigs es queden en aquest PC.</translation>
         </message>
         <message>
             <source>Page %1 of %2</source>

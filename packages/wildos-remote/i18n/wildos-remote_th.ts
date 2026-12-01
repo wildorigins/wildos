@@ -911,8 +911,8 @@
             <translation>ล่าสุด</translation>
         </message>
         <message>
-            <source>Screens are from the end of your last session, kept on this PC only</source>
-            <translation>ภาพหน้าจอมาจากตอนท้ายเซสชันล่าสุดของคุณ และเก็บไว้ในพีซีเครื่องนี้เท่านั้น</translation>
+            <source>Screens are from the end of your last session</source>
+            <translation>ภาพหน้าจอมาจากตอนท้ายเซสชันล่าสุดของคุณ</translation>
         </message>
         <message>
             <source>1 host</source>
@@ -1642,8 +1642,8 @@
             <translation>เชื่อมต่อใหม่</translation>
         </message>
         <message>
-            <source>Tab to accept, keep typing to ignore. History stays on this PC</source>
-            <translation>กด Tab เพื่อยอมรับ พิมพ์ต่อเพื่อข้าม ประวัติจะอยู่ในพีซีเครื่องนี้</translation>
+            <source>Tab to accept, keep typing to ignore</source>
+            <translation>กด Tab เพื่อยอมรับ พิมพ์ต่อเพื่อข้าม</translation>
         </message>
         <message>
             <source> and %1 more</source>
@@ -1917,14 +1917,6 @@
             <translation>โฮสต์ที่รู้จัก</translation>
         </message>
         <message>
-            <source>No cloud sync</source>
-            <translation>ไม่มีการซิงค์บนคลาวด์</translation>
-        </message>
-        <message>
-            <source>Hosts and keys live on this PC only. Passwords go in your keyring, and only if you tick it.</source>
-            <translation>โฮสต์และคีย์อยู่ในพีซีเครื่องนี้เท่านั้น รหัสผ่านจะเก็บในพวงกุญแจของคุณ และเฉพาะเมื่อคุณเลือกไว้</translation>
-        </message>
-        <message>
             <source>Settings</source>
             <translation>การตั้งค่า</translation>
         </message>
@@ -2042,8 +2034,8 @@
             <translation>สนิปเพ็ตใหม่</translation>
         </message>
         <message>
-            <source>Commands you run often, ready in the terminal's side panel, and offered as you type. They stay on this PC.</source>
-            <translation>คำสั่งที่คุณใช้บ่อย พร้อมใช้ในแผงด้านข้างของเทอร์มินัล และแนะนำขณะที่คุณพิมพ์ จะอยู่ในพีซีเครื่องนี้</translation>
+            <source>Commands you run often, ready in the terminal's side panel, and offered as you type.</source>
+            <translation>คำสั่งที่คุณใช้บ่อย พร้อมใช้ในแผงด้านข้างของเทอร์มินัล และแนะนำขณะที่คุณพิมพ์</translation>
         </message>
         <message>
             <source>Edit</source>
@@ -2102,10 +2094,6 @@
         <message>
             <source>Terminal and remote desktop in one</source>
             <translation>เทอร์มินัลและเดสก์ท็อประยะไกลในที่เดียว</translation>
-        </message>
-        <message>
-            <source>No cloud sync</source>
-            <translation>ไม่มีการซิงค์บนคลาวด์</translation>
         </message>
     </context>
     <context>

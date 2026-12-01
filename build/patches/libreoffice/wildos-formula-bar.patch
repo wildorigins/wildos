@@ -9,21 +9,18 @@ Description: Wild OS formula bar
 Author: Wild OS Developers <dev@wildos.io>
 Forwarded: not-needed
 
---- a/sc/source/ui/inc/inputwin.hxx
-+++ b/sc/source/ui/inc/inputwin.hxx
-@@ -255,6 +255,8 @@
-     Point                   GetCursorScreenPixelPos(bool bBelowLine);
-     virtual void            Resize() override;
-     virtual void            DataChanged(const DataChangedEvent& rDCEvt) override;
-+    virtual void            Paint(vcl::RenderContext& rRenderContext, const tools::Rectangle& rRect) override;
-+    virtual bool            EventNotify(NotifyEvent& rNEvt) override;
-     virtual const OUString& GetTextString() const override;
-     virtual void            StopEditEngine(bool bAll) override;
-     virtual void            TextGrabFocus() override;
 --- a/sc/source/ui/app/inputwin.cxx
 +++ b/sc/source/ui/app/inputwin.cxx
-@@ -158,6 +158,20 @@
-     return VclPtr<ScInputBarGroup>::Create( pParent, pViewSh );
+@@ -77,6 +77,7 @@
+ #include <com/sun/star/frame/XLayoutManager.hpp>
+ #include <helpids.h>
+ #include <output.hxx>
++#include <vcl/rendercontext/AntialiasingFlags.hxx>
+ 
+ namespace com::sun::star::accessibility { class XAccessible; }
+ 
+@@ -162,6 +163,20 @@ static ScTabViewShell* lcl_chooseRuntimeImpl( const SfxBindings* pBind )
+     return pViewSh;
  }
  
 +// Wild OS: the formula bar is drawn on the window colour of the docking
@@ -43,7 +40,7 @@ Forwarded: not-needed
  ScInputWindow::ScInputWindow( vcl::Window* pParent, const SfxBindings* pBind ) :
          // With WB_CLIPCHILDREN otherwise we get flickering
          ToolBox         ( pParent, WinBits(WB_CLIPCHILDREN | WB_BORDER | WB_NOSHADOW) ),
-@@ -188,8 +202,7 @@
+@@ -192,19 +207,17 @@ ScInputWindow::ScInputWindow( vcl::Window* pParent, const SfxBindings* pBind ) :
      if (!comphelper::LibreOfficeKit::isActive())
      {
          InsertWindow    (ToolBoxItemId(1), aWndPos.get(), ToolBoxItemBits::NONE, 0);
@@ -52,10 +49,7 @@ Forwarded: not-needed
 +        InsertItem      (SID_INPUT_FUNCTION, Image(StockImage::Yes, RID_BMP_INPUT_FUNCTION), ToolBoxItemBits::NONE, 1);
      }
  
-     const bool bIsLOKMobilePhone = mpViewShell && mpViewShell->isLOKMobilePhone();
-@@ -197,13 +210,12 @@
      // sigma and equal buttons
-     if (!bIsLOKMobilePhone)
      {
 -        InsertItem      (SID_INPUT_SUM,      Image(StockImage::Yes, RID_BMP_INPUT_SUM), ToolBoxItemBits::DROPDOWN, 3);
 -        InsertItem      (SID_INPUT_EQUAL,    Image(StockImage::Yes, RID_BMP_INPUT_EQUAL), ToolBoxItemBits::NONE, 4);
@@ -71,22 +65,14 @@ Forwarded: not-needed
      SetDropdownClickHdl( LINK( this, ScInputWindow, DropdownClickHdl ));
  
      if (!comphelper::LibreOfficeKit::isActive())
-@@ -880,10 +892,33 @@
+@@ -873,7 +886,28 @@ ScInputBarGroup::ScInputBarGroup(vcl::Window* pParent, ScTabViewShell* pViewSh)
      mxButtonUp->set_size_request(-1, nHeight);
      mxButtonDown->set_size_request(-1, nHeight);
  
--    // disable the multiline toggle on the mobile phones
--    const SfxViewShell* pViewShell = SfxViewShell::Current();
--    if (!comphelper::LibreOfficeKit::isActive() || !(pViewShell && pViewShell->isLOKMobilePhone()))
--        mxButtonDown->show();
-+    // disable the multiline toggle on the mobile phones; Wild OS has none
-+    // either, as on its boards
+-    mxButtonDown->show();
++    // Wild OS has no multiline toggle, as on its boards
 +    if (comphelper::LibreOfficeKit::isActive())
-+    {
-+        const SfxViewShell* pViewShell = SfxViewShell::Current();
-+        if (!(pViewShell && pViewShell->isLOKMobilePhone()))
-+            mxButtonDown->show();
-+    }
++        mxButtonDown->show();
 +    else
 +    {
 +        mxBackground->set_margin_start(6);
@@ -109,7 +95,7 @@ Forwarded: not-needed
  
      // tdf#154042 Use an initial height of one row so the Toolbar positions
      // this in the same place regardless of how many rows it eventually shows
-@@ -894,10 +929,44 @@
+@@ -884,10 +918,44 @@ ScInputBarGroup::ScInputBarGroup(vcl::Window* pParent, ScTabViewShell* pViewSh)
  void ScInputBarGroup::SetBackgrounds()
  {
      const StyleSettings& rStyleSettings = Application::GetSettings().GetStyleSettings();
@@ -156,7 +142,7 @@ Forwarded: not-needed
  }
  
  void ScInputBarGroup::DataChanged(const DataChangedEvent& rDCEvt)
-@@ -1097,7 +1166,8 @@
+@@ -1087,7 +1155,8 @@ void ScInputBarGroup::NumLinesChanged()
      else
      {
          mxButtonUp->hide();
@@ -166,7 +152,7 @@ Forwarded: not-needed
      }
      TriggerToolboxLayout();
  
-@@ -1311,7 +1381,7 @@
+@@ -1301,7 +1370,7 @@ IMPL_LINK_NOARG(ScTextWndGroup, Impl_ScrollHdl, weld::ScrolledWindow&, void)
  void ScTextWnd::Paint( vcl::RenderContext& rRenderContext, const tools::Rectangle& rRect )
  {
      const StyleSettings& rStyleSettings = Application::GetSettings().GetStyleSettings();
@@ -175,7 +161,7 @@ Forwarded: not-needed
      rRenderContext.SetBackground(aBgColor);
  
      // tdf#137713 we rely on GetEditView creating it if it doesn't already exist so
-@@ -1590,7 +1660,7 @@
+@@ -1582,7 +1651,7 @@ void ScTextWnd::InitEditEngine()
      m_xEditView->SetInsertMode(bIsInsertMode);
  
      const StyleSettings& rStyleSettings = Application::GetSettings().GetStyleSettings();
@@ -184,7 +170,7 @@ Forwarded: not-needed
      m_xEditView->SetBackgroundColor(aBgColor);
  
      if (pAcc)
-@@ -2131,7 +2201,7 @@
+@@ -2133,7 +2202,7 @@ void ScTextWnd::MakeDialogEditView()
      m_xEditView->setEditViewCallbacks(this);
  
      const StyleSettings& rStyleSettings = Application::GetSettings().GetStyleSettings();
@@ -193,7 +179,7 @@ Forwarded: not-needed
      m_xEditView->SetBackgroundColor(aBgColor);
  
      if (pAcc)
-@@ -2160,7 +2230,7 @@
+@@ -2162,7 +2231,7 @@ void ScTextWnd::ImplInitSettings()
  
      const StyleSettings& rStyleSettings = Application::GetSettings().GetStyleSettings();
  
@@ -202,7 +188,7 @@ Forwarded: not-needed
      Color aTxtColor= rStyleSettings.GetWindowTextColor();
  
      aTextFont.SetFillColor   ( aBgColor );
-@@ -2200,7 +2270,7 @@
+@@ -2202,7 +2271,7 @@ void ScTextWnd::SetDrawingArea(weld::DrawingArea* pDrawingArea)
  
      const StyleSettings& rStyleSettings = Application::GetSettings().GetStyleSettings();
  
@@ -211,3 +197,14 @@ Forwarded: not-needed
      Color aTxtColor = rStyleSettings.GetWindowTextColor();
  
      aTextFont.SetTransparent(true);
+--- a/sc/source/ui/inc/inputwin.hxx
++++ b/sc/source/ui/inc/inputwin.hxx
+@@ -258,6 +258,8 @@ public:
+     Point                   GetCursorScreenPixelPos(bool bBelowLine);
+     virtual void            Resize() override;
+     virtual void            DataChanged(const DataChangedEvent& rDCEvt) override;
++    virtual void            Paint(vcl::RenderContext& rRenderContext, const tools::Rectangle& rRect) override;
++    virtual bool            EventNotify(NotifyEvent& rNEvt) override;
+     virtual const OUString& GetTextString() const override;
+     virtual void            StopEditEngine(bool bAll) override;
+     virtual void            TextGrabFocus() override;

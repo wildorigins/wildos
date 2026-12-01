@@ -5,9 +5,10 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(GNUInstallDirs)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Qml DBus)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Qml Quick DBus)
 find_package(KF6Config REQUIRED)
 find_package(KF6Screen REQUIRED)
+find_package(KF6WindowSystem REQUIRED)
 qt_standard_project_setup(REQUIRES 6.8)
 
 qt_add_qml_module(wildosshell
@@ -20,9 +21,14 @@ qt_add_qml_module(wildosshell
     SOURCES src/pillmask.cpp src/pillmask.h src/plugin.cpp src/launchwatcher.cpp src/launchwatcher.h src/taskbarstyle.cpp src/taskbarstyle.h
             src/underglow.cpp src/underglow.h src/underglowsettings.cpp src/underglowsettings.h
             src/session.cpp src/session.h src/shellrequests.cpp src/shellrequests.h src/keepawake.cpp src/keepawake.h
+            src/topbarsettings.cpp src/topbarsettings.h src/barshadow.cpp src/barshadow.h
+            src/nvidiagpu.cpp src/nvidiagpu.h
+            src/drmgpu.cpp src/drmgpu.h src/diskstats.cpp src/diskstats.h
+            src/linkedphone.cpp src/linkedphone.h
+            src/applauncher.cpp src/applauncher.h src/keyboardname.cpp src/keyboardname.h
 )
 target_include_directories(wildosshell PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(wildosshell PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::DBus KF6::ConfigCore KF6::ScreenDpms)
+target_link_libraries(wildosshell PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::DBus KF6::ConfigCore KF6::ScreenDpms KF6::WindowSystem)
 
 set(QML_DIR ${QT6_INSTALL_QML}/org/wildos/shell)
 install(TARGETS wildosshell LIBRARY DESTINATION ${QML_DIR})
@@ -34,7 +40,10 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org/wildos/shell/qmldir DESTINATION ${
 install(DIRECTORY kwin/org.wildos.underglow DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
 install(DIRECTORY kwin/org.wildos.appwindows DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
 install(DIRECTORY kwin/org.wildos.closewindow DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
+install(DIRECTORY kwin/org.wildos.taskbarreveal DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
 install(DIRECTORY kwin/org.wildos.peekfade DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)
+install(DIRECTORY kwin/org.wildos.flyoutslide DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)
+install(DIRECTORY kwin/org.wildos.snapglide DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)
 # Overclock's Warp wallpaper with its live W. It lives here rather than in
 # wildos-branding because it reads the underglow's clock and pauses from
 # org.wildos.shell.
@@ -52,6 +61,8 @@ add_subdirectory(effects/crossfade)
 add_subdirectory(effects/gestures)
 add_subdirectory(windowmenu)
 add_subdirectory(slowkeys)
+add_subdirectory(stickyshortcut)
+add_subdirectory(edgedoubleclick)
 add_subdirectory(hotcorners)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by

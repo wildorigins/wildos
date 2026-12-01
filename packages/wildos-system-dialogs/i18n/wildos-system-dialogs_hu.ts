@@ -329,6 +329,18 @@
             <source>%1 opens with %2 just as you left them.</source>
             <translation>A(z) %1 megnyílik %2, pontosan úgy, ahogy hagyta.</translation>
         </message>
+        <message>
+            <source>Accessibility</source>
+            <translation>Kisegítő lehetőségek</translation>
+        </message>
+        <message>
+            <source>Sticky keys are off</source>
+            <translation>A ragadós billentyűk ki vannak kapcsolva</translation>
+        </message>
+        <message>
+            <source>Press Shift five times to turn them on again.</source>
+            <translation>Az újbóli bekapcsoláshoz nyomja le ötször a Shift billentyűt.</translation>
+        </message>
     </context>
     <context>
         <name>RestartCard</name>
@@ -488,6 +500,29 @@
         <message>
             <source>Security options</source>
             <translation>Biztonsági beállítások</translation>
+        </message>
+    </context>
+    <context>
+        <name>StickyKeysCard</name>
+        <message>
+            <source>Turn on sticky keys?</source>
+            <translation>Bekapcsolja a ragadós billentyűket?</translation>
+        </message>
+        <message>
+            <source>Sticky keys let you press the keys of a shortcut, such as Shift, Ctrl, Alt and Super, one at a time. Pressing Shift five times turns them on or off.</source>
+            <translation>A ragadós billentyűkkel egy billentyűparancs billentyűit, például a Shift, Ctrl, Alt és Super billentyűt, egyenként nyomhatja le. A Shift ötszöri lenyomása be- vagy kikapcsolja őket.</translation>
+        </message>
+        <message>
+            <source>Keyboard accessibility settings</source>
+            <translation>A billentyűzet kisegítő lehetőségeinek beállításai</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Nem</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Bekapcsolás</translation>
         </message>
     </context>
     <context>

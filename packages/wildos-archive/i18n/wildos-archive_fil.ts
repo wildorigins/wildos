@@ -829,8 +829,8 @@
             <translation>Magbukas ng archive o gumawa ng bago</translation>
         </message>
         <message>
-            <source>ZIP, 7z, RAR, TAR and GZ archives open here. Nothing leaves this PC.</source>
-            <translation>Dito nabubuksan ang mga ZIP, 7z, RAR, TAR at GZ archive. Walang umaalis sa PC na ito.</translation>
+            <source>ZIP, 7z, RAR, TAR and GZ archives open here.</source>
+            <translation>Dito nabubuksan ang mga ZIP, 7z, RAR, TAR at GZ archive.</translation>
         </message>
         <message>
             <source>Open an archive</source>
@@ -879,8 +879,8 @@
             <translation>ZIP, 7z, RAR, TAR at GZ</translation>
         </message>
         <message>
-            <source>Nothing leaves this PC</source>
-            <translation>Walang umaalis sa PC na ito</translation>
+            <source>Read only until you extract</source>
+            <translation>Read only hanggang i-extract mo</translation>
         </message>
     </context>
 </TS>

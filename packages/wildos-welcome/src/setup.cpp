@@ -72,9 +72,11 @@ bool processRunning(const QString &name)
 // Finds the spacer that sits just before Start on the bar. The layout
 // script puts an expanding spacer either side of Start and the apps, which
 // is what centres them; making the left one collapse puts them on the left
-// like Windows 10.
+// like Windows 10. The bar is the panel with Start on it: the top bar is a
+// panel too, and can come first.
 const QString findSpacer = QStringLiteral(
-    "var bar = panels().length ? panels()[0] : null;"
+    "var bar = null;"
+    "panels().forEach(function (p) { if (!bar && p.widgets('org.wildos.start').length > 0) bar = p; });"
     "var spacer = null;"
     "var foundStart = false;"
     "if (bar) {"
