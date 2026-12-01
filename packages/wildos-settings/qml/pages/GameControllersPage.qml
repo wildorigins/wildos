@@ -14,8 +14,17 @@ PageScroll {
     Component.onCompleted: GameControllers.active = true
     Component.onDestruction: GameControllers.active = false
 
-    function batteryText(level) {
-        switch (level) {
+    function batteryText(pad) {
+        if (pad.percent >= 0) {
+            if (pad.full) {
+                return qsTr("Battery full, charging done");
+            }
+            if (pad.charging) {
+                return qsTr("Battery %1%, charging").arg(pad.percent);
+            }
+            return qsTr("Battery %1%").arg(pad.percent);
+        }
+        switch (pad.battery) {
         case "full": return qsTr("Battery full");
         case "medium": return qsTr("Battery half full");
         case "low": return qsTr("Battery low");
@@ -48,7 +57,10 @@ PageScroll {
         ColumnLayout {
             id: controller
             required property int index
-            readonly property var modelData: page.controllers[index] || ({ name: "", battery: "", buttons: [], axes: [] })
+            readonly property var modelData: page.controllers[index] || ({ name: "", battery: "", percent: -1, charging: false, full: false, buttons: [], axes: [] })
+            readonly property bool batteryLow: modelData.percent >= 0
+                ? modelData.percent <= 20 && !modelData.charging && !modelData.full
+                : modelData.battery === "low" || modelData.battery === "empty"
             Layout.fillWidth: true
             spacing: 10
 
@@ -61,8 +73,8 @@ PageScroll {
                     UI.SettingRow {
                         iconName: "games"
                         title: controller.modelData.name
-                        description: page.batteryText(controller.modelData.battery)
-                        descriptionColor: controller.modelData.battery === "low" || controller.modelData.battery === "empty" ? UI.Style.warning : UI.Style.inkMuted
+                        description: page.batteryText(controller.modelData)
+                        descriptionColor: controller.batteryLow ? UI.Style.warning : UI.Style.inkMuted
                     }
 
                     UI.SettingRow {

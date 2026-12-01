@@ -2,12 +2,17 @@
 
 #include <SDL2/SDL.h>
 
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+
 #include <algorithm>
 
 namespace
 {
 // Often enough that a tap of a button shows.
 const int pollInterval = 30;
+const int batteryInterval = 5000;
 
 struct Named {
     SDL_GameControllerButton button;
@@ -83,6 +88,41 @@ QString battery(SDL_Joystick *joystick)
     default:
         return {};
     }
+}
+
+// The kernel's battery for the HID device a controller node belongs to, as
+// hid-playstation, hid-nintendo, xpadneo and others give it: the folder
+// holding capacity and status, or empty. SDL reads a controller either
+// through its evdev node or, for PlayStation and Switch pads, through
+// hidraw; both lead back to the HID device.
+QString batteryFolder(const QString &node)
+{
+    const QString name = QFileInfo(node).fileName();
+    QString hid;
+    if (name.startsWith(QLatin1String("hidraw"))) {
+        hid = QStringLiteral("/sys/class/hidraw/%1/device").arg(name);
+    } else if (name.startsWith(QLatin1String("event")) || name.startsWith(QLatin1String("js"))) {
+        hid = QStringLiteral("/sys/class/input/%1/device/device").arg(name);
+    } else {
+        return {};
+    }
+    const QDir supplies(hid + QStringLiteral("/power_supply"));
+    for (const QString &entry : supplies.entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
+        const QString folder = supplies.filePath(entry);
+        if (QFile::exists(folder + QStringLiteral("/capacity"))) {
+            return folder;
+        }
+    }
+    return {};
+}
+
+QString readLine(const QString &path)
+{
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) {
+        return {};
+    }
+    return QString::fromLatin1(file.readLine()).trimmed();
 }
 }
 
@@ -173,6 +213,11 @@ void GameControllers::add(int index)
     if (SDL_IsGameController(index)) {
         device.gamepad = SDL_GameControllerOpen(index);
     }
+#if SDL_VERSION_ATLEAST(2, 24, 0)
+    if (const char *path = SDL_JoystickPathForIndex(index)) {
+        device.batteryFolder = batteryFolder(QString::fromUtf8(path));
+    }
+#endif
     m_devices.insert(id, device);
 }
 
@@ -209,7 +254,16 @@ void GameControllers::update()
 
     QVariantList controllers;
     for (const int id : std::as_const(ids)) {
-        const Device &device = m_devices[id];
+        Device &device = m_devices[id];
+        // The battery changes slowly; the files are read every few seconds,
+        // not on every 30 ms poll.
+        if (!device.batteryFolder.isEmpty() && (!device.batteryRead.isValid() || device.batteryRead.hasExpired(batteryInterval))) {
+            bool ok = false;
+            const int percent = readLine(device.batteryFolder + QStringLiteral("/capacity")).toInt(&ok);
+            device.percent = ok ? std::clamp(percent, 0, 100) : -1;
+            device.charge = readLine(device.batteryFolder + QStringLiteral("/status")).toLower();
+            device.batteryRead.start();
+        }
         QVariantList buttons;
         QVariantList axes;
         QString name;
@@ -243,6 +297,9 @@ void GameControllers::update()
             {QStringLiteral("id"), id},
             {QStringLiteral("name"), name},
             {QStringLiteral("battery"), battery(device.joystick)},
+            {QStringLiteral("percent"), device.percent},
+            {QStringLiteral("charging"), device.charge == QLatin1String("charging")},
+            {QStringLiteral("full"), device.charge == QLatin1String("full")},
             {QStringLiteral("buttons"), buttons},
             {QStringLiteral("axes"), axes},
         });

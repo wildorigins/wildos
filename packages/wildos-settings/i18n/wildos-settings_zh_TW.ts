@@ -1844,6 +1844,10 @@
             <source>Close</source>
             <translation>關閉</translation>
         </message>
+        <message>
+            <source>If you see %1 or %2, set it to %3 too. Wild OS needs it to start.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>AppAccess</name>
@@ -5723,6 +5727,18 @@
         <message>
             <source>Press a button and it lights up</source>
             <translation>按下按鈕，它就會亮起</translation>
+        </message>
+        <message>
+            <source>Battery full, charging done</source>
+            <translation>電池已充滿，充電完成</translation>
+        </message>
+        <message>
+            <source>Battery %1%, charging</source>
+            <translation>電池 %1%，正在充電</translation>
+        </message>
+        <message>
+            <source>Battery %1%</source>
+            <translation>電池 %1%</translation>
         </message>
     </context>
     <context>
@@ -11164,10 +11180,6 @@
             <translation type="unfinished" />
         </message>
         <message>
-            <source>Connected with a cable</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>Waiting for your phone</source>
             <translation type="unfinished" />
         </message>
@@ -11181,10 +11193,6 @@
         </message>
         <message>
             <source>Now choose Pair on your phone too</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Plug your phone into this computer with a cable, then on the phone open Settings &gt; Computer and choose Pair.</source>
             <translation type="unfinished" />
         </message>
         <message>
@@ -11205,6 +11213,14 @@
         </message>
         <message>
             <source>Codes match, pair</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation type="unfinished">已連線</translation>
+        </message>
+        <message>
+            <source>On your phone, open Settings &gt; Computer and choose Pair. Keep Bluetooth on and both on the same Wi-Fi, or connect them with a cable.</source>
             <translation type="unfinished" />
         </message>
     </context>
@@ -11615,6 +11631,10 @@
         <message>
             <source>Cancel</source>
             <translation type="unfinished">取消</translation>
+        </message>
+        <message>
+            <source>Phone link is experimental. For now it only works with phones running Wild OS Mobile.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -13259,7 +13279,7 @@
         </message>
         <message>
             <source>Check</source>
-            <translation type="unfinished" />
+            <translation type="unfinished">檢查</translation>
         </message>
         <message>
             <source>NVIDIA's own driver needs Wild OS's key in the firmware before Secure Boot goes on</source>
@@ -14039,7 +14059,7 @@
         </message>
         <message>
             <source>Turn on Secure Boot</source>
-            <translation type="unfinished" />
+            <translation type="unfinished">開啟安全開機</translation>
         </message>
         <message>
             <source>Open the disk with a YubiKey plus PIN</source>
@@ -14224,7 +14244,7 @@
         </message>
         <message>
             <source>Check</source>
-            <translation type="unfinished" />
+            <translation type="unfinished">檢查</translation>
         </message>
         <message>
             <source>That key opens the disk. Keep your copy where it is.</source>
@@ -14371,7 +14391,7 @@
         </message>
         <message>
             <source>Turn on Secure Boot</source>
-            <translation type="unfinished" />
+            <translation type="unfinished">開啟安全開機</translation>
         </message>
         <message>
             <source>Makes sure only Wild OS's own start-up files can run, so nobody can quietly swap them while you're away.</source>

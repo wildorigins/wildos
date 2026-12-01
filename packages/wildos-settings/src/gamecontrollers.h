@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QElapsedTimer>
 #include <QHash>
 #include <QObject>
 #include <QQmlEngine>
@@ -30,7 +31,9 @@ public:
     void setActive(bool active);
     // Each controller as { id, name, battery, buttons, axes }: battery is
     // "full", "medium", "low", "empty", "wired" or empty when the
-    // controller does not say; buttons are { name, pressed } and axes
+    // controller does not say; percent is the kernel's battery reading
+    // (-1 when there is none), with charging and full from its status;
+    // buttons are { name, pressed } and axes
     // { name, value, centred }, value from 0 to 1 and centred true for a
     // stick that rests in the middle.
     QVariantList controllers() const { return m_controllers; }
@@ -43,6 +46,10 @@ private:
     struct Device {
         _SDL_Joystick *joystick = nullptr;
         _SDL_GameController *gamepad = nullptr;
+        QString batteryFolder;
+        QElapsedTimer batteryRead;
+        int percent = -1;
+        QString charge;
     };
 
     void start();
