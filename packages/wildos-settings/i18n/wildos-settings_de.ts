@@ -9304,6 +9304,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Wischen Sie auf dem Touchpad für Aufgabenansicht, Desktop und andere Desktops</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Angedockte Fenster</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Fenster nebeneinander in Tab-Reihen und Gruppen</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11139,6 +11147,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Ob dieser PC Spiele mit Easy Anti-Cheat ausführen kann</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Fenster</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Angedockte Fenster nebeneinander, Tabs und Gruppen</translation>
         </message>
     </context>
     <context>
@@ -20169,6 +20185,45 @@
         <message>
             <source>Windows apps always get them</source>
             <translation>Windows-Apps erhalten sie immer</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Angedockte Fenster</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Fenster füllen nebeneinander den Bildschirm und lassen sich gruppieren. Bei Aus gibt es die gewohnten schwebenden Fenster.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Ein</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Aus</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Abstände zwischen Fenstern</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Zwischen angedockten Fenstern etwas vom Hintergrund sichtbar lassen.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>In eine Gruppe wechseln</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Gruppe verlassen</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Wenn aktiviert, halten Fenster außerdem an Ihren Widgets am Bildschirmrand an, statt sie zu verdecken.</translation>
         </message>
     </context>
     <context>

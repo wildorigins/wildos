@@ -9312,6 +9312,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Glisați pe touchpad pentru Vizualizare activități, desktop și alte desktopuri</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Ferestre andocate</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Ferestre alăturate în rânduri de file și grupuri</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11147,6 +11155,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Dacă acest computer poate rula jocuri cu Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Ferestre</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Ferestre andocate alăturate, file și grupuri</translation>
         </message>
     </context>
     <context>
@@ -20183,6 +20199,45 @@
         <message>
             <source>the space they use</source>
             <translation>spațiul pe care îl ocupă</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Ferestre andocate</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Ferestrele umplu ecranul una lângă alta și pot fi grupate. Dezactivat păstrează ferestrele flotante obișnuite.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Activat</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Dezactivat</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Spații între ferestre</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Lăsați să se vadă puțin din fundal între ferestrele andocate.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Intrare într-un grup</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Ieșire din grup</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Când este activat, ferestrele se opresc și la widgeturile de pe margini în loc să le acopere.</translation>
         </message>
     </context>
     <context>

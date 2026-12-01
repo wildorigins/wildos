@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ms">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Desktop</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Kumpulan %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>Kanan</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Keluar dari kumpulan</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Tutup</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Nyahkumpulkan</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Kumpulkan tetingkap ini</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>Masuk ke %1</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>Diminimumkan. Klik untuk menunjukkannya.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Belum ada apa-apa di sini. Buka apl daripada bar tugas, atau seret tetingkap ke sini.</translation>
         </message>
     </context>
     <context>

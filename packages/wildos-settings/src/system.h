@@ -100,6 +100,8 @@ class System : public QObject
     Q_PROPERTY(bool snapLayouts READ snapLayouts WRITE setSnapLayouts NOTIFY kwinChanged)
     Q_PROPERTY(bool snapAssist READ snapAssist WRITE setSnapAssist NOTIFY kwinChanged)
     Q_PROPERTY(bool altTabAllDesktops READ altTabAllDesktops WRITE setAltTabAllDesktops NOTIFY kwinChanged)
+    Q_PROPERTY(bool dockedWindows READ dockedWindows WRITE setDockedWindows NOTIFY kwinChanged)
+    Q_PROPERTY(bool dockedGaps READ dockedGaps WRITE setDockedGaps NOTIFY kwinChanged)
     // Hot corners, as wildosrc [HotCorners] holds them for KWin's
     // wildos_hotcorners plugin: TopLeft, TopRight, BottomLeft, BottomRight
     // (an action), the same with Key after them (a key to hold), Delay (ms)
@@ -182,6 +184,10 @@ public:
     void setSnapEdges(bool on);
     bool snapLayouts() const;
     void setSnapLayouts(bool on);
+    bool dockedWindows() const;
+    void setDockedWindows(bool on);
+    bool dockedGaps() const;
+    void setDockedGaps(bool on);
     bool snapAssist() const;
     void setSnapAssist(bool on);
     bool altTabAllDesktops() const;

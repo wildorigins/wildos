@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ta">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>டெஸ்க்டாப்</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>குழு %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>வலது</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>வெளியேறு</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>மூடு</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>குழுவைப் பிரி</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>இந்தச் சாளரங்களைக் குழுவாக்கு</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>%1 இல் நுழை</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>சிறிதாக்கப்பட்டது. காட்ட கிளிக் செய்யவும்.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>இங்கே இன்னும் எதுவும் இல்லை. பணிப்பட்டியிலிருந்து ஒரு பயன்பாட்டைத் திறக்கவும் அல்லது ஒரு சாளரத்தை இங்கே இழுக்கவும்.</translation>
         </message>
     </context>
     <context>

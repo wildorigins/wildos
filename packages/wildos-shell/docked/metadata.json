@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Category": "Window Management",
+        "Description": "Windows fill the screen side by side in tab rows, and any row can become a group you step into",
+        "EnabledByDefault": false,
+        "License": "GPL",
+        "Name": "Docked windows"
+    },
+    "X-KWin-Internal": true
+}

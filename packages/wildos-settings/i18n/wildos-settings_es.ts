@@ -9304,6 +9304,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Desliza en el panel táctil para ver la Vista de tareas, el escritorio y otros escritorios</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Ventanas acopladas</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Ventanas una al lado de otra en filas de pestañas y grupos</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11139,6 +11147,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Si este PC puede ejecutar juegos con Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Ventanas</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Ventanas acopladas una al lado de otra, pestañas y grupos</translation>
         </message>
     </context>
     <context>
@@ -20169,6 +20185,45 @@
         <message>
             <source>Windows apps always get them</source>
             <translation>Las aplicaciones de Windows siempre las reciben</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Ventanas acopladas</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Las ventanas llenan la pantalla una al lado de otra y se pueden agrupar. Desactivado deja las ventanas flotantes de siempre.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Activado</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Desactivado</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Espacios entre ventanas</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Deja ver un poco del fondo de pantalla entre las ventanas acopladas.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Entrar en un grupo</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Salir del grupo</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Al activarlo, las ventanas también se detienen en los widgets de los bordes en lugar de taparlos.</translation>
         </message>
     </context>
     <context>

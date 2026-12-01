@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="et">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Töölaud</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Rühm %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>Paremal</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Välju rühmast</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Sule</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Tühista rühmitamine</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Rühmita need aknad</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>Ava %1</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>Minimeeritud. Klõpsa kuvamiseks.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Siin pole veel midagi. Ava rakendus tegumiribalt või lohista siia aken.</translation>
         </message>
     </context>
     <context>

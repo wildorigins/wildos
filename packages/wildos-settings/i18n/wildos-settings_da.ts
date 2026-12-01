@@ -9304,6 +9304,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Stryg på touchpladen for Opgavevisning, skrivebordet og andre skriveborde</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Forankrede vinduer</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Vinduer side om side i fanerækker og grupper</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11139,6 +11147,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Om denne pc kan køre spil med Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Vinduer</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Forankrede vinduer side om side, faner og grupper</translation>
         </message>
     </context>
     <context>
@@ -20169,6 +20185,45 @@
         <message>
             <source>the space they use</source>
             <translation>den plads, de bruger</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Forankrede vinduer</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Vinduer fylder skærmen side om side og kan grupperes. Fra giver de sædvanlige flydende vinduer.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Til</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Fra</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Mellemrum mellem vinduer</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Lad lidt af tapetet ses mellem forankrede vinduer.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Gå ind i en gruppe</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Gå ud af gruppen</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Når det er slået til, stopper vinduer også ved dine widgets i skærmkanten i stedet for at dække dem.</translation>
         </message>
     </context>
     <context>

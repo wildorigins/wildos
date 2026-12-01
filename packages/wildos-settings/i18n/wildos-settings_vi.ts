@@ -9296,6 +9296,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Vuốt trên bàn di chuột để mở Chế độ xem tác vụ, màn hình nền và các màn hình nền khác</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Cửa sổ gắn cố định</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Cửa sổ cạnh nhau theo hàng tab và nhóm</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11131,6 +11139,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>PC này có chạy được trò chơi dùng Easy Anti-Cheat không</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Cửa sổ</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Cửa sổ gắn cố định cạnh nhau, tab và nhóm</translation>
         </message>
     </context>
     <context>
@@ -20155,6 +20171,45 @@
         <message>
             <source>the space they use</source>
             <translation>dung lượng chúng dùng</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Cửa sổ gắn cố định</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Cửa sổ lấp đầy màn hình cạnh nhau và có thể nhóm lại. Tắt sẽ dùng cửa sổ nổi như thường lệ.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Bật</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Tắt</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Khoảng cách giữa các cửa sổ</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Để lộ một chút hình nền giữa các cửa sổ gắn cố định.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Vào một nhóm</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Ra khỏi nhóm</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Khi bật, cửa sổ cũng dừng lại ở các tiện ích cạnh màn hình thay vì che chúng.</translation>
         </message>
     </context>
     <context>

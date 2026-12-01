@@ -1,3 +1,13 @@
+wildos-shell (0.1.56) trixie; urgency=medium
+
+  * Docked windows, off until turned on in Settings: windows fill the
+    screen side by side in tab rows, any row can become a group that sits
+    in the layout like one window, and a group can be stepped into. Inside
+    a group the way back out shows at the left of the taskbar. The layout
+    follows the room left by the taskbar and edge widgets as they change.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 14:15:35 +0000
+
 wildos-shell (0.1.55) trixie; urgency=medium
 
   * Animations use one ease out and settle on their target without

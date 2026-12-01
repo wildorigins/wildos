@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="el">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Επιφάνεια εργασίας</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Ομάδα %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>Δεξιά</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Έξοδος από την ομάδα</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Κλείσιμο</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Κατάργηση ομαδοποίησης</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Ομαδοποίηση αυτών των παραθύρων</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>Μετάβαση σε %1</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>Ελαχιστοποιημένο. Κάντε κλικ για εμφάνιση.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Δεν υπάρχει τίποτα εδώ ακόμα. Ανοίξτε μια εφαρμογή από τη γραμμή εργασιών ή σύρετε ένα παράθυρο εδώ.</translation>
         </message>
     </context>
     <context>

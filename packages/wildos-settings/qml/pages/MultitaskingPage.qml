@@ -42,6 +42,16 @@ PageScroll {
             }
 
             UI.SettingRow {
+                visible: Pages.exists("windows")
+                iconName: "split-right"
+                title: qsTr("Docked windows")
+                description: qsTr("Windows side by side in tab rows and groups")
+                status: System.dockedWindows ? qsTr("On") : qsTr("Off")
+                chevron: true
+                onClicked: Navigator.open("windows")
+            }
+
+            UI.SettingRow {
                 iconName: "multitasking"
                 title: qsTr("Snap windows")
                 description: qsTr("Drag a window to the side of the screen to fill half of it, or to the top to maximise it")

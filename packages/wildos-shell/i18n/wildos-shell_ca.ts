@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ca">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Escriptori</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Grup %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>Dreta</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Surt del grup</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Tanca</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Desagrupa</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Agrupa aquestes finestres</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>Entra a %1</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>Minimitzada. Fes clic per mostrar-la.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Encara no hi ha res. Obre una aplicació des de la barra de tasques o arrossega-hi una finestra.</translation>
         </message>
     </context>
     <context>

@@ -9304,6 +9304,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>टास्क व्यू, डेस्कटॉप और दूसरे डेस्कटॉप के लिए टचपैड पर स्वाइप करें</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>डॉक की गई विंडो</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>टैब पंक्तियों और समूहों में अगल-बगल विंडो</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11139,6 +11147,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>क्या यह PC Easy Anti-Cheat वाले गेम चला सकता है</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>विंडो</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>अगल-बगल डॉक की गई विंडो, टैब और समूह</translation>
         </message>
     </context>
     <context>
@@ -20169,6 +20185,45 @@
         <message>
             <source>the space they use</source>
             <translation>उनके द्वारा उपयोग की जाने वाली जगह</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>डॉक की गई विंडो</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>विंडो अगल-बगल स्क्रीन भरती हैं और इन्हें समूह में रखा जा सकता है। बंद करने पर सामान्य तैरती विंडो मिलती हैं।</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>चालू</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>बंद</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>विंडो के बीच खाली जगह</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>डॉक की गई विंडो के बीच वॉलपेपर का थोड़ा हिस्सा दिखने दें।</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>किसी समूह में जाएँ</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>बाहर निकलें</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>इसे चालू करने पर विंडो किनारे के विजेट को ढकने के बजाय उन पर रुक भी जाती हैं।</translation>
         </message>
     </context>
     <context>

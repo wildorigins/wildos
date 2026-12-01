@@ -9312,6 +9312,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Velciet skārienpaliktnī, lai atvērtu Uzdevumu skatu, darbvirsmu un citas darbvirsmas</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Piestiprināti logi</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Logi blakus cits citam ciļņu rindās un grupās</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11147,6 +11155,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Vai šis dators var palaist spēles ar Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Logi</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Piestiprināti logi blakus, cilnes un grupas</translation>
         </message>
     </context>
     <context>
@@ -20183,6 +20199,45 @@
         <message>
             <source>the space they use</source>
             <translation>to aizņemto vietu</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Piestiprināti logi</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Logi aizpilda ekrānu blakus cits citam, un tos var grupēt. Izslēgts nozīmē parastos peldošos logus.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Ieslēgts</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Izslēgts</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Atstarpes starp logiem</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Atstāt starp piestiprinātajiem logiem nedaudz redzamu darbvirsmas fonu.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Ieiet grupā</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Iziet</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Ieslēdzot logi arī apstājas pie malu logrīkiem, nevis tos aizsedz.</translation>
         </message>
     </context>
     <context>

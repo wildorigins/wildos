@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="pt">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Ambiente de trabalho</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Grupo %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>À direita</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Sair do grupo</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Fechar</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Desagrupar</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Agrupar estas janelas</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>Entrar em %1</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>Minimizada. Clique para a mostrar.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Ainda não há nada aqui. Abra uma aplicação a partir da barra de tarefas ou arraste uma janela para aqui.</translation>
         </message>
     </context>
     <context>

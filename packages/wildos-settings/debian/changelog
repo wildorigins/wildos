@@ -1,3 +1,12 @@
+wildos-settings (0.1.146) trixie; urgency=medium
+
+  * Settings > System > Multitasking > Windows turns docked windows on and
+    off, with or without gaps between them, and lists the keys for
+    stepping into and out of a group. Turning it on makes windows stop at
+    edge widgets rather than cover them; turning it off puts that back.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 14:15:35 +0000
+
 wildos-settings (0.1.145) trixie; urgency=medium
 
   * Animations use one ease out and settle on their target without

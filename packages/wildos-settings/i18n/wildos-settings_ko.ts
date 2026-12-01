@@ -9296,6 +9296,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>터치패드에서 쓸어 작업 보기, 바탕 화면, 다른 데스크톱으로 이동하세요</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>도킹된 창</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>탭 행과 그룹으로 창을 나란히 배치</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11131,6 +11139,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>이 PC에서 Easy Anti-Cheat 게임을 실행할 수 있는지 여부</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>창</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>도킹된 창 나란히 배치, 탭 및 그룹</translation>
         </message>
     </context>
     <context>
@@ -20155,6 +20171,45 @@
         <message>
             <source>the space they use</source>
             <translation>사용 중인 공간</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>도킹된 창</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>창이 화면을 나란히 채우며 그룹으로 묶을 수 있습니다. 꺼짐이면 일반적인 떠 있는 창을 사용합니다.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>켬</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>꺼짐</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>창 사이 간격</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>도킹된 창 사이로 배경 화면이 조금 보이게 합니다.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>그룹에 들어가기</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>그룹에서 나가기</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>켜면 창이 화면 가장자리 위젯을 가리지 않고 그 앞에서 멈춥니다.</translation>
         </message>
     </context>
     <context>

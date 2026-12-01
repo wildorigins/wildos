@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="th">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>เดสก์ท็อป</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>กลุ่ม %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>ขวา</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>ออกจากกลุ่ม</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>ปิด</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>เลิกจัดกลุ่ม</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>จัดกลุ่มหน้าต่างเหล่านี้</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>เข้าสู่ %1</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>ย่อเล็กสุดอยู่ คลิกเพื่อแสดง</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>ยังไม่มีอะไรที่นี่ เปิดแอปจากแถบงาน หรือลากหน้าต่างมาวาง</translation>
         </message>
     </context>
     <context>

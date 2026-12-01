@@ -1144,6 +1144,200 @@ Item {
         }
     }
 
+    // Docked windows' trail (Settings > System > Multitasking > Windows):
+    // inside a group, the way back out at the left of the bar, a step out
+    // button and then Desktop and each group's name. It is not there at the
+    // top level, so the bar looks as it always has until a group is used.
+    // Along the bottom it starts where the empty space before Start does;
+    // upright there is no room for names and the step out button sits in
+    // the space between the apps and the status icons.
+    readonly property var trailNames: WildOS.DockedTrail.trails[screenName] || []
+    readonly property bool trailShown: !topBar && kindKnown && trailNames.length > 1
+    property int trailHot: -1
+
+    function spacerItems(): var {
+        const layout = containment?.layoutManager?.layout;
+        if (!layout) {
+            return [];
+        }
+        return Array.from(layout.children).filter(c => c.applet?.plasmoid?.pluginName === "org.kde.plasma.panelspacer" && c.visible);
+    }
+
+    // Where the trail starts: the empty space before Start when the apps
+    // are centred, else the space after them.
+    function trailOrigin(): point {
+        const spacers = spacerItems();
+        if (verticalPanel) {
+            const s = spacers.length > 1 ? spacers[1] : spacers[0];
+            if (!s) {
+                return Qt.point(pillLeft, height / 2);
+            }
+            const p = s.mapToItem(root, 0, 0);
+            return Qt.point(pillLeft, p.y + s.height / 2);
+        }
+        let s = spacers[0];
+        if (s && s.width < 120 && spacers.length > 1) {
+            s = spacers[1];
+        }
+        const p = s ? s.mapToItem(root, 0, 0) : Qt.point(0, 0);
+        return Qt.point((s ? p.x : 0) + 12, pillTop + pillHeight / 2);
+    }
+
+    function publishTrail(): void {
+        if (!trailShown) {
+            WildOS.DockedTrail.setGeometry(screenName, width, height, []);
+            return;
+        }
+        const rects = [];
+        for (let i = 0; i < trailRow.children.length; i++) {
+            const c = trailRow.children[i];
+            if (c.level === undefined || !c.visible) {
+                continue;
+            }
+            const p = c.mapToItem(null, 0, 0);
+            rects.push({ x: p.x, y: p.y, width: c.width, height: c.height, level: c.level });
+        }
+        WildOS.DockedTrail.setGeometry(screenName, root.Window.width, root.Window.height, rects);
+    }
+
+    Timer {
+        id: trailPublish
+        interval: 50
+        onTriggered: root.publishTrail()
+    }
+    onTrailNamesChanged: trailPublish.restart()
+    // The bar already has its own size handlers.
+    Connections {
+        target: root
+        function onWidthChanged(): void {
+            trailPublish.restart();
+        }
+        function onHeightChanged(): void {
+            trailPublish.restart();
+        }
+    }
+
+    Connections {
+        target: WildOS.DockedTrail
+        function onHot(screen: string, index: int): void {
+            if (screen === root.screenName) {
+                root.trailHot = index;
+            }
+        }
+    }
+
+    Item {
+        id: trail
+        z: 9
+        visible: root.trailShown
+        readonly property point origin: root.trailShown ? root.trailOrigin() : Qt.point(0, 0)
+        x: root.verticalPanel ? origin.x + (root.pillHeight - width) / 2 : origin.x
+        y: Math.round(origin.y - height / 2)
+        width: trailRow.width + (root.docked ? 0 : 12)
+        height: 36
+        onXChanged: trailPublish.restart()
+        onYChanged: trailPublish.restart()
+
+        // Floating, the trail is a pill of its own like the others.
+        Rectangle {
+            anchors.fill: parent
+            visible: !root.docked
+            radius: height / 2
+            color: UI.Style.taskbarFloating
+            border.width: 1
+            border.color: UI.Style.borderGlass
+        }
+
+        Row {
+            id: trailRow
+            anchors.centerIn: parent
+            spacing: 2
+            onWidthChanged: trailPublish.restart()
+
+            TrailButton {
+                level: root.trailNames.length - 2
+                iconName: "step-out"
+                label: qsTr("Step out")
+            }
+            Repeater {
+                model: root.verticalPanel ? [] : root.trailNames
+                delegate: Row {
+                    id: crumb
+                    required property string modelData
+                    required property int index
+                    readonly property int level: index
+                    spacing: 2
+                    UI.Label {
+                        visible: crumb.index > 0
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "›"
+                        color: UI.Style.inkSubtle
+                        font.pixelSize: 13
+                    }
+                    TrailButton {
+                        level: crumb.index
+                        text: crumb.modelData
+                        current: crumb.index === root.trailNames.length - 1
+                    }
+                }
+            }
+        }
+    }
+
+    component TrailButton: Rectangle {
+        id: crumbButton
+
+        property int level: 0
+        property string text
+        property string iconName
+        property string label: text
+        property bool current: false
+        readonly property bool hot: buttonArea.containsMouse || root.trailHot === level && !iconName
+
+        width: content.width + 18
+        height: 30
+        radius: 7
+        color: hot && !current ? UI.Style.surfaceHover : "transparent"
+
+        Row {
+            id: content
+            anchors.centerIn: parent
+            spacing: 6
+            UI.Icon {
+                visible: crumbButton.iconName !== ""
+                anchors.verticalCenter: parent.verticalCenter
+                name: crumbButton.iconName
+                size: 14
+                strokeWidth: 2.4
+                color: crumbButton.hot ? UI.Style.ink : UI.Style.iconMuted
+            }
+            UI.Label {
+                visible: crumbButton.text !== ""
+                anchors.verticalCenter: parent.verticalCenter
+                text: crumbButton.text
+                font.pixelSize: 13
+                font.weight: crumbButton.current ? UI.Style.weightMedium : UI.Style.weightRegular
+                color: crumbButton.current || crumbButton.hot ? UI.Style.ink : UI.Style.inkMuted
+                width: Math.min(implicitWidth, 180)
+                elide: Text.ElideRight
+            }
+        }
+        MouseArea {
+            id: buttonArea
+            anchors.fill: parent
+            hoverEnabled: true
+            enabled: !crumbButton.current
+            onClicked: WildOS.DockedTrail.stepTo(root.screenName, crumbButton.level)
+        }
+        UI.Tooltip {
+            visible: buttonArea.containsMouse && crumbButton.iconName !== ""
+            text: crumbButton.label
+            ownWindow: true
+        }
+        Accessible.role: Accessible.Button
+        Accessible.name: label
+    }
+
     // The same as Win+D: runs the wildos_gestures KWin effect's
     // shortcut through the global shortcut service.
     function toggleDesktop(): var {

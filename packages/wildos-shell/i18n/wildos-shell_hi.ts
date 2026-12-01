@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hi">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>डेस्कटॉप</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>समूह %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>दाईं ओर</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>बाहर निकलें</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>बंद करें</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>समूह हटाएँ</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>इन विंडो को समूह में रखें</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>%1 में जाएँ</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>छोटा किया गया। दिखाने के लिए क्लिक करें।</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>यहाँ अभी कुछ नहीं है। टास्कबार से कोई ऐप खोलें, या कोई विंडो यहाँ खींचें।</translation>
         </message>
     </context>
     <context>

@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="vi">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Màn hình nền</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Nhóm %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>Phải</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Ra khỏi nhóm</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Đóng</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Bỏ nhóm</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Nhóm các cửa sổ này</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>Vào %1</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>Đã thu nhỏ. Bấm để hiện.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Chưa có gì ở đây. Mở một ứng dụng từ thanh tác vụ, hoặc kéo một cửa sổ vào.</translation>
         </message>
     </context>
     <context>

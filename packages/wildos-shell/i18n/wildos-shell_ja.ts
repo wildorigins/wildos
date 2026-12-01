@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ja">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>デスクトップ</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>グループ %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>右</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>グループから出る</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>閉じる</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>グループ解除</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>これらのウィンドウをグループ化</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>%1 に入る</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>最小化されています。クリックして表示します。</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>まだ何もありません。タスクバーからアプリを開くか、ウィンドウをここにドラッグしてください。</translation>
         </message>
     </context>
     <context>

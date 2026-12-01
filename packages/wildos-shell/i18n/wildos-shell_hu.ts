@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hu">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Asztal</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>%1. csoport</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>Jobbra</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Kilépés</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Bezárás</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Csoport bontása</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Ezen ablakok csoportosítása</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>Belépés: %1</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>Kis méretre állítva. Kattintson a megjelenítéshez.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Itt még nincs semmi. Nyisson meg egy alkalmazást a tálcáról, vagy húzzon ide egy ablakot.</translation>
         </message>
     </context>
     <context>

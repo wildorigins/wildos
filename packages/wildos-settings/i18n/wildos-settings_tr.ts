@@ -9296,6 +9296,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Görev görünümü, masaüstü ve diğer masaüstleri için dokunmatik yüzeyde kaydırın</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Sabit pencereler</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Sekme satırlarında ve gruplarda yan yana pencereler</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11131,6 +11139,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Bu bilgisayarın Easy Anti-Cheat kullanan oyunları çalıştırıp çalıştıramayacağı</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Pencereler</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Yan yana sabit pencereler, sekmeler ve gruplar</translation>
         </message>
     </context>
     <context>
@@ -20155,6 +20171,45 @@
         <message>
             <source>the space they use</source>
             <translation>kullandıkları alan</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Sabit pencereler</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Pencereler ekranı yan yana doldurur ve gruplanabilir. Kapalı olunca alışılmış serbest pencereler kullanılır.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Açık</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Kapalı</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Pencereler arasında boşluk</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Sabit pencerelerin arasında duvar kağıdı biraz görünsün.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Bir gruba gir</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Gruptan çık</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Bu açıkken pencereler kenardaki pencere öğelerini kapatmak yerine onlarda durur.</translation>
         </message>
     </context>
     <context>

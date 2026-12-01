@@ -9296,6 +9296,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Az érintőpadon végighúzva elérhető a Feladatnézet, az asztal és a többi asztal</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Rögzített ablakok</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Egymás melletti ablakok lapsorokban és csoportokban</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11131,6 +11139,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Tud-e ez a számítógép Easy Anti-Cheatet használó játékokat futtatni</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Ablakok</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Rögzített ablakok egymás mellett, lapok és csoportok</translation>
         </message>
     </context>
     <context>
@@ -20155,6 +20171,45 @@
         <message>
             <source>the space they use</source>
             <translation>az általuk használt hely</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Rögzített ablakok</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Az ablakok egymás mellett kitöltik a képernyőt, és csoportosíthatók. Ki állásban a megszokott lebegő ablakok maradnak.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Be</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Ki</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Hézag az ablakok között</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>A háttérkép egy kis része látszódjon a rögzített ablakok között.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Belépés egy csoportba</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Kilépés</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Bekapcsolva az ablakok a képernyőszéli widgeteknél is megállnak, ahelyett hogy eltakarnák őket.</translation>
         </message>
     </context>
     <context>

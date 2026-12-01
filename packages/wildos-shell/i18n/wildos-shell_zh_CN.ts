@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>桌面</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>组 %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>右侧</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>退出组</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>关闭</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>取消分组</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>将这些窗口分组</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>进入 %1</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>已最小化。单击以显示。</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>这里还没有内容。从任务栏打开应用，或将窗口拖到这里。</translation>
         </message>
     </context>
     <context>

@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="bn">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>ডেস্কটপ</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>গ্রুপ %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>ডানে</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>গ্রুপ থেকে বেরোন</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>বন্ধ করুন</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>গ্রুপ ভাঙুন</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>এই উইন্ডোগুলো গ্রুপ করুন</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>%1-এ ঢুকুন</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>ছোট করা আছে। দেখাতে ক্লিক করুন।</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>এখানে এখনও কিছু নেই। টাস্কবার থেকে একটি অ্যাপ খুলুন, বা একটি উইন্ডো টেনে আনুন।</translation>
         </message>
     </context>
     <context>

@@ -9304,6 +9304,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Плъзгайте по тъчпада за Изглед на задачите, работния плот и други работни плотове</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Закрепени прозорци</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Прозорци един до друг в редове с раздели и групи</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11139,6 +11147,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Дали този компютър може да пуска игри с Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Прозорци</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Закрепени прозорци един до друг, раздели и групи</translation>
         </message>
     </context>
     <context>
@@ -20169,6 +20185,45 @@
         <message>
             <source>the space they use</source>
             <translation>мястото, което заемат</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Закрепени прозорци</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Прозорците запълват екрана един до друг и могат да се групират. Когато е изключено, прозорците са обичайните плаващи.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Вкл.</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Изкл.</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Разстояние между прозорците</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Между закрепените прозорци остава да се вижда малко от тапета.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Влизане в група</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Излизане от групата</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Когато е включено, прозорците спират и до приспособленията по краищата на екрана, вместо да ги покриват.</translation>
         </message>
     </context>
     <context>

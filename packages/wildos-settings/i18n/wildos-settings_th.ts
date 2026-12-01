@@ -9296,6 +9296,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>ปัดบนทัชแพดเพื่อไปยังมุมมองงาน เดสก์ท็อป และเดสก์ท็อปอื่น</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>หน้าต่างแบบยึดติด</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>หน้าต่างเรียงข้างกันในแถวแท็บและกลุ่ม</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11131,6 +11139,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>พีซีเครื่องนี้เล่นเกมที่ใช้ Easy Anti-Cheat ได้หรือไม่</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>หน้าต่าง</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>หน้าต่างแบบยึดติดเรียงข้างกัน แท็บ และกลุ่ม</translation>
         </message>
     </context>
     <context>
@@ -20155,6 +20171,45 @@
         <message>
             <source>the space they use</source>
             <translation>พื้นที่ที่ใช้</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>หน้าต่างแบบยึดติด</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>หน้าต่างเต็มหน้าจอเรียงข้างกันและจัดกลุ่มได้ ปิดจะใช้หน้าต่างลอยแบบปกติ</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>เปิด</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>ปิด</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>ช่องว่างระหว่างหน้าต่าง</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>เว้นให้เห็นพื้นหลังเล็กน้อยระหว่างหน้าต่างแบบยึดติด</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>เข้าสู่กลุ่ม</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>ออกจากกลุ่ม</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>เมื่อเปิดใช้ หน้าต่างจะหยุดที่วิดเจ็ตขอบจอด้วย แทนที่จะบังวิดเจ็ตเหล่านั้น</translation>
         </message>
     </context>
     <context>

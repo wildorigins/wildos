@@ -9304,6 +9304,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Scorri sul touchpad per Visualizzazione attività, il desktop e gli altri desktop</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Finestre ancorate</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Finestre affiancate in file di schede e gruppi</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11139,6 +11147,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Se questo PC può eseguire i giochi con Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Finestre</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Finestre ancorate affiancate, schede e gruppi</translation>
         </message>
     </context>
     <context>
@@ -20169,6 +20185,45 @@
         <message>
             <source>Windows apps always get them</source>
             <translation>Le app di Windows le ricevono sempre</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Finestre ancorate</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Le finestre riempiono lo schermo affiancate e si possono raggruppare. Con Disattivato tornano le solite finestre mobili.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Attivato</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Disattivato</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Spazi tra le finestre</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Lascia visibile un po' di sfondo tra le finestre ancorate.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Entra in un gruppo</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Esci</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Se attivato, le finestre si fermano anche ai widget dei bordi invece di coprirli.</translation>
         </message>
     </context>
     <context>

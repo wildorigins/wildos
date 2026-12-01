@@ -9304,6 +9304,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Veeg op het touchpad voor Taakweergave, het bureaublad en andere bureaubladen</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Gedockte vensters</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Vensters naast elkaar in tabbladrijen en groepen</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11139,6 +11147,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Of deze pc games met Easy Anti-Cheat kan draaien</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Vensters</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Gedockte vensters naast elkaar, tabbladen en groepen</translation>
         </message>
     </context>
     <context>
@@ -20169,6 +20185,45 @@
         <message>
             <source>Windows apps always get them</source>
             <translation>Windows-apps krijgen ze altijd</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Gedockte vensters</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Vensters vullen naast elkaar het scherm en kunnen worden gegroepeerd. Uit geeft de gewone zwevende vensters.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Aan</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Uit</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Ruimte tussen vensters</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Laat tussen gedockte vensters een beetje van de bureaubladachtergrond zien.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Een groep openen</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Groep verlaten</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Als dit aan staat, stoppen vensters ook bij je widgets aan de schermrand in plaats van ze te bedekken.</translation>
         </message>
     </context>
     <context>

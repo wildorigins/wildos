@@ -9304,6 +9304,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Svep på pekplattan för Aktivitetsvy, skrivbordet och andra skrivbord</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Förankrade fönster</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Fönster sida vid sida i flikrader och grupper</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11139,6 +11147,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Om den här datorn kan köra spel med Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Fönster</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Förankrade fönster sida vid sida, flikar och grupper</translation>
         </message>
     </context>
     <context>
@@ -20169,6 +20185,45 @@
         <message>
             <source>the space they use</source>
             <translation>utrymmet de använder</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Förankrade fönster</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Fönstren fyller skärmen sida vid sida och kan grupperas. Av ger vanliga flytande fönster.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>På</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Av</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Mellanrum mellan fönster</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Låt lite av bakgrundsbilden synas mellan förankrade fönster.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Gå in i en grupp</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Gå ut</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>När det är på stannar fönster också vid dina widgets längs skärmkanten i stället för att täcka dem.</translation>
         </message>
     </context>
     <context>

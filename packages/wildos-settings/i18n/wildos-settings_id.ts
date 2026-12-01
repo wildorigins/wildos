@@ -9296,6 +9296,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Gesek pada touchpad untuk Tampilan tugas, desktop, dan desktop lain</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Jendela tertambat</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Jendela berdampingan dalam baris tab dan grup</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11131,6 +11139,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Apakah PC ini bisa menjalankan game dengan Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Jendela</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Jendela tertambat berdampingan, tab dan grup</translation>
         </message>
     </context>
     <context>
@@ -20155,6 +20171,45 @@
         <message>
             <source>the space they use</source>
             <translation>ruang yang mereka gunakan</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Jendela tertambat</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Jendela mengisi layar secara berdampingan dan bisa digrupkan. Nonaktif memberi jendela mengambang seperti biasa.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Aktif</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Nonaktif</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Jarak antarjendela</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Biarkan sedikit wallpaper terlihat di antara jendela yang tertambat.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Masuk ke grup</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Keluar</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Jika diaktifkan, jendela juga berhenti di widget tepi layar alih-alih menutupinya.</translation>
         </message>
     </context>
     <context>

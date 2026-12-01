@@ -9304,6 +9304,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Llisca al ratolí tàctil per veure la Vista de tasques, l'escriptori i altres escriptoris</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Finestres acoblades</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Finestres una al costat de l'altra en files de pestanyes i grups</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11139,6 +11147,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Si aquest PC pot executar jocs amb Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Finestres</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Finestres acoblades una al costat de l'altra, pestanyes i grups</translation>
         </message>
     </context>
     <context>
@@ -20169,6 +20185,45 @@
         <message>
             <source>the space they use</source>
             <translation>l'espai que utilitzen</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Finestres acoblades</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Les finestres omplen la pantalla una al costat de l'altra i es poden agrupar. Desactivat torna a les finestres flotants habituals.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Activat</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Desactivat</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Espais entre finestres</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Deixa veure una mica del fons de pantalla entre les finestres acoblades.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Entra a un grup</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Surt del grup</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Si ho activeu, les finestres també s'aturen als ginys de les vores en lloc de tapar-los.</translation>
         </message>
     </context>
     <context>

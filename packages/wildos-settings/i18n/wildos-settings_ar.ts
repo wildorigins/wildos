@@ -9336,6 +9336,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>مرّر على لوحة اللمس لعرض المهام وسطح المكتب وأسطح المكتب الأخرى</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>النوافذ المثبّتة</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>نوافذ جنبًا إلى جنب في صفوف تبويب ومجموعات</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11171,6 +11179,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>هل يمكن لهذا الكمبيوتر تشغيل الألعاب التي تستخدم Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>النوافذ</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>نوافذ مثبّتة جنبًا إلى جنب، وتبويبات ومجموعات</translation>
         </message>
     </context>
     <context>
@@ -20225,6 +20241,45 @@
         <message>
             <source>the space they use</source>
             <translation>المساحة التي تستخدمها</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>النوافذ المثبّتة</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>تملأ النوافذ الشاشة جنبًا إلى جنب ويمكن تجميعها. عند الإيقاف تعود النوافذ العائمة المعتادة.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>تشغيل</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>إيقاف</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>فراغات بين النوافذ</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>إظهار قليل من الخلفية بين النوافذ المثبّتة.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>الدخول إلى مجموعة</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>الخروج من المجموعة</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>عند تشغيل هذا الخيار، تتوقف النوافذ أيضًا عند الأدوات المصغرة على حواف الشاشة بدلًا من تغطيتها.</translation>
         </message>
     </context>
     <context>

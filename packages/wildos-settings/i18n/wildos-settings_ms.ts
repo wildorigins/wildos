@@ -9296,6 +9296,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Leret pada pad sentuh untuk Paparan tugas, desktop dan desktop lain</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Tetingkap berlabuh</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Tetingkap sebelah-menyebelah dalam baris tab dan kumpulan</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11131,6 +11139,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Sama ada PC ini boleh menjalankan permainan dengan Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Tetingkap</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Tetingkap berlabuh sebelah-menyebelah, tab dan kumpulan</translation>
         </message>
     </context>
     <context>
@@ -20155,6 +20171,45 @@
         <message>
             <source>the space they use</source>
             <translation>ruang yang digunakannya</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Tetingkap berlabuh</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Tetingkap memenuhi skrin sebelah-menyebelah dan boleh dikumpulkan. Mati memberikan tetingkap terapung biasa.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Hidup</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Mati</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Ruang antara tetingkap</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Biarkan sedikit kertas dinding kelihatan antara tetingkap berlabuh.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Masuk ke kumpulan</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Keluar dari kumpulan</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Apabila dihidupkan, tetingkap juga berhenti di widget tepi skrin dan tidak menutupnya.</translation>
         </message>
     </context>
     <context>

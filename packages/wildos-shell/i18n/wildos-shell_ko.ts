@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ko">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>바탕 화면</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>그룹 %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>오른쪽</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>그룹에서 나가기</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>닫기</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>그룹 해제</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>이 창들을 그룹으로 묶기</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>%1에 들어가기</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>최소화됨. 클릭하면 표시됩니다.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>아직 아무것도 없습니다. 작업 표시줄에서 앱을 열거나 창을 여기로 끌어 오세요.</translation>
         </message>
     </context>
     <context>

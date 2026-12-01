@@ -9304,6 +9304,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>টাস্ক ভিউ, ডেস্কটপ ও অন্য ডেস্কটপের জন্য টাচপ্যাডে সোয়াইপ করুন</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>আটকানো উইন্ডো</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>ট্যাবের সারি ও গ্রুপে পাশাপাশি উইন্ডো</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11139,6 +11147,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>এই পিসি Easy Anti-Cheat ব্যবহার করা গেম চালাতে পারে কি না</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>উইন্ডো</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>আটকানো উইন্ডো পাশাপাশি, ট্যাব ও গ্রুপ</translation>
         </message>
     </context>
     <context>
@@ -20169,6 +20185,45 @@
         <message>
             <source>the space they use</source>
             <translation>তারা যে জায়গা নেয়</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>আটকানো উইন্ডো</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>উইন্ডোগুলো পাশাপাশি পুরো স্ক্রিন জুড়ে থাকে এবং গ্রুপ করা যায়। বন্ধ থাকলে সাধারণ ভাসমান উইন্ডো থাকে।</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>চালু</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>বন্ধ</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>উইন্ডোর মাঝে ফাঁক</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>আটকানো উইন্ডোগুলোর মাঝে ওয়ালপেপারের একটু অংশ দেখা যাবে।</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>একটি গ্রুপে ঢুকুন</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>গ্রুপ থেকে বেরোন</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>এটি চালু করলে উইন্ডোগুলি স্ক্রিনের কিনারার উইজেটগুলি ঢেকে না দিয়ে সেখানে থেমে যাবে।</translation>
         </message>
     </context>
     <context>

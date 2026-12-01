@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lt">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Darbalaukis</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Grupė %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>Dešinėje</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Išeiti</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Uždaryti</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Išgrupuoti</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Grupuoti šiuos langus</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>Įeiti į %1</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>Sumažinta. Spustelėkite, kad parodytumėte.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Čia dar nieko nėra. Atidarykite programą iš užduočių juostos arba nuvilkite langą čia.</translation>
         </message>
     </context>
     <context>

@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lv">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Darbvirsma</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Grupa %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>Pa labi</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Iziet</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Aizvērt</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Atgrupēt</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Grupēt šos logus</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>Ieiet: %1</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>Minimizēts. Noklikšķiniet, lai parādītu.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Šeit vēl nekā nav. Atveriet lietotni no uzdevumjoslas vai ievelciet šeit logu.</translation>
         </message>
     </context>
     <context>

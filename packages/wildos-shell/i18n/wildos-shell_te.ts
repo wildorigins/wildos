@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="te">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>డెస్క్‌టాప్</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>సమూహం %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>కుడి</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>బయటకు వెళ్ళు</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>మూసివేయి</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>సమూహాన్ని విడదీయి</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>ఈ విండోలను సమూహం చేయి</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>%1లోకి వెళ్ళు</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>కుదించబడింది. చూపించడానికి క్లిక్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>ఇక్కడ ఇంకా ఏమీ లేదు. టాస్క్‌బార్ నుండి యాప్‌ను తెరవండి లేదా విండోను ఇక్కడికి లాగండి.</translation>
         </message>
     </context>
     <context>

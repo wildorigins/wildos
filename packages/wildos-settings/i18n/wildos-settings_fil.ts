@@ -9304,6 +9304,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Mag-swipe sa touchpad para sa Task view, sa desktop at sa ibang mga desktop</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Mga naka-dock na window</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Magkatabing mga window sa mga hanay ng tab at grupo</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11139,6 +11147,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Kung kaya ng PC na ito na magpatakbo ng mga larong may Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Mga window</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Magkatabing naka-dock na window, mga tab at grupo</translation>
         </message>
     </context>
     <context>
@@ -20169,6 +20185,45 @@
         <message>
             <source>the space they use</source>
             <translation>ang espasyong ginagamit ng mga ito</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Mga naka-dock na window</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Pinupuno ng mga window ang screen nang magkatabi at puwedeng igrupo. Kapag Naka-off, ang karaniwang lumulutang na mga window.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Naka-on</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Naka-off</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Puwang sa pagitan ng mga window</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Mag-iwan ng kaunting wallpaper na nakikita sa pagitan ng mga naka-dock na window.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Pumasok sa isang grupo</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Lumabas</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Kapag naka-on ito, hihinto rin ang mga window sa mga widget sa gilid sa halip na takpan ang mga ito.</translation>
         </message>
     </context>
     <context>

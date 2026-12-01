@@ -9312,6 +9312,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Przesuń palcami po touchpadzie, aby przejść do Widoku zadań, pulpitu i innych pulpitów</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Zadokowane okna</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Okna obok siebie w rzędach kart i grupach</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11147,6 +11155,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Czy ten komputer może uruchamiać gry z Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Okna</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Zadokowane okna obok siebie, karty i grupy</translation>
         </message>
     </context>
     <context>
@@ -20183,6 +20199,45 @@
         <message>
             <source>Windows apps always get them</source>
             <translation>Aplikacje systemu Windows zawsze je otrzymują</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Zadokowane okna</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Okna wypełniają ekran obok siebie i można je grupować. Wyłączone daje zwykłe pływające okna.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Włączone</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Wyłączone</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Odstępy między oknami</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Zostaw trochę widocznej tapety między zadokowanymi oknami.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Otwórz grupę</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Wyjdź z grupy</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Po włączeniu okna zatrzymują się też przy widżetach na krawędziach, zamiast je zasłaniać.</translation>
         </message>
     </context>
     <context>

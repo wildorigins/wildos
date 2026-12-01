@@ -9312,6 +9312,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Perbraukite jutikliniu kilimėliu, kad pamatytumėte Užduočių rodinį, darbalaukį ir kitus darbalaukius</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Pritvirtinti langai</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Langai greta vienas kito skirtukų eilėse ir grupėse</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11147,6 +11155,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Ar šis kompiuteris gali paleisti žaidimus su Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Langai</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Pritvirtinti langai greta, skirtukai ir grupės</translation>
         </message>
     </context>
     <context>
@@ -20183,6 +20199,45 @@
         <message>
             <source>the space they use</source>
             <translation>jų užimama vieta</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Pritvirtinti langai</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Langai užpildo ekraną greta vienas kito ir gali būti sugrupuoti. Išjungta grąžina įprastus plūduriuojančius langus.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Įjungta</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Išjungta</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Tarpai tarp langų</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Palikti šiek tiek matomo darbalaukio fono tarp pritvirtintų langų.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Įeiti į grupę</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Išeiti</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Įjungus langai taip pat sustoja ties kraštų valdikliais, užuot juos uždengę.</translation>
         </message>
     </context>
     <context>

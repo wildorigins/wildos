@@ -222,6 +222,12 @@ QtObject {
         "split-right": r(3, 4, 18, 16, 2) + "M12 4v16",
         "split-down": r(3, 4, 18, 16, 2) + "M3 12h18",
         "close-pane": r(3, 4, 18, 16, 2) + "M9.5 9.5l5 5M14.5 9.5l-5 5",
+        // Docked windows: a row's windows becoming one group, a group coming
+        // apart, the step back out of a group, and a group's own tab.
+        "group": r(3, 8, 13, 13, 3) + "M8 4h9a4 4 0 0 1 4 4v9",
+        "ungroup": r(3, 3, 8, 8, 2) + r(13, 13, 8, 8, 2) + "M15 5h4v4M9 19H5v-4",
+        "step-out": "M9 14L4 9l5-5M4 9h10a6 6 0 0 1 6 6v4",
+        "group-window": r(3, 3, 18, 18, 4) + r(8, 8, 8, 8, 2),
         "code": "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",
         "server": r(3, 4, 18, 7, 2) + r(3, 13, 18, 7, 2) + c(7, 7.5, 0.4) + c(7, 16.5, 0.4),
         "wand": "M15 4V2M15 10V8M12 6h-2M20 6h-2M17.5 3.5L19 2M5 21L17 9M14 6l4 4",

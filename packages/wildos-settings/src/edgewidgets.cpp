@@ -68,6 +68,15 @@ void EdgeWidgets::setEnabled(bool on)
     // Written before the service starts: its start condition reads it.
     write("Enabled", on);
     m_enabled = on;
+    // Docked windows fill the screen, so widgets that windows cover would
+    // stay under them; with docking on, windows stop at the widgets.
+    if (on && !m_reserve && KSharedConfig::openConfig(QStringLiteral("kwinrc"))->group(QStringLiteral("Plugins")).readEntry("wildos_dockedEnabled", false)) {
+        m_config->reparseConfiguration();
+        write("Reserve", true);
+        m_config->group(general).writeEntry("ReserveForDocked", true);
+        m_config->sync();
+        m_reserve = true;
+    }
     Q_EMIT changed();
     startService(on);
 }
@@ -89,6 +98,9 @@ void EdgeWidgets::setReserve(bool on)
         return;
     }
     write("Reserve", on);
+    // Chosen here, so turning docked windows off later leaves it alone.
+    m_config->group(general).deleteEntry("ReserveForDocked");
+    m_config->sync();
     m_reserve = on;
     Q_EMIT changed();
 }

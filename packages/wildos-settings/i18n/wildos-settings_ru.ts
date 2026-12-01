@@ -9312,6 +9312,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Проведите по сенсорной панели для представления задач, рабочего стола и других рабочих столов</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Закреплённые окна</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Окна рядом, в рядах вкладок и группах</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11147,6 +11155,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Может ли этот ПК запускать игры с Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Окна</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Закреплённые окна рядом, вкладки и группы</translation>
         </message>
     </context>
     <context>
@@ -20183,6 +20199,45 @@
         <message>
             <source>the space they use</source>
             <translation>занимаемое ими место</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Закреплённые окна</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Окна заполняют экран бок о бок и объединяются в группы. Если отключено, окна обычные, плавающие.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Вкл.</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Откл.</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Промежутки между окнами</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Оставлять немного обоев видимыми между закреплёнными окнами.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Открыть группу</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Выйти из группы</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Если включить, окна также будут останавливаться у мини-приложений по краям экрана, а не закрывать их.</translation>
         </message>
     </context>
     <context>

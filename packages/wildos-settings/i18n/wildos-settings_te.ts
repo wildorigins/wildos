@@ -9304,6 +9304,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>టాస్క్ వ్యూ, డెస్క్‌టాప్ మరియు ఇతర డెస్క్‌టాప్‌ల కోసం టచ్‌ప్యాడ్‌పై స్వైప్ చేయండి</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>డాక్ చేసిన విండోలు</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>ట్యాబ్ వరుసలు మరియు సమూహాలలో పక్కపక్కనే విండోలు</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11139,6 +11147,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>ఈ PC Easy Anti-Cheat ఉన్న గేమ్‌లను నడపగలదా</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>విండోలు</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>పక్కపక్కనే డాక్ చేసిన విండోలు, ట్యాబ్‌లు మరియు సమూహాలు</translation>
         </message>
     </context>
     <context>
@@ -20169,6 +20185,45 @@
         <message>
             <source>the space they use</source>
             <translation>అవి ఉపయోగించే స్థలం</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>డాక్ చేసిన విండోలు</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>విండోలు స్క్రీన్‌ను పక్కపక్కనే నింపుతాయి, వాటిని సమూహం చేయవచ్చు. ఆఫ్ చేస్తే సాధారణ తేలియాడే విండోలు వస్తాయి.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>ఆన్</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>ఆఫ్</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>విండోల మధ్య ఖాళీలు</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>డాక్ చేసిన విండోల మధ్య కొంచెం వాల్‌పేపర్ కనిపించేలా ఉంచు.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>సమూహంలోకి వెళ్ళు</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>బయటకు వెళ్ళు</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>దీన్ని ఆన్ చేస్తే, విండోలు అంచు విడ్జెట్‌లను కప్పకుండా వాటి వద్దే ఆగుతాయి.</translation>
         </message>
     </context>
     <context>

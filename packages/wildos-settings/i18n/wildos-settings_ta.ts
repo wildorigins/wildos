@@ -9304,6 +9304,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>பணிக் காட்சி, டெஸ்க்டாப் மற்றும் பிற டெஸ்க்டாப்புகளுக்கு டச்பேடில் ஸ்வைப் செய்யவும்</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>பொருத்தப்பட்ட சாளரங்கள்</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>தாவல் வரிசைகளிலும் குழுக்களிலும் பக்கவாட்டில் சாளரங்கள்</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11139,6 +11147,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>இந்தக் கணினியில் Easy Anti-Cheat கொண்ட கேம்களை இயக்க முடியுமா</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>சாளரங்கள்</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>பக்கவாட்டில் பொருத்தப்பட்ட சாளரங்கள், தாவல்கள் மற்றும் குழுக்கள்</translation>
         </message>
     </context>
     <context>
@@ -20169,6 +20185,45 @@
         <message>
             <source>the space they use</source>
             <translation>அவை பயன்படுத்தும் இடம்</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>பொருத்தப்பட்ட சாளரங்கள்</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>சாளரங்கள் திரையைப் பக்கவாட்டில் நிரப்பும், குழுவாக்கவும் முடியும். முடக்கத்தில் இருந்தால் வழக்கமான மிதக்கும் சாளரங்கள்.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>இயக்கத்தில்</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>முடக்கத்தில்</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>சாளரங்களுக்கு இடையே இடைவெளி</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>பொருத்தப்பட்ட சாளரங்களுக்கு இடையே வால்பேப்பர் சிறிது தெரியட்டும்.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>ஒரு குழுவில் நுழை</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>வெளியேறு</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>இதை இயக்கினால், சாளரங்கள் ஓர விட்ஜெட்களை மறைக்காமல் அவற்றின் அருகில் நின்றுவிடும்.</translation>
         </message>
     </context>
     <context>

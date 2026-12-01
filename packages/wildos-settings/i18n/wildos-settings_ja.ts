@@ -9296,6 +9296,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>タッチパッドでスワイプすると、タスク ビュー、デスクトップ、他のデスクトップに切り替えられます</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>ドッキング ウィンドウ</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>タブの列とグループでウィンドウを並べて表示</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11131,6 +11139,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>この PC で Easy Anti-Cheat を使うゲームを実行できるかどうか</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>ウィンドウ</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>ドッキング ウィンドウの並列表示、タブ、グループ</translation>
         </message>
     </context>
     <context>
@@ -20155,6 +20171,45 @@
         <message>
             <source>the space they use</source>
             <translation>使用している容量</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>ドッキング ウィンドウ</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>ウィンドウが画面いっぱいに並び、グループ化できます。オフにすると通常のフローティング ウィンドウになります。</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>オン</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>オフ</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>ウィンドウ間のすき間</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>ドッキング ウィンドウの間に壁紙を少し見せます。</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>グループに入る</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>グループから出る</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>オンにすると、ウィンドウは画面端のウィジェットを覆わずに、その手前で止まるようにもなります。</translation>
         </message>
     </context>
     <context>

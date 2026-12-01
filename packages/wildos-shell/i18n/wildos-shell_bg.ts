@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="bg">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Работен плот</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Група %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>Вдясно</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Излизане от групата</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Затваряне</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Разгрупиране</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Групиране на тези прозорци</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>Влизане в %1</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>Минимизиран. Щракнете, за да го покажете.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Тук още няма нищо. Отворете приложение от лентата на задачите или плъзнете прозорец тук.</translation>
         </message>
     </context>
     <context>

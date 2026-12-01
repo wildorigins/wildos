@@ -9312,6 +9312,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Přejetím po touchpadu přejdete na Zobrazení úloh, plochu a další plochy</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Ukotvená okna</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Okna vedle sebe v řadách karet a skupinách</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11147,6 +11155,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Zda tento počítač zvládne hry s Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Okna</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Ukotvená okna vedle sebe, karty a skupiny</translation>
         </message>
     </context>
     <context>
@@ -20183,6 +20199,45 @@
         <message>
             <source>the space they use</source>
             <translation>místo, které zabírají</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Ukotvená okna</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Okna vyplní obrazovku vedle sebe a dají se seskupit. Vypnuto ponechá obvyklá plovoucí okna.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Zapnuto</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Vypnuto</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Mezery mezi okny</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Mezi ukotvenými okny nechat prosvítat trochu tapety.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Vstoupit do skupiny</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Opustit skupinu</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Po zapnutí se okna také zastaví u widgetů na okrajích obrazovky, místo aby je zakryla.</translation>
         </message>
     </context>
     <context>

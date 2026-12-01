@@ -9304,6 +9304,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Libista puuteplaadil Tegumivaate, töölaua ja teiste töölaudade jaoks</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Dokitud aknad</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Aknad kõrvuti vahekaardiridades ja rühmades</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11139,6 +11147,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Kas selles arvutis saab mängida Easy Anti-Cheatiga mänge</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Aknad</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Dokitud aknad kõrvuti, vahekaardid ja rühmad</translation>
         </message>
     </context>
     <context>
@@ -20169,6 +20185,45 @@
         <message>
             <source>the space they use</source>
             <translation>nende kasutatav ruum</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Dokitud aknad</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Aknad täidavad ekraani kõrvuti ja neid saab rühmitada. Väljas jätab tavalised hõljuvad aknad.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Sees</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Väljas</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Vahed akende vahel</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Jäta dokitud akende vahele veidi taustapilti näha.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Sisene rühma</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Välju rühmast</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Sisselülitamisel peatuvad aknad ka servavidinate juures, selle asemel et neid katta.</translation>
         </message>
     </context>
     <context>

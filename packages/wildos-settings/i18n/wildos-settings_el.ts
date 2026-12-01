@@ -9304,6 +9304,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Σύρετε στην επιφάνεια αφής για την Προβολή εργασιών, την επιφάνεια εργασίας και άλλες επιφάνειες εργασίας</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Προσαρτημένα παράθυρα</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Παράθυρα δίπλα δίπλα σε σειρές καρτελών και ομάδες</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11139,6 +11147,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Αν αυτός ο υπολογιστής μπορεί να τρέξει παιχνίδια με Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Παράθυρα</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Προσαρτημένα παράθυρα δίπλα δίπλα, καρτέλες και ομάδες</translation>
         </message>
     </context>
     <context>
@@ -20169,6 +20185,45 @@
         <message>
             <source>the space they use</source>
             <translation>τον χώρο που χρησιμοποιούν</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Προσαρτημένα παράθυρα</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Τα παράθυρα γεμίζουν την οθόνη δίπλα δίπλα και ομαδοποιούνται. Με το Ανενεργό έχετε τα συνηθισμένα πλωτά παράθυρα.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Ενεργό</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Ανενεργό</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Κενά ανάμεσα στα παράθυρα</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Λίγη ταπετσαρία φαίνεται ανάμεσα στα προσαρτημένα παράθυρα.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Μετάβαση σε ομάδα</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Έξοδος από την ομάδα</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Με την ενεργοποίηση, τα παράθυρα σταματούν επίσης στα γραφικά στοιχεία των άκρων αντί να τα καλύπτουν.</translation>
         </message>
     </context>
     <context>

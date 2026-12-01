@@ -9304,6 +9304,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Pyyhkäise kosketuslevyllä Tehtävänäkymään, työpöydälle ja muille työpöydille</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Telakoidut ikkunat</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Ikkunat vierekkäin välilehtiriveissä ja ryhmissä</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11139,6 +11147,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Voiko tällä tietokoneella pelata Easy Anti-Cheatia käyttäviä pelejä</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Ikkunat</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Telakoidut ikkunat vierekkäin, välilehdet ja ryhmät</translation>
         </message>
     </context>
     <context>
@@ -20169,6 +20185,45 @@
         <message>
             <source>the space they use</source>
             <translation>niiden käyttämän tilan</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Telakoidut ikkunat</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Ikkunat täyttävät näytön vierekkäin, ja niitä voi ryhmitellä. Ei käytössä antaa tavalliset kelluvat ikkunat.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Käytössä</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Ei käytössä</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Raot ikkunoiden välissä</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Jätä telakoitujen ikkunoiden väliin näkyviin hieman taustakuvaa.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Siirry ryhmään</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Poistu ryhmästä</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Kun tämä on käytössä, ikkunat pysähtyvät myös reunojen pienoisohjelmiin eivätkä peitä niitä.</translation>
         </message>
     </context>
     <context>

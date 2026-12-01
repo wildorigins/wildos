@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="cs">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Plocha</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Skupina %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>Vpravo</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Opustit skupinu</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Zavřít</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Zrušit seskupení</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Seskupit tato okna</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>Otevřít %1</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>Minimalizováno. Kliknutím zobrazíte.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Zatím tu nic není. Otevřete aplikaci z hlavního panelu nebo sem přetáhněte okno.</translation>
         </message>
     </context>
     <context>

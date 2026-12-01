@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="uk">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Робочий стіл</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Група %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>Праворуч</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Вийти з групи</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Закрити</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Розгрупувати</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Згрупувати ці вікна</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>Увійти в %1</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>Згорнуто. Натисніть, щоб показати.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Тут поки нічого немає. Відкрийте програму з панелі завдань або перетягніть сюди вікно.</translation>
         </message>
     </context>
     <context>

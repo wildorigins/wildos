@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="nl">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Bureaublad</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Groep %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>Rechts</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Groep verlaten</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Sluiten</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Groep opheffen</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Deze vensters groeperen</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>%1 openen</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>Geminimaliseerd. Klik om het te tonen.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Nog niets hier. Open een app via de taakbalk of sleep een venster hierheen.</translation>
         </message>
     </context>
     <context>

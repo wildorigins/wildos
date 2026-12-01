@@ -9320,6 +9320,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Podrsajte po sledilni ploščici za Pogled opravil, namizje in druga namizja</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Zasidrana okna</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Okna drugo ob drugem v vrsticah zavihkov in skupinah</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11155,6 +11163,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Ali ta računalnik lahko poganja igre z Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Okna</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Zasidrana okna drugo ob drugem, zavihki in skupine</translation>
         </message>
     </context>
     <context>
@@ -20197,6 +20213,45 @@
         <message>
             <source>the space they use</source>
             <translation>prostor, ki ga zavzemajo</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Zasidrana okna</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Okna zapolnijo zaslon drugo ob drugem in jih lahko združite. Če je izklopljeno, so okna običajna, plavajoča.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Vklopljeno</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Izklopljeno</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Razmik med okni</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Med zasidranimi okni naj bo viden del ozadja.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Odpri skupino</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Izstopi iz skupine</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Ko je vklopljeno, se okna ustavijo tudi ob pripomočkih na robovih, namesto da bi jih prekrila.</translation>
         </message>
     </context>
     <context>

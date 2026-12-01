@@ -1071,6 +1071,70 @@ void System::applySnapEffect(bool layouts, bool assist)
     reconfigureKWin();
 }
 
+// Docked windows are wildos-shell's wildos_docked KWin effect: loading it
+// docks the windows that are open, unloading it puts them back where they
+// were. The Plugins key is what KWin reads at the next sign-in.
+bool System::dockedWindows() const
+{
+    return KSharedConfig::openConfig(QStringLiteral("kwinrc"))->group(QStringLiteral("Plugins")).readEntry("wildos_dockedEnabled", false);
+}
+
+// Edge widgets that windows cover would sit under docked windows for good,
+// as docked windows fill the screen. Turning docking on makes windows stop
+// at them (Personalisation > Widgets), and turning it off puts that back
+// only if docking was what changed it and nobody changed it since.
+static void fitEdgeWidgetsToDocking(bool docked)
+{
+    KSharedConfigPtr edge = KSharedConfig::openConfig(QStringLiteral("wildosedgewidgetsrc"), KConfig::SimpleConfig);
+    edge->reparseConfiguration();
+    KConfigGroup general = edge->group(QStringLiteral("General"));
+    if (docked) {
+        if (general.readEntry("Enabled", false) && !general.readEntry("Reserve", false)) {
+            general.writeEntry("Reserve", true, KConfig::Notify);
+            general.writeEntry("ReserveForDocked", true);
+        }
+    } else if (general.readEntry("ReserveForDocked", false)) {
+        if (general.readEntry("Reserve", false)) {
+            general.writeEntry("Reserve", false, KConfig::Notify);
+        }
+        general.deleteEntry("ReserveForDocked");
+    }
+    edge->sync();
+}
+
+void System::setDockedWindows(bool on)
+{
+    if (on == dockedWindows()) {
+        return;
+    }
+    fitEdgeWidgetsToDocking(on);
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kwinrc"));
+    config->group(QStringLiteral("Plugins")).writeEntry("wildos_dockedEnabled", on, KConfig::Notify);
+    config->sync();
+    auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/Effects"), QStringLiteral("org.kde.kwin.Effects"),
+                                                  on ? QStringLiteral("loadEffect") : QStringLiteral("unloadEffect"));
+    message << QStringLiteral("wildos_docked");
+    QDBusConnection::sessionBus().asyncCall(message);
+    Q_EMIT kwinChanged();
+}
+
+bool System::dockedGaps() const
+{
+    return KSharedConfig::openConfig(QStringLiteral("kwinrc"))->group(QStringLiteral("Effect-wildos_docked")).readEntry("Gaps", true);
+}
+
+void System::setDockedGaps(bool on)
+{
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kwinrc"));
+    config->group(QStringLiteral("Effect-wildos_docked")).writeEntry("Gaps", on, KConfig::Notify);
+    config->sync();
+    auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/Effects"), QStringLiteral("org.kde.kwin.Effects"),
+                                                  QStringLiteral("reconfigureEffect"));
+    message << QStringLiteral("wildos_docked");
+    QDBusConnection::sessionBus().asyncCall(message);
+    Q_EMIT kwinChanged();
+}
+
 bool System::altTabAllDesktops() const
 {
     return KSharedConfig::openConfig(QStringLiteral("kwinrc"))->group(QStringLiteral("TabBox")).readEntry("DesktopMode", 1) == 0;

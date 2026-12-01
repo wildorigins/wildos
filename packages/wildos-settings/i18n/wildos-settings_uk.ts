@@ -9312,6 +9312,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Проводьте по сенсорній панелі, щоб перейти до подання завдань, робочого стола й інших робочих столів</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Закріплені вікна</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Вікна поруч у рядах вкладок і групах</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11147,6 +11155,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Чи може цей ПК запускати ігри з Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Вікна</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Закріплені вікна поруч, вкладки й групи</translation>
         </message>
     </context>
     <context>
@@ -20183,6 +20199,45 @@
         <message>
             <source>the space they use</source>
             <translation>місце, яке вони використовують</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Закріплені вікна</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Вікна заповнюють екран поруч і можуть об'єднуватися в групи. Якщо вимкнути, вікна будуть звичайними, плаваючими.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Увімк.</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Вимк.</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Проміжки між вікнами</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Між закріпленими вікнами видно трохи шпалер.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Увійти в групу</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Вийти з групи</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Якщо ввімкнути, вікна також зупинятимуться біля віджетів на краях екрана, а не закриватимуть їх.</translation>
         </message>
     </context>
     <context>

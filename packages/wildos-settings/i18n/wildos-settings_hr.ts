@@ -9312,6 +9312,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>Prijeđite prstima po dodirnoj ploči za Prikaz zadataka, radnu površinu i druge radne površine</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>Usidreni prozori</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>Prozori jedan uz drugi u redovima kartica i grupama</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11147,6 +11155,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>Može li ovo računalo pokretati igre s Easy Anti-Cheat</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>Prozori</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>Usidreni prozori jedan uz drugi, kartice i grupe</translation>
         </message>
     </context>
     <context>
@@ -20183,6 +20199,45 @@
         <message>
             <source>the space they use</source>
             <translation>prostor koji zauzimaju</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>Usidreni prozori</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>Prozori ispunjavaju zaslon jedan uz drugi i mogu se grupirati. Isključeno daje uobičajene plutajuće prozore.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Uključeno</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Isključeno</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>Razmaci između prozora</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>Ostavi malo pozadine vidljivo između usidrenih prozora.</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>Uđi u grupu</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Izađi</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>Kad je uključeno, prozori se zaustavljaju i kod widgeta na rubovima umjesto da ih prekriju.</translation>
         </message>
     </context>
     <context>

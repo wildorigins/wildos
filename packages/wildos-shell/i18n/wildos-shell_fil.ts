@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fil">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Desktop</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Grupo %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>Kanan</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Lumabas</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Isara</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>I-ungroup</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Igrupo ang mga window na ito</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>Pumasok sa %1</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>Naka-minimize. I-click para ipakita.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Wala pang laman dito. Magbukas ng app mula sa taskbar, o mag-drag ng window dito.</translation>
         </message>
     </context>
     <context>

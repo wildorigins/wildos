@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="tr">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Masaüstü</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Grup %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>Sağ</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Gruptan çık</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Kapat</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Grubu çöz</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Bu pencereleri grupla</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>%1 içine gir</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>Simge durumunda. Göstermek için tıklayın.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Burada henüz bir şey yok. Görev çubuğundan bir uygulama açın ya da buraya bir pencere sürükleyin.</translation>
         </message>
     </context>
     <context>

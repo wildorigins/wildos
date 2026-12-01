@@ -9296,6 +9296,14 @@
             <source>Swipe on the touchpad for Task view, the desktop and other desktops</source>
             <translation>在触摸板上滑动可打开任务视图、桌面和其他桌面</translation>
         </message>
+        <message>
+            <source>Docked windows</source>
+            <translation>停靠窗口</translation>
+        </message>
+        <message>
+            <source>Windows side by side in tab rows and groups</source>
+            <translation>窗口以选项卡行和组并排显示</translation>
+        </message>
     </context>
     <context>
         <name>NetworkAdvancedPage</name>
@@ -11131,6 +11139,14 @@
         <message>
             <source>Whether this PC can run games with Easy Anti-Cheat</source>
             <translation>这台电脑能否运行使用 Easy Anti-Cheat 的游戏</translation>
+        </message>
+        <message>
+            <source>Windows</source>
+            <translation>窗口</translation>
+        </message>
+        <message>
+            <source>Docked windows side by side, tabs and groups</source>
+            <translation>停靠窗口并排显示，选项卡和组</translation>
         </message>
     </context>
     <context>
@@ -20155,6 +20171,45 @@
         <message>
             <source>the space they use</source>
             <translation>它们占用的空间</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsPage</name>
+        <message>
+            <source>Docked windows</source>
+            <translation>停靠窗口</translation>
+        </message>
+        <message>
+            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
+            <translation>窗口并排填满屏幕，并可分组。选择“关”则使用常规浮动窗口。</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>开</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>关</translation>
+        </message>
+        <message>
+            <source>Gaps between windows</source>
+            <translation>窗口间距</translation>
+        </message>
+        <message>
+            <source>Leave a little of the wallpaper showing between docked windows.</source>
+            <translation>在停靠窗口之间露出少许壁纸。</translation>
+        </message>
+        <message>
+            <source>Step into a group</source>
+            <translation>进入组</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>退出组</translation>
+        </message>
+        <message>
+            <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
+            <translation>开启后，窗口还会停在屏幕边缘小组件旁，而不是遮住它们。</translation>
         </message>
     </context>
     <context>

@@ -24,7 +24,7 @@ Depends:
  qml6-module-qtqml-models,
  qml6-module-qtquick-shapes,
  qml6-module-qtquick-templates,
- wildos-ui (>= 0.1.41),
+ wildos-ui (>= 0.1.42),
 # The sticky keys shortcut shows its prompt (StickyKeysShortcut on D-Bus).
  wildos-system-dialogs (>= 0.1.28),
 Description: Wild OS changes to Plasma and KWin
@@ -58,6 +58,10 @@ Description: Wild OS changes to Plasma and KWin
     glowing line along the top edge of the docked taskbar;
   * a wallpaper plugin for the Overclock theme's Warp picture that draws
     the W at its centre, lit by the underglow's flowing spectrum;
+  * a KWin effect for docked windows, off until turned on in Settings:
+    windows side by side in tab rows, groups shown live at reduced size
+    and stepped into with a zoom, and the trail out of a group on the
+    taskbar;
   * a "Wild OS" sign-in session in place of Plasma's own entries.
  .
  The patched files are taken from the Plasma and KWin versions named in the

@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="da">
     <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Skrivebord</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Gruppe %1</translation>
+        </message>
+    </context>
+    <context>
         <name>HotCorners</name>
         <message>
             <source>Keep awake on</source>
@@ -72,6 +83,37 @@
         <message>
             <source>Right</source>
             <translation>Højre</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Gå ud af gruppen</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Luk</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Fjern gruppering</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Gruppér disse vinduer</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>Gå ind i %1</translation>
+        </message>
+        <message>
+            <source>Minimised. Click to show it.</source>
+            <translation>Minimeret. Klik for at vise det.</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Her er intet endnu. Åbn en app fra proceslinjen, eller træk et vindue herind.</translation>
         </message>
     </context>
     <context>
