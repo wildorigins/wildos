@@ -1,3 +1,10 @@
+wildos-desktop (0.1.47) trixie; urgency=medium
+
+  * Game sound no longer crackles: apps on the PulseAudio layer get a
+    buffer of at least 1024 samples.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 20:21:12 +0000
+
 wildos-desktop (0.1.46) trixie; urgency=medium
 
   * A laptop whose sound chip keeps its speakers and headphone socket in
