@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>مكونات الذاكرة</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1، %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>عندما لا يكون أي منها مفتوحًا</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>التطبيقات</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>ذاكرة كل تطبيق الخاصة به، كما تحسبها صفحة العمليات</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>تستخدمها عدة برامج في الوقت نفسه، مثل الرسومات في المتصفح، لذا لا تخص تطبيقًا واحدًا</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>المضغوطة</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>ذاكرة مضغوطة لتوفير مساحة، بدلًا من كتابتها على القرص</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>النظام</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>النواة وبرامج التشغيل الخاصة بـ Wild OS</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>ملفات تبقى في الذاكرة لتُفتح أسرع، وتُعاد فور حاجة أي تطبيق إليها</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>غير مستخدمة إطلاقًا</translation>
         </message>
     </context>
     <context>

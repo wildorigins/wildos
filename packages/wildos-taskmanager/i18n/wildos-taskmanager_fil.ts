@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>Kung ano ang laman ng memory</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>Kapag walang bukas</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Mga App</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>Sariling memory ng bawat app, ayon sa bilang ng page na Mga Proseso</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>Ginagamit ng ilang program nang sabay, gaya ng graphics sa browser, kaya hindi ito pag-aari ng iisang app</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>Naka-compress</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>Memory na pinaliit para magkaroon ng puwang, sa halip na isulat ito sa disk</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>System</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Sariling core at mga driver ng Wild OS</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>Mga file na itinatabi sa memory para mas mabilis mabuksan, ibinabalik agad kapag kailangan ito ng isang app</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>Hindi ginagamit</translation>
         </message>
     </context>
     <context>

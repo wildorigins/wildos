@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>Waaruit het geheugen bestaat</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>Wanneer er geen geopend is</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Apps</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>Het eigen geheugen van elke app, zoals de pagina Processen het telt</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>Door meerdere programma's tegelijk gebruikt, zoals graphics in een browser, dus het hoort bij geen enkele app</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>Gecomprimeerd</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>Geheugen dat kleiner is gemaakt om ruimte vrij te maken, in plaats van het naar de schijf te schrijven</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>Systeem</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>De eigen kern en stuurprogramma's van Wild OS</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>Bestanden in het geheugen om sneller te openen, teruggegeven zodra een app het nodig heeft</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>Helemaal niet gebruikt</translation>
         </message>
     </context>
     <context>

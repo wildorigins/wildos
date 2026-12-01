@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>நினைவகம் எவற்றால் ஆனது</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>எதுவும் திறக்காதபோது</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>பயன்பாடுகள்</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>ஒவ்வொரு பயன்பாட்டின் சொந்த நினைவகம், செயல்முறைகள் பக்கம் கணக்கிடுவது போல</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>உலாவியில் உள்ள கிராபிக்ஸ் போல பல நிரல்கள் ஒரே நேரத்தில் பயன்படுத்துவது, எனவே எந்த ஒரு பயன்பாட்டுக்கும் சொந்தமானது அல்ல</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>சுருக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>வட்டில் எழுதுவதற்குப் பதிலாக, இடம் உருவாக்கச் சிறிதாகச் சுருக்கப்பட்ட நினைவகம்</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>கணினி</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Wild OS இன் சொந்த மையம் மற்றும் இயக்கிகள்</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>வேகமாகத் திறக்க நினைவகத்தில் வைக்கப்படும் கோப்புகள், ஒரு பயன்பாட்டுக்குத் தேவைப்பட்டவுடன் திருப்பித் தரப்படும்</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>பயன்படுத்தப்படவே இல்லை</translation>
         </message>
     </context>
     <context>

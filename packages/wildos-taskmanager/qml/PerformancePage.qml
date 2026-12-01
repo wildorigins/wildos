@@ -244,6 +244,14 @@ Item {
                 }
             }
 
+            MemorySplit {
+                visible: (page.info.composition || []).length > 0
+                Layout.fillWidth: true
+                Layout.topMargin: 4
+                parts: page.info.composition || []
+                colour: page.colour
+            }
+
             RowLayout {
                 Layout.fillWidth: true
                 Layout.topMargin: 4

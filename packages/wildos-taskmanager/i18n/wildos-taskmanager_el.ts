@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>Από τι αποτελείται η μνήμη</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>Όταν δεν είναι ανοιχτή καμία</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Εφαρμογές</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>Η μνήμη κάθε εφαρμογής, όπως τη μετράει η σελίδα Διεργασίες</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>Χρησιμοποιείται από πολλά προγράμματα μαζί, όπως τα γραφικά σε ένα πρόγραμμα περιήγησης, οπότε δεν ανήκει σε καμία εφαρμογή</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>Συμπιεσμένη</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>Μνήμη που συμπιέζεται για να κάνει χώρο, αντί να γράφεται στον δίσκο</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>Σύστημα</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Ο πυρήνας και τα προγράμματα οδήγησης του Wild OS</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>Αρχεία που κρατιούνται στη μνήμη για να ανοίγουν πιο γρήγορα και αποδεσμεύονται μόλις τη χρειαστεί μια εφαρμογή</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>Δεν χρησιμοποιείται καθόλου</translation>
         </message>
     </context>
     <context>

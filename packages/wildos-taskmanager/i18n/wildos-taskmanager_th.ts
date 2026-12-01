@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>หน่วยความจำประกอบด้วยอะไรบ้าง</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>เมื่อไม่มีแอปเปิดอยู่</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>แอป</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>หน่วยความจำของแต่ละแอปเอง ตามที่หน้าโพรเซสนับ</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>ใช้โดยหลายโปรแกรมพร้อมกัน เช่น กราฟิกในเบราว์เซอร์ จึงไม่ได้เป็นของแอปใดแอปหนึ่ง</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>บีบอัด</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>หน่วยความจำที่บีบอัดให้เล็กลงเพื่อเพิ่มพื้นที่ แทนการเขียนลงดิสก์</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>ระบบ</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>แกนหลักและไดรเวอร์ของ Wild OS เอง</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>ไฟล์ที่เก็บไว้ในหน่วยความจำเพื่อให้เปิดได้เร็วขึ้น และคืนให้ทันทีเมื่อแอปต้องการ</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>ไม่ได้ใช้เลย</translation>
         </message>
     </context>
     <context>

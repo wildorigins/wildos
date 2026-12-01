@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>Z czego składa się pamięć</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>Gdy żadna nie jest otwarta</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Aplikacje</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>Własna pamięć każdej aplikacji, tak jak liczy ją strona Procesy</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>Używana przez kilka programów naraz, na przykład grafika w przeglądarce, więc nie należy do żadnej aplikacji</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>Skompresowana</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>Pamięć ściśnięta, aby zrobić miejsce, zamiast zapisywać ją na dysku</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>System</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Jądro i sterowniki samego Wild OS</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>Pliki trzymane w pamięci, aby szybciej się otwierały, oddawane, gdy tylko aplikacja potrzebuje miejsca</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>W ogóle nieużywana</translation>
         </message>
     </context>
     <context>

@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>मेमरी कशाने बनलेली आहे</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>एकही उघडे नसताना</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>ॲप्स</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>प्रत्येक ॲपची स्वतःची मेमरी, प्रोसेस पेज जशी मोजते तशी</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>एकाच वेळी अनेक प्रोग्राम वापरतात, जसे ब्राउझरमधील ग्राफिक्स, त्यामुळे ती कोणत्याही एका ॲपची नाही</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>कॉम्प्रेस केलेले</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>डिस्कवर लिहिण्याऐवजी जागा करण्यासाठी लहान केलेली मेमरी</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>सिस्टम</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Wild OS चा स्वतःचा कोर आणि ड्रायव्हर्स</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>लवकर उघडण्यासाठी मेमरीत ठेवलेल्या फाइल्स, ॲपला गरज पडताच परत दिल्या जातात</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>अजिबात वापरात नाही</translation>
         </message>
     </context>
     <context>

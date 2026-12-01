@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>Mistä muisti koostuu</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>Kun mitään ei ole auki</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Sovellukset</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>Kunkin sovelluksen oma muisti, kuten Prosessit-sivu sen laskee</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>Usean ohjelman yhtä aikaa käyttämää, kuten selaimen grafiikka, joten se ei kuulu millekään yksittäiselle sovellukselle</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>Pakattu</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>Muisti, joka on pakattu pienemmäksi tilan tekemiseksi, levylle kirjoittamisen sijaan</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>Järjestelmä</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Wild OS:n oma ydin ja ajurit</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>Muistissa pidetyt tiedostot nopeampaa avaamista varten, vapautetaan heti kun sovellus tarvitsee muistia</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>Ei käytössä lainkaan</translation>
         </message>
     </context>
     <context>

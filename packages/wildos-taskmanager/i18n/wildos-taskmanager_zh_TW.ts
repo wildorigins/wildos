@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>記憶體的組成</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1，%2。%3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>沒有任何應用程式開啟時</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>應用程式</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>每個應用程式自己的記憶體，依「處理程序」頁面的方式計算</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>由多個程式同時使用，例如瀏覽器中的圖形，因此不屬於任何單一應用程式</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>已壓縮</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>為騰出空間而壓縮的記憶體，而不是寫入磁碟</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>系統</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Wild OS 本身的核心和驅動程式</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>為了更快開啟而保留在記憶體中的檔案，應用程式一需要就會立即釋出</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>完全未使用</translation>
         </message>
     </context>
     <context>

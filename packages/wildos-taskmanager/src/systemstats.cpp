@@ -562,6 +562,37 @@ void SystemStats::sampleCpu(double)
     }
 }
 
+QVariantList SystemStats::memoryComposition() const
+{
+    const double total = double(qMax<qint64>(m_memTotal, 1));
+    const auto part = [total](const QString &label, const QString &about, qint64 amount, double shade) {
+        return QVariantMap{
+            {QStringLiteral("label"), label},
+            {QStringLiteral("about"), about},
+            {QStringLiteral("value"), bytes(amount)},
+            {QStringLiteral("share"), amount / total},
+            {QStringLiteral("shade"), shade},
+        };
+    };
+    // A part with nothing in it (no compressed memory on a PC without zram)
+    // is left off; free memory always shows.
+    QVariantList parts{
+        part(QCoreApplication::translate("SystemStats", "Apps"), QCoreApplication::translate("SystemStats", "Each app's own memory, as the Processes page counts it"), m_memApps, 1.0),
+        part(QCoreApplication::translate("SystemStats", "Shared"), QCoreApplication::translate("SystemStats", "Used by several programs at once, such as graphics in a browser, so it belongs to no one app"), m_memShared, 0.72),
+        part(QCoreApplication::translate("SystemStats", "Compressed"), QCoreApplication::translate("SystemStats", "Memory packed smaller to make room, instead of writing it to the disk"), m_memCompressed, 0.5),
+        part(QCoreApplication::translate("SystemStats", "System"), QCoreApplication::translate("SystemStats", "Wild OS's own core and drivers"), m_memSystem, 0.34),
+        part(QCoreApplication::translate("SystemStats", "Cached"), QCoreApplication::translate("SystemStats", "Files kept in memory to open faster, handed back as soon as an app needs it"), m_memCache, 0.16),
+    };
+    QVariantList shown;
+    for (const QVariant &p : parts) {
+        if (p.toMap().value(QStringLiteral("share")).toDouble() > 0) {
+            shown << p;
+        }
+    }
+    shown << part(QCoreApplication::translate("SystemStats", "Free"), QCoreApplication::translate("SystemStats", "Not used at all"), m_memFree, 0.0);
+    return shown;
+}
+
 void SystemStats::sampleMemory()
 {
     QHash<QByteArray, qint64> info;
@@ -575,6 +606,18 @@ void SystemStats::sampleMemory()
     m_memAvailable = info.value("MemAvailable");
     m_memFree = info.value("MemFree");
     m_memCached = info.value("Cached") + info.value("SReclaimable");
+    m_memApps = info.value("AnonPages");
+    m_memShared = info.value("Shmem");
+    // zram's own use of memory, the third figure of each device's mm_stat.
+    m_memCompressed = 0;
+    const QDir blocks(QStringLiteral("/sys/block"));
+    for (const QString &device : blocks.entryList({QStringLiteral("zram*")}, QDir::Dirs | QDir::NoDotAndDotDot)) {
+        const QList<QByteArray> fields = readFile(blocks.filePath(device + QStringLiteral("/mm_stat"))).simplified().split(' ');
+        m_memCompressed += fields.value(2).toLongLong();
+    }
+    // Cached counts the shared memory too, which is shown on its own.
+    m_memCache = qMax<qint64>(0, info.value("Cached") + info.value("Buffers") + info.value("SReclaimable") - m_memShared);
+    m_memSystem = qMax<qint64>(0, m_memTotal - m_memFree - m_memApps - m_memShared - m_memCompressed - m_memCache);
     m_swapTotal = info.value("SwapTotal");
     m_swapUsed = m_swapTotal - info.value("SwapFree");
     const QVariant used = sensorValue(QStringLiteral("memory/physical/used"));
@@ -933,6 +976,7 @@ QVariantMap SystemStats::details(const QString &id) const
             pair(QCoreApplication::translate("SystemStats", "Swap"), m_swapKind),
             pair(QCoreApplication::translate("SystemStats", "Memory pressure"), pressure > 10 ? QCoreApplication::translate("SystemStats", "High") : pressure > 1 ? QCoreApplication::translate("SystemStats", "Some") : QCoreApplication::translate("SystemStats", "Low")),
         };
+        out[QStringLiteral("composition")] = memoryComposition();
         out[QStringLiteral("topTitle")] = QCoreApplication::translate("SystemStats", "Using the most memory");
         out[QStringLiteral("topMetric")] = QStringLiteral("memory");
         out[QStringLiteral("topTotal")] = double(qMax<qint64>(m_memUsed, 1));

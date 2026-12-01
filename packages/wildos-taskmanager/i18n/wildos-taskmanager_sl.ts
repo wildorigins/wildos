@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>Iz česa je sestavljen pomnilnik</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>Ko nobena ni odprta</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Aplikacije</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>Lastni pomnilnik vsake aplikacije, kot ga šteje stran Procesi</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>Uporablja ga več programov hkrati, na primer grafika v brskalniku, zato ne pripada nobeni posamezni aplikaciji</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>Stisnjeno</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>Pomnilnik, stisnjen za več prostora, namesto zapisovanja na disk</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>Sistem</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Lastno jedro in gonilniki sistema Wild OS</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>Datoteke, shranjene v pomnilniku za hitrejše odpiranje, ki se sprostijo takoj, ko jih aplikacija potrebuje</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>Sploh ni v uporabi</translation>
         </message>
     </context>
     <context>

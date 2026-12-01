@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>Din ce e alcătuită memoria</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>Când niciuna nu este deschisă</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Aplicații</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>Memoria proprie a fiecărei aplicații, așa cum o numără pagina Procese</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>Folosită de mai multe programe în același timp, cum ar fi grafica dintr-un browser, deci nu aparține unei singure aplicații</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>Comprimată</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>Memorie împachetată mai mic pentru a face loc, în loc să fie scrisă pe disc</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>Sistem</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Nucleul și driverele proprii ale Wild OS</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>Fișiere păstrate în memorie ca să se deschidă mai repede, eliberate imediat ce o aplicație are nevoie</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>Nefolosită deloc</translation>
         </message>
     </context>
     <context>

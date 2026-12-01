@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>内存的组成</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1，%2。%3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>没有应用打开时</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>应用</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>每个应用自己的内存，按“进程”页的算法统计</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>由多个程序同时使用，例如浏览器中的图形，因此不属于任何单个应用</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>已压缩</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>为腾出空间而压缩的内存，而不是写入磁盘</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>系统</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Wild OS 自身的核心和驱动程序</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>为加快打开速度而保留在内存中的文件，一旦有应用需要就会立即释放</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>完全未使用</translation>
         </message>
     </context>
     <context>

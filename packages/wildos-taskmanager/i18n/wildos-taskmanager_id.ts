@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>Isi memori</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>Saat tidak ada yang terbuka</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Aplikasi</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>Memori milik setiap aplikasi, seperti yang dihitung di halaman Proses</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>Dipakai beberapa program sekaligus, misalnya grafis di browser, jadi bukan milik satu aplikasi</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>Dikompresi</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>Memori yang dipadatkan agar ada ruang, bukan ditulis ke disk</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>Sistem</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Inti dan driver milik Wild OS sendiri</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>File yang disimpan di memori agar lebih cepat dibuka, dilepas begitu aplikasi membutuhkannya</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>Tidak dipakai sama sekali</translation>
         </message>
     </context>
     <context>

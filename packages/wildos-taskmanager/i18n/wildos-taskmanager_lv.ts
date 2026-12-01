@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>No kā sastāv atmiņa</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>Kad neviena nav atvērta</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Lietotnes</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>Katras lietotnes atmiņa, kā to skaita lapa Procesi</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>To vienlaikus izmanto vairākas programmas, piemēram, pārlūka grafika, tāpēc tā nepieder nevienai lietotnei</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>Saspiesta</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>Atmiņa, kas saspiesta, lai atbrīvotu vietu, nevis rakstīta diskā</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>Sistēma</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Wild OS kodols un draiveri</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>Atmiņā turēti faili ātrākai atvēršanai, kas tiek atdoti, tiklīdz lietotnei vajag</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>Netiek izmantota nemaz</translation>
         </message>
     </context>
     <context>

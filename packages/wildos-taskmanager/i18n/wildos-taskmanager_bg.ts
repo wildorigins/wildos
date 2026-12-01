@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>От какво се състои паметта</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>Когато няма отворени</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Приложения</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>Собствената памет на всяко приложение, както я брои страницата Процеси</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>Използва се от няколко програми едновременно, например графиката в браузър, затова не принадлежи на нито едно приложение</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>Компресирана</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>Памет, сгъстена, за да се освободи място, вместо да се записва на диска</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>Система</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Ядрото и драйверите на самата Wild OS</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>Файлове, държани в паметта за по-бързо отваряне, освобождават се веднага щом приложение има нужда от паметта</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>Изобщо не се използва</translation>
         </message>
     </context>
     <context>

@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>Millest mälu koosneb</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>Kui ükski pole avatud</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Rakendused</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>Iga rakenduse oma mälu, nagu seda loeb leht Protsessid</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>Kasutavad mitu programmi korraga, näiteks brauseri graafika, seega ei kuulu see ühelegi rakendusele</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>Tihendatud</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>Mälu, mis on ruumi tegemiseks väiksemaks pakitud, selle asemel et seda kettale kirjutada</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>Süsteem</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Wild OS-i enda tuum ja draiverid</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>Mälus hoitud failid kiiremaks avamiseks, mis vabastatakse kohe, kui mõni rakendus mälu vajab</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>Üldse kasutamata</translation>
         </message>
     </context>
     <context>

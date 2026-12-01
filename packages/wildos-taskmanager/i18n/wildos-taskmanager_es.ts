@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>De qué está hecha la memoria</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>Cuando no hay ninguna abierta</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Aplicaciones</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>Memoria propia de cada aplicación, tal como la cuenta la página Procesos</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>La usan varios programas a la vez, como los gráficos de un navegador, así que no pertenece a ninguna aplicación</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>Comprimida</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>Memoria comprimida para hacer sitio, en lugar de escribirla en el disco</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>Sistema</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>El núcleo y los controladores de Wild OS</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>Archivos guardados en memoria para abrirse más rápido, que se liberan en cuanto una aplicación necesita el espacio</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>Sin usar</translation>
         </message>
     </context>
     <context>

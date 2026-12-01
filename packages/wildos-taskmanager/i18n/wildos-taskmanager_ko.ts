@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>메모리 구성</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>열려 있는 앱이 없을 때</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>앱</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>각 앱이 자체적으로 사용하는 메모리(프로세스 페이지 기준)</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>브라우저의 그래픽처럼 여러 프로그램이 동시에 사용하므로 어느 한 앱에 속하지 않습니다</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>압축됨</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>디스크에 쓰는 대신 공간을 만들기 위해 작게 압축한 메모리</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>시스템</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Wild OS 자체의 코어와 드라이버</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>더 빨리 열 수 있도록 메모리에 보관한 파일로, 앱에 필요하면 바로 반환됩니다</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>전혀 사용되지 않음</translation>
         </message>
     </context>
     <context>

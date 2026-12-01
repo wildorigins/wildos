@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>మెమరీ దేనితో రూపొందింది</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>ఏవీ తెరిచి లేనప్పుడు</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>యాప్‌లు</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>ప్రతి యాప్ సొంత మెమరీ, ప్రక్రియలు పేజీ లెక్కించే విధంగా</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>బ్రౌజర్‌లో గ్రాఫిక్స్ వంటివి, ఒకేసారి అనేక ప్రోగ్రామ్‌లు ఉపయోగిస్తాయి, కాబట్టి ఇది ఏ ఒక్క యాప్‌కూ చెందదు</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>కుదించినది</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>డిస్క్‌కు రాయడానికి బదులుగా, స్థలం కోసం చిన్నగా కుదించిన మెమరీ</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>సిస్టమ్</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Wild OS సొంత కోర్ మరియు డ్రైవర్‌లు</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>వేగంగా తెరవడానికి మెమరీలో ఉంచిన ఫైల్‌లు, ఏదైనా యాప్‌కు అవసరం కాగానే తిరిగి ఇవ్వబడతాయి</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>అస్సలు వాడలేదు</translation>
         </message>
     </context>
     <context>

@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>Z čeho se paměť skládá</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>Když žádná není otevřená</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Aplikace</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>Vlastní paměť každé aplikace, jak ji počítá stránka Procesy</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>Používá ji několik programů najednou, například grafika v prohlížeči, takže nepatří žádné jedné aplikaci</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>Komprimovaná</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>Paměť zmenšená kompresí, aby se uvolnilo místo a nemuselo se zapisovat na disk</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>Systém</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Jádro a ovladače samotného Wild OS</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>Soubory držené v paměti, aby se otevíraly rychleji, uvolní se, jakmile paměť potřebuje aplikace</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>Vůbec nepoužitá</translation>
         </message>
     </context>
     <context>

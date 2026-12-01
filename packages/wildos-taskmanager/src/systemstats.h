@@ -108,6 +108,7 @@ private:
     void sample();
     void sampleCpu(double seconds);
     void sampleMemory();
+    QVariantList memoryComposition() const;
     void sampleDisks(double seconds);
     void sampleNetwork(double seconds);
     void sampleGpu(double seconds);
@@ -144,6 +145,15 @@ private:
     qint64 m_memUsed = 0;
     qint64 m_memAvailable = 0;
     qint64 m_memCached = 0;
+    // What the memory in use is made of, as Windows' memory composition
+    // bar shows it: apps' own memory, memory shared between programs
+    // (graphics buffers, /dev/shm), zram's compressed store and the system's
+    // own, beside the cache and what is free.
+    qint64 m_memApps = 0;
+    qint64 m_memShared = 0;
+    qint64 m_memCompressed = 0;
+    qint64 m_memSystem = 0;
+    qint64 m_memCache = 0;
     qint64 m_memFree = 0;
     qint64 m_swapTotal = 0;
     qint64 m_swapUsed = 0;

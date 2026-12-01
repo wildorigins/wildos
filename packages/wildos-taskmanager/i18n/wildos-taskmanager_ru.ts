@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>Из чего состоит память</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>Когда ни одно не открыто</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Приложения</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>Собственная память каждого приложения, как её считает страница «Процессы»</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>Используется несколькими программами сразу, например графика в браузере, поэтому не принадлежит одному приложению</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>Сжатая</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>Память, сжатая, чтобы освободить место, вместо записи на диск</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>Система</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Ядро и драйверы самой Wild OS</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>Файлы, хранимые в памяти для быстрого открытия, освобождаются, как только она нужна приложению</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>Совсем не используется</translation>
         </message>
     </context>
     <context>

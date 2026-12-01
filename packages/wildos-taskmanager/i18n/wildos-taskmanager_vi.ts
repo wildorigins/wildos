@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>Bộ nhớ gồm những gì</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>Khi không có ứng dụng nào đang mở</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Ứng dụng</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>Bộ nhớ riêng của từng ứng dụng, theo cách trang Tiến trình tính</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>Được nhiều chương trình dùng cùng lúc, như đồ họa trong trình duyệt, nên không thuộc về riêng ứng dụng nào</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>Đã nén</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>Bộ nhớ được nén nhỏ lại để có thêm chỗ, thay vì ghi xuống ổ đĩa</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>Hệ thống</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Lõi và trình điều khiển của chính Wild OS</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>Tệp được giữ trong bộ nhớ để mở nhanh hơn, được trả lại ngay khi ứng dụng cần</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>Hoàn toàn không dùng</translation>
         </message>
     </context>
     <context>

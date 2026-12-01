@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>মেমরি কী দিয়ে তৈরি</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2। %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>কোনোটি খোলা না থাকলে</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>অ্যাপ</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>প্রতিটি অ্যাপের নিজের মেমরি, প্রসেস পেজ যেভাবে গোনে</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>একসাথে কয়েকটি প্রোগ্রাম ব্যবহার করে, যেমন ব্রাউজারের গ্রাফিক্স, তাই এটি কোনো একটি অ্যাপের নয়</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>কম্প্রেস করা</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>জায়গা করার জন্য ছোট করে রাখা মেমরি, ডিস্কে লেখার বদলে</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>সিস্টেম</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Wild OS-এর নিজের কোর আর ড্রাইভার</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>দ্রুত খোলার জন্য মেমরিতে রাখা ফাইল, কোনো অ্যাপের দরকার হলেই ছেড়ে দেওয়া হয়</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>একদম ব্যবহার হচ্ছে না</translation>
         </message>
     </context>
     <context>

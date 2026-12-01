@@ -60,6 +60,21 @@
         </message>
     </context>
     <context>
+        <name>MemorySplit</name>
+        <message>
+            <source>What the memory is made of</source>
+            <translation>Hva minnet består av</translation>
+        </message>
+        <message>
+            <source>%1, %2. %3</source>
+            <translation>%1, %2. %3</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
         <name>PerformancePage</name>
         <message>
             <source>Performance</source>
@@ -1426,6 +1441,42 @@
         <message>
             <source>When none are open</source>
             <translation>Når ingen er åpne</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Apper</translation>
+        </message>
+        <message>
+            <source>Each app's own memory, as the Processes page counts it</source>
+            <translation>Hver apps eget minne, slik Prosesser-siden teller det</translation>
+        </message>
+        <message>
+            <source>Used by several programs at once, such as graphics in a browser, so it belongs to no one app</source>
+            <translation>Brukes av flere programmer samtidig, for eksempel grafikk i en nettleser, så det tilhører ingen enkelt app</translation>
+        </message>
+        <message>
+            <source>Compressed</source>
+            <translation>Komprimert</translation>
+        </message>
+        <message>
+            <source>Memory packed smaller to make room, instead of writing it to the disk</source>
+            <translation>Minne pakket mindre for å gi plass, i stedet for å skrive det til disken</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>System</translation>
+        </message>
+        <message>
+            <source>Wild OS's own core and drivers</source>
+            <translation>Wild OS sin egen kjerne og drivere</translation>
+        </message>
+        <message>
+            <source>Files kept in memory to open faster, handed back as soon as an app needs it</source>
+            <translation>Filer holdt i minnet for å åpnes raskere, gitt tilbake så snart en app trenger det</translation>
+        </message>
+        <message>
+            <source>Not used at all</source>
+            <translation>Ikke brukt i det hele tatt</translation>
         </message>
     </context>
     <context>
