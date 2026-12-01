@@ -266,6 +266,14 @@
             <source>This drive is still in use. Close any files or apps using it, then try again.</source>
             <translation>ఈ డ్రైవ్ ఇంకా వినియోగంలో ఉంది. దాన్ని ఉపయోగిస్తున్న ఫైళ్లు లేదా యాప్‌లను మూసివేసి, మళ్లీ ప్రయత్నించండి.</translation>
         </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Network</source>
+            <translation>నెట్‌వర్క్</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -292,6 +300,14 @@
         <message>
             <source>Working on it…</source>
             <translation>పని చేస్తోంది…</translation>
+        </message>
+        <message>
+            <source>Select Continue to open it as an administrator. You will be asked for your password.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">కొనసాగించు</translation>
         </message>
     </context>
     <context>
@@ -1190,6 +1206,14 @@
             <source>Wild OS could not open this folder.</source>
             <translation>Wild OS ఈ ఫోల్డర్‌ను తెరవలేకపోయింది.</translation>
         </message>
+        <message>
+            <source>Administrator</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>Format</name>
@@ -1584,6 +1608,10 @@
         <message>
             <source>Recycle Bin</source>
             <translation>రీసైకిల్ బిన్</translation>
+        </message>
+        <message>
+            <source>Phone</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

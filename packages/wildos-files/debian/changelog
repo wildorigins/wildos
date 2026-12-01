@@ -1,3 +1,10 @@
+wildos-files (0.1.33) trixie; urgency=medium
+
+  * Network drives show their share and server, such as "Media (nas)",
+    instead of their size, with a Network label and a server icon.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 17:30:00 +0000
+
 wildos-files (0.1.32) trixie; urgency=medium
 
   * Animations use one ease out and settle on their target without

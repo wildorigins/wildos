@@ -266,6 +266,14 @@
             <source>This drive is still in use. Close any files or apps using it, then try again.</source>
             <translation>यह ड्राइव अब भी उपयोग में है। इसका उपयोग कर रही फ़ाइलें या ऐप्स बंद करें, फिर दोबारा कोशिश करें।</translation>
         </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Network</source>
+            <translation>नेटवर्क</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -292,6 +300,14 @@
         <message>
             <source>Working on it…</source>
             <translation>काम हो रहा है…</translation>
+        </message>
+        <message>
+            <source>Select Continue to open it as an administrator. You will be asked for your password.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">जारी रखें</translation>
         </message>
     </context>
     <context>
@@ -1190,6 +1206,14 @@
             <source>Wild OS could not open this folder.</source>
             <translation>Wild OS इस फ़ोल्डर को खोल नहीं सका।</translation>
         </message>
+        <message>
+            <source>Administrator</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>Format</name>
@@ -1584,6 +1608,10 @@
         <message>
             <source>Recycle Bin</source>
             <translation>रीसायकल बिन</translation>
+        </message>
+        <message>
+            <source>Phone</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

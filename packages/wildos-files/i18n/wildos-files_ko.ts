@@ -266,6 +266,14 @@
             <source>This drive is still in use. Close any files or apps using it, then try again.</source>
             <translation>이 드라이브를 아직 사용 중입니다. 드라이브를 사용하는 파일이나 앱을 닫은 다음 다시 시도하세요.</translation>
         </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Network</source>
+            <translation>네트워크</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -292,6 +300,14 @@
         <message>
             <source>Working on it…</source>
             <translation>작업 중...</translation>
+        </message>
+        <message>
+            <source>Select Continue to open it as an administrator. You will be asked for your password.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">계속</translation>
         </message>
     </context>
     <context>
@@ -1190,6 +1206,14 @@
             <source>Wild OS could not open this folder.</source>
             <translation>Wild OS에서 이 폴더를 열 수 없었습니다.</translation>
         </message>
+        <message>
+            <source>Administrator</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>Format</name>
@@ -1581,6 +1605,10 @@
         <message>
             <source>Recycle Bin</source>
             <translation>휴지통</translation>
+        </message>
+        <message>
+            <source>Phone</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

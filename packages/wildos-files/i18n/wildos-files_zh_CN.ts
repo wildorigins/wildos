@@ -266,6 +266,14 @@
             <source>This drive is still in use. Close any files or apps using it, then try again.</source>
             <translation>此驱动器仍在使用中。请关闭正在使用它的所有文件或应用，然后重试。</translation>
         </message>
+        <message>
+            <source>%1 (%2)</source>
+            <translation>%1 (%2)</translation>
+        </message>
+        <message>
+            <source>Network</source>
+            <translation>网络</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -292,6 +300,14 @@
         <message>
             <source>Working on it…</source>
             <translation>正在处理…</translation>
+        </message>
+        <message>
+            <source>Select Continue to open it as an administrator. You will be asked for your password.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continue</source>
+            <translation type="unfinished">继续</translation>
         </message>
     </context>
     <context>
@@ -1190,6 +1206,14 @@
             <source>Wild OS could not open this folder.</source>
             <translation>Wild OS 无法打开此文件夹。</translation>
         </message>
+        <message>
+            <source>Administrator</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>Format</name>
@@ -1581,6 +1605,10 @@
         <message>
             <source>Recycle Bin</source>
             <translation>回收站</translation>
+        </message>
+        <message>
+            <source>Phone</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

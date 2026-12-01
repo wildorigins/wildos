@@ -6,10 +6,13 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QIcon>
+#include <QUrl>
 #include <QStorageInfo>
 #include <Solid/Block>
 #include <Solid/Device>
 #include <Solid/DeviceNotifier>
+#include <Solid/NetworkShare>
 #include <Solid/OpticalDisc>
 #include <Solid/OpticalDrive>
 #include <Solid/StorageAccess>
@@ -73,6 +76,24 @@ bool removableDevice(const Solid::Device &device)
 bool isNtfs(const QString &fsType)
 {
     return fsType == QLatin1String("ntfs") || fsType == QLatin1String("ntfs3") || fsType == QLatin1String("ntfs-3g");
+}
+
+// A network drive by its share and server, as Windows names one:
+// "Media (nas)" for smb://nas/Media. Without an address, the folder it is
+// mounted on.
+QString shareName(const QUrl &url, const QString &mountPath)
+{
+    const QString share = url.path().section(QLatin1Char('/'), -1, -1, QString::SectionSkipEmpty);
+    if (!share.isEmpty() && !url.host().isEmpty()) {
+        return QCoreApplication::translate("Drives", "%1 (%2)").arg(share, url.host());
+    }
+    if (!share.isEmpty()) {
+        return share;
+    }
+    if (!url.host().isEmpty()) {
+        return url.host();
+    }
+    return QFileInfo(mountPath).fileName();
 }
 
 QString sizeName(qint64 bytes)
@@ -200,6 +221,7 @@ QList<Drive> Drives::scan() const
         drive.mountPath = drive.mounted ? path : QString();
 
         const bool optical = device.is<Solid::OpticalDisc>();
+        const auto share = device.as<Solid::NetworkShare>();
         drive.removable = removable || optical;
         // Windows keeps its recovery tools on a small NTFS partition it
         // never shows; neither does Files.
@@ -207,7 +229,10 @@ QList<Drive> Drives::scan() const
             continue;
         }
         const bool windowsSystem = ntfs && drive.mounted && QFileInfo::exists(drive.mountPath + QStringLiteral("/Windows/System32"));
-        drive.chip = encrypted ? QCoreApplication::translate("Drives", "Encrypted") : drive.removable ? QCoreApplication::translate("Drives", "Removable") : ntfs ? QStringLiteral("Windows") : QString();
+        drive.chip = encrypted ? QCoreApplication::translate("Drives", "Encrypted")
+            : share ? QCoreApplication::translate("Drives", "Network")
+            : drive.removable ? QCoreApplication::translate("Drives", "Removable")
+            : ntfs ? QStringLiteral("Windows") : QString();
         QString label = volume ? volume->label().trimmed() : QString();
         if (encrypted && label.isEmpty()) {
             for (const Solid::Device &inner : devices) {
@@ -230,6 +255,8 @@ QList<Drive> Drives::scan() const
             drive.name = QStringLiteral("Windows (C:)");
         } else if (!label.isEmpty()) {
             drive.name = label;
+        } else if (share) {
+            drive.name = shareName(share->url(), path);
         } else if (optical) {
             drive.name = QCoreApplication::translate("Drives", "Disc");
         } else if (drive.removable) {
@@ -237,10 +264,12 @@ QList<Drive> Drives::scan() const
         } else {
             drive.name = sizeName(volume ? qint64(volume->size()) : drive.total);
         }
+        static const bool networkIcon = QIcon::hasThemeIcon(QStringLiteral("network-server"));
         drive.themeIcon = optical ? QStringLiteral("media-optical")
             : drive.removable ? QStringLiteral("drive-removable-media-usb")
+            : share && networkIcon ? QStringLiteral("network-server")
             : QStringLiteral("drive-harddisk");
-        drive.lineIcon = drive.removable ? QStringLiteral("usb") : QStringLiteral("drive");
+        drive.lineIcon = drive.removable ? QStringLiteral("usb") : share ? QStringLiteral("server") : QStringLiteral("drive");
         drives.append(drive);
     }
 
