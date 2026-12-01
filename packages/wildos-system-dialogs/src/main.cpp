@@ -233,6 +233,34 @@ int main(int argc, char *argv[])
         // PC is. The permission prompt and the other prompts are made when
         // one is needed and dropped a minute after the last closes (OnDemand).
         engine.loadFromModule("WildOS.SystemDialogs", "SecurityScreen");
+        // Once shown, the screen keeps buffers the size of the display for
+        // the rest of the session, about 150 MB at 4K. A minute after it
+        // closes it is swapped for a new copy that has never been shown, so
+        // it still opens at once but holds none.
+        QPointer<QObject> securityScreen = engine.rootObjects().isEmpty() ? nullptr : engine.rootObjects().constLast();
+        auto *securitySwap = new QTimer(&app);
+        securitySwap->setSingleShot(true);
+        securitySwap->setInterval(60 * 1000);
+        QObject::connect(security, &Security::openChanged, securitySwap, [security, securitySwap] {
+            if (security->isOpen()) {
+                securitySwap->stop();
+            } else {
+                securitySwap->start();
+            }
+        });
+        QObject::connect(securitySwap, &QTimer::timeout, &app, [&engine, security, securityScreen]() mutable {
+            if (security->isOpen()) {
+                return;
+            }
+            delete securityScreen.data();
+            QQmlComponent component(&engine);
+            component.loadFromModule("WildOS.SystemDialogs", "SecurityScreen");
+            securityScreen = component.create();
+            if (!securityScreen) {
+                qWarning("wildos-dialogs: SecurityScreen did not load: %s", qPrintable(component.errorString()));
+            }
+            QTimer::singleShot(0, [] { malloc_trim(0); });
+        });
         auto *permission = new OnDemand(&engine, "PermissionPrompt", [agent] { return agent->active(); }, &app);
         QObject::connect(agent, &Agent::activeChanged, permission, &OnDemand::update);
         auto *promptWindow = new OnDemand(&engine, "PromptWindow", [prompts] { return !prompts->showing().isEmpty(); }, &app);

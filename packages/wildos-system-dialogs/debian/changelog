@@ -1,3 +1,10 @@
+wildos-system-dialogs (0.1.33) trixie; urgency=medium
+
+  * The Ctrl+Alt+Del screen gives back its graphics memory a minute after
+    it closes, about 150 MB on a 4K screen, and still opens at once.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 17:02:49 +0000
+
 wildos-system-dialogs (0.1.32) trixie; urgency=medium
 
   * Animations use one ease out and settle on their target without
