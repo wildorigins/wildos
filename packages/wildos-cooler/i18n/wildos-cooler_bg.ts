@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>Добавяне…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>Добавяне на картина</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>Картини (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>Натоварване на CPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° теч.</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>Картината не можа да се отвори</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>Картината е по-голяма от 32 MB</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>Папката на Cooler не можа да се създаде</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>Картината не можа да се прочете</translation>
         </message>
     </context>
     <context>
@@ -476,6 +539,46 @@
             <source>At its limit</source>
             <translation>На границата си</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>Прилив</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Скала</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Двойка</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Трио</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Обикновен</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Пулс</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Ленти</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Голям часовник</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Стрелки</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Един под друг</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -545,6 +648,46 @@
         <message>
             <source>At its limit</source>
             <translation>На границата си</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>Прилив</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Скала</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Двойка</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Трио</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Обикновен</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Пулс</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Ленти</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Голям часовник</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Стрелки</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Един под друг</translation>
         </message>
     </context>
     <context>
@@ -992,6 +1135,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1052,6 +1206,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>Миганието прави зона бяла за няколко секунди, за да видите коя е. Имената, формите и броят се пазят на този компютър.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>Премахване на %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1, последната минута</translation>
         </message>
     </context>
     <context>
@@ -1137,10 +1316,6 @@
             <translation>На този компютър не е намерена температура на GPU</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>Една до друга, Последната минута се редува</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1151,10 +1326,6 @@
         <message>
             <source>Both</source>
             <translation>И двете</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>Циферблати</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1171,10 +1342,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>Използване на цветовете на моята тема</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>Циферблатите се променят, когато смените темата</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1219,6 +1386,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>CPU на предела си за 2 мин</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>Зора</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Здрач</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>Жар</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Мъх</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Бяло</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>Тема</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Картина</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Запълване на екрана</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>Показване на цялата</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>Показание отгоре</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Без</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>Едно</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU и GPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>Затъмняване на картината</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>Показанието се вижда по-лесно</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>Цвят на пръстена</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>Два цвята преливат по пръстена</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>Ваши</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>От</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>До</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>Червено при нагряване</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>От 80 градуса, независимо от зададения цвят</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Плътни</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF, PNG, JPG или WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>Класически</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>Класическите циферблати се сменят, когато смените темата</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>Един до друг, Последната минута и Пулс се редуват</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1268,6 +1554,20 @@
         <message>
             <source>Back in sync</source>
             <translation>Отново синхронизирано</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>Течност %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>Течност</translation>
         </message>
     </context>
     <context>

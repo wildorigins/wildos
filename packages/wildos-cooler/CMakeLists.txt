@@ -39,7 +39,8 @@ if(TARGET wildos-cooler-facesplugin)
 endif()
 
 qt_add_executable(wildos-cooler app/src/main.cpp)
-target_compile_definitions(wildos-cooler PRIVATE WILDOS_COOLER_VERSION="${PROJECT_VERSION}" QT_NO_KEYWORDS)
+target_compile_definitions(wildos-cooler PRIVATE WILDOS_COOLER_VERSION="${PROJECT_VERSION}" QT_NO_KEYWORDS
+    WILDOS_COOLER_PICTURE_TOOL="${CMAKE_INSTALL_PREFIX}/libexec/wildos/cooler-picture")
 
 file(GLOB QML_SOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} app/qml/*.qml app/qml/lighting/*.qml app/qml/lighting/*.js)
 set_source_files_properties(app/qml/CoolerIcons.qml app/qml/Colours.qml app/qml/Format.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)

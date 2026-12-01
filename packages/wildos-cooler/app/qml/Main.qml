@@ -162,7 +162,9 @@ UI.AppWindow {
                 anchors.fill: parent
                 active: CoolerApp.present && window.currentPage === "screen"
                 visible: active
-                sourceComponent: ScreenPage {}
+                sourceComponent: ScreenPage {
+                    onMessage: text => window.toast(text)
+                }
             }
 
             Loader {

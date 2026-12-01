@@ -70,6 +70,13 @@ private:
     int m_warnCpuLimitSeconds = 0;
     bool m_fullSpeedInGames = true;
     int m_chosenBrightness = -1;
+    QString m_ringFrom;
+    QString m_ringTo;
+    bool m_ringTheme = false;
+    bool m_turnRedWhenHot = true;
+    QString m_pictureFit;
+    QString m_pictureReading;
+    bool m_pictureDim = true;
 
     bool m_stopped = false;
     bool m_showing = false;

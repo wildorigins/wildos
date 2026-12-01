@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>Προσθήκη…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>Προσθήκη εικόνας</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>Εικόνες (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>Φορτίο CPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° υγρό</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>Δεν ήταν δυνατό το άνοιγμα της εικόνας</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>Η εικόνα είναι μεγαλύτερη από 32 MB</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>Δεν ήταν δυνατή η δημιουργία του φακέλου Cooler σας</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>Δεν ήταν δυνατή η ανάγνωση της εικόνας</translation>
         </message>
     </context>
     <context>
@@ -476,6 +539,46 @@
             <source>At its limit</source>
             <translation>Στο όριό του</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>Παλίρροια</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Καντράν</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Ζεύγος</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Τρίο</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Απλό</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Παλμός</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Μπάρες</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Μεγάλο ρολόι</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Δείκτες</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Στοίβα</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -545,6 +648,46 @@
         <message>
             <source>At its limit</source>
             <translation>Στο όριό του</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>Παλίρροια</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Καντράν</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Ζεύγος</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Τρίο</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Απλό</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Παλμός</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Μπάρες</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Μεγάλο ρολόι</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Δείκτες</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Στοίβα</translation>
         </message>
     </context>
     <context>
@@ -992,6 +1135,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1052,6 +1206,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>Το Φλας κάνει μια ζώνη να αναβοσβήνει σε λευκό για λίγα δευτερόλεπτα ώστε να δείτε ποια είναι. Τα ονόματα, τα σχήματα και οι αριθμοί φυλάσσονται σε αυτόν τον υπολογιστή.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>Αφαίρεση %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1, τελευταίο λεπτό</translation>
         </message>
     </context>
     <context>
@@ -1137,10 +1316,6 @@
             <translation>Δεν βρέθηκε θερμοκρασία GPU σε αυτόν τον υπολογιστή</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>Δίπλα δίπλα, το Τελευταίο λεπτό εναλλάσσεται</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1151,10 +1326,6 @@
         <message>
             <source>Both</source>
             <translation>Και τα δύο</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>Εμφανίσεις</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1171,10 +1342,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>Χρήση των χρωμάτων του θέματός μου</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>Οι εμφανίσεις αλλάζουν όταν αλλάζετε θέμα</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1219,6 +1386,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>CPU στο όριό της για 2 λεπ.</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>Αυγή</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Σούρουπο</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>Θράκα</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Βρύα</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Λευκό</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>Θέμα</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Εικόνα</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Γέμισμα οθόνης</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>Εμφάνιση ολόκληρης</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>Μέτρηση από πάνω</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Καμία</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>Μία</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU και GPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>Πιο σκούρα εικόνα</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>Η μέτρηση φαίνεται πιο εύκολα</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>Χρώμα δακτυλίου</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>Δύο χρώματα αναμειγνύονται κατά μήκος του δακτυλίου</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>Δική σας</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>Από</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>Προς</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>Κόκκινο όταν ζεσταίνεται</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>Από 80 βαθμούς, όποιο χρώμα κι αν έχει οριστεί</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Έντονες</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF, PNG, JPG ή WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>Κλασικές</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>Οι κλασικές εμφανίσεις αλλάζουν όταν αλλάζετε θέμα</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>Δίπλα δίπλα, το Τελευταίο λεπτό και ο Παλμός εναλλάσσονται</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1268,6 +1554,20 @@
         <message>
             <source>Back in sync</source>
             <translation>Ξανά συγχρονισμένο</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>Υγρό %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>Υγρό</translation>
         </message>
     </context>
     <context>

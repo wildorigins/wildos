@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>Pridedama…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>Pridėti paveikslėlį</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>Paveikslėliai (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>CPU apkrova</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° skyst.</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>To paveikslėlio nepavyko atidaryti</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>Tas paveikslėlis didesnis nei 32 MB</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>Nepavyko sukurti Cooler aplanko</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>To paveikslėlio nepavyko nuskaityti</translation>
         </message>
     </context>
     <context>
@@ -478,6 +541,46 @@
             <source>At its limit</source>
             <translation>Ties riba</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>Potvynis</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Ciferblatas</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Pora</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Trijulė</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Paprastas</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Pulsas</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Stulpeliai</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Didelis laikrodis</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Rodyklės</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Krūva</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -547,6 +650,46 @@
         <message>
             <source>At its limit</source>
             <translation>Ties riba</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>Potvynis</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Ciferblatas</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Pora</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Trijulė</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Paprastas</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Pulsas</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Stulpeliai</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Didelis laikrodis</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Rodyklės</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Krūva</translation>
         </message>
     </context>
     <context>
@@ -994,6 +1137,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1054,6 +1208,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>Sublysėjimas kelias sekundes mirksi zoną balta spalva, kad matytumėte, kuri tai. Pavadinimai, formos ir skaičiai saugomi šiame kompiuteryje.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>Pašalinti %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1, paskutinė minutė</translation>
         </message>
     </context>
     <context>
@@ -1139,10 +1318,6 @@
             <translation>Šiame kompiuteryje GPU temperatūros nerasta</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>Greta, Paskutinė minutė keičiasi pakaitomis</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1153,10 +1328,6 @@
         <message>
             <source>Both</source>
             <translation>Abu</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>Vaizdai</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1173,10 +1344,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>Naudoti mano temos spalvas</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>Vaizdai keičiasi, kai keičiate temą</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1221,6 +1388,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>CPU ties riba 2 min.</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>Aušra</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Prieblanda</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>Žarija</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Samanos</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Balta</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>Tema</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Paveikslėlis</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Užpildyti ekraną</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>Rodyti visą</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>Rodmuo ant paveikslėlio</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Nėra</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>Vienas</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU ir GPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>Pritemdyti paveikslėlį</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>Rodmuo geriau matomas</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>Žiedo spalva</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>Dvi spalvos susilieja išilgai žiedo</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>Jūsų</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>Nuo</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>Iki</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>Raudonas, kai karšta</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>Nuo 80 laipsnių, kad ir kokia spalva nustatyta</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Ryškūs</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF, PNG, JPG arba WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>Klasikiniai</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>Klasikiniai vaizdai keičiasi, kai pakeičiate temą</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>Greta, Paskutinė minutė ir Pulsas keičiasi</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1270,6 +1556,20 @@
         <message>
             <source>Back in sync</source>
             <translation>Vėl sinchronizuota</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>Skystis %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>Skystis</translation>
         </message>
     </context>
     <context>

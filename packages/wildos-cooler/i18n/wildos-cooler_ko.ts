@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>추가 중…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>그림 추가</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>그림 (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>CPU 부하</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° 냉각수</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>그림을 열 수 없습니다</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>그림이 32MB보다 큽니다</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>Cooler 폴더를 만들 수 없습니다</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>그림을 읽을 수 없습니다</translation>
         </message>
     </context>
     <context>
@@ -474,6 +537,46 @@
             <source>At its limit</source>
             <translation>한계에 도달함</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>물결</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>다이얼</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>페어</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>트리오</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>심플</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>펄스</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>막대</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>큰 시계</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>시곗바늘</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>스택</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -543,6 +646,46 @@
         <message>
             <source>At its limit</source>
             <translation>한계에 도달함</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>물결</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>다이얼</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>페어</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>트리오</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>심플</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>펄스</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>막대</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>큰 시계</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>시곗바늘</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>스택</translation>
         </message>
     </context>
     <context>
@@ -990,6 +1133,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1050,6 +1204,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>깜박이기는 어떤 영역인지 알 수 있도록 영역을 몇 초 동안 흰색으로 깜박입니다. 이름, 모양, 개수는 이 PC에 저장됩니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>%1 제거</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1, 최근 1분</translation>
         </message>
     </context>
     <context>
@@ -1135,10 +1314,6 @@
             <translation>이 PC에서 GPU 온도를 찾을 수 없습니다</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>나란히 표시, 최근 1분은 번갈아 표시</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1149,10 +1324,6 @@
         <message>
             <source>Both</source>
             <translation>둘 다</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>화면 테마</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1169,10 +1340,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>내 테마 색 사용</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>테마를 바꾸면 화면 테마도 바뀝니다</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1217,6 +1384,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>CPU가 한계에 도달한 지 2분</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>새벽</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>황혼</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>불씨</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>이끼</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>흰색</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>테마</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>그림</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>화면 채우기</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>전체 보기</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>그림 위에 수치 표시</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>없음</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>하나</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU 및 GPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>그림 어둡게</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>수치가 더 잘 보입니다</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>링 색</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>두 색이 링을 따라 섞입니다</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>내 그림</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>시작</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>끝</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>뜨거우면 빨간색으로</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>80도부터, 설정한 색과 관계없이</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>볼드</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF, PNG, JPG 또는 WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>클래식</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>테마를 바꾸면 클래식 화면 테마도 바뀝니다</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>나란히 표시, 최근 1분과 펄스는 번갈아 표시</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1266,6 +1552,20 @@
         <message>
             <source>Back in sync</source>
             <translation>다시 동기화</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>냉각수 %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>냉각수</translation>
         </message>
     </context>
     <context>

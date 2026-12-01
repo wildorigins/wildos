@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>Idinadagdag…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>Magdagdag ng larawan</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>Mga larawan (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>Load ng CPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° liq</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>Hindi mabuksan ang larawang iyon</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>Lampas sa 32 MB ang larawang iyon</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>Hindi magawa ang Cooler folder mo</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>Hindi mabasa ang larawang iyon</translation>
         </message>
     </context>
     <context>
@@ -476,6 +539,46 @@
             <source>At its limit</source>
             <translation>Nasa limitasyon na</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>Agos</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Dial</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Pares</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Trio</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Simple</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Pulso</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Mga bar</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Malaking orasan</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Mga kamay</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Patong</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -545,6 +648,46 @@
         <message>
             <source>At its limit</source>
             <translation>Nasa limitasyon na</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>Agos</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Dial</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Pares</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Trio</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Simple</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Pulso</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Mga bar</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Malaking orasan</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Mga kamay</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Patong</translation>
         </message>
     </context>
     <context>
@@ -992,6 +1135,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1052,6 +1206,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>Pinapakislap ng Flash na puti ang isang zone nang ilang segundo para makita mo kung alin ito. Itinatago sa PC na ito ang mga pangalan, hugis at bilang.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>Alisin ang %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1, huling minuto</translation>
         </message>
     </context>
     <context>
@@ -1137,10 +1316,6 @@
             <translation>Walang nakitang temperatura ng GPU sa PC na ito</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>Magkatabi, salitan ang Huling minuto</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1151,10 +1326,6 @@
         <message>
             <source>Both</source>
             <translation>Pareho</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>Mga itsura</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1171,10 +1342,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>Gamitin ang mga kulay ng tema ko</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>Nagbabago ang mga itsura kapag nagpalit ka ng tema</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1219,6 +1386,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>Nasa limitasyon ang CPU nang 2 min</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>Bukang-liwayway</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Takipsilim</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>Baga</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Lumot</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Puti</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>Tema</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Larawan</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Punuin ang screen</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>Ipakita lahat</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>Reading sa ibabaw</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Wala</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>Isa</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU at GPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>Padilimin ang larawan</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>Mas madaling makita ang reading</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>Kulay ng ring</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>Naghahalo ang dalawang kulay sa ring</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>Sarili mo</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>Mula</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>Hanggang</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>Gawing pula kapag mainit</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>Mula 80 degrees, anuman ang kulay na naka-set</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Matapang</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF, PNG, JPG o WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>Klasiko</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>Nagbabago ang mga klasikong itsura kapag pinalitan mo ang tema</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>Magkatabi, salitan ang Huling minuto at Pulso</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1268,6 +1554,20 @@
         <message>
             <source>Back in sync</source>
             <translation>Naka-sync ulit</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>Liquid %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>Liquid</translation>
         </message>
     </context>
     <context>

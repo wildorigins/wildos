@@ -3,14 +3,35 @@ import WildOS.Cooler
 import WildOS.UI as UI
 
 // The Screen page (10.9, and 10.14 in the Overclock theme): the cooler with
-// the chosen face on it, large and moving, the twelve faces to choose from,
-// and the screen's settings. Choosing a face sends it to the cooler at
-// once. Every colour is the theme's, so the page follows whichever theme
-// is on.
+// the chosen face on it, large and moving, the faces to choose from in
+// three groups (the ten bold ones, the person's own pictures, the twelve
+// classic ones), and the screen's settings. Choosing a face sends it to the
+// cooler at once. Every colour of the page is the theme's, so it follows
+// whichever theme is on.
 Page {
     id: page
 
     title: qsTr("Screen")
+
+    signal message(string text)
+
+    // The ready-made ring colours. Theme follows the Wild OS accent.
+    readonly property var blends: [
+        { name: qsTr("Dawn"), from: "#7fd0ff", to: "#8d7df0" },
+        { name: qsTr("Dusk"), from: "#8d7df0", to: "#f08fb0" },
+        { name: qsTr("Ember"), from: "#ffb454", to: "#ff6b8a" },
+        { name: qsTr("Moss"), from: "#8fe39a", to: "#46c2d8" },
+        { name: qsTr("White"), from: "#ffffff", to: "#ffffff" },
+        { name: qsTr("Theme"), theme: true }
+    ]
+    readonly property bool onPicture: Format.isPicture(CoolerApp.face)
+
+    Connections {
+        target: CoolerApp
+        function onPictureProblem(text) {
+            page.message(text);
+        }
+    }
 
     // The left column keeps the board's 372px while the faces have room
     // beside it; in a narrower window the faces go under it.
@@ -124,7 +145,7 @@ Page {
                         // stays off, so say why rather than seem to ignore the choice.
                         description: CoolerApp.temperature !== "cpu" && CoolerApp.gpuTemperature < 0
                                      ? qsTr("No GPU temperature found on this PC")
-                                     : CoolerApp.temperature === "both" ? qsTr("Side by side, Last minute takes turns") : ""
+                                     : CoolerApp.temperature === "both" ? qsTr("Side by side, Last minute and Pulse take turns") : ""
 
                         Segmented {
                             accessibleName: qsTr("Temperature")
@@ -139,6 +160,134 @@ Page {
                     }
                 }
             }
+
+            UI.Card {
+                visible: page.onPicture
+                width: parent.width
+                radius: UI.Style.radiusPanel
+                clipContent: false
+                padding: 1
+
+                contentItem: Column {
+                    OptionRow {
+                        iconName: "image"
+                        title: qsTr("Picture")
+                        stacked: width < 400
+
+                        Segmented {
+                            accessibleName: qsTr("Picture")
+                            options: [
+                                { value: "fill", text: qsTr("Fill the screen") },
+                                { value: "fit", text: qsTr("Show it all") }
+                            ]
+                            value: CoolerApp.pictureFit
+                            onChosen: value => CoolerApp.pictureFit = value
+                        }
+                    }
+
+                    OptionRow {
+                        iconName: "thermometer"
+                        title: qsTr("Reading on top")
+                        stacked: width < 420
+
+                        Segmented {
+                            accessibleName: qsTr("Reading on top")
+                            options: [
+                                { value: "none", text: qsTr("None") },
+                                { value: "one", text: qsTr("One") },
+                                { value: "both", text: qsTr("CPU and GPU") }
+                            ]
+                            value: CoolerApp.pictureReading
+                            onChosen: value => CoolerApp.pictureReading = value
+                        }
+                    }
+
+                    OptionRow {
+                        iconName: "moon"
+                        title: qsTr("Dim the picture")
+                        description: qsTr("Makes the reading easier to see")
+
+                        UI.Toggle {
+                            checked: CoolerApp.pictureDim
+                            onToggled: CoolerApp.pictureDim = checked
+                        }
+                    }
+                }
+            }
+
+            UI.Card {
+                width: parent.width
+                radius: UI.Style.radiusPanel
+                clipContent: false
+                padding: 1
+
+                contentItem: Column {
+                    OptionRow {
+                        iconName: "palette"
+                        title: qsTr("Ring colour")
+                        description: qsTr("Two colours blend along the ring")
+                        stacked: true
+
+                        Row {
+                            spacing: 10
+
+                            Repeater {
+                                model: page.blends
+
+                                RingSwatch {
+                                    required property var modelData
+                                    text: modelData.name
+                                    from: modelData.theme ? UI.Style.accent : modelData.from
+                                    to: modelData.theme ? UI.Style.accent : modelData.to
+                                    selected: modelData.theme ? CoolerApp.ringTheme
+                                        : !CoolerApp.ringTheme && Qt.colorEqual(CoolerApp.ringFrom, modelData.from)
+                                          && Qt.colorEqual(CoolerApp.ringTo, modelData.to)
+                                    onClicked: {
+                                        if (modelData.theme) {
+                                            CoolerApp.ringTheme = true;
+                                        } else {
+                                            CoolerApp.setRing(modelData.from, modelData.to);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    OptionRow {
+                        iconName: "palette"
+                        title: qsTr("Your own")
+
+                        ColourButton {
+                            text: qsTr("From")
+                            colour: CoolerApp.ringTheme ? UI.Style.accent : CoolerApp.ringFrom
+                            onPicked: colour => CoolerApp.ringFrom = colour
+                        }
+
+                        Item {
+                            width: 14
+                            height: 1
+                        }
+
+                        ColourButton {
+                            text: qsTr("To")
+                            colour: CoolerApp.ringTheme ? UI.Style.accent : CoolerApp.ringTo
+                            onPicked: colour => CoolerApp.ringTo = colour
+                        }
+                    }
+
+                    OptionRow {
+                        iconName: "flame"
+                        title: qsTr("Turn red when hot")
+                        description: qsTr("From 80 degrees, whatever colour is set")
+
+                        UI.Toggle {
+                            checked: CoolerApp.turnRedWhenHot
+                            onToggled: CoolerApp.turnRedWhenHot = checked
+                        }
+                    }
+                }
+            }
         }
 
         Column {
@@ -148,49 +297,61 @@ Page {
             width: parent.width - x
             spacing: 12
 
-            Item {
+            FaceSection {
                 width: parent.width
-                height: Math.max(facesHeading.implicitHeight, facesHint.implicitHeight)
+                title: qsTr("Bold")
+                hint: qsTr("Click one to send it to the cooler")
+            }
 
-                Words {
-                    id: facesHeading
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("Faces")
-                    size: 14
-                    font.weight: UI.Style.weightSemiBold
-                    Accessible.role: Accessible.Heading
-                }
+            FaceGrid {
+                width: parent.width
+                faces: Format.bold
+                clock: page.clock
+            }
 
-                Words {
-                    id: facesHint
-                    anchors.right: parent.right
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: Math.min(implicitWidth, parent.width - facesHeading.width - 12)
-                    text: qsTr("Click one to send it to the cooler")
-                    size: 12.5
-                    color: UI.Style.inkMuted
-                }
+            FaceSection {
+                width: parent.width
+                title: qsTr("Your own")
+                hint: qsTr("GIF, PNG, JPG or WebP")
             }
 
             Grid {
-                id: grid
+                id: own
                 width: parent.width
                 columns: width >= 600 ? 6 : width >= 400 ? 4 : 3
                 spacing: 4
+                readonly property real tileWidth: (width - (columns - 1) * spacing) / columns
 
                 Repeater {
-                    model: Format.faces
+                    model: CoolerApp.pictures
 
-                    FaceTile {
+                    PictureTile {
                         required property var modelData
-                        width: (grid.width - (grid.columns - 1) * grid.spacing) / grid.columns
+                        width: own.tileWidth
                         text: modelData.name
                         faceId: modelData.id
                         current: CoolerApp.face === modelData.id
                         clock: page.clock
                         onClicked: CoolerApp.face = modelData.id
+                        onRemoveClicked: CoolerApp.removePicture(modelData.id)
                     }
                 }
+
+                AddPictureTile {
+                    width: own.tileWidth
+                }
+            }
+
+            FaceSection {
+                width: parent.width
+                title: qsTr("Classic")
+            }
+
+            FaceGrid {
+                width: parent.width
+                faces: Format.classic
+                clock: page.clock
+                tileSize: 72
             }
 
             UI.Card {
@@ -214,7 +375,7 @@ Page {
                     OptionRow {
                         iconName: "palette"
                         title: qsTr("Use my theme colours")
-                        description: qsTr("Faces change when you change theme")
+                        description: qsTr("Classic faces change when you change theme")
 
                         UI.Toggle {
                             checked: CoolerApp.themeColours

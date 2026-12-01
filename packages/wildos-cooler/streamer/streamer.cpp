@@ -5,6 +5,7 @@
 
 #include <KConfigGroup>
 
+#include <QColor>
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>
@@ -18,6 +19,7 @@
 #include <QQuickItem>
 #include <QSocketNotifier>
 #include <QStandardPaths>
+#include <QUrl>
 
 #include <cerrno>
 #include <iterator>
@@ -37,6 +39,13 @@ namespace
 {
 // The faces are drawn at the board's size and scaled to the screen.
 constexpr int drawnSize = 640;
+
+// Where the Cooler window keeps the person's own pictures.
+QString picturesPath()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QLatin1Char('/')
+        + QLatin1String(Settings::picturesFolder);
+}
 // The cooler takes about thirteen frames a second; drawing more only makes
 // frames for the service to drop.
 constexpr int frameEveryMs = 75;
@@ -164,6 +173,27 @@ void Streamer::readSettings()
     m_warnLiquidAbove = screen.readEntry(Settings::warnLiquidAbove, Settings::defaultWarnLiquidAbove);
     m_warnCpuLimitSeconds = screen.readEntry(Settings::warnCpuLimitSeconds, Settings::defaultWarnCpuLimitSeconds);
     m_chosenBrightness = screen.readEntry(Settings::brightness, -1);
+    m_ringFrom = screen.readEntry(Settings::ringFrom, QString::fromLatin1(Settings::defaultRingFrom));
+    m_ringTo = screen.readEntry(Settings::ringTo, QString::fromLatin1(Settings::defaultRingTo));
+    m_ringTheme = screen.readEntry(Settings::ringTheme, Settings::defaultRingTheme);
+    m_turnRedWhenHot = screen.readEntry(Settings::turnRedWhenHot, Settings::defaultTurnRedWhenHot);
+    // A picture of the person's own that is no longer in their folder
+    // gives way to the usual face.
+    m_pictureFit = QString::fromLatin1(Settings::defaultPictureFit);
+    m_pictureReading = QString::fromLatin1(Settings::defaultPictureReading);
+    m_pictureDim = Settings::defaultPictureDim;
+    const QString prefix = QLatin1String(Settings::picturePrefix);
+    if (m_face.startsWith(prefix)) {
+        const QString file = m_face.mid(prefix.size());
+        if (file.isEmpty() || file.contains(QLatin1Char('/')) || !QFileInfo::exists(picturesPath() + QLatin1Char('/') + file)) {
+            m_face = QString::fromLatin1(Settings::defaultFace);
+        } else {
+            const KConfigGroup picture = m_config->group(QLatin1String(Settings::picturesGroup)).group(file);
+            m_pictureFit = picture.readEntry(Settings::pictureFit, QString::fromLatin1(Settings::defaultPictureFit));
+            m_pictureReading = picture.readEntry(Settings::pictureReading, QString::fromLatin1(Settings::defaultPictureReading));
+            m_pictureDim = picture.readEntry(Settings::pictureDim, Settings::defaultPictureDim);
+        }
+    }
     m_fullSpeedInGames = m_config->group(QLatin1String(Settings::coolingGroup)).readEntry(Settings::fullSpeedInGames, Settings::defaultFullSpeedInGames);
 }
 
@@ -294,7 +324,19 @@ void Streamer::applyFace()
     m_renderer->setShowMark(m_showMark);
     if (m_theme) {
         m_theme->setProperty("use", m_themeColours);
+        m_theme->setProperty("ring", m_ringTheme);
     }
+    QQuickItem *view = m_renderer->view();
+    // With the Theme blend chosen, Theme.qml keeps the ring on the accent.
+    if (!m_ringTheme || !m_theme) {
+        view->setProperty("ringFrom", QColor::fromString(m_ringFrom));
+        view->setProperty("ringTo", QColor::fromString(m_ringTo));
+    }
+    view->setProperty("hotRed", m_turnRedWhenHot);
+    view->setProperty("pictureFolder", QUrl::fromLocalFile(picturesPath()));
+    view->setProperty("pictureFit", m_pictureFit);
+    view->setProperty("pictureReading", m_pictureReading);
+    view->setProperty("pictureDim", m_pictureDim);
 }
 
 // One frame, unless the last has not all gone into the socket yet: the

@@ -8,7 +8,10 @@
 
 #include <QCoreApplication>
 #include <QDateTime>
+#include <QDir>
 #include <QFile>
+#include <QFileInfo>
+#include <QProcess>
 #include <QQmlComponent>
 #include <QStandardPaths>
 #include <QTextStream>
@@ -30,11 +33,32 @@ using Settings::screenGroup;
 constexpr int coldest = 20;
 constexpr int hottest = 60;
 
+// The bold faces, then the classic ones (faces/Faces.qml). A picture of
+// the person's own is "picture:FILE" (validFace).
 const QStringList faces{
+    QStringLiteral("tide"), QStringLiteral("dial"), QStringLiteral("pair"), QStringLiteral("trio"),
+    QStringLiteral("plain"), QStringLiteral("pulse"), QStringLiteral("bars"), QStringLiteral("big-clock"),
+    QStringLiteral("hands"), QStringLiteral("stack"),
     QStringLiteral("liquid"), QStringLiteral("clock"), QStringLiteral("last-minute"), QStringLiteral("both"),
     QStringLiteral("cores"), QStringLiteral("warp"), QStringLiteral("tunnel"), QStringLiteral("reactor"),
     QStringLiteral("hive"), QStringLiteral("matrix"), QStringLiteral("neon"), QStringLiteral("rgb-ring"),
 };
+const QStringList fits{QStringLiteral("fill"), QStringLiteral("fit")};
+const QStringList overlays{QStringLiteral("none"), QStringLiteral("one"), QStringLiteral("both")};
+const QString pictureTool = QStringLiteral(WILDOS_COOLER_PICTURE_TOOL);
+
+QString picturesPath()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QLatin1Char('/')
+        + QLatin1String(Settings::picturesFolder);
+}
+
+QColor colourOr(const QString &text, const char *fallback)
+{
+    const QColor colour = QColor::fromString(text);
+    return colour.isValid() ? colour : QColor::fromString(QLatin1String(fallback));
+}
+
 const QStringList temperatures{QStringLiteral("cpu"), QStringLiteral("gpu"), QStringLiteral("both")};
 
 const QStringList modes{
@@ -195,8 +219,8 @@ void CoolerApp::load()
     const KConfigGroup cooling = config.group(QLatin1String(coolingGroup));
 
     m_face = screen.readEntry(Settings::face, m_backend->face());
-    if (!faces.contains(m_face)) {
-        m_face = faces.constFirst();
+    if (!validFace(m_face)) {
+        m_face = QLatin1String(Settings::defaultFace);
     }
     m_brightness = std::clamp(screen.readEntry(Settings::brightness, m_backend->brightness()), 0, 100);
     m_rotation = screen.readEntry(Settings::rotation, m_backend->rotation());
@@ -212,6 +236,10 @@ void CoolerApp::load()
     m_dimWhenIdle = screen.readEntry(Settings::dimWhenIdle, m_backend->dimWhenIdle());
     m_warnLiquidAbove = screen.readEntry(Settings::warnLiquidAbove, m_backend->warnLiquidAbove());
     m_warnCpuLimitSeconds = screen.readEntry(Settings::warnCpuLimitSeconds, m_backend->warnCpuLimitSeconds());
+    m_ringFrom = colourOr(screen.readEntry(Settings::ringFrom, QString()), Settings::defaultRingFrom);
+    m_ringTo = colourOr(screen.readEntry(Settings::ringTo, QString()), Settings::defaultRingTo);
+    m_ringTheme = screen.readEntry(Settings::ringTheme, Settings::defaultRingTheme);
+    m_turnRedWhenHot = screen.readEntry(Settings::turnRedWhenHot, Settings::defaultTurnRedWhenHot);
 
     m_mode = cooling.readEntry(Settings::mode, m_backend->mode());
     if (!modes.contains(m_mode)) {
@@ -240,6 +268,9 @@ void CoolerApp::load()
     Q_EMIT modeChanged();
     Q_EMIT curvesChanged();
     Q_EMIT optionsChanged();
+    Q_EMIT ringChanged();
+    Q_EMIT picturesChanged();
+    Q_EMIT pictureOptionsChanged();
 }
 
 void CoolerApp::store(const char *group, const char *key, const QVariant &value)
@@ -289,15 +320,240 @@ QVariantMap CoolerApp::readings() const
     return readings;
 }
 
+bool CoolerApp::validFace(const QString &face) const
+{
+    if (faces.contains(face)) {
+        return true;
+    }
+    const QString file = pictureFile(face);
+    return !file.isEmpty() && QFileInfo::exists(picturesPath() + QLatin1Char('/') + file);
+}
+
+QString CoolerApp::pictureFile(const QString &id)
+{
+    if (!id.startsWith(QLatin1String(Settings::picturePrefix))) {
+        return QString();
+    }
+    const QString file = id.mid(qstrlen(Settings::picturePrefix));
+    // A name in the folder, never a way out of it.
+    return file.isEmpty() || file.contains(QLatin1Char('/')) || file.startsWith(QLatin1Char('.')) ? QString() : file;
+}
+
 void CoolerApp::setFace(const QString &face)
 {
-    if (face == m_face || !faces.contains(face)) {
+    if (face == m_face || !validFace(face)) {
         return;
     }
     m_face = face;
     store(screenGroup, Settings::face, face);
     m_backend->setFace(face);
     Q_EMIT faceChanged();
+    Q_EMIT pictureOptionsChanged();
+}
+
+void CoolerApp::setRingFrom(const QColor &colour)
+{
+    if (colour.isValid()) {
+        setRing(colour, m_ringTo);
+    }
+}
+
+void CoolerApp::setRingTo(const QColor &colour)
+{
+    if (colour.isValid()) {
+        setRing(m_ringFrom, colour);
+    }
+}
+
+void CoolerApp::setRing(const QColor &from, const QColor &to)
+{
+    if (!from.isValid() || !to.isValid() || (from == m_ringFrom && to == m_ringTo && !m_ringTheme)) {
+        return;
+    }
+    m_ringFrom = from;
+    m_ringTo = to;
+    m_ringTheme = false;
+    KConfig config(configName);
+    KConfigGroup screen = config.group(QLatin1String(screenGroup));
+    screen.writeEntry(Settings::ringFrom, from.name(), KConfig::Notify);
+    screen.writeEntry(Settings::ringTo, to.name(), KConfig::Notify);
+    screen.writeEntry(Settings::ringTheme, false, KConfig::Notify);
+    config.sync();
+    Q_EMIT ringChanged();
+}
+
+void CoolerApp::setRingTheme(bool theme)
+{
+    if (theme == m_ringTheme) {
+        return;
+    }
+    m_ringTheme = theme;
+    store(screenGroup, Settings::ringTheme, theme);
+    Q_EMIT ringChanged();
+}
+
+void CoolerApp::setTurnRedWhenHot(bool red)
+{
+    if (red == m_turnRedWhenHot) {
+        return;
+    }
+    m_turnRedWhenHot = red;
+    store(screenGroup, Settings::turnRedWhenHot, red);
+    Q_EMIT ringChanged();
+}
+
+QUrl CoolerApp::pictureFolder() const
+{
+    return QUrl::fromLocalFile(picturesPath());
+}
+
+QVariantList CoolerApp::pictures() const
+{
+    const KConfig config(configName);
+    const KConfigGroup all = config.group(QLatin1String(Settings::picturesGroup));
+    QVariantList out;
+    // The files are named by the moment they were added, so by name is
+    // oldest first.
+    const QStringList files = QDir(picturesPath()).entryList(QDir::Files, QDir::Name);
+    for (const QString &file : files) {
+        out << QVariantMap{
+            {QStringLiteral("id"), QString(QLatin1String(Settings::picturePrefix) + file)},
+            {QStringLiteral("name"), all.group(file).readEntry(Settings::pictureName, QFileInfo(file).completeBaseName())},
+        };
+    }
+    return out;
+}
+
+QVariantMap CoolerApp::pictureOptions(const QString &id) const
+{
+    const QString file = pictureFile(id);
+    const KConfig config(configName);
+    const KConfigGroup picture = config.group(QLatin1String(Settings::picturesGroup)).group(file.isEmpty() ? QStringLiteral("-") : file);
+    const QString fit = picture.readEntry(Settings::pictureFit, QString::fromLatin1(Settings::defaultPictureFit));
+    const QString reading = picture.readEntry(Settings::pictureReading, QString::fromLatin1(Settings::defaultPictureReading));
+    return {
+        {QStringLiteral("fit"), fits.contains(fit) ? fit : QString::fromLatin1(Settings::defaultPictureFit)},
+        {QStringLiteral("reading"), overlays.contains(reading) ? reading : QString::fromLatin1(Settings::defaultPictureReading)},
+        {QStringLiteral("dim"), picture.readEntry(Settings::pictureDim, Settings::defaultPictureDim)},
+    };
+}
+
+QString CoolerApp::pictureFit() const
+{
+    return pictureOptions(m_face).value(QStringLiteral("fit")).toString();
+}
+
+QString CoolerApp::pictureReading() const
+{
+    return pictureOptions(m_face).value(QStringLiteral("reading")).toString();
+}
+
+bool CoolerApp::pictureDim() const
+{
+    return pictureOptions(m_face).value(QStringLiteral("dim")).toBool();
+}
+
+void CoolerApp::storePicture(const QString &file, const char *key, const QVariant &value)
+{
+    if (file.isEmpty()) {
+        return;
+    }
+    KConfig config(configName);
+    config.group(QLatin1String(Settings::picturesGroup)).group(file).writeEntry(key, value, KConfig::Notify);
+    config.sync();
+    Q_EMIT pictureOptionsChanged();
+}
+
+void CoolerApp::setPictureFit(const QString &fit)
+{
+    if (fits.contains(fit) && fit != pictureFit()) {
+        storePicture(pictureFile(m_face), Settings::pictureFit, fit);
+    }
+}
+
+void CoolerApp::setPictureReading(const QString &reading)
+{
+    if (overlays.contains(reading) && reading != pictureReading()) {
+        storePicture(pictureFile(m_face), Settings::pictureReading, reading);
+    }
+}
+
+void CoolerApp::setPictureDim(bool dim)
+{
+    if (dim != pictureDim()) {
+        storePicture(pictureFile(m_face), Settings::pictureDim, dim);
+    }
+}
+
+void CoolerApp::addPicture(const QUrl &url)
+{
+    if (m_addingPicture) {
+        return;
+    }
+    const QFileInfo source(url.toLocalFile());
+    if (!source.isFile()) {
+        Q_EMIT pictureProblem(tr("That picture could not be opened"));
+        return;
+    }
+    if (source.size() > Settings::pictureLimit) {
+        Q_EMIT pictureProblem(tr("That picture is larger than 32 MB"));
+        return;
+    }
+    if (!QDir().mkpath(picturesPath())) {
+        Q_EMIT pictureProblem(tr("Your Cooler folder could not be made"));
+        return;
+    }
+    // Named by the moment it was added, so the pictures list oldest first.
+    const QString stem = QStringLiteral("%1").arg(QDateTime::currentMSecsSinceEpoch(), 13, 10, QLatin1Char('0'));
+    // Scaled for this cooler's screen, never smaller than the largest
+    // screen a cooler has, so a picture still looks right on the next one.
+    const int size = std::max(screenSize(), 640);
+    const QString name = source.completeBaseName().left(24);
+
+    m_addingPicture = true;
+    Q_EMIT addingPictureChanged();
+    auto *tool = new QProcess(this);
+    connect(tool, &QProcess::finished, this, [this, tool, name](int code, QProcess::ExitStatus status) {
+        tool->deleteLater();
+        m_addingPicture = false;
+        Q_EMIT addingPictureChanged();
+        const QString file = QString::fromUtf8(tool->readAllStandardOutput()).trimmed();
+        if (status != QProcess::NormalExit || code != 0 || file.isEmpty() || file.contains(QLatin1Char('/'))
+            || !QFileInfo::exists(picturesPath() + QLatin1Char('/') + file)) {
+            qWarning("cooler-picture: %s", tool->readAllStandardError().constData());
+            Q_EMIT pictureProblem(tr("That picture could not be read"));
+            return;
+        }
+        storePicture(file, Settings::pictureName, name);
+        Q_EMIT picturesChanged();
+        setFace(QLatin1String(Settings::picturePrefix) + file);
+    });
+    connect(tool, &QProcess::errorOccurred, this, [this, tool](QProcess::ProcessError error) {
+        if (error != QProcess::FailedToStart) {
+            return;
+        }
+        tool->deleteLater();
+        m_addingPicture = false;
+        Q_EMIT addingPictureChanged();
+        Q_EMIT pictureProblem(tr("That picture could not be read"));
+    });
+    tool->start(pictureTool, {source.absoluteFilePath(), picturesPath() + QLatin1Char('/') + stem, QString::number(size)});
+}
+
+void CoolerApp::removePicture(const QString &id)
+{
+    const QString file = pictureFile(id);
+    if (file.isEmpty()) {
+        return;
+    }
+    if (m_face == id) {
+        setFace(QLatin1String(Settings::defaultFace));
+    }
+    QFile::remove(picturesPath() + QLatin1Char('/') + file);
+    KConfig config(configName);
+    config.group(QLatin1String(Settings::picturesGroup)).deleteGroup(file, KConfig::Notify);
+    config.sync();
+    Q_EMIT picturesChanged();
 }
 
 void CoolerApp::setBrightness(int percent)

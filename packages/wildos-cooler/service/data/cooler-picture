@@ -1,0 +1,62 @@
+#!/usr/bin/python3 -I
+"""Copies a picture for the cooler's screen.
+
+    cooler-picture SOURCE DESTINATION-WITHOUT-EXTENSION SIZE
+
+The picture is scaled down until its shorter side is SIZE (never up), so it
+can fill the round screen or be shown whole. An animated GIF or WebP stays
+animated and is written as a GIF that loops, every frame on black, as the
+screen shows it; a still is written as a PNG when it has see-through parts
+and as a JPEG otherwise. Prints the name of the file written.
+"""
+
+import os
+import sys
+
+from PIL import Image, ImageOps, ImageSequence
+
+
+def scaled(picture, size):
+    width, height = picture.size
+    share = size / min(width, height)
+    if share >= 1:
+        return picture
+    return picture.resize((max(1, round(width * share)), max(1, round(height * share))), Image.LANCZOS)
+
+
+def on_black(picture):
+    picture = picture.convert("RGBA")
+    ground = Image.new("RGB", picture.size, (0, 0, 0))
+    ground.paste(picture, mask=picture.getchannel("A"))
+    return ground
+
+
+def main():
+    if len(sys.argv) != 4:
+        print(__doc__.strip(), file=sys.stderr)
+        return 2
+    source, destination, size = sys.argv[1], sys.argv[2], int(sys.argv[3])
+    picture = Image.open(source)
+    if getattr(picture, "is_animated", False) and getattr(picture, "n_frames", 1) > 1:
+        frames, durations = [], []
+        for frame in ImageSequence.Iterator(picture):
+            durations.append(frame.info.get("duration") or picture.info.get("duration") or 100)
+            frames.append(scaled(on_black(frame), size))
+        written = destination + ".gif"
+        frames[0].save(written, save_all=True, append_images=frames[1:], loop=0,
+                       duration=durations, disposal=1)
+    else:
+        picture = ImageOps.exif_transpose(picture)
+        clear = picture.mode in ("RGBA", "LA", "PA") or "transparency" in picture.info
+        if clear:
+            written = destination + ".png"
+            scaled(picture.convert("RGBA"), size).save(written, optimize=True)
+        else:
+            written = destination + ".jpg"
+            scaled(picture.convert("RGB"), size).save(written, quality=92)
+    print(os.path.basename(written))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

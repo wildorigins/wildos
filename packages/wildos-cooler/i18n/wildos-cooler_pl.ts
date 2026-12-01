@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>Dodawanie…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>Dodaj obraz</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>Obrazy (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>Obciążenie CPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° ciecz</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>Nie udało się otworzyć tego obrazu</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>Ten obraz jest większy niż 32 MB</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>Nie udało się utworzyć folderu Cooler</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>Nie udało się odczytać tego obrazu</translation>
         </message>
     </context>
     <context>
@@ -478,6 +541,46 @@
             <source>At its limit</source>
             <translation>Na granicy możliwości</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>Fala</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Tarcza</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Para</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Trio</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Prosty</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Puls</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Słupki</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Duży zegar</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Wskazówki</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Stos</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -547,6 +650,46 @@
         <message>
             <source>At its limit</source>
             <translation>Na granicy możliwości</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>Fala</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Tarcza</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Para</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Trio</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Prosty</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Puls</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Słupki</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Duży zegar</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Wskazówki</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Stos</translation>
         </message>
     </context>
     <context>
@@ -994,6 +1137,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1054,6 +1208,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>Błyśnięcie pokazuje strefę na biało przez kilka sekund, aby było widać, która to. Nazwy, kształty i liczby są zapisywane na tym komputerze.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>Usuń %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1, ostatnia minuta</translation>
         </message>
     </context>
     <context>
@@ -1139,10 +1318,6 @@
             <translation>Nie znaleziono temperatury GPU w tym komputerze</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>Obok siebie, Ostatnia minuta zmienia się na przemian</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1153,10 +1328,6 @@
         <message>
             <source>Both</source>
             <translation>Oba</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>Widoki</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1173,10 +1344,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>Użyj kolorów mojego motywu</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>Widoki zmieniają się wraz z motywem</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1221,6 +1388,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>Procesor na granicy możliwości przez 2 min</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>Świt</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Zmierzch</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>Żar</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Mech</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Biały</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>Motyw</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Obraz</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Wypełnij ekran</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>Pokaż całość</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>Odczyt na wierzchu</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Brak</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>Jeden</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU i GPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>Przyciemnij obraz</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>Odczyt jest lepiej widoczny</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>Kolor pierścienia</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>Dwa kolory przechodzą w siebie wzdłuż pierścienia</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>Własne</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>Od</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>Do</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>Czerwony, gdy jest gorąco</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>Od 80 stopni, niezależnie od ustawionego koloru</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Wyraziste</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF, PNG, JPG lub WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>Klasyczne</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>Klasyczne widoki zmieniają się po zmianie motywu</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>Obok siebie, Ostatnia minuta i Puls na zmianę</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1270,6 +1556,20 @@
         <message>
             <source>Back in sync</source>
             <translation>Znów zsynchronizowane</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>Ciecz %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>Ciecz</translation>
         </message>
     </context>
     <context>

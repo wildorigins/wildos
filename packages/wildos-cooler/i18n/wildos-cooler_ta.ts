@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>சேர்க்கிறது…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>படத்தைச் சேர்</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>படங்கள் (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>CPU சுமை</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° திரவம்</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>அந்தப் படத்தைத் திறக்க முடியவில்லை</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>அந்தப் படம் 32 MB-ஐ விடப் பெரியது</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>உங்கள் Cooler கோப்புறையை உருவாக்க முடியவில்லை</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>அந்தப் படத்தைப் படிக்க முடியவில்லை</translation>
         </message>
     </context>
     <context>
@@ -476,6 +539,46 @@
             <source>At its limit</source>
             <translation>அதன் எல்லையில்</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>அலை</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>டயல்</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>ஜோடி</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>மூன்று</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>எளிமை</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>துடிப்பு</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>பட்டைகள்</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>பெரிய கடிகாரம்</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>முட்கள்</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>அடுக்கு</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -545,6 +648,46 @@
         <message>
             <source>At its limit</source>
             <translation>அதன் எல்லையில்</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>அலை</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>டயல்</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>ஜோடி</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>மூன்று</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>எளிமை</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>துடிப்பு</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>பட்டைகள்</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>பெரிய கடிகாரம்</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>முட்கள்</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>அடுக்கு</translation>
         </message>
     </context>
     <context>
@@ -992,6 +1135,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1052,6 +1206,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>ஃபிளாஷ் ஒரு மண்டலத்தைச் சில வினாடிகள் வெள்ளையாக ஒளிரச்செய்யும், அதனால் அது எது என்று பார்க்கலாம். பெயர்கள், வடிவங்கள் மற்றும் எண்ணிக்கைகள் இந்தக் கணினியில் வைக்கப்படும்.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>%1 ஐ நீக்கு</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1, கடந்த நிமிடம்</translation>
         </message>
     </context>
     <context>
@@ -1137,10 +1316,6 @@
             <translation>இந்தக் கணினியில் GPU வெப்பநிலை கிடைக்கவில்லை</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>அருகருகே, கடந்த நிமிடம் மாறி மாறி வரும்</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1151,10 +1326,6 @@
         <message>
             <source>Both</source>
             <translation>இரண்டும்</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>முகங்கள்</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1171,10 +1342,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>என் தீம் நிறங்களைப் பயன்படுத்து</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>நீங்கள் தீமை மாற்றும்போது முகங்கள் மாறும்</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1219,6 +1386,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>CPU 2 நிமிடங்கள் தன் எல்லையில்</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>விடியல்</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>அந்தி</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>கனல்</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>பாசி</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>வெள்ளை</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>தீம்</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>படம்</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>திரையை நிரப்பு</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>முழுவதும் காட்டு</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>மேலே அளவீடு</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>எதுவும் இல்லை</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>ஒன்று</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU மற்றும் GPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>படத்தை மங்கலாக்கு</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>அளவீட்டை எளிதாகப் பார்க்க உதவும்</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>வளைய நிறம்</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>வளையத்தில் இரண்டு நிறங்கள் கலக்கும்</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>உங்களுடையவை</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>தொடக்கம்</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>முடிவு</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>சூடானால் சிவப்பாக மாறு</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>80 டிகிரியிலிருந்து, எந்த நிறம் அமைத்திருந்தாலும்</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>தடிமன்</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF, PNG, JPG அல்லது WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>கிளாசிக்</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>தீமை மாற்றும்போது கிளாசிக் முகங்களும் மாறும்</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>அருகருகே, கடந்த நிமிடம் மற்றும் துடிப்பு மாறி மாறி வரும்</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1268,6 +1554,20 @@
         <message>
             <source>Back in sync</source>
             <translation>மீண்டும் ஒத்திசைவில்</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>திரவம் %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>திரவம்</translation>
         </message>
     </context>
     <context>

@@ -1,6 +1,7 @@
 #include "fakebackend.h"
 
 #include "curves.h"
+#include "settings.h"
 
 namespace Cooler
 {
@@ -41,7 +42,7 @@ FakeBackend::FakeBackend(const QString &kind, QObject *parent)
 
 void FakeBackend::defaults()
 {
-    m_face = QStringLiteral("liquid");
+    m_face = QLatin1String(Settings::defaultFace);
     m_brightness = 70;
     m_rotation = 0;
     m_showMark = true;

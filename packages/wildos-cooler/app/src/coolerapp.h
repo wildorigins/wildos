@@ -2,6 +2,7 @@
 
 #include "backend.h"
 
+#include <QColor>
 #include <QObject>
 #include <QPointer>
 #include <QQmlEngine>
@@ -55,6 +56,23 @@ class CoolerApp : public QObject
     Q_PROPERTY(bool dimWhenIdle READ dimWhenIdle WRITE setDimWhenIdle NOTIFY dimWhenIdleChanged)
     Q_PROPERTY(int warnLiquidAbove READ warnLiquidAbove WRITE setWarnLiquidAbove NOTIFY warningChanged)
     Q_PROPERTY(int warnCpuLimitSeconds READ warnCpuLimitSeconds WRITE setWarnCpuLimitSeconds NOTIFY warningChanged)
+
+    // The bold faces' ring: two colours blended along it, or the theme's
+    // accent while ringTheme is on, and whether it turns red when hot.
+    Q_PROPERTY(QColor ringFrom READ ringFrom WRITE setRingFrom NOTIFY ringChanged)
+    Q_PROPERTY(QColor ringTo READ ringTo WRITE setRingTo NOTIFY ringChanged)
+    Q_PROPERTY(bool ringTheme READ ringTheme WRITE setRingTheme NOTIFY ringChanged)
+    Q_PROPERTY(bool turnRedWhenHot READ turnRedWhenHot WRITE setTurnRedWhenHot NOTIFY ringChanged)
+
+    // The person's own pictures, oldest first, as { id, name }: id is the
+    // face's id ("picture:FILE").
+    Q_PROPERTY(QVariantList pictures READ pictures NOTIFY picturesChanged)
+    Q_PROPERTY(QUrl pictureFolder READ pictureFolder CONSTANT)
+    Q_PROPERTY(bool addingPicture READ addingPicture NOTIFY addingPictureChanged)
+    // How the chosen face shows its picture, when the chosen face is one.
+    Q_PROPERTY(QString pictureFit READ pictureFit WRITE setPictureFit NOTIFY pictureOptionsChanged)
+    Q_PROPERTY(QString pictureReading READ pictureReading WRITE setPictureReading NOTIFY pictureOptionsChanged)
+    Q_PROPERTY(bool pictureDim READ pictureDim WRITE setPictureDim NOTIFY pictureOptionsChanged)
 
     // quiet, balanced, performance or custom.
     Q_PROPERTY(QString mode READ mode WRITE setMode NOTIFY modeChanged)
@@ -121,6 +139,25 @@ public:
     int warnCpuLimitSeconds() const { return m_warnCpuLimitSeconds; }
     void setWarnCpuLimitSeconds(int seconds);
 
+    QColor ringFrom() const { return m_ringFrom; }
+    void setRingFrom(const QColor &colour);
+    QColor ringTo() const { return m_ringTo; }
+    void setRingTo(const QColor &colour);
+    bool ringTheme() const { return m_ringTheme; }
+    void setRingTheme(bool theme);
+    bool turnRedWhenHot() const { return m_turnRedWhenHot; }
+    void setTurnRedWhenHot(bool red);
+
+    QVariantList pictures() const;
+    QUrl pictureFolder() const;
+    bool addingPicture() const { return m_addingPicture; }
+    QString pictureFit() const;
+    void setPictureFit(const QString &fit);
+    QString pictureReading() const;
+    void setPictureReading(const QString &reading);
+    bool pictureDim() const;
+    void setPictureDim(bool dim);
+
     QString mode() const { return m_mode; }
     void setMode(const QString &mode);
     QVariantList fanCurve() const;
@@ -142,6 +179,16 @@ public:
     Q_INVOKABLE void putEverythingBack();
     // Writes the report to the file the user chose; false if it could not.
     Q_INVOKABLE bool saveReport(const QUrl &file);
+    // Both colours of the ring at once, as a ready-made blend sets them;
+    // this also turns ringTheme off.
+    Q_INVOKABLE void setRing(const QColor &from, const QColor &to);
+    // Copies a picture the person chose into their Cooler folder, scaled
+    // for the screen, and puts it on the cooler. It runs in the background;
+    // pictureProblem says when it could not be added.
+    Q_INVOKABLE void addPicture(const QUrl &file);
+    Q_INVOKABLE void removePicture(const QString &id);
+    // How a picture is shown: { fit, reading, dim }.
+    Q_INVOKABLE QVariantMap pictureOptions(const QString &id) const;
 
 Q_SIGNALS:
     void presentChanged();
@@ -158,6 +205,11 @@ Q_SIGNALS:
     void modeChanged();
     void curvesChanged();
     void optionsChanged();
+    void ringChanged();
+    void picturesChanged();
+    void addingPictureChanged();
+    void pictureOptionsChanged();
+    void pictureProblem(const QString &message);
 
 private:
     // The user's choice where there is one, else what the cooler reports.
@@ -166,6 +218,10 @@ private:
     void store(const char *group, const char *key, const QVariant &value);
     Cooler::Curve shownCurve(Cooler::Channel channel) const;
     QString reportText() const;
+    bool validFace(const QString &face) const;
+    // The picture's file in the folder, or empty when the id is no picture.
+    static QString pictureFile(const QString &id);
+    void storePicture(const QString &file, const char *key, const QVariant &value);
 
     Cooler::Backend *m_backend;
     QQmlEngine *m_engine = nullptr;
@@ -188,4 +244,9 @@ private:
     bool m_stopFansWhenCool = false;
     int m_pumpMinimum = 0;
     bool m_fullSpeedInGames = false;
+    QColor m_ringFrom;
+    QColor m_ringTo;
+    bool m_ringTheme = false;
+    bool m_turnRedWhenHot = true;
+    bool m_addingPicture = false;
 };

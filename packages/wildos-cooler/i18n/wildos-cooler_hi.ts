@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>जोड़ा जा रहा है…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>चित्र जोड़ें</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>चित्र (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>CPU लोड</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° तरल</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>वह चित्र खोला नहीं जा सका</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>वह चित्र 32 MB से बड़ा है</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>आपका Cooler फ़ोल्डर बनाया नहीं जा सका</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>वह चित्र पढ़ा नहीं जा सका</translation>
         </message>
     </context>
     <context>
@@ -476,6 +539,46 @@
             <source>At its limit</source>
             <translation>अपनी सीमा पर</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>ज्वार</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>डायल</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>जोड़ी</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>तिकड़ी</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>सादा</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>धड़कन</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>बार</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>बड़ी घड़ी</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>सुइयाँ</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>ढेर</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -545,6 +648,46 @@
         <message>
             <source>At its limit</source>
             <translation>अपनी सीमा पर</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>ज्वार</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>डायल</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>जोड़ी</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>तिकड़ी</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>सादा</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>धड़कन</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>बार</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>बड़ी घड़ी</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>सुइयाँ</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>ढेर</translation>
         </message>
     </context>
     <context>
@@ -992,6 +1135,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1052,6 +1206,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>फ़्लैश किसी ज़ोन को कुछ सेकंड के लिए सफ़ेद चमकाता है ताकि आप देख सकें कि वह कौन-सा है। नाम, आकार और गिनती इसी PC पर रखे जाते हैं।</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>%1 हटाएँ</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1, पिछला मिनट</translation>
         </message>
     </context>
     <context>
@@ -1137,10 +1316,6 @@
             <translation>इस PC पर GPU तापमान नहीं मिला</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>साथ-साथ, पिछला मिनट बारी-बारी से दिखता है</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1151,10 +1326,6 @@
         <message>
             <source>Both</source>
             <translation>दोनों</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>फ़ेस</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1171,10 +1342,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>मेरी थीम के रंग उपयोग करें</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>थीम बदलने पर फ़ेस बदल जाते हैं</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1219,6 +1386,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>CPU 2 मिनट से अपनी सीमा पर है</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>भोर</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>साँझ</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>अंगार</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>काई</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>सफ़ेद</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>थीम</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>चित्र</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>स्क्रीन भरें</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>पूरा दिखाएँ</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>ऊपर रीडिंग</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>कोई नहीं</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>एक</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU और GPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>चित्र मद्धम करें</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>रीडिंग देखना आसान बनाता है</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>रिंग का रंग</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>रिंग पर दो रंग घुलते-मिलते हैं</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>आपका अपना</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>से</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>तक</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>गर्म होने पर लाल करें</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>80 डिग्री से, चाहे कोई भी रंग सेट हो</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>दमदार</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF, PNG, JPG या WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>क्लासिक</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>थीम बदलने पर क्लासिक फ़ेस बदल जाते हैं</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>साथ-साथ, पिछला मिनट और धड़कन बारी-बारी से</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1268,6 +1554,20 @@
         <message>
             <source>Back in sync</source>
             <translation>फिर सिंक में</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>लिक्विड %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>लिक्विड</translation>
         </message>
     </context>
     <context>

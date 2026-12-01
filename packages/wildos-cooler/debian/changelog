@@ -1,3 +1,21 @@
+wildos-cooler (0.1.15) trixie; urgency=medium
+
+  * Ten bold faces, made to be read through a side panel from across a
+    desk: Tide, Dial, Pair, Trio, Plain, Pulse, Bars, Big clock, Hands and
+    Stack. Tide is the face a new cooler starts on; a face already chosen
+    stays.
+  * The Screen page groups the faces as Bold, Your own and Classic. The
+    twelve faces from before are under Classic, as they were.
+  * Ring colour: six ready-made blends or any two colours, the Theme blend
+    following the Wild OS accent, and a ring that turns amber to red from
+    80 degrees, which can be switched off.
+  * Your own picture or GIF on the cooler: GIF, PNG, JPG or WebP up to
+    32 MB, kept in your Cooler folder and scaled for the screen, filling
+    it or shown whole, dimmed or not, with one temperature, both or none
+    on top. Animated pictures loop.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 17:00:00 +0000
+
 wildos-cooler (0.1.14) trixie; urgency=medium
 
   * The loading screen no longer repeats a privacy promise.

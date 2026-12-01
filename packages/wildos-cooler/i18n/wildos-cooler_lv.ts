@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>Pievieno…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>Pievienot attēlu</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>Attēli (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>CPU noslodze</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° šķ.</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>Šo attēlu nevarēja atvērt</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>Šis attēls ir lielāks par 32 MB</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>Cooler mapi nevarēja izveidot</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>Šo attēlu nevarēja nolasīt</translation>
         </message>
     </context>
     <context>
@@ -478,6 +541,46 @@
             <source>At its limit</source>
             <translation>Pie robežas</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>Paisums</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Ciparnīca</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Pāris</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Trio</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Vienkāršs</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Pulss</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Stabiņi</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Liels pulkstenis</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Rādītāji</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Kaudze</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -547,6 +650,46 @@
         <message>
             <source>At its limit</source>
             <translation>Pie robežas</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>Paisums</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Ciparnīca</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Pāris</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Trio</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Vienkāršs</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Pulss</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Stabiņi</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Liels pulkstenis</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Rādītāji</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Kaudze</translation>
         </message>
     </context>
     <context>
@@ -994,6 +1137,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1054,6 +1208,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>Mirgošana dažas sekundes rāda zonu baltu, lai redzētu, kura tā ir. Nosaukumi, formas un skaitļi tiek glabāti šajā datorā.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>Noņemt %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1, pēdējā minūte</translation>
         </message>
     </context>
     <context>
@@ -1139,10 +1318,6 @@
             <translation>Šajā datorā nav atrasta GPU temperatūra</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>Blakus, Pēdējā minūte mainās pēc kārtas</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1153,10 +1328,6 @@
         <message>
             <source>Both</source>
             <translation>Abi</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>Ekrāna izskati</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1173,10 +1344,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>Izmantot manas motīva krāsas</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>Izskati mainās, kad mainat motīvu</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1221,6 +1388,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>CPU pie robežas 2 min</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>Rītausma</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Krēsla</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>Kvēle</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Sūna</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Balts</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>Motīvs</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Attēls</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Aizpildīt ekrānu</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>Rādīt visu</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>Rādījums virsū</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Nav</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>Viens</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU un GPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>Aptumšot attēlu</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>Rādījums kļūst labāk saskatāms</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>Gredzena krāsa</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>Divas krāsas saplūst pa gredzenu</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>Jūsu pašu</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>No</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>Līdz</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>Kļūt sarkanam, kad karsts</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>No 80 grādiem, neatkarīgi no iestatītās krāsas</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Izteiksmīgie</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF, PNG, JPG vai WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>Klasiskie</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>Klasiskie izskati mainās, kad maināt motīvu</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>Blakus, Pēdējā minūte un Pulss mainās pārmaiņus</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1270,6 +1556,20 @@
         <message>
             <source>Back in sync</source>
             <translation>Atkal sinhronizēts</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>Šķidrums %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>Šķidrums</translation>
         </message>
     </context>
     <context>

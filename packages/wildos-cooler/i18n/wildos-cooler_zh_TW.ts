@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>正在加入…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>加入圖片</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>圖片 (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>CPU 負載</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° 液體</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>無法開啟該圖片</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>該圖片超過 32 MB</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>無法建立您的 Cooler 資料夾</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>無法讀取該圖片</translation>
         </message>
     </context>
     <context>
@@ -474,6 +537,46 @@
             <source>At its limit</source>
             <translation>已達上限</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>潮汐</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>錶盤</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>雙顯</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>三顯</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>簡潔</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>脈動</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>長條</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>大時鐘</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>指針</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>堆疊</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -543,6 +646,46 @@
         <message>
             <source>At its limit</source>
             <translation>已達上限</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>潮汐</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>錶盤</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>雙顯</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>三顯</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>簡潔</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>脈動</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>長條</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>大時鐘</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>指針</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>堆疊</translation>
         </message>
     </context>
     <context>
@@ -990,6 +1133,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1050,6 +1204,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>閃爍會讓區域閃爍白光數秒，讓您看出是哪一個。名稱、形狀和數量會保存在這部電腦上。</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>移除 %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1，最近一分鐘</translation>
         </message>
     </context>
     <context>
@@ -1135,10 +1314,6 @@
             <translation>這部電腦上找不到 GPU 溫度</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>並排顯示時，「最近一分鐘」會輪流顯示</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1149,10 +1324,6 @@
         <message>
             <source>Both</source>
             <translation>兩者</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>畫面</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1169,10 +1340,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>使用我的佈景主題色彩</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>變更佈景主題時，畫面也會跟著改變</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1217,6 +1384,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>CPU 達上限 2 分鐘</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>黎明</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>黃昏</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>餘燼</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>苔蘚</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>白色</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>佈景主題</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>圖片</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>填滿螢幕</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>完整顯示</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>讀數疊加</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>無</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>一個</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU 和 GPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>調暗圖片</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>讓讀數更清楚</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>圓環色彩</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>兩種色彩沿圓環漸層</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>自訂</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>起始</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>結束</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>過熱時變紅</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>從 80 度起，不論設定何種色彩</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>醒目</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF、PNG、JPG 或 WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>經典</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>經典畫面會隨佈景主題改變</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>並排顯示，最近一分鐘和脈動輪流顯示</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1266,6 +1552,20 @@
         <message>
             <source>Back in sync</source>
             <translation>已恢復同步</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>水冷液 %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>水冷液</translation>
         </message>
     </context>
     <context>

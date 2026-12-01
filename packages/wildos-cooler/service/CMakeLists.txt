@@ -4,7 +4,7 @@ install(DIRECTORY wildos_cooler DESTINATION lib/wildos-cooler
     FILES_MATCHING PATTERN "*.py"
     PATTERN "__pycache__" EXCLUDE
 )
-install(PROGRAMS data/coolerd DESTINATION libexec/wildos)
+install(PROGRAMS data/coolerd data/cooler-picture DESTINATION libexec/wildos)
 # The picture the cooler keeps in its own memory, one per screen size
 # (tools/render-hold.py).
 install(FILES data/hold-240.gif data/hold-320.gif data/hold-640.gif DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos-cooler)

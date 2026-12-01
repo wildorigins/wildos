@@ -36,6 +36,22 @@ qt_add_qml_module(wildos-cooler-faces
         Streak.qml
         TickRing.qml
         HistoryGraph.qml
+        MidText.qml
+        BoldNumber.qml
+        BoldReading.qml
+        RingArc.qml
+        Tinted.qml
+        TideFace.qml
+        DialFace.qml
+        PairFace.qml
+        TrioFace.qml
+        PlainFace.qml
+        PulseFace.qml
+        BarsFace.qml
+        BigClockFace.qml
+        HandsFace.qml
+        StackFace.qml
+        PictureFace.qml
         LiquidFace.qml
         ClockFace.qml
         LastMinuteFace.qml
@@ -62,6 +78,7 @@ qt_add_shaders(wildos-cooler-faces "wildos-cooler-faces-shaders"
         shaders/hive.frag
         shaders/sweep.frag
         shaders/rainbow.frag
+        shaders/tint.frag
 )
 
 qt_add_executable(wildos-cooler-face-render

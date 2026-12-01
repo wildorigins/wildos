@@ -19,6 +19,26 @@ Item {
     // turn this off and save the extra pass.
     property bool circular: true
 
+    // The ring colour chosen on the Screen page: two colours the new faces
+    // blend along their rings (Dawn unless set), and whether a ring runs
+    // amber to red from 80 degrees whatever its colours. The classic faces
+    // leave these alone and keep their own colours or the theme's.
+    property color ringFrom: "#7fd0ff"
+    property color ringTo: "#8d7df0"
+    property bool hotRed: true
+    readonly property color hotFrom: "#ffb454"
+    readonly property color hotTo: "#ff5d5d"
+
+    function hot(celsius) {
+        return hotRed && !isNaN(celsius) && celsius >= 80
+    }
+
+    // How far round a ring a temperature fills, on the new faces' 20 to 100
+    // degree scale, never quite empty.
+    function filled(celsius) {
+        return isNaN(celsius) ? 0.02 : Math.max(0.02, Math.min(1, (celsius - 20) / 80))
+    }
+
     readonly property bool themed: themeColours !== null && themeColours !== undefined
     readonly property real unit: width / 640
 

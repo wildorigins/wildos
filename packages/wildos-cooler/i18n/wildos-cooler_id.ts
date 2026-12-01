@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>Menambahkan…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>Tambah gambar</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>Gambar (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>Beban CPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° cair</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>Gambar itu tidak dapat dibuka</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>Gambar itu lebih besar dari 32 MB</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>Folder Cooler Anda tidak dapat dibuat</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>Gambar itu tidak dapat dibaca</translation>
         </message>
     </context>
     <context>
@@ -474,6 +537,46 @@
             <source>At its limit</source>
             <translation>Pada batasnya</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>Pasang</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Piringan</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Pasangan</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Trio</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Polos</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Denyut</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Batang</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Jam besar</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Jarum</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Tumpuk</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -543,6 +646,46 @@
         <message>
             <source>At its limit</source>
             <translation>Pada batasnya</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>Pasang</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Piringan</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Pasangan</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Trio</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Polos</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Denyut</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Batang</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Jam besar</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Jarum</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Tumpuk</translation>
         </message>
     </context>
     <context>
@@ -990,6 +1133,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1050,6 +1204,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>Kedip membuat satu zona berkedip putih selama beberapa detik agar Anda tahu yang mana. Nama, bentuk, dan jumlah disimpan di PC ini.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>Hapus %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1, menit terakhir</translation>
         </message>
     </context>
     <context>
@@ -1135,10 +1314,6 @@
             <translation>Suhu GPU tidak ditemukan di PC ini</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>Berdampingan, Menit terakhir bergantian</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1149,10 +1324,6 @@
         <message>
             <source>Both</source>
             <translation>Keduanya</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>Tampilan</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1169,10 +1340,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>Gunakan warna tema saya</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>Tampilan berubah saat Anda mengganti tema</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1217,6 +1384,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>CPU pada batasnya selama 2 mnt</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>Fajar</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Senja</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>Bara</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Lumut</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Putih</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>Tema</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Gambar</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Penuhi layar</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>Tampilkan semua</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>Angka di atas gambar</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Tidak ada</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>Satu</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU dan GPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>Redupkan gambar</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>Angka jadi lebih mudah dilihat</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>Warna cincin</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>Dua warna berpadu di sepanjang cincin</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>Milik Anda</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>Dari</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>Ke</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>Jadi merah saat panas</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>Mulai 80 derajat, apa pun warna yang diatur</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Mencolok</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF, PNG, JPG atau WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>Klasik</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>Tampilan klasik berubah saat Anda mengganti tema</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>Berdampingan, Menit terakhir dan Denyut bergantian</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1266,6 +1552,20 @@
         <message>
             <source>Back in sync</source>
             <translation>Kembali tersinkron</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>Cairan %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>Cairan</translation>
         </message>
     </context>
     <context>

@@ -12,12 +12,15 @@ T.AbstractButton {
 
     property string faceId
     property bool current: false
+    // The cooler's size in the tile: 92 as the board draws it, smaller for
+    // the classic faces.
+    property real size: 92
     // The page's clock, followed only while hovered.
     property real clock: 0
     readonly property real stillTime: 1.5
 
     implicitWidth: 100
-    implicitHeight: 10 + 92 + 8 + label.implicitHeight + 9
+    implicitHeight: 10 + size + 8 + label.implicitHeight + 9
     padding: 0
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
@@ -48,18 +51,20 @@ T.AbstractButton {
         Bezel {
             y: 10
             anchors.horizontalCenter: parent.horizontalCenter
-            size: 92
+            size: tile.size
             faceId: tile.faceId
             time: tile.hovered ? tile.clock : tile.stillTime
+            moving: tile.hovered
         }
 
         Words {
             id: label
-            y: 110
+            y: 10 + tile.size + 8
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             text: tile.text
             font.weight: tile.current ? UI.Style.weightBold : 450
+            elide: Text.ElideRight
         }
 
         Rectangle {

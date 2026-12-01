@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>追加中…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>画像を追加</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>画像 (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>CPU 負荷</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° 液温</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>その画像を開けませんでした</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>その画像は 32 MB を超えています</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>Cooler フォルダーを作成できませんでした</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>その画像を読み込めませんでした</translation>
         </message>
     </context>
     <context>
@@ -474,6 +537,46 @@
             <source>At its limit</source>
             <translation>上限に達しています</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>潮</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>ダイヤル</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>ペア</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>トリオ</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>シンプル</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>パルス</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>バー</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>大きな時計</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>針</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>スタック</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -543,6 +646,46 @@
         <message>
             <source>At its limit</source>
             <translation>上限に達しています</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>潮</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>ダイヤル</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>ペア</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>トリオ</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>シンプル</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>パルス</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>バー</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>大きな時計</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>針</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>スタック</translation>
         </message>
     </context>
     <context>
@@ -990,6 +1133,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1050,6 +1204,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>点滅させると、ゾーンが数秒間白く点滅し、どれなのかを確認できます。名前、形状、数はこの PC に保存されます。</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>%1 を削除</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1、直近 1 分間</translation>
         </message>
     </context>
     <context>
@@ -1135,10 +1314,6 @@
             <translation>この PC では GPU の温度が見つかりません</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>並べて表示すると、直近 1 分間が交代で表示されます</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1149,10 +1324,6 @@
         <message>
             <source>Both</source>
             <translation>両方</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>表示</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1169,10 +1340,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>テーマの色を使う</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>テーマを変更すると表示も変わります</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1217,6 +1384,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>CPU が 2 分間上限に達したとき</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>夜明け</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>夕暮れ</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>残り火</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>苔</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>白</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>テーマ</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>画像</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>画面いっぱいに表示</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>全体を表示</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>数値を重ねて表示</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>なし</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>1 つ</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU と GPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>画像を暗くする</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>数値が見やすくなります</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>リングの色</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>2 色がリングに沿って混ざります</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>自分の画像</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>開始</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>終了</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>高温時は赤にする</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>80 度から、設定した色に関係なく</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>ボールド</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF、PNG、JPG または WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>クラシック</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>テーマを変えるとクラシックの表示も変わります</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>並べて表示、直近 1 分間とパルスは交互に表示</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1266,6 +1552,20 @@
         <message>
             <source>Back in sync</source>
             <translation>同期に戻す</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>液温 %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>液温</translation>
         </message>
     </context>
     <context>

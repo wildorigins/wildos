@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>Se adaugă…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>Adaugă o imagine</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>Imagini (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>Încărcare CPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° lichid</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>Imaginea nu a putut fi deschisă</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>Imaginea depășește 32 MB</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>Folderul Cooler nu a putut fi creat</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>Imaginea nu a putut fi citită</translation>
         </message>
     </context>
     <context>
@@ -478,6 +541,46 @@
             <source>At its limit</source>
             <translation>La limită</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>Maree</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Cadran</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Pereche</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Trio</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Simplu</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Puls</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Bare</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Ceas mare</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Ace</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Stivă</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -547,6 +650,46 @@
         <message>
             <source>At its limit</source>
             <translation>La limită</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>Maree</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Cadran</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Pereche</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Trio</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Simplu</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Puls</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Bare</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Ceas mare</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Ace</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Stivă</translation>
         </message>
     </context>
     <context>
@@ -994,6 +1137,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1054,6 +1208,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>Flash clipește o zonă în alb câteva secunde, ca să vedeți care este. Numele, formele și numărul de lumini sunt păstrate pe acest PC.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>Elimină %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1, ultimul minut</translation>
         </message>
     </context>
     <context>
@@ -1139,10 +1318,6 @@
             <translation>Nu s-a găsit nicio temperatură GPU pe acest PC</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>Alăturat, Ultimul minut alternează</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1153,10 +1328,6 @@
         <message>
             <source>Both</source>
             <translation>Ambele</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>Aspecte</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1173,10 +1344,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>Folosește culorile temei mele</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>Aspectele se schimbă când schimbați tema</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1221,6 +1388,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>CPU la limită timp de 2 min</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>Zori</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Amurg</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>Jar</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Mușchi</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Alb</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>Temă</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Imagine</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Umple ecranul</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>Afișează-o întreagă</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>Citire deasupra</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Niciuna</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>Una</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU și GPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>Estompează imaginea</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>Citirea se vede mai ușor</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>Culoarea inelului</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>Două culori se îmbină de-a lungul inelului</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>Ale tale</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>De la</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>Până la</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>Roșu când e fierbinte</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>De la 80 de grade, indiferent de culoarea setată</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Îndrăznețe</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF, PNG, JPG sau WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>Clasice</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>Aspectele clasice se schimbă când schimbați tema</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>Alăturate, Ultimul minut și Puls alternează</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1270,6 +1556,20 @@
         <message>
             <source>Back in sync</source>
             <translation>Din nou sincronizat</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>Lichid %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>Lichid</translation>
         </message>
     </context>
     <context>

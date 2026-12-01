@@ -12,6 +12,7 @@ Item {
     property real size: 92
     property alias faceId: face.faceId
     property alias time: face.time
+    property alias moving: face.moving
     readonly property real inset: Math.round(size * 0.065)
 
     implicitWidth: size

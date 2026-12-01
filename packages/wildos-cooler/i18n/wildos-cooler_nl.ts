@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>Toevoegen…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>Afbeelding toevoegen</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>Afbeeldingen (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>CPU-belasting</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° vl.</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>Die afbeelding kon niet worden geopend</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>Die afbeelding is groter dan 32 MB</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>Je Cooler-map kon niet worden gemaakt</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>Die afbeelding kon niet worden gelezen</translation>
         </message>
     </context>
     <context>
@@ -476,6 +539,46 @@
             <source>At its limit</source>
             <translation>Op zijn limiet</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>Getij</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Wijzerplaat</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Paar</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Trio</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Eenvoudig</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Puls</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Balken</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Grote klok</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Wijzers</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Stapel</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -545,6 +648,46 @@
         <message>
             <source>At its limit</source>
             <translation>Op zijn limiet</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>Getij</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Wijzerplaat</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Paar</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Trio</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Eenvoudig</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Puls</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Balken</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Grote klok</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Wijzers</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Stapel</translation>
         </message>
     </context>
     <context>
@@ -992,6 +1135,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1052,6 +1206,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>Flits laat een zone een paar seconden wit knipperen zodat je ziet welke het is. Namen, vormen en aantallen blijven op deze pc.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>%1 verwijderen</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1, laatste minuut</translation>
         </message>
     </context>
     <context>
@@ -1137,10 +1316,6 @@
             <translation>Geen GPU-temperatuur gevonden op deze pc</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>Naast elkaar, Laatste minuut wisselt af</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1151,10 +1326,6 @@
         <message>
             <source>Both</source>
             <translation>Beide</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>Weergaven</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1171,10 +1342,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>Mijn themakleuren gebruiken</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>Weergaven veranderen mee als je van thema wisselt</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1219,6 +1386,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>CPU op zijn limiet gedurende 2 min</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>Dageraad</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Schemer</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>Gloed</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Mos</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Wit</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>Thema</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Afbeelding</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Scherm vullen</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>Alles tonen</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>Meting erover</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Geen</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>Eén</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU en GPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>Afbeelding dimmen</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>Maakt de meting beter leesbaar</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>Ringkleur</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>Twee kleuren lopen in elkaar over langs de ring</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>Je eigen</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>Van</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>Naar</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>Rood worden als het heet is</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>Vanaf 80 graden, welke kleur er ook is ingesteld</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Krachtig</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF, PNG, JPG of WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>Klassiek</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>Klassieke weergaven veranderen als je van thema wisselt</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>Naast elkaar, Laatste minuut en Puls wisselen elkaar af</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1268,6 +1554,20 @@
         <message>
             <source>Back in sync</source>
             <translation>Weer gesynchroniseerd</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>Vloeistof %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>Vloeistof</translation>
         </message>
     </context>
     <context>

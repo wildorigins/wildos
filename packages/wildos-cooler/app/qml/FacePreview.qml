@@ -14,6 +14,9 @@ Item {
 
     property string faceId
     property real time: 0
+    // Off for a face that should stand still, such as a tile not under the
+    // pointer: an animated picture then holds its first frame.
+    property bool moving: true
     readonly property bool drawn: loader.status === Loader.Ready
 
     implicitWidth: 80
@@ -41,6 +44,12 @@ Item {
             target: loader.item
             property: "time"
             value: preview.time
+            when: preview.drawn
+        }
+        Binding {
+            target: loader.item
+            property: "moving"
+            value: preview.moving
             when: preview.drawn
         }
         Binding {

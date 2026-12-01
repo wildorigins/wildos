@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>جارٍ الإضافة…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>إضافة صورة</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>صور (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>حمل CPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° سائل</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>تعذر فتح هذه الصورة</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>هذه الصورة أكبر من 32 ميغابايت</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>تعذر إنشاء مجلد Cooler الخاص بك</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>تعذرت قراءة هذه الصورة</translation>
         </message>
     </context>
     <context>
@@ -484,6 +547,46 @@
             <source>At its limit</source>
             <translation>عند حدّه الأقصى</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>المدّ</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>القرص</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>الزوج</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>الثلاثي</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>البسيط</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>النبض</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>الأشرطة</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>الساعة الكبيرة</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>العقارب</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>المكدّس</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -553,6 +656,46 @@
         <message>
             <source>At its limit</source>
             <translation>عند حدّه الأقصى</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>المدّ</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>القرص</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>الزوج</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>الثلاثي</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>البسيط</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>النبض</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>الأشرطة</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>الساعة الكبيرة</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>العقارب</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>المكدّس</translation>
         </message>
     </context>
     <context>
@@ -1000,6 +1143,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1060,6 +1214,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>يجعل الوميض منطقة تومض بالأبيض لبضع ثوانٍ لترى أيها هي. تُحفظ الأسماء والأشكال والأعداد على هذا الكمبيوتر.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>إزالة %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1، آخر دقيقة</translation>
         </message>
     </context>
     <context>
@@ -1145,10 +1324,6 @@
             <translation>لم يتم العثور على درجة حرارة GPU على هذا الكمبيوتر</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>جنبًا إلى جنب، وتتناوب واجهة آخر دقيقة</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1159,10 +1334,6 @@
         <message>
             <source>Both</source>
             <translation>كلاهما</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>الواجهات</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1179,10 +1350,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>استخدام ألوان سمتي</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>تتغير الواجهات عند تغيير السمة</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1227,6 +1394,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>CPU عند حدّه الأقصى لمدة دقيقتين</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>الفجر</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>الغسق</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>الجمر</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>الطحلب</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>أبيض</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>السمة</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>الصورة</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>ملء الشاشة</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>إظهارها كاملة</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>القراءة فوقها</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>لا شيء</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>واحدة</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU وGPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>تعتيم الصورة</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>يجعل القراءة أوضح</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>لون الحلقة</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>لونان يمتزجان على طول الحلقة</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>صورك</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>من</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>إلى</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>التحول إلى الأحمر عند السخونة</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>من 80 درجة، أيًا كان اللون المضبوط</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>الجريئة</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF أو PNG أو JPG أو WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>الكلاسيكية</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>تتغير الواجهات الكلاسيكية عند تغيير السمة</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>جنبًا إلى جنب، وتتناوب آخر دقيقة والنبض</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1276,6 +1562,20 @@
         <message>
             <source>Back in sync</source>
             <translation>العودة إلى التزامن</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>السائل %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>السائل</translation>
         </message>
     </context>
     <context>

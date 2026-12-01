@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>Tilføjer…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>Tilføj et billede</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>Billeder (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>CPU-belastning</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° væske</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>Billedet kunne ikke åbnes</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>Billedet er større end 32 MB</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>Din Cooler-mappe kunne ikke oprettes</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>Billedet kunne ikke læses</translation>
         </message>
     </context>
     <context>
@@ -476,6 +539,46 @@
             <source>At its limit</source>
             <translation>Ved grænsen</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>Tidevand</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Skive</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Par</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Trio</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Enkel</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Puls</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Søjler</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Stort ur</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Visere</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Stak</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -545,6 +648,46 @@
         <message>
             <source>At its limit</source>
             <translation>Ved grænsen</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>Tidevand</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Skive</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Par</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Trio</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Enkel</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Puls</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Søjler</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Stort ur</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Visere</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Stak</translation>
         </message>
     </context>
     <context>
@@ -992,6 +1135,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1052,6 +1206,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>Flash blinker en zone i hvidt i nogle sekunder, så du kan se, hvilken det er. Navne, former og antal gemmes på denne pc.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>Fjern %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1, seneste minut</translation>
         </message>
     </context>
     <context>
@@ -1137,10 +1316,6 @@
             <translation>Ingen GPU-temperatur fundet på denne pc</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>Side om side, Seneste minut skiftes til</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1151,10 +1326,6 @@
         <message>
             <source>Both</source>
             <translation>Begge</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>Motiver</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1171,10 +1342,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>Brug mine temafarver</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>Motiverne skifter, når du skifter tema</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1219,6 +1386,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>CPU ved sin grænse i 2 min.</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>Daggry</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Skumring</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>Glød</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Mos</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Hvid</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>Tema</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Billede</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Fyld skærmen</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>Vis det hele</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>Måling ovenpå</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Ingen</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>Én</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU og GPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>Dæmp billedet</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>Gør målingen lettere at se</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>Ringfarve</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>To farver glider over i hinanden langs ringen</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>Dine egne</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>Fra</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>Til</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>Rød ved varme</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>Fra 80 grader, uanset hvilken farve der er valgt</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Kraftige</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF, PNG, JPG eller WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>Klassiske</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>Klassiske motiver skifter, når du skifter tema</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>Side om side, Seneste minut og Puls skiftes</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1268,6 +1554,20 @@
         <message>
             <source>Back in sync</source>
             <translation>Synkroniseret igen</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>Væske %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>Væske</translation>
         </message>
     </context>
     <context>

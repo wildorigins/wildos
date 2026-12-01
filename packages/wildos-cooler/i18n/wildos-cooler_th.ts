@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>กำลังเพิ่ม…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>เพิ่มรูปภาพ</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>รูปภาพ (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>โหลด CPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° ของเหลว</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>เปิดรูปภาพนั้นไม่ได้</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>รูปภาพนั้นใหญ่กว่า 32 MB</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>สร้างโฟลเดอร์ Cooler ของคุณไม่ได้</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>อ่านรูปภาพนั้นไม่ได้</translation>
         </message>
     </context>
     <context>
@@ -474,6 +537,46 @@
             <source>At its limit</source>
             <translation>ถึงขีดจำกัด</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>กระแสน้ำ</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>หน้าปัด</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>คู่</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>สามค่า</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>เรียบ</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>ชีพจร</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>แท่ง</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>นาฬิกาใหญ่</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>เข็ม</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>ซ้อน</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -543,6 +646,46 @@
         <message>
             <source>At its limit</source>
             <translation>ถึงขีดจำกัด</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>กระแสน้ำ</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>หน้าปัด</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>คู่</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>สามค่า</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>เรียบ</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>ชีพจร</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>แท่ง</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>นาฬิกาใหญ่</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>เข็ม</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>ซ้อน</translation>
         </message>
     </context>
     <context>
@@ -990,6 +1133,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1050,6 +1204,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>แฟลชจะกะพริบโซนเป็นสีขาวสองสามวินาทีเพื่อให้คุณเห็นว่าโซนไหน ชื่อ รูปร่าง และจำนวนถูกเก็บไว้ในพีซีเครื่องนี้</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>เอา %1 ออก</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1 นาทีที่ผ่านมา</translation>
         </message>
     </context>
     <context>
@@ -1135,10 +1314,6 @@
             <translation>ไม่พบอุณหภูมิ GPU ในพีซีเครื่องนี้</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>แสดงเคียงข้างกัน นาทีที่ผ่านมาจะสลับกันแสดง</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>CPU</translation>
         </message>
@@ -1149,10 +1324,6 @@
         <message>
             <source>Both</source>
             <translation>ทั้งคู่</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>หน้าจอแสดงผล</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1169,10 +1340,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>ใช้สีของชุดรูปแบบของฉัน</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>หน้าจอแสดงผลจะเปลี่ยนเมื่อคุณเปลี่ยนชุดรูปแบบ</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1217,6 +1384,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>CPU ถึงขีดจำกัดเป็นเวลา 2 นาที</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>รุ่งอรุณ</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>สนธยา</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>ถ่านไฟ</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>มอส</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>ขาว</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>ชุดรูปแบบ</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>รูปภาพ</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>เต็มหน้าจอ</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>แสดงทั้งหมด</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>แสดงค่าทับรูป</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>ไม่มี</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>หนึ่ง</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>CPU และ GPU</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>หรี่รูปภาพ</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>ช่วยให้อ่านค่าได้ง่ายขึ้น</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>สีวงแหวน</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>สองสีไล่ระดับไปตามวงแหวน</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>ของคุณเอง</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>จาก</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>ถึง</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>เปลี่ยนเป็นสีแดงเมื่อร้อน</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>ตั้งแต่ 80 องศา ไม่ว่าจะตั้งสีใดไว้</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>หนา</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF, PNG, JPG หรือ WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>คลาสสิก</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>หน้าจอคลาสสิกจะเปลี่ยนเมื่อคุณเปลี่ยนชุดรูปแบบ</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>แสดงคู่กัน ส่วนนาทีที่ผ่านมาและชีพจรจะสลับกัน</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>CPU  %1°   GPU  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1266,6 +1552,20 @@
         <message>
             <source>Back in sync</source>
             <translation>ซิงค์กันอีกครั้ง</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>ของเหลว %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>ของเหลว</translation>
         </message>
     </context>
     <context>

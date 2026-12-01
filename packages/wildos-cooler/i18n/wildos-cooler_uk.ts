@@ -165,6 +165,50 @@
         </message>
     </context>
     <context>
+        <name>AddPictureTile</name>
+        <message>
+            <source>Adding…</source>
+            <translation>Додавання…</translation>
+        </message>
+        <message>
+            <source>Add a picture</source>
+            <translation>Додати зображення</translation>
+        </message>
+        <message>
+            <source>Pictures (*.gif *.png *.jpg *.jpeg *.webp)</source>
+            <translation>Зображення (*.gif *.png *.jpg *.jpeg *.webp)</translation>
+        </message>
+    </context>
+    <context>
+        <name>BarsFace</name>
+        <message>
+            <source>CPU load</source>
+            <translation>Навантаження ЦП</translation>
+        </message>
+    </context>
+    <context>
+        <name>BigClockFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>ЦП  %1°   ГП  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
+        </message>
+    </context>
+    <context>
+        <name>BoldReading</name>
+        <message>
+            <source>CPU</source>
+            <translation>ЦП</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>ГП</translation>
+        </message>
+    </context>
+    <context>
         <name>BothFace</name>
         <message>
             <source>LAST MINUTE</source>
@@ -192,6 +236,25 @@
         <message>
             <source>%1° liq</source>
             <translation>%1° рід.</translation>
+        </message>
+    </context>
+    <context>
+        <name>CoolerApp</name>
+        <message>
+            <source>That picture could not be opened</source>
+            <translation>Не вдалося відкрити це зображення</translation>
+        </message>
+        <message>
+            <source>That picture is larger than 32 MB</source>
+            <translation>Це зображення більше за 32 МБ</translation>
+        </message>
+        <message>
+            <source>Your Cooler folder could not be made</source>
+            <translation>Не вдалося створити вашу теку Cooler</translation>
+        </message>
+        <message>
+            <source>That picture could not be read</source>
+            <translation>Не вдалося прочитати це зображення</translation>
         </message>
     </context>
     <context>
@@ -478,6 +541,46 @@
             <source>At its limit</source>
             <translation>На межі</translation>
         </message>
+        <message>
+            <source>Tide</source>
+            <translation>Приплив</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Циферблат</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Пара</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Тріо</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Простий</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Пульс</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Стовпці</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Великий годинник</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Стрілки</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Стос</translation>
+        </message>
     </context>
     <context>
         <name>FlashButton</name>
@@ -547,6 +650,46 @@
         <message>
             <source>At its limit</source>
             <translation>На межі</translation>
+        </message>
+        <message>
+            <source>Tide</source>
+            <translation>Приплив</translation>
+        </message>
+        <message>
+            <source>Dial</source>
+            <translation>Циферблат</translation>
+        </message>
+        <message>
+            <source>Pair</source>
+            <translation>Пара</translation>
+        </message>
+        <message>
+            <source>Trio</source>
+            <translation>Тріо</translation>
+        </message>
+        <message>
+            <source>Plain</source>
+            <translation>Простий</translation>
+        </message>
+        <message>
+            <source>Pulse</source>
+            <translation>Пульс</translation>
+        </message>
+        <message>
+            <source>Bars</source>
+            <translation>Стовпці</translation>
+        </message>
+        <message>
+            <source>Big clock</source>
+            <translation>Великий годинник</translation>
+        </message>
+        <message>
+            <source>Hands</source>
+            <translation>Стрілки</translation>
+        </message>
+        <message>
+            <source>Stack</source>
+            <translation>Стос</translation>
         </message>
     </context>
     <context>
@@ -994,6 +1137,17 @@
         </message>
     </context>
     <context>
+        <name>PairFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>ЦП</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>ГП</translation>
+        </message>
+    </context>
+    <context>
         <name>PartView</name>
         <message>
             <source>%1 · %2 · %3</source>
@@ -1054,6 +1208,31 @@
         <message>
             <source>Flash blinks a zone white for a few seconds so you can see which one it is. Names, shapes and counts are kept on this PC.</source>
             <translation>Спалах блимає зоною білим на кілька секунд, щоб ви бачили, яка це зона. Назви, форми й кількості зберігаються на цьому ПК.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureFace</name>
+        <message>
+            <source>CPU</source>
+            <translation>ЦП</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>ГП</translation>
+        </message>
+    </context>
+    <context>
+        <name>PictureTile</name>
+        <message>
+            <source>Remove %1</source>
+            <translation>Вилучити %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>PulseFace</name>
+        <message>
+            <source>%1, last minute</source>
+            <translation>%1, остання хвилина</translation>
         </message>
     </context>
     <context>
@@ -1139,10 +1318,6 @@
             <translation>На цьому ПК не знайдено температури GPU</translation>
         </message>
         <message>
-            <source>Side by side, Last minute takes turns</source>
-            <translation>Поруч, «Остання хвилина» змінюється по черзі</translation>
-        </message>
-        <message>
             <source>CPU</source>
             <translation>ЦП</translation>
         </message>
@@ -1153,10 +1328,6 @@
         <message>
             <source>Both</source>
             <translation>Обидва</translation>
-        </message>
-        <message>
-            <source>Faces</source>
-            <translation>Вигляди</translation>
         </message>
         <message>
             <source>Click one to send it to the cooler</source>
@@ -1173,10 +1344,6 @@
         <message>
             <source>Use my theme colours</source>
             <translation>Використовувати кольори моєї теми</translation>
-        </message>
-        <message>
-            <source>Faces change when you change theme</source>
-            <translation>Вигляди змінюються, коли ви змінюєте тему</translation>
         </message>
         <message>
             <source>Dim when the PC is idle</source>
@@ -1221,6 +1388,125 @@
         <message>
             <source>CPU at its limit for 2 min</source>
             <translation>ЦП на межі протягом 2 хв</translation>
+        </message>
+        <message>
+            <source>Dawn</source>
+            <translation>Світанок</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Сутінки</translation>
+        </message>
+        <message>
+            <source>Ember</source>
+            <translation>Жар</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Мох</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Білий</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation>Тема</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Зображення</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Заповнити екран</translation>
+        </message>
+        <message>
+            <source>Show it all</source>
+            <translation>Показати повністю</translation>
+        </message>
+        <message>
+            <source>Reading on top</source>
+            <translation>Показник поверх</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Немає</translation>
+        </message>
+        <message>
+            <source>One</source>
+            <translation>Один</translation>
+        </message>
+        <message>
+            <source>CPU and GPU</source>
+            <translation>ЦП і ГП</translation>
+        </message>
+        <message>
+            <source>Dim the picture</source>
+            <translation>Приглушити зображення</translation>
+        </message>
+        <message>
+            <source>Makes the reading easier to see</source>
+            <translation>Показник легше побачити</translation>
+        </message>
+        <message>
+            <source>Ring colour</source>
+            <translation>Колір кільця</translation>
+        </message>
+        <message>
+            <source>Two colours blend along the ring</source>
+            <translation>Два кольори змішуються вздовж кільця</translation>
+        </message>
+        <message>
+            <source>Your own</source>
+            <translation>Власні</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>Від</translation>
+        </message>
+        <message>
+            <source>To</source>
+            <translation>До</translation>
+        </message>
+        <message>
+            <source>Turn red when hot</source>
+            <translation>Червоніти під час нагріву</translation>
+        </message>
+        <message>
+            <source>From 80 degrees, whatever colour is set</source>
+            <translation>Від 80 градусів, хоч би який колір вибрано</translation>
+        </message>
+        <message>
+            <source>Bold</source>
+            <translation>Виразні</translation>
+        </message>
+        <message>
+            <source>GIF, PNG, JPG or WebP</source>
+            <translation>GIF, PNG, JPG або WebP</translation>
+        </message>
+        <message>
+            <source>Classic</source>
+            <translation>Класичні</translation>
+        </message>
+        <message>
+            <source>Classic faces change when you change theme</source>
+            <translation>Класичні вигляди змінюються разом із темою</translation>
+        </message>
+        <message>
+            <source>Side by side, Last minute and Pulse take turns</source>
+            <translation>Поруч, а Остання хвилина і Пульс чергуються</translation>
+        </message>
+    </context>
+    <context>
+        <name>StackFace</name>
+        <message>
+            <source>CPU  %1°   GPU  %2°</source>
+            <translation>ЦП  %1°   ГП  %2°</translation>
+        </message>
+        <message>
+            <source>%1  %2°</source>
+            <translation>%1  %2°</translation>
         </message>
     </context>
     <context>
@@ -1270,6 +1556,20 @@
         <message>
             <source>Back in sync</source>
             <translation>Знову синхронізовано</translation>
+        </message>
+    </context>
+    <context>
+        <name>TideFace</name>
+        <message>
+            <source>Liquid %1°</source>
+            <translation>Рідина %1°</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrioFace</name>
+        <message>
+            <source>Liquid</source>
+            <translation>Рідина</translation>
         </message>
     </context>
     <context>
