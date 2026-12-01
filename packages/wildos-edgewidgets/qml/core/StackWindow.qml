@@ -22,6 +22,11 @@ Window {
     color: "transparent"
     title: qsTr("Widgets")
     visible: false
+    // Qt moves a window to the display under the middle of its geometry, so
+    // a thin strip left at 0,0 went to the leftmost display. Starting it on
+    // its own display keeps it there; the compositor still places it.
+    x: screen ? screen.virtualX : 0
+    y: screen ? screen.virtualY : 0
     width: vertical ? thickness + EdgeMetrics.bleed : (screen ? screen.width : 800)
     height: vertical ? (screen ? screen.height : 600) : thickness + EdgeMetrics.bleed
 
