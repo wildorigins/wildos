@@ -50,6 +50,18 @@ bool Store::load()
     QDir().mkpath(m_directory);
     QFile::setPermissions(m_directory, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
 
+    // Keys used to be kept in the wallet, which asks for its password after
+    // a fingerprint sign-in. They are 0600 files in the private directory
+    // now. The wallet is read only to move a paired PC's keys over, never
+    // on a PC with nothing paired.
+    if (m_useKeychain) {
+        const QJsonArray paired = [this] {
+            QFile list(m_directory + QStringLiteral("/devices.json"));
+            return list.open(QIODevice::ReadOnly) ? QJsonDocument::fromJson(list.readAll()).array() : QJsonArray();
+        }();
+        m_useKeychain = !paired.isEmpty();
+    }
+
     const QByteArray pem = readSecret(IdentityKey);
     if (!pem.isEmpty()) {
         m_identity = Crypto::fromPrivatePem(pem);
@@ -187,13 +199,14 @@ void Store::saveDevices() const
     }
 }
 
-// The secret store first; a 0600 file in the private directory when there
-// is none (no Secret Service on a system bus, or it refused).
 QByteArray Store::readSecret(const QString &key) const
 {
+    QFile file(m_directory + QStringLiteral("/secret-") + key);
+    if (file.open(QIODevice::ReadOnly)) {
+        return file.readAll();
+    }
     if (!m_useKeychain) {
-        QFile file(m_directory + QStringLiteral("/secret-") + key);
-        return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+        return QByteArray();
     }
     QKeychain::ReadPasswordJob job(Service);
     job.setAutoDelete(false);
@@ -202,29 +215,24 @@ QByteArray Store::readSecret(const QString &key) const
     QObject::connect(&job, &QKeychain::Job::finished, &loop, &QEventLoop::quit);
     job.start();
     loop.exec();
-    if (job.error() == QKeychain::NoError) {
-        return job.binaryData();
+    if (job.error() != QKeychain::NoError) {
+        return QByteArray();
     }
-    QFile file(m_directory + QStringLiteral("/secret-") + key);
-    return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+    const QByteArray value = job.binaryData();
+    if (writeSecret(key, value)) {
+        QKeychain::DeletePasswordJob remove(Service);
+        remove.setAutoDelete(false);
+        remove.setKey(key);
+        QEventLoop removed;
+        QObject::connect(&remove, &QKeychain::Job::finished, &removed, &QEventLoop::quit);
+        remove.start();
+        removed.exec();
+    }
+    return value;
 }
 
 bool Store::writeSecret(const QString &key, const QByteArray &value) const
 {
-    QKeychain::WritePasswordJob job(Service);
-    job.setAutoDelete(false);
-    job.setKey(key);
-    job.setBinaryData(value);
-    if (m_useKeychain) {
-        QEventLoop loop;
-        QObject::connect(&job, &QKeychain::Job::finished, &loop, &QEventLoop::quit);
-        job.start();
-        loop.exec();
-    }
-    if (m_useKeychain && job.error() == QKeychain::NoError) {
-        QFile::remove(m_directory + QStringLiteral("/secret-") + key);
-        return true;
-    }
     QSaveFile file(m_directory + QStringLiteral("/secret-") + key);
     if (!file.open(QIODevice::WriteOnly)) {
         return false;
@@ -236,14 +244,5 @@ bool Store::writeSecret(const QString &key, const QByteArray &value) const
 
 void Store::deleteSecret(const QString &key) const
 {
-    if (m_useKeychain) {
-        QKeychain::DeletePasswordJob job(Service);
-        job.setAutoDelete(false);
-        job.setKey(key);
-        QEventLoop loop;
-        QObject::connect(&job, &QKeychain::Job::finished, &loop, &QEventLoop::quit);
-        job.start();
-        loop.exec();
-    }
     QFile::remove(m_directory + QStringLiteral("/secret-") + key);
 }

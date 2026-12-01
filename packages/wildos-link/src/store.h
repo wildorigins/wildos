@@ -21,15 +21,15 @@ struct DeviceRecord {
 };
 
 // This device's identity key and the paired devices. Secrets (the identity
-// key, each pair secret) go to the system secret store through QtKeychain;
-// where there is none (Wild OS Mobile's system service) they go to files
-// only root can read. Everything else is devices.json beside them.
+// key, each pair secret) are files only their owner can read, beside
+// devices.json. Keys an older version kept in the system secret store are
+// moved out of it the first time they are read.
 class Store : public QObject
 {
     Q_OBJECT
 
 public:
-    // useKeychain false keeps every secret in the directory (wildos-link-peer).
+    // useKeychain false never looks in the secret store (wildos-link-peer).
     explicit Store(const QString &directory, bool useKeychain = true, QObject *parent = nullptr);
 
     // Loads or makes the identity key, then the paired devices.
