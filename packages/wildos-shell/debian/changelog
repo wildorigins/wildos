@@ -1,3 +1,11 @@
+wildos-shell (0.1.57) trixie; urgency=medium
+
+  * Start, quick settings, the calendar and other popups give their memory
+    back half a minute after they close, about 100 MB on a 4K screen. Line
+    icons are drawn again when a popup next opens.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 17:02:49 +0000
+
 wildos-shell (0.1.56) trixie; urgency=medium
 
   * Docked windows, off until turned on in Settings: windows fill the

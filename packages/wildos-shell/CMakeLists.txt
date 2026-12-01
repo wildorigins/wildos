@@ -22,7 +22,7 @@ qt_add_qml_module(wildosshell
             src/underglow.cpp src/underglow.h src/underglowsettings.cpp src/underglowsettings.h
             src/session.cpp src/session.h src/shellrequests.cpp src/shellrequests.h src/keepawake.cpp src/keepawake.h
             src/topbarsettings.cpp src/topbarsettings.h src/barshadow.cpp src/barshadow.h
-            src/nvidiagpu.cpp src/nvidiagpu.h
+            src/nvidiagpu.cpp src/nvidiagpu.h src/popuprelease.cpp src/popuprelease.h
             src/drmgpu.cpp src/drmgpu.h src/diskstats.cpp src/diskstats.h
             src/linkedphone.cpp src/linkedphone.h
             src/applauncher.cpp src/applauncher.h src/keyboardname.cpp src/keyboardname.h
