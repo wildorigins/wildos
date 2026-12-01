@@ -273,7 +273,7 @@ PageScroll {
                 return (Updates.progress > 0 ? qsTr("%1% done.").arg(Updates.progress) : qsTr("Getting ready."))
                     + (Updates.detail.length > 0 ? " " + qsTr("Now: %1.").arg(Updates.detail) : "");
             case "available":
-                return (Updates.securityCount > 0 ? qsTr("Install them now to stay protected.") + " " : "") + page.lastChecked;
+                return (Updates.securityCount > 0 ? qsTr("Install them now to stay protected.") + " " : "") + page.version + " " + page.lastChecked;
             case "installed":
                 return Updates.restartNeeded
                     ? (page.restartAt.length > 0 ? qsTr("Wild OS will restart %1, as you chose.").arg(page.restartAt.charAt(0).toLowerCase() + page.restartAt.slice(1)) : qsTr("Some updates only take effect after a restart."))
