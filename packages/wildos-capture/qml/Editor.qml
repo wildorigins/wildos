@@ -366,7 +366,10 @@ UI.AppWindow {
 
     Shortcut { sequences: [StandardKey.Undo]; enabled: !win.typing; onActivated: win.undo() }
     Shortcut { sequences: [StandardKey.Redo, "Ctrl+Y"]; enabled: !win.typing; onActivated: win.redo() }
-    Shortcut { sequences: [StandardKey.Save]; onActivated: win.save(null) }
+    // Save asks where, as Snipping Tool does: the shot is already in
+    // Pictures › Screenshots, so a Save that only wrote it there again looked
+    // like it did nothing. A scanned page still goes straight back.
+    Shortcut { sequences: [StandardKey.Save]; onActivated: win.scanPage ? win.save(null) : win.saveAs() }
     Shortcut { sequence: "Ctrl+Shift+S"; enabled: !win.scanPage; onActivated: win.saveAs() }
     Shortcut { sequences: [StandardKey.ZoomIn, "Ctrl+="]; onActivated: win.zoomTo(win.zoom * 1.25) }
     Shortcut { sequences: [StandardKey.ZoomOut]; onActivated: win.zoomTo(win.zoom / 1.25) }
@@ -566,8 +569,8 @@ UI.AppWindow {
                     primary: true
                     iconName: "save"
                     text: qsTr("Save")
-                    tip: win.scanPage ? "" : qsTr("Save (Ctrl+S). Ctrl+Shift+S lets you choose where.")
-                    onClicked: win.save(null)
+                    tip: win.scanPage ? "" : qsTr("Save") + " (Ctrl+S)"
+                    onClicked: win.scanPage ? win.save(null) : win.saveAs()
                 }
             }
         }

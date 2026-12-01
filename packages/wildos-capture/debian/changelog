@@ -1,3 +1,10 @@
+wildos-capture (0.1.14) trixie; urgency=medium
+
+  * Save opens a Save as box to pick the folder and name, as Snipping
+    Tool does. The shot is still in Pictures > Screenshots straight away.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 19:56:51 +0000
+
 wildos-capture (0.1.13) trixie; urgency=medium
 
   * The loading screen says what the app does, instead of repeating that
