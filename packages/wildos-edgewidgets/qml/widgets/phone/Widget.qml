@@ -11,10 +11,10 @@ import org.wildos.edgewidgets
 // Settings, until the phone can open full size in a window of its own, and
 // marks what was new as seen.
 //
-// The signal bars show only while the phone reports a mobile network, and
-// the screen only while the phone sends a picture of it (not while it is
-// locked or dark); the frame holds the accent until then. Nothing is drawn
-// made up.
+// The signal bars show only while the phone reports a mobile network. The
+// frame shows the picture of its home screen the phone sends when it
+// connects, kept from then on, and holds the accent until the first one
+// arrives. Nothing is drawn made up.
 EdgeWidget {
     id: widget
 
@@ -227,11 +227,13 @@ EdgeWidget {
 
                 UI.Label {
                     Layout.fillWidth: true
-                    visible: !widget.strip
+                    // "You're all caught up" says enough on its own; only a phone
+                    // out of reach gets a second line.
+                    visible: !widget.strip && !phone.reachable
                     size: 12
                     color: UI.Style.inkMuted
                     elide: Text.ElideRight
-                    text: phone.reachable ? qsTr("Messages and calls show up here") : qsTr("Not connected")
+                    text: qsTr("Not connected")
                 }
             }
         }

@@ -29,6 +29,18 @@ QVariantMap unwrap(const QVariant &value)
     }
     return value.toMap();
 }
+
+// Kept across restarts; cleared when the phone is unpaired.
+QString cacheFolder()
+{
+    const QString cache = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation);
+    if (cache.isEmpty()) {
+        return QString();
+    }
+    const QString folder = cache + QStringLiteral("/wildos-edgewidgets");
+    QDir().mkpath(folder);
+    return folder;
+}
 }
 
 PhoneState::PhoneState(QObject *parent)
@@ -41,8 +53,6 @@ PhoneState::PhoneState(QObject *parent)
     QDir().mkpath(m_directory);
     m_watcher.addPath(m_directory);
     connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, &PhoneState::readPaired);
-    m_screenTimer.setInterval(30 * 1000);
-    connect(&m_screenTimer, &QTimer::timeout, this, &PhoneState::requestScreen);
     connect(PhoneScreen::instance(), &PhoneScreen::changed, this, &PhoneState::changed);
     connect(PhoneScreen::instance(), &PhoneScreen::seen, this, [this] {
         if (hasNews()) {
@@ -78,7 +88,7 @@ void PhoneState::readPaired()
     m_battery = -1;
     m_charging = false;
     m_signal = -1;
-    PhoneScreen::instance()->drop();
+    PhoneScreen::instance()->restore(m_id);
     Q_EMIT changed();
     if (!m_id.isEmpty()) {
         connectService();
@@ -117,9 +127,6 @@ void PhoneState::apply(const QVariantMap &device)
     m_battery = m_reachable ? device.value(QStringLiteral("battery"), -1).toInt() : -1;
     m_charging = device.value(QStringLiteral("charging")).toBool();
     m_signal = m_reachable ? device.value(QStringLiteral("signal"), -1).toInt() : -1;
-    if (!m_reachable) {
-        PhoneScreen::instance()->drop();
-    }
     Q_EMIT changed();
     if (m_reachable && !wasReachable) {
         requestScreen();
@@ -255,10 +262,7 @@ void PhoneState::setWatching(bool watching)
     }
     m_watching = watching;
     if (m_watching) {
-        m_screenTimer.start();
         requestScreen();
-    } else {
-        m_screenTimer.stop();
     }
     Q_EMIT changed();
 }
@@ -284,7 +288,7 @@ void PhoneScreen::request(const QString &deviceId)
     }
     m_lastRequest = now;
     QDBusMessage call = QDBusMessage::createMethodCall(Service, Path, Service, QStringLiteral("Send"));
-    call << deviceId << QStringLiteral("wildos.screen.request") << QStringLiteral("{\"maxWidth\":160}");
+    call << deviceId << QStringLiteral("wildos.screen.request") << QStringLiteral("{}");
     // A phone that does not offer pictures (an older Wild OS Mobile, or its
     // switch is off) answers FeatureOff; the frame keeps the accent.
     QDBusConnection::sessionBus().asyncCall(call);
@@ -297,10 +301,8 @@ void PhoneScreen::receive(const QString &deviceId, qint64 packetId, bool hasPayl
         return;
     }
     m_lastPacket = packetId;
-    // Locked or dark: no picture rather than an old one.
+    // "Unavailable" only means the phone has no picture yet: keep ours.
     if (!hasPayload || unavailable) {
-        drop();
-        Q_EMIT changed();
         return;
     }
     fetch(deviceId, packetId);
@@ -311,11 +313,10 @@ void PhoneScreen::fetch(const QString &deviceId, qint64 packetId)
     if (m_fetching) {
         return;
     }
-    const QString runtime = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
-    if (runtime.isEmpty()) {
+    const QString folder = cacheFolder();
+    if (folder.isEmpty()) {
         return;
     }
-    const QString folder = runtime + QStringLiteral("/wildos-edgewidgets");
     QDir().mkpath(folder);
     auto *part = new QFile(folder + QStringLiteral("/phone-screen.part"), this);
     if (!part->open(QIODevice::WriteOnly | QIODevice::Truncate)) {
@@ -327,13 +328,13 @@ void PhoneScreen::fetch(const QString &deviceId, qint64 packetId)
     QDBusMessage call = QDBusMessage::createMethodCall(Service, Path, Service, QStringLiteral("FetchPayload"));
     call << deviceId << packetId << QVariant::fromValue(QDBusUnixFileDescriptor(part->handle()));
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call, 30 * 1000), this);
-    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, part, folder](QDBusPendingCallWatcher *w) {
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, part, folder, deviceId](QDBusPendingCallWatcher *w) {
         w->deleteLater();
         m_fetching = false;
         part->close();
         const bool ok = w->reply().type() == QDBusMessage::ReplyMessage;
-        // A JPEG starts FF D8 and is small: a screen picture 160 wide is a
-        // few tens of kilobytes.
+        // A JPEG starts FF D8 and is small: a home screen picture 270 wide
+        // is a few tens of kilobytes.
         QByteArray head;
         if (ok && part->open(QIODevice::ReadOnly)) {
             head = part->read(2);
@@ -356,17 +357,43 @@ void PhoneScreen::fetch(const QString &deviceId, qint64 packetId)
         }
         part->deleteLater();
         m_url = QUrl::fromLocalFile(next);
+        m_deviceId = deviceId;
         if (!previous.isEmpty() && previous != next) {
             QFile::remove(previous);
+        }
+        QFile owner(folder + QStringLiteral("/phone-screen.id"));
+        if (owner.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+            owner.write(deviceId.toUtf8() + '\n' + next.section(QLatin1Char('/'), -1).toUtf8());
         }
         Q_EMIT changed();
     });
 }
 
-void PhoneScreen::drop()
+void PhoneScreen::restore(const QString &deviceId)
 {
-    if (m_url.isLocalFile()) {
-        QFile::remove(m_url.toLocalFile());
+    if (deviceId == m_deviceId && !m_url.isEmpty()) {
+        return;
     }
     m_url.clear();
+    m_deviceId.clear();
+    const QString folder = cacheFolder();
+    QFile owner(folder + QStringLiteral("/phone-screen.id"));
+    if (folder.isEmpty() || !owner.open(QIODevice::ReadOnly)) {
+        Q_EMIT changed();
+        return;
+    }
+    const QList<QByteArray> lines = owner.readAll().split('\n');
+    owner.close();
+    const QString file = lines.size() > 1 ? folder + QLatin1Char('/') + QString::fromUtf8(lines.at(1)) : QString();
+    if (!deviceId.isEmpty() && lines.size() > 1 && QString::fromUtf8(lines.at(0)) == deviceId && QFile::exists(file)) {
+        m_url = QUrl::fromLocalFile(file);
+        m_deviceId = deviceId;
+    } else {
+        // Another phone's picture, or the phone was unpaired.
+        if (!file.isEmpty()) {
+            QFile::remove(file);
+        }
+        owner.remove();
+    }
+    Q_EMIT changed();
 }

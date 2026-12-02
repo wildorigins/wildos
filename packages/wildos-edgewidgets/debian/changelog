@@ -1,3 +1,12 @@
+wildos-edgewidgets (0.1.8) trixie; urgency=medium
+
+  * The Phone widget keeps the picture of the phone's home screen that the
+    phone sends when it connects, after a restart and while the phone is out
+    of reach, instead of asking for a new one every 30 seconds.
+  * "You're all caught up" stands on its own, without a second line.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 15:53:24 +0000
+
 wildos-edgewidgets (0.1.7) trixie; urgency=medium
 
   * Widgets this PC can't show, such as Graphics without a graphics card
@@ -37,7 +46,6 @@ wildos-edgewidgets (0.1.5) trixie; urgency=medium
   * The clock in a strip starts at the top, as the design has it.
 
  -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 15:37:55 +0000
-
 
 wildos-edgewidgets (0.1.4) trixie; urgency=medium
 

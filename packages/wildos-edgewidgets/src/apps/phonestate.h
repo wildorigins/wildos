@@ -4,7 +4,6 @@
 #include <QFileSystemWatcher>
 #include <QObject>
 #include <QQmlEngine>
-#include <QTimer>
 #include <QUrl>
 
 // The linked phone for the Phone widget: its name, whether it is in reach,
@@ -14,14 +13,17 @@
 // newest text and missed call are kept in a small file so they survive a
 // restart; a one-time code is kept as "Verification code", never the code.
 //
-// While a Phone widget is on screen (watching) and the phone is in reach, a
-// small picture of its screen is asked for every 30 seconds and on
-// reconnecting (wildos.screen.request; the phone answers wildos.screen with a
-// JPEG, or "unavailable" while it is locked or its screen is off). Only the
-// newest picture is kept, in the user's runtime folder, gone at sign-out.
-// The newest picture of the phone's screen, one for every Phone widget
+// The phone sends a small picture of its home screen (wildos.screen with a
+// JPEG) by itself each time it connects; it is never a picture of an app or
+// the lock screen. The PC also asks once on reconnecting while a Phone
+// widget is on screen (wildos.screen.request), which the phone answers with
+// the same picture, or "unavailable" until it has made one. The newest
+// picture is kept in the user's cache, so it is there after a restart and
+// while the phone is out of reach, until the phone is unpaired.
+// The newest picture of the phone's home screen, one for every Phone widget
 // (there can be one on each edge): asked for at most every 20 seconds,
-// fetched once per answer, kept as one file in the runtime folder.
+// fetched once per answer, kept as one file in the cache with the phone's id
+// beside it.
 class PhoneScreen : public QObject
 {
     Q_OBJECT
@@ -31,7 +33,8 @@ public:
     QUrl url() const { return m_url; }
     void request(const QString &deviceId);
     void receive(const QString &deviceId, qint64 packetId, bool hasPayload, bool unavailable);
-    void drop();
+    // The picture kept from before, if it is this phone's.
+    void restore(const QString &deviceId);
 
 Q_SIGNALS:
     void changed();
@@ -46,6 +49,7 @@ private:
     bool m_fetching = false;
     qint64 m_lastRequest = 0;
     qint64 m_lastPacket = 0;
+    QString m_deviceId;
 };
 
 class PhoneState : public QObject
@@ -134,5 +138,4 @@ private:
     qint64 m_seenMessage = 0;
     qint64 m_seenCall = 0;
     bool m_watching = false;
-    QTimer m_screenTimer;
 };
