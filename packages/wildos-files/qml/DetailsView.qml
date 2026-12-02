@@ -196,6 +196,11 @@ FocusScope {
 
     ListView {
         id: list
+        // Renaming focuses a text box inside the view, which leaves the view
+        // holding focus afterwards; its own arrow keys would then move a
+        // selection of its own instead of the folder's (#135). Every key goes
+        // to FilesView.handleKey.
+        keyNavigationEnabled: false
         x: 14
         y: header.y + header.height + 2
         width: parent.width - 28
