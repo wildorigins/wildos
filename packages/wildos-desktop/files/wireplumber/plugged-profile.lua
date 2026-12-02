@@ -1,4 +1,4 @@
--- Wild OS: the sound setup a laptop starts on, judged by its own outputs.
+-- Wild OS: the sound setup a laptop uses, judged by what is plugged in.
 --
 -- Many laptop sound chips keep the speakers and the headphone socket in
 -- separate profiles ("HiFi (HDMI1, HDMI2, HDMI3, Headphones, ...)" and
@@ -8,12 +8,15 @@
 -- HDMI outputs make the headphones profile count as available too, so it
 -- takes over and the laptop's speakers drop out of the sound list (#124).
 --
--- This runs just before WirePlumber's own choice (device/find-best-profile)
--- and, on a card like that, picks the highest ranked profile whose own
+-- On a card like that this picks the highest ranked profile whose own
 -- outputs (anything but HDMI and DisplayPort) are actually there: the
--- speakers with the socket empty, the headphones once they are plugged in.
--- A profile the person chose themselves (device/find-stored-profile) or one
--- a rule prefers is left as it is.
+-- speakers with the socket empty, the headphones once they are plugged in,
+-- as Windows does. WirePlumber asks again each time a socket changes.
+--
+-- It runs before WirePlumber's stored profile (device/find-stored-profile).
+-- Once the speakers profile had been picked in the sound list, WirePlumber
+-- kept going back to it, and plugging headphones in did nothing. A profile
+-- picked by hand still holds until the next plug or unplug.
 
 cutils = require ("common-utils")
 log = Log.open_topic ("s-device")
@@ -25,8 +28,7 @@ end
 
 SimpleEventHook {
   name = "wildos/find-plugged-profile",
-  after = { "device/find-stored-profile", "device/find-preferred-profile" },
-  before = "device/find-best-profile",
+  before = "device/find-stored-profile",
   interests = {
     EventInterest {
       Constraint { "event.type", "=", "select-profile" },
@@ -50,27 +52,36 @@ SimpleEventHook {
     end
 
     -- For each profile: whether it has outputs of its own, and whether any
-    -- of them is there now.
+    -- of them is there now. A card is split when an output with a socket
+    -- (one that can say yes or no) belongs to only some of those profiles.
     local own = {}
     local present = {}
+    local socketed = {}
     for p in device:iterate_params ("EnumRoute") do
       local route = cutils.parseParam (p, "EnumRoute")
       if route and route.direction == "Output" and route.profiles and not external (route) then
+        local in_profiles = {}
         for _, index in ipairs (route.profiles) do
-          own [index] = true
-          if route.available ~= "no" then
-            present [index] = true
+          if profiles [index] then
+            own [index] = true
+            in_profiles [index] = true
+            if route.available ~= "no" then
+              present [index] = true
+            end
           end
+        end
+        if route.available == "yes" or route.available == "no" then
+          table.insert (socketed, in_profiles)
         end
       end
     end
 
-    -- Only a card where some profile's own output is unplugged needs this;
-    -- every other card is left to WirePlumber.
     local split = false
-    for index in pairs (own) do
-      if profiles [index] and not present [index] then
-        split = true
+    for _, in_profiles in ipairs (socketed) do
+      for index in pairs (own) do
+        if not in_profiles [index] then
+          split = true
+        end
       end
     end
     if not split then
