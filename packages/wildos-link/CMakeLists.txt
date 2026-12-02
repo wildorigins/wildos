@@ -75,6 +75,9 @@ install(FILES data/org.wildos.link.policy DESTINATION ${CMAKE_INSTALL_DATADIR}/p
 install(FILES data/org.wildos.Link.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/interfaces)
 install(FILES data/wildos-link.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
 install(FILES data/org.wildos.Link.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
+# NetworkManager ignores a profile anyone but root can read.
+install(FILES data/phone-link-usb.nmconnection DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/NetworkManager/system-connections
+    PERMISSIONS OWNER_READ OWNER_WRITE)
 
 option(BUILD_TESTING "Build the self-test" ON)
 if(BUILD_TESTING)

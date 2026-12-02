@@ -10,3 +10,9 @@ override_dh_auto_configure:
 # never runs it; installing it enables nothing.
 override_dh_installsystemduser:
 	dh_installsystemduser --no-enable
+
+# dh_fixperms would make the NetworkManager profile world-readable, and
+# NetworkManager skips profiles that are.
+override_dh_fixperms:
+	dh_fixperms
+	chmod 0600 debian/wildos-link/usr/lib/NetworkManager/system-connections/phone-link-usb.nmconnection

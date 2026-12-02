@@ -11,6 +11,7 @@
 #include <QDBusMetaType>
 #include <QDateTime>
 #include <QFile>
+#include <QFileInfo>
 #include <QProcess>
 #include <QHostInfo>
 #include <QJsonDocument>
@@ -467,7 +468,9 @@ void Service::dialUsbPeer()
 {
     const auto interfaces = QNetworkInterface::allInterfaces();
     for (const QNetworkInterface &interface : interfaces) {
-        if (!interface.name().startsWith(QLatin1String("usb")) || !(interface.flags() & QNetworkInterface::IsUp)) {
+        // Debian names USB network adapters after their MAC (enx...), not usb0.
+        const QString device = QFileInfo(QStringLiteral("/sys/class/net/%1/device").arg(interface.name())).canonicalFilePath();
+        if (!device.contains(QLatin1String("/usb")) || !(interface.flags() & QNetworkInterface::IsUp)) {
             continue;
         }
         for (const QNetworkAddressEntry &entry : interface.addressEntries()) {

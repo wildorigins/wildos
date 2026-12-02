@@ -1,0 +1,27 @@
+# Wild OS Mobile's USB cable network (wildos-link-usb on the phone). The
+# phone hands out 10.77.0.2 from its own DHCP server once its link service
+# is up, which can be well after the cable goes in, or never while it is
+# still starting. Without this profile NetworkManager makes a "Wired
+# connection N" for the phone, gives up on DHCP after 45 seconds and says the
+# network is unavailable. Here it waits for as long as the cable is in, and
+# the phone never becomes a route or a DNS server for the PC.
+[connection]
+id=Phone link (USB)
+uuid=fcca3307-6744-496c-b001-441f016d1197
+type=ethernet
+autoconnect=true
+autoconnect-priority=100
+
+[ethernet]
+mac-address=02:77:4C:00:00:02
+
+[ipv4]
+method=auto
+dhcp-timeout=2147483647
+may-fail=true
+never-default=true
+ignore-auto-dns=true
+ignore-auto-routes=true
+
+[ipv6]
+method=link-local

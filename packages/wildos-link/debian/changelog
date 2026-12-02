@@ -1,3 +1,12 @@
+wildos-link (0.1.4) trixie; urgency=medium
+
+  * Plugging in a Wild OS phone no longer brings up "Wired connection 2"
+    failing with the network unavailable: the phone's USB network gets its
+    own profile that waits for the phone and never takes over the PC's
+    internet. Pairing over the cable finds the phone's network again.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 18:03:22 +0000
+
 wildos-link (0.1.3) trixie; urgency=medium
 
   * The phone's signal and a small picture of its screen reach the Phone

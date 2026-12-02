@@ -4,4 +4,18 @@ set -e
 if [ "$1" = configure ] && [ -x /usr/libexec/wildos/settings-firewall ] && [ -d /run/systemd/system ]; then
     /usr/libexec/wildos/settings-firewall apply >/dev/null 2>&1 || true
 fi
+# Before this package NetworkManager made its own "Wired connection N" for
+# the phone's USB network and gave up on it with a notification. Drop those,
+# then load the phone link's profile so a phone already plugged in uses it.
+if [ "$1" = configure ] && [ -d /etc/NetworkManager/system-connections ]; then
+    for f in /etc/NetworkManager/system-connections/*.nmconnection; do
+        [ -f "$f" ] || continue
+        if grep -qx 'interface-name=enx02774c000002' "$f" && grep -q '^id=Wired connection [0-9]*$' "$f"; then
+            rm -f "$f"
+        fi
+    done
+    if [ -d /run/systemd/system ] && command -v nmcli >/dev/null; then
+        nmcli connection reload >/dev/null 2>&1 || true
+    fi
+fi
 #DEBHELPER#
