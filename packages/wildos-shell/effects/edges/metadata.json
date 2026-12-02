@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Category": "Window Management",
+        "Description": "Every window can be resized from just outside each edge and corner, as on Windows",
+        "EnabledByDefault": true,
+        "License": "GPL",
+        "Name": "Window edges"
+    },
+    "X-KWin-Internal": true
+}
