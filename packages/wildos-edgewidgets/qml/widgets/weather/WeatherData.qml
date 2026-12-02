@@ -14,15 +14,27 @@ Item {
     property string unit: ""
     readonly property bool fahrenheit: unit === "f" || (unit !== "c" && Qt.locale().measurementSystem === Locale.ImperialUSSystem)
     readonly property var report: weatherSource.length > 0 ? weatherEngine.data[weatherSource] || null : null
-    readonly property bool ready: report !== null && report["Temperature"] !== undefined && report["Temperature"] !== ""
+    // Some providers' stations report no reading for a while (BBC's for
+    // Lisbon often does); today's forecast stands in for it then.
+    readonly property bool observed: report !== null && report["Temperature"] !== undefined && report["Temperature"] !== ""
+        && !isNaN(parseFloat(report["Temperature"]))
+    readonly property var today: dayTokens(0)
+    readonly property bool ready: observed || (today.length === 6 && temperatureText(today[3] !== "N/A" ? today[3] : today[4]).length > 0)
 
     // KUnitConversion's Celsius and Fahrenheit. Plasma's default gives the
     // UK Fahrenheit, as its measurement system is imperial.
     readonly property int displayUnit: fahrenheit ? 6002 : 6001
     readonly property int reportUnit: report ? Number(report["Temperature Unit"]) || -1 : -1
 
-    readonly property string temperature: ready ? temperatureText(report["Temperature"]) : ""
-    readonly property string conditions: report ? String(report["Current Conditions"] || "") : ""
+    readonly property string temperature: observed ? temperatureText(report["Temperature"])
+        : ready ? temperatureText(today[3] !== "N/A" ? today[3] : today[4]) : ""
+    readonly property string conditions: {
+        const now = report ? String(report["Current Conditions"] || "") : "";
+        if (now.length > 0 && now !== "N/A") {
+            return now;
+        }
+        return today.length === 6 && today[2] !== "N/A" ? today[2] : "";
+    }
     readonly property string place: report ? String(report["Place"] || "") : ""
     readonly property string creditUrl: report ? String(report["Credit Url"] || "") : ""
     readonly property string iconName: {

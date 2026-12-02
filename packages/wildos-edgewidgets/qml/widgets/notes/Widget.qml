@@ -10,7 +10,7 @@ import org.wildos.edgewidgets
 EdgeWidget {
     id: widget
 
-    readonly property int most: strip ? 2 : 4
+    readonly property int most: strip ? 3 : 4
 
     title: qsTr("Notes")
     iconName: "note"
@@ -37,7 +37,7 @@ EdgeWidget {
     Column {
         id: column
         width: parent.width
-        spacing: widget.strip ? 3 : 4
+        spacing: widget.strip ? 2 : widget.spacing
 
         EdgeHeading {
             width: parent.width
@@ -45,8 +45,11 @@ EdgeWidget {
             iconName: widget.iconName
         }
 
+        // The model lists the newest note's lines under the heading; the
+        // title stands in only for a note with nothing else in it.
         UI.Label {
             width: parent.width
+            visible: note.empty || note.lines.length === 0
             size: 13
             font.weight: UI.Style.weightMedium
             text: note.empty ? qsTr("No notes yet") : note.title
@@ -84,7 +87,8 @@ EdgeWidget {
                     radius: 3
                     color: line.done ? UI.Style.accent : "transparent"
                     border.width: line.done ? 0 : 1.5
-                    border.color: UI.Style.inkMuted
+                    // The model's box is a thin line in its muted ink.
+                    border.color: Qt.alpha(UI.Style.ink, 0.5)
                 }
 
                 Rectangle {

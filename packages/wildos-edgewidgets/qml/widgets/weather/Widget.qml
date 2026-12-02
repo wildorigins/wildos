@@ -48,7 +48,12 @@ EdgeWidget {
         if (!forecast.ready) {
             return qsTr("%1, waiting for the forecast").arg(placeName);
         }
-        return forecast.conditions.length > 0 ? qsTr("%1, %2").arg(placeName).arg(forecast.conditions) : placeName;
+        // Providers write conditions as titles ("Light Rain Showers"); after
+        // the place an English line reads as the model's "Lisbon, sunny
+        // spells". Other languages keep the provider's capitals, which may
+        // be nouns.
+        const said = Qt.locale().name.startsWith("en") ? forecast.conditions.toLowerCase() : forecast.conditions;
+        return said.length > 0 ? qsTr("%1, %2").arg(placeName).arg(said) : placeName;
     }
 
     HoverHandler {
@@ -122,7 +127,8 @@ EdgeWidget {
                     size: widget.bigSize
                     font.weight: UI.Style.weightLight
                     font.features: { "tnum": 1 }
-                    text: forecast.temperature
+                    // The model shows the degrees alone, as the days below do.
+                    text: forecast.temperature.replace(/[CF]$/, "")
                 }
 
                 UI.Label {

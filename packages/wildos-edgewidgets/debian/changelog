@@ -1,3 +1,20 @@
+wildos-edgewidgets (0.1.5) trixie; urgency=medium
+
+  * Weather shows the temperature and conditions from the forecast when
+    the weather station has no reading, in the design's big light type,
+    and keeps the sun behind the cloud for sunny spells.
+  * Calendar in a strip shows the day and how many events beside the
+    date, and earlier events no longer fade.
+  * Now playing draws the design's artwork for a track without a cover,
+    with its controls just under the title in a strip.
+  * Notes lists the newest note's lines under its heading, three in a
+    strip.
+  * Windows mode says On or Off, with what that means beside it, so it
+    fits the card.
+  * The clock in a strip starts at the top, as the design has it.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 15:37:55 +0000
+
 wildos-edgewidgets (0.1.4) trixie; urgency=medium
 
   * Phone: the linked phone's battery, its newest text and the last missed

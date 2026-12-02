@@ -25,8 +25,7 @@ EdgeWidget {
         id: events
     }
 
-    // Finished events fade back and the date turns over at midnight; the
-    // minute tick is what moves them.
+    // The date turns over at midnight; the minute tick is what moves it.
     Timer {
         running: true
         interval: 60000 - (Date.now() % 60000) + 50
@@ -100,44 +99,56 @@ EdgeWidget {
         }
     }
 
-    // The strip: the date on the left, two events beside it.
+    // The strip: the card's date line on the left, two events beside it.
     Row {
         visible: widget.strip
         width: parent.width
         height: parent.height
         spacing: 14
 
-        Column {
+        Row {
             id: stripDate
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 2
+            spacing: 10
 
             UI.Label {
+                id: stripNumber
+                anchors.verticalCenter: parent.verticalCenter
                 size: 34
                 font.weight: UI.Style.weightLight
                 font.features: { "tnum": 1 }
                 lineHeight: 0.9
                 text: widget.now.getDate()
             }
-            UI.Label {
-                size: widget.subSize
-                color: UI.Style.inkMuted
-                text: Qt.locale().dayName(widget.now.getDay(), Locale.ShortFormat)
+
+            Column {
+                anchors.verticalCenter: parent.verticalCenter
+                // With events beside it the line gives way to them, as the
+                // model's does; without any it takes the room.
+                width: widget.count > 0 ? Math.round(widget.availableWidth * 0.34)
+                    : widget.availableWidth - stripNumber.width - parent.spacing
+                spacing: 0
+
+                UI.Label {
+                    width: parent.width
+                    size: 13
+                    font.weight: UI.Style.weightMedium
+                    text: Qt.locale().dayName(widget.now.getDay(), Locale.LongFormat)
+                }
+                UI.Label {
+                    width: parent.width
+                    size: widget.subSize
+                    color: UI.Style.inkMuted
+                    text: widget.countText
+                }
             }
         }
 
         Column {
+            visible: widget.count > 0
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width - stripDate.width - parent.spacing
             spacing: widget.spacing + 2
-
-            UI.Label {
-                visible: widget.count === 0
-                width: parent.width
-                size: widget.subSize
-                color: UI.Style.inkMuted
-                text: widget.countText
-            }
 
             Repeater {
                 model: widget.strip ? widget.shown : []
@@ -152,10 +163,9 @@ EdgeWidget {
         Item {
             id: line
             required property var modelData
-            readonly property bool over: !modelData.allDay && modelData.end.getTime() <= widget.now.getTime()
             width: parent ? parent.width : 0
-            height: Math.max(when.implicitHeight, name.implicitHeight)
-            opacity: over ? 0.55 : 1
+            // The model sets these rows at 1.5 line height.
+            height: Math.max(when.implicitHeight, name.implicitHeight, Math.round(UI.Style.px(12.5) * 1.5))
 
             Rectangle {
                 width: 3

@@ -17,7 +17,10 @@ Item {
     readonly property bool few: condition.indexOf("few-clouds") >= 0
     readonly property bool wet: /showers|rain|storm|drizzle/.test(condition)
     readonly property bool snowy: /snow|hail|freezing/.test(condition)
-    readonly property bool showSun: condition.length === 0 || clear || few
+    // Sunny spells, with or without a shower ("-scattered", "-day"), keep
+    // the sun behind the cloud, as the model draws them.
+    readonly property bool spells: few || /scattered|-day$/.test(condition)
+    readonly property bool showSun: condition.length === 0 || clear || spells
     readonly property bool showCloud: !clear
 
     implicitWidth: 46
@@ -31,7 +34,8 @@ Item {
         width: 26
         height: 26
         radius: 13
-        color: sky.night ? UI.Style.inkMuted : UI.Style.warning
+        // The model's sun, the same warm yellow in every theme.
+        color: sky.night ? UI.Style.inkMuted : "#ffcf5a"
 
         // The glow around it, breathing out and back in.
         Rectangle {

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Effects
+import QtQuick.Shapes
 import WildOS.UI as UI
 import org.kde.plasma.private.mpris as Mpris
 import org.wildos.edgewidgets
@@ -74,21 +75,29 @@ EdgeWidget {
 
                 // No cover: a tile in the theme's accent with a note on it,
                 // where the model has its gradient.
-                Rectangle {
+                // A track without a cover gets the model's own art: a sweep of
+                // the theme's accent round a point low and left of centre.
+                Shape {
                     anchors.fill: parent
-                    radius: 8
                     visible: art.status !== Image.Ready
-                    gradient: Gradient {
-                        orientation: Gradient.Horizontal
-                        GradientStop { position: 0; color: UI.Style.accent }
-                        GradientStop { position: 1; color: UI.Style.accentPressed }
-                    }
+                    preferredRendererType: Shape.CurveRenderer
 
-                    UI.Icon {
-                        anchors.centerIn: parent
-                        name: "music"
-                        size: 18
-                        color: UI.Style.textOnAccent
+                    ShapePath {
+                        strokeWidth: -1
+                        fillGradient: ConicalGradient {
+                            centerX: artBox.width * 0.4
+                            centerY: artBox.height * 0.6
+                            angle: 240
+                            GradientStop { position: 0; color: UI.Style.accent }
+                            GradientStop { position: 0.33; color: "#7b5cff" }
+                            GradientStop { position: 0.67; color: widget.accentDeep }
+                            GradientStop { position: 1; color: UI.Style.accent }
+                        }
+                        PathRectangle {
+                            width: artBox.width
+                            height: artBox.height
+                            radius: 8
+                        }
                     }
                 }
 
@@ -182,12 +191,6 @@ EdgeWidget {
         }
 
         // The strip pushes the controls to the bottom, as the model does.
-        Item {
-            visible: widget.strip
-            width: 1
-            height: Math.max(0, column.height - top.height - controls.height - column.spacing * 2)
-        }
-
         Row {
             id: controls
             width: parent.width
@@ -239,7 +242,7 @@ EdgeWidget {
     component MediaButton: UI.IconButton {
         width: 23
         height: 23
-        iconSize: 15
+        iconSize: 17
         iconColor: UI.Style.ink
     }
 }

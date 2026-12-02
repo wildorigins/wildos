@@ -60,7 +60,6 @@ EdgeWidget {
 
     Column {
         id: column
-        y: widget.strip ? Math.round((parent.height - implicitHeight) / 2) : 0
         width: parent.width
         spacing: widget.spacing
 
