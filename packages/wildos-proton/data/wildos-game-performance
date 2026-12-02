@@ -1,5 +1,6 @@
 #!/usr/bin/python3
-"""Keeps the processor on Performance while a Steam game runs.
+"""Wild OS's game mode: while a Steam game runs, the processor stays on
+Performance and nothing pops up over the game, as Windows does.
 
 Windows gives a running game the processor's full speed; on Linux the power
 profile stays on Balanced, which on a hybrid chip such as a 12th gen Core
@@ -11,6 +12,12 @@ with "SteamLaunch AppId=<id>" on its command line. While one exists this holds
 the Performance profile through power-profiles-daemon, the same hold a video
 call or a game asking for it would take; it is let go when the last game
 closes, or by the daemon itself if this process ever dies.
+
+While a game runs it also holds back notifications (the notification
+server's own inhibit, as a full-screen video does, let go the same way) and
+leaves $XDG_RUNTIME_DIR/wildos-gaming in place, which the shell checks before
+the Sticky Keys prompt (wildos-shell) and the Caps Lock and Num Lock card
+(wildos-overlays) show anything.
 """
 import os
 import signal
@@ -19,6 +26,8 @@ from gi.repository import Gio, GLib
 
 POLL_SECONDS = 3
 PPD = ("org.freedesktop.UPower.PowerProfiles", "/org/freedesktop/UPower/PowerProfiles")
+NOTIFY = ("org.freedesktop.Notifications", "/org/freedesktop/Notifications")
+MARKER = os.path.join(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"), "wildos-gaming")
 
 
 def running_game():
@@ -40,38 +49,72 @@ def running_game():
     return None
 
 
-class Hold:
+class GameMode:
     def __init__(self):
-        self.bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
-        self.cookie = None
+        self.system = Gio.bus_get_sync(Gio.BusType.SYSTEM)
+        self.session = Gio.bus_get_sync(Gio.BusType.SESSION)
+        self.app = None
+        self.profile = None
+        self.quiet = None
 
-    def call(self, method, args, reply=None):
-        return self.bus.call_sync(PPD[0], PPD[1], PPD[0], method, args, reply,
-                                  Gio.DBusCallFlags.NONE, 5000, None)
+    @staticmethod
+    def call(bus, target, method, args, reply=None):
+        return bus.call_sync(target[0], target[1], target[0], method, args, reply,
+                             Gio.DBusCallFlags.NONE, 5000, None)
 
     def take(self, app):
-        if self.cookie is not None:
+        if self.app is not None:
             return
+        self.app = app
+        reason = f"Steam game {app}"
         try:
-            result = self.call("HoldProfile", GLib.Variant("(sss)", ("performance", f"Steam game {app}", "org.wildos.proton")),
-                               GLib.VariantType("(u)"))
-            self.cookie = result.unpack()[0]
+            self.profile = self.call(self.system, PPD, "HoldProfile",
+                                     GLib.Variant("(sss)", ("performance", reason, "org.wildos.proton")),
+                                     GLib.VariantType("(u)")).unpack()[0]
         except GLib.Error:
             # No power-profiles-daemon, or no Performance profile on this PC.
             pass
-
-    def drop(self):
-        if self.cookie is None:
-            return
         try:
-            self.call("ReleaseProfile", GLib.Variant("(u)", (self.cookie,)))
+            self.quiet = self.call(self.session, NOTIFY, "Inhibit",
+                                   GLib.Variant("(ssa{sv})", ("steam", reason, {})),
+                                   GLib.VariantType("(u)")).unpack()[0]
         except GLib.Error:
             pass
-        self.cookie = None
+        try:
+            with open(MARKER, "w") as f:
+                f.write(app + "\n")
+        except OSError:
+            pass
+
+    def drop(self):
+        if self.app is None:
+            return
+        self.app = None
+        if self.profile is not None:
+            try:
+                self.call(self.system, PPD, "ReleaseProfile", GLib.Variant("(u)", (self.profile,)))
+            except GLib.Error:
+                pass
+            self.profile = None
+        if self.quiet is not None:
+            try:
+                self.call(self.session, NOTIFY, "UnInhibit", GLib.Variant("(u)", (self.quiet,)))
+            except GLib.Error:
+                pass
+            self.quiet = None
+        try:
+            os.unlink(MARKER)
+        except OSError:
+            pass
 
 
 def main():
-    hold = Hold()
+    hold = GameMode()
+    # A marker left by a crash would keep the shell quiet with no game open.
+    try:
+        os.unlink(MARKER)
+    except OSError:
+        pass
     loop = GLib.MainLoop()
 
     def check():

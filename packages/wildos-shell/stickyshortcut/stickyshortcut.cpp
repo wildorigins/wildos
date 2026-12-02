@@ -7,15 +7,34 @@
 #include "stickyshortcut.h"
 
 #include <wayland_server.h>
+#include <window.h>
+#include <workspace.h>
 
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusPendingCall>
+#include <QFileInfo>
 
 #include <linux/input-event-codes.h>
 
 namespace WildOS
 {
+
+namespace
+{
+// Games tap Shift all the time, and a prompt over one takes its keyboard
+// away, so as on Windows it never comes up while one is played: a Steam
+// game (wildos-proton's game mode leaves a marker for as long as one runs)
+// or anything full screen.
+bool gaming()
+{
+    if (QFileInfo::exists(qEnvironmentVariable("XDG_RUNTIME_DIR") + QStringLiteral("/wildos-gaming"))) {
+        return true;
+    }
+    const KWin::Window *active = KWin::workspace()->activeWindow();
+    return active && active->isFullScreen();
+}
+}
 
 namespace
 {
@@ -113,6 +132,9 @@ bool StickyShortcut::keyboardKey(KWin::KeyboardKeyEvent *event)
         return false;
     }
     m_taps = 0;
+    if (gaming()) {
+        return false;
+    }
     auto message = QDBusMessage::createMethodCall(QStringLiteral("org.wildos.SystemDialogs"), QStringLiteral("/Dialogs"), QStringLiteral("org.wildos.SystemDialogs"),
                                                   QStringLiteral("StickyKeysShortcut"));
     // KWin never waits on another process.

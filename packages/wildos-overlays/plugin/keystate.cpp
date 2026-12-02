@@ -2,6 +2,16 @@
 
 #include <KModifierKeyInfo>
 
+#include <QFileInfo>
+
+namespace
+{
+bool gaming()
+{
+    return QFileInfo::exists(qEnvironmentVariable("XDG_RUNTIME_DIR") + QStringLiteral("/wildos-gaming"));
+}
+}
+
 KeyState::KeyState(QObject *parent)
     : QObject(parent)
     , m_info(new KModifierKeyInfo(this))
@@ -12,11 +22,15 @@ KeyState::KeyState(QObject *parent)
         if (key == Qt::Key_CapsLock && locked != m_caps) {
             m_caps = locked;
             Q_EMIT capsLockChanged();
-            Q_EMIT toggled(true, locked);
+            if (!gaming()) {
+                Q_EMIT toggled(true, locked);
+            }
         } else if (key == Qt::Key_NumLock && locked != m_num) {
             m_num = locked;
             Q_EMIT numLockChanged();
-            Q_EMIT toggled(false, locked);
+            if (!gaming()) {
+                Q_EMIT toggled(false, locked);
+            }
         }
     });
 }

@@ -1,3 +1,11 @@
+wildos-proton (0.1.2) trixie; urgency=medium
+
+  * Game mode: while a Steam game runs, notifications wait until it closes,
+    and the Sticky Keys prompt and the Caps Lock and Num Lock card stay
+    away, so nothing takes the keyboard from the game.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 19:25:23 +0000
+
 wildos-proton (0.1.1) trixie; urgency=medium
 
   * The processor runs on Performance while a Steam game is open and goes

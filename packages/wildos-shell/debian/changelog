@@ -1,3 +1,10 @@
+wildos-shell (0.1.65) trixie; urgency=medium
+
+  * Tapping Shift five times in a game no longer brings up the Sticky Keys
+    prompt and takes the keyboard away from it.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 19:25:23 +0000
+
 wildos-shell (0.1.64) trixie; urgency=medium
 
   * Pressing the mouse wheel down scrolls the window as the mouse moves,
