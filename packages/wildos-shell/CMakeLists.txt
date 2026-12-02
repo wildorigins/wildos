@@ -66,6 +66,7 @@ add_subdirectory(windowmenu)
 add_subdirectory(slowkeys)
 add_subdirectory(stickyshortcut)
 add_subdirectory(edgedoubleclick)
+add_subdirectory(autoscroll)
 add_subdirectory(hotcorners)
 add_subdirectory(docked)
 

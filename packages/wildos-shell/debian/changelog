@@ -1,3 +1,12 @@
+wildos-shell (0.1.64) trixie; urgency=medium
+
+  * Pressing the mouse wheel down scrolls the window as the mouse moves,
+    in every app, as on Windows: click once and move, click again to stop,
+    or hold the wheel and let go to stop. Browsers, LibreOffice, terminals
+    and games keep the middle button for themselves.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 18:38:09 +0000
+
 wildos-shell (0.1.63) trixie; urgency=medium
 
   * Docked windows: windows float until you dock one by dragging it to the
