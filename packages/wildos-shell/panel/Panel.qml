@@ -147,11 +147,18 @@ Item {
     // order, so the bar along the bottom keeps the chip at its left end.
     Item { id: reorderHolder; visible: false }
     property bool reordering: false
+    // Moving widgets changes the layout's children, which calls this again.
+    // That settles at once when the order holds; if something keeps undoing
+    // it, the chip stays where it is rather than the bar rebuilding forever.
+    property int reorders: 0
+    Timer { id: reorderCalm; interval: 10000; onTriggered: root.reorders = 0 }
     function placeWinMode(layout): void {
-        if (reordering) {
+        if (reordering || reorders >= 3) {
             return;
         }
-        const all = Array.from(layout.children);
+        // Plasma's Repeater in the layout never moves: a Repeater that
+        // changes parent makes every widget again, in the saved order (#127).
+        const all = Array.from(layout.children).filter(c => !(c instanceof Repeater));
         const name = c => c.applet?.plasmoid?.pluginName;
         const chip = all.find(c => name(c) === "org.wildos.winmode");
         const view = all.find(c => name(c) === "org.wildos.taskview") ?? all.find(c => name(c) === "org.wildos.start");
@@ -168,6 +175,8 @@ Item {
         // An item set back on its parent goes to the end, so everything
         // from the first change on is lifted off and put back in order.
         const tail = rest.slice(first);
+        reorders++;
+        reorderCalm.restart();
         reordering = true;
         tail.forEach(c => c.parent = reorderHolder);
         tail.forEach(c => c.parent = layout);

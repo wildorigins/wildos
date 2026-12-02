@@ -1,3 +1,10 @@
+wildos-shell (0.1.59) trixie; urgency=medium
+
+  * A taskbar on the left or right no longer freezes with plasmashell at
+    full CPU when Windows mode's chip is on it.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 08:19:45 +0000
+
 wildos-shell (0.1.58) trixie; urgency=medium
 
   * The clock's calendar and notifications slide in from the side of the
