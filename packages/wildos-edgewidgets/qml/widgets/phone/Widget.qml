@@ -139,7 +139,10 @@ EdgeWidget {
         anchors.left: frame.right
         anchors.leftMargin: 13
         anchors.right: parent.right
-        anchors.verticalCenter: frame.verticalCenter
+        // The name, signal and battery line up with the top of the picture
+        // whether one line or two follow, rather than sliding down to the
+        // middle when there is nothing new.
+        anchors.top: frame.top
         spacing: 4
 
         EdgeHeading {
