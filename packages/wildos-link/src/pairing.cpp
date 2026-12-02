@@ -24,7 +24,10 @@ Pairing::Pairing(QTcpSocket *socket, bool initiator, EVP_PKEY *identity, const Q
 {
     socket->setParent(this);
     connect(socket, &QTcpSocket::readyRead, this, &Pairing::readLines);
+    // The other side closes as soon as it has sent its confirm, so what is
+    // still unread is read before the close counts as a failure.
     connect(socket, &QTcpSocket::disconnected, this, [this] {
+        readLines();
         fail(QStringLiteral("closed"));
     });
 }
@@ -160,8 +163,12 @@ void Pairing::finishIfAgreed()
 
 void Pairing::send(const QString &type, const QJsonObject &body)
 {
+    // Written out at once: the service deletes a finished pairing, socket and
+    // all, before the event loop would write the last confirm, and the phone
+    // then saw the connection close instead of the pairing succeed.
     if (m_socket) {
         m_socket->write(Packet::make(type, body).serialise());
+        m_socket->flush();
     }
 }
 
