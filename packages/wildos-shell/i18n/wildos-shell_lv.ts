@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Grupa %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Piestiprināt vai atbrīvot logu</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Ieiet: %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Minimizēts. Noklikšķiniet, lai parādītu.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Šeit vēl nekā nav. Atveriet lietotni no uzdevumjoslas vai ievelciet šeit logu.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Atpakaļ blakus pārējiem</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Aizpildīt ekrānu</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Atbrīvot šo logu</translation>
         </message>
     </context>
     <context>

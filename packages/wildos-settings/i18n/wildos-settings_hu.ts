@@ -20200,10 +20200,6 @@
             <translation>Rögzített ablakok</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Az ablakok egymás mellett kitöltik a képernyőt, és csoportosíthatók. Ki állásban a megszokott lebegő ablakok maradnak.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Be</translation>
         </message>
@@ -20230,6 +20226,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Bekapcsolva az ablakok a képernyőszéli widgeteknél is megállnak, ahelyett hogy eltakarnák őket.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Húzzon egy ablakot a képernyő vagy egy rögzített ablak szélére, hogy melléjük rögzítse. A rögzített ablakok egymás mellett osztoznak a képernyőn, lapokon és csoportokban. A nem rögzített ablakok a szokásos módon szabadon mozognak.</translation>
         </message>
     </context>
     <context>

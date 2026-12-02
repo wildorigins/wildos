@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>समूह %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>विंडो डॉक करें या खुली छोड़ें</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>%1 में जाएँ</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>छोटा किया गया। दिखाने के लिए क्लिक करें।</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>यहाँ अभी कुछ नहीं है। टास्कबार से कोई ऐप खोलें, या कोई विंडो यहाँ खींचें।</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>दूसरों के बगल में वापस</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>स्क्रीन भरें</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>यह विंडो खुली छोड़ें</translation>
         </message>
     </context>
     <context>

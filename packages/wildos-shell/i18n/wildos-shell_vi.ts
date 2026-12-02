@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Nhóm %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Gắn cố định hoặc thả nổi cửa sổ</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Vào %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Đã thu nhỏ. Bấm để hiện.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Chưa có gì ở đây. Mở một ứng dụng từ thanh tác vụ, hoặc kéo một cửa sổ vào.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Trở lại bên cạnh các cửa sổ khác</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Lấp đầy màn hình</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Thả nổi cửa sổ này</translation>
         </message>
     </context>
     <context>

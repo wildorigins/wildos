@@ -46,6 +46,44 @@ QString zoneName(Zone zone)
 
 Model::Model() = default;
 
+std::unique_ptr<Node> Model::cloneNode(const Node *node)
+{
+    if (!node) {
+        return nullptr;
+    }
+    auto copy = std::make_unique<Node>();
+    copy->kind = node->kind;
+    copy->id = node->id;
+    copy->orientation = node->orientation;
+    copy->sizes = node->sizes;
+    copy->tabs = node->tabs;
+    copy->active = node->active;
+    for (const auto &kid : node->kids) {
+        copy->kids.push_back(cloneNode(kid.get()));
+    }
+    return copy;
+}
+
+std::unique_ptr<Model> Model::clone() const
+{
+    auto copy = std::make_unique<Model>();
+    for (const auto &[id, e] : m_entries) {
+        auto entry = std::make_unique<Entry>();
+        entry->id = e->id;
+        entry->group = e->group;
+        entry->title = e->title;
+        entry->appId = e->appId;
+        entry->placeholder = e->placeholder;
+        entry->root = cloneNode(e->root.get());
+        entry->lastStack = e->lastStack;
+        copy->m_entries[id] = std::move(entry);
+    }
+    copy->m_roots = m_roots;
+    copy->m_away = m_away;
+    copy->m_serial = m_serial;
+    return copy;
+}
+
 QString Model::newId(QChar kind)
 {
     QString id;
@@ -237,7 +275,7 @@ bool Model::present(const QString &entryId) const
         return false;
     }
     if (!e->group) {
-        return !e->placeholder;
+        return !e->placeholder && !m_away.contains(entryId);
     }
     bool any = false;
     forEachStack(e->root.get(), [&](Node *stack) {
@@ -246,6 +284,26 @@ bool Model::present(const QString &entryId) const
         }
     });
     return any;
+}
+
+void Model::setAway(const QString &entryId, bool away)
+{
+    if (away) {
+        m_away.insert(entryId);
+    } else {
+        m_away.remove(entryId);
+    }
+}
+
+bool Model::isAway(const QString &entryId) const
+{
+    return m_away.contains(entryId);
+}
+
+bool Model::levelInUse(const QString &levelId) const
+{
+    const Entry *level = entry(levelId);
+    return level && level->group && presentNode(level->root.get());
 }
 
 QStringList Model::shownTabs(const Node *stack) const
@@ -413,6 +471,7 @@ void Model::eraseEntry(const QString &id)
     }
     m_entries.erase(id);
     m_roots.removeAll(id);
+    m_away.remove(id);
 }
 
 void Model::clean(const QStringList &keep)
@@ -509,9 +568,14 @@ bool Model::drop(const QString &entryId, Zone zone, const QString &targetStackId
     const Location from = locate(entryId);
     Node *target = node(targetStackId);
     Entry *level = levelOf(targetStackId);
-    if (!from.stack || !target || !target->isStack() || !level) {
+    if (!entry(entryId) || !target || !target->isStack() || !level) {
         return false;
     }
+    const auto takeOut = [&] {
+        if (from.stack) {
+            take(from.stack, entryId);
+        }
+    };
     // A group cannot go inside itself.
     const QStringList chain = levelPath(level->id) << level->id;
     if (chain.contains(entryId)) {
@@ -522,7 +586,7 @@ bool Model::drop(const QString &entryId, Zone zone, const QString &targetStackId
         if (target == from.stack) {
             return false;
         }
-        take(from.stack, entryId);
+        takeOut();
         target->tabs.append(entryId);
         target->active = entryId;
         level->lastStack = target->id;
@@ -532,7 +596,7 @@ bool Model::drop(const QString &entryId, Zone zone, const QString &targetStackId
         if (!group || !group->group || group->id == entryId) {
             return false;
         }
-        take(from.stack, entryId);
+        takeOut();
         Node *first = firstStack(group->root.get());
         first->tabs.append(entryId);
         first->active = entryId;
@@ -546,7 +610,7 @@ bool Model::drop(const QString &entryId, Zone zone, const QString &targetStackId
         if (target == from.stack && shownTabs(target).size() <= 1) {
             return false;
         }
-        take(from.stack, entryId);
+        takeOut();
         const Qt::Orientation orientation = zone == Zone::Left || zone == Zone::Right ? Qt::Horizontal : Qt::Vertical;
         beside(level, target, entryId, orientation, zone == Zone::Left || zone == Zone::Top);
         break;
@@ -554,6 +618,60 @@ bool Model::drop(const QString &entryId, Zone zone, const QString &targetStackId
     case Zone::None:
         return false;
     }
+    return true;
+}
+
+bool Model::dropAtEdge(const QString &entryId, Zone zone, const QString &levelId)
+{
+    Entry *level = entry(levelId);
+    if (!entry(entryId) || !level || !level->group || entryId == levelId) {
+        return false;
+    }
+    if (zone != Zone::Left && zone != Zone::Right && zone != Zone::Top && zone != Zone::Bottom) {
+        return false;
+    }
+    const QStringList chain = levelPath(levelId) << levelId;
+    if (chain.contains(entryId)) {
+        return false;
+    }
+    const Location from = locate(entryId);
+    if (from.stack) {
+        take(from.stack, entryId);
+    }
+    // Rows left empty close up first.
+    level->root = collapse(std::move(level->root));
+    if (!level->root) {
+        level->root = newStack({});
+    }
+    if (!presentNode(level->root.get()) && level->root->isStack()) {
+        level->root->tabs.append(entryId);
+        level->root->active = entryId;
+        level->lastStack = level->root->id;
+        return true;
+    }
+    const Qt::Orientation orientation = zone == Zone::Left || zone == Zone::Right ? Qt::Horizontal : Qt::Vertical;
+    const bool before = zone == Zone::Left || zone == Zone::Top;
+    Node *root = level->root.get();
+    if (!root->isStack() && root->orientation == orientation) {
+        // Along the split that already runs this way: one more beside the
+        // rest, a fair share of the room.
+        double total = 0;
+        for (double size : root->sizes) {
+            total += size;
+        }
+        const double share = total / std::max<size_t>(1, root->kids.size());
+        std::unique_ptr<Node> fresh = newStack({entryId});
+        level->lastStack = fresh->id;
+        if (before) {
+            root->kids.insert(root->kids.begin(), std::move(fresh));
+            root->sizes.insert(root->sizes.begin(), share);
+        } else {
+            root->kids.push_back(std::move(fresh));
+            root->sizes.push_back(share);
+        }
+        return true;
+    }
+    beside(level, root, entryId, orientation, before);
     return true;
 }
 
@@ -789,9 +907,56 @@ LevelLayout Model::layout(const QString &levelId, const QRectF &area, double gap
     return out;
 }
 
-Model::Hit Model::hit(const LevelLayout &layout, const QPointF &pos, const QString &draggedId) const
+Model::Hit Model::hit(const QString &levelId, const QRectF &area, double gap, const QPointF &pos, const QString &draggedId) const
 {
     Hit out;
+    if (!area.contains(pos) || !entry(levelId)) {
+        return out;
+    }
+    // Where the dragged window would end up: the drop tried on a copy.
+    const auto landing = [&](const std::function<bool(Model &, const QString &)> &apply) {
+        std::unique_ptr<Model> trial = clone();
+        QString id = draggedId;
+        if (!trial->entry(id)) {
+            id = trial->addWindow(QString(), QString())->id;
+        }
+        if (!apply(*trial, id)) {
+            return QRectF();
+        }
+        const LevelLayout after = trial->layout(levelId, area, gap);
+        for (const StackPlace &place : after.stacks) {
+            const Node *stack = trial->node(place.stackId);
+            if (stack && stack->tabs.contains(id)) {
+                return place.body;
+            }
+        }
+        return QRectF();
+    };
+
+    // Near the edge of the room: beside everything.
+    const std::pair<Zone, double> sides[] = {
+        {Zone::Left, pos.x() - area.left()},
+        {Zone::Right, area.right() - pos.x()},
+        {Zone::Top, pos.y() - area.top()},
+        {Zone::Bottom, area.bottom() - pos.y()},
+    };
+    const auto side = *std::min_element(std::begin(sides), std::end(sides), [](const auto &a, const auto &b) {
+        return a.second < b.second;
+    });
+    if (side.second < edgeReach) {
+        const QRectF preview = landing([&](Model &m, const QString &id) {
+            return m.dropAtEdge(id, side.first, levelId);
+        });
+        if (!preview.isEmpty()) {
+            out.zone = side.first;
+            out.levelId = levelId;
+            out.preview = preview;
+        }
+        return out;
+    }
+
+    const bool root = isRoot(levelId);
+    const LevelLayout layout = this->layout(levelId, area, gap);
     for (const StackPlace &place : layout.stacks) {
         if (!place.rect.contains(pos)) {
             continue;
@@ -801,6 +966,11 @@ Model::Hit Model::hit(const LevelLayout &layout, const QPointF &pos, const QStri
             return out;
         }
         const QStringList shown = shownTabs(stack);
+        // The desktop itself, with nothing docked yet, takes windows only at
+        // its edges: everywhere else is where windows float.
+        if (shown.isEmpty() && root) {
+            return out;
+        }
         const bool own = stack->tabs.contains(draggedId);
         const QRectF body = place.body;
         Zone zone = Zone::Tab;
@@ -822,24 +992,19 @@ Model::Hit Model::hit(const LevelLayout &layout, const QPointF &pos, const QStri
             return out;
         }
         QRectF preview = body;
-        switch (zone) {
-        case Zone::Left:
-            preview.setWidth(body.width() / 2);
-            break;
-        case Zone::Right:
-            preview.setLeft(body.left() + body.width() / 2);
-            break;
-        case Zone::Top:
-            preview.setHeight(body.height() / 2);
-            break;
-        case Zone::Bottom:
-            preview.setTop(body.top() + body.height() / 2);
-            break;
-        default:
-            break;
+        if (zone != Zone::Into) {
+            // As it will be: a window leaving its own row can make the row
+            // it joins bigger.
+            preview = landing([&](Model &m, const QString &id) {
+                return m.drop(id, zone, place.stackId);
+            });
+            if (preview.isEmpty()) {
+                return out;
+            }
         }
         out.zone = zone;
         out.stackId = place.stackId;
+        out.levelId = levelId;
         out.preview = preview;
         if (zone == Zone::Into) {
             out.groupId = shownTab(stack);

@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Grupp %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Förankra eller frigör fönstret</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Gå in i %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Minimerat. Klicka för att visa det.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Inget här än. Öppna en app från aktivitetsfältet eller dra hit ett fönster.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Tillbaka bredvid de andra</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Fyll skärmen</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Frigör det här fönstret</translation>
         </message>
     </context>
     <context>

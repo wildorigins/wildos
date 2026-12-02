@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Grupė %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Pritvirtinti arba atlaisvinti langą</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Įeiti į %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Sumažinta. Spustelėkite, kad parodytumėte.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Čia dar nieko nėra. Atidarykite programą iš užduočių juostos arba nuvilkite langą čia.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Atgal šalia kitų</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Užpildyti ekraną</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Atlaisvinti šį langą</translation>
         </message>
     </context>
     <context>

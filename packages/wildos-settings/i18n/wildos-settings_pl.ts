@@ -20228,10 +20228,6 @@
             <translation>Zadokowane okna</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Okna wypełniają ekran obok siebie i można je grupować. Wyłączone daje zwykłe pływające okna.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Włączone</translation>
         </message>
@@ -20258,6 +20254,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Po włączeniu okna zatrzymują się też przy widżetach na krawędziach, zamiast je zasłaniać.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Przeciągnij okno do krawędzi ekranu lub zadokowanego okna, aby zadokować je obok nich. Zadokowane okna dzielą ekran obok siebie, w kartach i grupach. Okna, których nie zadokujesz, swobodnie się przesuwają jak zwykle.</translation>
         </message>
     </context>
     <context>

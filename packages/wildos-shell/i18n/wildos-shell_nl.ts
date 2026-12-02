@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Groep %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Venster docken of losmaken</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>%1 openen</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Geminimaliseerd. Klik om het te tonen.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Nog niets hier. Open een app via de taakbalk of sleep een venster hierheen.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Terug naast de andere</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Scherm vullen</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Dit venster losmaken</translation>
         </message>
     </context>
     <context>

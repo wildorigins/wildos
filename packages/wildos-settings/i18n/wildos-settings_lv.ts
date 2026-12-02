@@ -20228,10 +20228,6 @@
             <translation>Piestiprināti logi</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Logi aizpilda ekrānu blakus cits citam, un tos var grupēt. Izslēgts nozīmē parastos peldošos logus.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Ieslēgts</translation>
         </message>
@@ -20258,6 +20254,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Ieslēdzot logi arī apstājas pie malu logrīkiem, nevis tos aizsedz.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Velciet logu līdz ekrāna vai piestiprināta loga malai, lai piestiprinātu to blakus tiem. Piestiprinātie logi dala ekrānu blakus cits citam, cilnēs un grupās. Logi, kurus nepiestiprināt, pārvietojas brīvi kā parasti.</translation>
         </message>
     </context>
     <context>

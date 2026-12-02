@@ -20214,10 +20214,6 @@
             <translation>Janelas ancoradas</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>As janelas preenchem o ecrã lado a lado e podem ser agrupadas. Desativado dá as habituais janelas flutuantes.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Ativado</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Ao ativar, as janelas também param nos widgets das margens em vez de os taparem.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Arraste uma janela para a margem do ecrã ou de uma janela ancorada para a ancorar ao lado delas. As janelas ancoradas partilham o ecrã lado a lado, em separadores e grupos. As janelas que não ancorar flutuam como habitualmente.</translation>
         </message>
     </context>
     <context>

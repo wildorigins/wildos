@@ -20214,10 +20214,6 @@
             <translation>Forankrede vinduer</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Vinduene fyller skjermen side om side og kan grupperes. Av gir vanlige flytende vinduer.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>På</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Når dette er på, stopper vinduer også ved widgetene langs skjermkanten i stedet for å dekke dem.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Dra et vindu til kanten av skjermen eller av et forankret vindu for å forankre det ved siden av dem. Forankrede vinduer deler skjermen side om side, i faner og grupper. Vinduer du ikke forankrer, flyter fritt som vanlig.</translation>
         </message>
     </context>
     <context>

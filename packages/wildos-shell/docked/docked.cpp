@@ -17,6 +17,7 @@
 #include <workspace.h>
 
 #include <KConfigGroup>
+#include <KGlobalAccel>
 #include <KSharedConfig>
 
 #include <QAction>
@@ -47,11 +48,33 @@ namespace
 {
 const QString configGroup = QStringLiteral("Effect-wildos_docked");
 const QString busService = QStringLiteral("org.wildos.Docked");
+// Read by wildos_edges (effects/edges), whose resize band just outside each
+// window must leave docked windows, their tab rows and the gaps between them
+// to this effect: a docked window is sized by its place in the layout, and a
+// press on a gap resizes both sides.
+const char *dockedProperty = "wildosDocked";
+const char *gapProperty = "wildosDockedGap";
+
+void markDocked(KWin::Window *window, bool docked)
+{
+    if (window && window->property(dockedProperty).toBool() != docked) {
+        window->setProperty(dockedProperty, docked);
+    }
+}
+
 // The model's gaps: wallpaper showing between windows, or a hairline.
 constexpr double gapOn = 8;
 constexpr double gapOff = 2;
 // The model's timings.
 constexpr int zoomMs = 420;
+// One motion for every change to the layout: a split, a dock, a window
+// closing or minimised, the neighbours making room for a drop.
+constexpr int layoutMotionMs = 460;
+// A window carried away from every drop target trails the pointer this
+// closely.
+constexpr int followMs = 90;
+// Resting on the middle of a window this long makes the drop a tab.
+constexpr int tabRestMs = 350;
 constexpr int holdGroupMs = 750;
 constexpr int holdTrailMs = 480;
 constexpr qreal dragStart = 5;
@@ -131,6 +154,18 @@ QVariantMap rectMap(const QRectF &r)
 {
     return {{QStringLiteral("x"), r.x()}, {QStringLiteral("y"), r.y()}, {QStringLiteral("width"), r.width()}, {QStringLiteral("height"), r.height()}};
 }
+
+bool near(const QRectF &a, const QRectF &b)
+{
+    return std::abs(a.x() - b.x()) < 1.5 && std::abs(a.y() - b.y()) < 1.5 && std::abs(a.width() - b.width()) < 1.5
+        && std::abs(a.height() - b.height()) < 1.5;
+}
+
+QRectF lerp(const QRectF &a, const QRectF &b, qreal t)
+{
+    return QRectF(a.x() + (b.x() - a.x()) * t, a.y() + (b.y() - a.y()) * t, a.width() + (b.width() - a.width()) * t,
+                  a.height() + (b.height() - a.height()) * t);
+}
 }
 
 DockedBus::DockedBus(DockedEffect *effect)
@@ -197,6 +232,11 @@ DockedEffect::DockedEffect()
     m_relayoutTimer.setSingleShot(true);
     m_relayoutTimer.setInterval(0);
     connect(&m_relayoutTimer, &QTimer::timeout, this, &DockedEffect::relayout);
+    // A gap being dragged moves the windows once a frame, however fast the
+    // pointer reports.
+    m_resizeTimer.setSingleShot(true);
+    m_resizeTimer.setInterval(8);
+    connect(&m_resizeTimer, &QTimer::timeout, this, &DockedEffect::relayout);
     m_saveTimer.setSingleShot(true);
     m_saveTimer.setInterval(1000);
     connect(&m_saveTimer, &QTimer::timeout, this, &DockedEffect::save);
@@ -217,6 +257,17 @@ DockedEffect::DockedEffect()
         }
     });
 
+    m_toggleAction = std::make_unique<QAction>();
+    m_toggleAction->setObjectName(QStringLiteral("Wild OS dock or float window"));
+    m_toggleAction->setText(QCoreApplication::translate("DockedWindows", "Dock or float the window"));
+    KGlobalAccel::self()->setDefaultShortcut(m_toggleAction.get(), {Qt::META | Qt::SHIFT | Qt::Key_D});
+    KGlobalAccel::self()->setShortcut(m_toggleAction.get(), {Qt::META | Qt::SHIFT | Qt::Key_D});
+    connect(m_toggleAction.get(), &QAction::triggered, this, &DockedEffect::toggleFloating);
+    connect(KWin::effects, &KWin::EffectsHandler::windowDeleted, this, [this](KWin::EffectWindow *w) {
+        m_motions.remove(w);
+        m_targets.remove(w);
+    });
+
     reconfigure(ReconfigureAll);
     load();
 
@@ -224,10 +275,7 @@ DockedEffect::DockedEffect()
     connect(ws, &KWin::Workspace::windowAdded, this, &DockedEffect::windowAdded);
     connect(ws, &KWin::Workspace::windowRemoved, this, &DockedEffect::windowRemoved);
     connect(ws, &KWin::Workspace::windowActivated, this, &DockedEffect::windowActivated);
-    connect(ws, &KWin::Workspace::currentDesktopChanged, this, [this] {
-        dockCurrentDesktop();
-        relayout();
-    });
+    connect(ws, &KWin::Workspace::currentDesktopChanged, this, &DockedEffect::relayout);
     connect(ws, &KWin::Workspace::outputsChanged, this, &DockedEffect::scheduleRelayout);
     // The room windows have changes with everything that reserves an edge
     // (the taskbar's size, place and hiding, edge widgets that windows stop
@@ -248,15 +296,16 @@ DockedEffect::DockedEffect()
     // first; the keys try again when they are used.
     QTimer::singleShot(0, this, &DockedEffect::takeOverActions);
 
+    // Nothing moves until a window is docked: turned on in a running
+    // session, every open window stays floating where it is. After signing
+    // in, windows that were docked when the session ended go back to their
+    // places as they open.
     bool anyOpen = false;
     for (KWin::Window *window : ws->windows()) {
         watch(window);
         anyOpen = anyOpen || dockable(window);
     }
-    dockCurrentDesktop();
     if (anyOpen) {
-        // Turned on in a running session: the windows that are open have
-        // found their saved places; places nobody came back to go now.
         m_model.dropPlaceholders();
         m_model.clean(keptGroups());
     } else {
@@ -270,6 +319,12 @@ DockedEffect::~DockedEffect()
     KWin::input()->uninstallInputEventFilter(this);
     giveBackActions();
     clearOverrideCursor();
+    if (KWin::workspace()) {
+        KWin::workspace()->setProperty(gapProperty, false);
+        for (const auto &[id, frame] : m_frames) {
+            markDocked(frame.window, false);
+        }
+    }
     m_relayoutTimer.stop();
     const bool leaving = m_quitting || KWin::kwinApp()->isTerminating() || QCoreApplication::closingDown();
     if (!leaving) {
@@ -469,11 +524,32 @@ void DockedEffect::watch(KWin::Window *window)
         reclaim(window);
     });
     c << connect(window, &KWin::Window::iconChanged, this, &DockedEffect::scheduleRelayout);
-    c << connect(window, &KWin::Window::minimizedChanged, this, &DockedEffect::scheduleRelayout);
-    c << connect(window, &KWin::Window::maximizedChanged, this, [this, window] {
-        if (m_docked.count(window) && !m_applying) {
-            scheduleRelayout();
+    c << connect(window, &KWin::Window::minimizedChanged, this, [this, window] {
+        // Minimised, its neighbours take its room; back, it has its place.
+        if (Tracked *tracked = trackedOf(window)) {
+            m_model.setAway(tracked->entryId, window->isMinimized());
+            if (Tree *tree = treeOf(tracked->rootId)) {
+                tree->alone.clear();
+            }
+            relayout();
         }
+    });
+    c << connect(window, &KWin::Window::maximizedChanged, this, [this, window] {
+        Tracked *tracked = trackedOf(window);
+        if (!tracked || m_applying) {
+            return;
+        }
+        // An app's own maximise button, or a double click on its own title
+        // bar: its row fills the room by itself, and the next one puts it
+        // back. The window itself stays unmaximised in its row.
+        const Model::Location where = m_model.locate(tracked->entryId);
+        if (where.stack) {
+            if (Tree *tree = treeOf(tracked->rootId)) {
+                const bool wants = window->requestedMaximizeMode() != KWin::MaximizeRestore;
+                tree->alone = wants && tree->alone != where.stack->id ? where.stack->id : QString();
+            }
+        }
+        scheduleRelayout();
     });
     c << connect(window, &KWin::Window::frameGeometryChanged, this, [this, window] {
         // Something other than the layout moved a docked window (a snap
@@ -484,6 +560,13 @@ void DockedEffect::watch(KWin::Window *window)
     });
     c << connect(window, &KWin::Window::interactiveMoveResizeStarted, this, [this, window] {
         Tracked *tracked = trackedOf(window);
+        if (!tracked && window->isInteractiveMove() && !m_drag && dockable(window) && !window->isFullScreen()) {
+            // A floating window carried by its title bar: it docks where it
+            // is let go over a drop target.
+            m_floatDrag = FloatDrag{window, {}, KWin::input()->pointer()->pos()};
+            showOverlay(KWin::workspace()->outputAt(m_floatDrag->pos));
+            return;
+        }
         if (!tracked || !window->isInteractiveMove()) {
             return;
         }
@@ -500,16 +583,29 @@ void DockedEffect::watch(KWin::Window *window)
             }
         });
     });
-    c << connect(window, &KWin::Window::interactiveMoveResizeFinished, this, &DockedEffect::scheduleRelayout);
+    c << connect(window, &KWin::Window::interactiveMoveResizeStepped, this, [this, window] {
+        if (m_floatDrag && m_floatDrag->window == window) {
+            updateFloatDrag(KWin::input()->pointer()->pos());
+        }
+    });
+    c << connect(window, &KWin::Window::interactiveMoveResizeFinished, this, [this, window] {
+        if (m_floatDrag && m_floatDrag->window == window) {
+            finishFloatDrag();
+        }
+        scheduleRelayout();
+    });
     m_watched[window] = c;
 }
 
 void DockedEffect::windowAdded(KWin::Window *window)
 {
     watch(window);
-    if (dockable(window) && !window->isFullScreen()) {
+    // A new window floats, unless it is coming back to a saved place.
+    if (dockable(window) && !window->isFullScreen() && m_restoreTimer.isActive()) {
         dock(window);
-        return;
+        if (m_docked.count(window)) {
+            return;
+        }
     }
     // A dialog for a window that is tucked away in a tab or a group brings
     // that window forward, so the dialog is seen with what it belongs to.
@@ -531,11 +627,18 @@ void DockedEffect::windowRemoved(KWin::Window *window)
         m_watched.erase(it);
     }
     releaseRef(window);
+    if (m_floatDrag && m_floatDrag->window == window) {
+        m_floatDrag.reset();
+        hideOverlay();
+    }
     auto it = m_docked.find(window);
     if (it == m_docked.end()) {
         return;
     }
     const QString entry = it->second.entryId;
+    if (Tree *tree = treeOf(it->second.rootId)) {
+        tree->alone.clear();
+    }
     m_docked.erase(it);
     if (m_quitting || KWin::kwinApp()->isTerminating()) {
         // Signing out, or KWin itself going: the window keeps its place for
@@ -563,6 +666,8 @@ void DockedEffect::releaseRef(KWin::Window *window)
 {
     if (KWin::EffectWindow *ew = window ? window->effectWindow() : nullptr) {
         m_visibleRefs.erase(ew);
+        m_motions.remove(ew);
+        m_targets.remove(ew);
         m_placements.remove(ew);
         m_panes.remove(ew);
         m_damageWatched.remove(ew);
@@ -571,7 +676,22 @@ void DockedEffect::releaseRef(KWin::Window *window)
 
 void DockedEffect::windowActivated(KWin::Window *window)
 {
-    if (m_applying || !window) {
+    if (!window) {
+        return;
+    }
+    KWin::Window *main = window;
+    while (main->transientFor()) {
+        main = main->transientFor();
+    }
+    if (m_docked.count(main)) {
+        if (!m_dockedInFront) {
+            m_dockedInFront = true;
+            QTimer::singleShot(0, this, &DockedEffect::restack);
+        }
+    } else if (main->isClient() && main->isNormalWindow() && !main->isInternal()) {
+        m_dockedInFront = false;
+    }
+    if (m_applying) {
         return;
     }
     if (m_docked.count(window)) {
@@ -618,9 +738,6 @@ void DockedEffect::recheck(KWin::Window *window)
     }
     Tracked *tracked = trackedOf(window);
     if (!tracked) {
-        if (dockable(window) && !window->isFullScreen()) {
-            dock(window);
-        }
         return;
     }
     if (window->isFullScreen()) {
@@ -662,23 +779,20 @@ void DockedEffect::dock(KWin::Window *window)
     const QString appId = appIdOf(window);
     const QString caption = window->captionNormal();
     const QString claimed = m_model.claim(tree->rootId, appId, caption);
-    if (!claimed.isEmpty()) {
-        Entry *e = m_model.entry(claimed);
-        e->placeholder = false;
-        e->title = caption;
-        tracked.entryId = claimed;
-        if (m_model.rootOf(claimed) != tree->rootId) {
-            m_model.open(focusLevel(*tree), claimed);
-        }
-        // Back in its place, and the tab its row shows, as a window that
-        // has just opened is in front.
-        m_model.activate(claimed);
-    } else {
-        Entry *e = m_model.addWindow(appId, caption);
-        tracked.entryId = e->id;
-        tracked.fresh = true;
-        m_model.open(focusLevel(*tree), e->id);
+    if (claimed.isEmpty()) {
+        return;
     }
+    Entry *e = m_model.entry(claimed);
+    e->placeholder = false;
+    e->title = caption;
+    tracked.entryId = claimed;
+    if (m_model.rootOf(claimed) != tree->rootId) {
+        m_model.open(focusLevel(*tree), claimed);
+    }
+    // Back in its place, and the tab its row shows, as a window that has
+    // just opened is in front.
+    m_model.activate(claimed);
+    markDocked(window, true);
     // The tab row is the title bar now. Apps that draw their own keep it.
     if (window->userCanSetNoBorder()) {
         window->setNoBorder(true);
@@ -695,7 +809,13 @@ void DockedEffect::dock(KWin::Window *window)
 void DockedEffect::reclaim(KWin::Window *window)
 {
     Tracked *tracked = trackedOf(window);
-    if (!tracked || !tracked->fresh || m_model.placeholders().isEmpty()) {
+    if (!tracked) {
+        if (m_restoreTimer.isActive() && dockable(window) && !window->isFullScreen() && !m_model.placeholders().isEmpty()) {
+            dock(window);
+        }
+        return;
+    }
+    if (!tracked->fresh || m_model.placeholders().isEmpty()) {
         return;
     }
     const QString claimed = m_model.claim(tracked->rootId, appIdOf(window), window->captionNormal());
@@ -727,6 +847,7 @@ void DockedEffect::undock(KWin::Window *window, bool restoreGeometry)
     if (!window || window->isDeleted()) {
         return;
     }
+    markDocked(window, false);
     const bool wasApplying = m_applying;
     m_applying = true;
     window->setHidden(false);
@@ -747,16 +868,6 @@ void DockedEffect::undock(KWin::Window *window, bool restoreGeometry)
         m_model.clean(keptGroups());
         scheduleRelayout();
         scheduleSave();
-    }
-}
-
-void DockedEffect::dockCurrentDesktop()
-{
-    KWin::VirtualDesktop *current = KWin::VirtualDesktopManager::self()->currentDesktop();
-    for (KWin::Window *window : KWin::workspace()->windows()) {
-        if (!m_docked.count(window) && dockable(window) && !window->isFullScreen() && window->desktops().contains(current)) {
-            dock(window);
-        }
     }
 }
 
@@ -801,10 +912,28 @@ void DockedEffect::relayout()
         return;
     }
     m_relayoutTimer.stop();
+    m_resizeTimer.stop();
     KWin::Workspace *ws = KWin::workspace();
     if (!ws) {
         return;
     }
+    // Where each window and tab row is seen now, so what moves glides from
+    // there to its new place.
+    const bool glides = !m_instant && layoutMs() > 0;
+    QHash<KWin::EffectWindow *, QRectF> before;
+    if (glides) {
+        for (const auto &[window, tracked] : m_docked) {
+            if (window && !window->isHidden() && !window->isMinimized() && window->effectWindow()) {
+                before.insert(window->effectWindow(), shownRect(window->effectWindow()));
+            }
+        }
+        for (const auto &[id, frame] : m_frames) {
+            if (frame.window && !frame.window->isHidden() && frame.window->effectWindow()) {
+                before.insert(frame.window->effectWindow(), shownRect(frame.window->effectWindow()));
+            }
+        }
+    }
+    m_targets.clear();
     m_applying = true;
     QList<KWin::Window *> show;
     QList<KWin::Window *> hide;
@@ -847,6 +976,50 @@ void DockedEffect::relayout()
         }
     }
     m_applying = false;
+
+    // While a window is carried, the preview keeps its pictures where they
+    // are; they go to their places when it lands or the drag ends.
+    const bool previewing = m_drag || m_floatDrag;
+    for (auto it = m_targets.cbegin(); it != m_targets.cend(); ++it) {
+        KWin::EffectWindow *w = it.key();
+        const QRectF target = it.value();
+        const auto motion = m_motions.constFind(w);
+        if (!glides) {
+            m_motions.remove(w);
+            continue;
+        }
+        if (motion != m_motions.constEnd() && (previewing ? motion->hold : (!motion->hold && near(motion->to, target) && motion->opacityTo == 1))) {
+            // Already on its way there, or held by the preview.
+            continue;
+        }
+        const auto was = before.constFind(w);
+        if (was == before.constEnd()) {
+            // Newly in view (a tab switched to, a window back from being
+            // minimised): straight in its place.
+            m_motions.remove(w);
+            continue;
+        }
+        if (near(*was, target) && near(w->frameGeometry(), target) && (motion == m_motions.constEnd() || motion->opacityTo == 1)) {
+            m_motions.remove(w);
+            continue;
+        }
+        // Gliding, or seen in its new place already (a preview) while the
+        // app has yet to draw itself at that size.
+        if (motion != m_motions.constEnd()) {
+            glide(w, target, false);
+        } else {
+            glideFrom(w, *was, target);
+        }
+    }
+    // A preview's picture of a window no longer laid out goes.
+    for (auto it = m_motions.begin(); it != m_motions.end();) {
+        if (it->hold && !previewing && !m_targets.contains(it.key())) {
+            it = m_motions.erase(it);
+        } else {
+            ++it;
+        }
+    }
+
     restack();
     updateVisibleRefs();
     computePlacements();
@@ -854,10 +1027,58 @@ void DockedEffect::relayout()
     emitTrails();
 }
 
+LevelLayout DockedEffect::layoutOf(const Tree &tree, const QString &levelId) const
+{
+    return layoutOf(m_model, tree, levelId);
+}
+
+LevelLayout DockedEffect::layoutOf(const Model &model, const Tree &tree, const QString &levelId) const
+{
+    LevelLayout layout = model.layout(levelId, workArea(tree), gap());
+    if (tree.alone.isEmpty() || levelId != focusLevel(tree)) {
+        return layout;
+    }
+    // One row filling the room by itself, as a maximised window would.
+    for (const StackPlace &place : std::as_const(layout.stacks)) {
+        if (place.stackId == tree.alone) {
+            StackPlace whole = place;
+            whole.rect = workArea(tree).adjusted(gap(), gap(), -gap(), -gap());
+            whole.body = whole.rect.adjusted(0, Model::tabRowHeight, 0, 0);
+            layout.stacks = {whole};
+            layout.gutters.clear();
+            break;
+        }
+    }
+    return layout;
+}
+
 void DockedEffect::placeLevel(Tree &tree, const QString &levelId, QList<KWin::Window *> &show, QList<KWin::Window *> &hide, QSet<QString> &frames)
 {
     const bool current = levelId == focusLevel(tree);
-    const LevelLayout layout = m_model.layout(levelId, workArea(tree), gap());
+    const LevelLayout layout = layoutOf(tree, levelId);
+    if (current && !tree.alone.isEmpty() && layout.stacks.size() == 1 && layout.stacks.first().stackId == tree.alone) {
+        // The rows left out while one fills the room are tucked away.
+        const LevelLayout all = m_model.layout(levelId, workArea(tree), gap());
+        for (const StackPlace &place : all.stacks) {
+            if (place.stackId == tree.alone) {
+                continue;
+            }
+            if (const Node *stack = m_model.node(place.stackId)) {
+                for (const QString &tab : stack->tabs) {
+                    if (KWin::Window *window = windowOf(tab)) {
+                        hide.append(window);
+                    }
+                }
+            }
+            const auto frame = m_frames.find(place.stackId);
+            if (frame != m_frames.end()) {
+                frames.insert(place.stackId);
+                if (frame->second.window) {
+                    hide.append(frame->second.window);
+                }
+            }
+        }
+    }
     for (const StackPlace &place : layout.stacks) {
         const Node *stack = m_model.node(place.stackId);
         if (!stack) {
@@ -885,6 +1106,9 @@ void DockedEffect::placeLevel(Tree &tree, const QString &levelId, QList<KWin::Wi
             }
             if (current && tab == shown && !window->isMinimized()) {
                 show.append(window);
+                if (window->effectWindow() && !window->isFullScreen()) {
+                    m_targets.insert(window->effectWindow(), place.body);
+                }
             } else {
                 hide.append(window);
             }
@@ -958,30 +1182,30 @@ QVariantMap DockedEffect::frameModel(const QString &stackId) const
     QVariantList tabs;
     for (const QString &tab : m_model.shownTabs(stack)) {
         const Entry *e = m_model.entry(tab);
-        KWin::Window *window = windowOf(tab);
         tabs.append(QVariantMap{
             {QStringLiteral("id"), tab},
             {QStringLiteral("title"), titleOf(tab)},
             {QStringLiteral("icon"), e && e->group ? QString() : iconUrl(tab)},
             {QStringLiteral("group"), e && e->group},
-            {QStringLiteral("minimised"), window && window->isMinimized()},
         });
     }
     const Entry *active = m_model.entry(shown);
-    KWin::Window *activeWindow = windowOf(shown);
     QString kind = QStringLiteral("app");
     if (tabs.isEmpty()) {
         kind = QStringLiteral("empty");
     } else if (active && active->group) {
         kind = QStringLiteral("group");
-    } else if (activeWindow && activeWindow->isMinimized()) {
-        kind = QStringLiteral("minimised");
     }
     model[QStringLiteral("tabs")] = tabs;
     model[QStringLiteral("active")] = shown;
     model[QStringLiteral("kind")] = kind;
     model[QStringLiteral("activeTitle")] = titleOf(shown);
     model[QStringLiteral("activeIcon")] = active && !active->group ? iconUrl(shown) : QString();
+    model[QStringLiteral("alone")] = [this, stackId] {
+        const Entry *level = m_model.levelOf(stackId);
+        const auto tree = level ? m_trees.find(m_model.rootOf(level->id)) : m_trees.end();
+        return tree != m_trees.end() && tree->second.alone == stackId;
+    }();
     return model;
 }
 
@@ -1004,8 +1228,15 @@ void DockedEffect::syncFrame(Tree &tree, const QString &levelId, const StackPlac
     const QVariantMap model = frameModel(place.stackId);
     const bool tall = model[QStringLiteral("kind")].toString() != QLatin1String("app");
     const QRectF rect = tall ? place.rect : QRectF(place.rect.topLeft(), QSizeF(place.rect.width(), Model::tabRowHeight));
-    frame->view->setProperty("model", model);
-    frame->view->setProperty("level", levelId);
+    // A new model rebuilds the row's tabs, so it is only handed over when
+    // something in it changed.
+    if (frame->model != model) {
+        frame->model = model;
+        frame->view->setProperty("model", model);
+    }
+    if (frame->view->property("level").toString() != levelId) {
+        frame->view->setProperty("level", levelId);
+    }
     if (frame->view->geometry() != rect.toRect()) {
         frame->view->setGeometry(rect.toRect());
     }
@@ -1017,6 +1248,7 @@ void DockedEffect::syncFrame(Tree &tree, const QString &levelId, const StackPlac
     if (!frame->window) {
         frame->window = KWin::workspace()->findInternal(frame->view);
         if (frame->window) {
+            markDocked(frame->window, true);
             frame->window->setSkipTaskbar(true);
             frame->window->setSkipSwitcher(true);
             frame->window->setSkipPager(true);
@@ -1027,73 +1259,77 @@ void DockedEffect::syncFrame(Tree &tree, const QString &levelId, const StackPlac
             frame->window->setDesktops({tree.desktop});
         }
         (current ? show : hide).append(frame->window);
+        // A group's pane is not glided: the windows drawn inside it are
+        // placed from the layout itself.
+        if (current && !tall && frame->window->effectWindow()) {
+            m_targets.insert(frame->window->effectWindow(), rect);
+        }
     }
 }
 
-// Tab rows sit under every window and floating windows over the docked
-// ones, so a dialog, a fixed-size tool or a picture in picture is never
-// lost behind the layout.
+// The docked windows and their tab rows move as one: using one of them
+// brings them all in front of the floating windows, and using a floating
+// window puts it in front of them, as the desktop's own space. Dialogs go
+// with the window they belong to. Inside, a group's tab rows are under the
+// windows drawn in its pane.
 void DockedEffect::restack()
 {
     KWin::Workspace *ws = KWin::workspace();
-    if (!ws || m_restacking) {
+    if (!ws || m_restacking || !m_dockedInFront) {
         return;
     }
     const QList<KWin::Window *> order = ws->stackingOrder();
     KWin::VirtualDesktop *current = KWin::VirtualDesktopManager::self()->currentDesktop();
-    int firstDocked = -1;
-    int lastDocked = -1;
-    int lastFrame = -1;
-    // A group's pane is drawn over by what is inside it, so tab rows go
-    // from the top level at the bottom up to the deepest group.
-    bool framesInOrder = true;
-    int previousDepth = -1;
-    QList<KWin::Window *> floaters;
+    const auto frameDepth = [this](KWin::Window *w) {
+        for (const auto &[id, frame] : m_frames) {
+            if (frame.window == w) {
+                const Entry *level = m_model.levelOf(id);
+                return !level || m_model.isRoot(level->id) ? 0 : int(m_model.levelPath(level->id).size());
+            }
+        }
+        return -1;
+    };
+    QList<KWin::Window *> docked;
     QList<QPair<int, KWin::Window *>> frames;
+    int lowestOurs = -1;
+    int highestFloater = -1;
     for (int i = 0; i < order.size(); i++) {
         KWin::Window *w = order[i];
         if (m_docked.count(w)) {
-            if (firstDocked < 0) {
-                firstDocked = i;
+            if (!w->isHidden()) {
+                docked.append(w);
+                lowestOurs = lowestOurs < 0 ? i : lowestOurs;
             }
-            lastDocked = i;
-        } else if (w->isInternal()) {
-            for (const auto &[id, frame] : m_frames) {
-                if (frame.window == w) {
-                    const Entry *level = m_model.levelOf(id);
-                    const int depth = !level || m_model.isRoot(level->id) ? 0 : int(m_model.levelPath(level->id).size());
-                    framesInOrder = framesInOrder && depth >= previousDepth;
-                    previousDepth = depth;
+            continue;
+        }
+        if (w->isInternal()) {
+            const int depth = frameDepth(w);
+            if (depth >= 0) {
+                if (!w->isHidden()) {
                     frames.append({depth, w});
-                    lastFrame = i;
+                    lowestOurs = lowestOurs < 0 ? i : lowestOurs;
                 }
+                continue;
             }
         }
-    }
-    if (firstDocked < 0) {
-        return;
-    }
-    for (int i = 0; i < lastDocked; i++) {
-        KWin::Window *w = order[i];
-        if (!m_docked.count(w) && !w->isInternal() && w->isClient() && w->isNormalWindow() && !w->isTransient() && w->isShown()
-            && w->isOnDesktop(current) && w->layer() == KWin::NormalLayer && !w->isFullScreen()) {
-            floaters.append(w);
+        if (w->isClient() && w->isNormalWindow() && !w->isTransient() && w->isShown() && w->isOnDesktop(current) && w->layer() == KWin::NormalLayer
+            && !w->isFullScreen()) {
+            highestFloater = i;
         }
     }
-    if (lastFrame < firstDocked && framesInOrder && floaters.isEmpty()) {
+    if (docked.isEmpty() || highestFloater < lowestOurs) {
         return;
     }
-    // Each lowered window goes under the rest, so the deepest goes first.
     std::stable_sort(frames.begin(), frames.end(), [](const auto &a, const auto &b) {
-        return a.first > b.first;
+        return a.first < b.first;
     });
     m_restacking = true;
     {
         KWin::StackingUpdatesBlocker blocker(ws);
         for (const auto &[depth, frame] : std::as_const(frames)) {
-            ws->lowerWindow(frame);
+            ws->raiseWindow(frame);
         }
-        for (KWin::Window *w : std::as_const(floaters)) {
+        for (KWin::Window *w : std::as_const(docked)) {
             ws->raiseWindow(w);
         }
     }
@@ -1142,7 +1378,7 @@ DockedEffect::Affine DockedEffect::levelChain(const Tree &tree, const QString &l
         if (!where.stack) {
             break;
         }
-        const LevelLayout layout = m_model.layout(parent, workArea(tree), gap());
+        const LevelLayout layout = layoutOf(tree, parent);
         for (const StackPlace &place : layout.stacks) {
             if (place.stackId == where.stack->id) {
                 a = a.after(paneTransform(tree, place.body));
@@ -1174,7 +1410,7 @@ KWin::EffectWindow *DockedEffect::desktopWindow(KWin::Output *output) const
 
 void DockedEffect::visitPainted(const Tree &tree, const QString &levelId, const Affine &affine, const QRectF &clip, QSet<KWin::EffectWindow *> *painted)
 {
-    const LevelLayout layout = m_model.layout(levelId, workArea(tree), gap());
+    const LevelLayout layout = layoutOf(tree, levelId);
     const bool plain = affine.identity() && clip.isNull();
     for (const StackPlace &place : layout.stacks) {
         const Node *stack = m_model.node(place.stackId);
@@ -1300,8 +1536,107 @@ void DockedEffect::computePlacements()
     }
 }
 
+int DockedEffect::layoutMs() const
+{
+    return int(layoutMotionMs * KWin::effects->animationTimeFactor());
+}
+
+namespace
+{
+struct MotionState
+{
+    QRectF rect;
+    qreal opacity = 1;
+    qreal progress = 0;
+};
+}
+
+static MotionState motionAt(const QEasingCurve &easing, const QRectF &from, const QRectF &to, qreal opacityFrom, qreal opacityTo,
+                            std::chrono::milliseconds start, int duration, std::chrono::milliseconds now)
+{
+    MotionState state;
+    if (start.count() >= 0 && duration > 0) {
+        state.progress = std::clamp(qreal((now - start).count()) / duration, 0.0, 1.0);
+    } else if (duration <= 0) {
+        state.progress = 1;
+    }
+    const qreal e = easing.valueForProgress(state.progress);
+    state.rect = lerp(from, to, e);
+    state.opacity = opacityFrom + (opacityTo - opacityFrom) * e;
+    return state;
+}
+
+QRectF DockedEffect::shownRect(KWin::EffectWindow *w) const
+{
+    const auto it = m_motions.constFind(w);
+    if (it == m_motions.constEnd()) {
+        return w->frameGeometry();
+    }
+    return motionAt(m_easing, it->from, it->to, it->opacityFrom, it->opacityTo, it->start, it->duration, m_lastPresent).rect;
+}
+
+void DockedEffect::glide(KWin::EffectWindow *w, const QRectF &to, bool hold, int ms, qreal opacity)
+{
+    if (!w || to.isEmpty()) {
+        return;
+    }
+    const auto it = m_motions.constFind(w);
+    QRectF from = w->frameGeometry();
+    qreal opacityFrom = 1;
+    if (it != m_motions.constEnd()) {
+        if (it->hold == hold && near(it->to, to) && it->opacityTo == opacity) {
+            return;
+        }
+        const MotionState now = motionAt(m_easing, it->from, it->to, it->opacityFrom, it->opacityTo, it->start, it->duration, m_lastPresent);
+        from = now.rect;
+        opacityFrom = now.opacity;
+    }
+    if (from.isEmpty()) {
+        return;
+    }
+    Motion motion;
+    motion.from = from;
+    motion.to = to;
+    motion.opacityFrom = opacityFrom;
+    motion.opacityTo = opacity;
+    motion.duration = ms < 0 ? layoutMs() : int(ms * KWin::effects->animationTimeFactor());
+    motion.hold = hold;
+    m_motions.insert(w, motion);
+    KWin::effects->addRepaintFull();
+}
+
+void DockedEffect::glideFrom(KWin::EffectWindow *w, const QRectF &from, const QRectF &to)
+{
+    if (!w || from.isEmpty() || to.isEmpty()) {
+        return;
+    }
+    Motion motion;
+    motion.from = from;
+    motion.to = to;
+    motion.duration = layoutMs();
+    m_motions.insert(w, motion);
+    KWin::effects->addRepaintFull();
+}
+
 void DockedEffect::prePaintScreen(KWin::ScreenPrePaintData &data, std::chrono::milliseconds presentTime)
 {
+    m_lastPresent = presentTime;
+    for (auto it = m_motions.begin(); it != m_motions.end();) {
+        if (it->start.count() < 0) {
+            it->start = presentTime;
+        }
+        const qreal elapsed = qreal((presentTime - it->start).count());
+        // A finished glide hands back to the window itself once the app has
+        // drawn itself at its new size, or after a short wait for a slow
+        // one (or one that will not go smaller), which is then cut at its
+        // place's edge as usual.
+        if (!it->hold && elapsed >= it->duration
+            && ((near(it.key()->frameGeometry(), it->to) && it->opacityTo == 1) || elapsed >= it->duration + 600 || it->opacityTo == 0)) {
+            it = m_motions.erase(it);
+            continue;
+        }
+        ++it;
+    }
     if (m_zoom.running) {
         if (m_zoom.start.count() < 0) {
             m_zoom.start = presentTime;
@@ -1310,7 +1645,7 @@ void DockedEffect::prePaintScreen(KWin::ScreenPrePaintData &data, std::chrono::m
         m_zoom.progress = std::clamp(qreal((presentTime - m_zoom.start).count()) / duration, 0.0, 1.0);
         computePlacements();
     }
-    if (!m_placements.isEmpty() || !m_panes.isEmpty() || m_zoom.running) {
+    if (!m_placements.isEmpty() || !m_panes.isEmpty() || m_zoom.running || !m_motions.isEmpty()) {
         data.mask |= PAINT_SCREEN_WITH_TRANSFORMED_WINDOWS;
     }
     KWin::effects->prePaintScreen(data, presentTime);
@@ -1325,12 +1660,18 @@ void DockedEffect::postPaintScreen()
             KWin::effects->addRepaintFull();
         }
     }
+    for (const Motion &motion : std::as_const(m_motions)) {
+        if (!motion.hold || motion.start.count() < 0 || (m_lastPresent - motion.start).count() < motion.duration) {
+            KWin::effects->addRepaintFull();
+            break;
+        }
+    }
     KWin::effects->postPaintScreen();
 }
 
 void DockedEffect::prePaintWindow(KWin::EffectWindow *w, KWin::WindowPrePaintData &data, std::chrono::milliseconds presentTime)
 {
-    if (m_placements.contains(w)) {
+    if (m_placements.contains(w) || m_motions.contains(w)) {
         data.setTransformed();
     }
     KWin::effects->prePaintWindow(w, data, presentTime);
@@ -1339,6 +1680,27 @@ void DockedEffect::prePaintWindow(KWin::EffectWindow *w, KWin::WindowPrePaintDat
 void DockedEffect::paintWindow(const KWin::RenderTarget &renderTarget, const KWin::RenderViewport &viewport, KWin::EffectWindow *w, int mask, QRegion region,
                                KWin::WindowPaintData &data)
 {
+    const auto motion = m_motions.constFind(w);
+    QRectF motionClip;
+    if (motion != m_motions.constEnd()) {
+        // The window's picture as it is now, in the rectangle the glide has
+        // reached: kept in proportion and cut at the rectangle's edges, so
+        // nothing is squashed. An app's picture is grown to cover the
+        // rectangle while it has yet to draw itself bigger; a tab row is
+        // already its new size and is only cut.
+        const MotionState state =
+            motionAt(m_easing, motion->from, motion->to, motion->opacityFrom, motion->opacityTo, motion->start, motion->duration, m_lastPresent);
+        const QRectF frame = w->frameGeometry();
+        if (frame.width() > 0 && frame.height() > 0) {
+            const qreal s = w->internalWindow() ? 1.0 : std::max(state.rect.width() / frame.width(), state.rect.height() / frame.height());
+            data.setXScale(data.xScale() * s);
+            data.setYScale(data.yScale() * s);
+            data.setXTranslation(data.xTranslation() + state.rect.x() - frame.x());
+            data.setYTranslation(data.yTranslation() + state.rect.y() - frame.y());
+            motionClip = state.rect;
+        }
+        data.multiplyOpacity(state.opacity);
+    }
     const auto it = m_placements.constFind(w);
     const Placement placement = it == m_placements.constEnd() ? Placement{} : *it;
     const Affine &a = placement.affine;
@@ -1353,8 +1715,12 @@ void DockedEffect::paintWindow(const KWin::RenderTarget &renderTarget, const KWi
         data.setXTranslation(target.x() - pos.x());
         data.setYTranslation(target.y() - pos.y());
     }
-    if (!placement.clip.isNull()) {
-        const QRegion clip(placement.clip.toAlignedRect());
+    QRectF clipRect = placement.clip;
+    if (!motionClip.isNull()) {
+        clipRect = clipRect.isNull() ? a.map(motionClip) : clipRect.intersected(a.map(motionClip));
+    }
+    if (!clipRect.isNull()) {
+        const QRegion clip(clipRect.toAlignedRect());
         region = (mask & PAINT_WINDOW_TRANSFORMED) ? clip : region & clip;
     }
     KWin::effects->paintWindow(renderTarget, viewport, w, mask, region, data);
@@ -1380,7 +1746,7 @@ void DockedEffect::paintWindow(const KWin::RenderTarget &renderTarget, const KWi
 
 bool DockedEffect::isActive() const
 {
-    return !m_placements.isEmpty() || !m_panes.isEmpty() || m_zoom.running;
+    return !m_placements.isEmpty() || !m_panes.isEmpty() || m_zoom.running || !m_motions.isEmpty();
 }
 
 // After the effects that move single windows (the minimise animation, the
@@ -1392,7 +1758,7 @@ int DockedEffect::requestedEffectChainPosition() const
 
 bool DockedEffect::blocksDirectScanout() const
 {
-    return m_zoom.running;
+    return m_zoom.running || !m_motions.isEmpty();
 }
 
 void DockedEffect::setPath(Tree &tree, const QStringList &path, bool animate)
@@ -1417,6 +1783,7 @@ void DockedEffect::setPath(Tree &tree, const QStringList &path, bool animate)
     // Every level from the top is drawn for the zoom; the tab rows of all
     // of them already exist.
     relayout();
+    m_motions.clear();
     m_zoom.running = true;
     m_zoom.rootId = tree.rootId;
     m_zoom.start = std::chrono::milliseconds(-1);
@@ -1546,7 +1913,11 @@ QVariantMap DockedEffect::trails() const
 
 void DockedEffect::emitTrails()
 {
-    Q_EMIT trailsChanged();
+    const QVariantMap now = trails();
+    if (now != m_sentTrails) {
+        m_sentTrails = now;
+        Q_EMIT trailsChanged();
+    }
 }
 
 void DockedEffect::setTrailGeometry(const QString &outputName, const QSizeF &panelSize, const QList<QPair<QRectF, int>> &rects)
@@ -1606,12 +1977,161 @@ void DockedEffect::useRow(const QString &stackId)
     m_model.setLastStack(stackId);
 }
 
-void DockedEffect::restore(const QString &entryId)
+void DockedEffect::toggleAlone(const QString &stackId)
 {
-    if (KWin::Window *window = windowOf(entryId)) {
-        window->setMinimized(false);
-        KWin::workspace()->activateWindow(window);
+    const Entry *level = m_model.levelOf(stackId);
+    Tree *tree = level ? treeOf(m_model.rootOf(level->id)) : nullptr;
+    if (!tree || m_zoom.running || focusLevel(*tree) != level->id) {
+        return;
     }
+    tree->alone = tree->alone == stackId ? QString() : stackId;
+    m_model.setLastStack(stackId);
+    relayout();
+}
+
+void DockedEffect::floatEntry(const QString &entryId)
+{
+    KWin::Window *window = windowOf(entryId);
+    Tracked *tracked = window ? trackedOf(window) : nullptr;
+    if (!tracked) {
+        return;
+    }
+    if (Tree *tree = treeOf(tracked->rootId)) {
+        tree->alone.clear();
+    }
+    KWin::EffectWindow *ew = window->effectWindow();
+    const QRectF from = ew ? shownRect(ew) : QRectF();
+    // Back where it floated before it was docked, gliding there.
+    undock(window, true);
+    if (ew && !from.isEmpty()) {
+        Motion motion;
+        motion.from = from;
+        motion.to = window->moveResizeGeometry();
+        motion.duration = layoutMs();
+        if (motion.duration > 0 && !near(motion.from, motion.to)) {
+            m_motions.insert(ew, motion);
+        }
+    }
+    m_dockedInFront = false;
+    KWin::workspace()->activateWindow(window);
+    KWin::workspace()->raiseWindow(window);
+    relayout();
+}
+
+void DockedEffect::floatAt(KWin::Window *window, const QRectF &rect)
+{
+    Tracked *tracked = trackedOf(window);
+    if (!tracked) {
+        return;
+    }
+    const bool noBorder = tracked->noBorder;
+    KWin::EffectWindow *ew = window->effectWindow();
+    const QRectF from = ew ? shownRect(ew) : QRectF();
+    undock(window, false);
+    m_applying = true;
+    if (window->userCanSetNoBorder()) {
+        window->setNoBorder(noBorder);
+    }
+    window->moveResize(rect);
+    m_applying = false;
+    if (ew && !from.isEmpty() && layoutMs() > 0) {
+        Motion motion;
+        motion.from = from;
+        motion.to = rect;
+        motion.duration = int(followMs * KWin::effects->animationTimeFactor());
+        m_motions.insert(ew, motion);
+    }
+    m_dockedInFront = false;
+    KWin::workspace()->activateWindow(window);
+    KWin::workspace()->raiseWindow(window);
+    relayout();
+}
+
+void DockedEffect::dockAt(KWin::Window *window, const Model::Hit &hit)
+{
+    if (!window || m_docked.count(window) || hit.zone == Zone::None || !dockable(window)) {
+        return;
+    }
+    const QString rootId = m_model.rootOf(hit.levelId);
+    Tree *tree = treeOf(rootId);
+    if (!tree) {
+        return;
+    }
+    Tracked tracked;
+    tracked.window = window;
+    tracked.rootId = rootId;
+    tracked.floating = window->moveResizeGeometry();
+    tracked.noBorder = window->noBorder();
+    tracked.maximize = int(window->requestedMaximizeMode());
+    Entry *e = m_model.addWindow(appIdOf(window), window->captionNormal());
+    tracked.entryId = e->id;
+    const bool placed = hit.stackId.isEmpty() ? m_model.dropAtEdge(e->id, hit.zone, hit.levelId) : m_model.drop(e->id, hit.zone, hit.stackId);
+    if (!placed) {
+        m_model.remove(e->id);
+        return;
+    }
+    if (hit.zone != Zone::Into) {
+        m_model.activate(e->id);
+    }
+    // The tab row is the title bar now. Apps that draw their own keep it.
+    if (window->userCanSetNoBorder()) {
+        window->setNoBorder(true);
+    }
+    m_docked[window] = tracked;
+    markDocked(window, true);
+    tree->alone.clear();
+    m_dockedInFront = true;
+    m_model.clean(keptGroups());
+    relayout();
+    if (!window->isHidden()) {
+        m_applying = true;
+        KWin::workspace()->activateWindow(window);
+        m_applying = false;
+    }
+    scheduleSave();
+}
+
+// The shortcut: a docked window floats, a floating one docks beside the
+// row used last (or fills an empty screen).
+void DockedEffect::toggleFloating()
+{
+    KWin::Window *window = KWin::workspace()->activeWindow();
+    while (window && window->transientFor()) {
+        window = window->transientFor();
+    }
+    if (!window) {
+        return;
+    }
+    if (Tracked *tracked = trackedOf(window)) {
+        floatEntry(tracked->entryId);
+        return;
+    }
+    if (!dockable(window) || window->isFullScreen() || window->desktops().isEmpty()) {
+        return;
+    }
+    Tree *tree = treeFor(window->desktops().constFirst(), window->output(), true);
+    if (!tree) {
+        return;
+    }
+    Model::Hit hit;
+    hit.levelId = focusLevel(*tree);
+    hit.zone = Zone::Right;
+    const Entry *level = m_model.entry(hit.levelId);
+    if (level && m_model.levelInUse(level->id)) {
+        Node *stack = level->lastStack.isEmpty() ? nullptr : m_model.node(level->lastStack);
+        if (!stack || m_model.levelOf(stack->id) != level || m_model.shownTabs(stack).isEmpty()) {
+            stack = nullptr;
+            m_model.forEachStack(level->root.get(), [&](Node *candidate) {
+                if (!m_model.shownTabs(candidate).isEmpty()) {
+                    stack = candidate;
+                }
+            });
+        }
+        if (stack) {
+            hit.stackId = stack->id;
+        }
+    }
+    dockAt(window, hit);
 }
 
 void DockedEffect::closeTab(const QString &entryId)
@@ -1684,7 +2204,20 @@ void DockedEffect::beginDrag(const QString &entryId)
     drag.entryId = entryId;
     drag.title = titleOf(entryId);
     drag.iconUrl = m_model.entry(entryId)->group ? QString() : iconUrl(entryId);
+    if (KWin::Window *window = windowOf(entryId)) {
+        // Let go away from every target, it floats at the size it had
+        // before it was docked, never more than most of the screen.
+        const Tracked *tracked = trackedOf(window);
+        const QRectF room = KWin::workspace()->clientArea(KWin::MaximizeArea, window);
+        QSizeF size = tracked && !tracked->floating.isEmpty() ? tracked->floating.size() : room.size() * 0.6;
+        size = size.boundedTo(room.size() * 0.8).expandedTo(window->minSize());
+        drag.floatSize = size;
+        if (Tree *tree = treeOf(tracked ? tracked->rootId : QString())) {
+            tree->alone.clear();
+        }
+    }
     m_drag = drag;
+    m_tabReady.clear();
     setOverrideCursor(Qt::ClosedHandCursor);
     const QPointF pos = KWin::input()->pointer()->pos();
     showOverlay(KWin::workspace()->outputAt(pos));
@@ -1707,13 +2240,11 @@ void DockedEffect::clearOverrideCursor()
 
 void DockedEffect::setDwell(const QString &key, int ms, std::function<void()> action)
 {
-    if (m_drag && m_drag->dwellKey == key) {
+    if (m_dwellKey == key) {
         return;
     }
     m_dwell.stop();
-    if (m_drag) {
-        m_drag->dwellKey = key;
-    }
+    m_dwellKey = key;
     m_dwellAction = std::move(action);
     m_dwell.start(ms);
 }
@@ -1722,8 +2253,8 @@ void DockedEffect::clearDwell()
 {
     m_dwell.stop();
     m_dwellAction = nullptr;
+    m_dwellKey.clear();
     if (m_drag) {
-        m_drag->dwellKey.clear();
         if (m_drag->hotCrumb >= 0) {
             m_drag->hotCrumb = -1;
             if (Tree *tree = activeTree(); tree && tree->output) {
@@ -1759,10 +2290,10 @@ void DockedEffect::updateDrag(const QPointF &pos)
         }
         const QString outputName = output->name();
         setDwell(QStringLiteral("c%1").arg(crumb), holdTrailMs, [this, outputName, crumb] {
+            m_dwellKey.clear();
             stepTo(outputName, crumb);
             if (m_drag) {
                 m_drag->hotCrumb = -1;
-                m_drag->dwellKey.clear();
             }
             Q_EMIT trailHot(outputName, -1);
         });
@@ -1772,8 +2303,7 @@ void DockedEffect::updateDrag(const QPointF &pos)
     if (m_drag->hotCrumb >= 0) {
         clearDwell();
     }
-    const LevelLayout layout = m_model.layout(focusLevel(*tree), workArea(*tree), gap());
-    m_drag->hit = m_model.hit(layout, pos, m_drag->entryId);
+    m_drag->hit = hitAt(pos, m_drag->entryId);
     if (m_drag->hit.zone == Zone::Into) {
         // Held over a group: into it, carrying the window.
         const QString group = m_drag->hit.groupId;
@@ -1782,15 +2312,200 @@ void DockedEffect::updateDrag(const QPointF &pos)
             Tree *t = treeOf(rootId);
             if (t && m_model.rootOf(group) == rootId && m_drag) {
                 m_drag->hit = {};
+                m_dwellKey.clear();
                 updateOverlay();
                 setPath(*t, m_model.levelPath(group) << group, true);
                 scheduleSave();
             }
         });
-    } else {
+    } else if (m_dwellKey.startsWith(QLatin1Char('g'))) {
         clearDwell();
     }
     updateOverlay();
+    showPreview();
+}
+
+// Where a drag would drop at this point. A tab waits until the pointer has
+// rested on the middle of the window a moment, so passing over windows on
+// the way somewhere does not keep offering tabs.
+Model::Hit DockedEffect::hitAt(const QPointF &pos, const QString &draggedId)
+{
+    Tree *tree = treeAt(pos);
+    if (!tree || m_zoom.running) {
+        return {};
+    }
+    Model::Hit hit = m_model.hit(focusLevel(*tree), workArea(*tree), gap(), pos, draggedId);
+    if (hit.zone != Zone::Tab) {
+        m_tabReady.clear();
+        if (m_dwellKey.startsWith(QLatin1Char('t'))) {
+            m_dwell.stop();
+            m_dwellAction = nullptr;
+            m_dwellKey.clear();
+        }
+        return hit;
+    }
+    if (m_tabReady == hit.stackId) {
+        return hit;
+    }
+    const QString stackId = hit.stackId;
+    setDwell(QStringLiteral("t") + stackId, tabRestMs, [this, stackId] {
+        m_dwellKey.clear();
+        m_tabReady = stackId;
+        if (m_drag) {
+            updateDrag(KWin::input()->pointer()->pos());
+        } else if (m_floatDrag) {
+            updateFloatDrag(KWin::input()->pointer()->pos());
+        }
+    });
+    return {};
+}
+
+void DockedEffect::updateFloatDrag(const QPointF &pos)
+{
+    if (!m_floatDrag || !m_floatDrag->window) {
+        return;
+    }
+    m_floatDrag->pos = pos;
+    KWin::Output *output = KWin::workspace()->outputAt(pos);
+    if (output != m_overlayOutput) {
+        showOverlay(output);
+    }
+    const Model::Hit hit = hitAt(pos, QString());
+    const bool changed = !hit.sameDrop(m_floatDrag->hit);
+    m_floatDrag->hit = hit;
+    updateOverlay();
+    if (changed) {
+        showPreview();
+    }
+}
+
+void DockedEffect::finishFloatDrag()
+{
+    if (!m_floatDrag) {
+        return;
+    }
+    const FloatDrag drag = *m_floatDrag;
+    m_floatDrag.reset();
+    clearDwell();
+    m_tabReady.clear();
+    hideOverlay();
+    // Let go over a target, it docks there and glides into place; anywhere
+    // else it simply floats where it was put.
+    if (drag.window && drag.hit.zone != Zone::None && !drag.window->isFullScreen()) {
+        dockAt(drag.window, drag.hit);
+    } else {
+        relayout();
+    }
+}
+
+// While a window is carried over a drop target, the docked windows move
+// aside as they will be once it lands, so the space it will take opens up.
+// Only their pictures move; the apps are asked for new sizes once, on the
+// drop.
+void DockedEffect::showPreview()
+{
+    if (layoutMs() <= 0 || (!m_drag && !m_floatDrag)) {
+        return;
+    }
+    const QString draggedId = m_drag ? m_drag->entryId : QString();
+    const Model::Hit hit = m_drag ? m_drag->hit : m_floatDrag->hit;
+    KWin::Window *dragged = m_drag ? windowOf(draggedId) : m_floatDrag->window.data();
+    std::unique_ptr<Model> trial = m_model.clone();
+    QString id = draggedId;
+    if (id.isEmpty()) {
+        id = trial->addWindow(QString(), QString())->id;
+    }
+    if (hit.zone == Zone::None) {
+        if (m_drag && !m_model.entry(draggedId)->group) {
+            trial->remove(id);
+        }
+    } else if (hit.stackId.isEmpty()) {
+        trial->dropAtEdge(id, hit.zone, hit.levelId);
+    } else {
+        trial->drop(id, hit.zone, hit.stackId);
+    }
+    trial->clean(keptGroups());
+    KWin::VirtualDesktop *current = KWin::VirtualDesktopManager::self()->currentDesktop();
+    QSet<KWin::EffectWindow *> placed;
+    for (const auto &[key, tree] : m_trees) {
+        if (tree.desktop != current || !tree.output) {
+            continue;
+        }
+        const QString level = focusLevel(tree);
+        if (!trial->entry(level)) {
+            continue;
+        }
+        Tree previewTree = tree;
+        previewTree.alone.clear();
+        const LevelLayout layout = layoutOf(*trial, previewTree, level);
+        for (const StackPlace &place : layout.stacks) {
+            const Node *stack = trial->node(place.stackId);
+            if (!stack) {
+                continue;
+            }
+            KWin::Window *w = windowOf(trial->shownTab(stack));
+            if (w && w != dragged && w->isHidden() && !w->isMinimized() && w->isOnCurrentDesktop() && m_docked.count(w)) {
+                // The tab behind the carried one shows in its place; the
+                // next layout tucks it away again if the drag is called off.
+                m_applying = true;
+                w->setHidden(false);
+                m_applying = false;
+            }
+            if (w && w != dragged && !w->isHidden() && w->effectWindow()) {
+                glide(w->effectWindow(), place.body, true);
+                placed.insert(w->effectWindow());
+            }
+            const auto frame = m_frames.find(place.stackId);
+            if (frame != m_frames.end() && frame->second.window && !frame->second.tall && !frame->second.window->isHidden()
+                && frame->second.window->effectWindow()) {
+                glide(frame->second.window->effectWindow(), QRectF(place.rect.topLeft(), QSizeF(place.rect.width(), Model::tabRowHeight)), true);
+                placed.insert(frame->second.window->effectWindow());
+            }
+        }
+    }
+    // A window that would end up behind the carried one in its tab row
+    // fades where that row will be.
+    for (const auto &[window, tracked] : m_docked) {
+        KWin::EffectWindow *w = window ? window->effectWindow() : nullptr;
+        if (!w || window == dragged || window->isHidden() || placed.contains(w)) {
+            continue;
+        }
+        const Model::Location where = trial->locate(tracked.entryId);
+        const Tree *tree = where.stack ? treeOf(trial->rootOf(tracked.entryId)) : nullptr;
+        if (!tree) {
+            continue;
+        }
+        Tree previewTree = *tree;
+        previewTree.alone.clear();
+        for (const StackPlace &place : layoutOf(*trial, previewTree, where.group->id).stacks) {
+            if (place.stackId == where.stack->id) {
+                glide(w, place.body, true, -1, 0);
+                placed.insert(w);
+            }
+        }
+    }
+    // A tab row whose row goes in the preview fades; it comes back if the
+    // drag moves on.
+    for (const auto &[stackId, frame] : m_frames) {
+        if (!frame.window || frame.tall || frame.window->isHidden() || !frame.window->effectWindow()) {
+            continue;
+        }
+        KWin::EffectWindow *w = frame.window->effectWindow();
+        if (!placed.contains(w)) {
+            glide(w, shownRect(w), true, -1, 0);
+        }
+    }
+    if (m_drag && dragged && !dragged->isHidden() && dragged->effectWindow()) {
+        KWin::EffectWindow *w = dragged->effectWindow();
+        if (hit.zone != Zone::None) {
+            glide(w, hit.preview, true);
+        } else {
+            // Carried at its own size, so its picture stays sharp; it takes
+            // its floating size once it is let go.
+            const QSizeF size = w->frameGeometry().size();
+            glide(w, QRectF(QPointF(m_drag->pos.x() - size.width() / 2, m_drag->pos.y() - 16), size), true, followMs);
+        }
+    }
 }
 
 void DockedEffect::finishDrag(bool drop)
@@ -1800,14 +2515,23 @@ void DockedEffect::finishDrag(bool drop)
     }
     const Drag drag = *m_drag;
     clearDwell();
+    m_tabReady.clear();
     m_drag.reset();
     clearOverrideCursor();
     hideOverlay();
+    KWin::Window *window = windowOf(drag.entryId);
+    if (drop && drag.hit.zone == Zone::None && window) {
+        // Carried away from every target: it floats where it was let go.
+        floatAt(window, QRectF(QPointF(drag.pos.x() - drag.floatSize.width() / 2, drag.pos.y() - 16), drag.floatSize));
+        return;
+    }
     if (!drop || drag.hit.zone == Zone::None) {
         relayout();
         return;
     }
-    if (m_model.drop(drag.entryId, drag.hit.zone, drag.hit.stackId)) {
+    const bool dropped = drag.hit.stackId.isEmpty() ? m_model.dropAtEdge(drag.entryId, drag.hit.zone, drag.hit.levelId)
+                                                    : m_model.drop(drag.entryId, drag.hit.zone, drag.hit.stackId);
+    if (dropped) {
         m_model.clean(keptGroups());
         if (drag.hit.zone != Zone::Into) {
             m_model.activate(drag.entryId);
@@ -1836,7 +2560,7 @@ std::optional<Gutter> DockedEffect::gutterAt(const QPointF &pos)
     if (!tree || m_zoom.running) {
         return std::nullopt;
     }
-    const LevelLayout layout = m_model.layout(focusLevel(*tree), workArea(*tree), gap());
+    const LevelLayout layout = layoutOf(*tree, focusLevel(*tree));
     const double reach = std::max(0.0, (gutterReach * 2 - gap()) / 2);
     for (const Gutter &g : layout.gutters) {
         const QRectF zone = g.orientation == Qt::Horizontal ? g.rect.adjusted(-reach, 0, reach, 0) : g.rect.adjusted(0, -reach, 0, reach);
@@ -1870,14 +2594,18 @@ bool DockedEffect::pointerMotion(KWin::PointerMotionEvent *event)
             m_model.resize(m_resize->gutter.splitId, m_resize->gutter.before, m_resize->gutter.after, m_resize->before, m_resize->after, moved / length);
         }
         if (Tree *tree = treeAt(m_resize->start)) {
-            const LevelLayout layout = m_model.layout(focusLevel(*tree), workArea(*tree), gap());
+            const LevelLayout layout = layoutOf(*tree, focusLevel(*tree));
             for (const Gutter &g : layout.gutters) {
                 if (g.splitId == m_resize->gutter.splitId && g.after == m_resize->gutter.after) {
                     m_hoverGutter = g;
                 }
             }
         }
-        relayout();
+        // Both sides follow the pointer straight away; nothing else moves.
+        m_instant = true;
+        if (!m_resizeTimer.isActive()) {
+            m_resizeTimer.start();
+        }
         updateOverlay();
         return true;
     }
@@ -1898,6 +2626,7 @@ bool DockedEffect::pointerMotion(KWin::PointerMotionEvent *event)
         }
     } else if (m_hoverGutter) {
         m_hoverGutter.reset();
+        KWin::workspace()->setProperty(gapProperty, false);
         clearOverrideCursor();
         hideOverlay();
     }
@@ -1919,8 +2648,11 @@ bool DockedEffect::pointerButton(KWin::PointerButtonEvent *event)
         if (!pressed && event->button == Qt::LeftButton) {
             m_resize.reset();
             m_hoverGutter.reset();
+            KWin::workspace()->setProperty(gapProperty, false);
             clearOverrideCursor();
             hideOverlay();
+            relayout();
+            m_instant = false;
             scheduleSave();
         }
         return true;
@@ -1955,6 +2687,15 @@ bool DockedEffect::keyboardKey(KWin::KeyboardKeyEvent *event)
         m_swallowKeyRelease = true;
         m_swallowedKey = event->key;
         return true;
+    }
+    if (m_floatDrag && event->key == Qt::Key_Escape) {
+        // KWin puts the window back; nothing docks.
+        m_floatDrag.reset();
+        clearDwell();
+        m_tabReady.clear();
+        hideOverlay();
+        relayout();
+        return false;
     }
     if (event->modifiersRelevantForGlobalShortcuts != Qt::MetaModifier || event->state != KWin::KeyboardKeyState::Pressed
         || (event->key != Qt::Key_PageDown && event->key != Qt::Key_PageUp)) {
@@ -2047,11 +2788,12 @@ void DockedEffect::showOverlay(KWin::Output *output)
     if (!m_overlay->isVisible()) {
         m_overlay->show();
     }
+    markDocked(KWin::workspace()->findInternal(m_overlay), true);
 }
 
 void DockedEffect::hideOverlay()
 {
-    if (m_overlay && !m_drag && !m_resize && !m_hoverGutter) {
+    if (m_overlay && !m_drag && !m_floatDrag && !m_resize && !m_hoverGutter) {
         m_overlay->hide();
         m_overlay->setProperty("previewVisible", false);
     }
@@ -2064,8 +2806,17 @@ void DockedEffect::updateOverlay()
     }
     const QPointF origin = m_overlayOutput->geometryF().topLeft();
     QVariantMap state;
-    state[QStringLiteral("dragging")] = bool(m_drag);
+    state[QStringLiteral("dragging")] = bool(m_drag) || bool(m_floatDrag);
+    if (m_floatDrag) {
+        state[QStringLiteral("preview")] = m_floatDrag->hit.zone != Zone::None;
+        if (m_floatDrag->hit.zone != Zone::None) {
+            state[QStringLiteral("previewRect")] = rectMap(m_floatDrag->hit.preview.translated(-origin));
+        }
+    }
     if (m_drag) {
+        // The window itself follows the pointer; a group has no window, so
+        // its name does.
+        state[QStringLiteral("ghost")] = m_drag->iconUrl.isEmpty() || !windowOf(m_drag->entryId);
         state[QStringLiteral("pointer")] = QPointF(m_drag->pos - origin);
         state[QStringLiteral("title")] = m_drag->title;
         state[QStringLiteral("icon")] = m_drag->iconUrl;
@@ -2075,6 +2826,7 @@ void DockedEffect::updateOverlay()
             state[QStringLiteral("previewRect")] = rectMap(m_drag->hit.preview.translated(-origin));
         }
     }
+    KWin::workspace()->setProperty(gapProperty, bool(m_hoverGutter) || bool(m_resize));
     state[QStringLiteral("grip")] = bool(m_hoverGutter) && !m_drag;
     if (m_hoverGutter) {
         state[QStringLiteral("gripRect")] = rectMap(m_hoverGutter->rect.translated(-origin));

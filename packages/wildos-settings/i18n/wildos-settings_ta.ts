@@ -20214,10 +20214,6 @@
             <translation>பொருத்தப்பட்ட சாளரங்கள்</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>சாளரங்கள் திரையைப் பக்கவாட்டில் நிரப்பும், குழுவாக்கவும் முடியும். முடக்கத்தில் இருந்தால் வழக்கமான மிதக்கும் சாளரங்கள்.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>இயக்கத்தில்</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>இதை இயக்கினால், சாளரங்கள் ஓர விட்ஜெட்களை மறைக்காமல் அவற்றின் அருகில் நின்றுவிடும்.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>ஒரு சாளரத்தைத் திரையின் விளிம்புக்கோ பொருத்தப்பட்ட சாளரத்தின் விளிம்புக்கோ இழுத்தால் அது அவற்றின் அருகே பொருந்தும். பொருத்தப்பட்ட சாளரங்கள் திரையை அருகருகே பகிர்ந்துகொள்கின்றன, தாவல்களிலும் குழுக்களிலும். நீங்கள் பொருத்தாத சாளரங்கள் வழக்கம்போல் சுதந்திரமாக நகரும்.</translation>
         </message>
     </context>
     <context>

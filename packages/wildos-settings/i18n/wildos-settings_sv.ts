@@ -20214,10 +20214,6 @@
             <translation>Förankrade fönster</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Fönstren fyller skärmen sida vid sida och kan grupperas. Av ger vanliga flytande fönster.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>På</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>När det är på stannar fönster också vid dina widgets längs skärmkanten i stället för att täcka dem.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Dra ett fönster till kanten av skärmen eller av ett förankrat fönster för att förankra det bredvid dem. Förankrade fönster delar skärmen sida vid sida, i flikar och grupper. Fönster som du inte förankrar flyter fritt som vanligt.</translation>
         </message>
     </context>
     <context>

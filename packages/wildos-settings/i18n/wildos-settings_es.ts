@@ -20214,10 +20214,6 @@
             <translation>Ventanas acopladas</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Las ventanas llenan la pantalla una al lado de otra y se pueden agrupar. Desactivado deja las ventanas flotantes de siempre.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Activado</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Al activarlo, las ventanas también se detienen en los widgets de los bordes en lugar de taparlos.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Arrastra una ventana al borde de la pantalla o de una ventana acoplada para acoplarla a su lado. Las ventanas acopladas comparten la pantalla una junto a otra, en pestañas y grupos. Las ventanas que no acoples flotan como siempre.</translation>
         </message>
     </context>
     <context>

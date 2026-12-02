@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Grupo %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>I-dock o palutangin ang window</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Pumasok sa %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Naka-minimize. I-click para ipakita.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Wala pang laman dito. Magbukas ng app mula sa taskbar, o mag-drag ng window dito.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Ibalik sa tabi ng iba</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Punuin ang screen</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Palutangin ang window na ito</translation>
         </message>
     </context>
     <context>

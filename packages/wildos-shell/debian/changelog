@@ -1,3 +1,18 @@
+wildos-shell (0.1.63) trixie; urgency=medium
+
+  * Docked windows: windows float until you dock one by dragging it to the
+    edge of the screen or of a docked window, or resting it on the middle
+    of one for tabs. Splits, docks, closing and minimising glide in one
+    motion, neighbours make room while a window is held over a target,
+    and a window let go away from every target floats there. Minimised
+    windows lend their room and come back to the same spot. A double
+    click on the tab row or an app's maximise button fills the screen
+    with that row. New tab row buttons fill the screen and float the
+    window; Super+Shift+D docks or floats the window in use. Dragging a
+    gap resizes just the two windows beside it.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 14:25:39 +0000
+
 wildos-shell (0.1.62) trixie; urgency=medium
 
   * Every window can be resized from just outside each of its edges and

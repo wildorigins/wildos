@@ -20228,10 +20228,6 @@
             <translation>Ferestre andocate</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Ferestrele umplu ecranul una lângă alta și pot fi grupate. Dezactivat păstrează ferestrele flotante obișnuite.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Activat</translation>
         </message>
@@ -20258,6 +20254,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Când este activat, ferestrele se opresc și la widgeturile de pe margini în loc să le acopere.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Trageți o fereastră la marginea ecranului sau a unei ferestre andocate pentru a o andoca lângă ele. Ferestrele andocate împart ecranul una lângă alta, în file și grupuri. Ferestrele pe care nu le andocați se mișcă liber ca de obicei.</translation>
         </message>
     </context>
     <context>

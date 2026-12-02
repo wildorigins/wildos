@@ -79,7 +79,8 @@ public:
     Q_INVOKABLE void ungroupRow(const QString &stackId);
     Q_INVOKABLE void stepIntoRow(const QString &stackId);
     Q_INVOKABLE void useRow(const QString &stackId);
-    Q_INVOKABLE void restore(const QString &entryId);
+    Q_INVOKABLE void toggleAlone(const QString &stackId);
+    Q_INVOKABLE void floatEntry(const QString &entryId);
 
     // From the taskbar's trail and the keys.
     void stepIn();
@@ -142,6 +143,31 @@ private:
         bool fresh = false;
     };
 
+    // One window's picture gliding from one rectangle to another while its
+    // real size changes once, underneath: the app is asked for its new size
+    // at the start and its picture is stretched to fit until the glide ends.
+    struct Motion
+    {
+        QRectF from;
+        QRectF to;
+        qreal opacityFrom = 1;
+        qreal opacityTo = 1;
+        std::chrono::milliseconds start{-1};
+        int duration = 0;
+        // A preview (a drag over a drop target): it stays at its end until
+        // the drag moves on, rather than handing back to the real window.
+        bool hold = false;
+    };
+
+    // A floating window being moved by its title bar, which docks where it
+    // is let go when that is over a drop target.
+    struct FloatDrag
+    {
+        QPointer<KWin::Window> window;
+        Docked::Model::Hit hit;
+        QPointF pos;
+    };
+
     // The tab row of one stack.
     struct Frame
     {
@@ -151,6 +177,7 @@ private:
         QPointer<KWin::Window> window;
         QRectF rect;
         bool tall = false;
+        QVariantMap model;
     };
 
     struct Drag
@@ -160,8 +187,9 @@ private:
         QString iconUrl;
         Docked::Model::Hit hit;
         QPointF pos;
-        QString dwellKey;
         int hotCrumb = -1;
+        // The size the window floats at if it is let go away from any target.
+        QSizeF floatSize;
     };
 
     struct Resize
@@ -189,6 +217,8 @@ private:
         QPointer<KWin::VirtualDesktop> desktop;
         QPointer<KWin::Output> output;
         QStringList path;
+        // A row filling the room by itself (a double click on its title).
+        QString alone;
     };
 
     // Which windows join the layout and which stay floating; see the
@@ -210,7 +240,6 @@ private:
     void watch(KWin::Window *window);
     void dock(KWin::Window *window);
     void undock(KWin::Window *window, bool restoreGeometry);
-    void dockCurrentDesktop();
     void recheck(KWin::Window *window);
     void reclaim(KWin::Window *window);
 
@@ -220,6 +249,9 @@ private:
     void scheduleRelayout();
     void checkWorkAreas();
     void placeLevel(Tree &tree, const QString &levelId, QList<KWin::Window *> &show, QList<KWin::Window *> &hide, QSet<QString> &frames);
+    // The level's layout as it is shown: one row alone, or all of them.
+    Docked::LevelLayout layoutOf(const Tree &tree, const QString &levelId) const;
+    Docked::LevelLayout layoutOf(const Docked::Model &model, const Tree &tree, const QString &levelId) const;
     void syncFrame(Tree &tree, const QString &levelId, const Docked::StackPlace &place, bool current, QList<KWin::Window *> &show,
                    QList<KWin::Window *> &hide, QSet<QString> &frames);
     void destroyFrame(Frame &frame);
@@ -252,6 +284,21 @@ private:
 
     void updateDrag(const QPointF &pos);
     void finishDrag(bool drop);
+    Docked::Model::Hit hitAt(const QPointF &pos, const QString &draggedId);
+    void updateFloatDrag(const QPointF &pos);
+    void finishFloatDrag();
+    void dockAt(KWin::Window *window, const Docked::Model::Hit &hit);
+    void floatAt(KWin::Window *window, const QRectF &rect);
+    void toggleFloating();
+
+    // The glides.
+    QRectF shownRect(KWin::EffectWindow *w) const;
+    void glide(KWin::EffectWindow *w, const QRectF &to, bool hold, int ms = -1, qreal opacity = 1);
+    // From where it was seen before a change that has already moved it.
+    void glideFrom(KWin::EffectWindow *w, const QRectF &from, const QRectF &to);
+    void showPreview();
+    void endPreview();
+    int layoutMs() const;
     void setDwell(const QString &key, int ms, std::function<void()> action);
     void clearDwell();
     std::optional<Docked::Gutter> gutterAt(const QPointF &pos);
@@ -280,6 +327,20 @@ private:
     QSet<KWin::EffectWindow *> m_damageWatched;
     QHash<KWin::EffectWindow *, Placement> m_placements;
     QHash<KWin::EffectWindow *, PaneDraw> m_panes;
+    QHash<KWin::EffectWindow *, Motion> m_motions;
+    // Where each window and tab row is put by the last layout.
+    QHash<KWin::EffectWindow *, QRectF> m_targets;
+    std::chrono::milliseconds m_lastPresent{0};
+    // While a gap is dragged the two sides follow the pointer at once.
+    bool m_instant = false;
+    // The docked windows are in front of the floating ones (one of them was
+    // used last), or behind them.
+    bool m_dockedInFront = true;
+    std::optional<FloatDrag> m_floatDrag;
+    // A tab drop waits for the pointer to rest on the middle of a window.
+    QString m_tabReady;
+    std::unique_ptr<QAction> m_toggleAction;
+    QVariantMap m_sentTrails;
     // Each layout's room when it was last laid out.
     QHash<QString, QRectF> m_workAreas;
     bool m_gaps = true;
@@ -297,6 +358,7 @@ private:
     std::optional<Docked::Gutter> m_hoverGutter;
     bool m_cursorOverridden = false;
     QTimer m_dwell;
+    QString m_dwellKey;
     std::function<void()> m_dwellAction;
     bool m_swallowKeyRelease = false;
     Qt::Key m_swallowedKey = Qt::Key_unknown;
@@ -308,6 +370,7 @@ private:
     QEasingCurve m_easing;
 
     QTimer m_relayoutTimer;
+    QTimer m_resizeTimer;
     QTimer m_saveTimer;
     QTimer m_restoreTimer;
 

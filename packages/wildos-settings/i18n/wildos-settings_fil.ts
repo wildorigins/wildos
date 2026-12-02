@@ -20214,10 +20214,6 @@
             <translation>Mga naka-dock na window</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Pinupuno ng mga window ang screen nang magkatabi at puwedeng igrupo. Kapag Naka-off, ang karaniwang lumulutang na mga window.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Naka-on</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Kapag naka-on ito, hihinto rin ang mga window sa mga widget sa gilid sa halip na takpan ang mga ito.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>I-drag ang isang window sa gilid ng screen o ng isang naka-dock na window para i-dock ito sa tabi nila. Ang mga naka-dock na window ay magkakatabi sa screen, sa mga tab at grupo. Ang mga window na hindi mo idi-dock ay lumulutang gaya ng dati.</translation>
         </message>
     </context>
     <context>

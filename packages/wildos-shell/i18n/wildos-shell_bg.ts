@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Група %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Закрепване или освобождаване на прозореца</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Влизане в %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Минимизиран. Щракнете, за да го покажете.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Тук още няма нищо. Отворете приложение от лентата на задачите или плъзнете прозорец тук.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Обратно до останалите</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Запълване на екрана</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Освобождаване на този прозорец</translation>
         </message>
     </context>
     <context>

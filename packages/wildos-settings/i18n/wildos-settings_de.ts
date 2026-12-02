@@ -20214,10 +20214,6 @@
             <translation>Angedockte Fenster</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Fenster füllen nebeneinander den Bildschirm und lassen sich gruppieren. Bei Aus gibt es die gewohnten schwebenden Fenster.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Ein</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Wenn aktiviert, halten Fenster außerdem an Ihren Widgets am Bildschirmrand an, statt sie zu verdecken.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Ziehen Sie ein Fenster an den Rand des Bildschirms oder eines angedockten Fensters, um es daneben anzudocken. Angedockte Fenster teilen sich den Bildschirm nebeneinander, in Tabs und Gruppen. Fenster, die Sie nicht andocken, bleiben wie gewohnt frei beweglich.</translation>
         </message>
     </context>
     <context>

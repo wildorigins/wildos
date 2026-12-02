@@ -20200,10 +20200,6 @@
             <translation>Cửa sổ gắn cố định</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Cửa sổ lấp đầy màn hình cạnh nhau và có thể nhóm lại. Tắt sẽ dùng cửa sổ nổi như thường lệ.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Bật</translation>
         </message>
@@ -20230,6 +20226,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Khi bật, cửa sổ cũng dừng lại ở các tiện ích cạnh màn hình thay vì che chúng.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Kéo một cửa sổ tới cạnh màn hình hoặc cạnh của một cửa sổ gắn cố định để gắn nó bên cạnh. Các cửa sổ gắn cố định chia màn hình cạnh nhau, theo thẻ và nhóm. Những cửa sổ bạn không gắn vẫn thả nổi như thường.</translation>
         </message>
     </context>
     <context>

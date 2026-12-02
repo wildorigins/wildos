@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>المجموعة %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>تثبيت النافذة أو تعويمها</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>الدخول إلى %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>مصغّرة. انقر لإظهارها.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>لا شيء هنا بعد. افتح تطبيقًا من شريط المهام، أو اسحب نافذة إلى هنا.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>العودة بجانب النوافذ الأخرى</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>ملء الشاشة</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>تعويم هذه النافذة</translation>
         </message>
     </context>
     <context>

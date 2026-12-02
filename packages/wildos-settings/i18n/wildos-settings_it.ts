@@ -20214,10 +20214,6 @@
             <translation>Finestre ancorate</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Le finestre riempiono lo schermo affiancate e si possono raggruppare. Con Disattivato tornano le solite finestre mobili.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Attivato</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Se attivato, le finestre si fermano anche ai widget dei bordi invece di coprirli.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Trascina una finestra sul bordo dello schermo o di una finestra ancorata per ancorarla accanto. Le finestre ancorate si dividono lo schermo una accanto all'altra, in schede e gruppi. Le finestre che non ancori restano libere come sempre.</translation>
         </message>
     </context>
     <context>

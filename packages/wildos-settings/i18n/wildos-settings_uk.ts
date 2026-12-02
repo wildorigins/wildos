@@ -20228,10 +20228,6 @@
             <translation>Закріплені вікна</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Вікна заповнюють екран поруч і можуть об'єднуватися в групи. Якщо вимкнути, вікна будуть звичайними, плаваючими.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Увімк.</translation>
         </message>
@@ -20258,6 +20254,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Якщо ввімкнути, вікна також зупинятимуться біля віджетів на краях екрана, а не закриватимуть їх.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Перетягніть вікно до краю екрана або закріпленого вікна, щоб закріпити його поруч із ними. Закріплені вікна ділять екран пліч-о-пліч, у вкладках і групах. Вікна, які ви не закріплюєте, вільно переміщуються, як зазвичай.</translation>
         </message>
     </context>
     <context>

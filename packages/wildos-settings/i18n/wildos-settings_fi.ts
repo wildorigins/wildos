@@ -20214,10 +20214,6 @@
             <translation>Telakoidut ikkunat</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Ikkunat täyttävät näytön vierekkäin, ja niitä voi ryhmitellä. Ei käytössä antaa tavalliset kelluvat ikkunat.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Käytössä</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Kun tämä on käytössä, ikkunat pysähtyvät myös reunojen pienoisohjelmiin eivätkä peitä niitä.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Vedä ikkuna näytön tai telakoidun ikkunan reunaan telakoidaksesi sen niiden viereen. Telakoidut ikkunat jakavat näytön rinnakkain, välilehdissä ja ryhmissä. Ikkunat, joita et telakoi, liikkuvat vapaasti kuten ennenkin.</translation>
         </message>
     </context>
     <context>

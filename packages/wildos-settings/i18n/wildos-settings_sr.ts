@@ -20228,10 +20228,6 @@
             <translation>Усидрени прозори</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Прозори испуњавају екран један поред другог и могу се груписати. Искључено даје уобичајене плутајуће прозоре.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Укључено</translation>
         </message>
@@ -20258,6 +20254,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Када је укључено, прозори се заустављају и код виџета на ивицама уместо да их прекрију.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Превуците прозор до ивице екрана или усидреног прозора да бисте га усидрили поред њих. Усидрени прозори деле екран један поред другог, у картицама и групама. Прозори које не усидрите слободно се померају као и обично.</translation>
         </message>
     </context>
     <context>

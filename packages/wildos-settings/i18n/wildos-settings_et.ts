@@ -20214,10 +20214,6 @@
             <translation>Dokitud aknad</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Aknad täidavad ekraani kõrvuti ja neid saab rühmitada. Väljas jätab tavalised hõljuvad aknad.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Sees</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Sisselülitamisel peatuvad aknad ka servavidinate juures, selle asemel et neid katta.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Lohistage aken ekraani või dokitud akna servale, et see nende kõrvale dokkida. Dokitud aknad jagavad ekraani kõrvuti, vahekaartide ja rühmadena. Aknad, mida te ei doki, liiguvad vabalt nagu tavaliselt.</translation>
         </message>
     </context>
     <context>

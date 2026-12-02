@@ -20214,10 +20214,6 @@
             <translation>డాక్ చేసిన విండోలు</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>విండోలు స్క్రీన్‌ను పక్కపక్కనే నింపుతాయి, వాటిని సమూహం చేయవచ్చు. ఆఫ్ చేస్తే సాధారణ తేలియాడే విండోలు వస్తాయి.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>ఆన్</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>దీన్ని ఆన్ చేస్తే, విండోలు అంచు విడ్జెట్‌లను కప్పకుండా వాటి వద్దే ఆగుతాయి.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>విండోను స్క్రీన్ అంచుకు లేదా డాక్ చేసిన విండో అంచుకు లాగితే అది వాటి పక్కన డాక్ అవుతుంది. డాక్ చేసిన విండోలు స్క్రీన్‌ను పక్కపక్కనే పంచుకుంటాయి, ట్యాబ్‌లు మరియు సమూహాలలో. మీరు డాక్ చేయని విండోలు ఎప్పటిలాగే స్వేచ్ఛగా కదులుతాయి.</translation>
         </message>
     </context>
     <context>

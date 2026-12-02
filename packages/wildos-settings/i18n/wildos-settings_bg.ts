@@ -20214,10 +20214,6 @@
             <translation>Закрепени прозорци</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Прозорците запълват екрана един до друг и могат да се групират. Когато е изключено, прозорците са обичайните плаващи.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Вкл.</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Когато е включено, прозорците спират и до приспособленията по краищата на екрана, вместо да ги покриват.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Плъзнете прозорец до ръба на екрана или на закрепен прозорец, за да го закрепите до тях. Закрепените прозорци делят екрана един до друг, в раздели и групи. Прозорците, които не закрепите, се местят свободно както обикновено.</translation>
         </message>
     </context>
     <context>

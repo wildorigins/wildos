@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Gruppo %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Ancora o libera la finestra</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Entra in %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Ridotta a icona. Fai clic per mostrarla.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Ancora niente qui. Apri un'app dalla barra delle applicazioni o trascina qui una finestra.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Di nuovo accanto alle altre</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Riempi lo schermo</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Libera questa finestra</translation>
         </message>
     </context>
     <context>

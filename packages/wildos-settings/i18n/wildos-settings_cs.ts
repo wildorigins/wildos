@@ -20228,10 +20228,6 @@
             <translation>Ukotvená okna</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Okna vyplní obrazovku vedle sebe a dají se seskupit. Vypnuto ponechá obvyklá plovoucí okna.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Zapnuto</translation>
         </message>
@@ -20258,6 +20254,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Po zapnutí se okna také zastaví u widgetů na okrajích obrazovky, místo aby je zakryla.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Přetažením okna k okraji obrazovky nebo ukotveného okna ho ukotvíte vedle nich. Ukotvená okna sdílejí obrazovku vedle sebe, v kartách a skupinách. Okna, která neukotvíte, se volně pohybují jako obvykle.</translation>
         </message>
     </context>
     <context>

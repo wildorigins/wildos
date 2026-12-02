@@ -20214,10 +20214,6 @@
             <translation>Finestres acoblades</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Les finestres omplen la pantalla una al costat de l'altra i es poden agrupar. Desactivat torna a les finestres flotants habituals.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Activat</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Si ho activeu, les finestres també s'aturen als ginys de les vores en lloc de tapar-los.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Arrossegueu una finestra a la vora de la pantalla o d'una finestra acoblada per acoblar-la al seu costat. Les finestres acoblades comparteixen la pantalla una al costat de l'altra, en pestanyes i grups. Les finestres que no acobleu floten com sempre.</translation>
         </message>
     </context>
     <context>

@@ -95,20 +95,109 @@ private Q_SLOTS:
         const LevelLayout l = m.layout(QStringLiteral("r"), screen, 8);
         const StackPlace left = l.stacks[0];
         // Dragging b over a: the left 27% splits left, the middle joins.
-        Model::Hit hit = m.hit(l, QPointF(left.body.left() + 20, left.body.center().y()), b);
+        Model::Hit hit = m.hit(QStringLiteral("r"), screen, 8, QPointF(left.body.left() + 20, left.body.center().y()), b);
         QCOMPARE(hit.zone, Zone::Left);
-        QCOMPARE(hit.preview.width(), left.body.width() / 2);
-        hit = m.hit(l, left.body.center(), b);
+        // b leaves its own row, so a and b end up half the screen each.
+        QCOMPARE(hit.preview.width(), 538.0);
+        hit = m.hit(QStringLiteral("r"), screen, 8, left.body.center(), b);
         QCOMPARE(hit.zone, Zone::Tab);
-        hit = m.hit(l, QPointF(left.body.center().x(), left.body.bottom() - 10), b);
+        hit = m.hit(QStringLiteral("r"), screen, 8, QPointF(left.body.center().x(), left.body.bottom() - 10), b);
         QCOMPARE(hit.zone, Zone::Bottom);
-        hit = m.hit(l, QPointF(left.rect.left() + 40, left.rect.top() + 10), b);
+        hit = m.hit(QStringLiteral("r"), screen, 8, QPointF(left.rect.left() + 40, left.rect.top() + 10), b);
         QCOMPARE(hit.zone, Zone::Tab);
         // Its own single-window row is never a target.
-        hit = m.hit(l, l.stacks[1].body.center(), b);
+        hit = m.hit(QStringLiteral("r"), screen, 8, l.stacks[1].body.center(), b);
         QCOMPARE(hit.zone, Zone::None);
-        hit = m.hit(l, QPointF(l.stacks[1].body.left() + 5, l.stacks[1].body.center().y()), b);
+        hit = m.hit(QStringLiteral("r"), screen, 8, QPointF(l.stacks[1].body.left() + 5, l.stacks[1].body.center().y()), b);
         QCOMPARE(hit.zone, Zone::None);
+    }
+
+    void emptyDesktopDocksOnlyAtItsEdges()
+    {
+        Model m;
+        m.addRoot(QStringLiteral("r"), QStringLiteral("Desktop"));
+        const QString f = m.addWindow(QStringLiteral("files"), QStringLiteral("files"))->id;
+        // Nothing docked: the middle of the screen is where windows float.
+        QCOMPARE(m.hit(QStringLiteral("r"), screen, 8, screen.center(), f).zone, Zone::None);
+        const Model::Hit edge = m.hit(QStringLiteral("r"), screen, 8, QPointF(3, 300), f);
+        QCOMPARE(edge.zone, Zone::Left);
+        QCOMPARE(edge.stackId, QString());
+        // The first docked window takes the whole room.
+        QCOMPARE(edge.preview, QRectF(8, 40, 1084, 560));
+        QVERIFY(m.dropAtEdge(f, edge.zone, edge.levelId));
+        QCOMPARE(m.layout(QStringLiteral("r"), screen, 8).stacks.size(), 1);
+        QCOMPARE(m.locate(f).group->id, QStringLiteral("r"));
+    }
+
+    void screenEdgeDocksBesideEverything()
+    {
+        Model m;
+        m.addRoot(QStringLiteral("r"), QStringLiteral("Desktop"));
+        const QString a = window(m, QStringLiteral("r"), QStringLiteral("a"));
+        const QString b = window(m, QStringLiteral("r"), QStringLiteral("b"));
+        QVERIFY(m.drop(b, Zone::Right, stackOf(m, a)));
+        // A floating window, new to the layout, along the right edge: a
+        // third each.
+        const QString f = m.addWindow(QStringLiteral("f"), QStringLiteral("f"))->id;
+        const Model::Hit right = m.hit(QStringLiteral("r"), screen, 8, QPointF(1096, 300), f);
+        QCOMPARE(right.zone, Zone::Right);
+        QVERIFY(m.dropAtEdge(f, Zone::Right, QStringLiteral("r")));
+        LevelLayout l = m.layout(QStringLiteral("r"), screen, 8);
+        QCOMPARE(l.stacks.size(), 3);
+        QCOMPARE(l.stacks[2].body, right.preview);
+        QVERIFY(std::abs(l.stacks[0].rect.width() - l.stacks[2].rect.width()) <= 1);
+        // Along the top: one row over the three.
+        const QString t = m.addWindow(QStringLiteral("t"), QStringLiteral("t"))->id;
+        QVERIFY(m.dropAtEdge(t, Zone::Top, QStringLiteral("r")));
+        l = m.layout(QStringLiteral("r"), screen, 8);
+        QCOMPARE(l.stacks.size(), 4);
+        QCOMPARE(l.stacks[0].rect.width(), 1084.0);
+        QCOMPARE(m.locate(t).stack->id, l.stacks[0].stackId);
+    }
+
+    void floatingWindowJoinsAStack()
+    {
+        Model m;
+        m.addRoot(QStringLiteral("r"), QStringLiteral("Desktop"));
+        const QString a = window(m, QStringLiteral("r"), QStringLiteral("a"));
+        const QString f = m.addWindow(QStringLiteral("f"), QStringLiteral("f"))->id;
+        QVERIFY(m.drop(f, Zone::Tab, stackOf(m, a)));
+        QCOMPARE(stackOf(m, f), stackOf(m, a));
+        const QString g = m.addWindow(QStringLiteral("g"), QStringLiteral("g"))->id;
+        QVERIFY(m.drop(g, Zone::Bottom, stackOf(m, a)));
+        QCOMPARE(m.layout(QStringLiteral("r"), screen, 8).stacks.size(), 2);
+    }
+
+    void minimisedWindowLendsItsRoom()
+    {
+        Model m;
+        m.addRoot(QStringLiteral("r"), QStringLiteral("Desktop"));
+        const QString a = window(m, QStringLiteral("r"), QStringLiteral("a"));
+        const QString b = window(m, QStringLiteral("r"), QStringLiteral("b"));
+        QVERIFY(m.drop(b, Zone::Right, stackOf(m, a)));
+        m.setAway(a, true);
+        LevelLayout l = m.layout(QStringLiteral("r"), screen, 8);
+        QCOMPARE(l.stacks.size(), 1);
+        QCOMPARE(l.stacks[0].stackId, stackOf(m, b));
+        QCOMPARE(l.stacks[0].rect.width(), 1084.0);
+        // Back in the same spot.
+        m.setAway(a, false);
+        l = m.layout(QStringLiteral("r"), screen, 8);
+        QCOMPARE(l.stacks.size(), 2);
+        QCOMPARE(l.stacks[0].stackId, stackOf(m, a));
+    }
+
+    void cloneIsSeparate()
+    {
+        Model m;
+        m.addRoot(QStringLiteral("r"), QStringLiteral("Desktop"));
+        const QString a = window(m, QStringLiteral("r"), QStringLiteral("a"));
+        const QString b = window(m, QStringLiteral("r"), QStringLiteral("b"));
+        std::unique_ptr<Model> copy = m.clone();
+        QVERIFY(copy->drop(b, Zone::Right, stackOf(*copy, a)));
+        QCOMPARE(copy->layout(QStringLiteral("r"), screen, 8).stacks.size(), 2);
+        QCOMPARE(m.layout(QStringLiteral("r"), screen, 8).stacks.size(), 1);
+        QCOMPARE(stackOf(m, a), stackOf(m, b));
     }
 
     void groupsNestAndUngroup()
@@ -130,7 +219,7 @@ private Q_SLOTS:
         QCOMPARE(m.levelPath(b), (QStringList{QStringLiteral("r"), g, inner}));
         // Hit over the group's pane goes into it.
         const LevelLayout l = m.layout(QStringLiteral("r"), screen, 8);
-        const Model::Hit into = m.hit(l, l.stacks[0].body.center(), c);
+        const Model::Hit into = m.hit(QStringLiteral("r"), screen, 8, l.stacks[0].body.center(), c);
         QCOMPARE(into.zone, Zone::Into);
         QCOMPARE(into.groupId, g);
         QVERIFY(m.drop(c, Zone::Into, into.stackId));

@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Grup %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Pencereyi sabitle veya serbest bırak</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>%1 içine gir</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Simge durumunda. Göstermek için tıklayın.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Burada henüz bir şey yok. Görev çubuğundan bir uygulama açın ya da buraya bir pencere sürükleyin.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Diğerlerinin yanına geri dön</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Ekranı doldur</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Bu pencereyi serbest bırak</translation>
         </message>
     </context>
     <context>

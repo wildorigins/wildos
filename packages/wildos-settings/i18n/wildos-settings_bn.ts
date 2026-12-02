@@ -20214,10 +20214,6 @@
             <translation>আটকানো উইন্ডো</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>উইন্ডোগুলো পাশাপাশি পুরো স্ক্রিন জুড়ে থাকে এবং গ্রুপ করা যায়। বন্ধ থাকলে সাধারণ ভাসমান উইন্ডো থাকে।</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>চালু</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>এটি চালু করলে উইন্ডোগুলি স্ক্রিনের কিনারার উইজেটগুলি ঢেকে না দিয়ে সেখানে থেমে যাবে।</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>কোনো উইন্ডোকে স্ক্রিনের কিনারায় বা আটকানো উইন্ডোর কিনারায় টেনে আনলে সেটি তাদের পাশে আটকে যায়। আটকানো উইন্ডোগুলো পাশাপাশি স্ক্রিন ভাগ করে নেয়, ট্যাব ও গ্রুপে। যে উইন্ডো আটকাবেন না সেগুলো আগের মতোই ভেসে থাকে।</translation>
         </message>
     </context>
     <context>

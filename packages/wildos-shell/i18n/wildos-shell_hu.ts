@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>%1. csoport</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Ablak rögzítése vagy felszabadítása</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Belépés: %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Kis méretre állítva. Kattintson a megjelenítéshez.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Itt még nincs semmi. Nyisson meg egy alkalmazást a tálcáról, vagy húzzon ide egy ablakot.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Vissza a többi mellé</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Képernyő kitöltése</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Ablak felszabadítása</translation>
         </message>
     </context>
     <context>

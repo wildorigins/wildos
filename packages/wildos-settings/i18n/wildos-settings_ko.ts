@@ -20200,10 +20200,6 @@
             <translation>도킹된 창</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>창이 화면을 나란히 채우며 그룹으로 묶을 수 있습니다. 꺼짐이면 일반적인 떠 있는 창을 사용합니다.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>켬</translation>
         </message>
@@ -20230,6 +20226,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>켜면 창이 화면 가장자리 위젯을 가리지 않고 그 앞에서 멈춥니다.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>창을 화면 가장자리나 도킹된 창의 가장자리로 끌면 그 옆에 도킹됩니다. 도킹된 창은 화면을 나란히 나누어 쓰며 탭과 그룹으로 묶을 수 있습니다. 도킹하지 않은 창은 평소처럼 자유롭게 움직입니다.</translation>
         </message>
     </context>
     <context>

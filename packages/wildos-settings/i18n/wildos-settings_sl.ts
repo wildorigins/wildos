@@ -20242,10 +20242,6 @@
             <translation>Zasidrana okna</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Okna zapolnijo zaslon drugo ob drugem in jih lahko združite. Če je izklopljeno, so okna običajna, plavajoča.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Vklopljeno</translation>
         </message>
@@ -20272,6 +20268,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Ko je vklopljeno, se okna ustavijo tudi ob pripomočkih na robovih, namesto da bi jih prekrila.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Povlecite okno do roba zaslona ali zasidranega okna, da ga zasidrate ob njih. Zasidrana okna si delijo zaslon drugo ob drugem, v zavihkih in skupinah. Okna, ki jih ne zasidrate, se prosto premikajo kot običajno.</translation>
         </message>
     </context>
     <context>

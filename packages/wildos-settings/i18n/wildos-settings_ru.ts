@@ -20228,10 +20228,6 @@
             <translation>Закреплённые окна</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Окна заполняют экран бок о бок и объединяются в группы. Если отключено, окна обычные, плавающие.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Вкл.</translation>
         </message>
@@ -20258,6 +20254,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Если включить, окна также будут останавливаться у мини-приложений по краям экрана, а не закрывать их.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Перетащите окно к краю экрана или закреплённого окна, чтобы закрепить его рядом с ними. Закреплённые окна делят экран бок о бок, во вкладках и группах. Окна, которые вы не закрепляете, свободно перемещаются как обычно.</translation>
         </message>
     </context>
     <context>

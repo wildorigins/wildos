@@ -20228,10 +20228,6 @@
             <translation>Pritvirtinti langai</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Langai užpildo ekraną greta vienas kito ir gali būti sugrupuoti. Išjungta grąžina įprastus plūduriuojančius langus.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Įjungta</translation>
         </message>
@@ -20258,6 +20254,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Įjungus langai taip pat sustoja ties kraštų valdikliais, užuot juos uždengę.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Nuvilkite langą prie ekrano arba pritvirtinto lango krašto, kad pritvirtintumėte jį šalia jų. Pritvirtinti langai dalijasi ekranu greta, kortelėse ir grupėse. Langai, kurių nepritvirtinate, juda laisvai kaip įprasta.</translation>
         </message>
     </context>
     <context>

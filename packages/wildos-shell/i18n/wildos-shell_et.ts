@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Rühm %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Dokiga või vabasta aken</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Ava %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Minimeeritud. Klõpsa kuvamiseks.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Siin pole veel midagi. Ava rakendus tegumiribalt või lohista siia aken.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Tagasi teiste kõrvale</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Täida ekraan</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Vabasta see aken</translation>
         </message>
     </context>
     <context>

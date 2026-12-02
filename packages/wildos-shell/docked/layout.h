@@ -10,6 +10,7 @@
 #include <QJsonObject>
 #include <QList>
 #include <QRectF>
+#include <QSet>
 #include <QString>
 #include <QStringList>
 
@@ -112,6 +113,8 @@ public:
     static constexpr double minimumShare = 0.1;
 
     Model();
+    // A full copy, for trying a drop out before it is made.
+    std::unique_ptr<Model> clone() const;
 
     Entry *entry(const QString &id) const;
     Entry *addWindow(const QString &appId, const QString &title);
@@ -133,9 +136,15 @@ public:
     QStringList levelPath(const QString &entryId) const;
     QString rootOf(const QString &entryId) const;
 
-    // Whether an entry has something on screen: a window that is open, or
-    // a group with such a window somewhere inside.
+    // Whether an entry has something on screen: a window that is open and
+    // not minimised, or a group with such a window somewhere inside.
     bool present(const QString &entryId) const;
+    // A minimised window keeps its place but takes no room, so the windows
+    // beside it share its space until it comes back.
+    void setAway(const QString &entryId, bool away);
+    bool isAway(const QString &entryId) const;
+    // Whether anything in the level has a window on screen.
+    bool levelInUse(const QString &levelId) const;
     // The tab a stack shows: its active one, or another present one when
     // the active one has not come back yet.
     QString shownTab(const Node *stack) const;
@@ -147,8 +156,12 @@ public:
     // Puts a new window (or a moved one) in the level's last used stack.
     void open(const QString &levelId, const QString &entryId);
     // The model's drop: Left/Right/Top/Bottom split the target stack,
-    // Tab joins it, Into goes into the group it shows.
+    // Tab joins it, Into goes into the group it shows. The entry may be new
+    // to the layout (a floating window being docked).
     bool drop(const QString &entryId, Zone zone, const QString &targetStackId);
+    // Docks beside everything at a level, along one of its edges; into an
+    // empty level it takes the whole of it.
+    bool dropAtEdge(const QString &entryId, Zone zone, const QString &levelId);
     // Takes a window or group out of the tree; a group's contents go with it.
     void remove(const QString &entryId);
     // The window has closed: its entry stays where it is, as a placeholder.
@@ -175,11 +188,20 @@ public:
     struct Hit
     {
         Zone zone = Zone::None;
+        // Empty for a drop on the level's edge.
         QString stackId;
+        QString levelId;
         QRectF preview;
         QString groupId;
+        bool sameDrop(const Hit &other) const
+        {
+            return zone == other.zone && stackId == other.stackId && levelId == other.levelId;
+        }
     };
-    Hit hit(const LevelLayout &layout, const QPointF &pos, const QString &draggedId) const;
+    // area is the level's whole room (the screen less the taskbar): a
+    // pointer within edgeReach of its edge docks beside everything.
+    Hit hit(const QString &levelId, const QRectF &area, double gap, const QPointF &pos, const QString &draggedId) const;
+    static constexpr double edgeReach = 14;
 
     QJsonObject save() const;
     void load(const QJsonObject &json);
@@ -200,11 +222,13 @@ private:
     void eraseEntry(const QString &id);
     QJsonObject saveNode(const Node *node) const;
     std::unique_ptr<Node> loadNode(const QJsonObject &json);
+    static std::unique_ptr<Node> cloneNode(const Node *node);
     QJsonObject saveEntry(const Entry *entry) const;
     void loadEntry(const QJsonObject &json);
 
     std::map<QString, std::unique_ptr<Entry>> m_entries;
     QStringList m_roots;
+    QSet<QString> m_away;
     quint64 m_serial = 1;
 };
 

@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Grup %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Tambatkan atau lepaskan jendela</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Masuk ke %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Diminimalkan. Klik untuk menampilkannya.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Belum ada apa-apa di sini. Buka aplikasi dari bilah tugas, atau seret jendela ke sini.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Kembali di samping yang lain</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Penuhi layar</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Lepaskan jendela ini</translation>
         </message>
     </context>
     <context>

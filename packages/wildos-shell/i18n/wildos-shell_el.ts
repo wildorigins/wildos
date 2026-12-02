@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Ομάδα %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Προσάρτηση ή αποδέσμευση του παραθύρου</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Μετάβαση σε %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Ελαχιστοποιημένο. Κάντε κλικ για εμφάνιση.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Δεν υπάρχει τίποτα εδώ ακόμα. Ανοίξτε μια εφαρμογή από τη γραμμή εργασιών ή σύρετε ένα παράθυρο εδώ.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Πίσω δίπλα στα άλλα</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Γέμισμα της οθόνης</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Αποδέσμευση αυτού του παραθύρου</translation>
         </message>
     </context>
     <context>

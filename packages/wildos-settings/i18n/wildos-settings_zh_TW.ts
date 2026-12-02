@@ -20200,10 +20200,6 @@
             <translation>固定視窗</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>視窗並排填滿螢幕，並可組成群組。選擇「關」則使用一般浮動視窗。</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>開</translation>
         </message>
@@ -20230,6 +20226,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>開啟後，視窗也會停在螢幕邊緣小工具旁，而不會遮住它們。</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>將視窗拖到螢幕邊緣或某個固定視窗的邊緣，即可將它固定在旁邊。固定視窗會並排共用螢幕，可分成分頁和群組。未固定的視窗照常浮動。</translation>
         </message>
     </context>
     <context>

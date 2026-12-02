@@ -20214,10 +20214,6 @@
             <translation>Προσαρτημένα παράθυρα</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Τα παράθυρα γεμίζουν την οθόνη δίπλα δίπλα και ομαδοποιούνται. Με το Ανενεργό έχετε τα συνηθισμένα πλωτά παράθυρα.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Ενεργό</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Με την ενεργοποίηση, τα παράθυρα σταματούν επίσης στα γραφικά στοιχεία των άκρων αντί να τα καλύπτουν.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Σύρετε ένα παράθυρο στην άκρη της οθόνης ή ενός προσαρτημένου παραθύρου για να το προσαρτήσετε δίπλα τους. Τα προσαρτημένα παράθυρα μοιράζονται την οθόνη το ένα δίπλα στο άλλο, σε καρτέλες και ομάδες. Τα παράθυρα που δεν προσαρτάτε μετακινούνται ελεύθερα όπως πάντα.</translation>
         </message>
     </context>
     <context>

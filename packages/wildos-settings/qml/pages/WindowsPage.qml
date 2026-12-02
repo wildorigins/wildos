@@ -19,7 +19,7 @@ PageScroll {
             UI.SettingRow {
                 iconName: "split-right"
                 title: qsTr("Docked windows")
-                description: qsTr("Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.")
+                description: qsTr("Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.")
                 status: System.dockedWindows ? qsTr("On") : qsTr("Off")
 
                 UI.Toggle {

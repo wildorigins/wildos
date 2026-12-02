@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Ryhmä %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Telakoi tai irrota ikkuna</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Avaa %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Pienennetty. Näytä napsauttamalla.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Täällä ei ole vielä mitään. Avaa sovellus tehtäväpalkista tai vedä ikkuna tähän.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Takaisin muiden viereen</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Täytä näyttö</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Irrota tämä ikkuna</translation>
         </message>
     </context>
     <context>

@@ -20214,10 +20214,6 @@
             <translation>Fenêtres ancrées</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Les fenêtres remplissent l'écran côte à côte et peuvent être groupées. Désactivé rétablit les fenêtres flottantes habituelles.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Activé</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Une fois activé, les fenêtres s'arrêtent aussi aux widgets des bords au lieu de les recouvrir.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Faites glisser une fenêtre vers le bord de l'écran ou d'une fenêtre ancrée pour l'ancrer à côté. Les fenêtres ancrées se partagent l'écran côte à côte, en onglets et en groupes. Les fenêtres que vous n'ancrez pas restent libres comme d'habitude.</translation>
         </message>
     </context>
     <context>

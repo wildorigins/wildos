@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>グループ %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>ウィンドウをドッキングまたは解除</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>%1 に入る</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>最小化されています。クリックして表示します。</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>まだ何もありません。タスクバーからアプリを開くか、ウィンドウをここにドラッグしてください。</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>ほかのウィンドウの横に戻す</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>画面いっぱいに表示</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>このウィンドウのドッキングを解除</translation>
         </message>
     </context>
     <context>

@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Група %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Закріпити або відкріпити вікно</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Увійти в %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Згорнуто. Натисніть, щоб показати.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Тут поки нічого немає. Відкрийте програму з панелі завдань або перетягніть сюди вікно.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Назад поруч з іншими</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Заповнити екран</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Відкріпити це вікно</translation>
         </message>
     </context>
     <context>

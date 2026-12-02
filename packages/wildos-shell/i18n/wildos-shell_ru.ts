@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Группа %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Закрепить или открепить окно</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Открыть %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Свёрнуто. Нажмите, чтобы показать.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Здесь пока ничего нет. Откройте приложение с панели задач или перетащите сюда окно.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Обратно рядом с остальными</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Заполнить экран</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Открепить это окно</translation>
         </message>
     </context>
     <context>

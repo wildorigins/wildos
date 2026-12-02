@@ -20200,10 +20200,6 @@
             <translation>ドッキング ウィンドウ</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>ウィンドウが画面いっぱいに並び、グループ化できます。オフにすると通常のフローティング ウィンドウになります。</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>オン</translation>
         </message>
@@ -20230,6 +20226,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>オンにすると、ウィンドウは画面端のウィジェットを覆わずに、その手前で止まるようにもなります。</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>ウィンドウを画面の端、またはドッキングしたウィンドウの端までドラッグすると、その横にドッキングします。ドッキングしたウィンドウは画面を並べて分け合い、タブやグループにまとめられます。ドッキングしないウィンドウはこれまでどおり自由に動かせます。</translation>
         </message>
     </context>
     <context>

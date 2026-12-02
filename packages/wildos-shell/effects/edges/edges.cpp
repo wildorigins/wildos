@@ -62,6 +62,12 @@ EdgesEffect::~EdgesEffect()
 
 EdgesEffect::Hit EdgesEffect::hitTest(const QPointF &pos) const
 {
+    // Docked windows (docked/docked.cpp) are sized by their place in the
+    // layout: they, their tab rows and the gaps between them, which resize
+    // the windows either side, have no band of their own here.
+    if (KWin::workspace()->property("wildosDockedGap").toBool()) {
+        return {};
+    }
     const auto &order = KWin::workspace()->stackingOrder();
     for (auto it = order.crbegin(); it != order.crend(); ++it) {
         KWin::Window *window = *it;
@@ -83,7 +89,7 @@ EdgesEffect::Hit EdgesEffect::hitTest(const QPointF &pos) const
         } else if (frame.contains(pos)) {
             return {};
         }
-        if (!resizable(window)) {
+        if (window->property("wildosDocked").toBool() || !resizable(window)) {
             continue;
         }
         if (window->isDecorated() && pos.y() >= frame.top()) {

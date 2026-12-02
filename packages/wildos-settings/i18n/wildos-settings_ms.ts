@@ -20200,10 +20200,6 @@
             <translation>Tetingkap berlabuh</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Tetingkap memenuhi skrin sebelah-menyebelah dan boleh dikumpulkan. Mati memberikan tetingkap terapung biasa.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Hidup</translation>
         </message>
@@ -20230,6 +20226,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Apabila dihidupkan, tetingkap juga berhenti di widget tepi skrin dan tidak menutupnya.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Seret tetingkap ke tepi skrin atau tepi tetingkap berlabuh untuk melabuhkannya di sebelah mereka. Tetingkap berlabuh berkongsi skrin bersebelahan, dalam tab dan kumpulan. Tetingkap yang tidak anda labuhkan terapung seperti biasa.</translation>
         </message>
     </context>
     <context>

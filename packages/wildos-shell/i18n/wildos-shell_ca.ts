@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Grup %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Acobla o deixa flotar la finestra</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Entra a %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Minimitzada. Fes clic per mostrar-la.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Encara no hi ha res. Obre una aplicació des de la barra de tasques o arrossega-hi una finestra.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Torna al costat de les altres</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Omple la pantalla</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Deixa flotar aquesta finestra</translation>
         </message>
     </context>
     <context>

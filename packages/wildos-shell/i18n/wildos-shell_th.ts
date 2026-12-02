@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>กลุ่ม %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>ยึดหรือปล่อยหน้าต่าง</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>เข้าสู่ %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>ย่อเล็กสุดอยู่ คลิกเพื่อแสดง</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>ยังไม่มีอะไรที่นี่ เปิดแอปจากแถบงาน หรือลากหน้าต่างมาวาง</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>กลับไปอยู่ข้างหน้าต่างอื่น</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>เต็มหน้าจอ</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>ปล่อยหน้าต่างนี้</translation>
         </message>
     </context>
     <context>

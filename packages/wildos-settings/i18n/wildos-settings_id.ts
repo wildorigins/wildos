@@ -20200,10 +20200,6 @@
             <translation>Jendela tertambat</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Jendela mengisi layar secara berdampingan dan bisa digrupkan. Nonaktif memberi jendela mengambang seperti biasa.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Aktif</translation>
         </message>
@@ -20230,6 +20226,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Jika diaktifkan, jendela juga berhenti di widget tepi layar alih-alih menutupinya.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Seret jendela ke tepi layar atau tepi jendela yang tertambat untuk menambatkannya di samping mereka. Jendela tertambat berbagi layar berdampingan, dalam tab dan grup. Jendela yang tidak Anda tambatkan tetap mengambang seperti biasa.</translation>
         </message>
     </context>
     <context>

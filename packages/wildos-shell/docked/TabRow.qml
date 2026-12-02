@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Window
 import WildOS.UI as UI
 
-// One tab row of docked windows: its tabs, the group button at its right
-// and, for a group, the pane its windows are drawn in at reduced size
+// One tab row of docked windows: its tabs, the buttons at its right (group,
+// fill the screen, float) and, for a group, the pane its windows are drawn in at reduced size
 // (KWin draws them there). Sizes are the working model's: a 32 px row,
 // 27 px tabs up to 150 px wide, 24 px tool buttons.
 Window {
@@ -120,6 +120,11 @@ Window {
                                 Qt.callLater(() => tabArea.enabled = true);
                             }
                         }
+                        onDoubleClicked: mouse => {
+                            if (mouse.button === Qt.LeftButton) {
+                                root.controller.toggleAlone(root.stackId);
+                            }
+                        }
                         onClicked: mouse => {
                             if (carried) {
                                 return;
@@ -218,7 +223,30 @@ Window {
                 label: qsTr("Group these windows")
                 onActivated: root.controller.groupRow(root.stackId)
             }
+            ToolButton {
+                visible: root.kind === "app"
+                icon: root.model.alone ? "win-restore" : "win-maximise"
+                label: root.model.alone ? qsTr("Back beside the others") : qsTr("Fill the screen")
+                onActivated: root.controller.toggleAlone(root.stackId)
+            }
+            ToolButton {
+                visible: root.kind === "app"
+                icon: "external"
+                label: qsTr("Float this window")
+                onActivated: root.controller.floatEntry(root.model.active)
+            }
         }
+    }
+
+    // A double click on the row's empty part fills the screen with this
+    // row, as on a title bar; again puts it back.
+    MouseArea {
+        z: -1
+        width: parent.width
+        height: root.rowHeight
+        visible: root.kind === "app"
+        acceptedButtons: Qt.LeftButton
+        onDoubleClicked: root.controller.toggleAlone(root.stackId)
     }
 
     component ToolButton: Rectangle {
@@ -282,37 +310,6 @@ Window {
         }
         Accessible.role: Accessible.Button
         Accessible.name: qsTr("Step into %1").arg(root.model.activeTitle || "")
-    }
-
-    // The window in this row is minimised: its name, and a click shows it.
-    MouseArea {
-        anchors.fill: parent
-        anchors.topMargin: root.rowHeight
-        visible: root.kind === "minimised"
-        onClicked: root.controller.restore(root.model.active)
-
-        Column {
-            anchors.centerIn: parent
-            spacing: 10
-            Image {
-                anchors.horizontalCenter: parent.horizontalCenter
-                width: 56
-                height: 56
-                source: root.model.activeIcon || ""
-                sourceSize: Qt.size(112, 112)
-            }
-            UI.Label {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: root.model.activeTitle || ""
-                color: UI.Style.inkMuted
-            }
-            UI.Label {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: qsTr("Minimised. Click to show it.")
-                font.pixelSize: UI.Style.fontCaption
-                color: UI.Style.inkSubtle
-            }
-        }
     }
 
     UI.Label {

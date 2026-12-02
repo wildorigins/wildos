@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Grupa %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Usidri ili oslobodi prozor</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Uđi u %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Minimizirano. Kliknite za prikaz.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Ovdje još nema ničega. Otvorite aplikaciju s programske trake ili povucite prozor ovamo.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Natrag pokraj ostalih</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Ispuni zaslon</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Oslobodi ovaj prozor</translation>
         </message>
     </context>
     <context>

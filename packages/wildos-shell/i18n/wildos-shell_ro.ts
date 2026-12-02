@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Grupul %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Andochează sau eliberează fereastra</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Intrare în %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Minimizată. Faceți clic pentru a o afișa.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Nimic aici încă. Deschideți o aplicație din bara de activități sau trageți o fereastră aici.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Înapoi lângă celelalte</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Umple ecranul</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Eliberează această fereastră</translation>
         </message>
     </context>
     <context>

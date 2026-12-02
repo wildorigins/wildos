@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>Skupina %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Ukotvit nebo uvolnit okno</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>Otevřít %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>Minimalizováno. Kliknutím zobrazíte.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>Zatím tu nic není. Otevřete aplikaci z hlavního panelu nebo sem přetáhněte okno.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Zpět vedle ostatních</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Vyplnit obrazovku</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Uvolnit toto okno</translation>
         </message>
     </context>
     <context>

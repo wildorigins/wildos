@@ -20200,10 +20200,6 @@
             <translation>Sabit pencereler</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Pencereler ekranı yan yana doldurur ve gruplanabilir. Kapalı olunca alışılmış serbest pencereler kullanılır.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Açık</translation>
         </message>
@@ -20230,6 +20226,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Bu açıkken pencereler kenardaki pencere öğelerini kapatmak yerine onlarda durur.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Bir pencereyi ekranın ya da sabit bir pencerenin kenarına sürükleyerek yanlarına sabitleyin. Sabit pencereler ekranı yan yana, sekmeler ve gruplar halinde paylaşır. Sabitlemediğiniz pencereler her zamanki gibi serbestçe hareket eder.</translation>
         </message>
     </context>
     <context>

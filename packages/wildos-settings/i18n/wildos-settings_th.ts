@@ -20200,10 +20200,6 @@
             <translation>หน้าต่างแบบยึดติด</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>หน้าต่างเต็มหน้าจอเรียงข้างกันและจัดกลุ่มได้ ปิดจะใช้หน้าต่างลอยแบบปกติ</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>เปิด</translation>
         </message>
@@ -20230,6 +20226,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>เมื่อเปิดใช้ หน้าต่างจะหยุดที่วิดเจ็ตขอบจอด้วย แทนที่จะบังวิดเจ็ตเหล่านั้น</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>ลากหน้าต่างไปที่ขอบหน้าจอหรือขอบของหน้าต่างที่ยึดไว้เพื่อยึดไว้ข้างกัน หน้าต่างที่ยึดไว้จะแบ่งหน้าจอเคียงข้างกัน เป็นแท็บและกลุ่ม หน้าต่างที่คุณไม่ได้ยึดจะลอยอิสระตามปกติ</translation>
         </message>
     </context>
     <context>

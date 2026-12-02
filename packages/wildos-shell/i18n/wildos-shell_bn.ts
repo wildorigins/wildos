@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>গ্রুপ %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>উইন্ডো আটকান বা ভাসান</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>%1-এ ঢুকুন</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>ছোট করা আছে। দেখাতে ক্লিক করুন।</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>এখানে এখনও কিছু নেই। টাস্কবার থেকে একটি অ্যাপ খুলুন, বা একটি উইন্ডো টেনে আনুন।</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>অন্যগুলোর পাশে ফিরিয়ে আনুন</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>স্ক্রিন ভরান</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>এই উইন্ডোটি ভাসান</translation>
         </message>
     </context>
     <context>

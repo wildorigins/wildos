@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>సమూహం %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>విండోను డాక్ చేయండి లేదా విడిచిపెట్టండి</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>%1లోకి వెళ్ళు</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>కుదించబడింది. చూపించడానికి క్లిక్ చేయండి.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>ఇక్కడ ఇంకా ఏమీ లేదు. టాస్క్‌బార్ నుండి యాప్‌ను తెరవండి లేదా విండోను ఇక్కడికి లాగండి.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>మిగతావాటి పక్కకు తిరిగి</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>స్క్రీన్ నింపండి</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>ఈ విండోను విడిచిపెట్టండి</translation>
         </message>
     </context>
     <context>

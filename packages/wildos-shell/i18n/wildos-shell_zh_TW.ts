@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>群組 %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>固定或浮動視窗</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>進入 %1</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>已最小化。按一下即可顯示。</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>這裡還沒有任何內容。從工作列開啟應用程式，或將視窗拖曳到這裡。</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>回到其他視窗旁</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>填滿螢幕</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>浮動此視窗</translation>
         </message>
     </context>
     <context>

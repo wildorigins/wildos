@@ -2,9 +2,9 @@ import QtQuick
 import QtQuick.Window
 import WildOS.UI as UI
 
-// Over the whole screen while a tab is carried or a gap is under the
-// pointer: where the window would land, the tab following the pointer, and
-// the grip on the gap. It never takes the pointer.
+// Over the whole screen while a window is carried or a gap is under the
+// pointer: an outline where the window would land, a group's name following
+// the pointer, and the grip on the gap. It never takes the pointer.
 Window {
     id: root
 
@@ -28,7 +28,9 @@ Window {
         width: r.width
         height: r.height
         radius: 9
-        color: Qt.alpha(root.accent, 0.22)
+        // The window or the windows beside it already show where it lands;
+        // this only outlines it.
+        color: Qt.alpha(root.accent, 0.1)
         border.width: 1.5
         border.color: root.accent
         opacity: root.drawn.dragging && root.drawn.preview ? 1 : 0
@@ -45,7 +47,7 @@ Window {
         readonly property point at: root.drawn.pointer || Qt.point(0, 0)
         x: at.x + 14
         y: at.y + 12
-        visible: !!root.drawn.dragging
+        visible: !!root.drawn.dragging && !!root.drawn.ghost
         height: 28
         width: ghostRow.implicitWidth + 20
         radius: 8

@@ -1072,8 +1072,8 @@ void System::applySnapEffect(bool layouts, bool assist)
 }
 
 // Docked windows are wildos-shell's wildos_docked KWin effect: loading it
-// docks the windows that are open, unloading it puts them back where they
-// were. The Plugins key is what KWin reads at the next sign-in.
+// lets windows be docked (the windows that are open stay floating until they
+// are), unloading it puts docked windows back where they were. The Plugins key is what KWin reads at the next sign-in.
 bool System::dockedWindows() const
 {
     return KSharedConfig::openConfig(QStringLiteral("kwinrc"))->group(QStringLiteral("Plugins")).readEntry("wildos_dockedEnabled", false);
@@ -1109,6 +1109,21 @@ void System::setDockedWindows(bool on)
     }
     fitEdgeWidgetsToDocking(on);
     KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kwinrc"));
+    // A window dragged to the edge of the screen docks there, so snapping
+    // at the edges is off while docking is on, and comes back when it goes
+    // off if docking was what turned it off and nobody turned it on since.
+    KConfigGroup docked = config->group(QStringLiteral("Effect-wildos_docked"));
+    if (on) {
+        if (snapEdges()) {
+            setSnapEdges(false);
+            docked.writeEntry("SnapOffForDocked", true);
+        }
+    } else if (docked.readEntry("SnapOffForDocked", false)) {
+        docked.deleteEntry("SnapOffForDocked");
+        if (!snapEdges()) {
+            setSnapEdges(true);
+        }
+    }
     config->group(QStringLiteral("Plugins")).writeEntry("wildos_dockedEnabled", on, KConfig::Notify);
     config->sync();
     auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/Effects"), QStringLiteral("org.kde.kwin.Effects"),

@@ -20200,10 +20200,6 @@
             <translation>停靠窗口</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>窗口并排填满屏幕，并可分组。选择“关”则使用常规浮动窗口。</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>开</translation>
         </message>
@@ -20230,6 +20226,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>开启后，窗口还会停在屏幕边缘小组件旁，而不是遮住它们。</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>将窗口拖到屏幕边缘或某个停靠窗口的边缘，即可将其停靠在旁边。停靠窗口并排共享屏幕，可分为标签页和组。未停靠的窗口照常浮动。</translation>
         </message>
     </context>
     <context>

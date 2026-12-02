@@ -20214,10 +20214,6 @@
             <translation>Gedockte vensters</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>Vensters vullen naast elkaar het scherm en kunnen worden gegroepeerd. Uit geeft de gewone zwevende vensters.</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>Aan</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>Als dit aan staat, stoppen vensters ook bij je widgets aan de schermrand in plaats van ze te bedekken.</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>Sleep een venster naar de rand van het scherm of van een gedockt venster om het ernaast te docken. Gedockte vensters delen het scherm naast elkaar, in tabbladen en groepen. Vensters die je niet dockt, zweven zoals altijd.</translation>
         </message>
     </context>
     <context>

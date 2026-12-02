@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>그룹 %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>창 도킹 또는 해제</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>%1에 들어가기</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>최소화됨. 클릭하면 표시됩니다.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>아직 아무것도 없습니다. 작업 표시줄에서 앱을 열거나 창을 여기로 끌어 오세요.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>다른 창 옆으로 돌아가기</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>화면 채우기</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>이 창 도킹 해제</translation>
         </message>
     </context>
     <context>

@@ -1,3 +1,11 @@
+wildos-settings (0.1.152) trixie; urgency=medium
+
+  * Docked windows: the description says how to dock a window, and
+    turning docking on turns snapping at the screen edges off while it is
+    on.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 14:25:39 +0000
+
 wildos-settings (0.1.151) trixie; urgency=medium
 
   * The on-screen keyboard and the screen reader are recommended by

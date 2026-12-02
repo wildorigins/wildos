@@ -11,6 +11,10 @@
             <source>Group %1</source>
             <translation>குழு %1</translation>
         </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>சாளரத்தைப் பொருத்து அல்லது விடுவி</translation>
+        </message>
     </context>
     <context>
         <name>HotCorners</name>
@@ -108,12 +112,20 @@
             <translation>%1 இல் நுழை</translation>
         </message>
         <message>
-            <source>Minimised. Click to show it.</source>
-            <translation>சிறிதாக்கப்பட்டது. காட்ட கிளிக் செய்யவும்.</translation>
-        </message>
-        <message>
             <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
             <translation>இங்கே இன்னும் எதுவும் இல்லை. பணிப்பட்டியிலிருந்து ஒரு பயன்பாட்டைத் திறக்கவும் அல்லது ஒரு சாளரத்தை இங்கே இழுக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>மற்றவற்றின் அருகே திரும்ப</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>திரையை நிரப்பு</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>இந்தச் சாளரத்தை விடுவி</translation>
         </message>
     </context>
     <context>

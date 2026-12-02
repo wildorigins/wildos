@@ -20214,10 +20214,6 @@
             <translation>डॉक की गई विंडो</translation>
         </message>
         <message>
-            <source>Windows fill the screen side by side and can be grouped. Off gives the usual floating windows.</source>
-            <translation>विंडो अगल-बगल स्क्रीन भरती हैं और इन्हें समूह में रखा जा सकता है। बंद करने पर सामान्य तैरती विंडो मिलती हैं।</translation>
-        </message>
-        <message>
             <source>On</source>
             <translation>चालू</translation>
         </message>
@@ -20244,6 +20240,10 @@
         <message>
             <source>Turning this on also makes windows stop at your edge widgets instead of covering them.</source>
             <translation>इसे चालू करने पर विंडो किनारे के विजेट को ढकने के बजाय उन पर रुक भी जाती हैं।</translation>
+        </message>
+        <message>
+            <source>Drag a window to the edge of the screen or of a docked window to dock it beside them. Docked windows share the screen side by side, in tabs and groups. Windows you don't dock float as usual.</source>
+            <translation>किसी विंडो को स्क्रीन के किनारे या डॉक की गई विंडो के किनारे तक खींचें, ताकि वह उनके बगल में डॉक हो जाए। डॉक की गई विंडो स्क्रीन को साथ-साथ बाँटती हैं, टैब और समूहों में। जिन विंडो को आप डॉक नहीं करते, वे हमेशा की तरह खुली रहती हैं।</translation>
         </message>
     </context>
     <context>
