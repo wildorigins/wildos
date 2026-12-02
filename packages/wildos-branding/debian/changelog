@@ -1,3 +1,10 @@
+wildos-branding (0.1.154) trixie; urgency=medium
+
+  * Turning the sound back on from the taskbar also ends the mute key's
+    mute, so the sound is no longer muted again at every sign-in.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 08:19:45 +0000
+
 wildos-branding (0.1.153) trixie; urgency=medium
 
   * Clock: the calendar slides in from the side with the notifications,

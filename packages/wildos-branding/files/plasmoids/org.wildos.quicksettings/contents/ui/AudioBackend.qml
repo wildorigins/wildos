@@ -12,19 +12,37 @@ QtObject {
     readonly property bool muted: available && sink.muted
     readonly property int percent: available ? Math.round(sink.volume / PulseAudio.NormalVolume * 100) : 0
 
+    // The keyboard's mute key mutes every output and saves that in
+    // plasmaparc, and Plasma mutes them all again at each sign-in until the
+    // key is pressed a second time. Unmuting here has to end that too, or
+    // the sound comes back for this session only (#117).
+    readonly property GlobalConfig muteConfig: GlobalConfig {}
+
+    function unmute(): void {
+        if (muteConfig.globalMute) {
+            GlobalService.globalMute();
+        }
+        sink.muted = false;
+    }
+
     function setPercent(value: int): void {
         if (!available) {
             return;
         }
         sink.volume = Math.round(value / 100 * PulseAudio.NormalVolume);
         if (sink.muted && value > 0) {
-            sink.muted = false;
+            unmute();
         }
     }
 
     function toggleMute(): void {
-        if (available) {
-            sink.muted = !sink.muted;
+        if (!available) {
+            return;
+        }
+        if (sink.muted) {
+            unmute();
+        } else {
+            sink.muted = true;
         }
     }
 
