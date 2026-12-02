@@ -1,3 +1,18 @@
+wildos-edgewidgets (0.1.7) trixie; urgency=medium
+
+  * Widgets this PC can't show, such as Graphics without a graphics card
+    or Battery on a desktop, no longer leave a gap at the start of a stack.
+  * Graphics works with Intel's built-in graphics: the load and the shared
+    memory in use come from your own apps' use of the graphics, and the
+    temperature from the processor they are part of.
+  * Graphics: the liquid in the dial is the deeper, richer accent of the
+    design rather than a greyed navy.
+  * Disks and Battery carry the design's own icons; Disks has thinner bars
+    in a strip and says when there is no disk to show.
+  * Using the most lists two apps in a strip, as the design does.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 15:32:24 +0000
+
 wildos-edgewidgets (0.1.6) trixie; urgency=medium
 
   * The Phone widget matches its design: a small picture of the phone's

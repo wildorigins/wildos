@@ -55,10 +55,13 @@ EdgeWidget {
             height: 15
             spacing: 6
 
-            UI.Icon {
+            // The model's disk, a box with a shelf and a light, rather than
+            // the drive icon used elsewhere.
+            UI.Glyph {
                 anchors.verticalCenter: parent.verticalCenter
-                name: widget.iconName
-                size: 13
+                width: 13
+                height: 13
+                path: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2zM3 14h18M7 17h.01"
                 color: UI.Style.inkMuted
             }
 
@@ -69,6 +72,16 @@ EdgeWidget {
                 font.weight: UI.Style.weightMedium
                 color: UI.Style.inkMuted
             }
+        }
+
+        // Running from the USB stick, or with only system mounts, there
+        // is no disk to list.
+        Label {
+            visible: widget.count === 0
+            width: parent.width
+            text: qsTr("No disks to show")
+            font.pixelSize: 12
+            color: UI.Style.inkMuted
         }
 
         // By count, so new figures update the rows in place.
@@ -109,15 +122,16 @@ EdgeWidget {
 
                 Rectangle {
                     width: parent.width
-                    height: 5
-                    radius: 3
+                    // A strip squeezes the bars to fit two disks.
+                    height: widget.strip ? 3 : 5
+                    radius: height / 2
                     color: UI.Style.surfaceTrack
                     clip: true
 
                     Rectangle {
                         height: parent.height
                         width: disk.entry.total > 0 ? parent.width * (1 - disk.entry.free / disk.entry.total) : 0
-                        radius: 3
+                        radius: parent.radius
                         color: UI.Style.accent
 
                         Behavior on width {

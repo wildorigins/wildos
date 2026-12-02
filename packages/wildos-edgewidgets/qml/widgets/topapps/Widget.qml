@@ -59,9 +59,10 @@ EdgeWidget {
             }
         }
 
-        // By count, so the rows stay put while their figures change.
+        // By count, so the rows stay put while their figures change. A
+        // strip has room for two.
         Repeater {
-            model: TopApps.apps.length
+            model: Math.min(TopApps.apps.length, widget.strip ? 2 : 3)
 
             Item {
                 id: app

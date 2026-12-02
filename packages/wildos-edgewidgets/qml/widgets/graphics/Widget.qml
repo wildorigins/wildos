@@ -47,7 +47,11 @@ EdgeWidget {
             // model; a little liquid always shows so the dial reads as one.
             readonly property real level: Graphics.temperature > 0 ? Math.min(1, Math.max(0.08, (Graphics.temperature - 35) / 55)) : 0.08
             readonly property real load: Graphics.usage > 0 ? Math.min(1, Graphics.usage / 100) : 0
-            readonly property color deep: Qt.darker(UI.Style.accent, UI.Style.dark ? 1.6 : 1.3)
+            // The model fills the liquid down to each theme's deeper accent
+            // (#3f6fe0 under #8fb4ff): as saturated, about 60% as light.
+            // Qt.darker greyed it into navy.
+            readonly property color deep: Qt.hsla(UI.Style.accent.hslHue, Math.min(1, UI.Style.accent.hslSaturation * 0.85),
+                UI.Style.accent.hslLightness * (UI.Style.dark ? 0.62 : 0.72), 1)
             property real time: 0
 
             anchors.verticalCenter: parent.verticalCenter

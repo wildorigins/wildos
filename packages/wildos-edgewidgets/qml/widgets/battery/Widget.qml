@@ -63,10 +63,12 @@ EdgeWidget {
             height: 15
             spacing: 6
 
-            UI.Icon {
+            // The model's plain battery outline; the level is drawn below.
+            UI.Glyph {
                 anchors.verticalCenter: parent.verticalCenter
-                name: widget.iconName
-                size: 13
+                width: 13
+                height: 13
+                path: "M4 7h13a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-13a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2zM22 10.5v3"
                 color: UI.Style.inkMuted
             }
 

@@ -160,7 +160,19 @@ Item {
                         return n;
                     }
                     readonly property bool marked: !collapsed && stack.dropIndex >= 0 && stack.dropIndex === shownIndex
-                    readonly property real lead: shownIndex > 0 ? EdgeMetrics.spacing : 0
+                    // The gap goes only after a widget that is showing: one
+                    // this PC can't offer (Graphics without a graphics
+                    // card, Battery on a desktop) left a gap at the top.
+                    readonly property bool afterShown: {
+                        for (let i = 0; i < index; ++i) {
+                            const before = slots.itemAt(i);
+                            if (stack.ids[i] !== stack.draggedId && (!before || before.hostItem.available)) {
+                                return true;
+                            }
+                        }
+                        return false;
+                    }
+                    readonly property real lead: afterShown ? EdgeMetrics.spacing : 0
                     readonly property real markerLength: marked ? (stack.vertical ? marker.height : marker.width) + EdgeMetrics.spacing : 0
                     readonly property real length: collapsed ? 0 : lead + markerLength + (stack.vertical ? host.height : host.width)
 

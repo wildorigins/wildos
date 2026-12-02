@@ -2,6 +2,9 @@
 
 #include "reading.h"
 
+#include <QHash>
+#include <QStringList>
+
 class NvidiaCard;
 class QThread;
 
@@ -34,7 +37,7 @@ public:
     static Graphics *instance();
     static Graphics *create(QQmlEngine *, QJSEngine *engine);
 
-    bool available() const { return m_nvidia || !m_busyFile.isEmpty() || !m_temperatureFile.isEmpty(); }
+    bool available() const { return m_nvidia || m_fdinfo ||!m_busyFile.isEmpty() || !m_temperatureFile.isEmpty(); }
     double usage() const { return m_usage; }
     double temperature() const { return m_temperature; }
     qint64 memoryUsed() const { return m_memoryUsed; }
@@ -59,6 +62,25 @@ private:
     NvidiaCard *m_card = nullptr;
     bool m_asking = false;
     int m_wait = 0;
+
+    // Built-in graphics with no load or sensor files of their own (Intel's
+    // i915 and xe): load and memory are added up from the DRM fdinfo of
+    // this user's own apps, which every user may read, unlike the
+    // performance counters Kicksecure keeps closed (perf_event_paranoid
+    // 3). The temperature is the processor package's, which the graphics
+    // are part of.
+    struct Client {
+        QHash<QString, qint64> busy;
+        QHash<QString, qint64> cycles;
+        qint64 totalCycles = 0;
+    };
+    void readFdinfo();
+    bool m_fdinfo = false;
+    QString m_pciSlot;
+    QStringList m_drmFiles;
+    int m_rescan = 0;
+    QHash<QString, Client> m_clients;
+    qint64 m_clientsAt = 0;
 
     // Any other card, through sysfs.
     QString m_busyFile;
