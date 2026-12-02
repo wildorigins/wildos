@@ -1,3 +1,15 @@
+wildos-shell (0.1.62) trixie; urgency=medium
+
+  * Every window can be resized from just outside each of its edges and
+    corners, the top edge included, with the double-headed arrow showing
+    there, the same for every app, as on Windows. Apps that draw their own
+    title bar (GNOME apps, browsers, Electron apps) get the same band.
+  * Minimising shrinks a window into its taskbar button and restoring
+    grows it back out, keeping its shape, and maximising and restoring
+    down glide quickly, as on Windows 11.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 14:23:41 +0000
+
 wildos-shell (0.1.60) trixie; urgency=medium
 
   * The calendar and notifications slide in together as one panel.

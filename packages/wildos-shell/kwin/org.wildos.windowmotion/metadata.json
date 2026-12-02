@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "dev@wildos.io",
+                "Name": "Wild OS"
+            }
+        ],
+        "Category": "Appearance",
+        "Description": "Windows shrink into the taskbar when minimised and grow back from it, and maximise and restore with a quick glide, as on Windows 11",
+        "EnabledByDefault": true,
+        "Id": "org.wildos.windowmotion",
+        "License": "GPL-3.0-or-later",
+        "Name": "Window motion",
+        "Version": "0.1.0",
+        "Website": "https://wildos.io"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "minimize",
+    "X-Plasma-API": "javascript"
+}

@@ -45,6 +45,7 @@ install(DIRECTORY kwin/org.wildos.taskbarreveal DESTINATION ${CMAKE_INSTALL_DATA
 install(DIRECTORY kwin/org.wildos.peekfade DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)
 install(DIRECTORY kwin/org.wildos.flyoutslide DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)
 install(DIRECTORY kwin/org.wildos.snapglide DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)
+install(DIRECTORY kwin/org.wildos.windowmotion DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)
 # Overclock's Warp wallpaper with its live W. It lives here rather than in
 # wildos-branding because it reads the underglow's clock and pauses from
 # org.wildos.shell.

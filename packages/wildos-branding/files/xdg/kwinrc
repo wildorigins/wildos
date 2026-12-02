@@ -28,6 +28,17 @@ windowapertureEnabled=false
 org.wildos.peekfadeEnabled=true
 org.wildos.flyoutslideEnabled=true
 org.wildos.snapglideEnabled=true
+# Minimise, restore, maximise and restore down as Windows 11 draws them
+# (wildos-shell's org.wildos.windowmotion). KWin's squash pinches a window
+# to the shape of its taskbar button and its maximise runs a little long,
+# and each would animate the same change as ours.
+org.wildos.windowmotionEnabled=true
+squashEnabled=false
+magiclampEnabled=false
+maximizeEnabled=false
+# Every window, whoever draws its frame, resizes from just outside its
+# edges (wildos-shell's wildos_edges).
+wildos_edgesEnabled=true
 # wildos-shell's fade between the old and new colours when the theme or
 # accent changes takes the place of KWin's, which flashed a darker shadow
 # round each window. Both answer the same D-Bus call, so only one may run.

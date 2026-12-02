@@ -12,7 +12,8 @@ Depends:
  ${misc:Depends},
  wildos-fonts,
  wildos-ui (>= 0.1.41),
- wildos-shell (>= 0.1.54),
+# kwinrc turns squash and maximise off for its window motion effect.
+ wildos-shell (>= 0.1.62),
 # camera-mic and shutdown-guard, which its services and the lights run.
  wildos-helpers (>= 0.1.0),
  wildos-overlays (>= 0.1.5),
