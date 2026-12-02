@@ -1,12 +1,12 @@
 <div align="center">
 
 <a href="https://wildos.io">
-  <img alt="Wild OS. Free and open source, wildos.io. Mail, Write and Tables open on the desktop." src="docs/assets/banner.webp" width="100%">
+  <img alt="Wild OS. A free operating system for your PC and your phone. Files and the Start menu on the desktop." src="docs/assets/banner.webp" width="100%">
 </a>
 
 ### A free, private Linux desktop laid out like Windows, with real Windows apps when you need them.
 
-**[Website](https://wildos.io)** · **[Watch the film](https://www.youtube.com/watch?v=rSHQM93AHvI)** · **[Take the tour](https://wildos.io/tour/)** · **[Features](https://wildos.io/features/)** · **[FAQ](https://wildos.io/download/#faq)** · **[Download](https://wildos.io/download/)**
+**[Website](https://wildos.io)** · **[Watch the film](https://www.youtube.com/watch?v=rSHQM93AHvI)** · **[Features](https://wildos.io/features/)** · **[Windows mode](https://wildos.io/windows-mode/)** · **[Benchmarks](https://wildos.io/benchmarks/)** · **[Help](https://help.wildos.io/)** · **[Download](https://wildos.io/download/)**
 
 [![Release](https://img.shields.io/github/v/release/wildorigins/wildos?include_prereleases&label=release&style=flat-square)](https://github.com/wildorigins/wildos/releases)
 [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-3a56c4?style=flat-square)](LICENSE)
@@ -29,24 +29,91 @@ Most people need the first. The second is there for the day you can't avoid a Wi
 | | Use it as it comes | Add Windows mode |
 | --- | --- | --- |
 | **Who it's for** | You browse, write, email and watch things | You need Microsoft 365, Adobe or a program that only exists for Windows |
-| **What you get** | Sixteen apps already installed, and more in the Store | Real Windows programs in normal windows, next to everything else |
-| **What it costs** | Nothing | Nothing from us. You need your own Windows 11 Pro licence |
+| **What you get** | Our own apps for documents, mail, files and media already installed, and more in the Store | Real Windows programs in normal windows, next to everything else |
+| **What it costs** | Nothing | Nothing from us. You need your own Windows 11 Pro licence, as you would on any PC |
 | **The catch** | Files from Word and Excel open in Write and Tables, and complex layouts can shift | It wants 16 GB of memory to feel comfortable, and games with kernel anti-cheat won't run |
 
-## Why Wild OS
+## What it does
 
-- [Windows programs open in their own windows](https://wildos.io/windows-mode/), from a real copy of Windows 11 Pro that Wild OS sets up for you.
-- [Apps for mail, documents, spreadsheets, PDFs and notes](https://help.wildos.io/apps/included-apps/) are installed from the start.
-- [It's free](https://help.wildos.io/getting-started/what-is-wild-os/), with no licence fee and no online account.
-- [It sends no usage data and has no advertising ID](https://help.wildos.io/security/privacy/). That page lists everything it does connect to.
+### If you can use Windows, you can use this
+
+<img src="docs/assets/scenes/desktop.webp" alt="Files and quick settings in a light theme" width="100%">
+
+Start menu in the corner, taskbar along the bottom, windows that snap to the side, and [the shortcuts you already know](https://help.wildos.io/using/windows-and-snapping/).
+
+- The taskbar comes in three sizes and sits at the bottom, left or right.
+- [Six themes](https://help.wildos.io/using/appearance/), light and dark, with your own accent and folder colours.
+- The apps come in 43 languages, with a screen reader, on-screen keyboard and high contrast.
+
+### Windows programs in their own windows
+
+<img src="docs/assets/scenes/windows-mode.webp" alt="Windows mode in Settings, with its status panel showing Word and Excel open" width="100%">
+
+[Windows mode](https://wildos.io/windows-mode/) runs a real copy of Windows 11 Pro out of sight. Each program gets its own window, its own taskbar icon and its place in Alt+Tab. Wild OS does not use Wine.
+
+- It [pauses a minute after you close the last program](https://help.wildos.io/windows-mode/everyday-use/) and uses no processor time while paused.
+- Windows only sees the folders you share, and only goes online if you let it.
+
+### Opens Word, Excel and PowerPoint files
+
+<img src="docs/assets/scenes/office.webp" alt="Tables, Write and Slides" width="100%">
+
+Write, Tables and Slides come installed, and open and save Office files. [Mail and Calendar, Files, PDF, Capture, Notes, Music, Videos, Voice, Archive, Backup and Remote](https://wildos.io/apps/) are there from the start too, with Brave and KeePassXC.
+
+### No account, no tracking
+
+<img src="docs/assets/scenes/privacy.webp" alt="Protect this PC in Settings, with the panel that shows what is using the microphone" width="100%">
+
+There is nothing to sign in to, and [no usage data or advertising ID](https://help.wildos.io/security/privacy/). That page lists everything Wild OS does connect to.
+
 - [The disk is encrypted at install](https://help.wildos.io/security/how-wild-os-protects-you/), the firewall turns away incoming connections, new USB devices wait for your OK and updates are signed.
-- [Windows mode pauses when you're not using it](https://help.wildos.io/windows-mode/everyday-use/) and uses no processor time while paused.
-- [Start, the taskbar, snapping and the shortcuts work the way they do on Windows](https://help.wildos.io/using/windows-and-snapping/).
-- [Remote](https://github.com/wildorigins/remote) does remote desktop and SSH in one app.
-- [A restore point is made before every update](https://help.wildos.io/troubleshooting/restore-points/), so a bad one can be undone.
-- [Backup](https://wildos.io/apps/) keeps encrypted copies of your files on a drive of your own.
-- [Steam and your games](https://wildos.io/gaming/) work, with 32-bit support switched on when you want it.
-- [Themes](https://help.wildos.io/using/appearance/) change the wallpaper, colours and glass in one go.
+- Protect this PC ties the disk to the chip in your PC, or to a YubiKey and a PIN. Sign in with a fingerprint.
+- A light on the taskbar shows when the microphone or camera is in use, and by which app.
+
+### Updates you can undo
+
+<img src="docs/assets/scenes/updates.webp" alt="The recovery screen offering the version that worked" width="100%">
+
+[A restore point is made before every update](https://help.wildos.io/troubleshooting/restore-points/). If Wild OS fails to start twice, the recovery screen offers the last version that worked, without touching your files. Updates go to a [Beta channel](https://help.wildos.io/updates/stable-and-beta/) first.
+
+### Plays your Steam games
+
+<img src="docs/assets/scenes/gaming.webp" alt="The Gaming page in Settings beside a Steam library, in the Overclock theme" width="100%">
+
+[Steam, Proton and the graphics driver](https://wildos.io/gaming/) are set up from one page in Settings. Windows games run through Proton, with mods, HDR and games kept on a Windows drive.
+
+- Choose Debian's tested NVIDIA driver or NVIDIA's latest.
+- Settings checks the PC and gets it ready for games that use Easy Anti-Cheat.
+- While a game runs, the processor goes to full speed and pop-ups stay out of the way.
+
+### Widgets and docked windows
+
+<img src="docs/assets/scenes/widgets.webp" alt="Widgets down both edges of the desktop, and two windows docked as tabs beside a group" width="100%">
+
+Put a clock, weather, calendar, notifications and live readings for the processor, memory and temperatures along any edge of the screen. Dock several windows into one space as tabs, or as a group you step into and back out of.
+
+### Ganger and Cooler
+
+<img src="docs/assets/scenes/ganger-cooler.webp" alt="The Ganger board and Cooler's screen page" width="100%">
+
+Two of our own, in the Store, each with its own repository. [Ganger](https://github.com/wildorigins/ganger) runs AI coding agents on your projects and holds every change until you have looked at it. [Cooler](https://github.com/wildorigins/cooler) puts faces, readings and your own pictures on an NZXT Kraken screen.
+
+### There is a phone version too
+
+<img src="docs/assets/scenes/mobile.webp" alt="Three Wild OS Mobile screens: the pulldown, Zignal and privacy settings" width="100%">
+
+[Wild OS Mobile](https://wildos.io/mobile/) is a Linux phone system with its own apps. It works on the OnePlus 6, OnePlus 6T and Pixel 6, and installs from a browser. Phone link, which is experimental, pairs the phone with a Wild OS PC without a cable and shows its battery, newest text and missed calls in a widget.
+
+## How fast it is
+
+Six systems were installed fresh on one virtual machine and run through the same Phoronix Test Suite tests, three times each, on 15 and 16 November 2026.
+
+| | Wild OS | Ubuntu | CachyOS | Linux Mint | Zorin OS | Windows 11 |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Overall speed**, out of 100 | 92 | 92 | 90 | 89 | 88 | |
+| **Start-up to desktop**, seconds | 4.8 | 5.3 | 8.5 | 4.8 | 5.9 | 5.3 |
+
+Wild OS is slow at one thing. SQLite takes more than twice as long as on Ubuntu, because Wild OS checks every file it writes so that updates can be undone. Every result is on the [benchmarks page](https://wildos.io/benchmarks/), and the scripts and raw numbers are in [benchmarks/](benchmarks).
 
 ## How it compares
 
@@ -66,10 +133,10 @@ Wild OS has three parts.
 | Part | What it does |
 | --- | --- |
 | **Hardened base** | Debian 13 with Kicksecure's security packages: kernel and sysctl hardening, AppArmor, USB device control and RAM wiped on shutdown. Full-disk encryption is on by default at install, and updates are signed. |
-| **The Wild desktop** | KDE Plasma 6 underneath, with the screens you use redesigned: Start, the taskbar, Settings, Files, the Store, the installer, first start and the system dialogs. |
+| **The Wild desktop** | KDE Plasma 6 underneath, with the screens you use redesigned: Start, the taskbar, Settings, Files, the Store, edge widgets, the installer, first start and the system dialogs. |
 | **Windows mode** | A copy of Windows 11 Pro running out of sight, with each Windows program shown as its own window on your desktop. |
 
-On top sit our own apps: Write, Tables, Slides, Mail and Calendar, PDF, Capture, Notes, [Remote](https://github.com/wildorigins/remote), Music, Videos, Voice, Backup and Archive. [Ganger](https://github.com/wildorigins/ganger), for running AI coding agents on your own PC, and [Cooler](https://github.com/wildorigins/cooler), for NZXT Kraken liquid coolers, are in the Store and have their own repositories.
+On top sit our own apps: Write, Tables, Slides, Mail and Calendar, PDF, Capture, Notes, [Remote](https://github.com/wildorigins/remote), Music, Videos, Voice, Backup and Archive. [Ganger](https://github.com/wildorigins/ganger) and [Cooler](https://github.com/wildorigins/cooler) are in the Store and have their own repositories.
 
 ### Who makes it
 
@@ -109,52 +176,96 @@ Most of what runs on a Wild OS PC is other people's work. Wild OS installs it fr
 
 That is a small range of hardware. If Wild OS runs, or doesn't, on yours, [open an issue](https://github.com/wildorigins/wildos/issues) and say which model it is.
 
-## See it
+## More screens
 
 Most of these come from the design boards each screen is built to. Remote's are screenshots of the current build.
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/assets/screens/main.webp" alt="The Wild OS desktop with Files open and a Windows app alongside"><br><sub><b>The desktop.</b> A Windows app running next to Files.</sub></td>
-    <td width="50%"><img src="docs/assets/screens/mail.webp" alt="Mail with favourites, the inbox and an email open"><br><sub><b>Mail.</b> Gmail, iCloud and other IMAP accounts in one inbox, trackers blocked.</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/assets/screens/write.webp" alt="Write editing a report"><br><sub><b>Write.</b> Opens and saves Word files.</sub></td>
-    <td><img src="docs/assets/screens/tables.webp" alt="Tables editing a budget"><br><sub><b>Tables.</b> Opens and saves Excel files.</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/assets/screens/remote-terminal.webp" alt="Remote with server tabs, suggestions and snippets"><br><sub><b>Remote.</b> Tabs, suggestions from your history and saved snippets.</sub></td>
-    <td><img src="docs/assets/screens/start.webp" alt="The Start menu"><br><sub><b>Start.</b> Pinned apps, recent files and search.</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/assets/screens/backup.webp" alt="Backup showing files backed up to a drive"><br><sub><b>Backup.</b> Daily, encrypted, to a drive you plug in.</sub></td>
-    <td><img src="docs/assets/screens/recovery.webp" alt="The recovery screen offering the earlier version"><br><sub><b>Recovery.</b> If an update goes wrong, start the version that worked.</sub></td>
-  </tr>
-</table>
-
 <details>
-<summary><b>More screens</b></summary>
+<summary><b>Show all screens</b></summary>
 <br>
 
-| | |
-| --- | --- |
-| ![Remote's host list](docs/assets/screens/remote-hosts.webp) | ![Remote copying files to a server](docs/assets/screens/remote-files.webp) |
-| ![Remote's full-screen remote desktop](docs/assets/screens/remote-session.webp) | ![Remote's keychain](docs/assets/screens/remote-keychain.webp) |
-| ![Calendar week view](docs/assets/screens/calendar.webp) | ![The Store](docs/assets/screens/store.webp) |
-| ![Themes](docs/assets/screens/themes.webp) | ![The Overclock theme with RGB lighting](docs/assets/screens/overclock.webp) |
-| ![Installing a Windows program](docs/assets/screens/winapp.webp) | ![Windows mode status and controls](docs/assets/screens/winmodepanel.webp) |
-| ![Light mode desktop](docs/assets/screens/mainlight.webp) | ![Settings](docs/assets/screens/settings.webp) |
-| ![Snap layouts](docs/assets/screens/snap.webp) | ![Alt+Tab](docs/assets/screens/alttab.webp) |
-| ![The installer's encryption step](docs/assets/screens/installerencryption.webp) | ![A permission prompt](docs/assets/screens/dialogpermission.webp) |
-| ![Shutting down with unsaved work](docs/assets/screens/winmodeshutdown.webp) | ![Task Manager](docs/assets/screens/taskmanagerperf.webp) |
-| ![First start welcome](docs/assets/screens/welcome.webp) | ![The lock screen](docs/assets/screens/lock.webp) |
-| ![PDF](docs/assets/screens/pdf.webp) | ![Capture](docs/assets/screens/capture.webp) |
-| ![Notes](docs/assets/screens/notes.webp) | ![Music](docs/assets/screens/music.webp) |
-| ![Display settings](docs/assets/screens/display.webp) | ![Reviewing a problem report before sending it](docs/assets/screens/report.webp) |
-| ![The Windows mode check before setup](docs/assets/screens/winmodecheck.webp) | ![Windows mode setup](docs/assets/screens/winmodesetup.webp) |
-| ![Loading screens for the four apps](docs/assets/screens/splashes.webp) | ![Windows programs found at first start](docs/assets/screens/firstwinapps.webp) |
-
-Or click through every screen yourself in the **[interactive tour](https://wildos.io/tour/)**.
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/mail.webp" alt="Mail: Gmail, iCloud and other accounts in one inbox"><br><sub><b>Mail.</b> Gmail, iCloud and other accounts in one inbox.</sub></td>
+    <td width="50%"><img src="docs/assets/screens/calendar.webp" alt="Calendar: Week view"><br><sub><b>Calendar.</b> Week view.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/write.webp" alt="Write: Opens and saves Word files"><br><sub><b>Write.</b> Opens and saves Word files.</sub></td>
+    <td width="50%"><img src="docs/assets/screens/tables.webp" alt="Tables: Opens and saves Excel files"><br><sub><b>Tables.</b> Opens and saves Excel files.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/slides.webp" alt="Slides: Opens and saves PowerPoint files"><br><sub><b>Slides.</b> Opens and saves PowerPoint files.</sub></td>
+    <td width="50%"><img src="docs/assets/screens/pdf.webp" alt="PDF: Read, sign and fill in"><br><sub><b>PDF.</b> Read, sign and fill in.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/notes.webp" alt="Notes"><br><sub><b>Notes.</b></sub></td>
+    <td width="50%"><img src="docs/assets/screens/music.webp" alt="Music"><br><sub><b>Music.</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/capture.webp" alt="Capture: Screenshots and screen recordings"><br><sub><b>Capture.</b> Screenshots and screen recordings.</sub></td>
+    <td width="50%"><img src="docs/assets/screens/voice.webp" alt="Voice: Recordings with a transcript worked out on your PC"><br><sub><b>Voice.</b> Recordings with a transcript worked out on your PC.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/backup.webp" alt="Backup: Daily, encrypted, to a drive you plug in"><br><sub><b>Backup.</b> Daily, encrypted, to a drive you plug in.</sub></td>
+    <td width="50%"><img src="docs/assets/screens/store.webp" alt="The Store"><br><sub><b>The Store.</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/start.webp" alt="Start"><br><sub><b>Start.</b></sub></td>
+    <td width="50%"><img src="docs/assets/screens/start-light.webp" alt="Start in a light theme"><br><sub><b>Start in a light theme.</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/settings.webp" alt="Settings"><br><sub><b>Settings.</b></sub></td>
+    <td width="50%"><img src="docs/assets/screens/themes.webp" alt="Themes"><br><sub><b>Themes.</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/taskmanager.webp" alt="Task Manager"><br><sub><b>Task Manager.</b></sub></td>
+    <td width="50%"><img src="docs/assets/screens/alttab.webp" alt="Alt+Tab"><br><sub><b>Alt+Tab.</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/docked.webp" alt="Docked windows: Tabs and groups in one space"><br><sub><b>Docked windows.</b> Tabs and groups in one space.</sub></td>
+    <td width="50%"><img src="docs/assets/screens/widgets.webp" alt="Edge widgets: With the Phone widget bottom right"><br><sub><b>Edge widgets.</b> With the Phone widget bottom right.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/protect.webp" alt="Protect this PC: Open the disk with the TPM or a YubiKey and a PIN"><br><sub><b>Protect this PC.</b> Open the disk with the TPM or a YubiKey and a PIN.</sub></td>
+    <td width="50%"><img src="docs/assets/screens/fingerprint.webp" alt="Fingerprint sign-in"><br><sub><b>Fingerprint sign-in.</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/firewall.webp" alt="Firewall"><br><sub><b>Firewall.</b></sub></td>
+    <td width="50%"><img src="docs/assets/screens/accessibility.webp" alt="Accessibility"><br><sub><b>Accessibility.</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/anticheat.webp" alt="Anti-cheat check: Gets the PC ready for Easy Anti-Cheat games"><br><sub><b>Anti-cheat check.</b> Gets the PC ready for Easy Anti-Cheat games.</sub></td>
+    <td width="50%"><img src="docs/assets/screens/cooler.webp" alt="Cooler: Faces for an NZXT Kraken screen"><br><sub><b>Cooler.</b> Faces for an NZXT Kraken screen.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/ganger.webp" alt="Ganger: The board"><br><sub><b>Ganger.</b> The board.</sub></td>
+    <td width="50%"><img src="docs/assets/screens/ganger-job.webp" alt="Ganger: A job with its preview"><br><sub><b>Ganger.</b> A job with its preview.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/winmode-check.webp" alt="Windows mode: The check before setup"><br><sub><b>Windows mode.</b> The check before setup.</sub></td>
+    <td width="50%"><img src="docs/assets/screens/winmode-setup.webp" alt="Windows mode: Setup"><br><sub><b>Windows mode.</b> Setup.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/winapp.webp" alt="Windows mode: Installing a Windows program"><br><sub><b>Windows mode.</b> Installing a Windows program.</sub></td>
+    <td width="50%"><img src="docs/assets/screens/recovery.webp" alt="Recovery: Start the version that worked"><br><sub><b>Recovery.</b> Start the version that worked.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/installer.webp" alt="The installer"><br><sub><b>The installer.</b></sub></td>
+    <td width="50%"><img src="docs/assets/screens/installer-encryption.webp" alt="The installer: Encryption step"><br><sub><b>The installer.</b> Encryption step.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/welcome.webp" alt="First start"><br><sub><b>First start.</b></sub></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/remote-terminal.webp" alt="Remote: Tabs, suggestions from your history and saved snippets"><br><sub><b>Remote.</b> Tabs, suggestions from your history and saved snippets.</sub></td>
+    <td width="50%"><img src="docs/assets/screens/remote-hosts.webp" alt="Remote: Your servers"><br><sub><b>Remote.</b> Your servers.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/remote-files.webp" alt="Remote: Copying files to a server"><br><sub><b>Remote.</b> Copying files to a server.</sub></td>
+    <td width="50%"><img src="docs/assets/screens/remote-session.webp" alt="Remote: Full-screen remote desktop"><br><sub><b>Remote.</b> Full-screen remote desktop.</sub></td>
+  </tr>
+</table>
 
 </details>
 
@@ -209,7 +320,8 @@ Everything else in Wild OS works on any PC, with or without a Windows licence.
 | Everyday Windows programs | Works | Anything that installs from an .exe or .msi |
 | Video calls | Works | Zoom and Slack install their Linux versions, and Teams runs as its web app |
 | Windows games | Partly | Many run through Steam's Proton, without Windows mode |
-| Games with kernel anti-cheat | No | Valorant, Fortnite and a few others refuse Linux and virtual machines |
+| Games with Easy Anti-Cheat | Partly | Settings gets the PC ready. The game's maker still has to allow Linux |
+| Games with kernel anti-cheat | No | Valorant and a few others refuse Linux and virtual machines |
 | Windows-only hardware drivers | No | Some dongles and scanners. Device passthrough is planned |
 
 Tested something? [Open an issue](https://github.com/wildorigins/wildos/issues) so others know.
@@ -260,7 +372,8 @@ The ISO is written to `out/`. The first build downloads about 3 GB of packages; 
 | Path | What's in it |
 | --- | --- |
 | `build/` | Image build: builder container, package list, chroot hooks, boot menu, patches to upstream packages |
-| `packages/` | Wild OS's own Debian packages: base system, desktop and shell, Settings, Files, Store, Mail and Calendar (`wildos-mail`), Write, Tables and Slides (`wildos-write`, `wildos-tables` and `wildos-slides`, sharing `wildos-office`), [Remote](https://github.com/wildorigins/remote) (`wildos-remote`), PDF (`wildos-pdf`), Capture (`wildos-capture`), Notes (`wildos-notes`), Music (`wildos-music`), Videos (`wildos-videos`), Archive (`wildos-archive`), Voice (`wildos-voice`), Backup (`wildos-backup`), Report a problem (`wildos-report`), Terminal, Task Manager, lighting, welcome, installer and Windows mode (`wildos-winmode`) |
+| `packages/` | Wild OS's own Debian packages: base system, desktop and shell, Settings, Files, Store, edge widgets (`wildos-edgewidgets`), Mail and Calendar (`wildos-mail`), Write, Tables and Slides (sharing `wildos-office`), [Remote](https://github.com/wildorigins/remote) (`wildos-remote`), PDF (`wildos-pdf`), Capture (`wildos-capture`), Notes (`wildos-notes`), Music (`wildos-music`), Videos (`wildos-videos`), Archive (`wildos-archive`), Voice (`wildos-voice`), Backup (`wildos-backup`), Report a problem (`wildos-report`), Terminal, Task Manager, Protect this PC (`wildos-protect`), Phone link (`wildos-link`), [Cooler](https://github.com/wildorigins/cooler) (`wildos-cooler`), lighting, welcome, installer, recovery and Windows mode (`wildos-winmode`) |
+| `benchmarks/` | The benchmark scripts and raw results |
 | `branding/` | Logo, glyphs and wallpaper |
 | `docs/assets/` | The images on this page |
 
@@ -270,15 +383,20 @@ The ISO is written to `out/`. The first build downloads about 3 GB of packages; 
 - [x] The Wild desktop: Start, taskbar, Settings, Files, Store, welcome, light and dark
 - [x] Signed update channel with stable and beta
 - [x] Windows mode for PCs with Windows 11 Pro, with pause, save to disk, restart and shut down
-- [x] Our own apps: Mail and Calendar, Write, Tables and [Remote](https://github.com/wildorigins/remote)
+- [x] Our own apps: Mail and Calendar, Write, Tables, Slides and [Remote](https://github.com/wildorigins/remote)
 - [x] More of our own apps: PDF, Capture, Notes, Music, Videos, Voice, Archive and Backup
 - [x] Restore points before updates, and a recovery screen that offers the last working version
 - [x] Problem reports you read before you send
 - [x] Standard, Strict and Maximum protection levels in Settings
+- [x] Protect this PC: open the disk with the TPM or a YubiKey and a PIN, and fingerprint sign-in
 - [x] Steam and 32-bit apps when you want them, with game controllers and a performance overlay
+- [x] A choice of NVIDIA driver, and a check that gets the PC ready for Easy Anti-Cheat games
 - [x] Themes and RGB lighting
+- [x] A taskbar in three sizes, at the bottom, left or right
+- [x] Widgets along the edges of the screen, and docked windows
 - [x] Taskbar previews, snap assist, Quick Look and the rest of the little things
 - [x] Windows started ahead of time after you sign in, so the first Windows program opens quickly
+- [x] Phone link with Wild OS Mobile (experimental)
 - [ ] **Now:** Testing and fixes on real hardware
 - [ ] **Later:** Windows 11 Home support and device passthrough
 
