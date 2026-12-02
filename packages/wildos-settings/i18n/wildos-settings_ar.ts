@@ -9209,6 +9209,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>النقرات والتمرير والإيماءات</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>سرعة النقر المزدوج</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>مدى السرعة التي يجب أن تتتابع بها نقرتان لتُحسبا نقرًا مزدوجًا</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>

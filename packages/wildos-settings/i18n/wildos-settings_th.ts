@@ -9169,6 +9169,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>การแตะ การเลื่อน และท่าทางสัมผัส</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>ความเร็วการดับเบิลคลิก</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>การคลิกสองครั้งต้องต่อเนื่องเร็วเพียงใดจึงจะนับเป็นการดับเบิลคลิก</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>

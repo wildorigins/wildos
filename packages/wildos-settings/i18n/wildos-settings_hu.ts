@@ -9169,6 +9169,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>Koppintások, görgetés és kézmozdulatok</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>Dupla kattintás sebessége</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>Milyen gyorsan kell követnie egymást két kattintásnak, hogy dupla kattintásnak számítson</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>

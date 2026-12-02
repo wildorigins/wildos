@@ -9185,6 +9185,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>Atingeri, derulare și gesturi</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>Viteza dublului clic</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>Cât de repede trebuie să urmeze două clicuri pentru a fi considerate dublu clic</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>

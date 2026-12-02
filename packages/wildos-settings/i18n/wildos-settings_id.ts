@@ -9169,6 +9169,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>Ketukan, pengguliran, dan gestur</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>Kecepatan klik ganda</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>Seberapa cepat dua klik harus berurutan agar dihitung sebagai klik ganda</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>

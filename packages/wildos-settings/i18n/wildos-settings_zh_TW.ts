@@ -9169,6 +9169,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>輕觸、捲動和手勢</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>按兩下速度</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>兩次點按需要多快接連發生才算作按兩下</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>

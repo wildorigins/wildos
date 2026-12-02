@@ -3,9 +3,10 @@ import QtQuick.Layouts
 import WildOS.Settings
 import WildOS.UI as UI
 
-// Mouse, after Windows 11: primary button, pointer speed and scrolling,
-// for every mouse at once. KWin applies each change straight away and
-// keeps it for the device.
+// Mouse, after Windows 11: primary button, pointer speed, double-click
+// speed and scrolling, for every mouse at once. The primary button is one
+// choice for every mouse and touchpad, there now or plugged in later, so
+// it shows with no mouse as well. KWin applies each change straight away.
 PageScroll {
     id: page
 
@@ -15,23 +16,13 @@ PageScroll {
         return mouse !== null && mouse[key] === true;
     }
 
-    StatusCard {
-        visible: page.mouse === null
-        iconName: "mouse"
-        warning: true
-        title: qsTr("No mouse found")
-        description: qsTr("Plug in a mouse, or pair one in Bluetooth, and its settings appear here.")
-    }
-
     UI.Card {
         Layout.fillWidth: true
-        visible: page.mouse !== null
 
         Column {
             width: parent.width
 
             UI.SettingRow {
-                visible: page.has("supportsLeftHanded")
                 iconName: "mouse"
                 title: qsTr("Primary mouse button")
 
@@ -39,9 +30,9 @@ PageScroll {
                     anchors.verticalCenter: parent.verticalCenter
                     Accessible.name: qsTr("Primary mouse button")
                     model: [{ value: false, text: qsTr("Left") }, { value: true, text: qsTr("Right") }]
-                    readonly property var choice: page.mouse ? page.mouse.leftHanded === true : false
+                    readonly property var choice: InputDevices.leftHanded
                     currentIndex: model ? model.findIndex(o => o.value === choice) : -1
-                    onActivated: index => InputDevices.set("mouse", "leftHanded", model[index].value)
+                    onActivated: index => InputDevices.setLeftHanded(model[index].value)
                 }
             }
 
@@ -79,7 +70,33 @@ PageScroll {
                     }
                 }
             }
+
+            // Windows' slider runs from slow on the left to fast on the
+            // right, so it holds the reverse of the time allowed.
+            UI.SettingRow {
+                title: qsTr("Double-click speed")
+                description: qsTr("How quickly two clicks must follow each other to count as a double-click")
+
+                UI.Slider {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 240
+                    accessibleName: qsTr("Double-click speed")
+                    from: 200
+                    to: 900
+                    stepSize: 50
+                    value: 1100 - InputDevices.doubleClickInterval
+                    onMoved: InputDevices.setDoubleClickInterval(1100 - value)
+                }
+            }
         }
+    }
+
+    StatusCard {
+        visible: page.mouse === null
+        iconName: "mouse"
+        warning: true
+        title: qsTr("No mouse found")
+        description: qsTr("Plug in a mouse, or pair one in Bluetooth, and its settings appear here.")
     }
 
     ColumnLayout {

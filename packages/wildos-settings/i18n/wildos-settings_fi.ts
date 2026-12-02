@@ -9177,6 +9177,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>Napautukset, vieritys ja eleet</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>Kaksoisnapsautuksen nopeus</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>Kuinka nopeasti kahden napsautuksen täytyy seurata toisiaan, jotta ne lasketaan kaksoisnapsautukseksi</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>

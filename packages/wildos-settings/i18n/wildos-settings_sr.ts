@@ -9185,6 +9185,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>Додири, померање и покрети</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>Брзина двоструког клика</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>Колико брзо два клика морају да се смењују да би се рачунала као двоструки клик</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>

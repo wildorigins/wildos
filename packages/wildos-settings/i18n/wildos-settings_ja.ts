@@ -9169,6 +9169,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>タップ、スクロール、ジェスチャ</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>ダブルクリックの速度</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>2 回のクリックをダブルクリックとして扱う間隔の速さ</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>

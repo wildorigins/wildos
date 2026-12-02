@@ -9185,6 +9185,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>Palietimai, slinkimas ir gestai</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>Dukart spustelėjimo greitis</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>Kaip greitai du spustelėjimai turi sekti vienas kitą, kad būtų laikomi dukart spustelėjimu</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>

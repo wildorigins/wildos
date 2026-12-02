@@ -9169,6 +9169,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>Chạm, cuộn và cử chỉ</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>Tốc độ nhấp đúp</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>Hai lần nhấp phải liên tiếp nhanh đến mức nào để được tính là nhấp đúp</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>

@@ -1,3 +1,12 @@
+wildos-settings (0.1.153) trixie; urgency=medium
+
+  * Settings > Bluetooth and devices > Mouse always offers the primary
+    mouse button, mouse or not. The choice is one for every mouse and
+    touchpad, including ones plugged in later, as on Windows.
+  * The Mouse page has a double-click speed slider, as on Windows.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 15:51:56 +0000
+
 wildos-settings (0.1.152) trixie; urgency=medium
 
   * Docked windows: the description says how to dock a window, and

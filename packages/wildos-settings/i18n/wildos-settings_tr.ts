@@ -9169,6 +9169,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>Dokunmalar, kaydırma ve hareketler</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>Çift tıklama hızı</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>İki tıklamanın çift tıklama sayılması için ne kadar hızlı art arda gelmesi gerektiği</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>

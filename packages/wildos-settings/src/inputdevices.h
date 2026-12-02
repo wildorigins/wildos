@@ -18,6 +18,11 @@ class InputDevices : public QObject
     Q_PROPERTY(QVariantList touchpads READ touchpads NOTIFY changed)
     Q_PROPERTY(QVariantList touchscreens READ touchscreens NOTIFY changed)
     Q_PROPERTY(QVariantList pens READ pens NOTIFY changed)
+    // The primary button choice for every mouse and touchpad, as Windows has
+    // one: true when the right button is the primary one.
+    Q_PROPERTY(bool leftHanded READ leftHanded NOTIFY changed)
+    // Milliseconds two clicks may be apart and still count as a double-click.
+    Q_PROPERTY(int doubleClickInterval READ doubleClickInterval NOTIFY changed)
 
 public:
     explicit InputDevices(QObject *parent = nullptr);
@@ -26,6 +31,8 @@ public:
     QVariantList touchpads() const { return m_touchpads; }
     QVariantList touchscreens() const { return m_touchscreens; }
     QVariantList pens() const { return m_pens; }
+    bool leftHanded() const;
+    int doubleClickInterval() const;
 
     Q_INVOKABLE void reload();
     // Sets one property, such as "leftHanded" or "pointerAcceleration", on
@@ -35,6 +42,10 @@ public:
     // Sets one property, such as "outputName" or "enabled", on a single
     // device by its sysName, as touchscreens and pens are set one by one.
     Q_INVOKABLE void setDevice(const QString &sysName, const QString &property, const QVariant &value);
+    // Saved as KWin's default for every pointer and touchpad, so one plugged
+    // in later takes it too, and applied to those there now.
+    Q_INVOKABLE void setLeftHanded(bool on);
+    Q_INVOKABLE void setDoubleClickInterval(int milliseconds);
 
 Q_SIGNALS:
     void changed();

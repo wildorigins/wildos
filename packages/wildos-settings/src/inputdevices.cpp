@@ -5,6 +5,9 @@
 #include <QDBusMessage>
 #include <QDBusVariant>
 
+#include <KConfigGroup>
+#include <KSharedConfig>
+
 namespace
 {
 const QString service = QStringLiteral("org.kde.KWin");
@@ -19,6 +22,24 @@ QVariant unwrap(const QVariant &value)
         return value.value<QDBusVariant>().variant();
     }
     return value;
+}
+
+// Read fresh each time: KWin writes the same file as devices change.
+KSharedConfigPtr freshConfig(const QString &name)
+{
+    KSharedConfigPtr config = KSharedConfig::openConfig(name, KConfig::NoGlobals);
+    config->reparseConfiguration();
+    return config;
+}
+
+// What kcm_mouse sends (SettingsChanged, SETTINGS_MOUSE). KWin rereads
+// kcminputrc and applies it to every pointer again, and Qt and GTK apps
+// reread the double-click time.
+void announceMouseChange()
+{
+    auto message = QDBusMessage::createSignal(QStringLiteral("/KGlobalSettings"), QStringLiteral("org.kde.KGlobalSettings"), QStringLiteral("notifyChange"));
+    message << 3 << 0;
+    QDBusConnection::sessionBus().send(message);
 }
 
 QVariantMap allProperties(const QString &path)
@@ -106,4 +127,90 @@ void InputDevices::setDevice(const QString &sysName, const QString &property, co
     message << deviceInterface << property << QVariant::fromValue(QDBusVariant(value));
     QDBusConnection::sessionBus().call(message, QDBus::Block, 2000);
     reload();
+}
+
+bool InputDevices::leftHanded() const
+{
+    const KSharedConfigPtr config = freshConfig(QStringLiteral("kcminputrc"));
+    const KConfigGroup pointer = config->group(QStringLiteral("Libinput")).group(QStringLiteral("Defaults")).group(QStringLiteral("Pointer"));
+    if (pointer.hasKey("LeftHanded")) {
+        return pointer.readEntry("LeftHanded", false);
+    }
+    // Chosen before the choice was saved for all devices: each device kept
+    // its own, so the first one that can flip says what was picked.
+    for (const QVariantList *list : {&m_mice, &m_touchpads}) {
+        for (const QVariant &entry : *list) {
+            const QVariantMap device = entry.toMap();
+            if (device.value(QStringLiteral("supportsLeftHanded")).toBool()) {
+                return device.value(QStringLiteral("leftHanded")).toBool();
+            }
+        }
+    }
+    return false;
+}
+
+void InputDevices::setLeftHanded(bool on)
+{
+    // KWin gives these defaults to any pointer or touchpad without a
+    // setting of its own, when it starts and when one is plugged in. A
+    // touchpad reads the Touchpad group, since Wild OS ships one.
+    KSharedConfigPtr config = freshConfig(QStringLiteral("kcminputrc"));
+    KConfigGroup libinput = config->group(QStringLiteral("Libinput"));
+    KConfigGroup defaults = libinput.group(QStringLiteral("Defaults"));
+    defaults.group(QStringLiteral("Pointer")).writeEntry("LeftHanded", on);
+    defaults.group(QStringLiteral("Touchpad")).writeEntry("LeftHanded", on);
+    // A device's own saved choice outranks the defaults, so one set before
+    // and not plugged in now would come back the old way: those go, and
+    // every device follows the one choice, as on Windows. The groups are
+    // [Libinput][vendor][product][name].
+    const QStringList vendors = libinput.groupList();
+    for (const QString &vendor : vendors) {
+        if (vendor == QLatin1String("Defaults")) {
+            continue;
+        }
+        KConfigGroup vendorGroup = libinput.group(vendor);
+        const QStringList products = vendorGroup.groupList();
+        for (const QString &product : products) {
+            KConfigGroup productGroup = vendorGroup.group(product);
+            const QStringList names = productGroup.groupList();
+            for (const QString &name : names) {
+                KConfigGroup device = productGroup.group(name);
+                if (device.hasKey("LeftHanded")) {
+                    device.deleteEntry("LeftHanded");
+                }
+            }
+        }
+    }
+    config->sync();
+    announceMouseChange();
+
+    // The devices there now change at once whether or not KWin has reread
+    // the file yet.
+    for (const QVariantList *list : {&m_mice, &m_touchpads}) {
+        for (const QVariant &entry : *list) {
+            const QVariantMap device = entry.toMap();
+            if (!device.value(QStringLiteral("supportsLeftHanded")).toBool()) {
+                continue;
+            }
+            auto message = QDBusMessage::createMethodCall(service, managerPath + QLatin1Char('/') + device.value(QStringLiteral("sysName")).toString(), properties,
+                                                          QStringLiteral("Set"));
+            message << deviceInterface << QStringLiteral("leftHanded") << QVariant::fromValue(QDBusVariant(on));
+            QDBusConnection::sessionBus().call(message, QDBus::Block, 2000);
+        }
+    }
+    reload();
+}
+
+int InputDevices::doubleClickInterval() const
+{
+    return freshConfig(QStringLiteral("kdeglobals"))->group(QStringLiteral("KDE")).readEntry("DoubleClickInterval", 400);
+}
+
+void InputDevices::setDoubleClickInterval(int milliseconds)
+{
+    KSharedConfigPtr config = freshConfig(QStringLiteral("kdeglobals"));
+    config->group(QStringLiteral("KDE")).writeEntry("DoubleClickInterval", qBound(200, milliseconds, 900), KConfig::Notify);
+    config->sync();
+    announceMouseChange();
+    Q_EMIT changed();
 }

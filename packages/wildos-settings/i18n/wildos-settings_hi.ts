@@ -9177,6 +9177,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>टैप, स्क्रॉलिंग और जेस्चर</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>डबल-क्लिक की गति</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>दो क्लिक कितनी जल्दी एक के बाद एक हों कि उन्हें डबल-क्लिक माना जाए</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>

@@ -9185,6 +9185,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>Касания, прокрутка и жесты</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>Скорость двойного щелчка</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>Как быстро должны следовать два щелчка, чтобы считаться двойным щелчком</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>

@@ -9185,6 +9185,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>Klepnutí, posouvání a gesta</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>Rychlost poklepání</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>Jak rychle musí dvě kliknutí následovat po sobě, aby se počítala jako poklepání</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>

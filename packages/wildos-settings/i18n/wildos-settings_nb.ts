@@ -9177,6 +9177,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>Trykk, rulling og bevegelser</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>Dobbeltklikkhastighet</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>Hvor raskt to klikk må følge etter hverandre for å telle som et dobbeltklikk</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>

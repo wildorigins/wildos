@@ -9177,6 +9177,14 @@
             <source>Taps, scrolling and gestures</source>
             <translation>Mga tap, pag-scroll at gesture</translation>
         </message>
+        <message>
+            <source>Double-click speed</source>
+            <translation>Bilis ng double-click</translation>
+        </message>
+        <message>
+            <source>How quickly two clicks must follow each other to count as a double-click</source>
+            <translation>Gaano kabilis dapat magkasunod ang dalawang click para mabilang bilang double-click</translation>
+        </message>
     </context>
     <context>
         <name>MultitaskingPage</name>
