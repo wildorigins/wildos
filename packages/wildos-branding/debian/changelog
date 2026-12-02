@@ -1,3 +1,10 @@
+wildos-branding (0.1.158) trixie; urgency=medium
+
+  * The phone icon on the taskbar sits beside Wi-Fi, sound and battery
+    rather than beside security and updates.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 16:01:05 +0000
+
 wildos-branding (0.1.157) trixie; urgency=medium
 
   * The arrows at a window's edges and corners are drawn as Windows 11

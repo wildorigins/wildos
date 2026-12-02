@@ -10,7 +10,7 @@ set -u
 state=${XDG_STATE_HOME:-$HOME/.local/state}/wildos
 # Each change: its marker and its script.
 pending=""
-for change in winmode-added:taskbar-winmode.js winmode-left:taskbar-winmode-left.js updates-added:taskbar-updates.js lights-added:taskbar-lights.js phone-added:taskbar-phone.js; do
+for change in winmode-added:taskbar-winmode.js winmode-left:taskbar-winmode-left.js updates-added:taskbar-updates.js lights-added:taskbar-lights.js phone-added:taskbar-phone.js phone-moved:taskbar-phone-moved.js; do
     [ -e "$state/taskbar-${change%%:*}" ] || pending="$pending $change"
 done
 
@@ -27,7 +27,11 @@ busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluate
 [ -n "$pending" ] || exit 0
 mkdir -p "$state" || exit 0
 for change in $pending; do
-    script=$(cat "/usr/libexec/wildos/${change#*:}") || continue
+    # The phone scripts share the code that places the icon.
+    case $change in
+        phone-*) script=$(cat /usr/libexec/wildos/taskbar-phone-place.js "/usr/libexec/wildos/${change#*:}") || continue ;;
+        *) script=$(cat "/usr/libexec/wildos/${change#*:}") || continue ;;
+    esac
     busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s "$script" >/dev/null 2>&1 || continue
     : > "$state/taskbar-${change%%:*}"
 done
