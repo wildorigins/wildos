@@ -67,6 +67,7 @@ void PhoneState::readPaired()
     m_reachable = false;
     m_battery = -1;
     m_charging = false;
+    m_signal = -1;
     Q_EMIT changed();
     if (!m_id.isEmpty()) {
         connectService();
@@ -103,6 +104,7 @@ void PhoneState::apply(const QVariantMap &device)
     m_reachable = device.value(QStringLiteral("reachable")).toBool();
     m_battery = m_reachable ? device.value(QStringLiteral("battery"), -1).toInt() : -1;
     m_charging = device.value(QStringLiteral("charging")).toBool();
+    m_signal = m_reachable ? device.value(QStringLiteral("signal"), -1).toInt() : -1;
     Q_EMIT changed();
 }
 

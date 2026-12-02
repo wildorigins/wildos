@@ -32,6 +32,7 @@ inline const QString Unpair = QStringLiteral("wildos.unpair");
 inline const QString ApproveRequest = QStringLiteral("wildos.approve.request");
 inline const QString ApproveResponse = QStringLiteral("wildos.approve.response");
 inline const QString Battery = QStringLiteral("kdeconnect.battery");
+inline const QString Connectivity = QStringLiteral("kdeconnect.connectivity_report");
 }
 
 // The longest line accepted before a peer is dropped: big enough for a

@@ -130,6 +130,7 @@ QString Service::featureOf(const QString &type)
         {QStringLiteral("kdeconnect.findmyphone"), QStringLiteral("findmyphone")},
         {QStringLiteral("kdeconnect.mpris"), QStringLiteral("mpris")},
         {QStringLiteral("kdeconnect.battery"), QStringLiteral("battery")},
+        {QStringLiteral("kdeconnect.connectivity_report"), QStringLiteral("telephony")},
         {QStringLiteral("wildos.approve."), QStringLiteral("approve")},
         {QStringLiteral("wildos.lock."), QStringLiteral("lock")},
         {QStringLiteral("wildos.duress"), QStringLiteral("lock")},
@@ -180,6 +181,10 @@ QVariantMap Service::describe(const DeviceRecord &record) const
         {QStringLiteral("enabled"), enabled},
         {QStringLiteral("battery"), m_battery.value(record.id, -1)},
         {QStringLiteral("charging"), m_charging.value(record.id)},
+        // Bars 0 to 4 and the radio, -1 and empty while the phone reports no
+        // mobile network.
+        {QStringLiteral("signal"), reachable ? m_signal.value(record.id, -1) : -1},
+        {QStringLiteral("network"), reachable ? m_network.value(record.id) : QString()},
         {QStringLiteral("lastSeen"), record.lastSeen},
         {QStringLiteral("identityKey"), QString::fromLatin1(record.identityKey.toBase64())},
     };
@@ -321,6 +326,14 @@ void Service::onPacket(Connection *connection, const Packet &packet)
     if (packet.type == PacketType::Battery) {
         m_battery.insert(id, packet.body.value(QStringLiteral("currentCharge")).toInt(-1));
         m_charging.insert(id, packet.body.value(QStringLiteral("isCharging")).toBool());
+        announce(id);
+    }
+    if (packet.type == PacketType::Connectivity) {
+        // One entry per SIM; the first is the one shown.
+        const QJsonObject strengths = packet.body.value(QStringLiteral("signalStrengths")).toObject();
+        const QJsonObject first = strengths.isEmpty() ? QJsonObject() : strengths.begin().value().toObject();
+        m_signal.insert(id, first.isEmpty() ? -1 : first.value(QStringLiteral("signalStrength")).toInt(-1));
+        m_network.insert(id, first.value(QStringLiteral("networkType")).toString());
         announce(id);
     }
     if (packet.payloadSize > 0) {

@@ -23,6 +23,8 @@ class PhoneState : public QObject
     // -1 while unknown or out of reach.
     Q_PROPERTY(int battery READ battery NOTIFY changed)
     Q_PROPERTY(bool charging READ charging NOTIFY changed)
+    // Signal bars 0 to 4, -1 while the phone reports no mobile network.
+    Q_PROPERTY(int signal READ signal NOTIFY changed)
     // Empty until a text comes in.
     Q_PROPERTY(QString messageFrom READ messageFrom NOTIFY changed)
     Q_PROPERTY(QString messageText READ messageText NOTIFY changed)
@@ -38,6 +40,7 @@ public:
     QString name() const { return m_name; }
     int battery() const { return m_battery; }
     bool charging() const { return m_charging; }
+    int signal() const { return m_signal; }
     QString messageFrom() const { return m_messageFrom; }
     QString messageText() const { return m_messageText; }
     QString callFrom() const { return m_callFrom; }
@@ -70,6 +73,7 @@ private:
     bool m_reachable = false;
     int m_battery = -1;
     bool m_charging = false;
+    int m_signal = -1;
     QString m_messageFrom;
     QString m_messageText;
     qint64 m_messageDate = 0;

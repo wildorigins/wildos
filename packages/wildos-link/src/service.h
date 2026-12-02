@@ -156,6 +156,8 @@ private:
     QTcpServer *m_server = nullptr;
     QHash<QString, int> m_battery;
     QHash<QString, bool> m_charging;
+    QHash<QString, int> m_signal;
+    QHash<QString, QString> m_network;
     QHash<QString, QPointer<Connection>> m_connections;
     QList<QPointer<Connection>> m_unidentified;
     QTimer *m_dialTimer = nullptr;

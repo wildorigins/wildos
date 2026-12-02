@@ -8,8 +8,8 @@ import org.wildos.edgewidgets
 // a phone is paired. A click opens the phone's page in Settings, until the
 // phone can open full size in a window of its own.
 //
-// The model also shows signal bars; the phone does not report its signal
-// over the link yet, so they are left out rather than drawn made up.
+// The model's signal bars show only while the phone reports a mobile
+// network, never drawn made up.
 EdgeWidget {
     id: widget
 
@@ -105,6 +105,24 @@ EdgeWidget {
             Layout.fillWidth: true
             text: widget.title
             iconName: widget.iconName
+
+            Row {
+                visible: phone.signal >= 0
+                spacing: 1.5
+                Accessible.role: Accessible.Indicator
+                Accessible.name: qsTr("Signal %1 of 4").arg(phone.signal)
+                Repeater {
+                    model: 4
+                    Rectangle {
+                        required property int index
+                        anchors.bottom: parent.bottom
+                        width: 2.5
+                        height: 4 + index * 2
+                        radius: 1
+                        color: index < phone.signal ? UI.Style.inkMuted : Qt.alpha(UI.Style.inkMuted, 0.3)
+                    }
+                }
+            }
 
             UI.Label {
                 visible: phone.battery >= 0
