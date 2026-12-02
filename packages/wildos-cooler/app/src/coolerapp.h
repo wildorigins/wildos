@@ -82,7 +82,7 @@ class CoolerApp : public QObject
     Q_PROPERTY(int fanStopBelow READ fanStopBelow CONSTANT)
     Q_PROPERTY(bool stopFansWhenCool READ stopFansWhenCool WRITE setStopFansWhenCool NOTIFY optionsChanged)
     Q_PROPERTY(int pumpMinimum READ pumpMinimum WRITE setPumpMinimum NOTIFY optionsChanged)
-    Q_PROPERTY(bool fullSpeedInGames READ fullSpeedInGames WRITE setFullSpeedInGames NOTIFY optionsChanged)
+    Q_PROPERTY(QString gameMode READ gameMode WRITE setGameMode NOTIFY optionsChanged)
 
     // Where the report's save dialog opens.
     Q_PROPERTY(QUrl reportFolder READ reportFolder CONSTANT)
@@ -167,8 +167,8 @@ public:
     void setStopFansWhenCool(bool stop);
     int pumpMinimum() const { return m_pumpMinimum; }
     void setPumpMinimum(int percent);
-    bool fullSpeedInGames() const { return m_fullSpeedInGames; }
-    void setFullSpeedInGames(bool full);
+    QString gameMode() const { return m_gameMode; }
+    void setGameMode(const QString &mode);
 
     QUrl reportFolder() const;
 
@@ -243,7 +243,7 @@ private:
     Cooler::Curve m_customPump;
     bool m_stopFansWhenCool = false;
     int m_pumpMinimum = 0;
-    bool m_fullSpeedInGames = false;
+    QString m_gameMode;
     QColor m_ringFrom;
     QColor m_ringTo;
     bool m_ringTheme = false;

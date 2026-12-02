@@ -53,8 +53,8 @@ public:
     void setStopFansWhenCool(bool stop) override { m_stopFansWhenCool = stop; }
     int pumpMinimum() const override { return m_pumpMinimum; }
     void setPumpMinimum(int percent) override { m_pumpMinimum = percent; }
-    bool fullSpeedInGames() const override { return m_fullSpeedInGames; }
-    void setFullSpeedInGames(bool full) override { m_fullSpeedInGames = full; }
+    QString gameMode() const override { return m_gameMode; }
+    void setGameMode(const QString &mode) override { m_gameMode = mode; }
 
     void lookAgain() override {}
     void putEverythingBack() override;
@@ -84,6 +84,6 @@ private:
     Curve m_customPump;
     bool m_stopFansWhenCool = false;
     int m_pumpMinimum = 0;
-    bool m_fullSpeedInGames = false;
+    QString m_gameMode;
 };
 }

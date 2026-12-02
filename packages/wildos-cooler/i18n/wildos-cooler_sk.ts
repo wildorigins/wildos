@@ -380,10 +380,6 @@
             <translation>Čerpadlo nikdy pod</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>Plné otáčky v hrách</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>Keď beží hra</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>Tieto nastavenia sa ukladajú do chladiča, takže platia aj pred prihlásením a keď je Cooler zatvorený.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

@@ -15,7 +15,7 @@ qt_standard_project_setup(REQUIRES 6.8)
 # What the window and the program that draws the cooler's screen share: the
 # cooler service's D-Bus interface with the names in wildoscoolerrc, and
 # this PC's own temperature and load readings.
-add_library(wildos-cooler-client STATIC client/coolerclient.cpp client/coolerclient.h client/settings.h)
+add_library(wildos-cooler-client STATIC client/coolerclient.cpp client/coolerclient.h client/modecurves.h client/settings.h)
 target_include_directories(wildos-cooler-client PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/client)
 target_link_libraries(wildos-cooler-client PUBLIC Qt6::Core Qt6::DBus)
 add_library(wildos-cooler-sensors STATIC sensors/sensors.cpp sensors/sensors.h)

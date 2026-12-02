@@ -167,7 +167,7 @@ void CoolerApp::handOver()
     m_backend->setCustomCurve(Channel::Pump, m_customPump);
     m_backend->setStopFansWhenCool(m_stopFansWhenCool);
     m_backend->setPumpMinimum(m_pumpMinimum);
-    m_backend->setFullSpeedInGames(m_fullSpeedInGames);
+    m_backend->setGameMode(m_gameMode);
     m_backend->setMode(m_mode);
 }
 
@@ -255,7 +255,7 @@ void CoolerApp::load()
     }
     m_stopFansWhenCool = cooling.readEntry(Settings::stopFansWhenCool, m_backend->stopFansWhenCool());
     m_pumpMinimum = std::clamp(cooling.readEntry(Settings::pumpMinimum, m_backend->pumpMinimum()), 0, 100);
-    m_fullSpeedInGames = cooling.readEntry(Settings::fullSpeedInGames, m_backend->fullSpeedInGames());
+    m_gameMode = cooling.hasKey(Settings::gameMode) || cooling.hasKey(Settings::fullSpeedInGames) ? Settings::readGameMode(cooling) : m_backend->gameMode();
 
     Q_EMIT faceChanged();
     Q_EMIT brightnessChanged();
@@ -737,14 +737,14 @@ void CoolerApp::setPumpMinimum(int percent)
     Q_EMIT optionsChanged();
 }
 
-void CoolerApp::setFullSpeedInGames(bool full)
+void CoolerApp::setGameMode(const QString &mode)
 {
-    if (full == m_fullSpeedInGames) {
+    if (mode == m_gameMode) {
         return;
     }
-    m_fullSpeedInGames = full;
-    store(coolingGroup, Settings::fullSpeedInGames, full);
-    m_backend->setFullSpeedInGames(full);
+    m_gameMode = mode;
+    store(coolingGroup, Settings::gameMode, mode);
+    m_backend->setGameMode(mode);
     Q_EMIT optionsChanged();
 }
 
@@ -806,7 +806,7 @@ QString CoolerApp::reportText() const
     out << "Pump curve: " << curveText(shownCurve(Channel::Pump)) << "\n";
     out << "Stop the fans when cool: " << (m_stopFansWhenCool ? "on" : "off") << "\n";
     out << "Pump never below: " << m_pumpMinimum << " per cent\n";
-    out << "Full speed in games: " << (m_fullSpeedInGames ? "on" : "off") << "\n";
+    out << "In games: " << m_gameMode << "\n";
     const QString device = m_backend->report();
     if (!device.isEmpty()) {
         out << "\n" << device;

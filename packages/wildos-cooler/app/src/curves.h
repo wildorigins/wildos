@@ -1,6 +1,7 @@
 #pragma once
 
 #include "backend.h"
+#include "modecurves.h"
 
 #include <algorithm>
 
@@ -8,21 +9,13 @@
 // the Cooling page do to a curve before it goes to the cooler.
 namespace Cooler
 {
-// Balanced is the curve board 10.10 draws; Quiet and Performance are the
-// same shape moved later and earlier.
 inline Curve builtInCurve(const QString &mode, Channel channel)
 {
-    const bool fans = channel == Channel::Fans;
-    if (mode == QLatin1String("quiet")) {
-        return fans ? Curve{{20, 20}, {32, 25}, {40, 35}, {48, 55}, {55, 100}, {60, 100}}
-                    : Curve{{20, 50}, {32, 55}, {40, 65}, {48, 80}, {55, 100}, {60, 100}};
+    Curve curve;
+    for (const SpeedPoint &point : modeCurve(mode, channel == Channel::Fans)) {
+        curve << CurvePoint{point.temperature, point.percent};
     }
-    if (mode == QLatin1String("performance")) {
-        return fans ? Curve{{20, 35}, {28, 45}, {34, 65}, {40, 85}, {46, 100}, {60, 100}}
-                    : Curve{{20, 70}, {28, 80}, {34, 90}, {40, 100}, {46, 100}, {60, 100}};
-    }
-    return fans ? Curve{{20, 25}, {30, 30}, {38, 45}, {46, 70}, {52, 100}, {60, 100}}
-                : Curve{{20, 60}, {30, 65}, {38, 75}, {46, 90}, {52, 100}, {60, 100}};
+    return curve;
 }
 
 // The speed a curve gives at a temperature, on the straight line between

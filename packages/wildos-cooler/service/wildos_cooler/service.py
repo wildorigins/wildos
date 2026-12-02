@@ -118,8 +118,10 @@ class Service(dbus.service.Object):
         self._silent_fan = 0
         self._state = _load_state()
         self._frames = None
-        # The bus name of whoever asked for full speed, while it is on.
-        self._full_speed = None
+        # Who asked for curves held in place of the kept ones (a game is
+        # running) and those curves by channel, while they hold.
+        self._holder = None
+        self._held = {}
         bus.add_signal_receiver(
             self._owner_changed,
             "NameOwnerChanged",
@@ -142,7 +144,7 @@ class Service(dbus.service.Object):
             except Exception:
                 log.exception("looking for a cooler")
                 self._cooler = None
-            self._full_speed = None
+            self._release()
             _mark(self._cooler is not None)
             if self._cooler is None:
                 return
@@ -169,7 +171,7 @@ class Service(dbus.service.Object):
         finally:
             self._cooler = None
             self._readings = None
-            self._full_speed = None
+            self._release()
             self.lost = True
             _mark(False)
             if self._leave is not None:
@@ -245,7 +247,8 @@ class Service(dbus.service.Object):
                 "canShowFaces": cooler.can_stream,
                 "fansOnCooler": self._silent_fan < FAN_ABSENT_AFTER,
                 "curves": json.dumps(self._state.get("curves", {})),
-                "fullSpeed": self._full_speed is not None,
+                "fullSpeed": self._holder is not None and all(c == FULL_SPEED for c in self._held.values()),
+                "held": self._holder is not None,
             }
 
     @dbus.service.method(IFACE, out_signature="a{sv}")
@@ -296,8 +299,8 @@ class Service(dbus.service.Object):
         curve = sorted((int(t), max(0, min(100, int(duty)))) for t, duty in points)
         if len(curve) < 2:
             raise Failed("a curve needs at least two points")
-        # At full speed the new curve waits its turn.
-        self._do(sender, lambda cooler: self._full_speed or cooler.set_curve(channel, curve))
+        # While curves are held the new one waits its turn.
+        self._do(sender, lambda cooler: self._holder or cooler.set_curve(channel, curve))
         # Kept so it can be put back after the cooler has lost power.
         self._state.setdefault("curves", {})[channel] = curve
         _save_state(self._state)
@@ -305,15 +308,37 @@ class Service(dbus.service.Object):
 
     @dbus.service.method(IFACE, in_signature="b", sender_keyword="sender")
     def SetFullSpeed(self, full, sender=None):
-        """Pump and fans flat out, for as long as the caller says and no
-        longer than it stays on the bus; then the kept curves again. Only
-        channels with a kept curve are touched, so there is always something
-        to go back to."""
-        full = bool(full)
-        if full and not self._state.get("curves"):
+        """Pump and fans flat out, held like HoldCurves."""
+        kept = self._state.get("curves", {})
+        if full and not kept:
             raise Failed("no curve has been set to go back to")
-        self._do(sender, lambda cooler: self._run_curves(cooler, full))
-        self._full_speed = sender if full else None
+        self.HoldCurves({channel: FULL_SPEED for channel in kept} if full else {}, sender=sender)
+
+    @dbus.service.method(IFACE, in_signature="a{sa(ii)}", sender_keyword="sender")
+    def HoldCurves(self, curves, sender=None):
+        """Run these curves, by channel, in place of the kept ones for as
+        long as the caller says and no longer than it stays on the bus; then
+        the kept curves again. Nothing is saved, so a restart forgets them.
+        Only channels with a kept curve are taken, so there is always
+        something to go back to. Empty lets go."""
+        kept = self._state.get("curves", {})
+        held = {}
+        for channel, points in curves.items():
+            channel = str(channel)
+            if channel not in ("pump", "fan"):
+                raise Failed("a curve is for the pump or the fan")
+            curve = sorted((int(t), max(0, min(100, int(duty)))) for t, duty in points)
+            if len(curve) < 2:
+                raise Failed("a curve needs at least two points")
+            if channel in kept:
+                held[channel] = curve
+        if curves and not held:
+            raise Failed("no curve has been set to go back to")
+        self._do(sender, lambda cooler: self._run_curves(cooler, held))
+        if held:
+            self._holder, self._held = sender, held
+        else:
+            self._release()
         self.Changed()
 
     @dbus.service.method(IFACE, sender_keyword="sender")
@@ -340,19 +365,23 @@ class Service(dbus.service.Object):
     def Changed(self):
         pass
 
-    def _run_curves(self, cooler, full):
+    def _run_curves(self, cooler, held):
         for channel, points in self._state.get("curves", {}).items():
-            cooler.set_curve(channel, FULL_SPEED if full else [tuple(p) for p in points])
+            cooler.set_curve(channel, held.get(channel) or [tuple(p) for p in points])
+
+    def _release(self):
+        self._holder = None
+        self._held = {}
 
     def _owner_changed(self, name, _old, new):
-        if new or name != self._full_speed:
+        if new or name != self._holder:
             return
-        log.info("whoever asked for full speed has gone")
+        log.info("whoever held the curves has gone")
         with self._lock:
-            self._full_speed = None
+            self._release()
             if self._cooler is not None:
                 try:
-                    self._run_curves(self._cooler, False)
+                    self._run_curves(self._cooler, {})
                 except Exception:
                     log.exception("putting the curves back")
         self.Changed()

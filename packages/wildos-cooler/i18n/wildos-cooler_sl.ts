@@ -380,10 +380,6 @@
             <translation>Črpalka nikoli pod</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>Polna hitrost v igrah</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>Ko se izvaja igra</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>Te nastavitve so shranjene v hladilniku, zato veljajo tudi pred prijavo in ko je Cooler zaprt.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

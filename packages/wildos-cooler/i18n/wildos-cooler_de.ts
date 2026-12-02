@@ -380,10 +380,6 @@
             <translation>Pumpe nie unter</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>Volle Drehzahl in Spielen</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>Wenn ein Spiel läuft</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>Diese Einstellungen werden im Kühler gespeichert und gelten daher auch vor der Anmeldung und wenn Cooler geschlossen ist.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

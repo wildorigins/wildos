@@ -4,7 +4,7 @@
 #include <QTimer>
 #include <QVariantMap>
 
-// Whether a game is running, for "Full speed in games". Two signs count:
+// Whether a game is running, for the "In games" cooling choice. Two signs count:
 //
 //  - Steam starts every game under a small program whose command line
 //    reads "SteamLaunch AppId=...". /proc is looked through for one every

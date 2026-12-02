@@ -380,10 +380,6 @@
             <translation>Bơm không bao giờ dưới</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>Tốc độ tối đa khi chơi game</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>Khi một trò chơi đang chạy</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>Các cài đặt này được lưu vào bộ tản nhiệt, nên vẫn áp dụng trước khi bạn đăng nhập và khi Cooler bị đóng.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

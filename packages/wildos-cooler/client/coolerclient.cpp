@@ -69,6 +69,7 @@ Client::Client(QObject *parent)
 {
     qDBusRegisterMetaType<SpeedPoint>();
     qDBusRegisterMetaType<SpeedCurve>();
+    qDBusRegisterMetaType<SpeedCurves>();
 
     auto *watcher = new QDBusServiceWatcher(service, m_bus, QDBusServiceWatcher::WatchForOwnerChange, this);
     connect(watcher, &QDBusServiceWatcher::serviceUnregistered, this, &Client::gone);
@@ -201,6 +202,11 @@ void Client::setCurve(const QString &channel, const SpeedCurve &curve)
 void Client::setFullSpeed(bool full)
 {
     call(QStringLiteral("SetFullSpeed"), {full});
+}
+
+void Client::holdCurves(const SpeedCurves &curves)
+{
+    call(QStringLiteral("HoldCurves"), {QVariant::fromValue(curves)});
 }
 
 void Client::openFrames(QObject *context, std::function<void(int)> done)

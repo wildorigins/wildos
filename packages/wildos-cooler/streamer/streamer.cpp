@@ -1,6 +1,7 @@
 #include "streamer.h"
 
 #include "facerenderer.h"
+#include "modecurves.h"
 #include "settings.h"
 
 #include <KConfigGroup>
@@ -21,6 +22,7 @@
 #include <QStandardPaths>
 #include <QUrl>
 
+#include <algorithm>
 #include <cerrno>
 #include <iterator>
 #include <fcntl.h>
@@ -145,7 +147,7 @@ Streamer::Streamer(QObject *parent)
     connect(&m_client, &Cooler::Client::deviceChanged, this, &Streamer::update);
     connect(&m_session, &Session::changed, this, &Streamer::update);
     connect(&m_session, &Session::idleChanged, this, &Streamer::applyDim);
-    connect(&m_games, &Games::runningChanged, this, &Streamer::applyFullSpeed);
+    connect(&m_games, &Games::runningChanged, this, &Streamer::applyGameMode);
     connect(&m_sensors, &Cooler::Sensors::changed, this, &Streamer::sample);
 }
 
@@ -194,7 +196,9 @@ void Streamer::readSettings()
             m_pictureDim = picture.readEntry(Settings::pictureDim, Settings::defaultPictureDim);
         }
     }
-    m_fullSpeedInGames = m_config->group(QLatin1String(Settings::coolingGroup)).readEntry(Settings::fullSpeedInGames, Settings::defaultFullSpeedInGames);
+    const KConfigGroup cooling = m_config->group(QLatin1String(Settings::coolingGroup));
+    m_gameMode = Settings::readGameMode(cooling);
+    m_pumpMinimum = std::clamp(cooling.readEntry(Settings::pumpMinimum, Settings::defaultPumpMinimum), 0, 100);
 }
 
 void Streamer::update()
@@ -220,8 +224,8 @@ void Streamer::update()
     }
     m_session.watchIdle(m_showing && m_dimWhenIdle);
     applyDim();
-    m_games.watch(!m_stopped && device.present && m_fullSpeedInGames && m_session.inFront());
-    applyFullSpeed();
+    m_games.watch(!m_stopped && device.present && m_gameMode != QLatin1String("off") && m_session.inFront());
+    applyGameMode();
 }
 
 void Streamer::begin()
@@ -514,16 +518,29 @@ void Streamer::applyDim()
     m_dimmed = dim;
 }
 
-void Streamer::applyFullSpeed()
+void Streamer::applyGameMode()
 {
     const bool present = m_client.device().present;
-    const bool full = present && m_fullSpeedInGames && m_games.running() && !m_stopped;
-    if (full == m_fullSpeed) {
+    const bool on = present && m_games.running() && !m_stopped;
+    const QString wanted = on ? m_gameMode : QStringLiteral("off");
+    if (wanted == m_runningGameMode) {
         return;
     }
-    m_fullSpeed = full;
-    if (present) {
-        qCInfo(faces, "%s", full ? "a game is running: pump and fans to full speed" : "no game is running: back to the curves");
-        m_client.setFullSpeed(full);
+    m_runningGameMode = wanted;
+    if (!present) {
+        return;
+    }
+    if (wanted == QLatin1String("off")) {
+        qCInfo(faces, "no game is running: back to the usual curves");
+        m_client.holdCurves({});
+    } else if (wanted == QLatin1String("full")) {
+        qCInfo(faces, "a game is running: pump and fans to full speed");
+        m_client.setFullSpeed(true);
+    } else {
+        qCInfo(faces, "a game is running: %s curves", qPrintable(wanted));
+        m_client.holdCurves({
+            {QStringLiteral("fan"), Cooler::modeCurve(wanted, true)},
+            {QStringLiteral("pump"), Cooler::withFloor(Cooler::modeCurve(wanted, false), m_pumpMinimum)},
+        });
     }
 }

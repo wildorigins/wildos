@@ -380,10 +380,6 @@
             <translation>Pump ei lähe kunagi alla</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>Täiskiirus mängudes</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>Kui mäng töötab</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>Need sätted salvestatakse jahutisse, seega kehtivad need ka enne sisselogimist ja kui Cooler on suletud.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

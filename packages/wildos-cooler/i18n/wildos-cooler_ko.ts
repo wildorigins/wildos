@@ -380,10 +380,6 @@
             <translation>펌프 최저 속도</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>게임에서 최고 속도</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>게임이 실행 중일 때</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>이 설정은 쿨러에 저장되므로 로그인하기 전이나 Cooler를 닫은 후에도 적용됩니다.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

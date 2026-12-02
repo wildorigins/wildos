@@ -380,10 +380,6 @@
             <translation>Pompa niciodată sub</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>Viteză maximă în jocuri</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>Când rulează un joc</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>Aceste setări sunt salvate în cooler, deci se aplică și înainte de conectare și dacă Cooler este închis.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

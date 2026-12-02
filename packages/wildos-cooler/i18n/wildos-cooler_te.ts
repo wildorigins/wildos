@@ -380,10 +380,6 @@
             <translation>పంప్ ఎప్పుడూ దీని కంటే తక్కువ కాదు</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>గేమ్‌లలో పూర్తి వేగం</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>గేమ్ నడుస్తున్నప్పుడు</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>ఈ సెట్టింగ్‌లు కూలర్‌కు సేవ్ చేయబడతాయి, కాబట్టి మీరు సైన్ ఇన్ చేయకముందు మరియు Cooler మూసివేయబడినా అవి వర్తిస్తాయి.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

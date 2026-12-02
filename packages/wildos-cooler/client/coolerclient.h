@@ -27,6 +27,8 @@ struct SpeedPoint {
     bool operator==(const SpeedPoint &) const = default;
 };
 using SpeedCurve = QList<SpeedPoint>;
+// By channel, "pump" and "fan".
+using SpeedCurves = QMap<QString, SpeedCurve>;
 
 // What Describe() says.
 struct Device {
@@ -84,6 +86,9 @@ public:
     // channel is "pump" or "fan".
     void setCurve(const QString &channel, const SpeedCurve &curve);
     void setFullSpeed(bool full);
+    // Runs these in place of the kept curves until called again with none,
+    // or until this program leaves the bus.
+    void holdCurves(const SpeedCurves &curves);
     // Hands over the socket frames are written into, or -1 when the service
     // would not give one. The caller owns it and closes it.
     void openFrames(QObject *context, std::function<void(int)> done);

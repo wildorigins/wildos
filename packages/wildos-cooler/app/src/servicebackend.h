@@ -17,7 +17,7 @@
 //
 // The face and its options are not sent anywhere: wildos-cooler-faces, the
 // program that draws the cooler's screen, reads them from wildoscoolerrc as
-// the window writes them. It also does "full speed in games", because only
+// the window writes them. It also runs the game mode, because only
 // a program in the person's session can see a game start.
 namespace Cooler
 {
@@ -64,8 +64,8 @@ public:
     void setStopFansWhenCool(bool stop) override;
     int pumpMinimum() const override { return m_pumpMinimum; }
     void setPumpMinimum(int percent) override;
-    bool fullSpeedInGames() const override;
-    void setFullSpeedInGames(bool) override {}
+    QString gameMode() const override;
+    void setGameMode(const QString &) override {}
 
     void lookAgain() override { m_client.lookAgain(); }
     void putEverythingBack() override;

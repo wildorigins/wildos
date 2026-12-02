@@ -380,10 +380,6 @@
             <translation>Η αντλία ποτέ κάτω από</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>Πλήρης ταχύτητα στα παιχνίδια</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>Όταν εκτελείται παιχνίδι</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>Αυτές οι ρυθμίσεις αποθηκεύονται στο ψυκτικό, επομένως ισχύουν ακόμη και πριν συνδεθείτε και αν το Cooler είναι κλειστό.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

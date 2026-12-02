@@ -1,5 +1,7 @@
 #pragma once
 
+#include <QString>
+#include <QStringList>
 #include <QtGlobal>
 
 // The names in ~/.config/wildoscoolerrc. The Cooler window writes them and
@@ -55,7 +57,11 @@ inline constexpr char fanCurve[] = "FanCurve";
 inline constexpr char pumpCurve[] = "PumpCurve";
 inline constexpr char stopFansWhenCool[] = "StopFansWhenCool";
 inline constexpr char pumpMinimum[] = "PumpMinimum";
+// Replaced by GameMode; read once to carry the old choice over.
 inline constexpr char fullSpeedInGames[] = "FullSpeedInGames";
+// What the cooler runs while a game is on: "off" (the chosen mode),
+// "balanced", "performance" or "full".
+inline constexpr char gameMode[] = "GameMode";
 
 // What holds until the person chooses otherwise.
 inline constexpr char defaultFace[] = "tide";
@@ -66,7 +72,8 @@ inline constexpr char defaultTemperature[] = "cpu";
 inline constexpr bool defaultDimWhenIdle = true;
 inline constexpr int defaultWarnLiquidAbove = 50;
 inline constexpr int defaultWarnCpuLimitSeconds = 30;
-inline constexpr bool defaultFullSpeedInGames = true;
+inline constexpr char defaultGameMode[] = "performance";
+inline constexpr int defaultPumpMinimum = 60;
 inline constexpr char defaultRingFrom[] = "#7fd0ff";
 inline constexpr char defaultRingTo[] = "#8d7df0";
 inline constexpr bool defaultRingTheme = false;
@@ -74,4 +81,17 @@ inline constexpr bool defaultTurnRedWhenHot = true;
 inline constexpr char defaultPictureFit[] = "fill";
 inline constexpr char defaultPictureReading[] = "one";
 inline constexpr bool defaultPictureDim = true;
+
+// The game mode in a Cooling group, or the old "Full speed in games" answer
+// if that is all there is. A template so this file needs no KConfig.
+template<typename Group>
+QString readGameMode(const Group &cooling)
+{
+    if (!cooling.hasKey(gameMode) && cooling.hasKey(fullSpeedInGames)) {
+        return cooling.readEntry(fullSpeedInGames, true) ? QStringLiteral("full") : QStringLiteral("off");
+    }
+    const QString mode = cooling.readEntry(gameMode, QString::fromLatin1(defaultGameMode));
+    static const QStringList known{QStringLiteral("off"), QStringLiteral("balanced"), QStringLiteral("performance"), QStringLiteral("full")};
+    return known.contains(mode) ? mode : QString::fromLatin1(defaultGameMode);
+}
 }

@@ -119,6 +119,15 @@ def main():
     cooler.SetFullSpeed(False)
     curves = seen(state)["curves"]
     check("the kept curves come back", curves["pump"] == [[20, 50], [59, 100]] and curves["fan"] == [[20, 25], [59, 100]])
+    game = [[20, 70], [40, 100], [59, 100]]
+    cooler.HoldCurves({"pump": game, "fan": game})
+    curves = seen(state)["curves"]
+    check("held curves run in place of the kept ones", curves["pump"] == game and curves["fan"] == game)
+    described = cooler.Describe()
+    check("and the service says they are held, not full speed", bool(described["held"]) and not bool(described["fullSpeed"]))
+    cooler.HoldCurves({})
+    curves = seen(state)["curves"]
+    check("letting go puts the kept curves back", curves["pump"] == [[20, 50], [59, 100]] and curves["fan"] == [[20, 25], [59, 100]])
     asker = (
         "import dbus; dbus.Interface(dbus.SessionBus().get_object('io.wildos.Cooler', '/io/wildos/Cooler'),"
         " 'io.wildos.Cooler1').SetFullSpeed(True)"

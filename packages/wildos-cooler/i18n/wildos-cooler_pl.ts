@@ -380,10 +380,6 @@
             <translation>Pompa nigdy poniżej</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>Pełna prędkość w grach</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>Gdy działa gra</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>Te ustawienia są zapisywane w chłodzeniu, więc obowiązują przed zalogowaniem i po zamknięciu aplikacji Cooler.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

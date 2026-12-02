@@ -380,10 +380,6 @@
             <translation>Siurblys niekada ne mažiau kaip</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>Visu greičiu žaidimuose</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>Kai veikia žaidimas</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>Šie nustatymai įrašomi į aušintuvą, todėl galioja ir prieš jums prisijungiant, ir kai Cooler uždaryta.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

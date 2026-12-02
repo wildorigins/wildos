@@ -380,10 +380,6 @@
             <translation>Pomp nooit lager dan</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>Volle snelheid in games</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>Als er een game draait</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>Deze instellingen worden op de cooler opgeslagen, dus ze gelden ook vóór je je aanmeldt en als Cooler is gesloten.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

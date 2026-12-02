@@ -380,10 +380,6 @@
             <translation>Помпа ніколи не нижче</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>Повна швидкість в іграх</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>Коли запущено гру</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>Ці параметри збережено в охолоджувачі, тому вони діють ще до входу в систему й коли Cooler закрито.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

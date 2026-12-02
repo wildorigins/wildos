@@ -380,10 +380,6 @@
             <translation>Pompa tidak pernah di bawah</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>Kecepatan penuh di game</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>Saat game berjalan</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>Pengaturan ini disimpan ke cooler, sehingga tetap berlaku sebelum Anda masuk dan saat Cooler ditutup.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

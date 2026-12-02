@@ -380,10 +380,6 @@
             <translation>Pumpen aldrig under</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>Full hastighet i spel</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>När ett spel körs</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>De här inställningarna sparas i kylaren, så de gäller även innan du loggar in och om Cooler är stängt.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

@@ -380,10 +380,6 @@
             <translation>A szivattyú soha nem megy ez alá</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>Teljes sebesség játékokban</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>Amikor fut egy játék</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>Ezek a beállítások a hűtőre vannak mentve, így a bejelentkezés előtt és a Cooler bezárása után is érvényesek.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

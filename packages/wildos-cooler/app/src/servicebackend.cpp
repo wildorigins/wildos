@@ -40,7 +40,7 @@ void ServiceBackend::defaults()
     m_customFans = builtInCurve(m_mode, Channel::Fans);
     m_customPump = builtInCurve(m_mode, Channel::Pump);
     m_stopFansWhenCool = false;
-    m_pumpMinimum = 60;
+    m_pumpMinimum = Settings::defaultPumpMinimum;
 }
 
 void ServiceBackend::coolerChanged()
@@ -137,9 +137,9 @@ int ServiceBackend::warnCpuLimitSeconds() const
     return Settings::defaultWarnCpuLimitSeconds;
 }
 
-bool ServiceBackend::fullSpeedInGames() const
+QString ServiceBackend::gameMode() const
 {
-    return Settings::defaultFullSpeedInGames;
+    return QString::fromLatin1(Settings::defaultGameMode);
 }
 
 void ServiceBackend::setMode(const QString &mode)

@@ -146,9 +146,9 @@ public:
     virtual int pumpMinimum() const = 0;
     virtual void setPumpMinimum(int percent) = 0;
 
-    // Fans and pump run at full speed while a game is running.
-    virtual bool fullSpeedInGames() const = 0;
-    virtual void setFullSpeedInGames(bool full) = 0;
+    // What fans and pump run while a game is running (Settings::gameMode).
+    virtual QString gameMode() const = 0;
+    virtual void setGameMode(const QString &mode) = 0;
 
     // "Look again" and "Check again": search for a cooler afresh.
     // presentChanged() or deviceChanged() follows if the answer differs.

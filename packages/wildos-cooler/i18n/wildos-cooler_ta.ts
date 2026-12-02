@@ -380,10 +380,6 @@
             <translation>பம்ப் இதற்குக் கீழே போகாது</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>கேம்களில் முழு வேகம்</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>கேம் இயங்கும்போது</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>இந்த அமைப்புகள் கூலரில் சேமிக்கப்படுகின்றன, அதனால் நீங்கள் உள்நுழைவதற்கு முன்பும், Cooler மூடப்பட்டிருந்தாலும் அவை பொருந்தும்.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

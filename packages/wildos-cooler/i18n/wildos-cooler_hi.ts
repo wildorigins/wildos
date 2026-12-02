@@ -380,10 +380,6 @@
             <translation>पंप कभी इससे नीचे नहीं</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>गेम में पूरी गति</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>जब कोई गेम चल रहा हो</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>ये सेटिंग कूलर में सहेजी जाती हैं, इसलिए ये साइन इन से पहले और Cooler बंद होने पर भी लागू रहती हैं।</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

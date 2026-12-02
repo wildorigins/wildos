@@ -48,7 +48,7 @@ private:
     void sample();
     void applyFace();
     void applyDim();
-    void applyFullSpeed();
+    void applyGameMode();
     QImage turned(const QImage &face) const;
     int restingBrightness() const;
 
@@ -68,7 +68,8 @@ private:
     bool m_dimWhenIdle = true;
     int m_warnLiquidAbove = 0;
     int m_warnCpuLimitSeconds = 0;
-    bool m_fullSpeedInGames = true;
+    QString m_gameMode;
+    int m_pumpMinimum = 0;
     int m_chosenBrightness = -1;
     QString m_ringFrom;
     QString m_ringTo;
@@ -103,7 +104,8 @@ private:
 
     bool m_dimmed = false;
     int m_brightnessBeforeDim = -1;
-    bool m_fullSpeed = false;
+    // The game mode the cooler is running now; "off" when none is.
+    QString m_runningGameMode = QStringLiteral("off");
     bool m_launcherChecked = false;
     bool m_wasPresent = false;
 

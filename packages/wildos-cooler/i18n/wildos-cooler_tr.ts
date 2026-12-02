@@ -380,10 +380,6 @@
             <translation>Pompa en az şu hızda</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>Oyunlarda tam hız</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>Bir oyun çalışırken</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>Bu ayarlar soğutucuya kaydedilir, bu yüzden oturum açmadan önce ve Cooler kapalıyken de geçerli olur.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

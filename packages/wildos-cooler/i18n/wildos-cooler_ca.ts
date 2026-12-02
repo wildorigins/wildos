@@ -380,10 +380,6 @@
             <translation>La bomba mai per sota de</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>Velocitat màxima als jocs</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>Quan s'està executant un joc</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>Aquesta configuració es desa al refrigerador, així que continua aplicant-se abans d'iniciar la sessió i encara que es tanqui Cooler.</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

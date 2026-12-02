@@ -380,10 +380,6 @@
             <translation>ปั๊มไม่ต่ำกว่า</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>ความเร็วเต็มที่ในเกม</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>เมื่อเกมกำลังทำงาน</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>การตั้งค่าเหล่านี้ถูกบันทึกไว้ในตัวระบายความร้อน จึงยังมีผลก่อนที่คุณจะลงชื่อเข้าใช้และเมื่อปิด Cooler</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

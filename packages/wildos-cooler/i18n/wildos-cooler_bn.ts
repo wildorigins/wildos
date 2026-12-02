@@ -380,10 +380,6 @@
             <translation>পাম্প কখনও এর নিচে নয়</translation>
         </message>
         <message>
-            <source>Full speed in games</source>
-            <translation>গেমে পুরো গতি</translation>
-        </message>
-        <message>
             <source>When a game is running</source>
             <translation>যখন একটি গেম চলছে</translation>
         </message>
@@ -394,6 +390,18 @@
         <message>
             <source>These settings are saved to the cooler, so they still apply before you sign in and if Cooler is closed.</source>
             <translation>এই সেটিংস কুলারে সংরক্ষিত হয়, তাই সাইন ইনের আগে এবং Cooler বন্ধ থাকলেও এগুলো কাজ করে।</translation>
+        </message>
+        <message>
+            <source>In games</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Usual mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Full speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

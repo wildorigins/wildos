@@ -233,12 +233,20 @@ Page {
 
                     OptionRow {
                         iconName: "bolt"
-                        title: qsTr("Full speed in games")
+                        title: qsTr("In games")
                         description: qsTr("When a game is running")
 
-                        UI.Toggle {
-                            checked: CoolerApp.fullSpeedInGames
-                            onToggled: CoolerApp.fullSpeedInGames = checked
+                        UI.ComboBox {
+                            width: 116
+                            height: 32
+                            model: [
+                                { value: "off", text: qsTr("Usual mode") },
+                                { value: "balanced", text: qsTr("Balanced") },
+                                { value: "performance", text: qsTr("Performance") },
+                                { value: "full", text: qsTr("Full speed") }
+                            ]
+                            currentIndex: model.findIndex(o => o.value === CoolerApp.gameMode)
+                            onActivated: CoolerApp.gameMode = currentValue
                         }
                     }
                 }

@@ -55,7 +55,7 @@ void FakeBackend::defaults()
     m_customPump = builtInCurve(m_mode, Channel::Pump);
     m_stopFansWhenCool = false;
     m_pumpMinimum = 60;
-    m_fullSpeedInGames = true;
+    m_gameMode = QString::fromLatin1(Settings::defaultGameMode);
 }
 
 Curve FakeBackend::builtInCurve(const QString &mode, Channel channel)
