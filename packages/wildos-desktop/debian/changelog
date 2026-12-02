@@ -1,3 +1,10 @@
+wildos-desktop (0.1.52) trixie; urgency=medium
+
+  * Pressing the mouse wheel down in Brave scrolls the page as you move
+    the mouse, as on Windows. Brave needs to be closed and opened again.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 18:34:51 +0000
+
 wildos-desktop (0.1.51) trixie; urgency=medium
 
   * Turning an app's microphone off in Settings stops it hearing the

@@ -15,10 +15,14 @@ if grep -qs '^InputMethod=.*org\.fcitx\.Fcitx5\.desktop' "${XDG_CONFIG_HOME:-$HO
     ime="--enable-wayland-ime --wayland-text-input-version=3"
 fi
 
+# Pressing the wheel down scrolls the page as the mouse moves, as on Windows.
+# Chromium has it on Linux too, but off unless asked for.
+autoscroll=--enable-blink-features=MiddleClickAutoscroll
+
 if [ "$(/usr/libexec/wildos/brave-gpu)" = off ]; then
     # shellcheck disable=SC2086
-    exec /opt/brave.com/brave/brave-browser --disable-gpu $ime "$@"
+    exec /opt/brave.com/brave/brave-browser --disable-gpu $autoscroll $ime "$@"
 fi
 # shellcheck disable=SC2086
 exec /opt/brave.com/brave/brave-browser \
-    --enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL $ime "$@"
+    --enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL $autoscroll $ime "$@"
