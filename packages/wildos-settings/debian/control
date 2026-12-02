@@ -128,9 +128,6 @@ Recommends:
  xdg-desktop-portal,
  baloo6,
  kactivitymanagerd,
- orca,
- speech-dispatcher-espeak-ng,
- maliit-keyboard,
 Description: Wild OS Settings
  The Settings app of Wild OS, laid out and worded the way Windows 11
  Settings is: system, devices, network, personalisation, apps, Windows apps,

@@ -107,6 +107,12 @@ Conflicts:
 # from the Store. The image installs them all, and apt never
 # brings one back on its own once it has been removed.
 Recommends:
+# The on-screen keyboard and the screen reader, for Settings > Accessibility.
+# Settings recommended them before, but the image left them out (fixed in
+# build.sh); new here, so the next update brings them to those PCs.
+ maliit-keyboard,
+ orca,
+ speech-dispatcher-espeak-ng,
  wildos-mail,
  wildos-write,
  wildos-tables,

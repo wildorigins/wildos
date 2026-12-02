@@ -1567,7 +1567,10 @@ PACKAGES=$(grep -vE '^\s*(#|$)' "$SRC/build/packages.list" | tr '\n' ',' | sed '
 # setting Windows mode up installs it. It stays a Recommends so PCs that had
 # it before the split keep it on upgrade, since apt adds a Recommends only
 # when it is new to the package.
+# Comment lines inside a Recommends field are skipped, not taken as its end:
+# that dropped every Recommends of Settings, the on-screen keyboard among them.
 OWN_RECOMMENDS=$(awk '/^Recommends:/ { on = 1; sub(/^Recommends:/, ""); print; next }
+                      on && /^#/ { next }
                       on && /^[ \t]/ { print; next } { on = 0 }' "$SRC"/packages/*/debian/control |
     tr ',' '\n' | sed 's/\$[{][^}]*[}]//g; s/[[:space:]]//g; s/(.*//; s/|.*//' | grep -v '^$' |
     grep -vx wildos-winmode-runtime | sort -u | paste -sd,)

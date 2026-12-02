@@ -1,3 +1,10 @@
+wildos-settings (0.1.151) trixie; urgency=medium
+
+  * The on-screen keyboard and the screen reader are recommended by
+    wildos-desktop now.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 08:35:54 +0000
+
 wildos-settings (0.1.150) trixie; urgency=medium
 
   * Game controllers: each controller's battery as a percentage, and
