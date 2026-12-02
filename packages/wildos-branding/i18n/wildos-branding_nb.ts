@@ -1950,6 +1950,14 @@
             <source>Cancel</source>
             <translation>Avbryt</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Avvis</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Åpne</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

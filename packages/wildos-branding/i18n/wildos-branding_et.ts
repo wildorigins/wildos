@@ -1950,6 +1950,14 @@
             <source>Cancel</source>
             <translation>Loobu</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Sule</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Ava</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

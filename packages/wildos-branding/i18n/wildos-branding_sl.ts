@@ -1952,6 +1952,14 @@
             <source>Cancel</source>
             <translation>Prekliči</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Opusti</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Odpri</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

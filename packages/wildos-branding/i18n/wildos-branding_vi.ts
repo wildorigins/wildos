@@ -1949,6 +1949,14 @@
             <source>Cancel</source>
             <translation>Hủy</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Loại bỏ</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Mở</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

@@ -1949,6 +1949,14 @@
             <source>Cancel</source>
             <translation>İptal</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Kapat</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Aç</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

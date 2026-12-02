@@ -1951,6 +1951,14 @@
             <source>Cancel</source>
             <translation>Odustani</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Odbaci</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Otvori</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

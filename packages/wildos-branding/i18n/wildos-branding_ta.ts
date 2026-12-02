@@ -1950,6 +1950,14 @@
             <source>Cancel</source>
             <translation>ரத்துசெய்</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>நிராகரி</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>திற</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

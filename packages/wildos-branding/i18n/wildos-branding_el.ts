@@ -1950,6 +1950,14 @@
             <source>Cancel</source>
             <translation>Άκυρο</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Παράβλεψη</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Άνοιγμα</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

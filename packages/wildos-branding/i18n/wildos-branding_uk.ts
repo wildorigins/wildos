@@ -1951,6 +1951,14 @@
             <source>Cancel</source>
             <translation>Скасувати</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Закрити</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Відкрити</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

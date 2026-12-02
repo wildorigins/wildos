@@ -14,6 +14,10 @@ import "Formats.js" as Formats
 // In a pop-up toast the window's glass is the card, so no fill is drawn, and
 // the app's name sits over the title; in the list the group's heading names
 // the app. A body longer than its few lines gets a chevron that opens it.
+// The cross that dismisses it sits in the card's top right corner, as on
+// Windows. A pop-up offers Dismiss and Open as its buttons, which is what
+// people reach for; the app's own buttons wait in the list, except on
+// critical ones (calls, alarms), whose own buttons are the point.
 CardButton {
     id: item
 
@@ -34,6 +38,10 @@ CardButton {
     readonly property bool tinted: actionNames.length > 0
         || n?.urgency === NotificationManager.Notifications.CriticalUrgency
     readonly property bool hasDefault: !!n?.hasDefaultAction
+    // A pop-up names the app on a line of its own above the title.
+    readonly property bool nameLine: toast && appName.length > 0 && appName !== title
+    readonly property bool plainButtons: toast && !isJob
+        && n?.urgency !== NotificationManager.Notifications.CriticalUrgency
     // The keyboard is on this notification or one of its buttons.
     readonly property bool keyboardInside: Nav.keyboard && Nav.current !== null
         && (Nav.current === item || Nav.current === closeButton || Nav.current === cancelJob
@@ -61,6 +69,12 @@ CardButton {
         }
         for (let i = 0; i < actionRepeater.count; i++) {
             list.push(actionRepeater.itemAt(i));
+        }
+        if (dismissAction.visible) {
+            list.push(dismissAction);
+        }
+        if (openAction.visible) {
+            list.push(openAction);
         }
         if (cancelJob.visible) {
             list.push(cancelJob);
@@ -130,6 +144,41 @@ CardButton {
         onTapped: eventPoint => item.menuRequested(eventPoint.position.x, eventPoint.position.y)
     }
 
+    // On the card's first line, in its top right corner, while the pointer
+    // or the keyboard is on the card.
+    CardButton {
+        id: closeButton
+        visible: item.n?.closable !== false && !item.isJob
+            && (hover.hovered || item.keyboardInside)
+        x: item.width - width - (item.toast ? 0 : 14)
+        y: item.toast ? 0 : 15
+        z: 1
+        width: 20
+        height: 16
+        fillWidth: 22
+        fillHeight: 22
+        radius: 6
+        accessibleName: qsTr("Dismiss %1").arg(item.title)
+        onClicked: item.closeRequested()
+
+        UI.Glyph {
+            anchors.centerIn: parent
+            width: 12
+            height: 12
+            path: "M6 6l12 12M18 6L6 18"
+            strokeWidth: 2.4
+            color: UI.Style.inkMuted
+        }
+
+        // A finger-sized target around the small cross.
+        MouseArea {
+            anchors.centerIn: parent
+            width: 44
+            height: 44
+            onClicked: item.closeRequested()
+        }
+    }
+
     Loader {
         id: jobProgress
         x: item.toast ? 0 : 14
@@ -182,7 +231,7 @@ CardButton {
 
                 UI.Label {
                     Layout.fillWidth: true
-                    visible: item.toast && item.appName.length > 0 && item.appName !== item.title
+                    visible: item.nameLine
                     text: item.appName
                     size: 11
                     color: UI.Style.inkMuted
@@ -226,44 +275,15 @@ CardButton {
                         }
                     }
 
+                    // The cross covers the time while the pointer is on the
+                    // card; the time keeps its room so nothing shifts.
                     UI.Label {
-                        visible: !closeButton.visible
+                        opacity: closeButton.visible && !item.nameLine ? 0 : 1
                         text: item.isJob ? (item.n?.percentage || 0) + "%" : item.ago(item.n?.updated || item.n?.created)
                         size: 11
                         color: UI.Style.inkMuted
                     }
 
-                    // Stands in for the time while the pointer is on the card.
-                    CardButton {
-                        id: closeButton
-                        visible: item.n?.closable !== false && !item.isJob
-                            && (hover.hovered || item.keyboardInside)
-                        Layout.preferredWidth: 20
-                        Layout.preferredHeight: 16
-                        fillWidth: 22
-                        fillHeight: 22
-                        radius: 6
-                        accessibleName: qsTr("Dismiss %1").arg(item.title)
-
-                        UI.Glyph {
-                            anchors.centerIn: parent
-                            width: 12
-                            height: 12
-                            path: "M6 6l12 12M18 6L6 18"
-                            strokeWidth: 2.4
-                            color: UI.Style.inkMuted
-                        }
-
-                        // A finger-sized target around the small cross.
-                        MouseArea {
-                            anchors.centerIn: parent
-                            width: 44
-                            height: 44
-                            onClicked: item.closeRequested()
-                        }
-
-                        onClicked: item.closeRequested()
-                    }
                 }
 
                 UI.Label {
@@ -314,14 +334,16 @@ CardButton {
             Layout.leftMargin: item.iconSize + 12
             Layout.topMargin: -6
             Layout.bottomMargin: -6
-            visible: actionRepeater.count > 0 || cancelJob.visible
-            columns: Math.max(1, Math.min(actionRepeater.count + (cancelJob.visible ? 1 : 0), 2))
+            readonly property int buttons: actionRepeater.count + (cancelJob.visible ? 1 : 0)
+                + (dismissAction.visible ? 1 : 0) + (openAction.visible ? 1 : 0)
+            visible: buttons > 0
+            columns: Math.max(1, Math.min(buttons, 2))
             columnSpacing: 8
             rowSpacing: -4
 
             Repeater {
                 id: actionRepeater
-                model: item.actionLabels.length
+                model: item.plainButtons ? 0 : item.actionLabels.length
 
                 CardAction {
                     required property int index
@@ -331,6 +353,25 @@ CardButton {
                     primary: index === item.actionLabels.length - 1 && item.actionLabels.length > 1
                     onClicked: item.actionInvoked(item.actionNames[index])
                 }
+            }
+
+            CardAction {
+                id: dismissAction
+                visible: item.plainButtons && item.n?.closable !== false
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                text: qsTr("Dismiss")
+                onClicked: item.closeRequested()
+            }
+
+            CardAction {
+                id: openAction
+                visible: item.plainButtons && item.opensSomething
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                text: qsTr("Open")
+                primary: true
+                onClicked: item.defaultActionInvoked()
             }
 
             CardAction {

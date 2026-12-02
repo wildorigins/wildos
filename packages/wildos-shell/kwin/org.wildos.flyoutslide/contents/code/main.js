@@ -8,12 +8,24 @@
 // pop-up effects off them. Both travel from the same edge at the same pace:
 // the right one, or the left when the flyout sits on the left half of the
 // screen (a taskbar on the left, Settings > Personalisation > Taskbar).
+//
+// The two windows reach the compositor a frame or two apart, and the card
+// lays itself out only once it is on screen, so after the list changed it
+// arrives at its old height and then shrinks and moves into place. Started
+// as they arrived, the panel tore in two and then jumped. So each waits out
+// of sight until both are there and neither has moved for a moment, never
+// longer than waitTime in all, and then both start on the same frame.
 
 "use strict";
 
 const titles = ["Wild OS clock calendar", "Wild OS clock notifications"];
-const openTime = animationTime(300);
-const closeTime = animationTime(200);
+const openTime = animationTime(320);
+const closeTime = animationTime(180);
+const quietTime = 34;
+const waitTime = 300;
+
+let pending = [];
+let firstAt = 0;
 
 function ours(w) {
     return titles.indexOf(w.caption) >= 0;
@@ -34,28 +46,104 @@ function offscreen(w) {
     return s.x + s.width - w.x;
 }
 
-effects.windowAdded.connect(w => {
-    if (!ours(w)) {
-        return;
-    }
-    effect.grab(w, Effect.WindowAddedGrabRole, true);
-    // Scripted effects take only Qt's named curves; OutQuint is the nearest to
-    // Wild OS's one ease out, cubic-bezier(.22, 1, .3, 1).
+// Scripted effects take only Qt's named curves; OutQuint is the nearest to
+// Wild OS's one ease out, cubic-bezier(.22, 1, .3, 1). The fade only covers
+// the start, where a window off the screen's edge could show on the next
+// screen along.
+function slideIn(w) {
     w.wildosFlyoutSlide = animate({
         window: w,
         duration: openTime,
         animations: [
             { type: Effect.Translation, from: { value1: offscreen(w), value2: 0 }, to: { value1: 0, value2: 0 }, curve: QEasingCurve.OutQuint },
-            { type: Effect.Opacity, from: 0.4, to: 1.0, curve: QEasingCurve.OutQuint }
+            { type: Effect.Opacity, from: 0.0, to: 1.0, curve: QEasingCurve.OutExpo }
         ]
     });
+}
+
+function unhold(w) {
+    if (w.wildosFlyoutHold !== undefined) {
+        cancel(w.wildosFlyoutHold);
+        delete w.wildosFlyoutHold;
+    }
+}
+
+// Out of sight past the screen edge; the hold ending is the effect's clock.
+function hold(w) {
+    unhold(w);
+    w.wildosFlyoutHold = animate({
+        window: w,
+        duration: quietTime,
+        animations: [
+            { type: Effect.Translation, from: { value1: offscreen(w), value2: 0 }, to: { value1: offscreen(w), value2: 0 } },
+            { type: Effect.Opacity, from: 0.0, to: 0.0 }
+        ]
+    });
+}
+
+function release() {
+    const windows = pending;
+    pending = [];
+    for (const w of windows) {
+        unhold(w);
+    }
+    for (const w of windows) {
+        if (!w.deleted) {
+            slideIn(w);
+        }
+    }
+}
+
+effects.windowAdded.connect(w => {
+    if (!ours(w)) {
+        return;
+    }
+    effect.grab(w, Effect.WindowAddedGrabRole, true);
+    if (pending.length === 0) {
+        firstAt = Date.now();
+    }
+    pending.push(w);
+    if (!w.wildosFlyoutWatched) {
+        w.wildosFlyoutWatched = true;
+        w.windowFrameGeometryChanged.connect(() => {
+            if (pending.indexOf(w) >= 0) {
+                for (const p of pending) {
+                    hold(p);
+                }
+            }
+        });
+    }
+    for (const p of pending) {
+        hold(p);
+    }
+});
+
+// animate() gives one id per animation in the call, here two.
+effect.animationEnded.connect((w, id) => {
+    if (w.wildosFlyoutHold === undefined || ![].concat(w.wildosFlyoutHold).some(held => held == id)) {
+        return;
+    }
+    delete w.wildosFlyoutHold;
+    if (pending.indexOf(w) < 0) {
+        return;
+    }
+    if (pending.length >= titles.length || Date.now() - firstAt >= waitTime) {
+        release();
+    } else {
+        hold(w);
+    }
 });
 
 effects.windowClosed.connect(w => {
     if (!ours(w)) {
         return;
     }
+    const at = pending.indexOf(w);
+    if (at >= 0) {
+        pending.splice(at, 1);
+    }
     effect.grab(w, Effect.WindowClosedGrabRole, true);
+    unhold(w);
     if (w.wildosFlyoutSlide !== undefined) {
         cancel(w.wildosFlyoutSlide);
     }
@@ -64,7 +152,7 @@ effects.windowClosed.connect(w => {
         duration: closeTime,
         animations: [
             { type: Effect.Translation, from: { value1: 0, value2: 0 }, to: { value1: offscreen(w), value2: 0 }, curve: QEasingCurve.InCubic },
-            { type: Effect.Opacity, from: 1.0, to: 0.4, curve: QEasingCurve.InCubic }
+            { type: Effect.Opacity, from: 1.0, to: 0.0, curve: QEasingCurve.InQuint }
         ]
     });
 });

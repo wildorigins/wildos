@@ -1951,6 +1951,14 @@
             <source>Cancel</source>
             <translation>Zrušiť</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Zavrieť</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Otvoriť</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

@@ -1950,6 +1950,14 @@
             <source>Cancel</source>
             <translation>Kanselahin</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>I-dismiss</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Buksan</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

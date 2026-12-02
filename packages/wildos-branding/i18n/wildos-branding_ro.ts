@@ -1951,6 +1951,14 @@
             <source>Cancel</source>
             <translation>Anulare</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Închide</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Deschide</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

@@ -1950,6 +1950,14 @@
             <source>Cancel</source>
             <translation>বাতিল</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>সরিয়ে দিন</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>খুলুন</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

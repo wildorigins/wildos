@@ -1950,6 +1950,14 @@
             <source>Show more</source>
             <translation>Afficher plus</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Ignorer</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Ouvrir</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

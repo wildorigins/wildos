@@ -1954,6 +1954,14 @@
             <source>Cancel</source>
             <translation>إلغاء الأمر</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>تجاهل</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>فتح</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

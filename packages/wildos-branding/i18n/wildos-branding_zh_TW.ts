@@ -1949,6 +1949,14 @@
             <source>Cancel</source>
             <translation>取消</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>關閉</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>開啟</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

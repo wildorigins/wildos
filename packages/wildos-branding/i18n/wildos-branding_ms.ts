@@ -1949,6 +1949,14 @@
             <source>Cancel</source>
             <translation>Batal</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Ketepikan</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Buka</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

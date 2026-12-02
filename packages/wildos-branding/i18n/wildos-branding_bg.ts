@@ -1950,6 +1950,14 @@
             <source>Cancel</source>
             <translation>Отказ</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Отхвърляне</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Отваряне</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

@@ -1,3 +1,9 @@
+wildos-shell (0.1.60) trixie; urgency=medium
+
+  * The calendar and notifications slide in together as one panel.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 14:05:32 +0000
+
 wildos-shell (0.1.59) trixie; urgency=medium
 
   * A taskbar on the left or right no longer freezes with plasmashell at

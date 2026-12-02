@@ -1949,6 +1949,14 @@
             <source>Cancel</source>
             <translation>Mégse</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Elvetés</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Megnyitás</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

@@ -1,3 +1,13 @@
+wildos-branding (0.1.155) trixie; urgency=medium
+
+  * The cross that dismisses a notification sits in its top right corner,
+    as on Windows.
+  * Notification pop-ups offer Dismiss and Open. Critical ones, such as
+    calls and alarms, keep their own buttons, and every app's own buttons
+    are still on its notification in the list.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 14:05:32 +0000
+
 wildos-branding (0.1.154) trixie; urgency=medium
 
   * Turning the sound back on from the taskbar also ends the mute key's

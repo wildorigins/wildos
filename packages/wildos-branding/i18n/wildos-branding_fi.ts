@@ -1950,6 +1950,14 @@
             <source>Cancel</source>
             <translation>Peruuta</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Ohita</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Avaa</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

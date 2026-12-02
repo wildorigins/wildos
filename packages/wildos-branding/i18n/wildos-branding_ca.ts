@@ -1950,6 +1950,14 @@
             <source>Cancel</source>
             <translation>Cancel·la</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Descarta</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Obre</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

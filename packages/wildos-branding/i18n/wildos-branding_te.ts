@@ -1950,6 +1950,14 @@
             <source>Cancel</source>
             <translation>రద్దు చేయి</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>తీసివేయి</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>తెరువు</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

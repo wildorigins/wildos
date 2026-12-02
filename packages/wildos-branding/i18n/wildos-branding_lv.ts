@@ -1951,6 +1951,14 @@
             <source>Cancel</source>
             <translation>Atcelt</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Noraidīt</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Atvērt</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>

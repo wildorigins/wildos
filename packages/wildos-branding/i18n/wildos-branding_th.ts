@@ -1949,6 +1949,14 @@
             <source>Cancel</source>
             <translation>ยกเลิก</translation>
         </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>ปิด</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>เปิด</translation>
+        </message>
     </context>
     <context>
         <name>NotificationsCard</name>
