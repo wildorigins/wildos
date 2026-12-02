@@ -1,5 +1,6 @@
 import QtQuick
 import org.kde.plasma.private.volume
+import org.kde.plasma.plasma5support as P5Support
 
 // Output volume through plasma-pa, on whichever device Plasma treats as the
 // preferred output, exactly as the stock volume applet does.
@@ -14,14 +15,30 @@ QtObject {
 
     // The keyboard's mute key mutes every output and saves that in
     // plasmaparc, and Plasma mutes them all again at each sign-in until the
-    // key is pressed a second time. Unmuting here has to end that too, or
-    // the sound comes back for this session only (#117).
-    readonly property GlobalConfig muteConfig: GlobalConfig {}
+    // key is pressed a second time. However the sound comes back (here,
+    // Settings, the volume keys), that has to end too, or it is back for
+    // this session only (#117). Plasma's own GlobalConfig copy is read once
+    // and misses the key pressed later, so the file is read each time.
+    readonly property Connections muteWatch: Connections {
+        target: audio.sink
+        function onMutedChanged() {
+            if (audio.sink && !audio.sink.muted) {
+                globalMuteCheck.connectSource("kreadconfig6 --file plasmaparc --group General --key GlobalMute");
+            }
+        }
+    }
+
+    readonly property P5Support.DataSource globalMuteCheck: P5Support.DataSource {
+        engine: "executable"
+        onNewData: (source, data) => {
+            disconnectSource(source);
+            if (String(data.stdout).trim() === "true") {
+                GlobalService.globalMute();
+            }
+        }
+    }
 
     function unmute(): void {
-        if (muteConfig.globalMute) {
-            GlobalService.globalMute();
-        }
         sink.muted = false;
     }
 
