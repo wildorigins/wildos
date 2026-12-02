@@ -12,6 +12,8 @@ Architecture: all
 Depends:
  ${misc:Depends},
  python3,
+ python3-gi,
+ power-profiles-daemon,
  ntfs-3g,
  util-linux,
  policykit-1 | polkitd,

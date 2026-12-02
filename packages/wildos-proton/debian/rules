@@ -11,4 +11,9 @@ override_dh_auto_install:
 execute_after_dh_fixperms:
 	chmod 0755 debian/wildos-proton/usr/bin/wildos-proton
 	chmod 0755 debian/wildos-proton/usr/libexec/wildos/settings-windows-drives
+	chmod 0755 debian/wildos-proton/usr/libexec/wildos/wildos-game-performance
 	chmod 0755 debian/wildos-proton/usr/share/wildos-proton/wildos-run
+
+override_dh_installsystemduser:
+	dh_installsystemduser
+	dh_installsystemduser --name=wildos-game-performance

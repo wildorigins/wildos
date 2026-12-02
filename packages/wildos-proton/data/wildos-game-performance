@@ -1,0 +1,97 @@
+#!/usr/bin/python3
+"""Keeps the processor on Performance while a Steam game runs.
+
+Windows gives a running game the processor's full speed; on Linux the power
+profile stays on Balanced, which on a hybrid chip such as a 12th gen Core
+costs frame rate in busy scenes. GameMode can't help here: games under Proton
+run inside Steam's container, where its launcher and library don't reach.
+
+Steam starts every game through its "reaper" process, outside the container,
+with "SteamLaunch AppId=<id>" on its command line. While one exists this holds
+the Performance profile through power-profiles-daemon, the same hold a video
+call or a game asking for it would take; it is let go when the last game
+closes, or by the daemon itself if this process ever dies.
+"""
+import os
+import signal
+
+from gi.repository import Gio, GLib
+
+POLL_SECONDS = 3
+PPD = ("org.freedesktop.UPower.PowerProfiles", "/org/freedesktop/UPower/PowerProfiles")
+
+
+def running_game():
+    uid = os.getuid()
+    for pid in os.listdir("/proc"):
+        if not pid.isdigit():
+            continue
+        try:
+            if os.stat(f"/proc/{pid}").st_uid != uid:
+                continue
+            with open(f"/proc/{pid}/cmdline", "rb") as f:
+                args = f.read().split(b"\0")
+        except OSError:
+            continue
+        if args and args[0].endswith(b"reaper") and b"SteamLaunch" in args:
+            for arg in args:
+                if arg.startswith(b"AppId="):
+                    return arg[6:].decode(errors="replace")
+    return None
+
+
+class Hold:
+    def __init__(self):
+        self.bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
+        self.cookie = None
+
+    def call(self, method, args, reply=None):
+        return self.bus.call_sync(PPD[0], PPD[1], PPD[0], method, args, reply,
+                                  Gio.DBusCallFlags.NONE, 5000, None)
+
+    def take(self, app):
+        if self.cookie is not None:
+            return
+        try:
+            result = self.call("HoldProfile", GLib.Variant("(sss)", ("performance", f"Steam game {app}", "org.wildos.proton")),
+                               GLib.VariantType("(u)"))
+            self.cookie = result.unpack()[0]
+        except GLib.Error:
+            # No power-profiles-daemon, or no Performance profile on this PC.
+            pass
+
+    def drop(self):
+        if self.cookie is None:
+            return
+        try:
+            self.call("ReleaseProfile", GLib.Variant("(u)", (self.cookie,)))
+        except GLib.Error:
+            pass
+        self.cookie = None
+
+
+def main():
+    hold = Hold()
+    loop = GLib.MainLoop()
+
+    def check():
+        app = running_game()
+        if app:
+            hold.take(app)
+        else:
+            hold.drop()
+        return True
+
+    def stop(*_):
+        hold.drop()
+        loop.quit()
+
+    GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGTERM, stop)
+    GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGINT, stop)
+    check()
+    GLib.timeout_add_seconds(POLL_SECONDS, check)
+    loop.run()
+
+
+if __name__ == "__main__":
+    main()
