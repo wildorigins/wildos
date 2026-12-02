@@ -146,6 +146,7 @@ EdgeWidget {
         spacing: 4
 
         EdgeHeading {
+            id: heading
             Layout.fillWidth: true
             text: phone.name.length > 0 ? phone.name : widget.title
             iconName: widget.iconName
@@ -199,45 +200,49 @@ EdgeWidget {
             lead: qsTr("Missed call")
             rest: Qt.formatTime(phone.callWhen, Qt.locale().timeFormat(Locale.ShortFormat))
         }
+    }
 
-        // The model's .empty: a bell with a tick, then two lines; the strip
-        // keeps the first.
-        RowLayout {
+    // The model's .empty: a bell with a tick and "You're all caught up", kept
+    // to the left and centred in the room below the name, signal and battery.
+    RowLayout {
+        id: caughtUpRow
+        readonly property real room: column.y + heading.height + column.spacing
+        anchors.left: column.left
+        anchors.right: column.right
+        y: room + Math.max(0, (frame.y + frame.height - room - height) / 2)
+        visible: widget.caughtUp
+        spacing: 8
+
+        UI.Glyph {
+            Layout.preferredWidth: 16
+            Layout.preferredHeight: 16
+            Layout.alignment: Qt.AlignVCenter
+            path: "M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0M9.5 11.5l1.8 1.8 3.2-3.3"
+            strokeWidth: 2
+            color: UI.Style.inkMuted
+        }
+
+        ColumnLayout {
             Layout.fillWidth: true
-            visible: widget.caughtUp
-            spacing: 8
+            spacing: 0
 
-            UI.Glyph {
-                Layout.preferredWidth: 16
-                Layout.preferredHeight: 16
-                Layout.alignment: Qt.AlignVCenter
-                path: "M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0M9.5 11.5l1.8 1.8 3.2-3.3"
-                strokeWidth: 2
-                color: UI.Style.inkMuted
+            UI.Label {
+                Layout.fillWidth: true
+                size: 12.5
+                font.weight: UI.Style.weightMedium
+                elide: Text.ElideRight
+                text: qsTr("You're all caught up")
             }
 
-            ColumnLayout {
+            UI.Label {
                 Layout.fillWidth: true
-                spacing: 0
-
-                UI.Label {
-                    Layout.fillWidth: true
-                    size: 12.5
-                    font.weight: UI.Style.weightMedium
-                    elide: Text.ElideRight
-                    text: qsTr("You're all caught up")
-                }
-
-                UI.Label {
-                    Layout.fillWidth: true
-                    // "You're all caught up" says enough on its own; only a phone
-                    // out of reach gets a second line.
-                    visible: !widget.strip && !phone.reachable
-                    size: 12
-                    color: UI.Style.inkMuted
-                    elide: Text.ElideRight
-                    text: qsTr("Not connected")
-                }
+                // "You're all caught up" says enough on its own; only a phone
+                // out of reach gets a second line.
+                visible: !widget.strip && !phone.reachable
+                size: 12
+                color: UI.Style.inkMuted
+                elide: Text.ElideRight
+                text: qsTr("Not connected")
             }
         }
     }
