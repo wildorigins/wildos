@@ -2107,10 +2107,6 @@
             <translation>ไม่มีแอปที่ขอใช้กล้องของคุณ</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>แอปที่ขอเล่นเสียงและฟังไมโครโฟนของคุณ ใช้สวิตช์เดียวกัน เนื่องจากระบบเสียงให้ทั้งสองอย่างพร้อมกัน</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>ไม่มีแอปที่ขอใช้ไมโครโฟนของคุณ</translation>
         </message>
@@ -2165,6 +2161,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>แอปที่เล่นเสียงได้ การปิดแอปที่นี่จะทำให้แอปไม่ได้ยินไมโครโฟนของคุณ แต่ยังเล่นเสียงได้ตามปกติ</translation>
         </message>
     </context>
     <context>

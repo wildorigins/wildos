@@ -2109,10 +2109,6 @@
             <translation>Cap aplicació ha demanat utilitzar la càmera.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Aplicacions que han demanat reproduir so i sentir el micròfon. Comparteixen un sol interruptor, ja que el sistema de so dóna tots dos alhora.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Cap aplicació ha demanat utilitzar el micròfon.</translation>
         </message>
@@ -2167,6 +2163,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Aplicacions que poden reproduir so. Si en desactiveu una aquí, deixa de sentir el micròfon i continua reproduint so.</translation>
         </message>
     </context>
     <context>

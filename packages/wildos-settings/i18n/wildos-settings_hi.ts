@@ -2109,10 +2109,6 @@
             <translation>किसी ऐप ने आपका कैमरा उपयोग करने को नहीं कहा है।</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>वे ऐप्स जिन्होंने ध्वनि बजाने और आपका माइक्रोफ़ोन सुनने को कहा। इनका एक ही स्विच है, क्योंकि साउंड सिस्टम दोनों साथ देता है।</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>किसी ऐप ने आपका माइक्रोफ़ोन उपयोग करने को नहीं कहा है।</translation>
         </message>
@@ -2167,6 +2163,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>वे ऐप्स जो आवाज़ चला सकते हैं। यहाँ किसी को बंद करने पर वह आपका माइक्रोफ़ोन नहीं सुन पाएगा, लेकिन आवाज़ चलाता रहेगा।</translation>
         </message>
     </context>
     <context>

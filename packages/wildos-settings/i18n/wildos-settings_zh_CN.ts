@@ -2107,10 +2107,6 @@
             <translation>没有应用请求使用你的摄像头。</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>请求播放声音和监听你的麦克风的应用。由于声音系统同时提供这两项，它们共用一个开关。</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>没有应用请求使用你的麦克风。</translation>
         </message>
@@ -2165,6 +2161,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1，%2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>可以播放声音的应用。在此关闭某个应用后，它将无法听到你的麦克风，但仍可播放声音。</translation>
         </message>
     </context>
     <context>

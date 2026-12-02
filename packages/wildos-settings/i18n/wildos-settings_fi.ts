@@ -2109,10 +2109,6 @@
             <translation>Mikään sovellus ei ole pyytänyt lupaa käyttää kameraasi.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Sovellukset, jotka ovat pyytäneet lupaa toistaa ääntä ja kuulla mikrofonisi. Ne jakavat yhden kytkimen, koska äänijärjestelmä antaa molemmat yhdessä.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Mikään sovellus ei ole pyytänyt lupaa käyttää mikrofoniasi.</translation>
         </message>
@@ -2167,6 +2163,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Sovellukset, jotka voivat toistaa ääntä. Kun poistat sovelluksen käytöstä tässä, se ei enää kuule mikrofoniasi, mutta toistaa yhä ääntä.</translation>
         </message>
     </context>
     <context>

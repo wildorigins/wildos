@@ -2109,10 +2109,6 @@
             <translation>Καμία εφαρμογή δεν ζήτησε να χρησιμοποιήσει την κάμερά σας.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Εφαρμογές που ζήτησαν να αναπαράγουν ήχο και να ακούν το μικρόφωνό σας. Μοιράζονται έναν διακόπτη, καθώς το σύστημα ήχου τα παρέχει μαζί.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Καμία εφαρμογή δεν ζήτησε να χρησιμοποιήσει το μικρόφωνό σας.</translation>
         </message>
@@ -2167,6 +2163,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Εφαρμογές που μπορούν να αναπαράγουν ήχο. Αν απενεργοποιήσετε μία εδώ, σταματά να ακούει το μικρόφωνό σας, αλλά συνεχίζει να αναπαράγει ήχο.</translation>
         </message>
     </context>
     <context>

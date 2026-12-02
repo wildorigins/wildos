@@ -2109,10 +2109,6 @@
             <translation>কোনো অ্যাপ আপনার ক্যামেরা ব্যবহারের অনুমতি চায়নি।</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>যেসব অ্যাপ শব্দ বাজাতে ও আপনার মাইক্রোফোন শুনতে চেয়েছে। সাউন্ড সিস্টেম দুটি একসাথে দেয় বলে এগুলির একটি সুইচ।</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>কোনো অ্যাপ আপনার মাইক্রোফোন ব্যবহারের অনুমতি চায়নি।</translation>
         </message>
@@ -2167,6 +2163,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>যে অ্যাপগুলো শব্দ চালাতে পারে। এখানে কোনোটি বন্ধ করলে সেটি আপনার মাইক্রোফোন শুনতে পারবে না, তবে শব্দ চালাতে থাকবে।</translation>
         </message>
     </context>
     <context>

@@ -2109,10 +2109,6 @@
             <translation>எந்தப் பயன்பாடும் உங்கள் கேமராவைப் பயன்படுத்தக் கேட்கவில்லை.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>ஒலியை இயக்கவும் உங்கள் மைக்ரோஃபோனைக் கேட்கவும் கேட்ட பயன்பாடுகள். ஒலி அமைப்பு இரண்டையும் சேர்த்தே வழங்குவதால், அவை ஒரே சுவிட்சைப் பகிர்கின்றன.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>எந்தப் பயன்பாடும் உங்கள் மைக்ரோஃபோனைப் பயன்படுத்தக் கேட்கவில்லை.</translation>
         </message>
@@ -2167,6 +2163,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>ஒலியை இயக்கக்கூடிய ஆப்ஸ். இங்கே ஒன்றை முடக்கினால் அது உங்கள் மைக்ரோஃபோனைக் கேட்காது, ஆனால் ஒலியை இயக்கும்.</translation>
         </message>
     </context>
     <context>

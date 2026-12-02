@@ -2109,10 +2109,6 @@
             <translation>మీ కెమెరాను ఉపయోగించమని ఏ యాప్‌లూ అడగలేదు.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>ధ్వని ప్లే చేయడానికి మరియు మీ మైక్రోఫోన్ వినడానికి అడిగిన యాప్‌లు. సౌండ్ సిస్టమ్ రెండింటినీ కలిపి ఇస్తుంది కాబట్టి అవి ఒకే స్విచ్‌ను పంచుకుంటాయి.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>మీ మైక్రోఫోన్‌ను ఉపయోగించమని ఏ యాప్‌లూ అడగలేదు.</translation>
         </message>
@@ -2167,6 +2163,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>శబ్దం ప్లే చేయగల యాప్‌లు. ఇక్కడ ఒకదాన్ని ఆఫ్ చేస్తే అది మీ మైక్రోఫోన్‌ను వినలేదు, కానీ శబ్దం ప్లే చేస్తూనే ఉంటుంది.</translation>
         </message>
     </context>
     <context>

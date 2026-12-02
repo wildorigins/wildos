@@ -2107,10 +2107,6 @@
             <translation>Hiçbir uygulama kameranızı kullanmak istemedi.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Ses çalmak ve mikrofonunuzu dinlemek isteyen uygulamalar. Ses sistemi ikisini birlikte verdiği için tek bir anahtarı paylaşırlar.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Hiçbir uygulama mikrofonunuzu kullanmak istemedi.</translation>
         </message>
@@ -2165,6 +2161,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Ses çalabilen uygulamalar. Birini burada kapatmak mikrofonunuzu duymasını engeller, ancak ses çalmaya devam eder.</translation>
         </message>
     </context>
     <context>

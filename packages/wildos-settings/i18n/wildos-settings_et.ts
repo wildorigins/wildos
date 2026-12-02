@@ -2109,10 +2109,6 @@
             <translation>Ükski rakendus pole taotlenud sinu kaamera kasutamist.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Rakendused, mis taotlesid heli esitamist ja sinu mikrofoni kuulamist. Neil on üks lüliti, sest helisüsteem annab mõlemad koos.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Ükski rakendus pole taotlenud sinu mikrofoni kasutamist.</translation>
         </message>
@@ -2167,6 +2163,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Rakendused, mis saavad heli esitada. Kui lülitad mõne siin välja, ei kuule see enam su mikrofoni, kuid esitab heli edasi.</translation>
         </message>
     </context>
     <context>

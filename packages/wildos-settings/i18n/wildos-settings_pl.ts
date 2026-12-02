@@ -2111,10 +2111,6 @@
             <translation>Żadna aplikacja nie poprosiła o użycie kamery.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Aplikacje, które poprosiły o odtwarzanie dźwięku i słuchanie mikrofonu. Mają jeden przełącznik, ponieważ system dźwięku udostępnia oba naraz.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Żadna aplikacja nie poprosiła o użycie mikrofonu.</translation>
         </message>
@@ -2169,6 +2165,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Aplikacje, które mogą odtwarzać dźwięk. Wyłączenie aplikacji tutaj sprawia, że przestaje słyszeć mikrofon, ale nadal odtwarza dźwięk.</translation>
         </message>
     </context>
     <context>

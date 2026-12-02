@@ -2107,10 +2107,6 @@
             <translation>Egy alkalmazás sem kérte a kamera használatát.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Azok az alkalmazások, amelyek kérték a hang lejátszását és a mikrofon hallgatását. Egy kapcsolón osztoznak, mert a hangrendszer mindkettőt együtt adja.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Egy alkalmazás sem kérte a mikrofon használatát.</translation>
         </message>
@@ -2165,6 +2161,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Hangot lejátszani képes alkalmazások. Ha itt kikapcsol egyet, nem hallja többé a mikrofonját, de továbbra is lejátssza a hangot.</translation>
         </message>
     </context>
     <context>

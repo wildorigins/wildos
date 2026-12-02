@@ -2109,10 +2109,6 @@
             <translation>Walang app na humiling na gamitin ang iyong camera.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Mga app na humiling na magpatugtog ng tunog at pakinggan ang iyong mikropono. Iisa ang switch ng mga ito, dahil magkasabay itong ibinibigay ng sound system.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Walang app na humiling na gamitin ang iyong mikropono.</translation>
         </message>
@@ -2167,6 +2163,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Mga app na puwedeng magpatugtog ng tunog. Kapag pinatay mo ang isa rito, hindi na nito maririnig ang mikropono mo, pero patuloy itong magpapatugtog ng tunog.</translation>
         </message>
     </context>
     <context>

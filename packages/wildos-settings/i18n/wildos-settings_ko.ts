@@ -2107,10 +2107,6 @@
             <translation>카메라 사용을 요청한 앱이 없습니다.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>소리 재생과 마이크 사용을 요청한 앱입니다. 소리 시스템에서 두 기능을 함께 제공하므로 하나의 스위치를 공유합니다.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>마이크 사용을 요청한 앱이 없습니다.</translation>
         </message>
@@ -2165,6 +2161,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>소리를 재생할 수 있는 앱입니다. 여기서 끄면 해당 앱은 마이크를 들을 수 없지만 소리는 계속 재생됩니다.</translation>
         </message>
     </context>
     <context>

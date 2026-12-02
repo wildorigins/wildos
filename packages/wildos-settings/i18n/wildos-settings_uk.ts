@@ -2111,10 +2111,6 @@
             <translation>Жодна програма не запитувала доступ до вашої камери.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Програми, які запитували змогу відтворювати звук і чути ваш мікрофон. Вони мають один перемикач, бо звукова система надає обидва разом.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Жодна програма не запитувала доступ до вашого мікрофона.</translation>
         </message>
@@ -2169,6 +2165,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Застосунки, які можуть відтворювати звук. Якщо вимкнути застосунок тут, він перестане чути ваш мікрофон, але й далі відтворюватиме звук.</translation>
         </message>
     </context>
     <context>

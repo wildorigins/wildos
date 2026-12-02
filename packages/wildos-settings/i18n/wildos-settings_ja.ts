@@ -2107,10 +2107,6 @@
             <translation>カメラの使用を要求したアプリはありません。</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>サウンドの再生とマイクの使用を要求したアプリです。サウンド システムが両方を一緒に扱うため、スイッチは共通です。</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>マイクの使用を要求したアプリはありません。</translation>
         </message>
@@ -2165,6 +2161,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1、%2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>音を再生できるアプリです。ここでオフにすると、そのアプリはマイクの音を聞けなくなりますが、音は引き続き再生されます。</translation>
         </message>
     </context>
     <context>

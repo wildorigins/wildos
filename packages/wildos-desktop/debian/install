@@ -31,5 +31,7 @@ files/pipewire/50-wildos-switch-on-connect.conf usr/share/pipewire/pipewire-puls
 files/pipewire/51-wildos-game-buffer.conf usr/share/pipewire/pipewire-pulse.conf.d/
 files/wireplumber/60-wildos-plugged-profile.conf usr/share/wireplumber/wireplumber.conf.d/
 files/wireplumber/plugged-profile.lua usr/share/wireplumber/scripts/wildos/
+files/wireplumber/60-wildos-microphone.conf usr/share/wireplumber/wireplumber.conf.d/
+files/wireplumber/microphone.lua usr/share/wireplumber/scripts/wildos/
 files/sddm-display usr/libexec/wildos/
 files/systemd/sddm.service.d/wildos-display.conf usr/lib/systemd/system/sddm.service.d/

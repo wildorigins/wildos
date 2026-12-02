@@ -307,6 +307,42 @@ AppAccess::AppAccess(QObject *parent)
     : QObject(parent)
 {
     reload();
+    moveMicrophoneOffSocket();
+}
+
+// Before the microphone had its own answer, its switch wrote "!pulseaudio",
+// which left the app with no sound at all. Done once: after this a socket
+// turned off under "Everything an app can reach" stays off.
+void AppAccess::moveMicrophoneOffSocket()
+{
+    const QString marker = userData() + QStringLiteral("/wildos/microphone-moved");
+    if (QFileInfo::exists(marker)) {
+        return;
+    }
+    bool moved = false;
+    for (const App &app : std::as_const(m_apps)) {
+        GKeyFile *meta = load(app.metadata);
+        const bool asks = stateIn(keyList(meta, "sockets"), QStringLiteral("pulseaudio")) == 1;
+        g_key_file_free(meta);
+        if (!asks || state(app, QStringLiteral("sockets"), QStringLiteral("pulseaudio")) != 0) {
+            continue;
+        }
+        setPortal(QStringLiteral("devices"), QStringLiteral("microphone"), app.id, {QStringLiteral("no")});
+        set(app.id, QStringLiteral("sockets:pulseaudio"), true);
+        moved = true;
+    }
+    QDir().mkpath(QFileInfo(marker).absolutePath());
+    QFile file(marker);
+    file.open(QIODevice::WriteOnly);
+    if (moved) {
+        reload();
+    }
+}
+
+bool AppAccess::microphoneAllowed(const App &app) const
+{
+    return state(app, QStringLiteral("sockets"), QStringLiteral("pulseaudio")) == 1
+        && m_microphone.value(app.id).toStringList().value(0) != QLatin1String("no");
 }
 
 QString AppAccess::overridePath(const QString &id) const
@@ -348,6 +384,7 @@ void AppAccess::reload()
     });
 
     m_camera = portal(QStringLiteral("devices"), QStringLiteral("camera"));
+    m_microphone = portal(QStringLiteral("devices"), QStringLiteral("microphone"));
     m_location = portal(QStringLiteral("location"), QStringLiteral("location"));
 
     QVariantMap summary;
@@ -473,16 +510,19 @@ QVariantList AppAccess::apps(const QString &kind) const
                 row.insert(QStringLiteral("token"), QStringLiteral("location"));
                 rows << row;
             }
-        } else {
-            const QString group = kind == QLatin1String("microphone") ? QStringLiteral("sockets") : QStringLiteral("shared");
-            const QString base = kind == QLatin1String("microphone") ? QStringLiteral("pulseaudio") : QStringLiteral("network");
-            const int effective = state(app, group, base);
-            // Every app is listed for the internet, as the Store does.
-            if (kind == QLatin1String("network") || effective == 1 || stateIn(keyList(meta, group.toUtf8().constData()), base) == 1) {
-                row.insert(QStringLiteral("allowed"), effective == 1);
-                row.insert(QStringLiteral("token"), group + QLatin1Char(':') + base);
+        } else if (kind == QLatin1String("microphone")) {
+            const QString base = QStringLiteral("pulseaudio");
+            if (state(app, QStringLiteral("sockets"), base) == 1 || stateIn(keyList(meta, "sockets"), base) == 1) {
+                row.insert(QStringLiteral("allowed"), microphoneAllowed(app));
+                row.insert(QStringLiteral("token"), QStringLiteral("microphone"));
                 rows << row;
             }
+        } else {
+            const int effective = state(app, QStringLiteral("shared"), QStringLiteral("network"));
+            // Every app is listed for the internet, as the Store does.
+            row.insert(QStringLiteral("allowed"), effective == 1);
+            row.insert(QStringLiteral("token"), QStringLiteral("shared:network"));
+            rows << row;
         }
         g_key_file_free(meta);
     }
@@ -580,6 +620,12 @@ void AppAccess::set(const QString &id, const QString &token, bool allowed, const
         }
         if (m_camera.contains(id) || !devices) {
             setPortal(QStringLiteral("devices"), QStringLiteral("camera"), id, {allowed ? QStringLiteral("yes") : QStringLiteral("no")});
+        }
+    } else if (token == QLatin1String("microphone")) {
+        setPortal(QStringLiteral("devices"), QStringLiteral("microphone"), id, {allowed ? QStringLiteral("yes") : QStringLiteral("no")});
+        // An app whose sound was taken away gets it back with its microphone.
+        if (allowed && state(app, QStringLiteral("sockets"), QStringLiteral("pulseaudio")) != 1) {
+            writeContext(QStringLiteral("sockets"), QStringLiteral("pulseaudio"));
         }
     } else if (token == QLatin1String("location")) {
         if (m_location.contains(id)) {

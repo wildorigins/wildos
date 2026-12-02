@@ -1,3 +1,11 @@
+wildos-settings (0.1.155) trixie; urgency=medium
+
+  * The Microphone switch no longer takes an app's sound away with its
+    microphone. Apps switched off before get their sound back and stay
+    unable to hear the microphone.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 18:29:36 +0000
+
 wildos-settings (0.1.154) trixie; urgency=medium
 
   * Setting up a fingerprint keeps the key that opens your saved passwords,

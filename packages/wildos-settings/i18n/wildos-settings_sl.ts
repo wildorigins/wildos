@@ -2113,10 +2113,6 @@
             <translation>Nobena aplikacija ni zaprosila za uporabo vaše kamere.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Aplikacije, ki so zaprosile za predvajanje zvoka in poslušanje vašega mikrofona. Imajo eno stikalo, ker zvočni sistem omogoča oboje skupaj.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Nobena aplikacija ni zaprosila za uporabo vašega mikrofona.</translation>
         </message>
@@ -2171,6 +2167,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Aplikacije, ki lahko predvajajo zvok. Če katero tukaj izklopite, ne sliši več vašega mikrofona, zvok pa še vedno predvaja.</translation>
         </message>
     </context>
     <context>

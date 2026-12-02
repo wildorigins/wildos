@@ -8,13 +8,21 @@
 // What apps from the Store (Flatpaks) can reach, by kind, after Windows 11's
 // Privacy and security > App permissions pages.
 //
-// Camera, microphone, files and internet are the app's sandbox permissions.
+// Camera, files and internet are the app's sandbox permissions.
 // A switch writes the user override file (~/.local/share/flatpak/overrides/
 // <app>) exactly as the Store's permission switches do (wildos-store
 // StoreApp::setPermission): only differences from what the app asked for,
 // with the same tokens, so both always agree. Apps that ask through the
 // desktop's camera or location prompts are remembered by the portal's
 // permission store, and their switch changes that answer.
+//
+// The microphone is the exception. Flatpak gives sound and the microphone
+// through one socket, so taking it away silenced the app too. The switch
+// keeps the socket and stores the answer in the permission store ("devices",
+// "microphone"); WirePlumber carries it out (wildos-desktop's
+// scripts/wildos/microphone.lua): no microphones for the app, sound as
+// before. Sockets the old switch took away are given back once, with the
+// microphone answer kept as "no".
 //
 // "Everything an app can reach" lists the whole sandbox of one app, as
 // "flatpak info --show-permissions" would, and changes any of it through
@@ -74,9 +82,12 @@ private:
     int state(const App &app, const QString &group, const QString &base) const;
     QVariantMap portal(const QString &table, const QString &id) const;
     void setPortal(const QString &table, const QString &id, const QString &app, const QStringList &value);
+    bool microphoneAllowed(const App &app) const;
+    void moveMicrophoneOffSocket();
 
     QList<App> m_apps;
     QVariantMap m_camera;
+    QVariantMap m_microphone;
     QVariantMap m_location;
     QVariantMap m_summary;
 };

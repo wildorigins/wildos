@@ -2117,10 +2117,6 @@
             <translation>لم يطلب أي تطبيق استخدام الكاميرا.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>التطبيقات التي طلبت تشغيل الصوت والاستماع إلى الميكروفون. تشترك في مفتاح واحد، لأن نظام الصوت يمنح الاثنين معًا.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>لم يطلب أي تطبيق استخدام الميكروفون.</translation>
         </message>
@@ -2175,6 +2171,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1، %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>التطبيقات التي يمكنها تشغيل الصوت. إيقاف أحدها هنا يمنعه من سماع الميكروفون، ويظل يشغّل الصوت.</translation>
         </message>
     </context>
     <context>

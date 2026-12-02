@@ -2107,10 +2107,6 @@
             <translation>Chưa có ứng dụng nào yêu cầu dùng camera của bạn.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Các ứng dụng đã yêu cầu phát âm thanh và nghe micrô của bạn. Chúng dùng chung một công tắc, vì hệ thống âm thanh cấp cả hai cùng lúc.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Chưa có ứng dụng nào yêu cầu dùng micrô của bạn.</translation>
         </message>
@@ -2165,6 +2161,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Các ứng dụng có thể phát âm thanh. Tắt một ứng dụng ở đây sẽ khiến nó không nghe được micrô của bạn, nhưng vẫn phát âm thanh.</translation>
         </message>
     </context>
     <context>

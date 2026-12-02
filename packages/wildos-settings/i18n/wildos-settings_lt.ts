@@ -2111,10 +2111,6 @@
             <translation>Nė viena programa neprašė naudoti jūsų kameros.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Programos, paprašiusios leisti garsą ir girdėti jūsų mikrofoną. Jos naudoja vieną jungiklį, nes garso sistema suteikia abu kartu.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Nė viena programa neprašė naudoti jūsų mikrofono.</translation>
         </message>
@@ -2169,6 +2165,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Programos, galinčios leisti garsą. Išjungus programą čia, ji nebegirdi jūsų mikrofono, bet ir toliau leidžia garsą.</translation>
         </message>
     </context>
     <context>

@@ -2111,10 +2111,6 @@
             <translation>Nicio aplicație nu a cerut să folosească camera.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Aplicații care au cerut să redea sunet și să asculte prin microfon. Au un singur comutator, deoarece sistemul de sunet le oferă împreună.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Nicio aplicație nu a cerut să folosească microfonul.</translation>
         </message>
@@ -2169,6 +2165,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Aplicații care pot reda sunet. Dacă dezactivați una aici, nu vă mai aude microfonul, dar continuă să redea sunet.</translation>
         </message>
     </context>
     <context>

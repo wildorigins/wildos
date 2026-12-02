@@ -2109,10 +2109,6 @@
             <translation>Никое приложение не е поискало да използва камерата ви.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Приложения, които са поискали да възпроизвеждат звук и да чуват микрофона ви. Те споделят един превключвател, тъй като звуковата система дава и двете заедно.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Никое приложение не е поискало да използва микрофона ви.</translation>
         </message>
@@ -2167,6 +2163,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Приложения, които могат да възпроизвеждат звук. Ако изключите някое тук, то спира да чува микрофона ви, но продължава да възпроизвежда звук.</translation>
         </message>
     </context>
     <context>

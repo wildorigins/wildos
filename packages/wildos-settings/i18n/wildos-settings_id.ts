@@ -2107,10 +2107,6 @@
             <translation>Tidak ada aplikasi yang meminta menggunakan kamera Anda.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Aplikasi yang meminta memutar suara dan mendengar mikrofon Anda. Keduanya berbagi satu sakelar, karena sistem suara memberikannya bersamaan.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Tidak ada aplikasi yang meminta menggunakan mikrofon Anda.</translation>
         </message>
@@ -2165,6 +2161,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Aplikasi yang dapat memutar suara. Mematikan salah satunya di sini membuatnya tidak bisa mendengar mikrofon Anda, tetapi tetap memutar suara.</translation>
         </message>
     </context>
     <context>

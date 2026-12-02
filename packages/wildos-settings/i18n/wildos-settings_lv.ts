@@ -2111,10 +2111,6 @@
             <translation>Nevienas lietotnes nav pieprasījušas izmantot jūsu kameru.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Lietotnes, kas pieprasījušas atskaņot skaņu un dzirdēt jūsu mikrofonu. Tām ir viens slēdzis, jo skaņas sistēma sniedz abus kopā.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Nevienas lietotnes nav pieprasījušas izmantot jūsu mikrofonu.</translation>
         </message>
@@ -2169,6 +2165,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Lietotnes, kas var atskaņot skaņu. Ja šeit kādu izslēdzat, tā vairs nedzird jūsu mikrofonu, bet joprojām atskaņo skaņu.</translation>
         </message>
     </context>
     <context>

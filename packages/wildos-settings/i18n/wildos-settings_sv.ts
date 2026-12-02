@@ -2109,10 +2109,6 @@
             <translation>Inga appar har bett om att få använda din kamera.</translation>
         </message>
         <message>
-            <source>Apps that asked to play sound and hear your microphone. They share one switch, as the sound system gives both together.</source>
-            <translation>Appar som har bett om att få spela upp ljud och höra din mikrofon. De delar en brytare, eftersom ljudsystemet ger båda tillsammans.</translation>
-        </message>
-        <message>
             <source>No apps have asked to use your microphone.</source>
             <translation>Inga appar har bett om att få använda din mikrofon.</translation>
         </message>
@@ -2167,6 +2163,10 @@
         <message>
             <source>%1, %2</source>
             <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Apps that can play sound. Turning one off here stops it hearing your microphone, and it still plays sound.</source>
+            <translation>Appar som kan spela upp ljud. Stänger du av en här kan den inte längre höra din mikrofon, men den spelar fortfarande upp ljud.</translation>
         </message>
     </context>
     <context>
