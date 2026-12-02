@@ -17,6 +17,9 @@
 //   approve yes|no             answer approval requests from now on
 // Call audio the other side opens is echoed straight back. With --files DIR
 // it shares that folder read-only, as Wild OS Mobile does for phone:/.
+// With --screen FILE it answers wildos.screen.request with that JPEG as the
+// phone's screen (--screen-size WxH, default 160x346), and with
+// --screen unavailable it answers as a locked phone does.
 //   quit
 // Everything received is printed as "<- type body"; a payload that comes
 // with a packet is fetched into the peer's directory and its size printed.
@@ -57,15 +60,21 @@ void say(const QString &text)
 class Runner : public QObject
 {
 public:
-    Runner(Service *service, QIODevice *input, const QString &dir, const QString &files)
+    Runner(Service *service, QIODevice *input, const QString &dir, const QString &files, const QString &screen, const QString &screenSize)
         : m_service(service)
         , m_input(input)
         , m_dir(dir)
         , m_files(files)
+        , m_screen(screen)
+        , m_screenSize(screenSize)
     {
         connect(service, &Service::PacketReceived, this,
                 [this](const QString &type, const QString &id, const QString &body, qint64 packetId, bool hasPayload) {
                     say(QStringLiteral("<- %1 %2").arg(type, body));
+                    if (type == QLatin1String("wildos.screen.request") && !m_screen.isEmpty()) {
+                        answerScreen(id);
+                        return;
+                    }
                     if (type.startsWith(QLatin1String("wildos.files.")) && !m_files.isEmpty()) {
                         serveFiles(id, type, QJsonDocument::fromJson(body.toUtf8()).object().value(QStringLiteral("path")).toString());
                         return;
@@ -119,6 +128,26 @@ private:
         const QString root = QDir(m_files).canonicalPath();
         const QString full = QFileInfo(root + QLatin1Char('/') + path).canonicalFilePath();
         return full == root || full.startsWith(root + QLatin1Char('/')) ? full : QString();
+    }
+
+    void answerScreen(const QString &id)
+    {
+        if (m_screen == QLatin1String("unavailable")) {
+            m_service->sendPacket(id, Packet::make(QStringLiteral("wildos.screen"), {{QStringLiteral("unavailable"), true}}));
+            say(QStringLiteral("-> wildos.screen unavailable"));
+            return;
+        }
+        auto *file = new QFile(m_screen);
+        if (!file->open(QIODevice::ReadOnly)) {
+            delete file;
+            say(QStringLiteral("!! cannot read %1").arg(m_screen));
+            return;
+        }
+        const qint64 size = file->size();
+        const QJsonObject body{{QStringLiteral("width"), m_screenSize.section(QLatin1Char('x'), 0, 0).toInt()},
+                               {QStringLiteral("height"), m_screenSize.section(QLatin1Char('x'), 1, 1).toInt()}};
+        const qint64 sent = m_service->sendWithPayload(id, Packet::make(QStringLiteral("wildos.screen"), body), file, size);
+        say(sent ? QStringLiteral("-> wildos.screen with %1 bytes").arg(size) : QStringLiteral("!! wildos.screen not sent"));
     }
 
     void serveFiles(const QString &id, const QString &type, const QString &path)
@@ -194,6 +223,8 @@ private:
     QIODevice *m_input;
     QString m_dir;
     QString m_files;
+    QString m_screen;
+    QString m_screenSize;
     QString m_target;
     QString m_answer;
 };
@@ -214,7 +245,11 @@ int main(int argc, char *argv[])
                                       QStringLiteral("port"), QStringLiteral("1716"));
     const QCommandLineOption files(QStringLiteral("files"), QStringLiteral("A folder to share read-only, as the phone's files."),
                                    QStringLiteral("dir"));
-    parser.addOptions({dir, type, port, peerPort, files});
+    const QCommandLineOption screen(QStringLiteral("screen"), QStringLiteral("A JPEG to answer screen requests with, or unavailable."),
+                                    QStringLiteral("file"));
+    const QCommandLineOption screenSize(QStringLiteral("screen-size"), QStringLiteral("The screen picture's size (default 160x346)."),
+                                        QStringLiteral("WxH"), QStringLiteral("160x346"));
+    parser.addOptions({dir, type, port, peerPort, files, screen, screenSize});
     parser.addPositionalArgument(QStringLiteral("command"), QStringLiteral("pair <host> or run [script]"));
     parser.process(app);
     const QStringList args = parser.positionalArguments();
@@ -253,7 +288,12 @@ int main(int argc, char *argv[])
             QCoreApplication::exit(1);
         });
         QObject::connect(socket, &QTcpSocket::connected, pairing, &Pairing::start);
-        QObject::connect(socket, &QTcpSocket::errorOccurred, &app, [socket] {
+        // Only a failure to connect ends it here; once connected, the pairing
+        // itself says how it ended (the other side closes when it is done).
+        QObject::connect(socket, &QTcpSocket::errorOccurred, &app, [socket](QAbstractSocket::SocketError error) {
+            if (error == QAbstractSocket::RemoteHostClosedError) {
+                return;
+            }
             say(QStringLiteral("could not connect: %1").arg(socket->errorString()));
             QCoreApplication::exit(1);
         });
@@ -275,7 +315,7 @@ int main(int argc, char *argv[])
         if (!service.start(false)) {
             return 1;
         }
-        Runner runner(&service, &input, parser.value(dir), parser.value(files));
+        Runner runner(&service, &input, parser.value(dir), parser.value(files), parser.value(screen), parser.value(screenSize));
         return app.exec();
     }
     parser.showHelp(2);

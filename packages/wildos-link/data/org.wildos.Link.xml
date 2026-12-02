@@ -15,7 +15,7 @@
   - Feature names are the module names: notifications, sms, telephony,
     clipboard, share, hotspot, camera, findmyphone, mpris, battery, approve,
     lock, presence, live, handoff, appstream, sync, backup, manage,
-    automations.
+    automations, screen.
   - Times are milliseconds since the Unix epoch, as in Protocol v1.
   - Errors are org.wildos.Link.Error.<Name>: UnknownDevice, NotPaired,
     NotReachable, FeatureOff, NoPairing, Busy, Denied, InvalidArgument.

@@ -4,6 +4,7 @@
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusPendingCallWatcher>
+#include <QDBusUnixFileDescriptor>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -40,6 +41,15 @@ PhoneState::PhoneState(QObject *parent)
     QDir().mkpath(m_directory);
     m_watcher.addPath(m_directory);
     connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, &PhoneState::readPaired);
+    m_screenTimer.setInterval(30 * 1000);
+    connect(&m_screenTimer, &QTimer::timeout, this, &PhoneState::requestScreen);
+    connect(PhoneScreen::instance(), &PhoneScreen::changed, this, &PhoneState::changed);
+    connect(PhoneScreen::instance(), &PhoneScreen::seen, this, [this] {
+        if (hasNews()) {
+            markSeen();
+            Q_EMIT changed();
+        }
+    });
     load();
     readPaired();
 }
@@ -68,6 +78,7 @@ void PhoneState::readPaired()
     m_battery = -1;
     m_charging = false;
     m_signal = -1;
+    PhoneScreen::instance()->drop();
     Q_EMIT changed();
     if (!m_id.isEmpty()) {
         connectService();
@@ -100,12 +111,19 @@ void PhoneState::apply(const QVariantMap &device)
     if (device.value(QStringLiteral("id")).toString() != m_id) {
         return;
     }
+    const bool wasReachable = m_reachable;
     m_name = device.value(QStringLiteral("name")).toString();
     m_reachable = device.value(QStringLiteral("reachable")).toBool();
     m_battery = m_reachable ? device.value(QStringLiteral("battery"), -1).toInt() : -1;
     m_charging = device.value(QStringLiteral("charging")).toBool();
     m_signal = m_reachable ? device.value(QStringLiteral("signal"), -1).toInt() : -1;
+    if (!m_reachable) {
+        PhoneScreen::instance()->drop();
+    }
     Q_EMIT changed();
+    if (m_reachable && !wasReachable) {
+        requestScreen();
+    }
 }
 
 void PhoneState::onDeviceChanged(const QString &id, const QVariantMap &device)
@@ -122,13 +140,17 @@ void PhoneState::onDeviceRemoved(const QString &id)
     }
 }
 
-void PhoneState::onPacket(const QString &type, const QString &id, const QString &body, qint64, bool)
+void PhoneState::onPacket(const QString &type, const QString &id, const QString &body, qint64 packetId, bool hasPayload)
 {
     if (id != m_id) {
         return;
     }
     const QJsonObject object = QJsonDocument::fromJson(body.toUtf8()).object();
     bool updated = false;
+    if (type == QLatin1String("wildos.screen")) {
+        PhoneScreen::instance()->receive(id, packetId, hasPayload, object.value(QStringLiteral("unavailable")).toBool());
+        return;
+    }
     if (type == QLatin1String("kdeconnect.sms.messages")) {
         for (const QJsonValue &value : object.value(QStringLiteral("messages")).toArray()) {
             const QJsonObject message = value.toObject();
@@ -158,8 +180,14 @@ void PhoneState::onPacket(const QString &type, const QString &id, const QString 
     }
 }
 
-void PhoneState::open() const
+void PhoneState::open()
 {
+    if (hasNews()) {
+        markSeen();
+        save();
+        Q_EMIT changed();
+        Q_EMIT PhoneScreen::instance()->seen();
+    }
     QProcess::startDetached(QStringLiteral("wildos-settings"), {QStringLiteral("--page"), QStringLiteral("phone")});
 }
 
@@ -176,6 +204,8 @@ void PhoneState::load()
     m_callFrom = object.value(QStringLiteral("callFrom")).toString();
     const qint64 when = object.value(QStringLiteral("callWhen")).toInteger();
     m_callWhen = when ? QDateTime::fromMSecsSinceEpoch(when) : QDateTime();
+    m_seenMessage = object.value(QStringLiteral("seenMessage")).toInteger();
+    m_seenCall = object.value(QStringLiteral("seenCall")).toInteger();
 }
 
 void PhoneState::save() const
@@ -189,8 +219,154 @@ void PhoneState::save() const
                              {QStringLiteral("messageText"), m_messageText},
                              {QStringLiteral("messageDate"), m_messageDate},
                              {QStringLiteral("callFrom"), m_callFrom},
-                             {QStringLiteral("callWhen"), m_callWhen.isValid() ? m_callWhen.toMSecsSinceEpoch() : 0}};
+                             {QStringLiteral("callWhen"), m_callWhen.isValid() ? m_callWhen.toMSecsSinceEpoch() : 0},
+                             {QStringLiteral("seenMessage"), m_seenMessage},
+                             {QStringLiteral("seenCall"), m_seenCall}};
     file.write(QJsonDocument(object).toJson(QJsonDocument::Compact));
     file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
     file.commit();
+}
+
+bool PhoneState::messageNew() const
+{
+    const qint64 dayAgo = QDateTime::currentMSecsSinceEpoch() - 24 * 60 * 60 * 1000;
+    return !m_messageFrom.isEmpty() && m_messageDate > dayAgo && m_messageDate > m_seenMessage;
+}
+
+bool PhoneState::callNew() const
+{
+    if (m_callFrom.isEmpty() || !m_callWhen.isValid()) {
+        return false;
+    }
+    const qint64 when = m_callWhen.toMSecsSinceEpoch();
+    return when > QDateTime::currentMSecsSinceEpoch() - 24 * 60 * 60 * 1000 && when > m_seenCall;
+}
+
+void PhoneState::markSeen()
+{
+    m_seenMessage = m_messageDate;
+    m_seenCall = m_callWhen.isValid() ? m_callWhen.toMSecsSinceEpoch() : 0;
+}
+
+void PhoneState::setWatching(bool watching)
+{
+    if (watching == m_watching) {
+        return;
+    }
+    m_watching = watching;
+    if (m_watching) {
+        m_screenTimer.start();
+        requestScreen();
+    } else {
+        m_screenTimer.stop();
+    }
+    Q_EMIT changed();
+}
+
+void PhoneState::requestScreen()
+{
+    if (!m_id.isEmpty() && m_reachable && m_watching) {
+        PhoneScreen::instance()->request(m_id);
+    }
+}
+
+PhoneScreen *PhoneScreen::instance()
+{
+    static PhoneScreen *screen = new PhoneScreen;
+    return screen;
+}
+
+void PhoneScreen::request(const QString &deviceId)
+{
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+    if (now - m_lastRequest < 20 * 1000) {
+        return;
+    }
+    m_lastRequest = now;
+    QDBusMessage call = QDBusMessage::createMethodCall(Service, Path, Service, QStringLiteral("Send"));
+    call << deviceId << QStringLiteral("wildos.screen.request") << QStringLiteral("{\"maxWidth\":160}");
+    // A phone that does not offer pictures (an older Wild OS Mobile, or its
+    // switch is off) answers FeatureOff; the frame keeps the accent.
+    QDBusConnection::sessionBus().asyncCall(call);
+}
+
+void PhoneScreen::receive(const QString &deviceId, qint64 packetId, bool hasPayload, bool unavailable)
+{
+    // Every PhoneState hears the same packet.
+    if (packetId == m_lastPacket) {
+        return;
+    }
+    m_lastPacket = packetId;
+    // Locked or dark: no picture rather than an old one.
+    if (!hasPayload || unavailable) {
+        drop();
+        Q_EMIT changed();
+        return;
+    }
+    fetch(deviceId, packetId);
+}
+
+void PhoneScreen::fetch(const QString &deviceId, qint64 packetId)
+{
+    if (m_fetching) {
+        return;
+    }
+    const QString runtime = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
+    if (runtime.isEmpty()) {
+        return;
+    }
+    const QString folder = runtime + QStringLiteral("/wildos-edgewidgets");
+    QDir().mkpath(folder);
+    auto *part = new QFile(folder + QStringLiteral("/phone-screen.part"), this);
+    if (!part->open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+        delete part;
+        return;
+    }
+    part->setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+    m_fetching = true;
+    QDBusMessage call = QDBusMessage::createMethodCall(Service, Path, Service, QStringLiteral("FetchPayload"));
+    call << deviceId << packetId << QVariant::fromValue(QDBusUnixFileDescriptor(part->handle()));
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call, 30 * 1000), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, part, folder](QDBusPendingCallWatcher *w) {
+        w->deleteLater();
+        m_fetching = false;
+        part->close();
+        const bool ok = w->reply().type() == QDBusMessage::ReplyMessage;
+        // A JPEG starts FF D8 and is small: a screen picture 160 wide is a
+        // few tens of kilobytes.
+        QByteArray head;
+        if (ok && part->open(QIODevice::ReadOnly)) {
+            head = part->read(2);
+            part->close();
+        }
+        if (!ok || head != QByteArray("\xff\xd8", 2) || part->size() > 2 * 1024 * 1024) {
+            part->remove();
+            part->deleteLater();
+            return;
+        }
+        // A new name each time, so the picture on screen is never the file
+        // being replaced; the one before is removed once this one is in.
+        const QString previous = m_url.isLocalFile() ? m_url.toLocalFile() : QString();
+        const QString next = folder + QStringLiteral("/phone-screen-%1.jpg").arg(++m_count % 2);
+        QFile::remove(next);
+        if (!part->rename(next)) {
+            part->remove();
+            part->deleteLater();
+            return;
+        }
+        part->deleteLater();
+        m_url = QUrl::fromLocalFile(next);
+        if (!previous.isEmpty() && previous != next) {
+            QFile::remove(previous);
+        }
+        Q_EMIT changed();
+    });
+}
+
+void PhoneScreen::drop()
+{
+    if (m_url.isLocalFile()) {
+        QFile::remove(m_url.toLocalFile());
+    }
+    m_url.clear();
 }

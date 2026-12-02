@@ -36,6 +36,7 @@ const QStringList &Store::features()
         QStringLiteral("mpris"),         QStringLiteral("battery"),  QStringLiteral("approve"),   QStringLiteral("lock"),
         QStringLiteral("presence"),      QStringLiteral("live"),     QStringLiteral("handoff"),   QStringLiteral("appstream"),
         QStringLiteral("sync"),          QStringLiteral("backup"),   QStringLiteral("manage"),    QStringLiteral("automations"),
+        QStringLiteral("screen"),
     };
     return all;
 }

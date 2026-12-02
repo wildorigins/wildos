@@ -1,15 +1,20 @@
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Layouts
 import WildOS.UI as UI
 import org.wildos.edgewidgets
 
-// The linked phone, short (model .w-phone): a small picture of the phone,
-// its battery, the newest text and the last missed call. Only offered once
-// a phone is paired. A click opens the phone's page in Settings, until the
-// phone can open full size in a window of its own.
+// The linked phone, short (model .w-phone): a small picture of the phone's
+// screen, its name with signal and battery, then the newest text and the
+// last missed call, or "You're all caught up" when there is nothing new.
+// Only offered once a phone is paired. A click opens the phone's page in
+// Settings, until the phone can open full size in a window of its own, and
+// marks what was new as seen.
 //
-// The model's signal bars show only while the phone reports a mobile
-// network, never drawn made up.
+// The signal bars show only while the phone reports a mobile network, and
+// the screen only while the phone sends a picture of it (not while it is
+// locked or dark); the frame holds the accent until then. Nothing is drawn
+// made up.
 EdgeWidget {
     id: widget
 
@@ -21,7 +26,10 @@ EdgeWidget {
 
     PhoneState {
         id: phone
+        watching: widget.visible && widget.available && !widget.editing
     }
+
+    readonly property bool caughtUp: !phone.messageNew && !phone.callNew
 
     // Who, in medium weight, then what (the model's .msg).
     component Line: RowLayout {
@@ -33,7 +41,7 @@ EdgeWidget {
 
         UI.Label {
             visible: line.lead.length > 0
-            Layout.maximumWidth: line.width * 0.6
+            Layout.maximumWidth: column.width * 0.6
             size: 12.5
             color: line.color
             font.weight: UI.Style.weightMedium
@@ -61,35 +69,68 @@ EdgeWidget {
         onClicked: phone.open()
     }
 
-    // The model's .pf at 34px: a screen in two rings, the phone's edge and
-    // its bezel.
-    Rectangle {
+    // The model's .pf at 34px: the screen to its edges with 6px corners,
+    // ringed by the phone's edge (1.5px) and its dark bezel (3px).
+    Item {
         id: frame
         x: 3
         y: 3
         width: 34
         height: Math.round(width * 1688 / 780)
-        radius: 6
-        color: "#0b0c10"
         opacity: phone.reachable ? 1 : 0.55
+
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: -3
+            radius: 9
+            color: "#0b0c10"
+        }
 
         Rectangle {
             anchors.fill: parent
             anchors.margins: -1.5
             radius: 7.5
-            color: "transparent"
-            border.width: 1.5
-            border.color: Qt.alpha(UI.Style.ink, 0.22)
+            color: Qt.alpha(UI.Style.ink, 0.22)
         }
 
         Rectangle {
+            id: screenMask
             anchors.fill: parent
-            anchors.margins: 3
-            radius: 4
+            radius: 6
+            visible: !screenShown.visible
             gradient: Gradient {
                 GradientStop { position: 0; color: widget.accent }
                 GradientStop { position: 1; color: widget.accentDeep }
             }
+        }
+
+        Image {
+            id: screenPicture
+            anchors.fill: parent
+            asynchronous: true
+            cache: false
+            fillMode: Image.PreserveAspectCrop
+            sourceSize.width: 160
+            source: phone.screen
+            visible: false
+        }
+
+        MultiEffect {
+            id: screenShown
+            anchors.fill: parent
+            source: screenPicture
+            visible: screenPicture.status === Image.Ready && phone.screen.toString().length > 0
+            maskEnabled: true
+            maskSource: roundMask
+        }
+
+        Rectangle {
+            id: roundMask
+            width: frame.width
+            height: frame.height
+            radius: 6
+            visible: false
+            layer.enabled: true
         }
     }
 
@@ -103,23 +144,30 @@ EdgeWidget {
 
         EdgeHeading {
             Layout.fillWidth: true
-            text: widget.title
+            text: phone.name.length > 0 ? phone.name : widget.title
             iconName: widget.iconName
 
+            // Four bars 3px wide, 2px apart, 4 to 11px tall; the ones not
+            // lit at a third.
             Row {
                 visible: phone.signal >= 0
-                spacing: 1.5
+                y: 2
+                height: 11
+                spacing: 2
                 Accessible.role: Accessible.Indicator
                 Accessible.name: qsTr("Signal %1 of 4").arg(phone.signal)
+
                 Repeater {
                     model: 4
+
                     Rectangle {
                         required property int index
                         anchors.bottom: parent.bottom
-                        width: 2.5
-                        height: 4 + index * 2
+                        width: 3
+                        height: [4, 6, 8, 11][index]
                         radius: 1
-                        color: index < phone.signal ? UI.Style.inkMuted : Qt.alpha(UI.Style.inkMuted, 0.3)
+                        color: UI.Style.ink
+                        opacity: index < phone.signal ? 1 : 0.3
                     }
                 }
             }
@@ -136,17 +184,56 @@ EdgeWidget {
 
         Line {
             Layout.fillWidth: true
+            visible: phone.messageNew
             lead: phone.messageFrom
-            rest: phone.messageFrom.length > 0 ? phone.messageText : qsTr("No new texts")
-            color: phone.messageFrom.length > 0 ? UI.Style.ink : UI.Style.inkMuted
+            rest: phone.messageText
         }
 
         Line {
             Layout.fillWidth: true
-            visible: phone.callFrom.length > 0 || !phone.reachable
+            visible: phone.callNew
             color: UI.Style.inkMuted
-            lead: phone.callFrom.length > 0 ? qsTr("Missed call") : ""
-            rest: phone.callFrom.length > 0 ? Qt.formatTime(phone.callWhen, Qt.locale().timeFormat(Locale.ShortFormat)) : qsTr("Not connected")
+            lead: qsTr("Missed call")
+            rest: Qt.formatTime(phone.callWhen, Qt.locale().timeFormat(Locale.ShortFormat))
+        }
+
+        // The model's .empty: a bell with a tick, then two lines; the strip
+        // keeps the first.
+        RowLayout {
+            Layout.fillWidth: true
+            visible: widget.caughtUp
+            spacing: 8
+
+            UI.Glyph {
+                Layout.preferredWidth: 16
+                Layout.preferredHeight: 16
+                Layout.alignment: Qt.AlignVCenter
+                path: "M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0M9.5 11.5l1.8 1.8 3.2-3.3"
+                strokeWidth: 2
+                color: UI.Style.inkMuted
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 0
+
+                UI.Label {
+                    Layout.fillWidth: true
+                    size: 12.5
+                    font.weight: UI.Style.weightMedium
+                    elide: Text.ElideRight
+                    text: qsTr("You're all caught up")
+                }
+
+                UI.Label {
+                    Layout.fillWidth: true
+                    visible: !widget.strip
+                    size: 12
+                    color: UI.Style.inkMuted
+                    elide: Text.ElideRight
+                    text: phone.reachable ? qsTr("Messages and calls show up here") : qsTr("Not connected")
+                }
+            }
         }
     }
 }

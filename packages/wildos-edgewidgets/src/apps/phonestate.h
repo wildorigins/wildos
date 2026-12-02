@@ -4,6 +4,8 @@
 #include <QFileSystemWatcher>
 #include <QObject>
 #include <QQmlEngine>
+#include <QTimer>
+#include <QUrl>
 
 // The linked phone for the Phone widget: its name, whether it is in reach,
 // its battery, the newest text that came in and the last missed call. The
@@ -11,6 +13,41 @@
 // talked to once a phone is there, as the taskbar's phone icon does. The
 // newest text and missed call are kept in a small file so they survive a
 // restart; a one-time code is kept as "Verification code", never the code.
+//
+// While a Phone widget is on screen (watching) and the phone is in reach, a
+// small picture of its screen is asked for every 30 seconds and on
+// reconnecting (wildos.screen.request; the phone answers wildos.screen with a
+// JPEG, or "unavailable" while it is locked or its screen is off). Only the
+// newest picture is kept, in the user's runtime folder, gone at sign-out.
+// The newest picture of the phone's screen, one for every Phone widget
+// (there can be one on each edge): asked for at most every 20 seconds,
+// fetched once per answer, kept as one file in the runtime folder.
+class PhoneScreen : public QObject
+{
+    Q_OBJECT
+
+public:
+    static PhoneScreen *instance();
+    QUrl url() const { return m_url; }
+    void request(const QString &deviceId);
+    void receive(const QString &deviceId, qint64 packetId, bool hasPayload, bool unavailable);
+    void drop();
+
+Q_SIGNALS:
+    void changed();
+    // One Phone widget was clicked: what was new is seen on every edge.
+    void seen();
+
+private:
+    void fetch(const QString &deviceId, qint64 packetId);
+
+    QUrl m_url;
+    int m_count = 0;
+    bool m_fetching = false;
+    qint64 m_lastRequest = 0;
+    qint64 m_lastPacket = 0;
+};
+
 class PhoneState : public QObject
 {
     Q_OBJECT
@@ -31,6 +68,13 @@ class PhoneState : public QObject
     // Empty until a call is missed.
     Q_PROPERTY(QString callFrom READ callFrom NOTIFY changed)
     Q_PROPERTY(QDateTime callWhen READ callWhen NOTIFY changed)
+    // The newest text and the last missed call while not yet seen: clicking
+    // the widget marks them seen, and they stop counting as new after a day.
+    Q_PROPERTY(bool messageNew READ messageNew NOTIFY changed)
+    Q_PROPERTY(bool callNew READ callNew NOTIFY changed)
+    // The newest picture of the phone's screen, empty while there is none.
+    Q_PROPERTY(QUrl screen READ screen NOTIFY changed)
+    Q_PROPERTY(bool watching READ watching WRITE setWatching NOTIFY changed)
 
 public:
     explicit PhoneState(QObject *parent = nullptr);
@@ -45,9 +89,15 @@ public:
     QString messageText() const { return m_messageText; }
     QString callFrom() const { return m_callFrom; }
     QDateTime callWhen() const { return m_callWhen; }
+    bool messageNew() const;
+    bool callNew() const;
+    bool hasNews() const { return messageNew() || callNew(); }
+    QUrl screen() const { return PhoneScreen::instance()->url(); }
+    bool watching() const { return m_watching; }
+    void setWatching(bool watching);
 
-    // Opens Settings at the phone's page.
-    Q_INVOKABLE void open() const;
+    // Opens Settings at the phone's page, and marks what was new as seen.
+    Q_INVOKABLE void open();
 
 Q_SIGNALS:
     void changed();
@@ -63,6 +113,8 @@ private:
     void apply(const QVariantMap &device);
     void load();
     void save() const;
+    void requestScreen();
+    void markSeen();
 
     QString m_directory;
     QString m_stateFile;
@@ -79,4 +131,8 @@ private:
     qint64 m_messageDate = 0;
     QString m_callFrom;
     QDateTime m_callWhen;
+    qint64 m_seenMessage = 0;
+    qint64 m_seenCall = 0;
+    bool m_watching = false;
+    QTimer m_screenTimer;
 };

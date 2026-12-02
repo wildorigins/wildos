@@ -141,6 +141,8 @@ QString Service::featureOf(const QString &type)
         {QStringLiteral("wildos.backup."), QStringLiteral("backup")},
         {QStringLiteral("wildos.manage."), QStringLiteral("manage")},
         {QStringLiteral("wildos.automations."), QStringLiteral("automations")},
+        // A small picture of the phone's screen for the Phone widget.
+        {QStringLiteral("wildos.screen"), QStringLiteral("screen")},
     };
     for (const auto &[prefix, feature] : prefixes) {
         if (type.startsWith(prefix)) {
