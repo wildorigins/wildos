@@ -284,6 +284,8 @@ FocusScope {
                 anchors.verticalCenter: parent.verticalCenter
                 sourceComponent: RenameField {
                     original: row.name
+                        isFolder: row.isDir
+                        fileName: row.fileName
                     onCommit: text => {
                         details.renameRow = -1;
                         FileOps.rename(row.url, row.fileName, row.isDir, text);

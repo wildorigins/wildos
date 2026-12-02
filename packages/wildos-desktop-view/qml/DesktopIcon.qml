@@ -139,6 +139,8 @@ Item {
                 x: -4
                 active: tile.renaming
                 original: tile.name
+                isFolder: tile.isDir
+                fileName: tile.fileName
                 onCommit: text => tile.view.finishRename(tile.index, text)
                 onCancel: tile.view.cancelRename()
             }

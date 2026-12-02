@@ -205,6 +205,8 @@ FocusScope {
                     anchors.horizontalCenter: parent.horizontalCenter
                     sourceComponent: RenameField {
                         original: tile.name
+                        isFolder: tile.isDir
+                        fileName: tile.fileName
                         multiLine: true
                         onCommit: text => icons.commitRename(tile, text)
                         onCancel: icons.cancelRename()
@@ -249,6 +251,8 @@ FocusScope {
                         width: parent.width
                         sourceComponent: RenameField {
                             original: tile.name
+                            isFolder: tile.isDir
+                            fileName: tile.fileName
                             onCommit: text => icons.commitRename(tile, text)
                             onCancel: icons.cancelRename()
                         }

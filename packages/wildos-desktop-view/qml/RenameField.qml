@@ -14,6 +14,20 @@ Rectangle {
 
     property bool done: false
 
+    // As in Explorer, with extensions shown only the name before the last
+    // dot is selected, so typing keeps the extension. Folders, and names
+    // shown without their extension, are selected whole.
+    property bool isFolder: false
+    property string fileName: ""
+    function selectName(input) {
+        const dot = original.lastIndexOf(".");
+        if (!isFolder && original === fileName && dot > 0) {
+            input.select(0, dot);
+        } else {
+            input.selectAll();
+        }
+    }
+
     radius: 4
     color: UI.Style.windowOpaque
     border.width: 1
@@ -24,7 +38,7 @@ Rectangle {
         if (active) {
             done = false;
             input.text = original;
-            input.selectAll();
+            selectName(input);
             input.forceActiveFocus();
         }
     }

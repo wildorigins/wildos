@@ -21,6 +21,20 @@ Rectangle {
 
     property bool done: false
 
+    // As in Explorer, with extensions shown only the name before the last
+    // dot is selected, so typing keeps the extension. Folders, and names
+    // shown without their extension, are selected whole.
+    property bool isFolder: false
+    property string fileName: ""
+    function selectName(input) {
+        const dot = original.lastIndexOf(".");
+        if (!isFolder && original === fileName && dot > 0) {
+            input.select(0, dot);
+        } else {
+            input.selectAll();
+        }
+    }
+
     function finish(keep) {
         if (done) {
             return;
@@ -66,7 +80,7 @@ Rectangle {
         Accessible.name: qsTr("New name")
 
         Component.onCompleted: {
-            selectAll();
+            field.selectName(input);
             forceActiveFocus();
         }
         Keys.onReturnPressed: field.finish(true)
