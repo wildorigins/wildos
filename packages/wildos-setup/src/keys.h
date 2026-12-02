@@ -26,22 +26,22 @@ public:
 
 public Q_SLOTS:
     /* Keeps the key made from the caller's password, after checking it
-     * with PAM. Only for the auto sign-in account and accounts with a PIN:
-     * Settings calls it when a PIN is saved and when such an account's
-     * password changes. Turning automatic sign-in on keeps the key through
+     * with PAM. Only for the auto sign-in account and accounts with a PIN or
+     * a fingerprint: Settings calls it when a PIN is saved, when a finger
+     * is set up and when such an account's password changes. Turning automatic sign-in on keeps the key through
      * settings-users instead, as root. */
     void Store(const QString &password);
 
-    /* The caller's key: after a sign-in with the PIN, or for the auto
-     * sign-in account when nothing has taken the key since the computer
-     * started. */
+    /* The caller's key: after a sign-in on the sign-in screen with the PIN
+     * or a fingerprint (once per sign-in), or for the auto sign-in account
+     * once per session SDDM signed in automatically. */
     QByteArray Key();
 
     /* Removes the caller's key, if there is one. */
     void Forget();
 
     /* Removes keys no setting asks for any more. Settings calls it after a
-     * PIN is removed. */
+     * PIN or the last fingerprint is removed. */
     void Tidy();
 
     /* Checks the caller's own password with PAM (the same delays and

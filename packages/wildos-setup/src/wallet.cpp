@@ -23,7 +23,7 @@
  * person when it could not (--notice, wildos-wallet-notice.service).
  *
  * pam_kwallet opens the wallet with a key it makes from the password typed
- * at sign-in. Three sign-ins type none, and without this the first app to
+ * at sign-in. Four sign-ins type none, and without this the first app to
  * ask for a secret gets KWallet's own password prompt:
  *
  * - The first session after first boot setup, which signs the new account
@@ -31,11 +31,21 @@
  *   and hands it over once (TakeWalletKey). No wallet exists yet; kwalletd
  *   creates it with that key, so every later sign-in with the password
  *   opens it.
- * - Every start of the account that signs in automatically. The system
- *   keeps that account's key (wildos-wallet-keys) and hands it to the
- *   account once per boot.
+ * - Every automatic sign-in. The system keeps that account's key
+ *   (wildos-wallet-keys) and hands it over once for each session SDDM
+ *   signed in automatically, as logind lists them.
  * - A sign-in with the PIN. The system keeps the key of an account with a
  *   PIN too, and hands it over once after each sign-in with the right PIN.
+ * - A sign-in with a fingerprint on the sign-in screen. The system keeps
+ *   the key of an account with a finger set up as well (stored when the
+ *   finger is set up in Settings, or at the next sign-in with the
+ *   password), and hands it over once after each such sign-in: signin-note
+ *   leaves the note, from the sign-in screen's own PAM stack only. A finger
+ *   at the lock screen, in a terminal or at an administrator prompt never
+ *   does.
+ *
+ * Which of these it was is the key service's to decide, from notes only
+ * root can leave; this asks whenever no password was typed.
  *
  * A wallet already open (the password was typed after all) is left alone.
  *
@@ -45,7 +55,8 @@
  * - An account that signs in automatically with no key kept: it turned
  *   automatic sign-in on before Wild OS kept keys, and nobody would guess
  *   that turning it off and on again fixes it. The same for a PIN saved
- *   before the sign-in screen took PINs.
+ *   before the sign-in screen took PINs, and a finger set up before keys
+ *   were kept for fingers, until the password is typed once.
  * - A wallet still closed after the desktop started. Closed alone proves
  *   little, so the notice says why only when it knows:
  *   - kwalletd was started by pam_kwallet, so it was handed the key made
@@ -153,9 +164,6 @@ int openAtSignIn()
     const bool automatic = pw && WalletKey::autoLoginUser() == QString::fromUtf8(pw->pw_name);
     const bool pin = pw && WalletKey::hasPin(pw->pw_name);
     QFile::remove(needsKeyMarker());
-    if (!firstSession && !automatic && !pin) {
-        return 0;
-    }
     // Set only when a password was typed: pam_kwallet has started kwalletd
     // with the key made from it. Asking kwalletd anything before that one
     // is on the bus would start a second one through the bus, without the
@@ -174,22 +182,24 @@ int openAtSignIn()
     if (firstSession) {
         key = systemKey(QStringLiteral("org.wildos.Setup1"), QStringLiteral("/org/wildos/Setup1"), QStringLiteral("TakeWalletKey"));
     }
-    if (key.isEmpty() && (automatic || pin)) {
+    if (key.isEmpty()) {
         QString error;
         key = systemKey(QStringLiteral("org.wildos.WalletKeys1"), QStringLiteral("/org/wildos/WalletKeys1"), QStringLiteral("Key"), &error);
         // No key kept is expected on a computer that turned automatic
-        // sign-in on before keys were kept, or saved a PIN before the
-        // sign-in screen took PINs; the notice offers the fix.
+        // sign-in on before keys were kept, saved a PIN before the sign-in
+        // screen took PINs, or set a finger up before keys were kept for
+        // fingers; the notice offers the fix.
         if (error == QLatin1String("org.wildos.WalletKeys1.Error.NoKey")) {
             QFile marker(needsKeyMarker());
             if (marker.open(QIODevice::WriteOnly)) {
-                marker.write(automatic ? "automatic\n" : "pin\n");
+                marker.write(automatic ? "automatic\n" : pin ? "pin\n" : "fingerprint\n");
             }
             return 0;
         }
-        // An account with a PIN that signed in some other way without its
-        // password (a fingerprint): the key stays where it is.
-        if (!automatic && error == QLatin1String("org.wildos.WalletKeys1.Error.NotAutoSignIn")) {
+        // Not a sign-in the service hands keys for (no PIN, finger or
+        // automatic sign-in behind it, or the key was already given for
+        // this one): the notice says what it can.
+        if (error == QLatin1String("org.wildos.WalletKeys1.Error.NotAutoSignIn") || error == QLatin1String("org.wildos.WalletKeys1.Error.AlreadyTaken")) {
             return 0;
         }
     }
@@ -299,8 +309,14 @@ int notice()
     Reason reason = Reason::NeedsKey;
     if (needsKey) {
         QFile marker(needsKeyMarker());
-        if (marker.open(QIODevice::ReadOnly) && marker.readAll().trimmed() == "pin") {
+        const QByteArray kind = marker.open(QIODevice::ReadOnly) ? marker.readAll().trimmed() : QByteArray();
+        if (kind == "pin") {
             reason = Reason::NeedsKeyPin;
+        } else if (kind == "fingerprint") {
+            // A finger set up before keys were kept for fingers: typing the
+            // password once keeps one (Settings, or the next password
+            // sign-in), and later fingerprint sign-ins open them.
+            reason = Reason::Fingerprint;
         }
     } else if (noPasswordTyped) {
         // With a PIN there is no telling which of the two signed in.

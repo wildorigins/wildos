@@ -452,17 +452,27 @@ void Users::changePassword(const QString &current, const QString &next, const QS
 void Users::openWallet(const QString &password, const QString &walletPassword)
 {
     setBusy(QStringLiteral("wallet"));
-    const QString me = m_me.value(QStringLiteral("userName")).toString();
-    const bool automatic = (!m_autoLogin.isEmpty() && m_autoLogin == me) || hasPin(me);
     QPointer<Users> self(this);
-    QThread *thread = QThread::create([self, password = password.toUtf8(), walletPassword = walletPassword.toUtf8(), automatic] {
+    QThread *thread = QThread::create([self, password = password.toUtf8(), walletPassword = walletPassword.toUtf8()] {
         // The account password first, checked by PAM: a wallet moved to a
         // mistyped password would open with nothing. Store also keeps the
-        // key for the automatic sign-in and the PIN sign-in.
-        QDBusMessage check = QDBusMessage::createMethodCall(walletKeysName, QStringLiteral("/org/wildos/WalletKeys1"), walletKeysName,
-                                                            automatic ? QStringLiteral("Store") : QStringLiteral("CheckPassword"));
-        check << QString::fromUtf8(password);
-        const QDBusMessage checked = QDBusConnection::systemBus().call(check, QDBus::Block, 60000);
+        // key for the automatic sign-in and for sign-ins with the PIN or a
+        // fingerprint. Only the service can see whether a finger is set up,
+        // so it is asked first, and an account it keeps no key for has the
+        // password checked alone.
+        const auto ask = [&password](const QString &method) {
+            QDBusMessage call = QDBusMessage::createMethodCall(walletKeysName, QStringLiteral("/org/wildos/WalletKeys1"), walletKeysName, method);
+            call << QString::fromUtf8(password);
+            return QDBusConnection::systemBus().call(call, QDBus::Block, 60000);
+        };
+        QDBusMessage checked = ask(QStringLiteral("Store"));
+        // Whether the key is kept, so the saved passwords open by themselves
+        // from now on.
+        bool automatic = true;
+        if (checked.type() != QDBusMessage::ReplyMessage && checked.errorName().endsWith(QLatin1String("NotAutoSignIn"))) {
+            automatic = false;
+            checked = ask(QStringLiteral("CheckPassword"));
+        }
         QString what = QStringLiteral("wallet");
         QString error;
         if (checked.type() != QDBusMessage::ReplyMessage) {

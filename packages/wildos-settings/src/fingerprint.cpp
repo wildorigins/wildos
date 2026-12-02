@@ -35,6 +35,17 @@ const QString useFile = QStringLiteral("/etc/wildos/fingerprint.conf");
 const QString useHelper = QStringLiteral("/usr/libexec/wildos/settings-fingerprint");
 const QString walletKeys = QStringLiteral("org.wildos.WalletKeys1");
 
+// Not waited for: the finger works either way, and without the key the
+// first fingerprint sign-in asks for the password once.
+void callWalletKeys(const QString &method, const QString &password = QString())
+{
+    QDBusMessage call = QDBusMessage::createMethodCall(walletKeys, QStringLiteral("/org/wildos/WalletKeys1"), walletKeys, method);
+    if (!password.isNull()) {
+        call << password;
+    }
+    QDBusConnection::systemBus().asyncCall(call, 60000);
+}
+
 // The order fingers are set up in: the ones most people use first. The
 // dialog doesn't ask which finger; fprintd only needs a name to file it
 // under, and Manage lists them as Fingerprint 1, 2 and so on.
@@ -480,6 +491,7 @@ void Fingerprint::begin(const QString &password)
             return;
         }
         dropAgent();
+        m_password = password;
         m_agent = new FingerprintAgent(password, this);
         if (!m_agent->start()) {
             // The system permission prompt asks instead.
@@ -569,6 +581,14 @@ void Fingerprint::onEnrollStatus(const QString &result, bool done)
     if (result == QLatin1String("enroll-completed")) {
         m_passed = m_stages;
         m_retry.clear();
+        // A fingerprint sign-in types no password, so the system keeps the
+        // key to the saved passwords for it (wildos-wallet-keys), as for a
+        // PIN.
+        if (!m_password.isEmpty()) {
+            callWalletKeys(QStringLiteral("Store"), m_password);
+            m_password.fill(QChar());
+            m_password.clear();
+        }
     } else if (result == QLatin1String("enroll-duplicate")) {
         failure = tr("That finger is already set up on this PC. Try a different one.");
     } else if (result == QLatin1String("enroll-data-full")) {
@@ -632,6 +652,8 @@ void Fingerprint::finish()
 {
     ++m_attempt;
     dropAgent();
+    m_password.fill(QChar());
+    m_password.clear();
     if (m_busy == QLatin1String("auth")) {
         // A claim or EnrollStart still on its way finishes and is let go
         // when it lands; the reader is released below either way.
@@ -665,6 +687,11 @@ void Fingerprint::remove(const QString &finger)
                 setBusy(QString());
                 if (reply.isError()) {
                     Q_EMIT failed(QStringLiteral("remove"), interrupted(QStringLiteral("remove"), reply.error().name()));
+                } else {
+                    // The last finger gone: the key kept for fingerprint
+                    // sign-ins goes too, unless a PIN or automatic sign-in
+                    // still needs it.
+                    callWalletKeys(QStringLiteral("Tidy"));
                 }
                 reload();
             });

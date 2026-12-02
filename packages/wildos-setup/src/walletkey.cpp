@@ -1,10 +1,12 @@
 #include "walletkey.h"
 
 #include <QDir>
+#include <QDirIterator>
 #include <QFile>
 #include <QPasswordDigestor>
 
 #include <cerrno>
+#include <cstdlib>
 #include <cstring>
 #include <fcntl.h>
 #include <grp.h>
@@ -12,6 +14,7 @@
 #include <sys/random.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
+#include <ctime>
 #include <unistd.h>
 
 namespace
@@ -19,6 +22,13 @@ namespace
 const char storeDir[] = "/var/lib/wildos/wallet";
 const char pinDir[] = "/var/lib/wildos/pin";
 const char pinSignInDir[] = "/run/wildos-pin";
+// fprintd's saved fingers, /var/lib/fprint/NAME/DRIVER/DEVICE/FINGER.
+const char printsDir[] = "/var/lib/fprint";
+// signin-note's notes (wildos-system-dialogs).
+const char fingerSignInDir[] = "/run/wildos-signin";
+// How long a fingerprint sign-in's note counts: the session it starts asks
+// for the key within seconds.
+constexpr long fingerNoteSeconds = 120;
 
 QByteArray keyPath(uid_t uid)
 {
@@ -251,6 +261,39 @@ bool takePinSignIn(uid_t uid)
     return ::unlink((QByteArray(pinSignInDir) + '/' + QByteArray::number(uint(uid))).constData()) == 0;
 }
 
+bool hasFingerprint(const QByteArray &name)
+{
+    if (name.isEmpty() || name == "." || name == ".." || name.contains('/')) {
+        return false;
+    }
+    QDirIterator it(QString::fromLatin1(printsDir) + QLatin1Char('/') + QFile::decodeName(name), QDir::Files | QDir::NoSymLinks,
+                    QDirIterator::Subdirectories);
+    return it.hasNext();
+}
+
+bool takeFingerprintSignIn(uid_t uid)
+{
+    const QByteArray path = QByteArray(fingerSignInDir) + '/' + QByteArray::number(uint(uid));
+    const int fd = ::open(path.constData(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
+    if (fd < 0) {
+        return false;
+    }
+    // Gone first, so it is never taken twice whatever it says.
+    ::unlink(path.constData());
+    struct stat st;
+    char line[32] = {};
+    const bool owned = ::fstat(fd, &st) == 0 && S_ISREG(st.st_mode) && st.st_uid == 0 && st.st_size < long(sizeof line);
+    const ssize_t got = owned ? ::read(fd, line, sizeof line - 1) : -1;
+    ::close(fd);
+    struct timespec now;
+    if (got <= 0 || ::clock_gettime(CLOCK_BOOTTIME, &now) != 0) {
+        return false;
+    }
+    char *end = nullptr;
+    const long long written = std::strtoll(line, &end, 10);
+    return end != line && written <= now.tv_sec && now.tv_sec - written <= fingerNoteSeconds;
+}
+
 void forgetOthers()
 {
     const QByteArray user = autoLoginUser().toUtf8();
@@ -262,7 +305,7 @@ void forgetOthers()
         bool numeric = false;
         const uint uid = name.endsWith(QLatin1String(".key")) ? name.chopped(4).toUInt(&numeric) : 0;
         const struct passwd *owner = numeric ? ::getpwuid(uid) : nullptr;
-        if (name != keep && !(owner && hasPin(owner->pw_name))) {
+        if (name != keep && !(owner && (hasPin(owner->pw_name) || hasFingerprint(owner->pw_name)))) {
             removed |= ::unlink((QByteArray(storeDir) + '/' + QFile::encodeName(name)).constData()) == 0;
         }
     }

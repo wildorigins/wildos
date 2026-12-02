@@ -78,8 +78,11 @@ target_link_libraries(wildos-pin PRIVATE crypt)
 add_executable(fingerprint-stamp src/fingerprint-stamp.c)
 target_compile_options(fingerprint-stamp PRIVATE -Wall -Wextra)
 
+add_executable(signin-note src/signin-note.c)
+target_compile_options(signin-note PRIVATE -Wall -Wextra)
+
 set(LIBEXEC ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
-install(TARGETS wildos-dialogs 32bit-blocked fingerprint-stamp wildos-pin RUNTIME DESTINATION ${LIBEXEC})
+install(TARGETS wildos-dialogs 32bit-blocked fingerprint-stamp signin-note wildos-pin RUNTIME DESTINATION ${LIBEXEC})
 install(FILES data/fingerprint-stamp.socket data/fingerprint-stamp@.service data/wildos-pin.socket data/wildos-pin@.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
 install(PROGRAMS data/32bit-prompt-setup DESTINATION ${LIBEXEC})
 install(FILES data/wildos-32bit-prompt.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)

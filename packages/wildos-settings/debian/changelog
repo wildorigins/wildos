@@ -1,3 +1,11 @@
+wildos-settings (0.1.154) trixie; urgency=medium
+
+  * Setting up a fingerprint keeps the key that opens your saved passwords,
+    so they open after a fingerprint sign-in. Removing the last finger
+    drops it.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 17:01:38 +0000
+
 wildos-settings (0.1.153) trixie; urgency=medium
 
   * Settings > Bluetooth and devices > Mouse always offers the primary

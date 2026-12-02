@@ -1,3 +1,11 @@
+wildos-setup (0.1.11) trixie; urgency=medium
+
+  * Saved passwords open after a fingerprint sign-in on the sign-in screen,
+    and after every automatic sign-in, not only the first since the PC
+    started.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 17:01:38 +0000
+
 wildos-setup (0.1.10) trixie; urgency=medium
 
   * Now also in Bengali, Bulgarian, Catalan, Croatian, Danish, Estonian,

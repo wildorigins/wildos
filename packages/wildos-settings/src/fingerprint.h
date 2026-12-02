@@ -148,6 +148,10 @@ private:
     bool m_admin = true;
     QString m_switching;
     QPointer<FingerprintAgent> m_agent;
+    // The password checked for this set-up, kept only until the finger is
+    // saved, to keep the key that opens the saved passwords after a
+    // fingerprint sign-in.
+    QString m_password;
 
     bool m_watching = false;
     struct udev *m_udev = nullptr;

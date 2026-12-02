@@ -3,9 +3,12 @@
 
 #include <QCoreApplication>
 #include <QDBusConnection>
+#include <QDBusArgument>
 #include <QDBusConnectionInterface>
 #include <QDBusMessage>
+#include <QDBusObjectPath>
 #include <QDBusReply>
+#include <QDBusVariant>
 #include <QProcess>
 #include <QRegularExpression>
 
@@ -118,6 +121,59 @@ StoreResult storeFor(const Account &who, const QByteArray &password)
 QByteArray givenMarker(uid_t uid)
 {
     return QByteArray(givenDir) + '/' + QByteArray::number(uint(uid));
+}
+
+// The marker for one automatic sign-in: the account and logind's session.
+QByteArray sessionMarker(uid_t uid, const QString &session)
+{
+    return givenMarker(uid) + '-' + session.toLatin1();
+}
+
+// The account's sessions that SDDM started by signing it in automatically
+// (PAM service sddm-autologin), from logind. A sign-in on the sign-in
+// screen is "sddm", the console "login", and so on. Empty with an error
+// when logind could not be asked.
+QStringList autoLoginSessions(uid_t uid, bool *asked)
+{
+    *asked = false;
+    QStringList found;
+    const QString login1 = QStringLiteral("org.freedesktop.login1");
+    QDBusConnection bus = QDBusConnection::systemBus();
+    const QDBusMessage reply = bus.call(QDBusMessage::createMethodCall(login1, QStringLiteral("/org/freedesktop/login1"),
+                                                                      QStringLiteral("org.freedesktop.login1.Manager"), QStringLiteral("ListSessions")),
+                                        QDBus::Block, 5000);
+    if (reply.type() != QDBusMessage::ReplyMessage || reply.arguments().isEmpty()) {
+        return found;
+    }
+    *asked = true;
+    const QDBusArgument list = reply.arguments().constFirst().value<QDBusArgument>();
+    list.beginArray();
+    while (!list.atEnd()) {
+        QString id;
+        uint owner = 0;
+        QString user;
+        QString seat;
+        QDBusObjectPath path;
+        list.beginStructure();
+        list >> id >> owner >> user >> seat >> path;
+        list.endStructure();
+        if (owner != uint(uid)) {
+            continue;
+        }
+        QDBusMessage get = QDBusMessage::createMethodCall(login1, path.path(), QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Get"));
+        get << QStringLiteral("org.freedesktop.login1.Session") << QStringLiteral("Service");
+        const QDBusMessage service = bus.call(get, QDBus::Block, 5000);
+        if (service.type() == QDBusMessage::ReplyMessage && !service.arguments().isEmpty()
+            && service.arguments().constFirst().value<QDBusVariant>().variant().toString() == QLatin1String("sddm-autologin")) {
+            // logind's ids are short letters and digits; nothing else names a file.
+            static const QRegularExpression plain(QStringLiteral("^[A-Za-z0-9]{1,32}$"));
+            if (plain.match(id).hasMatch()) {
+                found << id;
+            }
+        }
+    }
+    list.endArray();
+    return found;
 }
 
 QByteArray readLine()
@@ -365,8 +421,9 @@ void WalletKeys::Store(const QString &password)
     if (!callerUid(&uid)) {
         return;
     }
-    if (!account(uid, &who) || (WalletKey::autoLoginUser().toUtf8() != who.name && !WalletKey::hasPin(who.name))) {
-        refuse(QStringLiteral("NotAutoSignIn"), QStringLiteral("This account does not sign in automatically or with a PIN."));
+    if (!account(uid, &who)
+        || (WalletKey::autoLoginUser().toUtf8() != who.name && !WalletKey::hasPin(who.name) && !WalletKey::hasFingerprint(who.name))) {
+        refuse(QStringLiteral("NotAutoSignIn"), QStringLiteral("This account does not sign in automatically, with a PIN or with a fingerprint."));
         return;
     }
     QByteArray secret = password.toUtf8();
@@ -390,12 +447,16 @@ QByteArray WalletKeys::Key()
     }
     WalletKey::forgetOthers();
     if (!account(uid, &who)) {
-        refuse(QStringLiteral("NotAutoSignIn"), QStringLiteral("This account does not sign in automatically or with a PIN."));
+        refuse(QStringLiteral("NotAutoSignIn"), QStringLiteral("This account does not sign in automatically, with a PIN or with a fingerprint."));
         return {};
     }
-    // The note goes whether or not a key is kept, so it never outlasts the
-    // sign-in that left it.
-    if (WalletKey::hasPin(who.name) && WalletKey::takePinSignIn(uid)) {
+    // A sign-in on the sign-in screen with the PIN (wildos-pin's note) or
+    // a finger (signin-note's): each note is taken whether or not a key is
+    // kept, so it never outlasts the sign-in that left it, and only root's
+    // PIN service or the sign-in screen's own PAM stack can leave one.
+    const bool pinSignIn = WalletKey::hasPin(who.name) && WalletKey::takePinSignIn(uid);
+    const bool fingerSignIn = WalletKey::takeFingerprintSignIn(uid);
+    if (pinSignIn || fingerSignIn) {
         const QByteArray key = WalletKey::load(uid);
         if (key.isEmpty()) {
             refuse(QStringLiteral("NoKey"), QStringLiteral("There is no key for this account."));
@@ -403,13 +464,35 @@ QByteArray WalletKeys::Key()
         return key;
     }
     if (WalletKey::autoLoginUser().toUtf8() != who.name) {
-        refuse(QStringLiteral("NotAutoSignIn"), QStringLiteral("This account did not sign in automatically or with its PIN."));
+        refuse(QStringLiteral("NotAutoSignIn"), QStringLiteral("This account did not sign in automatically, with its PIN or with its fingerprint."));
         return {};
     }
-    const QByteArray marker = givenMarker(uid);
-    if (::access(marker.constData(), F_OK) == 0) {
-        refuse(QStringLiteral("AlreadyTaken"), QStringLiteral("The key has already been used since this computer started."));
-        return {};
+    // An automatic sign-in: once for each session SDDM signed in that way,
+    // as logind lists them. Where logind can't be asked, once per start-up
+    // as before.
+    bool asked = false;
+    const QStringList sessions = autoLoginSessions(uid, &asked);
+    QByteArray marker;
+    if (asked) {
+        for (const QString &session : sessions) {
+            const QByteArray candidate = sessionMarker(uid, session);
+            if (::access(candidate.constData(), F_OK) != 0) {
+                marker = candidate;
+                break;
+            }
+        }
+        if (marker.isEmpty()) {
+            refuse(sessions.isEmpty() ? QStringLiteral("NotAutoSignIn") : QStringLiteral("AlreadyTaken"),
+                   sessions.isEmpty() ? QStringLiteral("This account did not sign in automatically.")
+                                      : QStringLiteral("The key has already been used for this sign-in."));
+            return {};
+        }
+    } else {
+        marker = givenMarker(uid);
+        if (::access(marker.constData(), F_OK) == 0) {
+            refuse(QStringLiteral("AlreadyTaken"), QStringLiteral("The key has already been used since this computer started."));
+            return {};
+        }
     }
     const QByteArray key = WalletKey::load(uid);
     if (key.isEmpty()) {

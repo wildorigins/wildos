@@ -1,3 +1,11 @@
+wildos-system-dialogs (0.1.34) trixie; urgency=medium
+
+  * Signing in with a fingerprint on the sign-in screen leaves a note that
+    opens your saved passwords, and the first sign-in with your password
+    keeps the key for later fingerprint sign-ins.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 02 Dec 2026 17:01:38 +0000
+
 wildos-system-dialogs (0.1.33) trixie; urgency=medium
 
   * The Ctrl+Alt+Del screen gives back its graphics memory a minute after
