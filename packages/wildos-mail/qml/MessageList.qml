@@ -21,6 +21,20 @@ Rectangle {
     clip: true
 
     readonly property bool inSearch: MailEngine.searching
+    readonly property var model: MailEngine.messages
+    readonly property string categoryFilter: model.filter.startsWith("category:") ? model.filter.slice(9) : ""
+
+    // Each folder keeps its own order, as in Outlook.
+    function scopeSort() {
+        MailEngine.messages.sortScope = MailEngine.folderAccount + "\x1f" + (MailEngine.folderName || MailEngine.folderRole);
+    }
+    Connections {
+        target: MailEngine
+        function onFolderChanged() {
+            pane.scopeSort();
+        }
+    }
+    Component.onCompleted: scopeSort()
 
     function moveSelection(step) {
         const count = list.count;
@@ -66,6 +80,12 @@ Rectangle {
             }
             CommandButton {
                 iconOnly: true
+                iconName: "sort-down"
+                tip: qsTr("Sort")
+                menu: sortMenu
+            }
+            CommandButton {
+                iconOnly: true
                 iconName: "filter"
                 tip: qsTr("Filter")
                 menu: filterMenu
@@ -90,7 +110,8 @@ Rectangle {
             Layout.topMargin: 8
 
             UI.Chip {
-                text: MailEngine.messages.filter === "unread" ? qsTr("Unread") : MailEngine.messages.filter === "flagged" ? qsTr("Flagged") : qsTr("Has attachments")
+                text: pane.categoryFilter.length > 0 ? pane.categoryFilter
+                    : MailEngine.messages.filter === "unread" ? qsTr("Unread") : MailEngine.messages.filter === "flagged" ? qsTr("Flagged") : qsTr("Has attachments")
             }
             UI.LinkButton {
                 text: qsTr("Show all")
@@ -114,22 +135,28 @@ Rectangle {
             reuseItems: true
             QQC.ScrollBar.vertical: UI.ScrollBar {}
 
-            // MailMsMotion.dc: a deleted or archived row goes at once and the
-            // rows under it close the gap (160 ms); fading it out instead let
-            // the next rows slide over it, and text overlapped when deleting
-            // quickly. New mail grows in at the top (200 ms). With Reduce
-            // motion these are plain fades of the same length.
+            // MailMsMotion.dc: a deleted, archived or moved row goes at once
+            // and only then do the rows under it close the gap, quickly
+            // (140 ms) and on the y axis alone, so nothing overlaps and a
+            // burst of deletes retargets the same slide instead of
+            // stacking. New mail grows in at the top (160 ms). With Reduce
+            // motion the rows settle without sliding.
             remove: Transition {
                 PropertyAction { property: "opacity"; value: 0 }
             }
-            add: Transition {
-                ParallelAnimation {
-                    NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 200; easing: UI.Style.easeOut }
-                    NumberAnimation { property: "scale"; from: UI.Style.reducedMotion ? 1 : 0.98; to: 1; duration: 200; easing: UI.Style.easeOut }
-                }
+            removeDisplaced: Transition {
+                NumberAnimation { property: "y"; duration: UI.Style.reducedMotion ? 0 : 140; easing: UI.Style.easeOut }
             }
+            add: Transition {
+                NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 160; easing: UI.Style.easeOut }
+            }
+            addDisplaced: Transition {
+                NumberAnimation { property: "y"; duration: UI.Style.reducedMotion ? 0 : 160; easing: UI.Style.easeOut }
+            }
+            // A row that was mid-slide when a reload moved things keeps no
+            // half-finished offset.
             displaced: Transition {
-                NumberAnimation { properties: "x,y"; duration: 160; easing: UI.Style.easeOut }
+                NumberAnimation { property: "y"; duration: UI.Style.reducedMotion ? 0 : 140; easing: UI.Style.easeOut }
             }
 
             Keys.onUpPressed: pane.moveSelection(-1)
@@ -148,7 +175,9 @@ Rectangle {
             section.delegate: Item {
                 required property string section
                 width: list.width
-                height: 32
+                // Sorting by subject or size has no groups.
+                height: section.length > 0 ? 32 : 0
+                visible: height > 0
 
                 UI.Label {
                     anchors.left: parent.left
@@ -171,6 +200,7 @@ Rectangle {
                     x = 0;
                     scale = 1;
                 }
+                ListView.onPooled: opacity = 1
                 showFolder: pane.inSearch
                 highlight: pane.inSearch ? MailEngine.searchText : ""
                 onSelected: function (key) {
@@ -229,7 +259,26 @@ Rectangle {
             { text: qsTr("All"), radio: true, checked: MailEngine.messages.filter === "all", run: () => MailEngine.messages.filter = "all" },
             { text: qsTr("Unread"), radio: true, checked: MailEngine.messages.filter === "unread", run: () => MailEngine.messages.filter = "unread" },
             { text: qsTr("Flagged"), radio: true, checked: MailEngine.messages.filter === "flagged", run: () => MailEngine.messages.filter = "flagged" },
-            { text: qsTr("Has attachments"), radio: true, checked: MailEngine.messages.filter === "attachments", run: () => MailEngine.messages.filter = "attachments" }
+            { text: qsTr("Has attachments"), radio: true, checked: MailEngine.messages.filter === "attachments", run: () => MailEngine.messages.filter = "attachments" },
+            { text: qsTr("Category"), enabled: MailEngine.messages.categories.length > 0, submenu: MailEngine.messages.categories.map(c => ({
+                text: c.name, radio: true, checked: pane.categoryFilter === c.name, run: () => MailEngine.messages.filter = "category:" + c.name
+            })) }
+        ]
+    }
+
+    UI.Menu {
+        id: sortMenu
+        entries: [
+            { header: qsTr("Sort by") },
+            { text: qsTr("Date"), radio: true, checked: pane.model.sortBy === "date", run: () => pane.model.sortBy = "date" },
+            { text: qsTr("From"), radio: true, checked: pane.model.sortBy === "from", run: () => pane.model.sortBy = "from" },
+            { text: qsTr("Subject"), radio: true, checked: pane.model.sortBy === "subject", run: () => pane.model.sortBy = "subject" },
+            { text: qsTr("Size"), radio: true, checked: pane.model.sortBy === "size", run: () => pane.model.sortBy = "size" },
+            { text: qsTr("Flagged first"), radio: true, checked: pane.model.sortBy === "flagged", run: () => pane.model.sortBy = "flagged" },
+            { text: qsTr("Unread first"), radio: true, checked: pane.model.sortBy === "unread", run: () => pane.model.sortBy = "unread" },
+            { separator: true },
+            { text: qsTr("Newest on top"), radio: true, checked: !pane.model.oldestFirst, run: () => pane.model.oldestFirst = false },
+            { text: qsTr("Oldest on top"), radio: true, checked: pane.model.oldestFirst, run: () => pane.model.oldestFirst = true }
         ]
     }
 }

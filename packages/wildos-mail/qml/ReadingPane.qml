@@ -175,6 +175,27 @@ Rectangle {
                 }
             }
 
+            // The message's categories, read again whenever a row changes,
+            // as categorising happens from the list and the menus.
+            CategoryTags {
+                id: openTags
+                property int revision: 0
+                Layout.fillWidth: true
+                Layout.leftMargin: 22
+                Layout.rightMargin: 22
+                Layout.bottomMargin: 10
+                model: openTags.revision >= 0 && message.key.length > 0 ? MailEngine.messages.categoriesOf(message.key) : []
+                Connections {
+                    target: MailEngine.messages
+                    function onDataChanged() {
+                        openTags.revision++;
+                    }
+                    function onCategoriesChanged() {
+                        openTags.revision++;
+                    }
+                }
+            }
+
             Rectangle {
                 Layout.fillWidth: true
                 Layout.leftMargin: 14
@@ -453,7 +474,7 @@ Rectangle {
             linkColor: UI.Style.accent
             quoteColor: UI.Style.inkMuted
             selectionColor: Qt.rgba(UI.Style.accent.r, UI.Style.accent.g, UI.Style.accent.b, message.paper ? 0.28 : 0.36)
-            fontSize: 14.5 * UI.Style.textScale
+            fontSize: 14.5 * UI.Style.textScale * MailPrefs.textScale
             onLinkActivated: function (url) {
                 pane.openLink(url);
             }

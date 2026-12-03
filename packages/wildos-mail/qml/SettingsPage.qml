@@ -35,7 +35,7 @@ Rectangle {
         { id: "privacy", name: qsTr("Privacy and security"), icon: "shield", words: qsTr("pictures trackers read receipts location") },
         { id: "notifications", name: qsTr("Notifications"), icon: "bell", words: qsTr("sound alert new mail closed") },
         { id: "transfer", name: qsTr("Import and export"), icon: "send", words: qsTr("pst thunderbird evolution mbox backup restore export import contacts calendars vcard ics") },
-        { id: "mail", name: qsTr("Appearance"), icon: "layout", words: qsTr("reading pane layout conversations density preview") }
+        { id: "mail", name: qsTr("Appearance"), icon: "layout", words: qsTr("reading pane layout conversations density preview text size quick actions bottom") }
     ]
     property string findText: ""
     readonly property var shownSections: findText.trim().length === 0 ? sections
@@ -196,13 +196,77 @@ Rectangle {
                         UI.SettingRow {
                             Layout.fillWidth: true
                             title: qsTr("Reading pane")
-                            description: qsTr("Off opens messages in the whole window")
-                            UI.ComboBox {
-                                model: [{ value: "right", text: qsTr("On the right") }, { value: "off", text: qsTr("Off") }]
-                                currentIndex: page.readingPane === "off" ? 1 : 0
-                                onActivated: function (i) {
-                                    page.readingPane = i === 1 ? "off" : "right";
+                            description: qsTr("Hide opens messages in the whole window")
+                            Row {
+                                spacing: 4
+                                Repeater {
+                                    model: [
+                                        { value: "right", text: qsTr("Show on the right") },
+                                        { value: "bottom", text: qsTr("Show on the bottom") },
+                                        { value: "off", text: qsTr("Hide") }
+                                    ]
+                                    delegate: UI.SegmentButton {
+                                        required property var modelData
+                                        text: modelData.text
+                                        checked: page.readingPane === modelData.value
+                                        onClicked: page.readingPane = modelData.value
+                                    }
                                 }
+                            }
+                        }
+                        UI.SettingRow {
+                            Layout.fillWidth: true
+                            title: qsTr("Density")
+                            Row {
+                                spacing: 4
+                                Repeater {
+                                    model: [
+                                        { value: "roomy", text: qsTr("Roomy") },
+                                        { value: "cosy", text: qsTr("Cosy") },
+                                        { value: "compact", text: qsTr("Compact") }
+                                    ]
+                                    delegate: UI.SegmentButton {
+                                        required property var modelData
+                                        text: modelData.text
+                                        checked: MailPrefs.density === modelData.value
+                                        onClicked: MailPrefs.density = modelData.value
+                                    }
+                                }
+                            }
+                        }
+                        UI.SettingRow {
+                            Layout.fillWidth: true
+                            title: qsTr("Text size")
+                            description: qsTr("For the list and for messages you read.")
+                            RowLayout {
+                                spacing: 12
+                                UI.Slider {
+                                    Layout.preferredWidth: 180
+                                    accessibleName: qsTr("Text size")
+                                    from: 0.85
+                                    to: 1.3
+                                    stepSize: 0.05
+                                    value: MailPrefs.textScale
+                                    onMoved: MailPrefs.textScale = Math.round(value * 20) / 20
+                                }
+                                UI.Label {
+                                    Layout.minimumWidth: 40
+                                    horizontalAlignment: Text.AlignRight
+                                    text: qsTr("%1%").arg(Math.round(MailPrefs.textScale * 100))
+                                    color: UI.Style.inkMuted
+                                }
+                            }
+                        }
+                        UI.SettingRow {
+                            Layout.fillWidth: true
+                            title: qsTr("Quick actions")
+                            description: qsTr("Shown when you point at a message. Up to four.")
+                            UI.Button {
+                                id: quickButton
+                                readonly property var names: ({ archive: qsTr("Archive"), delete: qsTr("Delete"), flag: qsTr("Flag"), read: qsTr("Read"), pin: qsTr("Pin") })
+                                text: (MailPrefs.quickActions || []).length > 0 ? MailPrefs.quickActions.map(k => names[k]).join(", ") : qsTr("None")
+                                dropDown: true
+                                onClicked: quickMenu.popup(quickButton, 0, quickButton.height + 4)
                             }
                         }
                         UI.SettingRow {
@@ -368,6 +432,22 @@ Rectangle {
                 }
             }
         }
+    }
+
+    // Ticks the chosen quick actions; a fifth can't be added until one is
+    // taken off, as Outlook allows four.
+    UI.Menu {
+        id: quickMenu
+        entries: ["archive", "delete", "flag", "read", "pin"].map(kind => {
+            const chosen = MailPrefs.quickActions || [];
+            const on = chosen.indexOf(kind) >= 0;
+            return {
+                text: quickButton.names[kind],
+                checked: on,
+                enabled: on || chosen.length < 4,
+                run: () => MailPrefs.quickActions = on ? chosen.filter(k => k !== kind) : ["archive", "delete", "flag", "read", "pin"].filter(k => k === kind || chosen.indexOf(k) >= 0)
+            };
+        })
     }
 
     UI.Dialog {

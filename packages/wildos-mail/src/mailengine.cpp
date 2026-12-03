@@ -214,6 +214,12 @@ MessageRow rowFrom(const QString &accountId, const QString &folder, CamelMessage
     r.draft = flags & CAMEL_MESSAGE_DRAFT;
     r.list = camel_message_info_get_mlist(mi) && *camel_message_info_get_mlist(mi);
     r.pinned = camel_message_info_get_user_flag(mi, "wildos-pinned");
+    r.size = camel_message_info_get_size(mi);
+    if (const CamelNamedFlags *keywords = camel_message_info_get_user_flags(mi)) {
+        for (guint i = 0; i < camel_named_flags_get_length(keywords); ++i) {
+            r.keywords.append(str(camel_named_flags_get(keywords, i)));
+        }
+    }
     if (const gchar *snooze = camel_message_info_get_user_tag(mi, "wildos-snooze")) {
         r.snoozedUntil = QDateTime::fromString(str(snooze), Qt::ISODate);
     }
@@ -1534,6 +1540,34 @@ void MailEngine::togglePin(const QString &key)
             }
         }
     });
+}
+
+void MailEngine::setCategory(const QStringList &keys, const QString &name, bool on)
+{
+    const QString keyword = MessageModel::keywordFor(name);
+    for (const QString &key : keys) {
+        QString accountId, full, uid;
+        if (!splitKey(key, &accountId, &full, &uid)) {
+            continue;
+        }
+        m_messageModel->updateRow(key, [keyword, on](MessageRow &r) {
+            r.keywords.removeAll(keyword);
+            if (on) {
+                r.keywords.append(keyword);
+            }
+        });
+        // An IMAP keyword, so the category follows the message to any app
+        // and PC that keeps the server's keywords.
+        run([this, accountId, full, uid, keyword, on]() {
+            if (CamelFolder *folder = folderSync(accountId, full, nullptr)) {
+                if (CamelMessageInfo *mi = camel_folder_get_message_info(folder, uid.toUtf8().constData())) {
+                    camel_message_info_set_user_flag(mi, keyword.toUtf8().constData(), on);
+                    g_object_unref(mi);
+                }
+                camel_folder_synchronize_sync(folder, FALSE, nullptr, nullptr);
+            }
+        });
+    }
 }
 
 void MailEngine::snooze(const QString &key, const QDateTime &until)

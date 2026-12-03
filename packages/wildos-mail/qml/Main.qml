@@ -256,6 +256,25 @@ UI.AppWindow {
         enabled: window.section === "mail" && (!window.composing && !window.showSettings)
         onActivated: window.reply("forward")
     }
+    // Outlook's own Forward key, beside the Ctrl+Shift+F Mail had first.
+    Shortcut {
+        sequence: "Ctrl+F"
+        enabled: window.section === "mail" && (!window.composing && !window.showSettings)
+        onActivated: window.reply("forward")
+    }
+    Shortcut {
+        sequence: "Insert"
+        enabled: window.section === "mail" && messageList.listFocused && !window.composing
+        onActivated: window.toggleFlagSelection()
+    }
+    Shortcut {
+        sequence: "Ctrl+Shift+V"
+        enabled: window.section === "mail" && !window.composing && !window.showSettings && MailEngine.selection.length > 0
+        onActivated: {
+            moveMenu.entries = window.moveEntries();
+            moveMenu.popup(messageList, 16, 44);
+        }
+    }
     Shortcut {
         sequence: "Ctrl+E"
         onActivated: search.forceActiveFocus()
@@ -685,6 +704,12 @@ UI.AppWindow {
                                 onClicked: MailEngine.togglePin(MailEngine.selected)
                             }
                             CommandButton {
+                                text: qsTr("Categorise")
+                                iconName: "tag"
+                                enabled: MailEngine.selection.length > 0
+                                menu: categoriseMenu
+                            }
+                            CommandButton {
                                 text: qsTr("Snooze")
                                 iconName: "clock"
                                 enabled: MailEngine.selection.length > 0
@@ -711,9 +736,9 @@ UI.AppWindow {
                             spacing: 2
 
                             CommandButton {
-                                text: prefs.readingPane === "off" ? qsTr("Reading pane: off") : qsTr("Reading pane: on the right")
+                                text: prefs.readingPane === "off" ? qsTr("Reading pane: off") : prefs.readingPane === "bottom" ? qsTr("Reading pane: on the bottom") : qsTr("Reading pane: on the right")
                                 iconName: "layout"
-                                onClicked: prefs.readingPane = prefs.readingPane === "off" ? "right" : "off"
+                                onClicked: prefs.readingPane = prefs.readingPane === "right" ? "bottom" : prefs.readingPane === "bottom" ? "off" : "right"
                             }
                             CommandButton {
                                 text: MailEngine.messages.conversations ? qsTr("Conversations: on") : qsTr("Conversations: off")
@@ -858,60 +883,75 @@ UI.AppWindow {
                         onCrossAccount: toast.show(qsTr("Messages can only be moved within the same account."))
                     }
 
-                    MessageList {
-                        id: messageList
-                        Layout.preferredWidth: prefs.readingPane === "off" && !window.composing ? -1 : 392
-                        Layout.fillWidth: prefs.readingPane === "off" && !window.composing && !MailEngine.selected
-                        Layout.fillHeight: true
-                        visible: MailEngine.hasAccounts && !window.showSettings && !(prefs.readingPane === "off" && MailEngine.selected && !window.composing)
-                        onContextMenu: function (key, x, y) {
-                            messageMenu.popup();
-                        }
-                        onOpenMessage: function (key) {
-                            window.openMessage(key);
-                        }
-                    }
-
-                    ReadingPane {
-                        id: readingPane
+                    // The list and the message side by side, or the message
+                    // under the list (Settings > Appearance > Reading pane).
+                    GridLayout {
+                        id: mailArea
+                        readonly property bool stacked: prefs.readingPane === "bottom"
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        visible: MailEngine.hasAccounts && !window.composing && !window.showSettings
-                            && (prefs.readingPane !== "off" || MailEngine.selected.length > 0)
-                        onReply: function (mode) {
-                            window.reply(mode);
-                        }
-                        onMoreMenu: function (x, y, from) {
-                            messageMenu.popup(from, x, y);
-                        }
-                        onOpenLink: function (url) {
-                            window.openLink(url);
-                        }
-                        onSaved: function (path) {
-                            toast.show(qsTr("Saved to %1").arg(path));
-                        }
-                        onPrintFailed: toast.show(qsTr("The printer couldn't be reached."))
-                    }
+                        visible: MailEngine.hasAccounts && !window.showSettings
+                        columns: stacked ? 1 : 3
+                        rowSpacing: 10
+                        columnSpacing: 10
 
-                    ComposePane {
-                        id: composePane
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        visible: window.composing && !window.showSettings
-                        // A new message scales up from 96% as it fades in,
-                        // 180 ms (MailMsMotion.dc), ready to type at once.
-                        transformOrigin: Item.Center
-                        onVisibleChanged: if (visible) composeIn.restart()
-                        ParallelAnimation {
-                            id: composeIn
-                            NumberAnimation { target: composePane; property: "opacity"; from: 0; to: 1; duration: 180; easing: UI.Style.easeOut }
-                            NumberAnimation { target: composePane; property: "scale"; from: UI.Style.reducedMotion ? 1 : 0.96; to: 1; duration: 180; easing: UI.Style.easeOut }
+                        MessageList {
+                            id: messageList
+                            Layout.preferredWidth: mailArea.stacked || (prefs.readingPane === "off" && !window.composing) ? -1 : 392
+                            Layout.fillWidth: mailArea.stacked || (prefs.readingPane === "off" && !window.composing && !MailEngine.selected)
+                            // At the bottom the list keeps two fifths of the height.
+                            Layout.preferredHeight: mailArea.stacked ? mailArea.height * 0.4 : -1
+                            Layout.fillHeight: !mailArea.stacked
+                            visible: MailEngine.hasAccounts && !window.showSettings && !(prefs.readingPane === "off" && MailEngine.selected && !window.composing)
+                            onContextMenu: function (key, x, y) {
+                                messageMenu.popup();
+                            }
+                            onOpenMessage: function (key) {
+                                window.openMessage(key);
+                            }
                         }
-                        onClosed: window.composing = false
-                        onProblem: function (text) {
-                            toast.show(text);
+
+                        ReadingPane {
+                            id: readingPane
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            visible: MailEngine.hasAccounts && !window.composing && !window.showSettings
+                                && (prefs.readingPane !== "off" || MailEngine.selected.length > 0)
+                            onReply: function (mode) {
+                                window.reply(mode);
+                            }
+                            onMoreMenu: function (x, y, from) {
+                                messageMenu.popup(from, x, y);
+                            }
+                            onOpenLink: function (url) {
+                                window.openLink(url);
+                            }
+                            onSaved: function (path) {
+                                toast.show(qsTr("Saved to %1").arg(path));
+                            }
+                            onPrintFailed: toast.show(qsTr("The printer couldn't be reached."))
                         }
-                        onSentMessage: toast.show(MailEngine.online ? qsTr("Sending") : qsTr("Saved in the Outbox. It goes when you're back online."))
+
+                        ComposePane {
+                            id: composePane
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            visible: window.composing && !window.showSettings
+                            // A new message scales up from 96% as it fades in,
+                            // 180 ms (MailMsMotion.dc), ready to type at once.
+                            transformOrigin: Item.Center
+                            onVisibleChanged: if (visible) composeIn.restart()
+                            ParallelAnimation {
+                                id: composeIn
+                                NumberAnimation { target: composePane; property: "opacity"; from: 0; to: 1; duration: 180; easing: UI.Style.easeOut }
+                                NumberAnimation { target: composePane; property: "scale"; from: UI.Style.reducedMotion ? 1 : 0.96; to: 1; duration: 180; easing: UI.Style.easeOut }
+                            }
+                            onClosed: window.composing = false
+                            onProblem: function (text) {
+                                toast.show(text);
+                            }
+                            onSentMessage: toast.show(MailEngine.online ? qsTr("Sending") : qsTr("Saved in the Outbox. It goes when you're back online."))
+                        }
                     }
 
                     SettingsPage {
@@ -991,6 +1031,7 @@ UI.AppWindow {
                 { text: qsTr("Mark as read"), run: () => MailEngine.setReadKeys(keys, true) },
                 { text: qsTr("Mark as unread"), run: () => MailEngine.setReadKeys(keys, false) },
                 { text: qsTr("Flag"), run: () => MailEngine.setFlaggedKeys(keys, true) },
+                { text: qsTr("Categorise"), icon: "tag", submenu: categories.entries(keys) },
                 { separator: true },
                 { text: qsTr("Archive"), run: () => MailEngine.archiveKeys(keys) },
                 { text: qsTr("Move to"), submenu: moveEntries() },
@@ -1006,6 +1047,7 @@ UI.AppWindow {
                 { separator: true },
                 { text: qsTr("Read or unread"), run: () => MailEngine.toggleRead(k) },
                 { text: qsTr("Flag"), run: () => MailEngine.toggleFlag(k) },
+                { text: qsTr("Categorise"), icon: "tag", submenu: categories.entries([k]) },
                 { text: qsTr("Pin"), icon: "pin", run: () => MailEngine.togglePin(k) },
                 { text: qsTr("Snooze"), submenu: snoozeEntries() },
                 { separator: true },
@@ -1152,6 +1194,13 @@ UI.AppWindow {
     UI.Menu {
         id: snoozeMenu
         entries: window.snoozeEntries()
+    }
+    UI.Menu {
+        id: categoriseMenu
+        entries: categories.entries(MailEngine.selection)
+    }
+    Categories {
+        id: categories
     }
     UI.Menu {
         id: moveMenu

@@ -89,7 +89,218 @@ void FolderModel::reset(const QList<FolderEntry> &entries)
 MessageModel::MessageModel(QObject *parent)
     : QAbstractListModel(parent)
 {
-    m_conversations = QSettings().value(QStringLiteral("mail/conversations"), false).toBool();
+    QSettings settings;
+    m_conversations = settings.value(QStringLiteral("mail/conversations"), false).toBool();
+    m_categories = settings.value(QStringLiteral("mail/categories")).toList();
+    if (!settings.contains(QStringLiteral("mail/categories"))) {
+        // Outlook's colours for a new mailbox's first few categories.
+        const QList<QPair<QString, QString>> defaults = {
+            {tr("Personal"), QStringLiteral("#2f5fd6")},
+            {tr("Work"), QStringLiteral("#3a9d6a")},
+            {tr("To do"), QStringLiteral("#c98a12")},
+            {tr("Family"), QStringLiteral("#8a5bd6")},
+            {tr("Bills"), QStringLiteral("#d9534f")},
+        };
+        for (const auto &[name, colour] : defaults) {
+            m_categories.append(QVariantMap{{QStringLiteral("name"), name}, {QStringLiteral("colour"), colour}});
+        }
+    }
+}
+
+QString MessageModel::keywordFor(const QString &name)
+{
+    static const QRegularExpression plain(QStringLiteral("^[A-Za-z0-9 _.-]+$"));
+    if (plain.match(name).hasMatch()) {
+        return QString(name).replace(QLatin1Char(' '), QLatin1Char('_'));
+    }
+    return QStringLiteral("wildos-cat-") + QString::fromLatin1(name.toUtf8().toHex());
+}
+
+QVariantList MessageModel::categoriesFor(const MessageRow &r) const
+{
+    QVariantList out;
+    if (r.keywords.isEmpty()) {
+        return out;
+    }
+    for (const QVariant &c : m_categories) {
+        const QVariantMap m = c.toMap();
+        if (r.keywords.contains(keywordFor(m.value(QStringLiteral("name")).toString()))) {
+            out.append(m);
+        }
+    }
+    return out;
+}
+
+QVariantList MessageModel::categoriesOf(const QString &key) const
+{
+    const MessageRow *r = row(key);
+    return r ? categoriesFor(*r) : QVariantList();
+}
+
+bool MessageModel::hasCategory(const QString &key, const QString &name) const
+{
+    const MessageRow *r = row(key);
+    return r && r->keywords.contains(keywordFor(name));
+}
+
+void MessageModel::saveCategories()
+{
+    QSettings().setValue(QStringLiteral("mail/categories"), m_categories);
+    Q_EMIT categoriesChanged();
+    if (!m_visible.isEmpty()) {
+        Q_EMIT dataChanged(index(0), index(m_visible.size() - 1), {CategoriesRole});
+    }
+}
+
+void MessageModel::addCategory(const QString &name, const QString &colour)
+{
+    const QString clean = name.simplified();
+    if (clean.isEmpty()) {
+        return;
+    }
+    for (const QVariant &c : std::as_const(m_categories)) {
+        if (c.toMap().value(QStringLiteral("name")).toString().compare(clean, Qt::CaseInsensitive) == 0) {
+            return;
+        }
+    }
+    m_categories.append(QVariantMap{{QStringLiteral("name"), clean}, {QStringLiteral("colour"), colour}});
+    saveCategories();
+}
+
+void MessageModel::removeCategory(const QString &name)
+{
+    for (int i = 0; i < m_categories.size(); ++i) {
+        if (m_categories.at(i).toMap().value(QStringLiteral("name")).toString() == name) {
+            m_categories.removeAt(i);
+            if (m_filter == QStringLiteral("category:") + name) {
+                setFilter(QStringLiteral("all"));
+            }
+            saveCategories();
+            return;
+        }
+    }
+}
+
+void MessageModel::setCategoryColour(const QString &name, const QString &colour)
+{
+    for (QVariant &c : m_categories) {
+        QVariantMap m = c.toMap();
+        if (m.value(QStringLiteral("name")).toString() == name) {
+            m.insert(QStringLiteral("colour"), colour);
+            c = m;
+            saveCategories();
+            return;
+        }
+    }
+}
+
+void MessageModel::loadSort()
+{
+    QSettings settings;
+    settings.beginGroup(QStringLiteral("mail-sort"));
+    const QString id = QString::fromLatin1(m_sortScope.toUtf8().toHex());
+    m_sortBy = settings.value(id + QStringLiteral("/by"), QStringLiteral("date")).toString();
+    m_oldestFirst = settings.value(id + QStringLiteral("/oldest"), false).toBool();
+}
+
+void MessageModel::setSortScope(const QString &scope)
+{
+    if (scope == m_sortScope) {
+        return;
+    }
+    m_sortScope = scope;
+    const QString by = m_sortBy;
+    const bool oldest = m_oldestFirst;
+    loadSort();
+    if (by != m_sortBy || oldest != m_oldestFirst) {
+        resort();
+    }
+    Q_EMIT sortChanged();
+}
+
+void MessageModel::setSortBy(const QString &by)
+{
+    if (by == m_sortBy) {
+        return;
+    }
+    m_sortBy = by;
+    QSettings().setValue(QStringLiteral("mail-sort/") + QString::fromLatin1(m_sortScope.toUtf8().toHex()) + QStringLiteral("/by"), by);
+    resort();
+    Q_EMIT sortChanged();
+}
+
+void MessageModel::setOldestFirst(bool oldest)
+{
+    if (oldest == m_oldestFirst) {
+        return;
+    }
+    m_oldestFirst = oldest;
+    QSettings().setValue(QStringLiteral("mail-sort/") + QString::fromLatin1(m_sortScope.toUtf8().toHex()) + QStringLiteral("/oldest"), oldest);
+    resort();
+    Q_EMIT sortChanged();
+}
+
+// Pinned messages stay on top whatever the order, as in Outlook; within
+// any other order the newest (or oldest) come first.
+bool MessageModel::before(const MessageRow &a, const MessageRow &b) const
+{
+    if (a.pinned != b.pinned) {
+        return a.pinned;
+    }
+    if (m_sortBy == QLatin1String("flagged") && a.flagged != b.flagged) {
+        return a.flagged;
+    }
+    if (m_sortBy == QLatin1String("unread") && a.unread != b.unread) {
+        return a.unread;
+    }
+    if (m_sortBy == QLatin1String("from")) {
+        const QString x = (a.outgoing ? a.to : a.fromName.isEmpty() ? a.fromAddress : a.fromName).toLower();
+        const QString y = (b.outgoing ? b.to : b.fromName.isEmpty() ? b.fromAddress : b.fromName).toLower();
+        if (x != y) {
+            return x.localeAwareCompare(y) < 0;
+        }
+    } else if (m_sortBy == QLatin1String("subject")) {
+        const QString x = topic(a.subject);
+        const QString y = topic(b.subject);
+        if (x != y) {
+            return x.localeAwareCompare(y) < 0;
+        }
+    } else if (m_sortBy == QLatin1String("size") && a.size != b.size) {
+        return a.size > b.size;
+    }
+    return m_oldestFirst ? a.date < b.date : a.date > b.date;
+}
+
+// Sections follow the order: days for date, each sender for From, Flagged
+// or Unread ahead of the days for those, and none for subject and size.
+QString MessageModel::sectionFor(const MessageRow &r) const
+{
+    if (r.pinned) {
+        return sectionOf(r.date, true);
+    }
+    if (m_sortBy == QLatin1String("from")) {
+        return r.outgoing ? r.to : r.fromName.isEmpty() ? r.fromAddress : r.fromName;
+    }
+    if (m_sortBy == QLatin1String("subject") || m_sortBy == QLatin1String("size")) {
+        return QString();
+    }
+    if (m_sortBy == QLatin1String("flagged") && r.flagged) {
+        return tr("Flagged");
+    }
+    if (m_sortBy == QLatin1String("unread") && r.unread) {
+        return tr("Unread");
+    }
+    return sectionOf(r.date, false);
+}
+
+void MessageModel::resort()
+{
+    beginResetModel();
+    std::stable_sort(m_all.begin(), m_all.end(), [this](const MessageRow &a, const MessageRow &b) {
+        return before(a, b);
+    });
+    applyFilter();
+    endResetModel();
 }
 
 void MessageModel::setConversations(bool on)
@@ -146,7 +357,7 @@ QVariant MessageModel::data(const QModelIndex &index, int role) const
     case TimeRole:
         return timeLabel(r->date);
     case SectionRole:
-        return sectionOf(r->date, r->pinned);
+        return sectionFor(*r);
     case UnreadRole:
         return r->unread;
     case FlaggedRole:
@@ -163,6 +374,10 @@ QVariant MessageModel::data(const QModelIndex &index, int role) const
         return r->accountId;
     case ThreadCountRole:
         return m_conversations ? m_threadCounts.value(topic(r->subject), 1) : 1;
+    case CategoriesRole:
+        return categoriesFor(*r);
+    case SizeRole:
+        return r->size;
     }
     return {};
 }
@@ -187,6 +402,8 @@ QHash<int, QByteArray> MessageModel::roleNames() const
         {FolderNameRole, "folderName"},
         {AccountRole, "accountId"},
         {ThreadCountRole, "threadCount"},
+        {CategoriesRole, "categories"},
+        {SizeRole, "size"},
     };
 }
 
@@ -206,11 +423,8 @@ void MessageModel::setFilter(const QString &filter)
 void MessageModel::reset(const QList<MessageRow> &rows)
 {
     QList<MessageRow> sorted = rows;
-    std::stable_sort(sorted.begin(), sorted.end(), [](const MessageRow &a, const MessageRow &b) {
-        if (a.pinned != b.pinned) {
-            return a.pinned;
-        }
-        return a.date > b.date;
+    std::stable_sort(sorted.begin(), sorted.end(), [this](const MessageRow &a, const MessageRow &b) {
+        return before(a, b);
     });
 
     QStringList oldKeys;
@@ -413,8 +627,11 @@ void MessageModel::applyFilter()
             || (m_filter == QLatin1String("attachments") && !r.attachment)) {
             continue;
         }
-        // m_all is newest first, so the first of each topic is the one
-        // the conversation shows.
+        if (m_filter.startsWith(QLatin1String("category:")) && !r.keywords.contains(keywordFor(m_filter.mid(9)))) {
+            continue;
+        }
+        // m_all is in the list's order, so the first of each topic is the
+        // one the conversation shows.
         if (m_conversations && !r.subject.trimmed().isEmpty()) {
             const QString t = topic(r.subject);
             m_threadCounts[t] += 1;

@@ -25,6 +25,7 @@ Item {
     required property bool draft
     required property string folderName
     required property int threadCount
+    required property var categories
 
     property bool showFolder: false
     property string highlight
@@ -35,6 +36,18 @@ Item {
 
     readonly property bool current: MailEngine.selection.indexOf(key) >= 0
     readonly property bool hovered: mouse.containsMouse || actions.hovered
+    readonly property bool compact: MailPrefs.density === "compact"
+    readonly property real gap: MailPrefs.density === "roomy" ? 13 : compact ? 5 : 9
+    readonly property real scale: MailPrefs.textScale
+
+    // Each quick action Settings can choose, as Outlook names them.
+    readonly property var actionKinds: ({
+        archive: { icon: "archive", tip: qsTr("Archive"), run: () => MailEngine.archiveKeys([row.key]) },
+        delete: { icon: "trash", tip: qsTr("Delete"), run: () => MailEngine.removeKeys([row.key]) },
+        flag: { icon: "flag", tip: row.flagged ? qsTr("Clear flag") : qsTr("Flag"), run: () => MailEngine.setFlaggedKeys([row.key], !row.flagged) },
+        read: { icon: "read-unread", tip: row.unread ? qsTr("Mark as read") : qsTr("Mark as unread"), run: () => MailEngine.setReadKeys([row.key], row.unread) },
+        pin: { icon: "pin", tip: row.pinned ? qsTr("Unpin") : qsTr("Pin"), run: () => MailEngine.togglePin(row.key) }
+    })
 
     // Wraps each match in the search in bold (MailMsSearch.dc).
     function marked(text) {
@@ -46,7 +59,7 @@ Item {
         return plain.replace(new RegExp("(" + escaped + ")", "ig"), "<b>$1</b>");
     }
 
-    implicitHeight: content.implicitHeight + 18
+    implicitHeight: content.implicitHeight + row.gap * 2
     Accessible.role: Accessible.ListItem
     Accessible.name: unread ? qsTr("Unread, %1, %2, %3").arg(from).arg(subject).arg(time) : qsTr("%1, %2, %3").arg(from).arg(subject).arg(time)
     Accessible.selected: current
@@ -155,7 +168,7 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: 14
         anchors.top: parent.top
-        anchors.topMargin: 6
+        anchors.topMargin: row.gap - 3
         spacing: 2
 
         HoverHandler {
@@ -173,37 +186,17 @@ Item {
                 id: actionRow
                 anchors.centerIn: parent
                 spacing: 0
-                CommandButton {
-                    iconOnly: true
-                    iconName: "trash"
-                    tip: qsTr("Delete")
-                    implicitWidth: 28
-                    implicitHeight: 26
-                    onClicked: MailEngine.removeKeys([row.key])
-                }
-                CommandButton {
-                    iconOnly: true
-                    iconName: "read-unread"
-                    tip: row.unread ? qsTr("Mark as read") : qsTr("Mark as unread")
-                    implicitWidth: 28
-                    implicitHeight: 26
-                    onClicked: MailEngine.setReadKeys([row.key], row.unread)
-                }
-                CommandButton {
-                    iconOnly: true
-                    iconName: "flag"
-                    tip: row.flagged ? qsTr("Clear flag") : qsTr("Flag")
-                    implicitWidth: 28
-                    implicitHeight: 26
-                    onClicked: MailEngine.setFlaggedKeys([row.key], !row.flagged)
-                }
-                CommandButton {
-                    iconOnly: true
-                    iconName: "pin"
-                    tip: row.pinned ? qsTr("Unpin") : qsTr("Pin")
-                    implicitWidth: 28
-                    implicitHeight: 26
-                    onClicked: MailEngine.togglePin(row.key)
+                Repeater {
+                    model: (MailPrefs.quickActions || []).filter(kind => row.actionKinds[kind] !== undefined).slice(0, 4)
+                    delegate: CommandButton {
+                        required property string modelData
+                        iconOnly: true
+                        iconName: row.actionKinds[modelData].icon
+                        tip: row.actionKinds[modelData].tip
+                        implicitWidth: 28
+                        implicitHeight: 26
+                        onClicked: row.actionKinds[modelData].run()
+                    }
                 }
             }
         }
@@ -216,7 +209,7 @@ Item {
         anchors.top: parent.top
         anchors.leftMargin: 20
         anchors.rightMargin: 18
-        anchors.topMargin: 9
+        anchors.topMargin: row.gap
         spacing: 11
 
         SenderBadge {
@@ -237,7 +230,7 @@ Item {
                 UI.Label {
                     Layout.fillWidth: true
                     text: row.draft ? qsTr("[Draft] ") + row.from : row.from
-                    size: 13.5
+                    size: 13.5 * row.scale
                     font.weight: row.unread ? UI.Style.weightSemiBold : UI.Style.weightRegular
                     color: row.draft ? UI.Style.danger : UI.Style.ink
                     elide: Text.ElideRight
@@ -250,18 +243,21 @@ Item {
                 }
                 MailIcon {
                     visible: row.pinned
+                    opacity: actions.visible ? 0 : 1
                     name: "pin"
                     size: 14
                     color: UI.Style.inkMuted
                 }
                 MailIcon {
                     visible: row.attachment
+                    opacity: actions.visible ? 0 : 1
                     name: "paperclip"
                     size: 14
                     color: UI.Style.inkMuted
                 }
                 MailIcon {
                     visible: row.flagged
+                    opacity: actions.visible ? 0 : 1
                     name: "flag"
                     size: 14
                     color: UI.Style.danger
@@ -276,26 +272,36 @@ Item {
                     Layout.fillWidth: true
                     text: row.marked(row.subject)
                     textFormat: Text.StyledText
-                    size: 13
+                    size: 13 * row.scale
                     font.weight: row.unread ? UI.Style.weightSemiBold : UI.Style.weightRegular
                     color: UI.Style.ink
                     elide: Text.ElideRight
                 }
+                // The quick actions sit over this line's end while the
+                // pointer is on the row, so the time steps aside for them.
                 UI.Label {
                     text: row.time
-                    size: 12
+                    size: 12 * row.scale
                     color: UI.Style.inkMuted
+                    opacity: actions.visible ? 0 : 1
                 }
             }
 
             UI.Label {
                 Layout.fillWidth: true
-                visible: text.length > 0
+                visible: text.length > 0 && !row.compact
                 text: row.showFolder ? row.folderName + "  " + row.preview : row.preview
-                size: 12.5
+                size: 12.5 * row.scale
                 color: UI.Style.inkMuted
                 elide: Text.ElideRight
                 maximumLineCount: 1
+            }
+
+            CategoryTags {
+                Layout.fillWidth: true
+                Layout.topMargin: 4
+                model: row.categories
+                textSize: 11.5 * row.scale
             }
         }
     }

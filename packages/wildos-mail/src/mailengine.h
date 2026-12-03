@@ -213,6 +213,8 @@ public:
     Q_INVOKABLE void toggleRead(const QString &key);
     Q_INVOKABLE void toggleFlag(const QString &key);
     Q_INVOKABLE void togglePin(const QString &key);
+    // Puts a category on the messages, or takes it off.
+    Q_INVOKABLE void setCategory(const QStringList &keys, const QString &name, bool on);
     Q_INVOKABLE void remove(const QString &key);
     Q_INVOKABLE void archive(const QString &key);
     Q_INVOKABLE void reportJunk(const QString &key);

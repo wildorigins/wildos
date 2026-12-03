@@ -85,6 +85,10 @@ struct MessageRow {
     bool outgoing = false;
     QString toAddress;
     QDateTime snoozedUntil;
+    qint64 size = 0;
+    // The message's keywords (IMAP keywords, Camel's user flags); those that
+    // name a category show as coloured tags.
+    QStringList keywords;
 
     bool operator==(const MessageRow &) const = default;
 
@@ -107,6 +111,14 @@ class MessageModel : public QAbstractListModel
     // Settings > Mail > Group messages into conversations, off by default:
     // one row per conversation topic, showing its newest message.
     Q_PROPERTY(bool conversations READ conversations WRITE setConversations NOTIFY conversationsChanged)
+    // The list header's Sort menu, as Outlook's: date, from, subject, size,
+    // flagged first or unread first, newest or oldest on top. Kept for each
+    // folder; sortScope names the folder on view.
+    Q_PROPERTY(QString sortBy READ sortBy WRITE setSortBy NOTIFY sortChanged)
+    Q_PROPERTY(bool oldestFirst READ oldestFirst WRITE setOldestFirst NOTIFY sortChanged)
+    Q_PROPERTY(QString sortScope READ sortScope WRITE setSortScope NOTIFY sortChanged)
+    // [{name, colour}]: the categories messages can carry, in order.
+    Q_PROPERTY(QVariantList categories READ categories NOTIFY categoriesChanged)
 
 public:
     enum Roles {
@@ -127,6 +139,8 @@ public:
         FolderNameRole,
         AccountRole,
         ThreadCountRole,
+        CategoriesRole,
+        SizeRole,
     };
 
     explicit MessageModel(QObject *parent = nullptr);
@@ -150,6 +164,37 @@ public:
     }
     void setConversations(bool on);
     static QString topic(const QString &subject);
+
+    QString sortBy() const
+    {
+        return m_sortBy;
+    }
+    void setSortBy(const QString &by);
+    bool oldestFirst() const
+    {
+        return m_oldestFirst;
+    }
+    void setOldestFirst(bool oldest);
+    QString sortScope() const
+    {
+        return m_sortScope;
+    }
+    void setSortScope(const QString &scope);
+
+    QVariantList categories() const
+    {
+        return m_categories;
+    }
+    Q_INVOKABLE void addCategory(const QString &name, const QString &colour);
+    Q_INVOKABLE void removeCategory(const QString &name);
+    Q_INVOKABLE void setCategoryColour(const QString &name, const QString &colour);
+    // [{name, colour}] for one message, for the reading pane.
+    Q_INVOKABLE QVariantList categoriesOf(const QString &key) const;
+    Q_INVOKABLE bool hasCategory(const QString &key, const QString &name) const;
+    // The keyword a category is stored as on the message. IMAP keywords are
+    // plain ASCII words, so other names are written as a hex form that only
+    // Wild OS reads back.
+    static QString keywordFor(const QString &name);
 
     // Replaces every row; keeps the view where it was when the same rows
     // come back with a flag changed.
@@ -189,9 +234,22 @@ Q_SIGNALS:
     void filterChanged();
     void conversationsChanged();
     void countChanged();
+    void sortChanged();
+    void categoriesChanged();
 
 private:
     void applyFilter();
+    bool before(const MessageRow &a, const MessageRow &b) const;
+    QString sectionFor(const MessageRow &r) const;
+    QVariantList categoriesFor(const MessageRow &r) const;
+    void resort();
+    void loadSort();
+    void saveCategories();
+
+    QString m_sortBy = QStringLiteral("date");
+    bool m_oldestFirst = false;
+    QString m_sortScope;
+    QVariantList m_categories;
 
     QString m_filter = QStringLiteral("all");
     bool m_conversations = false;
