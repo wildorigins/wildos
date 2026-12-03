@@ -5,6 +5,7 @@
 #include <QObject>
 #include <QPointer>
 #include <QSet>
+#include <QThreadPool>
 #include <QTimer>
 #include <QUrl>
 #include <QVariantList>
@@ -344,6 +345,10 @@ public:
 
     // Runs work on a worker thread, then done on this one.
     void run(std::function<void()> work, std::function<void()> done = {});
+    // For reading what is already on this PC: its own workers, so the mail
+    // list never waits behind server work (connecting, checking folders,
+    // downloading mail to keep).
+    void runLocal(std::function<void()> work, std::function<void()> done = {});
 
 Q_SIGNALS:
     void accountsChanged();
@@ -487,6 +492,7 @@ private:
     int m_loading = 0;
     bool m_online = true;
     QTimer m_reloadTimer;
+    QThreadPool m_localPool;
     QTimer m_pollTimer;
     QHash<QString, QDateTime> m_lastCheck;
     void pollDue();

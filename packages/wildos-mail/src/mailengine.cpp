@@ -326,6 +326,10 @@ MailEngine::MailEngine(QObject *parent)
     m_transferTick.setInterval(250);
     connect(&m_transferTick, &QTimer::timeout, this, &MailEngine::transferChanged);
 
+    // Reading the mail kept on this PC takes a few workers at most; the
+    // shared pool stays free for the servers.
+    m_localPool.setMaxThreadCount(3);
+
     m_reloadTimer.setSingleShot(true);
     m_reloadTimer.setInterval(250);
     connect(&m_reloadTimer, &QTimer::timeout, this, [this]() {
@@ -514,6 +518,53 @@ void MailEngine::run(std::function<void()> work, std::function<void()> done)
     });
 }
 
+void MailEngine::runLocal(std::function<void()> work, std::function<void()> done)
+{
+    QPointer<MailEngine> self(this);
+    m_localPool.start([self, work, done]() {
+        work();
+        if (done && self) {
+            QMetaObject::invokeMethod(self, done, Qt::QueuedConnection);
+        }
+    });
+}
+
+namespace
+{
+// Camel counts the age limit in its own units; the slider's steps are whole
+// days, weeks, months or years.
+CamelTimeUnit keepUnit(int days)
+{
+    if (days >= 365) {
+        return CAMEL_TIME_UNIT_YEARS;
+    }
+    if (days >= 30) {
+        return CAMEL_TIME_UNIT_MONTHS;
+    }
+    if (days % 7 == 0 && days > 0) {
+        return CAMEL_TIME_UNIT_WEEKS;
+    }
+    return CAMEL_TIME_UNIT_DAYS;
+}
+
+int keepValue(int days)
+{
+    if (days <= 0) {
+        return 1;
+    }
+    switch (keepUnit(days)) {
+    case CAMEL_TIME_UNIT_YEARS:
+        return days / 365;
+    case CAMEL_TIME_UNIT_MONTHS:
+        return qMax(1, qRound(days / 30.4));
+    case CAMEL_TIME_UNIT_WEEKS:
+        return days / 7;
+    default:
+        return days;
+    }
+}
+}
+
 void MailEngine::configure(CamelService *store, CamelService *smtp, const Account &account) const
 {
     if (store) {
@@ -527,9 +578,9 @@ void MailEngine::configure(CamelService *store, CamelService *smtp, const Accoun
                      "check-all", TRUE,
                      "use-subscriptions", FALSE,
                      "stay-synchronized", account.keepAll,
-                     "limit-by-age", account.keepAll && account.keepMonths > 0,
-                     "limit-unit", CAMEL_TIME_UNIT_MONTHS,
-                     "limit-value", account.keepMonths > 0 ? account.keepMonths : 1,
+                     "limit-by-age", account.keepAll && account.keepDays > 0,
+                     "limit-unit", keepUnit(account.keepDays),
+                     "limit-value", keepValue(account.keepDays),
                      "auth-mechanism", account.signsInWithOAuth() ? "XOAUTH2" : nullptr,
                      nullptr);
         g_object_unref(settings);
@@ -744,7 +795,10 @@ void MailEngine::listFolders(const QString &id)
     g_object_ref(store);
     const QString provider = account->provider;
     auto entries = std::make_shared<QList<FolderEntry>>();
-    run([store, id, provider, entries]() {
+    // Before the account connects this reads the folder list kept on this
+    // PC; afterwards it asks the server.
+    const auto start = m_live[id].connected ? &MailEngine::run : &MailEngine::runLocal;
+    (this->*start)([store, id, provider, entries]() {
         GError *error = nullptr;
         CamelFolderInfo *root = camel_store_get_folder_info_sync(store, nullptr,
                                                                  CamelStoreGetFolderInfoFlags(CAMEL_STORE_FOLDER_INFO_RECURSIVE | CAMEL_STORE_FOLDER_INFO_SUBSCRIBED),
@@ -1172,7 +1226,7 @@ void MailEngine::reloadMessages()
     }
     // The Outbox is files on this PC, read in one go.
     if (outbox) {
-        run([outboxAccount, rows]() {
+        runLocal([outboxAccount, rows]() {
             const QDir dir(outboxDir(outboxAccount));
             for (const QFileInfo &file : dir.entryInfoList({QStringLiteral("*.eml")}, QDir::Files)) {
                 CamelMimeMessage *message = camel_mime_message_new();
@@ -1208,7 +1262,7 @@ void MailEngine::reloadMessages()
         auto folderRows = std::make_shared<QList<MessageRow>>();
         auto isInbox = std::make_shared<bool>(false);
         const bool outgoing = outgoingFolders.contains(folderKey);
-        run([this, accountId, full, folderRows, isInbox, outgoing]() {
+        runLocal([this, accountId, full, folderRows, isInbox, outgoing]() {
             GError *error = nullptr;
             CamelFolder *folder = folderSync(accountId, full, &error);
             g_clear_error(&error);

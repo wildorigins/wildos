@@ -304,27 +304,52 @@ ColumnLayout {
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         spacing: 6
-                        UI.Label {
-                            text: qsTr("Keep mail on this PC from")
-                            size: 12
-                            color: UI.Style.inkMuted
+                        // Outlook's "Download email from the past" slider, with
+                        // "only what I open" below its shortest step.
+                        readonly property var keepSteps: [
+                            { days: -1, text: qsTr("Only what I open") },
+                            { days: 3, text: qsTr("3 days") },
+                            { days: 7, text: qsTr("1 week") },
+                            { days: 14, text: qsTr("2 weeks") },
+                            { days: 30, text: qsTr("1 month") },
+                            { days: 91, text: qsTr("3 months") },
+                            { days: 182, text: qsTr("6 months") },
+                            { days: 365, text: qsTr("1 year") },
+                            { days: 730, text: qsTr("2 years") },
+                            { days: 1825, text: qsTr("5 years") },
+                            { days: 0, text: qsTr("All") }
+                        ]
+                        readonly property int keepIndex: {
+                            const days = row.account.keepAll === false ? -1 : (row.account.keepDays || 0);
+                            const i = keepSteps.findIndex(step => step.days === days);
+                            return i >= 0 ? i : keepSteps.length - 1;
                         }
-                        UI.ComboBox {
-                            id: keepBox
+                        RowLayout {
                             Layout.fillWidth: true
-                            readonly property var choices: [
-                                { value: 0, text: qsTr("All time") },
-                                { value: 12, text: qsTr("The last year") },
-                                { value: 3, text: qsTr("The last 3 months") },
-                                { value: 1, text: qsTr("The last month") },
-                                { value: -1, text: qsTr("Only what I open") }
-                            ]
-                            model: choices
-                            currentIndex: choices.findIndex(c => c.value === (row.account.keepAll === false ? -1 : (row.account.keepMonths || 0)))
-                            onActivated: function (i) {
+                            UI.Label {
+                                Layout.fillWidth: true
+                                text: qsTr("Keep mail on this PC from the past")
+                                size: 12
+                                color: UI.Style.inkMuted
+                            }
+                            UI.Label {
+                                text: parent.parent.keepSteps[Math.round(keepSlider.value)].text
+                                size: 12
+                            }
+                        }
+                        UI.Slider {
+                            id: keepSlider
+                            Layout.fillWidth: true
+                            accessibleName: qsTr("Keep mail on this PC from the past")
+                            from: 0
+                            to: parent.keepSteps.length - 1
+                            stepSize: 1
+                            value: parent.keepIndex
+                            onMoved: {
+                                const step = parent.keepSteps[Math.round(value)];
                                 const a = MailEngine.account(row.accountId);
-                                a.keepAll = choices[i].value !== -1;
-                                a.keepMonths = Math.max(0, choices[i].value);
+                                a.keepAll = step.days !== -1;
+                                a.keepDays = Math.max(0, step.days);
                                 MailEngine.updateAccount(a);
                             }
                         }

@@ -73,7 +73,7 @@ QVariantMap Account::toMap() const
         {QStringLiteral("user"), user},
         {QStringLiteral("auth"), auth},
         {QStringLiteral("keepAll"), keepAll},
-        {QStringLiteral("keepMonths"), keepMonths},
+        {QStringLiteral("keepDays"), keepDays},
         {QStringLiteral("checkEvery"), checkEvery},
         {QStringLiteral("signature"), signature},
         {QStringLiteral("signatureNew"), signatureNew},
@@ -104,7 +104,13 @@ Account Account::fromMap(const QVariantMap &map)
     a.user = map.value(QStringLiteral("user")).toString();
     a.auth = map.value(QStringLiteral("auth"), QStringLiteral("password")).toString();
     a.keepAll = map.value(QStringLiteral("keepAll"), true).toBool();
-    a.keepMonths = map.value(QStringLiteral("keepMonths"), 0).toInt();
+    if (map.contains(QStringLiteral("keepDays"))) {
+        a.keepDays = map.value(QStringLiteral("keepDays")).toInt();
+    } else {
+        // Saved in months before the setting became Outlook's slider.
+        const int months = map.value(QStringLiteral("keepMonths"), 0).toInt();
+        a.keepDays = months >= 12 ? 365 * (months / 12) : months >= 3 ? 91 : months > 0 ? 30 : 0;
+    }
     a.checkEvery = map.value(QStringLiteral("checkEvery"), 0).toInt();
     a.signature = map.value(QStringLiteral("signature")).toString();
     a.signatureNew = map.value(QStringLiteral("signatureNew")).toString();

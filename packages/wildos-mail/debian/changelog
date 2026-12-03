@@ -1,3 +1,12 @@
+wildos-mail (0.2.20) trixie; urgency=medium
+
+  * Mail kept on this PC shows straight away, without waiting for accounts
+    to connect and download.
+  * How far back each account keeps mail on this PC is an Outlook-style
+    slider, from 3 days to all mail.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 15:30:00 +0000
+
 wildos-mail (0.2.19) trixie; urgency=medium
 
   * Mail no longer crashes a few seconds after opening while a large

@@ -41,8 +41,9 @@ struct Account {
     // Keep every message on this PC for offline reading and search, or only
     // the newest.
     bool keepAll = true;
-    // How far back keepAll keeps mail, in months; 0 is everything.
-    int keepMonths = 0;
+    // How far back keepAll keeps mail, in days; 0 is everything. Outlook's
+    // steps: 3, 7, 14, 30, 91, 182, 365, 730 or 1825.
+    int keepDays = 0;
     // How often to look for new mail, in minutes: 0 as it arrives (IMAP
     // IDLE), -1 only when asked.
     int checkEvery = 0;
