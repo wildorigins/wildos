@@ -72,11 +72,22 @@ for suite in $SUITES; do
     [ "$(sed -n 's/^Suite: //p' "$TMP/$suite.Release")" = "$suite" ] || die "$suite's InRelease names another suite"
     until=$(sed -n 's/^Valid-Until: //p' "$TMP/$suite.Release")
     [ -n "$until" ] && [ "$(date -u -d "$until" +%s)" -gt "$(date -u +%s)" ] || die "$suite's InRelease has expired ($until)"
-    want=$(awk '/^SHA256:/ { s = 1; next } /^[^ ]/ { s = 0 } s && $3 == "main/binary-amd64/Packages" { print $1 " " $2 }' "$TMP/$suite.Release")
-    [ -n "$want" ] || die "$suite's InRelease lists no main/binary-amd64/Packages"
-    fetch "$REPO/dists/$suite/main/binary-amd64/Packages" "$TMP/$suite.Packages"
-    [ "$(sha256sum < "$TMP/$suite.Packages" | cut -d' ' -f1) $(stat -c %s "$TMP/$suite.Packages")" = "$want" ] \
-        || die "$suite's Packages does not match its signed InRelease"
+    # Each architecture's index the Release lists (i386 holds the 32-bit
+    # halves of rebuilds such as MangoHud); "all" packages are in both.
+    : > "$TMP/$suite.Packages"
+    for arch in amd64 i386; do
+        want=$(awk -v f="main/binary-$arch/Packages" '/^SHA256:/ { s = 1; next } /^[^ ]/ { s = 0 } s && $3 == f { print $1 " " $2 }' "$TMP/$suite.Release")
+        if [ -z "$want" ]; then
+            [ "$arch" = amd64 ] && die "$suite's InRelease lists no main/binary-amd64/Packages"
+            continue
+        fi
+        fetch "$REPO/dists/$suite/main/binary-$arch/Packages" "$TMP/$suite.$arch.Packages"
+        [ "$(sha256sum < "$TMP/$suite.$arch.Packages" | cut -d' ' -f1) $(stat -c %s "$TMP/$suite.$arch.Packages")" = "$want" ] \
+            || die "$suite's $arch Packages does not match its signed InRelease"
+        cat "$TMP/$suite.$arch.Packages" >> "$TMP/$suite.Packages"
+        # Two indexes run together: a blank line keeps their entries apart.
+        echo >> "$TMP/$suite.Packages"
+    done
     awk -v suite="$suite" '
         function flush() {
             if (p != "") { if (src == "") src = p; print suite "\t" p "\t" v "\t" src "\t" f "\t" h "\t" sz }
@@ -87,6 +98,9 @@ for suite in $SUITES; do
         /^$/ { flush() } END { flush() }' "$TMP/$suite.Packages" >> "$TMP/index"
     say "$suite: signed $(sed -n 's/^Date: //p' "$TMP/$suite.Release"), $(grep -c '^Package: ' "$TMP/$suite.Packages") packages"
 done
+
+# An "all" package is in every architecture's index; once is enough.
+sort -u -o "$TMP/index" "$TMP/index"
 
 # Debian's current versions, as build.sh's own apt-cache calls see them.
 apt-get update -qq

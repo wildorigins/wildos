@@ -409,6 +409,7 @@ done
 # build/patches/mangohud. Cached like Kvantum.
 (
     cd "$WORK"
+    package=mangohud
     dsc=mangohud_0.8.4+dfsg-1.dsc
     dsc_sha256=7b5c4e0c7d538ca3369ad20395e94206da52d98cd4a770317465705fc0d95870
     version=0.8.4+dfsg-1
@@ -447,9 +448,21 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b -Pnocheck >/dev/null
+        # And for i386, the same version, which 32-bit games load and which
+        # apt only installs beside the 64-bit one when the versions match.
+        # Cross-built; the i386 build tools go again after, so the packages
+        # built next see the same system as before.
+        dpkg --add-architecture i386
+        apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get install -y -qq crossbuild-essential-i386 >/dev/null
+        DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq -a i386 . >/dev/null
+        DEB_BUILD_OPTIONS="nocheck parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -B -a i386 -Pnocheck >/dev/null
+        DEBIAN_FRONTEND=noninteractive apt-get purge -y -qq crossbuild-essential-i386 $(dpkg-query -W -f '${binary:Package}\n' | grep ':i386$') >/dev/null
+        DEBIAN_FRONTEND=noninteractive apt-get autoremove -y -qq >/dev/null
+        dpkg --remove-architecture i386
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../mangohud_*+wildos[0-9]*_*.deb "$fill/"
+        cp ../mangohud_*+wildos[0-9]*_amd64.deb ../mangohud_*+wildos[0-9]*_i386.deb "$fill/"
         cd "$WORK" && rm -rf mangohud-src
         # Another build may have made the same one meanwhile; either copy is good.
         mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"

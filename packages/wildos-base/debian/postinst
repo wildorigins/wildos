@@ -57,6 +57,15 @@ retire_other_brave_sources() {
 
 if [ "$1" = "configure" ]; then
     retire_other_brave_sources
+    # The update repository has i386 packages too: the 32-bit halves of what
+    # 32-bit games load, such as MangoHud, which apt installs only beside a
+    # 64-bit copy of the same version. Only the Architectures line changes,
+    # as Settings changes only Suites for the beta channel, so the file isn't
+    # replaced from under that. A PC without 32-bit programs just reads the
+    # small index.
+    if [ -f /etc/apt/sources.list.d/wildos.sources ]; then
+        sed -i 's/^Architectures: amd64$/Architectures: amd64 i386/' /etc/apt/sources.list.d/wildos.sources
+    fi
     # base-files owns /usr/lib/os-release. A diversion keeps its copy on disk
     # under another name, so base-files upgrades never overwrite the Wild OS
     # identity.
