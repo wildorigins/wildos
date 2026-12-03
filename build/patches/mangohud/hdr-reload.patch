@@ -1,0 +1,22 @@
+Description: A config reload keeps the swapchain transfer function
+ The notifier reparses into a copy of the params taken when it started,
+ before the swapchain set the transfer function, so changing the config
+ file while an HDR game runs drew the overlay in SDR colours.
+Author: Wild OS Developers <dev@wildos.io>
+---
+--- a/src/notify.cpp
++++ b/src/notify.cpp
+@@ -25,6 +25,13 @@
+                 // In the case of IN_DELETE_SELF, some editors may do a save-to-temp-file/delete-original/move-temp-file
+                 // so sleep a little to let file to be replaced
+                 std::this_thread::sleep_for(std::chrono::milliseconds(100));
++                {
++                    // The swapchain's transfer function (HDR10, scRGB) is set
++                    // after this copy was made, so take it from the live
++                    // params or the reload would draw HDR in SDR colours.
++                    std::lock_guard<std::mutex> lk(nt->mutex);
++                    local_params.transfer_function = nt->params->transfer_function;
++                }
+                 parse_overlay_config(&local_params, getenv("MANGOHUD_CONFIG"), false);
+                 if ((event->mask & IN_DELETE_SELF) || (nt->params->config_file_path != local_params.config_file_path)) {
+                     SPDLOG_DEBUG("Watching config file: {}", local_params.config_file_path.c_str());

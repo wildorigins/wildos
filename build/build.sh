@@ -402,6 +402,60 @@ done
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
+# MangoHud, which draws the performance overlay in Settings > Steam and
+# games, from Debian's newer release: trixie's 0.7.2 draws HDR games' overlay
+# in SDR colours (grey, washed out), 0.8 converts them for HDR10 and scRGB.
+# Debian's own source for it, pinned by checksum, with the patches from
+# build/patches/mangohud. Cached like Kvantum.
+(
+    cd "$WORK"
+    dsc=mangohud_0.8.4+dfsg-1.dsc
+    dsc_sha256=7b5c4e0c7d538ca3369ad20395e94206da52d98cd4a770317465705fc0d95870
+    version=0.8.4+dfsg-1
+    stamp=$(cat "$SRC"/build/patches/mangohud/*.patch | sha256sum | cut -c1-12)
+    cached="$REBUILDS/mangohud/$version$(wildos_suffix mangohud)-$stamp"
+    if [ ! -d "$cached" ]; then
+        log "Building patched MangoHud $version"
+        rm -rf mangohud-src && mkdir mangohud-src && cd mangohud-src
+        pool=https://deb.debian.org/debian/pool/main/m/mangohud
+        # The builder has Python, not curl.
+        get() {
+            python3 -I -c 'import sys, urllib.request, shutil
+with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "wb") as f:
+    shutil.copyfileobj(r, f, 1 << 20)' "$pool/$1" "$1"
+        }
+        get "$dsc"
+        echo "$dsc_sha256  $dsc" | sha256sum -c --quiet
+        # The .dsc names its files with their checksums, which dpkg-source
+        # checks as it unpacks.
+        sed -n '/^Checksums-Sha256:/,/^[^ ]/p' "$dsc" | awk 'NF == 3 {print $3}' | while read -r f; do
+            get "$f"
+        done
+        dpkg-source -x "$dsc" mangohud >/dev/null
+        cd mangohud
+        DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq . >/dev/null
+        for patch in "$SRC"/build/patches/mangohud/*.patch; do
+            cp "$patch" debian/patches/
+            basename "$patch" >> debian/patches/series
+        done
+        {
+            printf 'mangohud (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix mangohud)" "$SUITE"
+            printf '  * Debian %s rebuilt for %s.\n' "$version" "$SUITE"
+            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/mangohud" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            cat debian/changelog
+        } > debian/changelog.new
+        mv debian/changelog.new debian/changelog
+        DEB_BUILD_OPTIONS="nocheck parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b -Pnocheck >/dev/null
+        fill="$cached.part.$BASHPID"
+        rm -rf "$fill" && mkdir -p "$fill"
+        cp ../mangohud_*+wildos[0-9]*_*.deb "$fill/"
+        cd "$WORK" && rm -rf mangohud-src
+        # Another build may have made the same one meanwhile; either copy is good.
+        mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
+    fi
+    cp "$cached"/*.deb "$WORK/repo/"
+)
 # QTermWidget, the terminal inside Wild OS Terminal, with the patches from
 # build/patches/qtermwidget (the cursor follows a word an input method such
 # as Vietnamese Telex is still composing). Cached like Calamares.

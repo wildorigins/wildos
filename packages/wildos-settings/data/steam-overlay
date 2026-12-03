@@ -11,8 +11,13 @@ if ls /usr/share/vulkan/implicit_layer.d/MangoHud*.json >/dev/null 2>&1; then
     [ -f "$config/wildos.conf" ] && export MANGOHUD_CONFIGFILE="$config/wildos.conf"
     [ -f "$config/wildos-presets.conf" ] && export MANGOHUD_PRESETSFILE="$config/wildos-presets.conf"
     # $LIB is the dynamic linker's, so 32-bit and 64-bit programs each load
-    # their own copy.
-    lib='/usr/$LIB/mangohud/libMangoHud_opengl.so'
+    # their own copy. MangoHud 0.8 preloads its shim, which loads the OpenGL
+    # part only in programs that use OpenGL; 0.7 had only the OpenGL library.
+    if [ -e /usr/lib/x86_64-linux-gnu/mangohud/libMangoHud_shim.so ]; then
+        lib='/usr/$LIB/mangohud/libMangoHud_shim.so'
+    else
+        lib='/usr/$LIB/mangohud/libMangoHud_opengl.so'
+    fi
     case ":${LD_PRELOAD-}:" in
     *":$lib:"*) ;;
     *) export LD_PRELOAD="${LD_PRELOAD:+$LD_PRELOAD:}$lib" ;;

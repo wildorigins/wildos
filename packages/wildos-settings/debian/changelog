@@ -1,3 +1,12 @@
+wildos-settings (0.1.164) trixie; urgency=medium
+
+  * The performance overlay's Bar level is only as wide as its readings.
+  * Turning the overlay on no longer fails where the 32-bit MangoHud is a
+    different version from the 64-bit one; it then installs only the 64-bit.
+  * Valve's Steam starts with MangoHud 0.8's preload shim when it is there.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 22:15:00 +0000
+
 wildos-settings (0.1.163) trixie; urgency=medium
 
   * The performance overlay switch works with Valve's Steam package too, in

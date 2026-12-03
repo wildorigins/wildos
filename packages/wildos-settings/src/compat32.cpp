@@ -43,12 +43,15 @@ KConfigGroup overlayGroup()
 
 // The readings for each detail level, in the order they show. Every level
 // lists its own: MangoHud puts a preset's lines first and the main file's
-// after, so the main file holds only the look and the keys.
+// after, so the main file holds only the look and the keys. The bar is only
+// as wide as its readings: MangoHud stretches it across the screen unless
+// told not to.
 const char *const presets = R"([preset 1]
 fps_only
 
 [preset 2]
 horizontal
+horizontal_stretch=0
 hud_compact
 fps
 frametime

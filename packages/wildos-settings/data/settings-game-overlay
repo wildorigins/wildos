@@ -70,9 +70,15 @@ point() {
 case "${1:-} ${2:-}" in
 "system on")
     packages=mangohud
-    # 32-bit games need the 32-bit layer and library.
+    # 32-bit games need the 32-bit layer and library, which has to be the
+    # same version as the 64-bit one. Wild OS ships a newer 64-bit MangoHud
+    # than Debian, so the 32-bit one goes in only where it matches.
     if dpkg --print-foreign-architectures | grep -qx i386; then
-        packages="$packages mangohud:i386"
+        main=$(apt-cache policy mangohud:amd64 | sed -n 's/^  Candidate: //p')
+        other=$(apt-cache policy mangohud:i386 | sed -n 's/^  Candidate: //p')
+        if [ -n "$main" ] && [ "$main" = "$other" ]; then
+            packages="$packages mangohud:i386"
+        fi
     fi
     # shellcheck disable=SC2086
     DEBIAN_FRONTEND=noninteractive apt-get -y -q --no-install-recommends \
