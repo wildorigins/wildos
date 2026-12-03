@@ -178,9 +178,11 @@ FocusScope {
             };
         }
         case "bluetooth": {
-            const device = bluetooth.connectedDevices.length > 0 ? bluetooth.connectedDevices[0].name : "";
+            const device = bluetooth.enabled && bluetooth.connectedDevices.length > 0 ? bluetooth.connectedDevices[0].name : "";
+            // Named after the connected device, as the Wi-Fi tile is after
+            // its network and as Windows 11 does.
             return {
-                label: "Bluetooth",
+                label: device.length > 0 ? device : "Bluetooth",
                 status: !bluetooth.enabled ? qsTr("Off") : device.length > 0 ? device : qsTr("Not connected"),
                 icon: Icons.bluetooth,
                 fill: "",
