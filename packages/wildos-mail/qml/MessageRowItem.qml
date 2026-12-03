@@ -59,6 +59,16 @@ Item {
         return plain.replace(new RegExp("(" + escaped + ")", "ig"), "<b>$1</b>");
     }
 
+    // The preview line of a search result with the words found marked, as
+    // the search board marks them.
+    function markedPreview(text) {
+        const plain = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const escaped = highlight.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const mark = UI.Style.dark ? "#5c4a12" : "#ffe9a8";
+        return "<span style=\"white-space:pre\">" + plain.replace(new RegExp("(" + escaped + ")", "ig"),
+            "<span style=\"background-color:" + mark + "; color:" + UI.Style.ink + "\">$1</span>") + "</span>";
+    }
+
     implicitHeight: content.implicitHeight + row.gap * 2
     Accessible.role: Accessible.ListItem
     Accessible.name: unread ? qsTr("Unread, %1, %2, %3").arg(from).arg(subject).arg(time) : qsTr("%1, %2, %3").arg(from).arg(subject).arg(time)
@@ -236,6 +246,12 @@ Item {
                     elide: Text.ElideRight
                 }
                 UI.Label {
+                    visible: row.showFolder
+                    text: row.folderName
+                    size: 12
+                    color: UI.Style.inkMuted
+                }
+                UI.Label {
                     visible: row.threadCount > 1
                     text: row.threadCount
                     size: 11.5
@@ -288,13 +304,28 @@ Item {
             }
 
             UI.Label {
+                id: previewLabel
                 Layout.fillWidth: true
                 visible: text.length > 0 && !row.compact
-                text: row.showFolder ? row.folderName + "  " + row.preview : row.preview
+                readonly property bool marking: row.highlight.length > 0 && row.preview.toLowerCase().indexOf(row.highlight.toLowerCase()) >= 0
+                // Rich text can't elide, so the snippet is cut to the line's
+                // width as plain text first and then marked, which keeps the
+                // ellipsis of every other row.
+                text: marking ? row.markedPreview(previewFit.elidedText) : row.preview
+                textFormat: marking ? Text.RichText : Text.PlainText
                 size: 12.5 * row.scale
                 color: UI.Style.inkMuted
                 elide: Text.ElideRight
+                wrapMode: Text.NoWrap
                 maximumLineCount: 1
+
+                TextMetrics {
+                    id: previewFit
+                    font: previewLabel.font
+                    text: row.preview
+                    elide: Text.ElideRight
+                    elideWidth: previewLabel.width
+                }
             }
 
             CategoryTags {

@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC
 import QtQuick.Layouts
 import WildOS.Mail
 import WildOS.UI as UI
+import "Formats.js" as Formats
 
 // The message list (MailMicrosoft.dc, 392px): the folder's name and the
 // filter button over one list, newest first, grouped by day. No Focused
@@ -36,6 +37,29 @@ Rectangle {
     }
     Component.onCompleted: scopeSort()
 
+    readonly property var options: MailEngine.searchOptions
+    readonly property string scope: options.scope || "all"
+    readonly property string scopeText: scope === "current" ? qsTr("Current folder") : scope === "inbox" ? qsTr("Inbox")
+        : scope === "sent" ? qsTr("Sent items") : qsTr("All folders")
+    // "2026-11-03" as that day here, not as midnight in UTC.
+    function day(text) {
+        const p = String(text || "").split("-");
+        return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : new Date();
+    }
+    readonly property string dateText: {
+        switch (options.date || "") {
+        case "week":
+            return qsTr("Date: this week");
+        case "month":
+            return qsTr("Date: this month");
+        case "year":
+            return qsTr("Date: this year");
+        case "custom":
+            return qsTr("Date: %1 to %2").arg(Qt.locale().toString(day(options.dateFrom), "d MMM")).arg(Qt.locale().toString(day(options.dateTo), "d MMM"));
+        }
+        return qsTr("Date");
+    }
+
     function moveSelection(step) {
         const count = list.count;
         if (count === 0) {
@@ -65,20 +89,15 @@ Rectangle {
                 elide: Text.ElideRight
                 Layout.maximumWidth: pane.width - 120
             }
-            UI.Label {
-                visible: pane.inSearch
-                text: MailEngine.messages.count === 1 ? qsTr("1 message") : qsTr("%1 messages").arg(MailEngine.messages.count)
-                size: 12
-                color: UI.Style.inkMuted
-            }
             UI.Spinner {
-                visible: MailEngine.loading
+                visible: MailEngine.loading || (pane.inSearch && MailEngine.searchBusy)
                 size: 14
             }
             Item {
                 Layout.fillWidth: true
             }
             CommandButton {
+                visible: !pane.inSearch
                 iconOnly: true
                 iconName: "sort-down"
                 tip: qsTr("Sort")
@@ -90,6 +109,13 @@ Rectangle {
                 tip: qsTr("Filter")
                 menu: filterMenu
             }
+            CommandButton {
+                visible: pane.inSearch
+                iconName: "search"
+                text: pane.scopeText
+                tip: qsTr("Search in")
+                menu: searchInMenu
+            }
         }
 
         Rectangle {
@@ -98,6 +124,87 @@ Rectangle {
             Layout.rightMargin: 16
             implicitHeight: 1
             color: UI.Style.borderSubtle
+        }
+
+        // The buttons that narrow the results (MailSearch board), then how
+        // many there are and what was searched.
+        Flow {
+            visible: pane.inSearch
+            Layout.fillWidth: true
+            Layout.leftMargin: 16
+            Layout.rightMargin: 16
+            Layout.topMargin: 10
+            spacing: 6
+
+            RefinerButton {
+                id: fromButton
+                text: pane.options.from ? qsTr("From: %1").arg(pane.options.fromName || pane.options.from) : qsTr("From")
+                active: !!pane.options.from
+                chevron: true
+                onClicked: {
+                    const entries = [{ text: qsTr("Anyone"), radio: true, checked: !pane.options.from, run: () => MailEngine.setSearchOptions({ from: "", fromName: "" }) }];
+                    const senders = MailEngine.searchSenders();
+                    if (senders.length > 0) {
+                        entries.push({ separator: true });
+                    }
+                    for (const s of senders) {
+                        entries.push({ text: s.name, radio: true, checked: pane.options.from === s.address,
+                                       run: () => MailEngine.setSearchOptions({ from: s.address, fromName: s.name }) });
+                    }
+                    fromMenu.entries = entries;
+                    fromMenu.popup(fromButton, 0, fromButton.height + 4);
+                }
+            }
+            RefinerButton {
+                text: pane.dateText
+                active: !!pane.options.date
+                menu: dateMenu
+            }
+            RefinerButton {
+                id: folderButton
+                text: pane.options.folder ? qsTr("Folder: %1").arg(pane.options.folderName) : qsTr("Folder: all")
+                active: !!pane.options.folder
+                chevron: true
+                onClicked: {
+                    const entries = [{ text: qsTr("All"), radio: true, checked: !pane.options.folder, run: () => MailEngine.setSearchOptions({ folder: "", folderName: "" }) },
+                                     { separator: true }];
+                    for (const f of MailEngine.searchFolderChoices()) {
+                        entries.push({ text: f.name, radio: true, checked: pane.options.folder === f.key,
+                                       run: () => MailEngine.setSearchOptions({ folder: f.key, folderName: f.name }) });
+                    }
+                    folderMenu.entries = entries;
+                    folderMenu.popup(folderButton, 0, folderButton.height + 4);
+                }
+            }
+            RefinerButton {
+                text: qsTr("Has attachments")
+                iconName: "paperclip"
+                active: !!pane.options.attachments
+                onClicked: MailEngine.setSearchOption("attachments", !pane.options.attachments)
+            }
+            RefinerButton {
+                text: qsTr("Unread")
+                active: !!pane.options.unread
+                onClicked: MailEngine.setSearchOption("unread", !pane.options.unread)
+            }
+            RefinerButton {
+                text: qsTr("Flagged")
+                active: !!pane.options.flagged
+                onClicked: MailEngine.setSearchOption("flagged", !pane.options.flagged)
+            }
+        }
+        UI.Label {
+            visible: pane.inSearch
+            Layout.fillWidth: true
+            Layout.leftMargin: 16
+            Layout.rightMargin: 16
+            Layout.topMargin: 12
+            Layout.bottomMargin: 2
+            text: MailEngine.messages.count === 1 ? qsTr("1 result, searching subjects and message text")
+                : qsTr("%1 results, searching subjects and message text").arg(MailEngine.messages.count)
+            size: 13
+            color: UI.Style.inkMuted
+            elide: Text.ElideRight
         }
 
         // Filtering keeps a chip on show, so a filtered list is never
@@ -201,7 +308,7 @@ Rectangle {
                     scale = 1;
                 }
                 ListView.onPooled: opacity = 1
-                showFolder: pane.inSearch
+                showFolder: pane.inSearch && MailEngine.inBinOrJunk(key)
                 highlight: pane.inSearch ? MailEngine.searchText : ""
                 onSelected: function (key) {
                     MailEngine.selected = key;
@@ -251,6 +358,99 @@ Rectangle {
             size: 13
             color: UI.Style.inkMuted
         }
+    }
+
+    UI.Menu {
+        id: searchInMenu
+        entries: [
+            { header: qsTr("Search in") },
+            { text: qsTr("All folders"), radio: true, checked: pane.scope === "all", run: () => MailEngine.setSearchOption("scope", "all") },
+            { text: qsTr("Current folder"), radio: true, checked: pane.scope === "current", run: () => MailEngine.setSearchOption("scope", "current") },
+            { text: qsTr("Inbox"), radio: true, checked: pane.scope === "inbox", run: () => MailEngine.setSearchOption("scope", "inbox") },
+            { text: qsTr("Sent items"), radio: true, checked: pane.scope === "sent", run: () => MailEngine.setSearchOption("scope", "sent") },
+            { separator: true },
+            { text: qsTr("Include Deleted items and Junk"), checked: !!pane.options.includeDeleted,
+              run: () => MailEngine.setSearchOption("includeDeleted", !pane.options.includeDeleted) },
+            { text: qsTr("Also search the server"), checked: !!pane.options.server,
+              run: () => MailEngine.setSearchOption("server", !pane.options.server) }
+        ]
+    }
+    UI.Menu {
+        id: fromMenu
+    }
+    UI.Menu {
+        id: folderMenu
+    }
+    UI.Menu {
+        id: dateMenu
+        entries: [
+            { text: qsTr("Any time"), radio: true, checked: !pane.options.date, run: () => MailEngine.setSearchOptions({ date: "", dateFrom: "", dateTo: "" }) },
+            { text: qsTr("This week"), radio: true, checked: pane.options.date === "week", run: () => MailEngine.setSearchOption("date", "week") },
+            { text: qsTr("This month"), radio: true, checked: pane.options.date === "month", run: () => MailEngine.setSearchOption("date", "month") },
+            { text: qsTr("This year"), radio: true, checked: pane.options.date === "year", run: () => MailEngine.setSearchOption("date", "year") },
+            { separator: true },
+            { text: qsTr("Custom\u2026"), radio: true, checked: pane.options.date === "custom", run: () => dateRange.ask() }
+        ]
+    }
+
+    // Custom dates: the first day clicked starts the range and the next
+    // one ends it, as in Calendar's small month.
+    UI.Dialog {
+        id: dateRange
+        title: qsTr("Choose dates")
+
+        property date first: new Date()
+        property date last: new Date()
+        property bool picking: false
+
+        function ask() {
+            const today = new Date();
+            first = pane.options.dateFrom ? pane.day(pane.options.dateFrom) : new Date(today.getFullYear(), today.getMonth(), today.getDate());
+            last = pane.options.dateTo ? pane.day(pane.options.dateTo) : first;
+            picking = false;
+            rangeMonth.month = new Date(last.getFullYear(), last.getMonth(), 1);
+            open();
+        }
+
+        MiniMonth {
+            id: rangeMonth
+            Layout.fillWidth: true
+            showBusy: false
+            rangeFrom: dateRange.first
+            rangeTo: new Date(dateRange.last.getFullYear(), dateRange.last.getMonth(), dateRange.last.getDate() + 1)
+            onPicked: function (d) {
+                if (!dateRange.picking || d < dateRange.first) {
+                    dateRange.first = d;
+                    dateRange.last = d;
+                    dateRange.picking = true;
+                } else {
+                    dateRange.last = d;
+                    dateRange.picking = false;
+                }
+            }
+        }
+        UI.Label {
+            Layout.fillWidth: true
+            text: qsTr("%1 to %2").arg(Formats.longDate(dateRange.first)).arg(Formats.longDate(dateRange.last))
+            size: 13
+            elide: Text.ElideRight
+        }
+
+        buttons: [
+            UI.Button {
+                text: qsTr("Cancel")
+                onClicked: dateRange.close()
+            },
+            UI.Button {
+                kind: "primary"
+                text: qsTr("Search")
+                onClicked: {
+                    const day = d => Qt.formatDate(d, "yyyy-MM-dd");
+                    MailEngine.setSearchOptions({ date: "custom", dateFrom: day(dateRange.first), dateTo: day(dateRange.last) });
+                    dateRange.close();
+                }
+            }
+        ]
     }
 
     UI.Menu {

@@ -6,6 +6,8 @@
 #include <QTemporaryDir>
 #include <QProcess>
 #include <QDirIterator>
+#include <QElapsedTimer>
+#include <QStringDecoder>
 #include <QPointer>
 #include <QGuiApplication>
 #include <fcntl.h>
@@ -2203,6 +2205,192 @@ void MailEngine::createFolder(const QString &accountId, const QString &name, con
 // Searches the summaries kept on this PC: sender, recipients and subject.
 // Camel would send a body search to the server, so Mail doesn't ask for
 // one; nothing typed here leaves the PC.
+namespace
+{
+QByteArray searchQuoted(const QString &text)
+{
+    QByteArray escaped = text.toUtf8();
+    escaped.replace("\\", "\\\\").replace("\"", "\\\"");
+    return "\"" + escaped + "\"";
+}
+
+QByteArray headerMatch(const QString &query)
+{
+    const QByteArray q = searchQuoted(query);
+    return "(or (header-contains \"subject\" " + q + ") (header-contains \"from\" " + q + ") (header-contains \"to\" " + q
+        + ") (header-contains \"cc\" " + q + "))";
+}
+
+QByteArray decodedBytes(CamelDataWrapper *wrapper)
+{
+    GByteArray *bytes = g_byte_array_new();
+    CamelStream *stream = camel_stream_mem_new_with_byte_array(bytes);
+    camel_data_wrapper_decode_to_stream_sync(wrapper, stream, nullptr, nullptr);
+    QByteArray out(reinterpret_cast<const char *>(bytes->data), int(bytes->len));
+    g_object_unref(stream);
+    return out;
+}
+
+QString partText(CamelMimePart *part)
+{
+    const QByteArray bytes = decodedBytes(camel_medium_get_content(CAMEL_MEDIUM(part)));
+    const char *charset = camel_content_type_param(camel_mime_part_get_content_type(part), "charset");
+    QStringDecoder decoder(charset && *charset ? charset : "UTF-8");
+    if (!decoder.isValid()) {
+        decoder = QStringDecoder(QStringDecoder::Utf8);
+    }
+    return decoder(bytes);
+}
+
+// The words a person reads in a message: its plain text, or its HTML with
+// the tags taken out. Attachments are left alone.
+void collectText(CamelMimePart *part, QString &plain, QString &html)
+{
+    CamelDataWrapper *content = camel_medium_get_content(CAMEL_MEDIUM(part));
+    if (!content) {
+        return;
+    }
+    if (CAMEL_IS_MULTIPART(content)) {
+        CamelMultipart *multi = CAMEL_MULTIPART(content);
+        for (guint i = 0; i < camel_multipart_get_number(multi); ++i) {
+            collectText(camel_multipart_get_part(multi, i), plain, html);
+        }
+        return;
+    }
+    const char *disposition = camel_mime_part_get_disposition(part);
+    if (disposition && g_ascii_strcasecmp(disposition, "attachment") == 0) {
+        return;
+    }
+    CamelContentType *type = camel_mime_part_get_content_type(part);
+    if (camel_content_type_is(type, "text", "plain")) {
+        plain += partText(part) + QLatin1Char('\n');
+    } else if (camel_content_type_is(type, "text", "html")) {
+        html += partText(part) + QLatin1Char('\n');
+    }
+}
+
+QString readableText(CamelMimeMessage *message)
+{
+    QString plain;
+    QString html;
+    collectText(CAMEL_MIME_PART(message), plain, html);
+    if (!plain.trimmed().isEmpty()) {
+        return plain.simplified();
+    }
+    static const QRegularExpression hidden(QStringLiteral("<(style|script|head)[^>]*>.*?</\\1>"),
+                                           QRegularExpression::CaseInsensitiveOption | QRegularExpression::DotMatchesEverythingOption);
+    static const QRegularExpression tags(QStringLiteral("<[^>]*>"));
+    html.remove(hidden);
+    html.replace(tags, QStringLiteral(" "));
+    html.replace(QLatin1String("&nbsp;"), QLatin1String(" ")).replace(QLatin1String("&amp;"), QLatin1String("&"));
+    html.replace(QLatin1String("&lt;"), QLatin1String("<")).replace(QLatin1String("&gt;"), QLatin1String(">"));
+    html.replace(QLatin1String("&quot;"), QLatin1String("\"")).replace(QLatin1String("&#39;"), QLatin1String("'"));
+    return html.simplified();
+}
+
+// A line of the message around the words found, as the list shows it.
+QString snippetAround(const QString &text, qsizetype at, qsizetype length)
+{
+    // About as much as one line of the list holds at its usual width.
+    qsizetype start = qMax<qsizetype>(0, at - 30);
+    qsizetype end = qMin<qsizetype>(text.size(), at + length + 50);
+    while (end < text.size() && end > at + length && !text.at(end).isSpace()) {
+        --end;
+    }
+    while (start > 0 && start < at && !text.at(start - 1).isSpace()) {
+        ++start;
+    }
+    QString out = text.mid(start, end - start).trimmed();
+    if (start > 0) {
+        out.prepend(QChar(0x2026));
+    }
+    if (end < text.size()) {
+        out.append(QChar(0x2026));
+    }
+    return out;
+}
+
+struct Candidate {
+    QString accountId;
+    QString folder;
+    QString uid;
+    qint64 date = 0;
+};
+}
+
+QList<QPair<QString, QString>> MailEngine::searchFolderList() const
+{
+    const QString only = m_searchOptions.value(QStringLiteral("folder")).toString();
+    if (!only.isEmpty()) {
+        const qsizetype sep = only.indexOf(keySep);
+        if (sep > 0) {
+            return {{only.left(sep), only.mid(sep + 1)}};
+        }
+    }
+    const QString scope = m_searchOptions.value(QStringLiteral("scope"), QStringLiteral("all")).toString();
+    if (scope == QLatin1String("current")) {
+        return currentFolders();
+    }
+    const bool bins = m_searchOptions.value(QStringLiteral("includeDeleted")).toBool();
+    QList<QPair<QString, QString>> folders;
+    for (const Account &a : m_store.accounts()) {
+        for (const FolderEntry &f : m_live.value(a.id).folders) {
+            if (scope == QLatin1String("inbox") || scope == QLatin1String("sent")) {
+                if (f.role == scope) {
+                    folders.append({a.id, f.fullName});
+                }
+            } else if (bins || (f.role != QLatin1String("trash") && f.role != QLatin1String("junk"))) {
+                folders.append({a.id, f.fullName});
+            }
+        }
+    }
+    return folders;
+}
+
+QByteArray MailEngine::searchRefiners() const
+{
+    QByteArrayList parts;
+    const QString from = m_searchOptions.value(QStringLiteral("from")).toString();
+    if (!from.isEmpty()) {
+        parts << "(header-contains \"from\" " + searchQuoted(from) + ")";
+    }
+    const QString date = m_searchOptions.value(QStringLiteral("date")).toString();
+    const QDate today = QDate::currentDate();
+    QDate since;
+    QDate until;
+    if (date == QLatin1String("week")) {
+        since = today.addDays(1 - today.dayOfWeek());
+    } else if (date == QLatin1String("month")) {
+        since = QDate(today.year(), today.month(), 1);
+    } else if (date == QLatin1String("year")) {
+        since = QDate(today.year(), 1, 1);
+    } else if (date == QLatin1String("custom")) {
+        since = m_searchOptions.value(QStringLiteral("dateFrom")).toDate();
+        until = m_searchOptions.value(QStringLiteral("dateTo")).toDate().addDays(1);
+    }
+    if (since.isValid()) {
+        parts << "(> (get-sent-date) " + QByteArray::number(QDateTime(since, QTime(0, 0)).toSecsSinceEpoch() - 1) + ")";
+    }
+    if (until.isValid()) {
+        parts << "(< (get-sent-date) " + QByteArray::number(QDateTime(until, QTime(0, 0)).toSecsSinceEpoch()) + ")";
+    }
+    if (m_searchOptions.value(QStringLiteral("attachments")).toBool()) {
+        parts << "(system-flag \"Attachments\")";
+    }
+    if (m_searchOptions.value(QStringLiteral("unread")).toBool()) {
+        parts << "(not (system-flag \"Seen\"))";
+    }
+    if (m_searchOptions.value(QStringLiteral("flagged")).toBool()) {
+        parts << "(system-flag \"Flagged\")";
+    }
+    return parts.join(' ');
+}
+
+// Search runs in passes: the subjects and names kept on this PC first, at
+// once; then the text of every message kept on this PC, newest first, the
+// rows arriving as they are found; and, when asked, the server for mail
+// not kept here. Each pass adds to the results without disturbing what is
+// already shown, and a new search stops the old one's passes.
 void MailEngine::search(const QString &text)
 {
     const QString query = text.trimmed();
@@ -2220,45 +2408,277 @@ void MailEngine::search(const QString &text)
     Q_EMIT searchChanged();
     Q_EMIT folderChanged();
 
-    QList<QPair<QString, QString>> folders;
-    for (const Account &a : m_store.accounts()) {
-        for (const FolderEntry &f : m_live.value(a.id).folders) {
-            if (f.role != QLatin1String("trash") && f.role != QLatin1String("junk")) {
-                folders.append({a.id, f.fullName});
-            }
-        }
+    if (m_searchCancel) {
+        *m_searchCancel = true;
     }
+    auto cancel = std::make_shared<std::atomic_bool>(false);
+    m_searchCancel = cancel;
     const int generation = ++m_generation;
-    auto rows = std::make_shared<QList<MessageRow>>();
-    run([this, folders, query, rows]() {
-        QByteArray escaped = query.toUtf8();
-        escaped.replace("\\", "\\\\").replace("\"", "\\\"");
-        const QByteArray expr = "(match-all (or (header-contains \"subject\" \"" + escaped + "\") (header-contains \"from\" \"" + escaped
-            + "\") (header-contains \"to\" \"" + escaped + "\") (header-contains \"cc\" \"" + escaped + "\")))";
+    // The last results stay on show until the first pass of this one is
+    // ready, so typing never flashes the list empty.
+    m_searchFresh = true;
+
+    const QList<QPair<QString, QString>> folders = searchFolderList();
+    const QByteArray refiners = searchRefiners();
+    const QByteArray textMatch = headerMatch(query);
+    const QByteArray headerExpr = "(match-all (and " + textMatch + " " + refiners + "))";
+    const QByteArray restExpr = "(match-all (and (not " + textMatch + ") " + refiners + "))";
+    const bool server = m_searchOptions.value(QStringLiteral("server")).toBool();
+    m_searchPasses = server ? 2 : 1;
+    Q_EMIT searchBusyChanged();
+
+    QPointer<MailEngine> self(this);
+    runLocal([this, self, folders, query, headerExpr, restExpr, cancel, generation]() {
+        QList<MessageRow> found;
+        QList<Candidate> rest;
+        QHash<QString, CamelFolder *> opened;
         for (const auto &[accountId, full] : folders) {
+            if (*cancel) {
+                return;
+            }
             CamelFolder *folder = folderSync(accountId, full, nullptr);
             if (!folder) {
                 continue;
             }
-            GPtrArray *uids = camel_folder_search_by_expression(folder, expr.constData(), nullptr, nullptr);
+            opened.insert(accountId + keySep + full, folder);
+            camel_folder_summary_prepare_fetch_all(camel_folder_get_folder_summary(folder), nullptr);
+            if (GPtrArray *uids = camel_folder_search_by_expression(folder, headerExpr.constData(), nullptr, nullptr)) {
+                for (guint i = 0; i < uids->len; ++i) {
+                    if (CamelMessageInfo *mi = camel_folder_get_message_info(folder, static_cast<const char *>(uids->pdata[i]))) {
+                        if (!(camel_message_info_get_flags(mi) & CAMEL_MESSAGE_DELETED)) {
+                            found.append(rowFrom(accountId, full, mi));
+                        }
+                        g_object_unref(mi);
+                    }
+                }
+                camel_folder_search_free(folder, uids);
+            }
+            if (GPtrArray *uids = camel_folder_search_by_expression(folder, restExpr.constData(), nullptr, nullptr)) {
+                for (guint i = 0; i < uids->len; ++i) {
+                    if (CamelMessageInfo *mi = camel_folder_get_message_info(folder, static_cast<const char *>(uids->pdata[i]))) {
+                        if (!(camel_message_info_get_flags(mi) & CAMEL_MESSAGE_DELETED)) {
+                            rest.append({accountId, full, str(camel_message_info_get_uid(mi)), qint64(camel_message_info_get_date_sent(mi))});
+                        }
+                        g_object_unref(mi);
+                    }
+                }
+                camel_folder_search_free(folder, uids);
+            }
+        }
+        QMetaObject::invokeMethod(self, [self, generation, found]() {
+            if (self) {
+                self->addSearchRows(generation, found);
+            }
+        }, Qt::QueuedConnection);
+
+        // Message text, read from the copies kept on this PC only, so a
+        // message never kept here is never fetched just to be searched.
+        std::sort(rest.begin(), rest.end(), [](const Candidate &a, const Candidate &b) {
+            return a.date > b.date;
+        });
+        QList<MessageRow> batch;
+        QElapsedTimer sinceSent;
+        sinceSent.start();
+        for (const Candidate &c : std::as_const(rest)) {
+            if (*cancel) {
+                return;
+            }
+            CamelFolder *folder = opened.value(c.accountId + keySep + c.folder);
+            CamelMimeMessage *message = folder ? camel_folder_get_message_cached(folder, c.uid.toUtf8().constData(), nullptr) : nullptr;
+            if (!message) {
+                continue;
+            }
+            const QString body = readableText(message);
+            g_object_unref(message);
+            const qsizetype at = body.indexOf(query, 0, Qt::CaseInsensitive);
+            if (at < 0) {
+                continue;
+            }
+            if (CamelMessageInfo *mi = camel_folder_get_message_info(folder, c.uid.toUtf8().constData())) {
+                MessageRow row = rowFrom(c.accountId, c.folder, mi);
+                row.preview = snippetAround(body, at, query.size());
+                batch.append(row);
+                g_object_unref(mi);
+            }
+            if (!batch.isEmpty() && sinceSent.elapsed() > 250) {
+                QMetaObject::invokeMethod(self, [self, generation, batch]() {
+                    if (self) {
+                        self->addSearchRows(generation, batch);
+                    }
+                }, Qt::QueuedConnection);
+                batch.clear();
+                sinceSent.restart();
+            }
+        }
+        QMetaObject::invokeMethod(self, [self, generation, batch]() {
+            if (self) {
+                self->addSearchRows(generation, batch);
+            }
+        }, Qt::QueuedConnection);
+    }, [this, generation]() {
+        searchPassDone(generation);
+    });
+
+    if (!server) {
+        return;
+    }
+    // The server: only accounts connected now, and the text match goes to
+    // the server through Camel's IMAP search.
+    QList<QPair<QString, QString>> online;
+    for (const auto &pair : folders) {
+        if (m_online && m_live.value(pair.first).connected) {
+            online.append(pair);
+        }
+    }
+    const QByteArray serverExpr = "(match-all (and (body-contains " + searchQuoted(query) + ") " + refiners + "))";
+    auto serverRows = std::make_shared<QList<MessageRow>>();
+    run([this, online, serverExpr, serverRows, cancel]() {
+        for (const auto &[accountId, full] : online) {
+            if (*cancel) {
+                return;
+            }
+            CamelFolder *folder = folderSync(accountId, full, nullptr);
+            if (!folder) {
+                continue;
+            }
+            GPtrArray *uids = camel_folder_search_by_expression(folder, serverExpr.constData(), nullptr, nullptr);
             if (!uids) {
                 continue;
             }
             for (guint i = 0; i < uids->len; ++i) {
                 if (CamelMessageInfo *mi = camel_folder_get_message_info(folder, static_cast<const char *>(uids->pdata[i]))) {
                     if (!(camel_message_info_get_flags(mi) & CAMEL_MESSAGE_DELETED)) {
-                        rows->append(rowFrom(accountId, full, mi));
+                        serverRows->append(rowFrom(accountId, full, mi));
                     }
                     g_object_unref(mi);
                 }
             }
             camel_folder_search_free(folder, uids);
         }
-    }, [this, generation, rows]() {
-        if (generation == m_generation) {
-            m_messageModel->reset(*rows);
-        }
+    }, [this, generation, serverRows]() {
+        addSearchRows(generation, *serverRows);
+        searchPassDone(generation);
     });
+}
+
+void MailEngine::addSearchRows(int generation, const QList<MessageRow> &rows)
+{
+    if (generation != m_generation || !searching()) {
+        return;
+    }
+    bool added = m_searchFresh;
+    if (m_searchFresh) {
+        m_searchFresh = false;
+        m_searchRows.clear();
+        m_searchKeys.clear();
+    }
+    for (const MessageRow &r : rows) {
+        const QString key = r.key();
+        if (!m_searchKeys.contains(key)) {
+            m_searchKeys.insert(key);
+            m_searchRows.append(r);
+            added = true;
+        }
+    }
+    if (added) {
+        m_messageModel->reset(m_searchRows);
+    }
+}
+
+void MailEngine::searchPassDone(int generation)
+{
+    if (generation != m_generation || m_searchPasses == 0) {
+        return;
+    }
+    --m_searchPasses;
+    Q_EMIT searchBusyChanged();
+}
+
+void MailEngine::setSearchOption(const QString &name, const QVariant &value)
+{
+    setSearchOptions({{name, value}});
+}
+
+void MailEngine::setSearchOptions(const QVariantMap &values)
+{
+    bool changed = false;
+    for (auto it = values.cbegin(); it != values.cend(); ++it) {
+        const QVariant &value = it.value();
+        const bool unset = !value.isValid() || value.isNull() || (value.typeId() == QMetaType::QString && value.toString().isEmpty())
+            || (value.typeId() == QMetaType::Bool && !value.toBool());
+        if (unset ? !m_searchOptions.contains(it.key()) : m_searchOptions.value(it.key()) == value) {
+            continue;
+        }
+        changed = true;
+        if (unset) {
+            m_searchOptions.remove(it.key());
+        } else {
+            m_searchOptions.insert(it.key(), value);
+        }
+    }
+    if (!changed) {
+        return;
+    }
+    if (searching()) {
+        search(m_searchText);
+    } else {
+        Q_EMIT searchChanged();
+    }
+}
+
+QVariantList MailEngine::searchSenders() const
+{
+    QHash<QString, int> counts;
+    QHash<QString, QString> names;
+    for (const MessageRow &r : m_searchRows) {
+        const QString address = r.fromAddress.toLower();
+        if (address.isEmpty()) {
+            continue;
+        }
+        counts[address] += 1;
+        if (!names.contains(address)) {
+            names.insert(address, r.fromName.isEmpty() ? r.fromAddress : r.fromName);
+        }
+    }
+    QStringList addresses = counts.keys();
+    std::sort(addresses.begin(), addresses.end(), [&counts](const QString &a, const QString &b) {
+        return counts.value(a) > counts.value(b) || (counts.value(a) == counts.value(b) && a < b);
+    });
+    QVariantList out;
+    for (const QString &address : addresses.mid(0, 8)) {
+        out.append(QVariantMap{{QStringLiteral("name"), names.value(address)}, {QStringLiteral("address"), address}});
+    }
+    return out;
+}
+
+QVariantList MailEngine::searchFolderChoices() const
+{
+    QVariantList out;
+    const bool several = m_store.accounts().size() > 1;
+    for (const Account &a : m_store.accounts()) {
+        for (const FolderEntry &f : m_live.value(a.id).folders) {
+            const QString label = folderLabel(a.id, f.fullName);
+            out.append(QVariantMap{{QStringLiteral("key"), a.id + keySep + f.fullName},
+                                   {QStringLiteral("name"), several ? QStringLiteral("%1, %2").arg(label, a.name) : label}});
+        }
+    }
+    return out;
+}
+
+bool MailEngine::inBinOrJunk(const QString &key) const
+{
+    QString accountId;
+    QString folder;
+    QString uid;
+    if (!splitKey(key, &accountId, &folder, &uid)) {
+        return false;
+    }
+    for (const FolderEntry &f : m_live.value(accountId).folders) {
+        if (f.fullName == folder) {
+            return f.role == QLatin1String("trash") || f.role == QLatin1String("junk");
+        }
+    }
+    return false;
 }
 
 namespace
@@ -2387,6 +2807,20 @@ void MailEngine::clearSearch()
         return;
     }
     m_searchText.clear();
+    if (m_searchCancel) {
+        *m_searchCancel = true;
+    }
+    // Where to look stays as chosen, as Outlook keeps it; the narrowing
+    // starts afresh with the next search.
+    for (const char *refiner : {"from", "date", "dateFrom", "dateTo", "folder", "attachments", "unread", "flagged"}) {
+        m_searchOptions.remove(QLatin1String(refiner));
+    }
+    m_searchRows.clear();
+    m_searchKeys.clear();
+    if (m_searchPasses > 0) {
+        m_searchPasses = 0;
+        Q_EMIT searchBusyChanged();
+    }
     Q_EMIT searchChanged();
     Q_EMIT folderChanged();
     reloadMessages();

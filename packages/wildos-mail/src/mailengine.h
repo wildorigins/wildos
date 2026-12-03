@@ -73,6 +73,14 @@ class MailEngine : public QObject
     Q_PROPERTY(QVariantList problems READ problems NOTIFY problemsChanged)
     Q_PROPERTY(QString searchText READ searchText NOTIFY searchChanged)
     Q_PROPERTY(bool searching READ searching NOTIFY searchChanged)
+    // Where search looks and how it is narrowed (the Search in menu and the
+    // buttons under the box): scope (all, current, inbox or sent),
+    // includeDeleted, server, from, date (week, month, year or custom, with
+    // dateFrom and dateTo), folder (an account and folder key, with
+    // folderName), attachments, unread and flagged.
+    Q_PROPERTY(QVariantMap searchOptions READ searchOptions NOTIFY searchChanged)
+    // Message text is still being read, or the server still asked.
+    Q_PROPERTY(bool searchBusy READ searchBusy NOTIFY searchBusyChanged)
     Q_PROPERTY(int outboxCount READ outboxCount NOTIFY outboxChanged)
     Q_PROPERTY(QString syncStatus READ syncStatus NOTIFY syncStatusChanged)
     Q_PROPERTY(bool passwordInWallet READ passwordInWallet CONSTANT)
@@ -168,6 +176,14 @@ public:
     {
         return !m_searchText.isEmpty();
     }
+    QVariantMap searchOptions() const
+    {
+        return m_searchOptions;
+    }
+    bool searchBusy() const
+    {
+        return m_searchPasses > 0;
+    }
     int outboxCount() const;
     QString syncStatus() const
     {
@@ -236,6 +252,16 @@ public:
 
     Q_INVOKABLE void search(const QString &text);
     Q_INVOKABLE void clearSearch();
+    Q_INVOKABLE void setSearchOption(const QString &name, const QVariant &value);
+    // Several at once, searching again only once.
+    Q_INVOKABLE void setSearchOptions(const QVariantMap &values);
+    // The senders in the results so far, most frequent first, for the From
+    // button: [{name, address}].
+    Q_INVOKABLE QVariantList searchSenders() const;
+    // Every folder search can be narrowed to: [{key, name}].
+    Q_INVOKABLE QVariantList searchFolderChoices() const;
+    // Whether a message sits in Deleted items or Junk, which results name.
+    Q_INVOKABLE bool inBinOrJunk(const QString &key) const;
     // For People and Tasks, from the summaries on this PC as search is,
     // without touching the message list. Mail from or to an address,
     // newest first, answered with foundWith: [{key, subject, preview,
@@ -435,6 +461,7 @@ Q_SIGNALS:
     void autoReplyLoaded(const QString &accountId, const QVariantMap &settings);
     void autoReplySaved(const QString &accountId, bool ok, const QString &message, bool needsSignIn);
     void searchChanged();
+    void searchBusyChanged();
     void outboxChanged();
     void syncStatusChanged();
     void syncingChanged();
@@ -575,6 +602,16 @@ private:
     bool m_restoringFolder = false;
     QString m_selected;
     QString m_searchText;
+    QVariantMap m_searchOptions;
+    QList<MessageRow> m_searchRows;
+    QSet<QString> m_searchKeys;
+    std::shared_ptr<std::atomic_bool> m_searchCancel;
+    int m_searchPasses = 0;
+    bool m_searchFresh = false;
+    QList<QPair<QString, QString>> searchFolderList() const;
+    QByteArray searchRefiners() const;
+    void addSearchRows(int generation, const QList<MessageRow> &rows);
+    void searchPassDone(int generation);
     QString m_syncStatus;
     int m_generation = 0;
     int m_loading = 0;
