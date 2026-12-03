@@ -84,15 +84,26 @@ UI.AppWindow {
         compose({ subject: qsTr("FW: %1").arg(title) });
         composePane.composer.addAttachment(file);
     }
+    // Windows made with no parent belong to the JavaScript engine, which
+    // deletes any it can no longer reach: a reply window vanished as soon
+    // as typing made it collect. Each is held here until it closes.
+    property var popups: []
+    function keep(w) {
+        popups = popups.concat([w]);
+        w.closing.connect(() => {
+            popups = popups.filter(p => p !== w);
+        });
+        return w;
+    }
     // A reply from an opened message, or the message being written here
     // moved out by Pop out, in a window of its own.
     function composeInWindow(data) {
-        const w = composeWindow.createObject(null, { main: window });
+        const w = keep(composeWindow.createObject(null, { main: window }));
         w.pane.start(data || {});
         return w;
     }
     function popOut() {
-        const w = composeWindow.createObject(null, { main: window });
+        const w = keep(composeWindow.createObject(null, { main: window }));
         w.pane.adopt(composePane);
         composing = false;
         return w;
@@ -139,7 +150,7 @@ UI.AppWindow {
         MailEngine.setFlaggedKeys(keys, anyUnflagged);
     }
     function openMessage(key) {
-        messageWindow.createObject(null, { messageKey: key, main: window });
+        keep(messageWindow.createObject(null, { messageKey: key, main: window }));
     }
     function openLink(url) {
         if (url.startsWith("mailto:")) {

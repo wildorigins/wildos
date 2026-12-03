@@ -1,3 +1,10 @@
+wildos-mail (0.2.27) trixie; urgency=medium
+
+  * Reply and message windows no longer vanish a few seconds after they
+    open: nothing held on to them, so they were cleared away as unused.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 20:38:08 +0000
+
 wildos-mail (0.2.26) trixie; urgency=medium
 
   * The message being written uses the full width of the pane or window
