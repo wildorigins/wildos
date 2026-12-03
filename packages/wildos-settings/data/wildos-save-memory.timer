@@ -1,0 +1,11 @@
+[Unit]
+Description=Compress idle memory every few minutes
+
+# Turned on and off per person from Settings > Power > Memory (Save memory).
+# Off by default: Speed first leaves memory as it is.
+[Timer]
+OnStartupSec=3min
+OnUnitActiveSec=3min
+
+[Install]
+WantedBy=timers.target

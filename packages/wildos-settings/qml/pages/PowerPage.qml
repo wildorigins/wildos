@@ -128,6 +128,33 @@ PageScroll {
         }
     }
 
+    // How memory is used: Speed first leaves it alone; Save memory
+    // compresses what hasn't been used for a while into zram.
+    UI.Card {
+        Layout.fillWidth: true
+        visible: SaveMemory.available
+
+        Column {
+            width: parent.width
+
+            UI.SettingRow {
+                iconName: "memory"
+                title: qsTr("Memory")
+                description: SaveMemory.on
+                    ? qsTr("Compresses memory that hasn't been used for a while. Apps can take a moment longer to open after the PC has been idle.")
+                    : qsTr("Memory is left as it is, so apps open as fast as they can.")
+
+                UI.ComboBox {
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: qsTr("Memory")
+                    model: [{ value: false, text: qsTr("Speed first") }, { value: true, text: qsTr("Save memory") }]
+                    currentIndex: SaveMemory.on ? 1 : 0
+                    onActivated: index => SaveMemory.setOn(model[index].value)
+                }
+            }
+        }
+    }
+
     // Hyper-threading, for the whole PC: Linux apps and games as well as
     // Windows mode. A boot option, so a change offers a restart.
     UI.Card {

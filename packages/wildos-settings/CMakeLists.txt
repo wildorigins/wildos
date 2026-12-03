@@ -100,6 +100,7 @@ qt_add_qml_module(wildos-settings
         src/startupdisk.cpp src/startupdisk.h
         src/phonelink.cpp src/phonelink.h
         src/freespace.cpp src/freespace.h
+        src/savememory.cpp src/savememory.h
         src/firewall.cpp src/firewall.h
         src/advanced.cpp src/advanced.h
         src/history.cpp src/history.h
@@ -209,6 +210,10 @@ install(FILES data/wildos-history.socket data/wildos-history@.service data/wildo
 # Settings with systemctl --user.
 install(FILES data/wildos-free-space.service data/wildos-free-space.timer
     DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
+# Save memory, switched on per person from Settings > Power > Memory.
+install(FILES data/wildos-save-memory.service data/wildos-save-memory.timer
+    DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
+install(PROGRAMS data/wildos-save-memory DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
 # The first start-up after NVIDIA's driver is installed: back to the open
 # driver when no desktop appears (graphics-driver-trial).
 install(FILES data/wildos-graphics-driver-trial.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)

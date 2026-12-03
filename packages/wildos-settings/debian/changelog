@@ -1,3 +1,11 @@
+wildos-settings (0.1.160) trixie; urgency=medium
+
+  * Settings > Power has a Memory choice. Save memory compresses memory
+    that hasn't been used for a while, so the PC uses less; Speed first,
+    the default, leaves it as it is.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 20:45:00 +0000
+
 wildos-settings (0.1.158) trixie; urgency=medium
 
   * The performance overlay for games has its own card on the Steam and

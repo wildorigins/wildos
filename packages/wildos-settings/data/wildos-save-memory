@@ -1,0 +1,73 @@
+#!/bin/sh
+# Settings > Power > Memory, Save memory: compresses memory the person's
+# programs haven't touched for a while into zram, the compressed swap in
+# RAM that every Wild OS install has. Run every few minutes by
+# wildos-save-memory.timer while the option is on; each run is one pass.
+#
+# Only anonymous memory is taken (swappiness=max): it lands in zram at about
+# a fifth of its size, and the kernel takes the coldest pages first. Cached
+# files are left alone, since dropping them would only mean reading them
+# from disk again.
+set -u
+
+cg=/sys/fs/cgroup/user.slice/user-$(id -u).slice/user@$(id -u).service
+[ -w "$cg/app.slice/memory.reclaim" ] || exit 0
+
+# Never while a game runs (wildos-game-performance leaves this in place).
+[ -e "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/wildos-gaming" ] && exit 0
+
+# zram must be on and have plenty of room: nothing may spill into the
+# swap file on disk, which sits below zram in priority.
+room=$(awk '$1 ~ /^\/dev\/zram/ {free += ($3 - $4) * 1024} END {printf "%d", free}' /proc/swaps)
+[ "${room:-0}" -gt 1073741824 ] || exit 0
+
+state="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/wildos-save-memory"
+mkdir -p "$state"
+
+stat_of() {
+    awk -v k="$2" '$1 == k {print $2}' "$cg/$1/memory.stat"
+}
+
+# The screen is locked, or logind says the session is idle: only then is
+# the desktop itself (plasmashell, KWin) given a pass.
+idle() {
+    session=$(loginctl show-user "$(id -un)" -p Display --value 2>/dev/null)
+    [ -n "$session" ] && [ "$(loginctl show-session "$session" -p IdleHint --value 2>/dev/null)" = yes ] && return 0
+    busctl --user call org.freedesktop.ScreenSaver /ScreenSaver org.freedesktop.ScreenSaver GetActive 2>/dev/null | grep -q true
+}
+
+# share: the part of a slice's inactive anonymous memory to compress.
+pass() {
+    slice=$1 share=$2
+    inactive=$(stat_of "$slice" inactive_anon)
+    refault=$(stat_of "$slice" workingset_refault_anon)
+    [ -n "$inactive" ] && [ -n "$refault" ] || return 0
+    last="$state/$slice.refault"
+    taken="$state/$slice.taken"
+    # Pages coming back since the last pass means it compressed memory
+    # still in use; skip this slice once and let it settle.
+    if [ -f "$last" ] && [ -f "$taken" ]; then
+        back=$(( (refault - $(cat "$last")) * 4096 ))
+        if [ "$(cat "$taken")" -gt 0 ] && [ "$back" -gt $(( $(cat "$taken") / 4 )) ]; then
+            echo "$refault" > "$last"
+            echo 0 > "$taken"
+            return 0
+        fi
+    fi
+    amount=$(( inactive * share / 100 ))
+    [ "$amount" -gt $(( room / 2 )) ] && amount=$(( room / 2 ))
+    if [ "$amount" -ge 4194304 ]; then
+        echo "$amount swappiness=max" > "$cg/$slice/memory.reclaim" 2>/dev/null
+    else
+        amount=0
+    fi
+    echo "$refault" > "$last"
+    echo "$amount" > "$taken"
+}
+
+pass app.slice 100
+pass background.slice 100
+if idle; then
+    pass session.slice 50
+fi
+exit 0

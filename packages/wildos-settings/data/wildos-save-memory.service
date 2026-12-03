@@ -1,0 +1,9 @@
+[Unit]
+Description=Compress memory that hasn't been used for a while
+ConditionPathExists=/dev/zram0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/wildos/wildos-save-memory
+Nice=19
+IOSchedulingClass=idle
