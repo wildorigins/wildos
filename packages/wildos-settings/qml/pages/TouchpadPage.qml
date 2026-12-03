@@ -118,6 +118,25 @@ PageScroll {
                     }
                 }
 
+                // KWin multiplies each two-finger scroll by this; 1 is
+                // libinput's own speed, which many touchpads find too fast.
+                UI.SettingRow {
+                    id: scrollSpeedRow
+                    title: qsTr("Scrolling speed")
+                    readonly property real factor: page.pad ? (page.pad.scrollFactor || 1) : 1
+
+                    UI.Slider {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 240
+                        accessibleName: qsTr("Scrolling speed")
+                        from: 1
+                        to: 20
+                        stepSize: 1
+                        value: Math.round(scrollSpeedRow.factor * 10)
+                        onMoved: InputDevices.set("touchpad", "scrollFactor", value / 10)
+                    }
+                }
+
                 UI.SettingRow {
                     visible: page.has("supportsNaturalScroll")
                     title: qsTr("Scrolling follows your fingers")
