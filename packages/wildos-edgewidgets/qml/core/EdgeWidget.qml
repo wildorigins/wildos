@@ -75,7 +75,7 @@ Item {
         readonly property color tint: widget.overclock ? Qt.alpha(Style.accent, 0.14) : Qt.rgba(0, 0, 0, 0.18)
         readonly property int blur: widget.overclock ? 22 : 24
         readonly property int offset: widget.overclock ? 0 : 8
-        readonly property int reach: blur + plate.radius
+        readonly property int reach: 2 * blur
 
         function hex(v: real): string {
             return ("0" + Math.round(v * 255).toString(16)).slice(-2);

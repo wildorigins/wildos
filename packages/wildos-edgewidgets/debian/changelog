@@ -1,5 +1,6 @@
-wildos-edgewidgets (0.1.13) trixie; urgency=medium
+wildos-edgewidgets (0.1.14) trixie; urgency=medium
 
+  * Widget card shadows no longer show lines across the cards.
   * The widgets run inside wildos-session with the other Wild OS helpers
     instead of as a program of their own, using less memory.
 

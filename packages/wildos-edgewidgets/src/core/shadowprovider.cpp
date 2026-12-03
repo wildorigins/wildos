@@ -65,12 +65,17 @@ QImage ShadowProvider::requestImage(const QString &id, QSize *size, const QSize 
     const QStringList parts = id.split(QLatin1Char('/'));
     const QColor colour = QColor::fromString(QLatin1Char('#') + parts.value(0));
     const int blur = std::clamp(parts.value(1).toInt(), 0, 64);
-    const int radius = std::clamp(parts.value(2).toInt(), 0, 64);
+    const int radius = std::clamp(parts.value(2).toInt(), 0, std::max(0, blur));
 
-    // The card's corners plus the blur's reach on each side, around one
-    // pixel that BorderImage stretches to the card's length.
+    // The fixed edges (2 x blur each: the blur's reach outside the card and
+    // its fade inside, which also holds the corner) around a plain middle
+    // that BorderImage stretches to the card's length. With the fade wholly
+    // in the edges, stretching the middle can't draw lines across the card
+    // (a one pixel middle did, at the screen's scale). Matches the QML
+    // border, 2 x blur.
     const int pad = blur;
-    const int side = 2 * (pad + radius) + 1;
+    const int middle = 16;
+    const int side = 4 * blur + middle;
     QImage image(side, side, QImage::Format_ARGB32_Premultiplied);
     image.fill(Qt::transparent);
     {
