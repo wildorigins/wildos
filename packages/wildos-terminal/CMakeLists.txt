@@ -43,6 +43,7 @@ target_link_libraries(wildos-terminal PRIVATE
 
 install(TARGETS wildos-terminal RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES data/org.wildos.terminal.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES data/org.wildos.terminal.metainfo.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
 install(DIRECTORY data/schemes DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos-terminal)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by

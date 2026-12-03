@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.wildos.terminal</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Terminal</name>
+  <summary>Type commands for your computer to run</summary>
+  <description>
+    <p>
+      Terminal is the Wild OS command line, laid out like Windows Terminal:
+      tabs in the title bar with a menu of profiles beside them, split
+      panes, and settings that look and work like the rest of Wild OS.
+    </p>
+    <p>
+      It opens with the Homebrew colour scheme, green on black, in Cascadia
+      Mono, and also comes with the Wild OS, Campbell, One Half and
+      Solarized schemes.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.wildos.terminal.desktop</launchable>
+  <icon type="stock">utilities-terminal</icon>
+  <categories>
+    <category>System</category>
+    <category>TerminalEmulator</category>
+  </categories>
+  <provides>
+    <binary>wildos-terminal</binary>
+  </provides>
+  <pkgname>wildos-terminal</pkgname>
+  <url type="homepage">https://wildos.io</url>
+  <developer id="io.wildos">
+    <name>Wild OS</name>
+  </developer>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Tabs, with the Homebrew colours it starts in</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.terminal/1-a9027670.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Split a tab into panes</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.terminal/2-9fc37d99.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Six colour schemes to choose from</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.terminal/3-67fbc9ee.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>One Half Light, for a light terminal</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.terminal/4-1c29b70a.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.12" date="2026-12-03"/>
+  </releases>
+</component>
