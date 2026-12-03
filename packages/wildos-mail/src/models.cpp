@@ -600,11 +600,14 @@ QString MessageModel::keyAt(int i) const
     return r ? r->key() : QString();
 }
 
-QString MessageModel::neighbour(const QString &key) const
+QString MessageModel::neighbour(const QString &key, bool previousFirst) const
 {
     const int i = indexOf(key);
     if (i < 0) {
         return {};
+    }
+    if (previousFirst && i > 0) {
+        return keyAt(i - 1);
     }
     if (i + 1 < m_visible.size()) {
         return keyAt(i + 1);

@@ -36,6 +36,8 @@ wildos-mail (0.2.21) trixie; urgency=medium
     time.
   * People can email a whole group, set a contact's photo and link
     duplicate contacts.
+  * Settings > Layout chooses when a message counts as read and what opens
+    after deleting or archiving, as in Outlook.
 
  -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 19:00:00 +0000
 

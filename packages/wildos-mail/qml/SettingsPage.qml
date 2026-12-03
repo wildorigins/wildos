@@ -332,12 +332,43 @@ Rectangle {
                         UI.SettingRow {
                             Layout.fillWidth: true
                             title: qsTr("Mark as read")
-                            description: qsTr("After a message has been open for 2 seconds")
+                            description: qsTr("When a message you open counts as read.")
+                            // The same keys Mail's engine reads (QSettings mail/...).
+                            Settings {
+                                id: readPrefs
+                                category: "mail"
+                                property int markRead: 2
+                                property string afterRemove: "next"
+                            }
+                            UI.ComboBox {
+                                readonly property var choices: [
+                                    { value: 0, text: qsTr("As soon as I open it") },
+                                    { value: 2, text: qsTr("After 2 seconds") },
+                                    { value: 5, text: qsTr("After 5 seconds") },
+                                    { value: -1, text: qsTr("When I move to another message") },
+                                    { value: -2, text: qsTr("Never, I'll mark them myself") }
+                                ]
+                                model: choices
+                                textRole: "text"
+                                currentIndex: Math.max(0, choices.findIndex(c => c.value === readPrefs.markRead))
+                                onActivated: i => readPrefs.markRead = choices[i].value
+                            }
                         }
                         UI.SettingRow {
                             Layout.fillWidth: true
                             title: qsTr("After deleting or archiving")
-                            description: qsTr("The next message opens")
+                            description: qsTr("What opens once a message leaves the list.")
+                            UI.ComboBox {
+                                readonly property var choices: [
+                                    { value: "next", text: qsTr("The next message") },
+                                    { value: "previous", text: qsTr("The previous message") },
+                                    { value: "list", text: qsTr("Back to the list") }
+                                ]
+                                model: choices
+                                textRole: "text"
+                                currentIndex: Math.max(0, choices.findIndex(c => c.value === readPrefs.afterRemove))
+                                onActivated: i => readPrefs.afterRemove = choices[i].value
+                            }
                         }
                     }
                 }

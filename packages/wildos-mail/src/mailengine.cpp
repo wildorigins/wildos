@@ -426,20 +426,42 @@ void MailEngine::select(const QString &key)
     if (key == m_selected) {
         return;
     }
+    const QString previous = m_selected;
     m_selected = key;
     m_selection = key.isEmpty() ? QStringList() : QStringList{key};
     m_anchor = key;
     Q_EMIT selectedChanged();
-    // A message counts as read once it has been open for two seconds, so
-    // arrowing past it doesn't (Settings > Mail > Mark as read).
-    QTimer::singleShot(2000, this, [this, key]() {
-        if (key != m_selected) {
-            return;
+    // Outlook's choices (Settings > Layout > Mark as read): seconds open
+    // before it counts as read (2 by default, so arrowing past a message
+    // doesn't), -1 when the selection moves on, -2 never.
+    const int markRead = QSettings().value(QStringLiteral("mail/markRead"), 2).toInt();
+    const auto markIfUnread = [this](const QString &k) {
+        if (const MessageRow *r = m_messageModel->row(k); r && r->unread) {
+            setRead(k, true);
         }
-        if (const MessageRow *r = m_messageModel->row(key); r && r->unread) {
-            setRead(key, true);
+    };
+    if (markRead == -1) {
+        if (!previous.isEmpty()) {
+            markIfUnread(previous);
         }
-    });
+    } else if (markRead == 0 && !key.isEmpty()) {
+        markIfUnread(key);
+    } else if (markRead > 0) {
+        QTimer::singleShot(markRead * 1000, this, [this, key, markIfUnread]() {
+            if (key == m_selected) {
+                markIfUnread(key);
+            }
+        });
+    }
+}
+
+QString MailEngine::afterRemoving(const QString &key) const
+{
+    const QString after = QSettings().value(QStringLiteral("mail/afterRemove"), QStringLiteral("next")).toString();
+    if (after == QLatin1String("list")) {
+        return {};
+    }
+    return m_messageModel->neighbour(key, after == QLatin1String("previous"));
 }
 
 int MailEngine::trackersThisWeek() const
@@ -1678,7 +1700,7 @@ void MailEngine::snooze(const QString &key, const QDateTime &until)
     if (!splitKey(key, &accountId, &full, &uid)) {
         return;
     }
-    const QString next = m_messageModel->neighbour(key);
+    const QString next = afterRemoving(key);
     const QByteArray when = until.toString(Qt::ISODate).toUtf8();
     run([this, accountId, full, uid, when]() {
         if (CamelFolder *folder = folderSync(accountId, full, nullptr)) {
@@ -1735,7 +1757,7 @@ void MailEngine::transfer(const QStringList &keys, const QString &targetRole, co
     // The selection moves on to the next message left in the list.
     QString next;
     for (const QString &key : moved) {
-        const QString candidate = m_messageModel->neighbour(key);
+        const QString candidate = afterRemoving(key);
         if (!moved.contains(candidate)) {
             next = candidate;
         }

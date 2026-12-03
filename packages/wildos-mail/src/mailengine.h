@@ -209,6 +209,7 @@ public:
     Q_INVOKABLE void toggleSelect(const QString &key);
     Q_INVOKABLE void extendSelect(const QString &key);
     Q_INVOKABLE void selectAll();
+    QString afterRemoving(const QString &key) const;
 
     // The same actions on several messages at once.
     Q_INVOKABLE void removeKeys(const QStringList &keys);

@@ -222,7 +222,10 @@ public:
     }
     // The row after (or before, at the end) the one going away, for moving
     // the selection along when a message is deleted or archived.
-    QString neighbour(const QString &key) const;
+    // The message the selection moves to when this one leaves the list:
+    // the one below it, or above when previousFirst (Settings > Layout >
+    // After deleting or archiving).
+    QString neighbour(const QString &key, bool previousFirst = false) const;
 
     // How a folder is named in search results.
     std::function<QString(const QString &accountId, const QString &folder)> folderName;
