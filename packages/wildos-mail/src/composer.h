@@ -73,6 +73,9 @@ public:
     // undoSend() takes it back and puts everything back here as a draft.
     Q_INVOKABLE bool sendWithUndo(int delaySeconds);
     Q_INVOKABLE bool undoSend();
+    // Undo send while another new message is open: the stopped one goes to
+    // Drafts instead of replacing it.
+    Q_INVOKABLE bool undoSendToDrafts();
     // Saved message templates, kept on this PC: [{id, name, html, subject}].
     Q_INVOKABLE QVariantList templates() const;
     Q_INVOKABLE void saveTemplate(const QString &name, const QString &subject, const QString &html);
@@ -124,6 +127,7 @@ private:
         QList<Attachment> attachments;
     };
     std::optional<Snapshot> m_undo;
+    void applySnapshot(const Snapshot &snap);
     QString m_to, m_cc, m_bcc, m_subject, m_bodyHtml, m_bodyText, m_quoteHeader, m_quote, m_inReplyTo, m_references;
     QString m_calendarReply;
     QList<Attachment> m_attachments;

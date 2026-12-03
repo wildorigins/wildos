@@ -91,6 +91,17 @@ Theme::Theme(QObject *parent)
     }
 }
 
+void Theme::setAppScheme(const QString &scheme)
+{
+    const QString wanted = scheme == QLatin1String("light") || scheme == QLatin1String("dark") ? scheme : QString();
+    if (wanted == m_appScheme) {
+        return;
+    }
+    m_appScheme = wanted;
+    read();
+    Q_EMIT darkChanged();
+}
+
 void Theme::read()
 {
     KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
@@ -119,6 +130,8 @@ void Theme::read()
         dark = true;
     } else if (forced == "light" || forced == "dark") {
         dark = forced == "dark";
+    } else if (!m_appScheme.isEmpty()) {
+        dark = m_appScheme == QLatin1String("dark");
     } else if (window.isValid()) {
         dark = window.lightnessF() < 0.5;
     } else {

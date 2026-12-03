@@ -62,10 +62,24 @@ QVariantList defaultCategories()
     };
 }
 
+// The one list Mail's Categorise menu and Manage categories keep, so a
+// message and an event tagged Work are the same colour. Mail writes the
+// colour as "colour"; Calendar's code reads "color".
 QVariantList categoryList()
 {
     const QVariantList own = QSettings().value(QStringLiteral("mail/categories")).toList();
-    return own.isEmpty() ? defaultCategories() : own;
+    if (own.isEmpty()) {
+        return defaultCategories();
+    }
+    QVariantList out;
+    for (const QVariant &v : own) {
+        QVariantMap c = v.toMap();
+        if (!c.contains(QStringLiteral("color"))) {
+            c.insert(QStringLiteral("color"), c.value(QStringLiteral("colour")));
+        }
+        out.append(c);
+    }
+    return out;
 }
 
 QString categoryColor(const QString &name)

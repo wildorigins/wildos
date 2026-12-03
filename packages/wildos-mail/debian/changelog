@@ -1,3 +1,44 @@
+wildos-mail (0.2.21) trixie; urgency=medium
+
+  * Sort any folder by date, sender, subject, size, flagged or unread, and
+    each folder remembers its own order.
+  * Pointing at a message shows quick buttons (Archive, Delete, Flag, Read
+    by default), chosen in Settings.
+  * Categories: coloured labels on messages and events, set from the
+    right-click menu, shown in the list and kept on the mail server.
+  * Settings has a Layout page: reading pane on the right, at the bottom or
+    hidden, Roomy, Cosy or Compact rows, text size, undo send, quick
+    actions, and a light or dark theme for Mail alone.
+  * A deleted, archived or moved message goes at once and the rest close
+    the gap quickly, with nothing left behind on screen.
+  * Sweep clears out a sender's mail now or from now on, Block sender and
+    Never block sender keep Junk email lists, and follow-up flags carry a
+    date that shows the message in Tasks.
+  * Snooze and flags can be set to any date and time from a small card
+    beside the menu.
+  * Quick steps run several actions in one click, including categorise and
+    move, and rules can look at message text, size and date.
+  * Any folder can go in Favourites, folders can have subfolders and be
+    moved, and a message can be dragged onto Calendar or Tasks.
+  * View message source shows a message's headers and raw text.
+  * New messages suggest people as you type, can go from extra addresses,
+    and have a formatting bar with fonts, colours, lists, pictures, tables,
+    emoji and templates.
+  * Schedule send, undo send, importance, read and delivery receipts, and a
+    Reply to field. A message stopped while another is being written waits
+    in Drafts.
+  * Search looks inside messages, marks the words found, and narrows by
+    sender, date, folder, attachments, unread and flagged, in Deleted items
+    and Junk and on the server too.
+  * Events have a meeting link with a Join button, a category, their own
+    time zone and attachments; Calendar has an Agenda view, a second time
+    zone and printing; invitations can be forwarded or answered with a new
+    time.
+  * People can email a whole group, set a contact's photo and link
+    duplicate contacts.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 19:00:00 +0000
+
 wildos-mail (0.2.20) trixie; urgency=medium
 
   * Mail kept on this PC shows straight away, without waiting for accounts

@@ -20,6 +20,7 @@ UI.Dialog {
 
     readonly property var actionChoices: [
         { value: "move", text: qsTr("Move to folder") },
+        { value: "categorise", text: qsTr("Categorise") },
         { value: "read", text: qsTr("Mark as read") },
         { value: "unread", text: qsTr("Mark as unread") },
         { value: "flag", text: qsTr("Flag") },
@@ -46,6 +47,7 @@ UI.Dialog {
     }
     readonly property bool complete: revision >= 0 && nameField.text.trim().length > 0 && actions.length > 0
         && actions.every(a => a.type !== "move" || (a.folder || "").length > 0)
+        && actions.every(a => a.type !== "categorise" || (a.category || "").length > 0)
 
     title: step.id ? qsTr("Edit quick step") : qsTr("New quick step")
 
@@ -128,8 +130,19 @@ UI.Dialog {
                         editor.setAction(actionRow.index, { folder: editor.folders[i].value });
                     }
                 }
+                UI.ComboBox {
+                    visible: actionRow.modelData.type === "categorise"
+                    Layout.fillWidth: true
+                    accessibleName: qsTr("Category")
+                    readonly property var names: MailEngine.messages.categories.map(c => ({ value: c.name, text: c.name }))
+                    model: names
+                    currentIndex: names.findIndex(c => c.value === actionRow.modelData.category)
+                    onActivated: function (i) {
+                        editor.setAction(actionRow.index, { category: names[i].value });
+                    }
+                }
                 Item {
-                    visible: actionRow.modelData.type !== "move"
+                    visible: actionRow.modelData.type !== "move" && actionRow.modelData.type !== "categorise"
                     Layout.fillWidth: true
                 }
                 UI.IconButton {

@@ -128,69 +128,95 @@ Rectangle {
 
         // The buttons that narrow the results (MailSearch board), then how
         // many there are and what was searched.
-        Flow {
+        // One row that scrolls sideways when the list is narrow, rather than
+        // wrapping onto a second line and pushing the results down.
+        Item {
             visible: pane.inSearch
             Layout.fillWidth: true
             Layout.leftMargin: 16
             Layout.rightMargin: 16
             Layout.topMargin: 10
-            spacing: 6
+            implicitHeight: refiners.height
 
-            RefinerButton {
-                id: fromButton
-                text: pane.options.from ? qsTr("From: %1").arg(pane.options.fromName || pane.options.from) : qsTr("From")
-                active: !!pane.options.from
-                chevron: true
-                onClicked: {
-                    const entries = [{ text: qsTr("Anyone"), radio: true, checked: !pane.options.from, run: () => MailEngine.setSearchOptions({ from: "", fromName: "" }) }];
-                    const senders = MailEngine.searchSenders();
-                    if (senders.length > 0) {
-                        entries.push({ separator: true });
+            Flickable {
+                id: refinerStrip
+                anchors.fill: parent
+                contentWidth: refiners.width
+                flickableDirection: Flickable.HorizontalFlick
+                boundsBehavior: Flickable.StopAtBounds
+                interactive: contentWidth > width
+                clip: true
+
+                WheelHandler {
+                    enabled: refinerStrip.interactive
+                    acceptedDevices: PointerDevice.Mouse
+                    onWheel: event => {
+                        refinerStrip.contentX = Math.max(0, Math.min(refinerStrip.contentWidth - refinerStrip.width,
+                            refinerStrip.contentX - event.angleDelta.y));
                     }
-                    for (const s of senders) {
-                        entries.push({ text: s.name, radio: true, checked: pane.options.from === s.address,
-                                       run: () => MailEngine.setSearchOptions({ from: s.address, fromName: s.name }) });
-                    }
-                    fromMenu.entries = entries;
-                    fromMenu.popup(fromButton, 0, fromButton.height + 4);
                 }
-            }
-            RefinerButton {
-                text: pane.dateText
-                active: !!pane.options.date
-                menu: dateMenu
-            }
-            RefinerButton {
-                id: folderButton
-                text: pane.options.folder ? qsTr("Folder: %1").arg(pane.options.folderName) : qsTr("Folder: all")
-                active: !!pane.options.folder
-                chevron: true
-                onClicked: {
-                    const entries = [{ text: qsTr("All"), radio: true, checked: !pane.options.folder, run: () => MailEngine.setSearchOptions({ folder: "", folderName: "" }) },
-                                     { separator: true }];
-                    for (const f of MailEngine.searchFolderChoices()) {
-                        entries.push({ text: f.name, radio: true, checked: pane.options.folder === f.key,
-                                       run: () => MailEngine.setSearchOptions({ folder: f.key, folderName: f.name }) });
+
+                Row {
+                    id: refiners
+                    spacing: 6
+
+                    RefinerButton {
+                        id: fromButton
+                        text: pane.options.from ? qsTr("From: %1").arg(pane.options.fromName || pane.options.from) : qsTr("From")
+                        active: !!pane.options.from
+                        chevron: true
+                        onClicked: {
+                            const entries = [{ text: qsTr("Anyone"), radio: true, checked: !pane.options.from, run: () => MailEngine.setSearchOptions({ from: "", fromName: "" }) }];
+                            const senders = MailEngine.searchSenders();
+                            if (senders.length > 0) {
+                                entries.push({ separator: true });
+                            }
+                            for (const s of senders) {
+                                entries.push({ text: s.name, radio: true, checked: pane.options.from === s.address,
+                                               run: () => MailEngine.setSearchOptions({ from: s.address, fromName: s.name }) });
+                            }
+                            fromMenu.entries = entries;
+                            fromMenu.popup(fromButton, 0, fromButton.height + 4);
+                        }
                     }
-                    folderMenu.entries = entries;
-                    folderMenu.popup(folderButton, 0, folderButton.height + 4);
+                    RefinerButton {
+                        text: pane.dateText
+                        active: !!pane.options.date
+                        menu: dateMenu
+                    }
+                    RefinerButton {
+                        id: folderButton
+                        text: pane.options.folder ? qsTr("Folder: %1").arg(pane.options.folderName) : qsTr("Folder: all")
+                        active: !!pane.options.folder
+                        chevron: true
+                        onClicked: {
+                            const entries = [{ text: qsTr("All"), radio: true, checked: !pane.options.folder, run: () => MailEngine.setSearchOptions({ folder: "", folderName: "" }) },
+                                             { separator: true }];
+                            for (const f of MailEngine.searchFolderChoices()) {
+                                entries.push({ text: f.name, radio: true, checked: pane.options.folder === f.key,
+                                               run: () => MailEngine.setSearchOptions({ folder: f.key, folderName: f.name }) });
+                            }
+                            folderMenu.entries = entries;
+                            folderMenu.popup(folderButton, 0, folderButton.height + 4);
+                        }
+                    }
+                    RefinerButton {
+                        text: qsTr("Has attachments")
+                        iconName: "paperclip"
+                        active: !!pane.options.attachments
+                        onClicked: MailEngine.setSearchOption("attachments", !pane.options.attachments)
+                    }
+                    RefinerButton {
+                        text: qsTr("Unread")
+                        active: !!pane.options.unread
+                        onClicked: MailEngine.setSearchOption("unread", !pane.options.unread)
+                    }
+                    RefinerButton {
+                        text: qsTr("Flagged")
+                        active: !!pane.options.flagged
+                        onClicked: MailEngine.setSearchOption("flagged", !pane.options.flagged)
+                    }
                 }
-            }
-            RefinerButton {
-                text: qsTr("Has attachments")
-                iconName: "paperclip"
-                active: !!pane.options.attachments
-                onClicked: MailEngine.setSearchOption("attachments", !pane.options.attachments)
-            }
-            RefinerButton {
-                text: qsTr("Unread")
-                active: !!pane.options.unread
-                onClicked: MailEngine.setSearchOption("unread", !pane.options.unread)
-            }
-            RefinerButton {
-                text: qsTr("Flagged")
-                active: !!pane.options.flagged
-                onClicked: MailEngine.setSearchOption("flagged", !pane.options.flagged)
             }
         }
         UI.Label {
@@ -247,10 +273,9 @@ Rectangle {
             // (140 ms) and on the y axis alone, so nothing overlaps and a
             // burst of deletes retargets the same slide instead of
             // stacking. New mail grows in at the top (160 ms). With Reduce
-            // motion the rows settle without sliding.
-            remove: Transition {
-                PropertyAction { property: "opacity"; value: 0 }
-            }
+            // motion the rows settle without sliding. There is no remove
+            // transition on purpose: with reused rows, even an instant one
+            // left the removed row painted over the list.
             removeDisplaced: Transition {
                 NumberAnimation { property: "y"; duration: UI.Style.reducedMotion ? 0 : 140; easing: UI.Style.easeOut }
             }

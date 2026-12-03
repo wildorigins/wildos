@@ -37,7 +37,7 @@ Rectangle {
         { id: "privacy", name: qsTr("Privacy and security"), icon: "shield", words: qsTr("pictures trackers read receipts location") },
         { id: "notifications", name: qsTr("Notifications"), icon: "bell", words: qsTr("sound alert new mail closed") },
         { id: "transfer", name: qsTr("Import and export"), icon: "send", words: qsTr("pst thunderbird evolution mbox backup restore export import contacts calendars vcard ics") },
-        { id: "mail", name: qsTr("Appearance"), icon: "layout", words: qsTr("reading pane layout conversations density preview text size quick actions bottom") }
+        { id: "mail", name: qsTr("Layout"), icon: "layout", words: qsTr("reading pane layout conversations density preview text size quick actions bottom undo send theme dark light appearance") }
     ]
     property string findText: ""
     readonly property var shownSections: findText.trim().length === 0 ? sections
@@ -297,6 +297,27 @@ Rectangle {
                                 text: (MailPrefs.quickActions || []).length > 0 ? MailPrefs.quickActions.map(k => names[k]).join(", ") : qsTr("None")
                                 dropDown: true
                                 onClicked: quickMenu.popup(quickButton, 0, quickButton.height + 4)
+                            }
+                        }
+                        UI.SettingRow {
+                            Layout.fillWidth: true
+                            title: qsTr("Theme")
+                            description: qsTr("Mail can stay light or dark whatever Wild OS uses.")
+                            Row {
+                                spacing: 4
+                                Repeater {
+                                    model: [
+                                        { value: "", text: qsTr("Follow Wild OS") },
+                                        { value: "light", text: qsTr("Light") },
+                                        { value: "dark", text: qsTr("Dark") }
+                                    ]
+                                    delegate: UI.SegmentButton {
+                                        required property var modelData
+                                        text: modelData.text
+                                        checked: MailPrefs.theme === modelData.value
+                                        onClicked: MailPrefs.theme = modelData.value
+                                    }
+                                }
                             }
                         }
                         UI.SettingRow {

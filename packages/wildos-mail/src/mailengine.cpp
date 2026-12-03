@@ -2076,12 +2076,30 @@ void MailEngine::renameFolder(const QString &accountId, const QString &fullName,
     if (!m_live.contains(accountId) || name.trimmed().isEmpty() || name.contains(QLatin1Char('/'))) {
         return;
     }
+    const int slash = fullName.lastIndexOf(QLatin1Char('/'));
+    renameFolderTo(accountId, fullName, (slash >= 0 ? fullName.left(slash + 1) : QString()) + name.trimmed(),
+                   tr("The folder couldn't be renamed. Try again in a moment."));
+}
+
+void MailEngine::moveFolder(const QString &accountId, const QString &fullName, const QString &newParent)
+{
+    // Into itself or one of its own subfolders would lose it.
+    if (!m_live.contains(accountId) || newParent == fullName || newParent.startsWith(fullName + QLatin1Char('/'))) {
+        return;
+    }
+    const QString leaf = fullName.mid(fullName.lastIndexOf(QLatin1Char('/')) + 1);
+    const QString target = newParent.isEmpty() ? leaf : newParent + QLatin1Char('/') + leaf;
+    if (target != fullName) {
+        renameFolderTo(accountId, fullName, target, tr("The folder couldn't be moved. Try again in a moment."));
+    }
+}
+
+void MailEngine::renameFolderTo(const QString &accountId, const QString &fullName, const QString &target, const QString &failText)
+{
     CamelStore *store = m_live[accountId].store;
     g_object_ref(store);
-    const int slash = fullName.lastIndexOf(QLatin1Char('/'));
-    const QString target = (slash >= 0 ? fullName.left(slash + 1) : QString()) + name.trimmed();
     auto error = std::make_shared<QString>();
-    run([this, store, accountId, fullName, target, error]() {
+    run([this, store, accountId, fullName, target, error, failText]() {
         {
             // Camel's open folder goes with the old name.
             QMutexLocker lock(&m_folderLock);
@@ -2092,7 +2110,7 @@ void MailEngine::renameFolder(const QString &accountId, const QString &fullName,
         }
         GError *gerror = nullptr;
         if (!camel_store_rename_folder_sync(store, fullName.toUtf8().constData(), target.toUtf8().constData(), nullptr, &gerror)) {
-            *error = plainError(gerror, tr("The folder couldn't be renamed. Try again in a moment."));
+            *error = plainError(gerror, failText);
             g_clear_error(&gerror);
         }
         g_object_unref(store);

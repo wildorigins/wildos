@@ -265,6 +265,12 @@ Rectangle {
                 Layout.margins: 24
                 spacing: 14
 
+                UI.Label {
+                    text: qsTr("Title")
+                    size: 13
+                    color: UI.Style.inkMuted
+                    Layout.bottomMargin: -9
+                }
                 QQC.TextField {
                     id: title
                     Layout.fillWidth: true
@@ -296,17 +302,18 @@ Rectangle {
                     }
                 }
 
-                component FormRow: RowLayout {
+                // A field with its name above it, as the event board labels
+                // them (Title, Starts, Meeting link, Category).
+                component FormRow: ColumnLayout {
                     id: formRow
-                    property string icon
+                    property string label
                     default property alias content: holder.data
                     Layout.fillWidth: true
-                    spacing: 14
-                    MailIcon {
-                        Layout.alignment: Qt.AlignVCenter
-                        name: formRow.icon
-                        size: 17
-                        color: UI.Style.iconMuted
+                    spacing: 5
+                    UI.Label {
+                        text: formRow.label
+                        size: 13
+                        color: UI.Style.inkMuted
                     }
                     RowLayout {
                         id: holder
@@ -316,7 +323,7 @@ Rectangle {
                 }
 
                 FormRow {
-                    icon: "people"
+                    label: qsTr("People")
                     RecipientField {
                         id: people
                         Layout.fillWidth: true
@@ -329,7 +336,6 @@ Rectangle {
                     readonly property var calendar: CalendarEngine.calendars.find(c => c.uid === editor.calendarUid) || {}
                     visible: (people.people.length > 0 || people.text.length > 0) && !calendar.email
                     Layout.fillWidth: true
-                    Layout.leftMargin: 31
                     Layout.topMargin: -8
                     text: qsTr("Only Google and CalDAV calendars send invitations. On this calendar the people are noted on the event but not told.")
                     size: 12
@@ -338,7 +344,7 @@ Rectangle {
                 }
 
                 FormRow {
-                    icon: "clock"
+                    label: qsTr("Starts and ends")
                     QQC.Button {
                         id: dateButton
                         implicitWidth: 180
@@ -445,7 +451,7 @@ Rectangle {
                 }
 
                 FormRow {
-                    icon: "globe"
+                    label: qsTr("Time zone")
                     visible: editor.showZone && !editor.allDay
                     UI.ComboBox {
                         id: zoneBox
@@ -487,7 +493,7 @@ Rectangle {
                 }
 
                 FormRow {
-                    icon: "repeat"
+                    label: qsTr("Repeat")
                     UI.ComboBox {
                         id: repeatBox
                         implicitWidth: 220
@@ -511,7 +517,7 @@ Rectangle {
                 }
 
                 FormRow {
-                    icon: "location"
+                    label: qsTr("Location")
                     UI.TextField {
                         id: location
                         Layout.fillWidth: true
@@ -520,11 +526,11 @@ Rectangle {
                 }
 
                 FormRow {
-                    icon: "video"
+                    label: qsTr("Meeting link")
                     UI.TextField {
                         id: linkField
                         Layout.fillWidth: true
-                        placeholderText: qsTr("Meeting link")
+                        placeholderText: qsTr("Paste a link")
                         text: editor.meetingLink
                         onTextEdited: editor.meetingLink = text
                         Accessible.name: qsTr("Meeting link")
@@ -539,7 +545,6 @@ Rectangle {
                 }
                 UI.Label {
                     Layout.fillWidth: true
-                    Layout.leftMargin: 31
                     Layout.topMargin: -8
                     text: qsTr("Paste a Teams, Meet or Zoom link. Invites carry it, and a Join button shows on the event and its reminder.")
                     size: 12
@@ -548,7 +553,7 @@ Rectangle {
                 }
 
                 FormRow {
-                    icon: "tag"
+                    label: qsTr("Category")
                     Rectangle {
                         implicitWidth: 12
                         implicitHeight: 12
@@ -559,7 +564,9 @@ Rectangle {
                     UI.ComboBox {
                         id: categoryBox
                         implicitWidth: 200
-                        readonly property var choices: [{ name: qsTr("No category"), color: "" }].concat(CalendarEngine.categories())
+                        // Re-read when Manage categories changes the shared list.
+                        readonly property var choices: MailEngine.messages.categories.length >= 0
+                            ? [{ name: qsTr("No category"), color: "" }].concat(CalendarEngine.categories()) : []
                         model: choices
                         textRole: "name"
                         currentIndex: Math.max(0, choices.findIndex((c, i) => i > 0 && c.name === editor.category))
@@ -574,7 +581,7 @@ Rectangle {
                 }
 
                 FormRow {
-                    icon: "bell"
+                    label: qsTr("Reminder and calendar")
                     UI.ComboBox {
                         implicitWidth: 200
                         readonly property var choices: [
@@ -610,7 +617,7 @@ Rectangle {
                 }
 
                 FormRow {
-                    icon: "paperclip"
+                    label: qsTr("Attachments")
                     visible: editor.attachments.length > 0
                     Flow {
                         Layout.fillWidth: true
@@ -677,7 +684,7 @@ Rectangle {
                 }
 
                 FormRow {
-                    icon: "notes"
+                    label: qsTr("Notes")
                     Layout.fillHeight: true
                     QQC.ScrollView {
                         Layout.fillWidth: true

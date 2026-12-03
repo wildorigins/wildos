@@ -223,6 +223,8 @@ public:
     // A folder's right-click menu.
     Q_INVOKABLE void markFolderRead(const QString &accountId, const QString &fullName);
     Q_INVOKABLE void renameFolder(const QString &accountId, const QString &fullName, const QString &name);
+    // Moves a folder, with its subfolders, under newParent ("" for the top).
+    Q_INVOKABLE void moveFolder(const QString &accountId, const QString &fullName, const QString &newParent);
     Q_INVOKABLE void deleteFolder(const QString &accountId, const QString &fullName);
     Q_INVOKABLE void emptyFolder(const QString &accountId, const QString &fullName);
     Q_INVOKABLE void refresh();
@@ -440,6 +442,7 @@ public:
     }
 
     // Runs work on a worker thread, then done on this one.
+    void renameFolderTo(const QString &accountId, const QString &fullName, const QString &target, const QString &failText);
     void run(std::function<void()> work, std::function<void()> done = {});
     // For reading what is already on this PC: its own workers, so the mail
     // list never waits behind server work (connecting, checking folders,

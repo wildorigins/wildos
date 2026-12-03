@@ -202,7 +202,7 @@ Rectangle {
         editor.forceActiveFocus();
     }
 
-    // Settings > Appearance > Undo send, shared with the settings page.
+    // Settings > Layout > Undo send, shared with the settings page.
     Settings {
         id: sendPrefs
         category: "Mail"

@@ -1,3 +1,10 @@
+wildos-ui (0.1.43) trixie; urgency=medium
+
+  * An app can choose light or dark for itself instead of following
+    Wild OS, for Mail's own Theme setting.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 18:30:00 +0000
+
 wildos-ui (0.1.42) trixie; urgency=medium
 
   * Icons for grouping windows, ungrouping them and stepping out of a

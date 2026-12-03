@@ -11,7 +11,7 @@ Flow {
     property real textSize: 12
 
     spacing: 6
-    visible: model.length > 0
+    visible: !!model && model.length > 0
 
     Repeater {
         model: tags.model

@@ -482,14 +482,8 @@ bool Composer::sendWithUndo(int delaySeconds)
     return true;
 }
 
-bool Composer::undoSend()
+void Composer::applySnapshot(const Snapshot &snap)
 {
-    if (!m_undo || !MailEngine::instance()->cancelOutbox(m_undo->accountId, m_undo->fileName)) {
-        m_undo.reset();
-        return false;
-    }
-    const Snapshot snap = *m_undo;
-    m_undo.reset();
     m_accountId = snap.accountId;
     m_fromAddress = snap.fromAddress;
     m_replyTo = snap.replyTo;
@@ -510,12 +504,39 @@ bool Composer::undoSend()
     m_draftUid.clear();
     m_savedAt.clear();
     m_started = true;
+}
+
+bool Composer::undoSend()
+{
+    if (!m_undo || !MailEngine::instance()->cancelOutbox(m_undo->accountId, m_undo->fileName)) {
+        m_undo.reset();
+        return false;
+    }
+    const Snapshot snap = *m_undo;
+    m_undo.reset();
+    applySnapshot(snap);
     Q_EMIT changed();
     Q_EMIT attachmentsChanged();
     Q_EMIT savedAtChanged();
     Q_EMIT restored();
     // Filed as a draft straight away, so it is safe even if Mail closes.
     saveDraft();
+    return true;
+}
+
+bool Composer::undoSendToDrafts()
+{
+    if (!m_undo || !MailEngine::instance()->cancelOutbox(m_undo->accountId, m_undo->fileName)) {
+        m_undo.reset();
+        return false;
+    }
+    // A new message is open in this composer, so the stopped one is filed
+    // in Drafts by a composer of its own rather than taking its place.
+    auto *other = new Composer(MailEngine::instance());
+    other->applySnapshot(*m_undo);
+    m_undo.reset();
+    connect(other, &Composer::savedAtChanged, other, &QObject::deleteLater);
+    other->saveDraft();
     return true;
 }
 

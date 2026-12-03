@@ -21,6 +21,9 @@ class Theme : public QObject
 
     Q_PROPERTY(QColor accent READ accent NOTIFY accentChanged)
     Q_PROPERTY(bool dark READ dark NOTIFY darkChanged)
+    // An app's own choice over the session's: "light", "dark" or "" to
+    // follow Wild OS. It lasts for this process only (Mail's Theme setting).
+    Q_PROPERTY(QString appScheme READ appScheme WRITE setAppScheme NOTIFY darkChanged)
     Q_PROPERTY(QString colourScheme READ colourScheme NOTIFY darkChanged)
     // Settings > Accessibility > High contrast, which applies the
     // WildOSHighContrast scheme; Style then draws solid black surfaces,
@@ -71,6 +74,8 @@ public:
 
     QColor accent() const { return m_accent; }
     bool dark() const { return m_dark; }
+    QString appScheme() const { return m_appScheme; }
+    void setAppScheme(const QString &scheme);
     QString colourScheme() const { return m_scheme; }
     bool highContrast() const { return m_scheme == QLatin1String("WildOSHighContrast"); }
     qreal fontPointSize() const;
@@ -112,6 +117,7 @@ private:
     QTimer m_settle;
     QColor m_accent;
     bool m_dark = true;
+    QString m_appScheme;
     bool m_reducedMotion = false;
     qreal m_animationFactor = 1.0;
     bool m_strongerText = false;

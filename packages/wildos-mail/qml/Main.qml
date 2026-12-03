@@ -812,43 +812,8 @@ UI.AppWindow {
                             anchors.rightMargin: 8
                             spacing: 2
 
-                            CommandButton {
-                                iconOnly: true
-                                iconName: "bold"
-                                tip: qsTr("Bold")
-                                onClicked: composePane.formatter.toggleBold()
-                            }
-                            CommandButton {
-                                iconOnly: true
-                                iconName: "italic"
-                                tip: qsTr("Italic")
-                                onClicked: composePane.formatter.toggleItalic()
-                            }
-                            CommandButton {
-                                iconOnly: true
-                                iconName: "underline"
-                                tip: qsTr("Underline")
-                                onClicked: composePane.formatter.toggleUnderline()
-                            }
-                            CommandButton {
-                                iconOnly: true
-                                iconName: "bullets"
-                                tip: qsTr("Bullets")
-                                onClicked: composePane.formatter.bullets()
-                            }
-                            CommandButton {
-                                iconOnly: true
-                                iconName: "numbering"
-                                tip: qsTr("Numbering")
-                                onClicked: composePane.formatter.numbering()
-                            }
-                            Rectangle {
-                                implicitWidth: 1
-                                implicitHeight: 22
-                                Layout.leftMargin: 6
-                                Layout.rightMargin: 6
-                                color: UI.Style.borderSubtle
-                            }
+                            // Text formatting lives on the new message's own bar;
+                            // the ribbon keeps what Outlook's Insert tab has.
                             CommandButton {
                                 text: qsTr("Attach file")
                                 iconName: "paperclip"
@@ -900,7 +865,7 @@ UI.AppWindow {
                     }
 
                     // The list and the message side by side, or the message
-                    // under the list (Settings > Appearance > Reading pane).
+                    // under the list (Settings > Layout > Reading pane).
                     GridLayout {
                         id: mailArea
                         readonly property bool stacked: prefs.readingPane === "bottom"
@@ -1123,6 +1088,11 @@ UI.AppWindow {
                 }
                 MailEngine.moveKeys(keys, a.folder);
                 return;
+            case "categorise":
+                if (a.category) {
+                    MailEngine.setCategory(keys, a.category, true);
+                }
+                break;
             case "read":
                 MailEngine.setReadKeys(keys, true);
                 break;
@@ -1158,6 +1128,9 @@ UI.AppWindow {
             .concat([
                 { separator: true },
                 { text: qsTr("New quick step"), icon: "plus", run: () => newStepEditor.edit({}) },
+                // Outlook's own starting point for one: tag it, then file it.
+                { text: qsTr("Categorise and move…"), icon: "tag", run: () => newStepEditor.edit({ name: qsTr("Categorise and move"),
+                    actions: [{ type: "categorise", category: (MailEngine.messages.categories[0] || {}).name || "" }, { type: "move", folder: "" }] }) },
                 { text: qsTr("Manage quick steps"), icon: "pencil", run: () => { quickStepsDialog.steps = window.quickSteps; quickStepsDialog.open(); } }
             ])
     }
@@ -1177,15 +1150,26 @@ UI.AppWindow {
     SourceDialog {
         id: sourceDialog
     }
-    DueDialog {
+    // The Date and Time card opens beside the menu it was chosen from.
+    function besideMenu() {
+        const host = messageMenu.parent || window.contentItem;
+        const p = host.mapToItem(window.contentItem, messageMenu.x + messageMenu.width + 6, messageMenu.y);
+        return p;
+    }
+    DateTimePopup {
         id: snoozePicker
+        parent: window.contentItem
+        action: qsTr("Snooze")
         needsTime: true
         onChosen: function (when, allDay) {
             MailEngine.snooze(MailEngine.selected, when);
         }
     }
-    DueDialog {
+    DateTimePopup {
         id: flagPicker
+        parent: window.contentItem
+        action: qsTr("Flag")
+        needsTime: false
         property var keys: []
         onChosen: function (when, allDay) {
             const due = new Date(when);
@@ -1250,7 +1234,7 @@ UI.AppWindow {
             { text: qsTr("This weekend"), shortcut: Qt.locale().dayName(snoozeUntil("weekend").getDay(), Locale.ShortFormat) + " " + at("weekend"), run: () => MailEngine.snooze(MailEngine.selected, snoozeUntil("weekend")) },
             { text: qsTr("Next week"), shortcut: Qt.locale().dayName(snoozeUntil("week").getDay(), Locale.ShortFormat) + " " + at("week"), run: () => MailEngine.snooze(MailEngine.selected, snoozeUntil("week")) },
             { separator: true },
-            { text: qsTr("Choose a date"), icon: "clock", run: () => snoozePicker.ask(qsTr("Snooze until"), snoozeUntil("tomorrow"), true) }
+            { text: qsTr("Choose a date"), icon: "clock", run: () => { const p = besideMenu(); snoozePicker.ask(snoozeUntil("tomorrow"), true, p.x, p.y); } }
         ];
     }
     // Outlook's follow-up dates. The flag is due at the end of the working
@@ -1275,7 +1259,7 @@ UI.AppWindow {
             { text: qsTr("This week"), run: () => MailEngine.flagFor(keys, flagDay("thisweek")) },
             { text: qsTr("Next week"), run: () => MailEngine.flagFor(keys, flagDay("nextweek")) },
             { text: qsTr("No date"), run: () => MailEngine.flagFor(keys, new Date(NaN)) },
-            { text: qsTr("Custom…"), run: () => { flagPicker.keys = keys; flagPicker.ask(qsTr("Flag for"), flagDay("tomorrow"), false); } },
+            { text: qsTr("Custom…"), run: () => { const p = besideMenu(); flagPicker.keys = keys; flagPicker.ask(flagDay("tomorrow"), false, p.x, p.y); } },
             { separator: true },
             { text: qsTr("Mark complete"), icon: "check", run: () => MailEngine.completeFlag(keys) },
             { text: qsTr("Clear flag"), run: () => MailEngine.clearFlag(keys) }
@@ -1285,6 +1269,22 @@ UI.AppWindow {
         const account = MailEngine.accountForKey(MailEngine.selected);
         const here = MailEngine.selected.split("\x1f")[1];
         return MailEngine.moveTargets(account).filter(f => f.fullName !== here).map(f => ({ text: "    ".repeat(Math.max(0, f.depth)) + f.name, run: () => MailEngine.moveKeys(MailEngine.selection, f.fullName) }));
+    }
+
+    // Where the right-clicked folder can go: the top of its account, or any
+    // folder that isn't it or inside it.
+    function folderMoveEntries() {
+        const from = folderMenu.fullName;
+        const parentOf = from.lastIndexOf("/") >= 0 ? from.slice(0, from.lastIndexOf("/")) : "";
+        const out = [{ text: qsTr("Top level"), enabled: parentOf !== "", run: () => MailEngine.moveFolder(folderMenu.accountId, from, "") }];
+        for (const f of MailEngine.moveTargets(folderMenu.accountId)) {
+            if (f.fullName === from || f.fullName.startsWith(from + "/")) {
+                continue;
+            }
+            out.push({ text: "    ".repeat(Math.max(0, f.depth)) + f.name, enabled: f.fullName !== parentOf,
+                       run: () => MailEngine.moveFolder(folderMenu.accountId, from, f.fullName) });
+        }
+        return out;
     }
 
     UI.Menu {
@@ -1304,6 +1304,7 @@ UI.AppWindow {
             { separator: true },
             { text: qsTr("Create new folder"), icon: "new-folder", run: () => newFolderDialog.ask(folderMenu.accountId, "") },
             { text: qsTr("Rename"), enabled: !special, run: () => renameDialog.ask(folderMenu.accountId, folderMenu.fullName, folderMenu.name) },
+            { text: qsTr("Move"), enabled: !special, submenu: folderMoveEntries() },
             { text: qsTr("Delete folder"), icon: "delete", danger: true, enabled: !special, run: () => deleteFolderConfirm.ask(folderMenu.accountId, folderMenu.fullName, folderMenu.name) }
         ]
     }
@@ -1601,6 +1602,12 @@ UI.AppWindow {
         anchors.bottomMargin: 24
         z: 62
         onUndo: {
+            // Another new message already open keeps its place; the stopped
+            // one waits in Drafts.
+            if (window.composing) {
+                toast.show(composePane.composer.undoSendToDrafts() ? qsTr("Sending stopped. The message is in Drafts.") : qsTr("It had already gone."));
+                return;
+            }
             window.section = "mail";
             window.showSettings = false;
             window.composing = true;
