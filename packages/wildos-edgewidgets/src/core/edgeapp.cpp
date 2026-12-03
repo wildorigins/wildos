@@ -5,6 +5,8 @@
 #include <QDBusMessage>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
+#include <QFileInfo>
+#include <QFileSystemWatcher>
 
 namespace
 {
@@ -43,6 +45,23 @@ EdgeApp::EdgeApp(QObject *parent)
             screenSaverChanged(reply.value());
         }
     });
+
+    const QString runtime = qEnvironmentVariable("XDG_RUNTIME_DIR");
+    if (!runtime.isEmpty()) {
+        m_gamingMarker = runtime + QStringLiteral("/wildos-gaming");
+        auto *files = new QFileSystemWatcher({runtime}, this);
+        connect(files, &QFileSystemWatcher::directoryChanged, this, &EdgeApp::checkGaming);
+        checkGaming();
+    }
+}
+
+void EdgeApp::checkGaming()
+{
+    const bool on = QFileInfo::exists(m_gamingMarker);
+    if (on != m_gaming) {
+        m_gaming = on;
+        Q_EMIT gamingChanged();
+    }
 }
 
 bool EdgeApp::registerOnBus()

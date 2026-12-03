@@ -38,7 +38,7 @@ Window {
     property var drag: null
     property string dropEdge: ""
     property int dropIndex: -1
-    readonly property bool animate: !UI.Style.reducedMotion && !EdgeApp.locked
+    readonly property bool animate: !UI.Style.reducedMotion && !EdgeApp.locked && !EdgeApp.gaming
 
     // The four drop areas differ only in place and edge.
     component EditStack: Stack {

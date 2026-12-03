@@ -23,6 +23,11 @@ class EdgeApp : public QObject
     Q_PROPERTY(bool editing READ editing NOTIFY editingChanged)
     // The screen is locked (org.freedesktop.ScreenSaver): nothing moves.
     Q_PROPERTY(bool locked READ locked NOTIFY lockedChanged)
+    // Game mode is on (wildos-game-performance writes
+    // $XDG_RUNTIME_DIR/wildos-gaming): nothing moves. Wayland never tells
+    // a surface it is covered, so the widgets under a full screen game
+    // would otherwise keep drawing and take frames from it.
+    Q_PROPERTY(bool gaming READ gaming NOTIFY gamingChanged)
 
 public:
     static EdgeApp *instance();
@@ -33,6 +38,7 @@ public:
 
     bool editing() const { return m_editing; }
     bool locked() const { return m_locked; }
+    bool gaming() const { return m_gaming; }
 
     Q_INVOKABLE void edit();
     Q_INVOKABLE void finishEditing();
@@ -45,6 +51,7 @@ public Q_SLOTS:
 Q_SIGNALS:
     void editingChanged();
     void lockedChanged();
+    void gamingChanged();
 
 private Q_SLOTS:
     void screenSaverChanged(bool active);
@@ -52,7 +59,10 @@ private Q_SLOTS:
 private:
     explicit EdgeApp(QObject *parent = nullptr);
     void setEditing(bool on);
+    void checkGaming();
 
     bool m_editing = false;
     bool m_locked = false;
+    bool m_gaming = false;
+    QString m_gamingMarker;
 };
