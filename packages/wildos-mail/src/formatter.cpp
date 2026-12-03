@@ -27,12 +27,31 @@ QTextCursor Formatter::cursor() const
     if (!m_document) {
         return {};
     }
-    QTextCursor c(m_document->textDocument());
-    if (m_start != m_end) {
-        c.setPosition(m_start);
-        c.setPosition(m_end, QTextCursor::KeepAnchor);
+    QTextDocument *doc = m_document->textDocument();
+    // Read from the text box itself when there is one (the document's
+    // parent): the three bound properties change one at a time, so between
+    // them a selection can still be the old one, past the end of text that
+    // was just deleted, and a button pressed then worked on the wrong place.
+    int start = m_start;
+    int end = m_end;
+    int position = m_cursor;
+    if (const QObject *edit = m_document->parent()) {
+        const QVariant s = edit->property("selectionStart");
+        const QVariant e = edit->property("selectionEnd");
+        const QVariant c = edit->property("cursorPosition");
+        if (s.isValid() && e.isValid() && c.isValid()) {
+            start = s.toInt();
+            end = e.toInt();
+            position = c.toInt();
+        }
+    }
+    const int last = qMax(0, doc->characterCount() - 1);
+    QTextCursor c(doc);
+    if (start != end && start >= 0 && end >= 0 && start <= last && end <= last) {
+        c.setPosition(start);
+        c.setPosition(end, QTextCursor::KeepAnchor);
     } else {
-        c.setPosition(m_cursor);
+        c.setPosition(qBound(0, position, last));
     }
     return c;
 }

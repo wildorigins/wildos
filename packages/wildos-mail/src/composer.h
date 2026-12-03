@@ -9,6 +9,7 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
+#include <memory>
 #include <optional>
 
 // A message being written. QML fills in the fields; send() builds the
@@ -144,4 +145,8 @@ private:
     // Where this message went on Pop out, so a draft still being filed
     // reaches the composer that has it now.
     QPointer<Composer> m_handedTo;
+    // Set once the message is sent or thrown away. A draft still being filed
+    // then is deleted when it lands, even if its window has closed since.
+    std::shared_ptr<bool> m_finished = std::make_shared<bool>(false);
+    static void deleteDraftIn(const QString &account, const QString &uid);
 };

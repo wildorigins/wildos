@@ -159,6 +159,7 @@ void Composer::start(const QVariantMap &data)
     m_draftUid.clear();
     m_savedAt.clear();
     m_handedTo.clear();
+    m_finished = std::make_shared<bool>(false);
     m_started = true;
     // The account's signature for a new message, or for a reply or forward.
     const bool reply = !m_inReplyTo.isEmpty() || !m_quote.isEmpty();
@@ -491,6 +492,7 @@ bool Composer::queue(const QDateTime &when, QString *fileName)
     deleteDraft(m_draftUid);
     m_draftUid.clear();
     m_started = false;
+    *m_finished = true;
     m_sending = false;
     Q_EMIT sendingChanged();
     Q_EMIT sent();
@@ -547,6 +549,7 @@ void Composer::applySnapshot(const Snapshot &snap)
     m_draftUid.clear();
     m_savedAt.clear();
     m_handedTo.clear();
+    m_finished = std::make_shared<bool>(false);
     m_started = true;
 }
 
@@ -616,6 +619,7 @@ void Composer::discard()
     deleteDraft(m_draftUid);
     m_draftUid.clear();
     m_started = false;
+    *m_finished = true;
 }
 
 void Composer::saveDraft()
@@ -650,10 +654,16 @@ void Composer::saveDraft()
             camel_folder_set_message_flags(drafts, previous.toUtf8().constData(), CAMEL_MESSAGE_DELETED, CAMEL_MESSAGE_DELETED);
         }
         camel_folder_synchronize_sync(drafts, TRUE, nullptr, nullptr);
-    }, [this, self = QPointer<Composer>(this), uid, ok, previous]() {
-        // A popped-out window closed while its draft was filed: the draft
-        // stays in Drafts.
-        if (!self || !*ok) {
+    }, [this, self = QPointer<Composer>(this), uid, ok, previous, account, finished = m_finished]() {
+        if (!*ok) {
+            return;
+        }
+        // Its window has closed. Sent or thrown away first: the draft goes.
+        // Closed while still being written: it stays in Drafts.
+        if (!self) {
+            if (*finished) {
+                deleteDraftIn(account, *uid);
+            }
             return;
         }
         // Popped out while this draft was being filed: the new window's
@@ -677,10 +687,14 @@ void Composer::saveDraft()
 
 void Composer::deleteDraft(const QString &uid)
 {
+    deleteDraftIn(m_accountId, uid);
+}
+
+void Composer::deleteDraftIn(const QString &account, const QString &uid)
+{
     if (uid.isEmpty()) {
         return;
     }
-    const QString account = m_accountId;
     MailEngine *engine = MailEngine::instance();
     engine->run([engine, account, uid]() {
         if (CamelFolder *drafts = engine->roleFolderSync(account, QStringLiteral("drafts"), nullptr)) {

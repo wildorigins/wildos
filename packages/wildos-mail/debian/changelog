@@ -1,3 +1,14 @@
+wildos-mail (0.2.26) trixie; urgency=medium
+
+  * The message being written uses the full width of the pane or window
+    instead of wrapping two thirds of the way across.
+  * Bullets, numbering and the other formatting buttons work on the line
+    or selection the cursor is in, never on stale positions.
+  * A reply nobody wrote in is no longer saved to Drafts, and a draft
+    still being saved when a reply window sends is deleted when it lands.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 20:22:48 +0000
+
 wildos-mail (0.2.25) trixie; urgency=medium
 
   * Mail's page in the Store has a description and screenshots.

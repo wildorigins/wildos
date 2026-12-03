@@ -65,6 +65,23 @@ Rectangle {
     // True while start() fills the fields, so filling them isn't taken for
     // writing and no empty draft is saved.
     property bool filling: false
+    // The words the message opened with. Spelling underlines and other
+    // formatting change the document without changing them, and a reply
+    // nobody wrote in must not be filed in Drafts.
+    property string openedWith: ""
+    property bool written: false
+    function wordsChanged() {
+        if (filling) {
+            return;
+        }
+        if (!written) {
+            if (formatter.plainText() === openedWith) {
+                return;
+            }
+            written = true;
+        }
+        composer.touch();
+    }
 
     function start(data) {
         filling = true;
@@ -85,6 +102,8 @@ Rectangle {
         } else if (composer.bodyText.length > 0) {
             editor.text = composer.bodyText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "<br>");
         }
+        openedWith = formatter.plainText();
+        written = false;
         filling = false;
         spelling.reload();
         if (to.people.length === 0) {
@@ -110,6 +129,8 @@ Rectangle {
         showReplyTo = other.showReplyTo || composer.replyTo.length > 0;
         subject.text = composer.subject;
         editor.text = composer.bodyHtml;
+        openedWith = other.written ? "" : formatter.plainText();
+        written = other.written;
         filling = false;
         spelling.reload();
         editor.forceActiveFocus();
@@ -158,6 +179,7 @@ Rectangle {
         subject.text = composer.subject;
         editor.text = composer.bodyHtml.length > 0 ? composer.bodyHtml
             : composer.bodyText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "<br>");
+        written = true;
         filling = false;
         editor.forceActiveFocus();
     }
@@ -950,7 +972,6 @@ Rectangle {
                 QQC.TextArea {
                     id: editor
                     Layout.fillWidth: true
-                    Layout.maximumWidth: 660
                     Layout.minimumHeight: 100
                     leftPadding: 26
                     rightPadding: 26
@@ -967,7 +988,7 @@ Rectangle {
                     placeholderText: qsTr("Write your message")
                     placeholderTextColor: UI.Style.inkPlaceholder
                     background: null
-                    onTextChanged: if (!pane.filling) composer.touch()
+                    onTextChanged: pane.wordsChanged()
                     onLinkActivated: function (link) {
                         Qt.openUrlExternally(link);
                     }
