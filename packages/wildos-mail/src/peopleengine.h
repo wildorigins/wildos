@@ -95,6 +95,14 @@ public:
     // for a new one. Answered with saved(key).
     Q_INVOKABLE void saveContact(const QVariantMap &data);
     Q_INVOKABLE void removeContacts(const QStringList &keys);
+    // Link contacts: others whose name matches this one's or who share an
+    // address, [{key, name, initials, colour, detail}].
+    Q_INVOKABLE QVariantList duplicatesOf(const QString &key) const;
+    // Everything from others goes into keep, then others are deleted.
+    Q_INVOKABLE void linkContacts(const QString &keep, const QStringList &others);
+    // A picked photo as the round badge it will become, to show before
+    // saving.
+    Q_INVOKABLE QString photoPreview(const QString &url) const;
     Q_INVOKABLE void setFavourite(const QString &key, bool favourite);
     Q_INVOKABLE void addToGroup(const QString &key, const QString &group);
     Q_INVOKABLE void removeFromGroup(const QString &key, const QString &group);
@@ -161,6 +169,8 @@ private:
     static void onViewReady(GObject *, GAsyncResult *result, gpointer data);
     static void onViewObjects(EBookClientView *, gpointer, gpointer self);
 
+    // The contact's photo as a file Mail can show, or empty.
+    static QString photoFile(EContact *contact);
     void rebuildBooks();
     void connectClient(ESource *source);
     void dropClient(const QString &uid);

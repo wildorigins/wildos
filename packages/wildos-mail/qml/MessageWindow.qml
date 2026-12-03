@@ -126,6 +126,13 @@ UI.AppWindow {
                     window.main.openLink(url);
                 }
             }
+            onForwardInvitation: function (file, title) {
+                if (window.main) {
+                    window.main.forwardInvitation(file, title);
+                    window.main.raise();
+                    window.main.requestActivate();
+                }
+            }
             onPrintFailed: printToast.show(qsTr("The printer couldn't be reached."))
         }
     }

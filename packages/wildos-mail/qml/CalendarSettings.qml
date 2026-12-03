@@ -295,6 +295,36 @@ Rectangle {
                                 size: 13
                             }
                         }
+                        UI.SettingRow {
+                            Layout.fillWidth: true
+                            title: qsTr("Second time zone")
+                            description: qsTr("Shown beside the hours in Day and Week.")
+                            UI.ComboBox {
+                                id: secondZone
+                                implicitWidth: 260
+                                property var zones: []
+                                property bool loaded: false
+                                // The full list is made the first time it opens.
+                                readonly property var choices: [{ id: "", name: qsTr("None") }]
+                                    .concat(loaded ? zones : CalendarEngine.secondTimeZoneId ? [{ id: CalendarEngine.secondTimeZoneId, name: CalendarEngine.zoneLabel(CalendarEngine.secondTimeZoneId) }] : [])
+                                model: choices
+                                textRole: "name"
+                                currentIndex: Math.max(0, choices.findIndex(z => z.id === CalendarEngine.secondTimeZoneId))
+                                onActivated: function (i) {
+                                    CalendarEngine.secondTimeZoneId = choices[i].id;
+                                }
+                                Accessible.name: qsTr("Second time zone")
+                                Connections {
+                                    target: secondZone.popup
+                                    function onAboutToShow() {
+                                        if (!secondZone.loaded) {
+                                            secondZone.zones = CalendarEngine.zoneList();
+                                            secondZone.loaded = true;
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
 

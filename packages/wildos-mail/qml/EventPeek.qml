@@ -216,8 +216,10 @@ QQC.Popup {
                 UI.Label {
                     id: sub
                     visible: text.length > 0
+                    Layout.fillWidth: true
                     size: 12
                     color: UI.Style.inkMuted
+                    elide: Text.ElideRight
                 }
                 Row {
                     id: extraRow
@@ -232,6 +234,45 @@ QQC.Popup {
             UI.LinkButton {
                 text: qsTr("Open in Maps")
                 onClicked: Qt.openUrlExternally("https://www.openstreetmap.org/search?query=" + encodeURIComponent(peek.event.location))
+            }
+        }
+        Detail {
+            visible: (peek.event.meetingLink || "").length > 0
+            icon: "video"
+            text: qsTr("Meeting link")
+            subtext: peek.event.meetingLink || ""
+            UI.Button {
+                kind: "primary"
+                size: "small"
+                text: qsTr("Join")
+                onClicked: {
+                    Qt.openUrlExternally(peek.event.meetingLink);
+                    peek.close();
+                }
+            }
+        }
+        Detail {
+            visible: (peek.event.category || "").length > 0
+            icon: "tag"
+            text: peek.event.category || ""
+            dot: peek.event.categoryColor || "transparent"
+        }
+        Detail {
+            visible: (peek.event.attachments || []).length > 0
+            icon: "paperclip"
+            text: (peek.event.attachments || []).length === 1 ? qsTr("1 attachment") : qsTr("%1 attachments").arg((peek.event.attachments || []).length)
+            Flow {
+                width: 260
+                spacing: 6
+                Repeater {
+                    model: peek.event.attachments || []
+                    delegate: UI.LinkButton {
+                        required property var modelData
+                        required property int index
+                        text: modelData.name
+                        onClicked: CalendarEngine.openAttachment(peek.event.key, index)
+                    }
+                }
             }
         }
         Detail {

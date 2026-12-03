@@ -1,5 +1,6 @@
 #include "peopleengine.h"
 
+#include <QBuffer>
 #include <QCollator>
 #include <QCryptographicHash>
 #include <QDir>
@@ -869,12 +870,42 @@ QVariantMap PeopleEngine::contact(const QString &key) const
     };
     const Person *p = find(key);
     m.insert(QStringLiteral("colour"), colourOf(p && !p->emails.isEmpty() ? p->emails.first() : name));
+    m.insert(QStringLiteral("photo"), photoFile(contact));
     g_object_unref(contact);
     return m;
 }
 
 namespace
 {
+// A photo given as a file: made square from its middle and no larger than
+// 256 pixels, so it stays small in the address book and on the server.
+void setPhoto(EContact *contact, const QString &url)
+{
+    if (url.isEmpty()) {
+        e_contact_set(contact, E_CONTACT_PHOTO, nullptr);
+        return;
+    }
+    QImage image(QUrl(url).toLocalFile());
+    if (image.isNull()) {
+        return;
+    }
+    const int side = std::min(image.width(), image.height());
+    image = image.copy((image.width() - side) / 2, (image.height() - side) / 2, side, side);
+    if (side > 256) {
+        image = image.scaled(256, 256, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+    }
+    QByteArray jpeg;
+    QBuffer buffer(&jpeg);
+    buffer.open(QIODevice::WriteOnly);
+    image.convertToFormat(QImage::Format_RGB32).save(&buffer, "JPEG", 88);
+    EContactPhoto photo = {};
+    photo.type = E_CONTACT_PHOTO_TYPE_INLINED;
+    photo.data.inlined.mime_type = const_cast<gchar *>("image/jpeg");
+    photo.data.inlined.data = reinterpret_cast<guchar *>(jpeg.data());
+    photo.data.inlined.length = gsize(jpeg.size());
+    e_contact_set(contact, E_CONTACT_PHOTO, &photo);
+}
+
 void fill(EContact *contact, const QVariantMap &data)
 {
     const QString name = data.value(QStringLiteral("name")).toString().simplified();
@@ -891,6 +922,10 @@ void fill(EContact *contact, const QVariantMap &data)
     e_contact_set(contact, E_CONTACT_NOTE, notes.isEmpty() ? nullptr : notes.toUtf8().constData());
     if (data.contains(QStringLiteral("birthday"))) {
         setBirthday(contact, data.value(QStringLiteral("birthday")).toString());
+    }
+    // "photo" absent leaves it as it is; empty takes it off.
+    if (data.contains(QStringLiteral("photo"))) {
+        setPhoto(contact, data.value(QStringLiteral("photo")).toString());
     }
     if (data.contains(QStringLiteral("groups"))) {
         QStringList categories = data.value(QStringLiteral("groups")).toStringList();
@@ -1307,4 +1342,219 @@ void PeopleEngine::refresh()
             startRefresh(E_CLIENT(c));
         }
     }
+}
+
+QString PeopleEngine::photoFile(EContact *contact)
+{
+    auto *photo = static_cast<EContactPhoto *>(e_contact_get(contact, E_CONTACT_PHOTO));
+    if (!photo) {
+        return {};
+    }
+    QString out;
+    if (photo->type == E_CONTACT_PHOTO_TYPE_INLINED && photo->data.inlined.data) {
+        const QByteArray data(reinterpret_cast<const char *>(photo->data.inlined.data), qsizetype(photo->data.inlined.length));
+        // Named by what is in it, so a changed photo is a new file and
+        // nothing shows a stale copy.
+        const QString dir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/contact-photos");
+        QDir().mkpath(dir);
+        const QString path = dir + QLatin1Char('/') + QString::fromLatin1(QCryptographicHash::hash(data, QCryptographicHash::Sha1).toHex()) + QStringLiteral(".png");
+        // Round, as every badge in Mail is.
+        if (QFile::exists(path) || SenderImages::photoBadge(QImage::fromData(data)).save(path, "PNG")) {
+            out = QUrl::fromLocalFile(path).toString();
+        }
+    } else if (photo->type == E_CONTACT_PHOTO_TYPE_URI && photo->data.uri) {
+        const QUrl url(QString::fromUtf8(photo->data.uri));
+        if (url.isLocalFile()) {
+            out = url.toString();
+        }
+    }
+    e_contact_photo_free(photo);
+    return out;
+}
+
+QVariantList PeopleEngine::duplicatesOf(const QString &key) const
+{
+    const Person *me = find(key);
+    if (!me) {
+        return {};
+    }
+    const QString name = me->name.simplified().toLower();
+    QVariantList out;
+    for (const QList<Person> &book : m_perBook) {
+        for (const Person &p : book) {
+            if (p.key == key) {
+                continue;
+            }
+            bool same = !name.isEmpty() && p.name.simplified().toLower() == name;
+            for (const QString &e : p.emails) {
+                same = same || me->emails.contains(e, Qt::CaseInsensitive);
+            }
+            if (!same) {
+                continue;
+            }
+            out << QVariantMap{
+                {QStringLiteral("key"), p.key},
+                {QStringLiteral("name"), p.name},
+                {QStringLiteral("initials"), initialsOf(p.name)},
+                {QStringLiteral("colour"), colourOf(p.emails.value(0, p.name))},
+                {QStringLiteral("detail"), !p.emails.isEmpty() ? p.emails.first() : p.phones.value(0)},
+            };
+        }
+    }
+    return out;
+}
+
+void PeopleEngine::linkContacts(const QString &keep, const QStringList &others)
+{
+    QString bookUid, uid;
+    if (!splitKey(keep, &bookUid, &uid) || others.isEmpty()) {
+        return;
+    }
+    EBookClient *target = client(bookUid);
+    if (!target) {
+        return;
+    }
+    struct Other {
+        EBookClient *client;
+        QString uid;
+    };
+    QList<Other> rest;
+    QSet<QString> books{bookUid};
+    for (const QString &k : others) {
+        QString b, u;
+        if (splitKey(k, &b, &u) && client(b) && k != keep) {
+            books.insert(b);
+            g_object_ref(client(b));
+            rest << Other{client(b), u};
+        }
+    }
+    g_object_ref(target);
+    auto error = std::make_shared<QString>();
+    run([target, uid, rest, error]() {
+        EContact *contact = nullptr;
+        GError *err = nullptr;
+        if (!e_book_client_get_contact_sync(target, uid.toUtf8().constData(), &contact, nullptr, &err)) {
+            *error = str(err ? err->message : "");
+            g_clear_error(&err);
+            g_object_unref(target);
+            for (const Other &o : rest) {
+                g_object_unref(o.client);
+            }
+            return;
+        }
+        // Everything from each one goes into the one kept: addresses and
+        // numbers it hasn't got, its groups, and anything it leaves empty.
+        QVariantList emails, phones;
+        for (const auto &e : typedValues(contact, E_CONTACT_EMAIL)) {
+            emails << QVariantMap{{QStringLiteral("type"), e.first}, {QStringLiteral("value"), e.second}};
+        }
+        for (const auto &t : typedValues(contact, E_CONTACT_TEL)) {
+            phones << QVariantMap{{QStringLiteral("type"), t.first}, {QStringLiteral("value"), t.second}};
+        }
+        const auto has = [](const QVariantList &list, const QString &value) {
+            for (const QVariant &v : list) {
+                if (v.toMap().value(QStringLiteral("value")).toString().compare(value, Qt::CaseInsensitive) == 0) {
+                    return true;
+                }
+            }
+            return false;
+        };
+        QStringList categories = categoriesOf(contact);
+        QStringList notes;
+        const QString ownNotes = str(static_cast<const gchar *>(e_contact_get_const(contact, E_CONTACT_NOTE)));
+        if (!ownNotes.trimmed().isEmpty()) {
+            notes << ownNotes.trimmed();
+        }
+        QList<Other> merged;
+        for (const Other &o : rest) {
+            EContact *other = nullptr;
+            if (!e_book_client_get_contact_sync(o.client, o.uid.toUtf8().constData(), &other, nullptr, nullptr)) {
+                continue;
+            }
+            for (const auto &e : typedValues(other, E_CONTACT_EMAIL)) {
+                if (!has(emails, e.second)) {
+                    emails << QVariantMap{{QStringLiteral("type"), e.first}, {QStringLiteral("value"), e.second}};
+                }
+            }
+            for (const auto &t : typedValues(other, E_CONTACT_TEL)) {
+                if (!has(phones, t.second)) {
+                    phones << QVariantMap{{QStringLiteral("type"), t.first}, {QStringLiteral("value"), t.second}};
+                }
+            }
+            for (const QString &c : categoriesOf(other)) {
+                if (!categories.contains(c, Qt::CaseInsensitive)) {
+                    categories << c;
+                }
+            }
+            for (EContactField field : {E_CONTACT_ORG, E_CONTACT_BIRTH_DATE, E_CONTACT_PHOTO}) {
+                gpointer mine = e_contact_get(contact, field);
+                if (!mine) {
+                    if (gpointer theirs = e_contact_get(other, field)) {
+                        e_contact_set(contact, field, theirs);
+                        if (field == E_CONTACT_BIRTH_DATE) {
+                            e_contact_date_free(static_cast<EContactDate *>(theirs));
+                        } else if (field == E_CONTACT_PHOTO) {
+                            e_contact_photo_free(static_cast<EContactPhoto *>(theirs));
+                        } else {
+                            g_free(theirs);
+                        }
+                    }
+                } else if (field == E_CONTACT_BIRTH_DATE) {
+                    e_contact_date_free(static_cast<EContactDate *>(mine));
+                } else if (field == E_CONTACT_PHOTO) {
+                    e_contact_photo_free(static_cast<EContactPhoto *>(mine));
+                } else {
+                    g_free(mine);
+                }
+            }
+            const QString theirNotes = str(static_cast<const gchar *>(e_contact_get_const(other, E_CONTACT_NOTE)));
+            if (!theirNotes.trimmed().isEmpty() && !notes.contains(theirNotes.trimmed())) {
+                notes << theirNotes.trimmed();
+            }
+            g_object_unref(other);
+            merged << o;
+        }
+        setTypedValues(contact, E_CONTACT_EMAIL, EVC_EMAIL, emails);
+        setTypedValues(contact, E_CONTACT_TEL, EVC_TEL, phones);
+        setCategories(contact, categories);
+        const QString joined = notes.join(QStringLiteral("\n\n"));
+        e_contact_set(contact, E_CONTACT_NOTE, joined.isEmpty() ? nullptr : joined.toUtf8().constData());
+        if (e_book_client_modify_contact_sync(target, contact, E_BOOK_OPERATION_FLAG_NONE, nullptr, &err)) {
+            for (const Other &o : merged) {
+                e_book_client_remove_contact_by_uid_sync(o.client, o.uid.toUtf8().constData(), E_BOOK_OPERATION_FLAG_NONE, nullptr, nullptr);
+            }
+        } else {
+            *error = str(err ? err->message : "");
+        }
+        g_clear_error(&err);
+        g_object_unref(contact);
+        g_object_unref(target);
+        for (const Other &o : rest) {
+            g_object_unref(o.client);
+        }
+    }, [this, keep, books, error]() {
+        if (!error->isEmpty()) {
+            Q_EMIT notice(tr("The contacts weren't linked. %1").arg(*error));
+            return;
+        }
+        for (const QString &b : books) {
+            scheduleReload(b);
+        }
+        Q_EMIT saved(keep);
+        Q_EMIT notice(tr("Linked"));
+    });
+}
+
+QString PeopleEngine::photoPreview(const QString &url) const
+{
+    QImage image(QUrl(url).toLocalFile());
+    if (image.isNull()) {
+        return {};
+    }
+    const int side = std::min(image.width(), image.height());
+    image = image.copy((image.width() - side) / 2, (image.height() - side) / 2, side, side);
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/contact-photos");
+    QDir().mkpath(dir);
+    const QString path = dir + QStringLiteral("/preview-") + QString::fromLatin1(QCryptographicHash::hash(url.toUtf8(), QCryptographicHash::Sha1).toHex().left(16)) + QStringLiteral(".png");
+    return SenderImages::photoBadge(image).save(path, "PNG") ? QUrl::fromLocalFile(path).toString() : QString();
 }

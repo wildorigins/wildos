@@ -43,9 +43,10 @@ Item {
     // from the first day of the week.
     readonly property int workFirst: Math.min.apply(null, workDays.map(d => (d - prefs.firstDay + 7) % 7))
     readonly property int workLast: Math.max.apply(null, workDays.map(d => (d - prefs.firstDay + 7) % 7))
-    readonly property date rangeFrom: view === "day" ? anchor : view === "workweek" ? addDays(weekStart(anchor), workFirst)
+    readonly property date rangeFrom: view === "day" || view === "agenda" ? anchor : view === "workweek" ? addDays(weekStart(anchor), workFirst)
         : view === "week" ? weekStart(anchor) : monthView.firstShown
-    readonly property int rangeDays: view === "day" ? 1 : view === "workweek" ? workLast - workFirst + 1 : view === "week" ? 7 : 42
+    // Agenda looks a month ahead from the day chosen.
+    readonly property int rangeDays: view === "day" ? 1 : view === "workweek" ? workLast - workFirst + 1 : view === "week" ? 7 : view === "agenda" ? 30 : 42
     readonly property date rangeTo: addDays(rangeFrom, rangeDays)
     onRangeFromChanged: Qt.callLater(pushRange)
     onRangeDaysChanged: Qt.callLater(pushRange)
@@ -57,7 +58,7 @@ Item {
         if (view === "day") {
             return Formats.longDate(anchor);
         }
-        if (view === "month") {
+        if (view === "month" || view === "agenda") {
             return Formats.monthAndYear(anchor);
         }
         const last = addDays(rangeTo, -1);
@@ -75,13 +76,18 @@ Item {
         if (view === "month") {
             anchor = new Date(anchor.getFullYear(), anchor.getMonth() + n, 1);
         } else {
-            anchor = addDays(anchor, n * (view === "day" ? 1 : 7));
+            anchor = addDays(anchor, n * (view === "day" ? 1 : view === "agenda" ? 30 : 7));
         }
         miniMonth.month = new Date(anchor.getFullYear(), anchor.getMonth(), 1);
     }
     function goTo(day) {
         anchor = new Date(day.getFullYear(), day.getMonth(), day.getDate());
         miniMonth.month = new Date(anchor.getFullYear(), anchor.getMonth(), 1);
+    }
+    // What is on screen, as a clean list on paper.
+    function printView() {
+        const days = view === "month" ? 42 : rangeDays;
+        CalendarEngine.print(rangeFrom, addDays(rangeFrom, days - 1), rangeTitle);
     }
     function setView(v) {
         view = v;
@@ -244,6 +250,16 @@ Item {
         onActivated: window.setView("month")
     }
     Shortcut {
+        sequence: "Ctrl+5"
+        enabled: window.visible
+        onActivated: window.setView("agenda")
+    }
+    Shortcut {
+        sequence: StandardKey.Print
+        enabled: window.visible && !window.editing
+        onActivated: window.printView()
+    }
+    Shortcut {
         sequence: "Ctrl+T"
         enabled: window.visible
         onActivated: window.goTo(window.today())
@@ -400,7 +416,8 @@ Item {
                                     { id: "day", name: qsTr("Day"), icon: "calendar" },
                                     { id: "workweek", name: qsTr("Work week"), icon: "calendar" },
                                     { id: "week", name: qsTr("Week"), icon: "calendar" },
-                                    { id: "month", name: qsTr("Month"), icon: "grid" }
+                                    { id: "month", name: qsTr("Month"), icon: "grid" },
+                                    { id: "agenda", name: qsTr("Agenda"), icon: "bullets" }
                                 ]
                                 delegate: CommandButton {
                                     required property var modelData
@@ -570,12 +587,12 @@ Item {
                                 }
                                 UI.IconButton {
                                     iconName: "chevron-left"
-                                    tip: window.view === "month" ? qsTr("Previous month") : window.view === "day" ? qsTr("Previous day") : qsTr("Previous week")
+                                    tip: window.view === "month" ? qsTr("Previous month") : window.view === "day" ? qsTr("Previous day") : window.view === "agenda" ? qsTr("Previous 30 days") : qsTr("Previous week")
                                     onClicked: window.step(-1)
                                 }
                                 UI.IconButton {
                                     iconName: "chevron-right"
-                                    tip: window.view === "month" ? qsTr("Next month") : window.view === "day" ? qsTr("Next day") : qsTr("Next week")
+                                    tip: window.view === "month" ? qsTr("Next month") : window.view === "day" ? qsTr("Next day") : window.view === "agenda" ? qsTr("Next 30 days") : qsTr("Next week")
                                     onClicked: window.step(1)
                                 }
                                 UI.Label {
@@ -592,11 +609,16 @@ Item {
                                     size: 12
                                     color: UI.Style.inkMuted
                                 }
+                                UI.IconButton {
+                                    iconName: "printer"
+                                    tip: qsTr("Print")
+                                    onClicked: window.printView()
+                                }
                             }
 
                             WeekView {
                                 id: weekView
-                                visible: window.view !== "month"
+                                visible: window.view !== "month" && window.view !== "agenda"
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
                                 startDate: window.view === "month" ? window.anchor : window.rangeFrom
@@ -618,6 +640,21 @@ Item {
                                 }
                                 onSlotMenu: function (start, allDay) {
                                     window.showSlotMenu(start, allDay);
+                                }
+                            }
+
+                            AgendaView {
+                                visible: window.view === "agenda"
+                                Layout.fillWidth: true
+                                Layout.fillHeight: true
+                                startDate: window.rangeFrom
+                                days: window.rangeDays
+                                openKey: peek.opened ? window.openKey : ""
+                                onEventClicked: function (key, block) {
+                                    window.openEvent(key, block);
+                                }
+                                onEventMenu: function (key, from) {
+                                    window.showEventMenu(key, from);
                                 }
                             }
 

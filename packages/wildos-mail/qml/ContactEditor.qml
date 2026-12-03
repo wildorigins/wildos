@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls as QQC
+import QtQuick.Dialogs
 import QtQuick.Layouts
 import WildOS.Mail
 import WildOS.UI as UI
@@ -15,6 +16,13 @@ UI.Dialog {
     property string defaultBook: ""
 
     property string key: ""
+    // The photo shown, a file; photoChanged once one is picked or removed.
+    property string photo: ""
+    // What the badge shows: the saved photo, or a picked one made round.
+    property string photoShown: ""
+    property bool photoChanged: false
+    property string initials: ""
+    property int colour: 0
     property var emails: []
     property var phones: []
     // Typing into a row changes its entry in place; this tells bindings.
@@ -41,6 +49,11 @@ UI.Dialog {
 
     function start(contact) {
         key = contact.key || "";
+        photo = contact.photo || "";
+        photoShown = photo;
+        photoChanged = false;
+        initials = contact.initials || "";
+        colour = contact.colour || 0;
         nameField.text = contact.name || "";
         companyField.text = contact.company || "";
         notesField.text = contact.notes || "";
@@ -87,6 +100,9 @@ UI.Dialog {
             phones: phones.filter(p => p.value.trim().length > 0),
             birthday: birthday()
         };
+        if (photoChanged) {
+            data.photo = photo;
+        }
         if (key) {
             data.key = key;
         } else if (books.length > 0) {
@@ -109,6 +125,36 @@ UI.Dialog {
             id: form
             width: parent.width
             spacing: 8
+
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.bottomMargin: 6
+                spacing: 14
+                SenderBadge {
+                    size: 64
+                    image: editor.photoShown
+                    initials: editor.initials || Apps.initialsOf(nameField.text)
+                    colourIndex: editor.colour
+                }
+                UI.Button {
+                    size: "small"
+                    text: editor.photo ? qsTr("Change photo") : qsTr("Add photo")
+                    onClicked: photoDialog.open()
+                }
+                UI.Button {
+                    visible: editor.photo.length > 0
+                    size: "small"
+                    text: qsTr("Remove")
+                    onClicked: {
+                        editor.photo = "";
+                        editor.photoShown = "";
+                        editor.photoChanged = true;
+                    }
+                }
+                Item {
+                    Layout.fillWidth: true
+                }
+            }
 
             UI.Label {
                 text: qsTr("Name")
@@ -310,4 +356,15 @@ UI.Dialog {
             onClicked: editor.save()
         }
     ]
+
+    FileDialog {
+        id: photoDialog
+        title: qsTr("Choose a photo")
+        nameFilters: [qsTr("Pictures (*.jpg *.jpeg *.png *.webp *.heic *.bmp)")]
+        onAccepted: {
+            editor.photo = String(selectedFile);
+            editor.photoShown = PeopleEngine.photoPreview(editor.photo);
+            editor.photoChanged = true;
+        }
+    }
 }

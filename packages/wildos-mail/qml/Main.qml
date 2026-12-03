@@ -80,6 +80,10 @@ UI.AppWindow {
         composing = true;
         composePane.start(data || {});
     }
+    function forwardInvitation(file, title) {
+        compose({ subject: qsTr("FW: %1").arg(title) });
+        composePane.composer.addAttachment(file);
+    }
     function reply(mode) {
         if (!readingPane.view.key) {
             return;
@@ -507,6 +511,10 @@ UI.AppWindow {
                         window.section = "mail";
                         window.compose({ to: [address] });
                     }
+                    onEmailGroup: function (addresses) {
+                        window.section = "mail";
+                        window.compose({ to: addresses });
+                    }
                     onNewEventWith: function (address) {
                         window.section = "calendar";
                         Qt.callLater(() => calendarLoader.item.newEvent(address ? { attendees: [address] } : {}));
@@ -933,6 +941,9 @@ UI.AppWindow {
                             }
                             onOpenLink: function (url) {
                                 window.openLink(url);
+                            }
+                            onForwardInvitation: function (file, title) {
+                                window.forwardInvitation(file, title);
                             }
                             onSaved: function (path) {
                                 toast.show(qsTr("Saved to %1").arg(path));

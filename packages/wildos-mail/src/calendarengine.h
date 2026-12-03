@@ -46,6 +46,10 @@ class CalendarEngine : public QObject
     Q_PROPERTY(int revision READ revision NOTIFY eventsChanged)
     Q_PROPERTY(QString timeZoneName READ timeZoneName NOTIFY timeZoneChanged)
     Q_PROPERTY(QString timeZoneId READ timeZoneId WRITE setTimeZoneId NOTIFY timeZoneChanged)
+    // A second time zone shown beside the hours in Day and Week; empty for
+    // none.
+    Q_PROPERTY(QString secondTimeZoneId READ secondTimeZoneId WRITE setSecondTimeZoneId NOTIFY timeZoneChanged)
+    Q_PROPERTY(QString secondTimeZoneShort READ secondTimeZoneShort NOTIFY timeZoneChanged)
 
 public:
     // True while a refresh asked of the accounts is still running, held for
@@ -177,6 +181,34 @@ public:
     // fallbackUid); -1 with error set when it failed.
     static int writeAll(const QString &folder, QString *error);
     static int readInto(const QString &path, const QString &calendarName, const QString &fallbackUid, QString *error);
+    // The colour labels events can carry, [{name, color}]: Mail's own list
+    // when it has one, else the usual five.
+    Q_INVOKABLE QVariantList categories() const;
+    // From from, for days days, the days that have events, each
+    // {date, label, events: [row]}, for the Agenda view.
+    Q_INVOKABLE QVariantList agenda(const QDate &from, int days) const;
+    // The events from from up to to as a clean list, through the system's
+    // print dialog.
+    Q_INVOKABLE void print(const QDate &from, const QDate &to, const QString &title);
+    // Every time zone a person might pick, [{id, name}], sorted by name.
+    Q_INVOKABLE QVariantList zoneList() const;
+    Q_INVOKABLE QString zoneLabel(const QString &id) const;
+    // How many minutes the second time zone is ahead of the calendar's on
+    // day.
+    Q_INVOKABLE int secondZoneOffset(const QDate &day) const;
+    QString secondTimeZoneId() const;
+    void setSecondTimeZoneId(const QString &id);
+    QString secondTimeZoneShort() const;
+    // An attachment kept on an event, opened with the app for its type.
+    Q_INVOKABLE void openAttachment(const QString &key, int index);
+    // Propose new time on an invitation: answered with proposalReady, whose
+    // counter is the iCalendar to mail the organiser.
+    Q_INVOKABLE void proposeTime(const QString &ics, const QDateTime &start, const QDateTime &end, const QString &me, const QString &comment);
+    // The invitation as an .ics file, for forwarding it to someone.
+    Q_INVOKABLE QUrl invitationFile(const QString &ics, const QString &title) const;
+    // The meeting link of an event: its URL, the Teams or Meet link a
+    // server put on it, or the first meeting address in its text.
+    static QString meetingLinkOf(ICalComponent *icomp);
     Q_INVOKABLE bool hasHolidays() const;
     Q_INVOKABLE void setHolidays(bool on);
     Q_INVOKABLE bool hasBirthdays() const;
@@ -197,6 +229,7 @@ Q_SIGNALS:
     void accountAdded(const QString &uid);
     void accountFailed(const QString &message);
     void invitationAnswered(const QString &uid, const QString &status, const QString &reply, const QString &organizer, const QString &title);
+    void proposalReady(const QString &uid, const QString &counter, const QString &organizer, const QString &title);
 
 private:
     explicit CalendarEngine(QObject *parent = nullptr);
@@ -215,6 +248,8 @@ private:
         bool invited = false;
         bool busy = true;
         QString myStatus;
+        QString meetingLink;
+        QString category;
     };
 
     static void onRegistryReady(GObject *, GAsyncResult *result, gpointer self);
@@ -257,4 +292,5 @@ private:
     int m_generation = 0;
     QTimer m_reloadTimer;
     QTimeZone m_zone;
+    QTimeZone m_secondZone;
 };

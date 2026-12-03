@@ -1,7 +1,9 @@
 #include "reminders.h"
+#include "calendarengine.h"
 #include "formats.h"
 
 #include <QDBusConnection>
+#include <QDesktopServices>
 #include <QDBusMessage>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
@@ -127,9 +129,13 @@ void Reminders::show(const EReminderData *data)
     }
 
     QDBusMessage call = QDBusMessage::createMethodCall(service, path, service, QStringLiteral("Notify"));
-    const QStringList actions = {QStringLiteral("default"), tr("Open"),
-                                 QStringLiteral("snooze"), tr("Snooze for 5 minutes"),
-                                 QStringLiteral("dismiss"), tr("Dismiss")};
+    // A meeting with a link offers Join first, as Outlook's reminder does.
+    const QString link = task ? QString() : CalendarEngine::meetingLinkOf(icomp);
+    QStringList actions = {QStringLiteral("default"), tr("Open")};
+    if (!link.isEmpty()) {
+        actions << QStringLiteral("join") << tr("Join");
+    }
+    actions << QStringLiteral("snooze") << tr("Snooze for 5 minutes") << QStringLiteral("dismiss") << tr("Dismiss");
     const QVariantMap hints = {
         {QStringLiteral("desktop-entry"), task ? QStringLiteral("org.wildos.mail") : QStringLiteral("org.wildos.calendar")},
         {QStringLiteral("category"), QStringLiteral("x-wildos.calendar.reminder")},
@@ -167,6 +173,13 @@ void Reminders::onAction(uint id, const QString &action)
         e_reminder_watcher_snooze(m_watcher, rd, QDateTime::currentSecsSinceEpoch() + 5 * 60);
     } else if (action == QLatin1String("dismiss")) {
         e_reminder_watcher_dismiss_sync(m_watcher, rd, nullptr, nullptr);
+    } else if (action == QLatin1String("join")) {
+        ECalComponent *comp = e_reminder_data_get_component(rd);
+        const QString link = comp ? CalendarEngine::meetingLinkOf(e_cal_component_get_icalcomponent(comp)) : QString();
+        e_reminder_watcher_dismiss_sync(m_watcher, rd, nullptr, nullptr);
+        if (!link.isEmpty()) {
+            QDesktopServices::openUrl(QUrl(link));
+        }
     } else if (action == QLatin1String("default")) {
         ECalComponent *comp = e_reminder_data_get_component(rd);
         const ECalComponentAlarmInstance *instance = e_reminder_data_get_instance(rd);

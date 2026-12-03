@@ -3,6 +3,13 @@
 #include "microsoftsignin.h"
 
 #include <QDir>
+#include <QLocale>
+#include <QStandardPaths>
+#include <QTextDocument>
+#include <QPrinter>
+#include <QPrintDialog>
+#include <QDesktopServices>
+#include <QMimeDatabase>
 #include <QFile>
 #include <QFileInfo>
 #include <QJSEngine>
@@ -41,6 +48,62 @@ QString takeStr(gchar *s)
     g_free(s);
     return out;
 }
+
+// The usual five colour labels, Outlook's names; Mail's own list replaces
+// them once it has one.
+QVariantList defaultCategories()
+{
+    return {
+        QVariantMap{{QStringLiteral("name"), QObject::tr("Personal")}, {QStringLiteral("color"), QStringLiteral("#2f5fd6")}},
+        QVariantMap{{QStringLiteral("name"), QObject::tr("Work")}, {QStringLiteral("color"), QStringLiteral("#3a9d6a")}},
+        QVariantMap{{QStringLiteral("name"), QObject::tr("To do")}, {QStringLiteral("color"), QStringLiteral("#c98a12")}},
+        QVariantMap{{QStringLiteral("name"), QObject::tr("Family")}, {QStringLiteral("color"), QStringLiteral("#8a5bd6")}},
+        QVariantMap{{QStringLiteral("name"), QObject::tr("Bills")}, {QStringLiteral("color"), QStringLiteral("#d9534f")}},
+    };
+}
+
+QVariantList categoryList()
+{
+    const QVariantList own = QSettings().value(QStringLiteral("mail/categories")).toList();
+    return own.isEmpty() ? defaultCategories() : own;
+}
+
+QString categoryColor(const QString &name)
+{
+    if (name.isEmpty()) {
+        return {};
+    }
+    for (const QVariant &v : categoryList()) {
+        const QVariantMap c = v.toMap();
+        if (c.value(QStringLiteral("name")).toString().compare(name, Qt::CaseInsensitive) == 0) {
+            return c.value(QStringLiteral("color")).toString();
+        }
+    }
+    return QStringLiteral("#9aa3b5");
+}
+
+// The first of an event's categories; Calendar gives an event one.
+QString categoryOf(ICalComponent *icomp)
+{
+    QString out;
+    if (ICalProperty *p = i_cal_component_get_first_property(icomp, I_CAL_CATEGORIES_PROPERTY)) {
+        out = str(i_cal_property_get_categories(p)).section(QLatin1Char(','), 0, 0).trimmed();
+        g_object_unref(p);
+    }
+    return out;
+}
+
+void removeAll(ICalComponent *icomp, ICalPropertyKind kind)
+{
+    while (ICalProperty *p = i_cal_component_get_first_property(icomp, kind)) {
+        i_cal_component_remove_property(icomp, p);
+        g_object_unref(p);
+    }
+}
+
+// Addresses of the meeting services people paste or servers add.
+const QRegularExpression meetingAddress(QStringLiteral(
+    R"(https://[^\s<>"]*(teams\.microsoft\.com|teams\.live\.com|meet\.google\.com|zoom\.us|whereby\.com|meet\.jit\.si|webex\.com|gotomeeting\.com)[^\s<>"]*)"));
 
 QString keyOf(const QString &calendar, const QString &uid, const QString &rid)
 {
@@ -127,6 +190,8 @@ CalendarEngine::CalendarEngine(QObject *parent)
     connect(&m_syncHold, &QTimer::timeout, this, &CalendarEngine::syncingChanged);
     const QString zoneId = QSettings().value(QStringLiteral("calendar/timeZone")).toString();
     m_zone = zoneId.isEmpty() ? QTimeZone::systemTimeZone() : QTimeZone(zoneId.toUtf8());
+    const QByteArray second = QSettings().value(QStringLiteral("calendar/secondTimeZone")).toString().toUtf8();
+    m_secondZone = second.isEmpty() ? QTimeZone() : QTimeZone(second);
     if (!m_zone.isValid()) {
         m_zone = QTimeZone::systemTimeZone();
     }
@@ -514,6 +579,8 @@ QList<CalendarEngine::Instance> CalendarEngine::fetch(ECalClient *client, const 
         i.key = keyOf(calendarUid, i.uid, i.rid);
         i.title = str(i_cal_component_get_summary(icomp));
         i.location = str(i_cal_component_get_location(icomp));
+        i.meetingLink = CalendarEngine::meetingLinkOf(icomp);
+        i.category = categoryOf(icomp);
         i.allDay = i_cal_time_is_date(s);
         i.start = toDateTime(s);
         i.end = toDateTime(e);
@@ -629,6 +696,9 @@ QVariantMap CalendarEngine::row(const Instance &i) const
         {QStringLiteral("invited"), i.invited},
         {QStringLiteral("busy"), i.busy},
         {QStringLiteral("myStatus"), i.myStatus},
+        {QStringLiteral("meetingLink"), i.meetingLink},
+        {QStringLiteral("category"), i.category},
+        {QStringLiteral("categoryColor"), categoryColor(i.category)},
         {QStringLiteral("timeText"), i.allDay ? QString() : Formats::time(i.start)},
         {QStringLiteral("rangeText"), i.allDay ? tr("All day") : tr("%1 to %2").arg(Formats::time(i.start), Formats::time(i.end))},
     };
@@ -831,6 +901,52 @@ QVariantMap CalendarEngine::event(const QString &key) const
     }
     g_slist_free_full(descriptions, reinterpret_cast<GDestroyNotify>(e_cal_component_text_free));
     m.insert(QStringLiteral("description"), notes.join(QLatin1Char('\n')));
+    m.insert(QStringLiteral("meetingLink"), meetingLinkOf(icomp));
+    const QString category = categoryOf(icomp);
+    m.insert(QStringLiteral("category"), category);
+    m.insert(QStringLiteral("categoryColor"), categoryColor(category));
+
+    // The zone the event was made in, with its start and end as clock
+    // times there, for an editor showing that zone.
+    QString tzid;
+    if (ICalProperty *p = i_cal_component_get_first_property(icomp, I_CAL_DTSTART_PROPERTY)) {
+        tzid = str(i_cal_property_get_parameter_as_string(p, "TZID"));
+        g_object_unref(p);
+    }
+    // Some servers put a prefix such as /freeassociation.sourceforge.net/
+    // before the zone's name.
+    const QTimeZone eventZone(tzid.section(QLatin1Char('/'), tzid.count(QLatin1Char('/')) > 1 ? -2 : 0).toUtf8());
+    if (!tzid.isEmpty() && eventZone.isValid() && eventZone != m_zone) {
+        m.insert(QStringLiteral("timeZone"), QString::fromUtf8(eventZone.id()));
+        const QDateTime zs = m.value(QStringLiteral("start")).toDateTime().toTimeZone(eventZone);
+        const QDateTime ze = m.value(QStringLiteral("end")).toDateTime().toTimeZone(eventZone);
+        m.insert(QStringLiteral("zoneStart"), QDateTime(zs.date(), zs.time()));
+        m.insert(QStringLiteral("zoneEnd"), QDateTime(ze.date(), ze.time()));
+    } else {
+        m.insert(QStringLiteral("timeZone"), QString());
+    }
+
+    QVariantList files;
+    for (ICalProperty *p = i_cal_component_get_first_property(icomp, I_CAL_ATTACH_PROPERTY); p;
+         p = i_cal_component_get_next_property(icomp, I_CAL_ATTACH_PROPERTY)) {
+        ICalAttach *attach = i_cal_property_get_attach(p);
+        QString name = str(i_cal_property_get_parameter_as_string(p, "X-FILENAME"));
+        if (name.isEmpty()) {
+            name = str(i_cal_property_get_parameter_as_string(p, "FILENAME"));
+        }
+        qint64 size = 0;
+        if (attach && i_cal_attach_get_is_url(attach)) {
+            if (name.isEmpty()) {
+                name = QUrl(str(i_cal_attach_get_url(attach))).fileName();
+            }
+        } else if (attach && i_cal_attach_get_data(attach)) {
+            size = qint64(qstrlen(i_cal_attach_get_data(attach))) * 3 / 4;
+        }
+        files << QVariantMap{{QStringLiteral("name"), name.isEmpty() ? tr("Attachment") : name}, {QStringLiteral("size"), size}};
+        g_clear_object(&attach);
+        g_object_unref(p);
+    }
+    m.insert(QStringLiteral("attachments"), files);
 
     // The first reminder, in minutes before the start.
     int reminder = -1;
@@ -1101,7 +1217,14 @@ void CalendarEngine::saveEvent(const QVariantMap &data)
         e_cal_component_text_free(summary);
         const QString location = data.value(QStringLiteral("location")).toString().trimmed();
         e_cal_component_set_location(comp, location.isEmpty() ? nullptr : location.toUtf8().constData());
-        const QString notes = data.value(QStringLiteral("description")).toString();
+        QString notes = data.value(QStringLiteral("description")).toString();
+        const QString link = data.value(QStringLiteral("meetingLink")).toString().trimmed();
+        // The link goes in the text too, so whoever gets the invitation can
+        // join from any calendar.
+        if (!link.isEmpty() && !notes.contains(link)) {
+            notes = notes.trimmed().isEmpty() ? tr("Join the meeting: %1").arg(link)
+                                              : notes.trimmed() + QStringLiteral("\n\n") + tr("Join the meeting: %1").arg(link);
+        }
         GSList *descriptions = notes.trimmed().isEmpty() ? nullptr : g_slist_prepend(nullptr, e_cal_component_text_new(notes.toUtf8().constData(), nullptr));
         e_cal_component_set_descriptions(comp, descriptions);
         g_slist_free_full(descriptions, reinterpret_cast<GDestroyNotify>(e_cal_component_text_free));
@@ -1109,8 +1232,19 @@ void CalendarEngine::saveEvent(const QVariantMap &data)
         const bool allDay = data.value(QStringLiteral("allDay")).toBool();
         // Moving one repeat keeps the series' times; changing the series
         // keeps each repeat where the rule puts it.
+        // An event in a zone of its own: the times given are clock times
+        // there.
+        const QByteArray zoneId = data.value(QStringLiteral("timeZone")).toString().toUtf8();
+        ICalTimezone *eventZone = zoneId.isEmpty() ? nullptr : i_cal_timezone_get_builtin_timezone(zoneId.constData());
+        QDateTime start = data.value(QStringLiteral("start")).toDateTime();
+        QDateTime end = data.value(QStringLiteral("end")).toDateTime();
+        if (eventZone && !allDay) {
+            const QTimeZone qz(zoneId);
+            start = QDateTime(start.date(), start.time(), qz);
+            end = QDateTime(end.date(), end.time(), qz);
+        }
         if (!(rid.isEmpty() == false && wholeSeries && !creating)) {
-            setTimes(comp, data.value(QStringLiteral("start")).toDateTime(), data.value(QStringLiteral("end")).toDateTime(), allDay, z);
+            setTimes(comp, start, end, allDay, eventZone ? eventZone : z);
         }
         if (rid.isEmpty() || wholeSeries) {
             setRepeat(comp, data.value(QStringLiteral("repeat")).toString());
@@ -1119,13 +1253,65 @@ void CalendarEngine::saveEvent(const QVariantMap &data)
         e_cal_component_set_transparency(comp, data.value(QStringLiteral("busy"), true).toBool() ? E_CAL_COMPONENT_TRANSP_OPAQUE : E_CAL_COMPONENT_TRANSP_TRANSPARENT);
         e_cal_component_set_classification(comp, data.value(QStringLiteral("private")).toBool() ? E_CAL_COMPONENT_CLASS_PRIVATE : E_CAL_COMPONENT_CLASS_PUBLIC);
         setPeople(comp, data.value(QStringLiteral("attendees")).toStringList(), me, previous.value(QStringLiteral("people")).toList());
+        ICalComponent *ic = e_cal_component_get_icalcomponent(comp);
+        if (data.contains(QStringLiteral("meetingLink"))) {
+            removeAll(ic, I_CAL_URL_PROPERTY);
+            if (!link.isEmpty()) {
+                i_cal_component_take_property(ic, i_cal_property_new_url(link.toUtf8().constData()));
+            }
+        }
+        if (data.contains(QStringLiteral("category"))) {
+            removeAll(ic, I_CAL_CATEGORIES_PROPERTY);
+            const QString category = data.value(QStringLiteral("category")).toString();
+            if (!category.isEmpty()) {
+                i_cal_component_take_property(ic, i_cal_property_new_categories(category.toUtf8().constData()));
+            }
+        }
+        if (data.contains(QStringLiteral("attachments"))) {
+            // Kept ones by their place in the old list, then new files, put
+            // inside the event so every calendar and invitation carries them.
+            QList<ICalProperty *> old;
+            for (ICalProperty *p = i_cal_component_get_first_property(ic, I_CAL_ATTACH_PROPERTY); p;
+                 p = i_cal_component_get_next_property(ic, I_CAL_ATTACH_PROPERTY)) {
+                old << i_cal_property_clone(p);
+                g_object_unref(p);
+            }
+            removeAll(ic, I_CAL_ATTACH_PROPERTY);
+            for (const QVariant &v : data.value(QStringLiteral("attachments")).toList()) {
+                const QVariantMap a = v.toMap();
+                const int kept = a.value(QStringLiteral("index"), -1).toInt();
+                if (kept >= 0 && kept < old.size()) {
+                    i_cal_component_take_property(ic, i_cal_property_clone(old.at(kept)));
+                    continue;
+                }
+                QFile file(QUrl(a.value(QStringLiteral("url")).toString()).toLocalFile());
+                if (!file.open(QIODevice::ReadOnly)) {
+                    continue;
+                }
+                const QByteArray encoded = file.readAll().toBase64();
+                ICalAttach *attach = i_cal_attach_new_from_data(encoded.constData(), nullptr, nullptr);
+                ICalProperty *prop = i_cal_property_new_attach(attach);
+                g_object_unref(attach);
+                i_cal_property_take_parameter(prop, i_cal_parameter_new_encoding(I_CAL_ENCODING_BASE64));
+                i_cal_property_take_parameter(prop, i_cal_parameter_new_value(I_CAL_VALUE_BINARY));
+                const QString mime = QMimeDatabase().mimeTypeForFile(file.fileName()).name();
+                i_cal_property_take_parameter(prop, i_cal_parameter_new_fmttype(mime.toUtf8().constData()));
+                ICalParameter *filename = i_cal_parameter_new_x(QFileInfo(file.fileName()).fileName().toUtf8().constData());
+                i_cal_parameter_set_xname(filename, "X-FILENAME");
+                i_cal_property_take_parameter(prop, filename);
+                i_cal_component_take_property(ic, prop);
+            }
+            for (ICalProperty *p : old) {
+                g_object_unref(p);
+            }
+        }
         if (!creating) {
             e_cal_component_commit_sequence(comp);
         }
 
         GError *err = nullptr;
         if (!allDay) {
-            e_cal_client_add_timezone_sync(target, z, nullptr, nullptr);
+            e_cal_client_add_timezone_sync(target, eventZone ? eventZone : z, nullptr, nullptr);
         }
         ICalComponent *icomp = e_cal_component_get_icalcomponent(comp);
         bool ok;
@@ -2586,4 +2772,293 @@ void CalendarEngine::importFrom(const QUrl &file, const QString &calendarUid)
         scheduleReload();
         Q_EMIT notice(*count == 1 ? tr("1 event imported") : tr("%1 events imported").arg(*count));
     });
+}
+
+QString CalendarEngine::meetingLinkOf(ICalComponent *icomp)
+{
+    if (!icomp) {
+        return {};
+    }
+    if (ICalProperty *p = i_cal_component_get_first_property(icomp, I_CAL_URL_PROPERTY)) {
+        const QString url = str(i_cal_property_get_url(p));
+        g_object_unref(p);
+        if (url.startsWith(QLatin1String("https://")) || url.startsWith(QLatin1String("http://"))) {
+            return url;
+        }
+    }
+    // Teams and Google put the link in properties of their own.
+    for (ICalProperty *p = i_cal_component_get_first_property(icomp, I_CAL_X_PROPERTY); p;
+         p = i_cal_component_get_next_property(icomp, I_CAL_X_PROPERTY)) {
+        const QByteArray name = QByteArray(i_cal_property_get_x_name(p)).toUpper();
+        const QString value = str(i_cal_property_get_x(p));
+        g_object_unref(p);
+        if ((name == "X-MICROSOFT-SKYPETEAMSMEETINGURL" || name == "X-GOOGLE-CONFERENCE") && value.startsWith(QLatin1String("https://"))) {
+            return value;
+        }
+    }
+    QString text = str(i_cal_component_get_location(icomp));
+    if (ICalProperty *p = i_cal_component_get_first_property(icomp, I_CAL_DESCRIPTION_PROPERTY)) {
+        text += QLatin1Char('\n') + str(i_cal_property_get_description(p));
+        g_object_unref(p);
+    }
+    const QRegularExpressionMatch match = meetingAddress.match(text);
+    return match.hasMatch() ? match.captured(0) : QString();
+}
+
+QVariantList CalendarEngine::categories() const
+{
+    return categoryList();
+}
+
+QVariantList CalendarEngine::agenda(const QDate &from, int days) const
+{
+    QVariantList out;
+    const QLocale locale = QLocale::system();
+    for (int d = 0; d < days; ++d) {
+        const QDate day = from.addDays(d);
+        const QDateTime dayStart(day, QTime(0, 0), m_zone);
+        const QDateTime dayEnd(day.addDays(1), QTime(0, 0), m_zone);
+        QVariantList events;
+        for (const Instance &i : m_instances) {
+            if (i.end <= dayStart || i.start >= dayEnd) {
+                continue;
+            }
+            QVariantMap r = row(i);
+            // An event over several days says so after its first.
+            if (!i.allDay && i.start < dayStart) {
+                r.insert(QStringLiteral("timeText"), tr("Continues"));
+            }
+            events << r;
+        }
+        if (events.isEmpty()) {
+            continue;
+        }
+        // All-day events first, as the day's heading items.
+        std::stable_sort(events.begin(), events.end(), [](const QVariant &a, const QVariant &b) {
+            return a.toMap().value(QStringLiteral("allDay")).toBool() && !b.toMap().value(QStringLiteral("allDay")).toBool();
+        });
+        const QString name = day == QDate::currentDate() ? tr("Today")
+            : day == QDate::currentDate().addDays(1) ? tr("Tomorrow")
+            : locale.dayName(day.dayOfWeek(), QLocale::LongFormat) + QLatin1Char(' ') + QString::number(day.day());
+        out << QVariantMap{
+            {QStringLiteral("date"), day},
+            {QStringLiteral("label"), name},
+            {QStringLiteral("events"), events},
+        };
+    }
+    return out;
+}
+
+void CalendarEngine::print(const QDate &from, const QDate &to, const QString &title)
+{
+    const QVariantList days = agenda(from, int(from.daysTo(to)) + 1);
+    QString html = QStringLiteral("<html><body style=\"font-family: sans-serif; font-size: 10pt;\"><h2 style=\"font-weight: normal;\">%1</h2>").arg(title.toHtmlEscaped());
+    if (days.isEmpty()) {
+        html += QStringLiteral("<p>%1</p>").arg(tr("Nothing on the calendar.").toHtmlEscaped());
+    }
+    for (const QVariant &v : days) {
+        const QVariantMap day = v.toMap();
+        const QDate date = day.value(QStringLiteral("date")).toDate();
+        html += QStringLiteral("<h4 style=\"margin: 14px 0 4px;\">%1</h4><table cellpadding=\"3\" style=\"border-collapse: collapse;\">")
+                    .arg((day.value(QStringLiteral("label")).toString() + QStringLiteral(", ") + Formats::shortDayAndMonth(date)).toHtmlEscaped());
+        for (const QVariant &e : day.value(QStringLiteral("events")).toList()) {
+            const QVariantMap ev = e.toMap();
+            const QString when = ev.value(QStringLiteral("allDay")).toBool() ? tr("All day") : ev.value(QStringLiteral("rangeText")).toString();
+            QString what = ev.value(QStringLiteral("title")).toString().toHtmlEscaped();
+            const QString where = ev.value(QStringLiteral("location")).toString();
+            if (!where.isEmpty()) {
+                what += QStringLiteral("<br><span style=\"color: #5f6470;\">%1</span>").arg(where.toHtmlEscaped());
+            }
+            html += QStringLiteral("<tr><td valign=\"top\" style=\"color: #5f6470; padding-right: 18px; white-space: nowrap;\">%1</td><td valign=\"top\">%2</td></tr>")
+                        .arg(when.toHtmlEscaped(), what);
+        }
+        html += QStringLiteral("</table>");
+    }
+    html += QStringLiteral("</body></html>");
+
+    QPrinter printer(QPrinter::HighResolution);
+    printer.setDocName(title);
+    QPrintDialog dialog(&printer);
+    dialog.setWindowTitle(tr("Print"));
+    if (dialog.exec() != QDialog::Accepted) {
+        return;
+    }
+    QTextDocument document;
+    document.setHtml(html);
+    document.print(&printer);
+}
+
+QVariantList CalendarEngine::zoneList() const
+{
+    QVariantList out;
+    for (const QByteArray &id : QTimeZone::availableTimeZoneIds()) {
+        // Real places only, not "Etc/GMT+3" or the old US/... aliases.
+        if (!id.contains('/') || id.startsWith("Etc/") || id.startsWith("SystemV/") || id.startsWith("US/") || id.startsWith("Canada/")) {
+            continue;
+        }
+        out << QVariantMap{{QStringLiteral("id"), QString::fromUtf8(id)}, {QStringLiteral("name"), zoneLabel(QString::fromUtf8(id))}};
+    }
+    std::sort(out.begin(), out.end(), [](const QVariant &a, const QVariant &b) {
+        return a.toMap().value(QStringLiteral("name")).toString().localeAwareCompare(b.toMap().value(QStringLiteral("name")).toString()) < 0;
+    });
+    return out;
+}
+
+QString CalendarEngine::zoneLabel(const QString &id) const
+{
+    const QTimeZone z(id.toUtf8());
+    if (!z.isValid()) {
+        return id;
+    }
+    const int offset = z.offsetFromUtc(QDateTime::currentDateTimeUtc());
+    const QString sign = offset < 0 ? QStringLiteral("-") : QStringLiteral("+");
+    const int minutes = std::abs(offset) / 60;
+    const QString city = id.section(QLatin1Char('/'), -1).replace(QLatin1Char('_'), QLatin1Char(' '));
+    return tr("%1 (UTC%2%3:%4)").arg(city, sign).arg(minutes / 60, 2, 10, QLatin1Char('0')).arg(minutes % 60, 2, 10, QLatin1Char('0'));
+}
+
+QString CalendarEngine::secondTimeZoneId() const
+{
+    return m_secondZone.isValid() ? QString::fromUtf8(m_secondZone.id()) : QString();
+}
+
+void CalendarEngine::setSecondTimeZoneId(const QString &id)
+{
+    const QTimeZone z = id.isEmpty() ? QTimeZone() : QTimeZone(id.toUtf8());
+    if (z == m_secondZone) {
+        return;
+    }
+    m_secondZone = z;
+    QSettings().setValue(QStringLiteral("calendar/secondTimeZone"), id);
+    Q_EMIT timeZoneChanged();
+}
+
+QString CalendarEngine::secondTimeZoneShort() const
+{
+    return m_secondZone.isValid() ? m_secondZone.abbreviation(QDateTime::currentDateTime()) : QString();
+}
+
+int CalendarEngine::secondZoneOffset(const QDate &day) const
+{
+    if (!m_secondZone.isValid()) {
+        return 0;
+    }
+    const QDateTime noon(day, QTime(12, 0), m_zone);
+    return (m_secondZone.offsetFromUtc(noon) - m_zone.offsetFromUtc(noon)) / 60;
+}
+
+void CalendarEngine::openAttachment(const QString &key, int index)
+{
+    QString calendarUid, uid, rid;
+    if (!splitKey(key, &calendarUid, &uid, &rid)) {
+        return;
+    }
+    ECalClient *c = client(calendarUid);
+    ICalComponent *icomp = nullptr;
+    if (!c || !e_cal_client_get_object_sync(c, uid.toUtf8().constData(), rid.isEmpty() ? nullptr : rid.toUtf8().constData(), &icomp, nullptr, nullptr)) {
+        return;
+    }
+    int n = 0;
+    for (ICalProperty *p = i_cal_component_get_first_property(icomp, I_CAL_ATTACH_PROPERTY); p;
+         p = i_cal_component_get_next_property(icomp, I_CAL_ATTACH_PROPERTY), ++n) {
+        if (n != index) {
+            g_object_unref(p);
+            continue;
+        }
+        ICalAttach *attach = i_cal_property_get_attach(p);
+        if (attach && i_cal_attach_get_is_url(attach)) {
+            QDesktopServices::openUrl(QUrl(str(i_cal_attach_get_url(attach))));
+        } else if (attach && i_cal_attach_get_data(attach)) {
+            QString name = str(i_cal_property_get_parameter_as_string(p, "X-FILENAME"));
+            if (name.isEmpty()) {
+                name = str(i_cal_property_get_parameter_as_string(p, "FILENAME"));
+            }
+            // A copy in the cache to open; the event keeps the original.
+            const QString dir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/event-attachments/") + QUuid::createUuid().toString(QUuid::Id128);
+            QDir().mkpath(dir);
+            QFile out(dir + QLatin1Char('/') + (name.isEmpty() ? QStringLiteral("attachment") : QFileInfo(name).fileName()));
+            if (out.open(QIODevice::WriteOnly)) {
+                out.write(QByteArray::fromBase64(QByteArray(i_cal_attach_get_data(attach))));
+                out.close();
+                QDesktopServices::openUrl(QUrl::fromLocalFile(out.fileName()));
+            }
+        }
+        g_clear_object(&attach);
+        g_object_unref(p);
+        break;
+    }
+    g_object_unref(icomp);
+}
+
+void CalendarEngine::proposeTime(const QString &ics, const QDateTime &start, const QDateTime &end, const QString &me, const QString &comment)
+{
+    ICalComponent *cal = i_cal_component_new_from_string(ics.toUtf8().constData());
+    ICalComponent *event = cal ? eventOf(cal) : nullptr;
+    if (!event) {
+        Q_EMIT notice(tr("The invitation can't be read."));
+        g_clear_object(&cal);
+        return;
+    }
+    const QString uid = str(i_cal_component_get_uid(event));
+    const QString title = str(i_cal_component_get_summary(event));
+    QString organizer;
+    if (ICalProperty *o = i_cal_component_get_first_property(event, I_CAL_ORGANIZER_PROPERTY)) {
+        organizer = mailtoless(i_cal_property_get_organizer(o));
+        g_object_unref(o);
+    }
+    // iTIP COUNTER: the same event at the new time, from you, for the
+    // organiser to accept or decline in their own calendar.
+    ICalComponent *counter = i_cal_component_new_vcalendar();
+    i_cal_component_take_property(counter, i_cal_property_new_version("2.0"));
+    i_cal_component_take_property(counter, i_cal_property_new_prodid("-//Wild OS//Calendar//EN"));
+    i_cal_component_set_method(counter, I_CAL_METHOD_COUNTER);
+    ICalComponent *proposal = i_cal_component_new_vevent();
+    i_cal_component_set_uid(proposal, uid.toUtf8().constData());
+    i_cal_component_set_sequence(proposal, i_cal_component_get_sequence(event));
+    ICalTime *now = i_cal_time_new_current_with_zone(i_cal_timezone_get_utc_timezone());
+    i_cal_component_set_dtstamp(proposal, now);
+    g_object_unref(now);
+    for (ICalPropertyKind kind : {I_CAL_SUMMARY_PROPERTY, I_CAL_ORGANIZER_PROPERTY, I_CAL_LOCATION_PROPERTY, I_CAL_RECURRENCEID_PROPERTY}) {
+        if (ICalProperty *p = i_cal_component_get_first_property(event, kind)) {
+            i_cal_component_take_property(proposal, i_cal_property_clone(p));
+            g_object_unref(p);
+        }
+    }
+    ICalTimezone *utc = i_cal_timezone_get_utc_timezone();
+    ICalTime *s = i_cal_time_new_from_timet_with_zone(time_t(start.toSecsSinceEpoch()), FALSE, utc);
+    ICalTime *e = i_cal_time_new_from_timet_with_zone(time_t(end.toSecsSinceEpoch()), FALSE, utc);
+    i_cal_component_set_dtstart(proposal, s);
+    i_cal_component_set_dtend(proposal, e);
+    g_object_unref(s);
+    g_object_unref(e);
+    ICalProperty *attendee = i_cal_property_new_attendee(("mailto:" + me.trimmed().toLower()).toUtf8().constData());
+    i_cal_property_take_parameter(attendee, i_cal_parameter_new_partstat(I_CAL_PARTSTAT_TENTATIVE));
+    i_cal_component_take_property(proposal, attendee);
+    if (!comment.trimmed().isEmpty()) {
+        i_cal_component_take_property(proposal, i_cal_property_new_comment(comment.trimmed().toUtf8().constData()));
+    }
+    i_cal_component_take_component(counter, proposal);
+    const QString text = takeStr(i_cal_component_as_ical_string(counter));
+    g_object_unref(counter);
+    g_object_unref(event);
+    g_object_unref(cal);
+    if (organizer.isEmpty()) {
+        Q_EMIT notice(tr("This invitation doesn't say who sent it, so a new time can't be proposed."));
+        return;
+    }
+    Q_EMIT proposalReady(uid, text, organizer, title);
+}
+
+QUrl CalendarEngine::invitationFile(const QString &ics, const QString &title) const
+{
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/forward/") + QUuid::createUuid().toString(QUuid::Id128);
+    QDir().mkpath(dir);
+    QString name = title.trimmed().isEmpty() ? tr("Invitation") : title.trimmed();
+    name.replace(QRegularExpression(QStringLiteral("[/\\\\:*?\"<>|]")), QStringLiteral(" "));
+    QFile out(dir + QLatin1Char('/') + name.left(80) + QStringLiteral(".ics"));
+    if (!out.open(QIODevice::WriteOnly)) {
+        return {};
+    }
+    out.write(ics.toUtf8());
+    return QUrl::fromLocalFile(out.fileName());
 }

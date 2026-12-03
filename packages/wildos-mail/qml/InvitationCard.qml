@@ -1,5 +1,6 @@
 import QtCore
 import QtQuick
+import QtQuick.Controls as QQC
 import QtQuick.Layouts
 import WildOS.Mail
 import WildOS.UI as UI
@@ -27,6 +28,10 @@ Rectangle {
     property string answered: ""
     property var dayEvents: []
     property bool busy: false
+    property bool proposed: false
+
+    // Forward: the invitation as a file on a new message.
+    signal forwardRequested(url file, string title)
 
     visible: invite.uid !== undefined && (isRequest || isCancel)
     implicitHeight: visible ? content.implicitHeight + 32 : 0
@@ -46,6 +51,16 @@ Rectangle {
         }
     }
 
+    // Propose new time: a counter-proposal mailed to the organiser, which
+    // their calendar offers to accept.
+    function propose(start, end, note) {
+        busy = true;
+        proposalNote = note;
+        proposalWhen = Formats.dayAndShortDate(start) + ", " + Formats.time(start) + " " + qsTr("to") + " " + Formats.time(end);
+        CalendarEngine.proposeTime(ics, start, end, myEmail, note);
+    }
+    property string proposalNote
+    property string proposalWhen
     function answer(status) {
         busy = true;
         CalendarEngine.answerInvitation(ics, status, myEmail);
@@ -99,6 +114,18 @@ Rectangle {
         function onNotice(text) {
             card.busy = false;
         }
+        function onProposalReady(uid, counter, organizer, title) {
+            if (uid !== card.invite.uid) {
+                return;
+            }
+            card.busy = false;
+            card.proposed = true;
+            replyComposer.start({ accountId: card.accountId, to: [organizer], subject: qsTr("New time proposed: %1").arg(title), calendarReply: counter });
+            const words = qsTr("Could we move this to %1?").arg(card.proposalWhen) + (card.proposalNote.trim() ? " " + card.proposalNote.trim() : "");
+            replyComposer.bodyText = words;
+            replyComposer.bodyHtml = "<p>" + words.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</p>";
+            replyComposer.send();
+        }
     }
 
     RowLayout {
@@ -130,7 +157,13 @@ Rectangle {
                     }
                 }
                 UI.Label {
-                    visible: card.answered.length > 0 && card.isRequest
+                    visible: card.proposed && card.isRequest
+                    text: qsTr("New time proposed")
+                    size: 12
+                    color: UI.Style.inkMuted
+                }
+                UI.Label {
+                    visible: card.answered.length > 0 && card.isRequest && !card.proposed
                     text: card.answered === "going" ? qsTr("You're going") : card.answered === "maybe" ? qsTr("You said maybe") : qsTr("You declined")
                     size: 12
                     color: UI.Style.inkMuted
@@ -156,6 +189,20 @@ Rectangle {
                         enabled: !card.busy
                         onClicked: card.answer(modelData.id)
                     }
+                }
+                UI.Button {
+                    id: proposeButton
+                    size: "small"
+                    text: qsTr("Propose new time")
+                    iconName: "clock"
+                    enabled: !card.busy && !card.invite.allDay
+                    onClicked: proposePopup.openFor(new Date(card.invite.start), new Date(card.invite.end))
+                }
+                UI.Button {
+                    size: "small"
+                    text: qsTr("Forward")
+                    iconName: "forward"
+                    onClicked: card.forwardRequested(CalendarEngine.invitationFile(card.ics, card.invite.title || ""), card.invite.title || "")
                 }
             }
             UI.Button {
@@ -365,6 +412,119 @@ Rectangle {
                         size: 11.5
                         font.weight: UI.Style.weightSemiBold
                         elide: Text.ElideRight
+                    }
+                }
+            }
+        }
+    }
+
+    // Propose new time: a day, a start and end, and a note.
+    QQC.Popup {
+        id: proposePopup
+        parent: proposeButton
+        y: proposeButton.height + 6
+        width: 300
+        padding: 14
+        modal: false
+        focus: true
+        closePolicy: QQC.Popup.CloseOnEscape | QQC.Popup.CloseOnPressOutside
+
+        property date day: new Date()
+        property int startMinute: 9 * 60
+        property int length: 60
+        readonly property var times: {
+            const list = [];
+            for (let m = 0; m < 24 * 60; m += 15) {
+                list.push({ value: m, text: Formats.time(new Date(2000, 0, 1, Math.floor(m / 60), m % 60)) });
+            }
+            return list;
+        }
+        function openFor(start, end) {
+            day = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+            startMinute = start.getHours() * 60 + start.getMinutes() - (start.getMinutes() % 15);
+            length = Math.max(15, Math.round((end - start) / 60000));
+            note.text = "";
+            open();
+        }
+        function startDate() {
+            return new Date(day.getFullYear(), day.getMonth(), day.getDate(), Math.floor(startMinute / 60), startMinute % 60);
+        }
+
+        background: Rectangle {
+            radius: 10
+            color: UI.Style.glassMenu
+            border.width: 1
+            border.color: UI.Style.borderContextMenu
+        }
+
+        contentItem: ColumnLayout {
+            spacing: 10
+            UI.Label {
+                text: qsTr("Propose new time")
+                size: 14
+                font.weight: UI.Style.weightSemiBold
+            }
+            MiniMonth {
+                Layout.fillWidth: true
+                month: new Date(proposePopup.day.getFullYear(), proposePopup.day.getMonth(), 1)
+                rangeFrom: proposePopup.day
+                rangeTo: new Date(proposePopup.day.getFullYear(), proposePopup.day.getMonth(), proposePopup.day.getDate() + 1)
+                onPicked: function (picked) {
+                    proposePopup.day = picked;
+                }
+            }
+            RowLayout {
+                spacing: 8
+                UI.ComboBox {
+                    implicitWidth: Formats.twelveHour() ? 116 : 96
+                    model: proposePopup.times
+                    currentIndex: Math.round(proposePopup.startMinute / 15)
+                    onActivated: function (i) {
+                        proposePopup.startMinute = proposePopup.times[i].value;
+                    }
+                    Accessible.name: qsTr("Start")
+                }
+                UI.Label {
+                    text: qsTr("to")
+                    size: 13
+                    color: UI.Style.inkMuted
+                }
+                UI.ComboBox {
+                    implicitWidth: Formats.twelveHour() ? 116 : 96
+                    model: proposePopup.times
+                    currentIndex: Math.round(((proposePopup.startMinute + proposePopup.length) % 1440) / 15) % 96
+                    onActivated: function (i) {
+                        let m = proposePopup.times[i].value - proposePopup.startMinute;
+                        proposePopup.length = m > 0 ? m : m + 1440;
+                    }
+                    Accessible.name: qsTr("End")
+                }
+            }
+            UI.TextField {
+                id: note
+                Layout.fillWidth: true
+                placeholderText: qsTr("Add a note (optional)")
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+                Item {
+                    Layout.fillWidth: true
+                }
+                UI.Button {
+                    size: "small"
+                    text: qsTr("Cancel")
+                    onClicked: proposePopup.close()
+                }
+                UI.Button {
+                    kind: "primary"
+                    size: "small"
+                    text: qsTr("Send")
+                    iconName: "send"
+                    onClicked: {
+                        const s = proposePopup.startDate();
+                        card.propose(s, new Date(s.getTime() + proposePopup.length * 60000), note.text);
+                        proposePopup.close();
                     }
                 }
             }

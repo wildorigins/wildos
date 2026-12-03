@@ -19,6 +19,8 @@ Item {
     property var mailAccounts: []
     signal addGoogleAccount(string email)
     signal emailTo(string address)
+    // Email group: a new message to everyone in it who has an address.
+    signal emailGroup(var addresses)
     signal newEventWith(string address)
     signal openMessage(string key)
     signal shareByEmail(url file, string name)
@@ -506,6 +508,16 @@ Item {
                             Item {
                                 Layout.fillWidth: true
                             }
+                            MailButton {
+                                readonly property var addresses: page.rows.filter(r => r.hasEmail).map(r => r.detail)
+                                visible: page.kind === "group"
+                                kind: "primary"
+                                size: "small"
+                                text: qsTr("Email group")
+                                iconName: "sent"
+                                enabled: addresses.length > 0
+                                onClicked: page.emailGroup(addresses)
+                            }
                             CommandButton {
                                 iconOnly: true
                                 iconName: "sort-down"
@@ -688,6 +700,7 @@ Item {
                                 spacing: 18
                                 SenderBadge {
                                     size: 72
+                                    image: page.current.photo || ""
                                     initials: page.current.initials || ""
                                     colourIndex: page.current.colour || 0
                                 }
@@ -1090,6 +1103,7 @@ Item {
             { text: page.current.favourite ? qsTr("Remove from favourites") : qsTr("Add to favourites"), icon: "star", enabled: !page.current.readOnly, run: () => PeopleEngine.setFavourite(page.current.key, !page.current.favourite) },
             { text: qsTr("Add to group"), enabled: !page.current.readOnly, run: () => groupMenu.openFor(null) },
             { text: qsTr("Share contact"), icon: "share", submenu: shareMenu.entries },
+            { text: qsTr("Link contacts"), icon: "link", enabled: !page.current.readOnly, run: () => linkDialog.start() },
             { separator: true },
             { text: qsTr("Delete"), icon: "delete", danger: true, enabled: !page.current.readOnly, run: () => deleteConfirm.open() }
         ]
@@ -1182,6 +1196,111 @@ Item {
                         PeopleEngine.addGroup(name);
                     }
                     groupDialog.close();
+                }
+            }
+        ]
+    }
+
+    // Link contacts: the same person saved twice (on two accounts, or once
+    // by name and once by address) made one, with nothing lost.
+    UI.Dialog {
+        id: linkDialog
+        property var candidates: []
+        property var chosen: ({})
+        function start() {
+            candidates = PeopleEngine.duplicatesOf(page.current.key);
+            const picked = {};
+            for (const c of candidates) {
+                picked[c.key] = true;
+            }
+            chosen = picked;
+            open();
+        }
+        title: qsTr("Link contacts")
+        text: candidates.length > 0
+            ? qsTr("These look like %1 too. Linking makes them one contact and keeps every address, number and note.").arg(page.current.name || "")
+            : qsTr("No other contacts share this name or an address with %1.").arg(page.current.name || "")
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            visible: linkDialog.candidates.length > 0
+            spacing: 2
+            Repeater {
+                model: linkDialog.candidates
+                delegate: Rectangle {
+                    id: candidate
+                    required property var modelData
+                    readonly property bool picked: linkDialog.chosen[modelData.key] === true
+                    Layout.fillWidth: true
+                    implicitHeight: 48
+                    radius: UI.Style.radiusXs
+                    color: candidateMouse.pressed ? UI.Style.surfacePressed : candidateMouse.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+                    border.width: candidateMouse.activeFocus ? 2 : 0
+                    border.color: UI.Style.accent
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.leftMargin: 10
+                        anchors.rightMargin: 10
+                        spacing: 11
+                        UI.CheckBox {
+                            checked: candidate.picked
+                            onToggled: candidateMouse.toggle()
+                            Accessible.name: candidate.modelData.name
+                        }
+                        SenderBadge {
+                            size: 30
+                            initials: candidate.modelData.initials
+                            colourIndex: candidate.modelData.colour
+                        }
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 1
+                            UI.Label {
+                                Layout.fillWidth: true
+                                text: candidate.modelData.name
+                                size: 13.5
+                                elide: Text.ElideRight
+                            }
+                            UI.Label {
+                                Layout.fillWidth: true
+                                visible: text.length > 0
+                                text: candidate.modelData.detail
+                                size: 12
+                                color: UI.Style.inkMuted
+                                elide: Text.ElideRight
+                            }
+                        }
+                    }
+                    MouseArea {
+                        id: candidateMouse
+                        anchors.fill: parent
+                        anchors.leftMargin: 40
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        function toggle() {
+                            const next = Object.assign({}, linkDialog.chosen);
+                            next[candidate.modelData.key] = !candidate.picked;
+                            linkDialog.chosen = next;
+                        }
+                        onClicked: toggle()
+                    }
+                }
+            }
+        }
+
+        buttons: [
+            UI.Button {
+                text: linkDialog.candidates.length > 0 ? qsTr("Cancel") : qsTr("Close")
+                onClicked: linkDialog.close()
+            },
+            UI.Button {
+                visible: linkDialog.candidates.length > 0
+                kind: "primary"
+                text: qsTr("Link")
+                enabled: Object.keys(linkDialog.chosen).some(k => linkDialog.chosen[k])
+                onClicked: {
+                    PeopleEngine.linkContacts(page.current.key, Object.keys(linkDialog.chosen).filter(k => linkDialog.chosen[k]));
+                    linkDialog.close();
                 }
             }
         ]

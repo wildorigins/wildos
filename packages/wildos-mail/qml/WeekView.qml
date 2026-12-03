@@ -28,7 +28,16 @@ Item {
     signal eventMenu(string key, var from)
     signal slotMenu(date start, bool allDay)
 
-    readonly property real gutter: 58
+    // With a second time zone (Calendar settings) its hours run in a column
+    // of their own to the left, as Outlook draws them.
+    readonly property bool hasSecondZone: CalendarEngine.secondTimeZoneId.length > 0
+    readonly property real secondGutter: hasSecondZone ? 46 : 0
+    readonly property int secondOffset: hasSecondZone ? CalendarEngine.secondZoneOffset(startDate) : 0
+    readonly property real gutter: 58 + secondGutter
+    function secondHour(hour) {
+        const minutes = ((hour * 60 + secondOffset) % 1440 + 1440) % 1440;
+        return minutes % 60 === 0 ? Formats.hour(minutes / 60) : Formats.time(new Date(2000, 0, 1, Math.floor(minutes / 60), minutes % 60));
+    }
     readonly property real columnWidth: Math.max(40, (width - gutter - 1) / days)
     readonly property date endDate: dayAfter(startDate, days)
 
@@ -135,8 +144,19 @@ Item {
                 color: UI.Style.borderSubtle
             }
             UI.Label {
+                visible: view.hasSecondZone
                 x: 0
-                width: view.gutter - 10
+                width: view.secondGutter - 6
+                y: 6
+                horizontalAlignment: Text.AlignRight
+                text: CalendarEngine.secondTimeZoneShort
+                size: 11
+                color: UI.Style.inkSubtle
+                elide: Text.ElideRight
+            }
+            UI.Label {
+                x: view.secondGutter
+                width: view.gutter - view.secondGutter - 10
                 y: 6
                 horizontalAlignment: Text.AlignRight
                 text: qsTr("all-day")
@@ -258,8 +278,19 @@ Item {
                         width: view.width
                         height: view.hourHeight
                         UI.Label {
+                            visible: index > 0 && view.hasSecondZone
+                            width: view.secondGutter - 6
+                            y: -7
+                            horizontalAlignment: Text.AlignRight
+                            text: view.hasSecondZone ? view.secondHour(index) : ""
+                            size: 11
+                            color: UI.Style.inkSubtle
+                            opacity: 0.8
+                        }
+                        UI.Label {
                             visible: index > 0
-                            width: view.gutter - 10
+                            x: view.secondGutter
+                            width: view.gutter - view.secondGutter - 10
                             y: -7
                             horizontalAlignment: Text.AlignRight
                             text: Formats.hour(index)

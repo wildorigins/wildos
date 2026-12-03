@@ -1,5 +1,6 @@
 import QtCore
 import QtQuick
+import QtQuick.Dialogs
 import QtQuick.Controls as QQC
 import QtQuick.Layouts
 import WildOS.Mail
@@ -23,6 +24,13 @@ Rectangle {
     property bool isPrivate: false
     property string repeat: "none"
     property int reminder: 15
+    property string meetingLink: ""
+    property string category: ""
+    // The event's own time zone, empty for the calendar's.
+    property string zoneId: ""
+    property bool showZone: false
+    // [{name, index}] kept from the event, then [{name, url}] added.
+    property var attachments: []
     property var dayEvents: []
     property date shownDay: startTime
 
@@ -47,6 +55,14 @@ Rectangle {
             isPrivate = original.private === true;
             repeat = original.repeat || "none";
             reminder = original.reminder === undefined ? -1 : original.reminder;
+            meetingLink = original.meetingLink || "";
+            category = original.category || "";
+            zoneId = original.timeZone || "";
+            if (zoneId && original.zoneStart) {
+                startTime = new Date(original.zoneStart);
+                endTime = new Date(original.zoneEnd);
+            }
+            attachments = (original.attachments || []).map((a, i) => ({ name: a.name, size: a.size, index: i }));
         } else {
             title.text = (defaults && defaults.title) || "";
             people.setText((defaults && defaults.attendees) ? defaults.attendees.join(", ") : "");
@@ -61,7 +77,12 @@ Rectangle {
             isPrivate = false;
             repeat = "none";
             reminder = allDay ? -1 : prefs.defaultReminder;
+            meetingLink = "";
+            category = "";
+            zoneId = "";
+            attachments = [];
         }
+        showZone = zoneId.length > 0;
         shownDay = startTime;
         title.forceActiveFocus();
     }
@@ -85,9 +106,22 @@ Rectangle {
             attendees: people.people.concat(people.text.length > 0 && people.people.length === 0 ? [people.text] : []).map(a => people.addressOf(a)),
             busy: busy,
             private: isPrivate,
+            meetingLink: meetingLink.trim(),
+            category: category,
+            timeZone: allDay ? "" : zoneId,
+            attachments: attachments.map(a => a.url ? { url: a.url } : { index: a.index }),
             wholeSeries: wholeSeries
         });
         closed();
+    }
+    // A link someone could join from: any web address will do.
+    readonly property bool linkUsable: /^https?:\/\/\S+\.\S+/.test(meetingLink.trim())
+    function attach(files) {
+        const added = files.map(f => {
+            const path = decodeURIComponent(String(f));
+            return { name: path.substring(path.lastIndexOf("/") + 1), url: String(f) };
+        });
+        attachments = attachments.concat(added);
     }
     function withDate(day, time) {
         return new Date(day.getFullYear(), day.getMonth(), day.getDate(), time.getHours(), time.getMinutes());
@@ -123,6 +157,13 @@ Rectangle {
     border.width: 1
     border.color: UI.Style.borderSubtle
     clip: true
+
+    FileDialog {
+        id: attachDialog
+        title: qsTr("Attach files")
+        fileMode: FileDialog.OpenFiles
+        onAccepted: editor.attach(selectedFiles)
+    }
 
     Settings {
         id: prefs
@@ -178,6 +219,24 @@ Rectangle {
                 iconName: "lock"
                 tip: qsTr("Private events show only as busy to people you share this calendar with")
                 onClicked: editor.isPrivate = !editor.isPrivate
+            }
+            CommandButton {
+                text: qsTr("Time zone")
+                iconName: "globe"
+                enabled: !editor.allDay
+                tip: qsTr("Set the start and end in another time zone")
+                onClicked: {
+                    editor.showZone = !editor.showZone;
+                    if (!editor.showZone) {
+                        editor.zoneId = "";
+                    }
+                }
+            }
+            CommandButton {
+                text: qsTr("Attach")
+                iconName: "paperclip"
+                tip: qsTr("Add files to this event. Invitations carry them.")
+                onClicked: attachDialog.open()
             }
             Item {
                 Layout.fillWidth: true
@@ -386,6 +445,48 @@ Rectangle {
                 }
 
                 FormRow {
+                    icon: "globe"
+                    visible: editor.showZone && !editor.allDay
+                    UI.ComboBox {
+                        id: zoneBox
+                        implicitWidth: 300
+                        // Until the full list is made, the event's own zone stands in.
+                        readonly property var choices: [{ id: "", name: qsTr("%1, this calendar's").arg(CalendarEngine.timeZoneName) }]
+                            .concat(zoneLoader.loaded ? zoneLoader.zones : editor.zoneId ? [{ id: editor.zoneId, name: CalendarEngine.zoneLabel(editor.zoneId) }] : [])
+                        model: choices
+                        textRole: "name"
+                        currentIndex: Math.max(0, choices.findIndex(z => z.id === editor.zoneId))
+                        onActivated: function (i) {
+                            editor.zoneId = choices[i].id;
+                        }
+                        Accessible.name: qsTr("Time zone")
+                    }
+                    UI.Label {
+                        Layout.fillWidth: true
+                        visible: editor.zoneId.length > 0
+                        text: qsTr("Times above are in this zone.")
+                        size: 12
+                        color: UI.Style.inkMuted
+                        elide: Text.ElideRight
+                    }
+                    // The list of zones is long; it is made once, on first use.
+                    QtObject {
+                        id: zoneLoader
+                        property var zones: []
+                        property bool loaded: false
+                    }
+                    Connections {
+                        target: zoneBox.popup
+                        function onAboutToShow() {
+                            if (!zoneLoader.loaded) {
+                                zoneLoader.zones = CalendarEngine.zoneList();
+                                zoneLoader.loaded = true;
+                            }
+                        }
+                    }
+                }
+
+                FormRow {
                     icon: "repeat"
                     UI.ComboBox {
                         id: repeatBox
@@ -415,6 +516,60 @@ Rectangle {
                         id: location
                         Layout.fillWidth: true
                         placeholderText: qsTr("Add a place")
+                    }
+                }
+
+                FormRow {
+                    icon: "video"
+                    UI.TextField {
+                        id: linkField
+                        Layout.fillWidth: true
+                        placeholderText: qsTr("Meeting link")
+                        text: editor.meetingLink
+                        onTextEdited: editor.meetingLink = text
+                        Accessible.name: qsTr("Meeting link")
+                    }
+                    UI.Button {
+                        kind: "primary"
+                        size: "small"
+                        text: qsTr("Join")
+                        enabled: editor.linkUsable
+                        onClicked: Qt.openUrlExternally(editor.meetingLink.trim())
+                    }
+                }
+                UI.Label {
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 31
+                    Layout.topMargin: -8
+                    text: qsTr("Paste a Teams, Meet or Zoom link. Invites carry it, and a Join button shows on the event and its reminder.")
+                    size: 12
+                    color: UI.Style.inkMuted
+                    wrapMode: Text.WordWrap
+                }
+
+                FormRow {
+                    icon: "tag"
+                    Rectangle {
+                        implicitWidth: 12
+                        implicitHeight: 12
+                        radius: 3
+                        visible: editor.category.length > 0
+                        color: categoryBox.choices[categoryBox.currentIndex] ? categoryBox.choices[categoryBox.currentIndex].color : "transparent"
+                    }
+                    UI.ComboBox {
+                        id: categoryBox
+                        implicitWidth: 200
+                        readonly property var choices: [{ name: qsTr("No category"), color: "" }].concat(CalendarEngine.categories())
+                        model: choices
+                        textRole: "name"
+                        currentIndex: Math.max(0, choices.findIndex((c, i) => i > 0 && c.name === editor.category))
+                        onActivated: function (i) {
+                            editor.category = i === 0 ? "" : choices[i].name;
+                        }
+                        Accessible.name: qsTr("Category")
+                    }
+                    Item {
+                        Layout.fillWidth: true
                     }
                 }
 
@@ -451,6 +606,73 @@ Rectangle {
                     }
                     Item {
                         Layout.fillWidth: true
+                    }
+                }
+
+                FormRow {
+                    icon: "paperclip"
+                    visible: editor.attachments.length > 0
+                    Flow {
+                        Layout.fillWidth: true
+                        spacing: 8
+                        Repeater {
+                            model: editor.attachments
+                            delegate: Rectangle {
+                                id: chip
+                                required property var modelData
+                                required property int index
+                                implicitWidth: chipRow.implicitWidth + 20
+                                implicitHeight: 32
+                                radius: UI.Style.radiusXs
+                                color: chipMouse.pressed ? UI.Style.surfacePressed : chipMouse.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceControl
+                                border.width: chipMouse.activeFocus ? 2 : 1
+                                border.color: chipMouse.activeFocus ? UI.Style.accent : UI.Style.borderField
+                                RowLayout {
+                                    id: chipRow
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    x: 10
+                                    spacing: 8
+                                    MailIcon {
+                                        name: "file"
+                                        size: 14
+                                        color: UI.Style.iconMuted
+                                    }
+                                    UI.Label {
+                                        text: chip.modelData.name
+                                        size: 12.5
+                                        elide: Text.ElideMiddle
+                                        Layout.maximumWidth: 220
+                                    }
+                                    UI.IconButton {
+                                        iconName: "close"
+                                        tip: qsTr("Remove")
+                                        implicitWidth: 22
+                                        implicitHeight: 22
+                                        onClicked: editor.attachments = editor.attachments.filter((a, i) => i !== chip.index)
+                                    }
+                                }
+                                MouseArea {
+                                    id: chipMouse
+                                    anchors.fill: parent
+                                    anchors.rightMargin: 30
+                                    hoverEnabled: true
+                                    activeFocusOnTab: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    Accessible.role: Accessible.Button
+                                    Accessible.name: qsTr("Open %1").arg(chip.modelData.name)
+                                    function openIt() {
+                                        if (chip.modelData.url) {
+                                            Qt.openUrlExternally(chip.modelData.url);
+                                        } else if (editor.original.key) {
+                                            CalendarEngine.openAttachment(editor.original.key, chip.modelData.index);
+                                        }
+                                    }
+                                    onClicked: openIt()
+                                    Keys.onReturnPressed: openIt()
+                                    Keys.onSpacePressed: openIt()
+                                }
+                            }
+                        }
                     }
                 }
 

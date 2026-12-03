@@ -355,7 +355,9 @@ QByteArray Composer::build(bool draft, int *cleanedPhotos) const
     if (!m_calendarReply.isEmpty()) {
         CamelMimePart *calendar = camel_mime_part_new();
         const QByteArray ics = m_calendarReply.toUtf8();
-        camel_mime_part_set_content(calendar, ics.constData(), ics.size(), "text/calendar; method=REPLY; charset=utf-8");
+        // A reply, or Propose new time's counter.
+        const QByteArray type = ics.contains("METHOD:COUNTER") ? "text/calendar; method=COUNTER; charset=utf-8" : "text/calendar; method=REPLY; charset=utf-8";
+        camel_mime_part_set_content(calendar, ics.constData(), ics.size(), type.constData());
         camel_mime_part_set_encoding(calendar, CAMEL_TRANSFER_ENCODING_QUOTEDPRINTABLE);
         camel_multipart_add_part(alternative, calendar);
         g_object_unref(calendar);

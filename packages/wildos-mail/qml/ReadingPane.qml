@@ -37,6 +37,8 @@ Rectangle {
     signal reply(string mode)
     signal moreMenu(real x, real y, Item from)
     signal openLink(string url)
+    // An invitation's Forward: the .ics to attach to a new message.
+    signal forwardInvitation(url file, string title)
     signal saved(string path)
 
     radius: UI.Style.radiusPanel
@@ -299,6 +301,9 @@ Rectangle {
             }
 
             InvitationCard {
+                onForwardRequested: function (file, title) {
+                    pane.forwardInvitation(file, title);
+                }
                 Layout.fillWidth: true
                 Layout.leftMargin: 14
                 Layout.rightMargin: 14
