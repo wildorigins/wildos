@@ -42,7 +42,11 @@ Rectangle {
     property color textColour: "#d9534f"
     property color highlightColour: "#ffe9a8"
 
+    // In the main window the message can move to a window of its own.
+    property bool canPopOut: false
+
     signal closed()
+    signal popOut()
     signal problem(string text)
     signal sentMessage()
     // Sent with Undo: the window shows the Sending bar for these seconds.
@@ -90,6 +94,28 @@ Rectangle {
             editor.cursorPosition = 0;
         }
     }
+    // Takes over what another pane was writing, as Pop out moves it here:
+    // the words where they were, the draft carrying on.
+    function adopt(other) {
+        other.sync();
+        const at = other.cursorAt;
+        filling = true;
+        composer.takeOver(other.composer);
+        to.setText(composer.to);
+        cc.setText(composer.cc);
+        bcc.setText(composer.bcc);
+        replyToField.setText(composer.replyTo);
+        showCc = other.showCc || composer.cc.length > 0;
+        showBcc = other.showBcc || composer.bcc.length > 0;
+        showReplyTo = other.showReplyTo || composer.replyTo.length > 0;
+        subject.text = composer.subject;
+        editor.text = composer.bodyHtml;
+        filling = false;
+        spelling.reload();
+        editor.forceActiveFocus();
+        editor.cursorPosition = Math.min(at, editor.length);
+    }
+    readonly property int cursorAt: editor.cursorPosition
     function sync() {
         composer.to = to.text;
         composer.cc = cc.text;
@@ -475,6 +501,15 @@ Rectangle {
                     size: 15
                     font.weight: UI.Style.weightMedium
                     elide: Text.ElideRight
+                }
+                UI.IconButton {
+                    visible: pane.canPopOut
+                    iconName: "external"
+                    iconSize: 14
+                    tip: qsTr("Pop out")
+                    implicitWidth: 30
+                    implicitHeight: 30
+                    onClicked: pane.popOut()
                 }
                 UI.IconButton {
                     iconName: "close"

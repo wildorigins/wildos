@@ -84,6 +84,28 @@ UI.AppWindow {
         compose({ subject: qsTr("FW: %1").arg(title) });
         composePane.composer.addAttachment(file);
     }
+    // A reply from an opened message, or the message being written here
+    // moved out by Pop out, in a window of its own.
+    function composeInWindow(data) {
+        const w = composeWindow.createObject(null, { main: window });
+        w.pane.start(data || {});
+        return w;
+    }
+    function popOut() {
+        const w = composeWindow.createObject(null, { main: window });
+        w.pane.adopt(composePane);
+        composing = false;
+        return w;
+    }
+    function showNotice(text) {
+        toast.show(text);
+    }
+    // The compose window whose message the Sending bar can still stop.
+    property var sendingFrom: null
+    function sentFromWindow(w, name, seconds) {
+        sendingFrom = w;
+        sendingBar.show(name, seconds);
+    }
     function reply(mode) {
         if (!readingPane.view.key) {
             return;
@@ -136,6 +158,12 @@ UI.AppWindow {
         toast.show(qsTr("Write your signature here, then add it from the message."));
     }
 
+    Component {
+        id: composeWindow
+        ComposeWindow {
+            onClosing: destroy()
+        }
+    }
     Component {
         id: messageWindow
         MessageWindow {
@@ -930,13 +958,16 @@ UI.AppWindow {
                                 NumberAnimation { target: composePane; property: "opacity"; from: 0; to: 1; duration: 180; easing: UI.Style.easeOut }
                                 NumberAnimation { target: composePane; property: "scale"; from: UI.Style.reducedMotion ? 1 : 0.96; to: 1; duration: 180; easing: UI.Style.easeOut }
                             }
+                            canPopOut: true
                             onClosed: window.composing = false
+                            onPopOut: window.popOut()
                             onProblem: function (text) {
                                 toast.show(text);
                             }
                             onSentMessage: toast.show(MailEngine.online ? qsTr("Sending") : qsTr("Saved in the Outbox. It goes when you're back online."))
                             onNeedsSignature: window.makeSignature()
                             onSentWithUndo: function (name, seconds) {
+                                window.sendingFrom = null;
                                 sendingBar.show(name, seconds);
                             }
                             onScheduled: function (when) {
@@ -1602,6 +1633,17 @@ UI.AppWindow {
         anchors.bottomMargin: 24
         z: 62
         onUndo: {
+            // Sent from a window of its own: that window comes back with it.
+            if (window.sendingFrom) {
+                const w = window.sendingFrom;
+                window.sendingFrom = null;
+                if (w.pane.composer.undoSend()) {
+                    w.backFromUndo();
+                } else {
+                    toast.show(qsTr("It had already gone."));
+                }
+                return;
+            }
             // Another new message already open keeps its place; the stopped
             // one waits in Drafts.
             if (window.composing) {

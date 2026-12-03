@@ -5,7 +5,7 @@ import WildOS.UI as UI
 
 // A message in a window of its own, from a double-click in the list: the
 // reading pane with Reply, Reply all, Forward, Delete and the rest above it.
-// Replies are written in the main window.
+// Replies open in a window of their own, leaving this one where it is.
 UI.AppWindow {
     id: window
 
@@ -22,9 +22,7 @@ UI.AppWindow {
 
     function reply(mode) {
         if (main) {
-            main.compose(pane.view.replyData(mode));
-            main.raise();
-            main.requestActivate();
+            main.composeInWindow(pane.view.replyData(mode));
         }
     }
 

@@ -158,6 +158,7 @@ void Composer::start(const QVariantMap &data)
     m_attachments.clear();
     m_draftUid.clear();
     m_savedAt.clear();
+    m_handedTo.clear();
     m_started = true;
     // The account's signature for a new message, or for a reply or forward.
     const bool reply = !m_inReplyTo.isEmpty() || !m_quote.isEmpty();
@@ -233,6 +234,48 @@ void Composer::flushDraft()
         m_draftTimer.stop();
         saveDraft();
     }
+}
+
+void Composer::takeOver(Composer *from)
+{
+    if (!from || from == this) {
+        return;
+    }
+    m_draftTimer.stop();
+    m_accountId = from->m_accountId;
+    m_fromAddress = from->m_fromAddress;
+    m_replyTo = from->m_replyTo;
+    m_importance = from->m_importance;
+    m_readReceipt = from->m_readReceipt;
+    m_deliveryReceipt = from->m_deliveryReceipt;
+    m_to = from->m_to;
+    m_cc = from->m_cc;
+    m_bcc = from->m_bcc;
+    m_subject = from->m_subject;
+    m_bodyHtml = from->m_bodyHtml;
+    m_bodyText = from->m_bodyText;
+    m_quoteHeader = from->m_quoteHeader;
+    m_quote = from->m_quote;
+    m_inReplyTo = from->m_inReplyTo;
+    m_references = from->m_references;
+    m_calendarReply = from->m_calendarReply;
+    m_autoReply = from->m_autoReply;
+    m_attachments = from->m_attachments;
+    m_draftUid = from->m_draftUid;
+    m_savedAt = from->m_savedAt;
+    m_handedTo.clear();
+    m_started = from->m_started;
+    const bool pending = from->m_draftTimer.isActive();
+    from->m_draftTimer.stop();
+    from->m_started = false;
+    from->m_draftUid.clear();
+    from->m_handedTo = this;
+    if (pending) {
+        m_draftTimer.start();
+    }
+    Q_EMIT changed();
+    Q_EMIT attachmentsChanged();
+    Q_EMIT savedAtChanged();
 }
 
 void Composer::touch()
@@ -503,6 +546,7 @@ void Composer::applySnapshot(const Snapshot &snap)
     m_attachments = snap.attachments;
     m_draftUid.clear();
     m_savedAt.clear();
+    m_handedTo.clear();
     m_started = true;
 }
 
@@ -606,8 +650,18 @@ void Composer::saveDraft()
             camel_folder_set_message_flags(drafts, previous.toUtf8().constData(), CAMEL_MESSAGE_DELETED, CAMEL_MESSAGE_DELETED);
         }
         camel_folder_synchronize_sync(drafts, TRUE, nullptr, nullptr);
-    }, [this, uid, ok]() {
-        if (!*ok) {
+    }, [this, self = QPointer<Composer>(this), uid, ok, previous]() {
+        // A popped-out window closed while its draft was filed: the draft
+        // stays in Drafts.
+        if (!self || !*ok) {
+            return;
+        }
+        // Popped out while this draft was being filed: the new window's
+        // composer replaces it from here on.
+        if (!m_started && m_handedTo && m_handedTo->m_started && m_handedTo->m_draftUid == previous) {
+            m_handedTo->m_draftUid = *uid;
+            m_handedTo->m_savedAt = Formats::time(QDateTime::currentDateTime());
+            Q_EMIT m_handedTo->savedAtChanged();
             return;
         }
         // Sent or thrown away while this draft was being filed.

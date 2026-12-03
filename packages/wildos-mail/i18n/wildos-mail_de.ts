@@ -420,6 +420,29 @@
         </message>
     </context>
     <context>
+        <name>AgendaView</name>
+        <message>
+            <source>All day</source>
+            <translation>Ganztägig</translation>
+        </message>
+        <message>
+            <source>Meeting link</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Join</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing coming up</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Events in the next %1 days show here.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
         <name>AppRail</name>
         <message>
             <source>Mail</source>
@@ -595,6 +618,46 @@
         <message>
             <source>%1 events imported</source>
             <translation>%1 Termine importiert</translation>
+        </message>
+        <message>
+            <source>Attachment</source>
+            <translation>Anlage</translation>
+        </message>
+        <message>
+            <source>Join the meeting: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Continues</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Heute</translation>
+        </message>
+        <message>
+            <source>Tomorrow</source>
+            <translation>Morgen</translation>
+        </message>
+        <message>
+            <source>Nothing on the calendar.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Drucken</translation>
+        </message>
+        <message>
+            <source>%1 (UTC%2%3:%4)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This invitation doesn't say who sent it, so a new time can't be proposed.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Invitation</source>
+            <translation>Einladung</translation>
         </message>
     </context>
     <context>
@@ -853,6 +916,22 @@
             <source>Show the calendar for %1 here too.</source>
             <translation>Kalender für %1 hier ebenfalls anzeigen.</translation>
         </message>
+        <message>
+            <source>Agenda</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Previous 30 days</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Next 30 days</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Drucken</translation>
+        </message>
     </context>
     <context>
         <name>CalendarSettings</name>
@@ -1020,6 +1099,69 @@
             <source>Outlook and Microsoft 365</source>
             <translation>Outlook und Microsoft 365</translation>
         </message>
+        <message>
+            <source>Second time zone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Shown beside the hours in Day and Week.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Keine</translation>
+        </message>
+    </context>
+    <context>
+        <name>Categories</name>
+        <message>
+            <source>New category…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Manage categories</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New category</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Name</translation>
+        </message>
+        <message>
+            <source>There's already a category with this name.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Abbrechen</translation>
+        </message>
+        <message>
+            <source>Create</source>
+            <translation>Erstellen</translation>
+        </message>
+        <message>
+            <source>No categories yet.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Colour of %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Delete %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Click a colour to change it. Deleting a category takes it off this list; messages keep their label on the server.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Fertig</translation>
+        </message>
     </context>
     <context>
         <name>ComposePane</name>
@@ -1040,10 +1182,6 @@
             <translation>Dateien anhängen</translation>
         </message>
         <message>
-            <source>Send</source>
-            <translation>Senden</translation>
-        </message>
-        <message>
             <source>Discard</source>
             <translation>Verwerfen</translation>
         </message>
@@ -1054,10 +1192,6 @@
         <message>
             <source>From</source>
             <translation>Von</translation>
-        </message>
-        <message>
-            <source>%1 (%2)</source>
-            <translation>%1 (%2)</translation>
         </message>
         <message>
             <source>To</source>
@@ -1099,6 +1233,241 @@
             <source>Drop files here to attach them</source>
             <translation>Dateien hier ablegen, um sie anzuhängen</translation>
         </message>
+        <message>
+            <source>Schedule send</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Tomorrow morning</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Tomorrow afternoon</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Monday morning</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Custom time</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pick a time that hasn't passed yet.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Black</source>
+            <translation>Schwarz</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Graustufen</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Rot</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Orange</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Grün</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Blau</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Violett</translation>
+        </message>
+        <message>
+            <source>Yellow</source>
+            <translation>Gelb</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Rosa</translation>
+        </message>
+        <message>
+            <source>No highlight</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 by %2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Templates</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Remove a template</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Save this message as a template</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Importance</source>
+            <translation>Wichtigkeit</translation>
+        </message>
+        <message>
+            <source>High importance</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Low importance</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Request a read receipt</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Request a delivery receipt</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show Reply to</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Save as a template</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Templates keep this message's words and subject, ready to put in a new one.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Template name</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Abbrechen</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Speichern</translation>
+        </message>
+        <message>
+            <source>Insert link</source>
+            <translation>Link einfügen</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Einfügen</translation>
+        </message>
+        <message>
+            <source>Insert a picture</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pictures (*.png *.jpg *.jpeg *.gif *.webp *.bmp)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New message</source>
+            <translation>Neue Nachricht</translation>
+        </message>
+        <message>
+            <source>Pop out</source>
+            <translation>In neuem Fenster öffnen</translation>
+        </message>
+        <message>
+            <source>Close and keep the draft</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>From, %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reply to</source>
+            <translation>Antworten an</translation>
+        </message>
+        <message>
+            <source>Bold (Ctrl+B)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Italic (Ctrl+I)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Underline (Ctrl+U)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Font colour</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Highlight</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bullets</source>
+            <translation type="unfinished">Aufzählung</translation>
+        </message>
+        <message>
+            <source>Numbering</source>
+            <translation type="unfinished">Nummerierung</translation>
+        </message>
+        <message>
+            <source>Link</source>
+            <translation>Link</translation>
+        </message>
+        <message>
+            <source>Picture</source>
+            <translation>Bild</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Emoji</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Signature</source>
+            <translation>Signatur</translation>
+        </message>
+        <message>
+            <source>Attach file</source>
+            <translation>Datei anfügen</translation>
+        </message>
+        <message>
+            <source>More options</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>ComposeWindow</name>
+        <message>
+            <source>New message</source>
+            <translation>Neue Nachricht</translation>
+        </message>
+        <message>
+            <source>Sending</source>
+            <translation>Wird gesendet</translation>
+        </message>
+        <message>
+            <source>Saved in the Outbox. It goes when you're back online.</source>
+            <translation>Im Postausgang gespeichert. Sie wird gesendet, sobald Sie wieder online sind.</translation>
+        </message>
+        <message>
+            <source>Scheduled for %1. It waits in the Outbox until then.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>Composer</name>
@@ -1121,6 +1490,10 @@
         <message>
             <source>Add an account to send mail from.</source>
             <translation>Fügen Sie ein Konto hinzu, von dem aus Sie E-Mails senden können.</translation>
+        </message>
+        <message>
+            <source>Template</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -1221,6 +1594,45 @@
             <source>Save</source>
             <translation>Speichern</translation>
         </message>
+        <message>
+            <source>Change photo</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add photo</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose a photo</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pictures (*.jpg *.jpeg *.png *.webp *.heic *.bmp)</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>DateTimePopup</name>
+        <message>
+            <source>Save</source>
+            <translation>Speichern</translation>
+        </message>
+        <message>
+            <source>No time</source>
+            <translation>Keine Uhrzeit</translation>
+        </message>
+        <message>
+            <source>Date</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Time</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Abbrechen</translation>
+        </message>
     </context>
     <context>
         <name>DueDialog</name>
@@ -1235,6 +1647,13 @@
         <message>
             <source>Save</source>
             <translation>Speichern</translation>
+        </message>
+    </context>
+    <context>
+        <name>EmojiPicker</name>
+        <message>
+            <source>Emoji</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -1407,6 +1826,94 @@
             <source>Save the whole series</source>
             <translation>Ganze Serie speichern</translation>
         </message>
+        <message>
+            <source>Attach files</source>
+            <translation>Dateien anhängen</translation>
+        </message>
+        <message>
+            <source>Time zone</source>
+            <translation>Zeitzone</translation>
+        </message>
+        <message>
+            <source>Set the start and end in another time zone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Attach</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add files to this event. Invitations carry them.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Title</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>People</source>
+            <translation>Kontakte</translation>
+        </message>
+        <message>
+            <source>Starts and ends</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1, this calendar's</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Times above are in this zone.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Location</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Meeting link</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Paste a link</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Join</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Paste a Teams, Meet or Zoom link. Invites carry it, and a Join button shows on the event and its reminder.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Category</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No category</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reminder and calendar</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Attachments</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Entfernen</translation>
+        </message>
+        <message>
+            <source>Open %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Notizen</translation>
+        </message>
     </context>
     <context>
         <name>EventPeek</name>
@@ -1536,6 +2043,22 @@
         <message>
             <source>Delete the whole series</source>
             <translation>Ganze Serie löschen</translation>
+        </message>
+        <message>
+            <source>Meeting link</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Join</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 attachment</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 attachments</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -1726,6 +2249,50 @@
         <message>
             <source>Nothing else on at this time</source>
             <translation>Zu dieser Zeit steht sonst nichts an</translation>
+        </message>
+        <message>
+            <source>to</source>
+            <translation>bis</translation>
+        </message>
+        <message>
+            <source>New time proposed: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Could we move this to %1?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New time proposed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Propose new time</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Forward</source>
+            <translation>Weiterleiten</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Beginn</translation>
+        </message>
+        <message>
+            <source>End</source>
+            <translation>Ende</translation>
+        </message>
+        <message>
+            <source>Add a note (optional)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Abbrechen</translation>
+        </message>
+        <message>
+            <source>Send</source>
+            <translation>Senden</translation>
         </message>
     </context>
     <context>
@@ -2142,6 +2709,46 @@
             <source>Restored %1 messages into the Imported folder, %2 contacts and %3 events.</source>
             <translation>%1 Nachrichten in den Ordner „Importiert“, %2 Kontakte und %3 Termine wiederhergestellt.</translation>
         </message>
+        <message>
+            <source>Sends %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The folder couldn't be moved. Try again in a moment.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your email provider didn't accept the sign-in for automatic replies.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your email provider didn't save the automatic reply. %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 person</source>
+            <translation>1 Person</translation>
+        </message>
+        <message>
+            <source>%1 people</source>
+            <translation>%1 Personen</translation>
+        </message>
+        <message>
+            <source>Mail from %1 now goes to Junk email.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Mail from %1 will never go to Junk email.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sweep: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This message isn't on this PC yet, and the server couldn't be reached.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>MailSession</name>
@@ -2323,26 +2930,6 @@
         <message>
             <source>Send feedback</source>
             <translation>Feedback senden</translation>
-        </message>
-        <message>
-            <source>Bold</source>
-            <translation>Fett</translation>
-        </message>
-        <message>
-            <source>Italic</source>
-            <translation>Kursiv</translation>
-        </message>
-        <message>
-            <source>Underline</source>
-            <translation>Unterstrichen</translation>
-        </message>
-        <message>
-            <source>Bullets</source>
-            <translation>Aufzählung</translation>
-        </message>
-        <message>
-            <source>Numbering</source>
-            <translation>Nummerierung</translation>
         </message>
         <message>
             <source>Attach file</source>
@@ -2560,17 +3147,149 @@ Konto nach oben oder unten verschieben: Alt+Nach oben, Alt+Nach unten</translati
             <source>Sign in on Microsoft's page in your browser.</source>
             <translation>Melden Sie sich auf der Microsoft-Seite in Ihrem Browser an.</translation>
         </message>
+        <message>
+            <source>FW: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Categorise</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Quick steps</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reading pane: on the bottom</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Scheduled for %1. It waits in the Outbox until then.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>(No subject)</source>
+            <translation>(Kein Betreff)</translation>
+        </message>
+        <message>
+            <source>From: %1</source>
+            <translation>Von: %1</translation>
+        </message>
+        <message>
+            <source>Subject: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move to folder</source>
+            <translation>In Ordner verschieben</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Fertig</translation>
+        </message>
+        <message>
+            <source>Reply and delete</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Select a message first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 moves mail in another account.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New quick step</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Categorise and move…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Categorise and move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Manage quick steps</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sweep…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Block sender</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Never block sender</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>View message source</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose a date</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Heute</translation>
+        </message>
+        <message>
+            <source>This week</source>
+            <translation>Diese Woche</translation>
+        </message>
+        <message>
+            <source>No date</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Custom…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Mark complete</source>
+            <translation>Als erledigt markieren</translation>
+        </message>
+        <message>
+            <source>Clear flag</source>
+            <translation>Markierung entfernen</translation>
+        </message>
+        <message>
+            <source>Top level</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Remove from Favourites</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Add to Favourites</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New subfolder</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>It had already gone.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sending stopped. The message is in Drafts.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>MessageList</name>
-        <message>
-            <source>1 message</source>
-            <translation>1 Nachricht</translation>
-        </message>
-        <message>
-            <source>%1 messages</source>
-            <translation>%1 Nachrichten</translation>
-        </message>
         <message>
             <source>Filter</source>
             <translation>Filtern</translation>
@@ -2619,6 +3338,154 @@ Konto nach oben oder unten verschieben: Alt+Nach oben, Alt+Nach unten</translati
             <source>All</source>
             <translation>Alle</translation>
         </message>
+        <message>
+            <source>Current folder</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Inbox</source>
+            <translation>Posteingang</translation>
+        </message>
+        <message>
+            <source>Sent items</source>
+            <translation>Gesendete Elemente</translation>
+        </message>
+        <message>
+            <source>All folders</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Date: this week</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Date: this month</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Date: this year</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Date: %1 to %2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Date</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sort</source>
+            <translation>Sortieren</translation>
+        </message>
+        <message>
+            <source>Search in</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>From: %1</source>
+            <translation>Von: %1</translation>
+        </message>
+        <message>
+            <source>From</source>
+            <translation>Von</translation>
+        </message>
+        <message>
+            <source>Anyone</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Folder: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Folder: all</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 result, searching subjects and message text</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 results, searching subjects and message text</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Include Deleted items and Junk</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Also search the server</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Any time</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This week</source>
+            <translation>Diese Woche</translation>
+        </message>
+        <message>
+            <source>This month</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This year</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Custom…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose dates</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 to %2</source>
+            <translation>%1 bis %2</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Abbrechen</translation>
+        </message>
+        <message>
+            <source>Search</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Category</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sort by</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Subject</source>
+            <translation>Betreff</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Flagged first</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Unread first</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Newest on top</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Oldest on top</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>MessageModel</name>
@@ -2649,6 +3516,34 @@ Konto nach oben oder unten verschieben: Alt+Nach oben, Alt+Nach unten</translati
         <message>
             <source>Last week</source>
             <translation>Letzte Woche</translation>
+        </message>
+        <message>
+            <source>Personal</source>
+            <translation>Persönlich</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Geschäftlich</translation>
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Family</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bills</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Flagged</source>
+            <translation>Markiert</translation>
+        </message>
+        <message>
+            <source>Unread</source>
+            <translation>Ungelesen</translation>
         </message>
     </context>
     <context>
@@ -2693,6 +3588,10 @@ Konto nach oben oder unten verschieben: Alt+Nach oben, Alt+Nach unten</translati
             <source>[Draft] </source>
             <translation>[Entwurf] </translation>
         </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
     </context>
     <context>
         <name>MessageView</name>
@@ -2717,6 +3616,20 @@ Betreff: %4</translation>
         <message>
             <source>On %1, %2 wrote:</source>
             <translation>Am %1 schrieb %2:</translation>
+        </message>
+        <message>
+            <source>Read: %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Your message
+
+To: %1
+Subject: %2
+Sent: %3
+
+was read on %4.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -2929,6 +3842,14 @@ Betreff: %4</translation>
         <message>
             <source>The address book couldn't be opened.</source>
             <translation>Das Adressbuch konnte nicht geöffnet werden.</translation>
+        </message>
+        <message>
+            <source>The contacts weren't linked. %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Linked</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -3233,6 +4154,30 @@ Betreff: %4</translation>
             <source>Show the contacts, calendar and tasks for %1 here too.</source>
             <translation>Kontakte, Kalender und Aufgaben von %1 auch hier anzeigen.</translation>
         </message>
+        <message>
+            <source>Email group</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Link contacts</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>These look like %1 too. Linking makes them one contact and keeps every address, number and note.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No other contacts share this name or an address with %1.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Schließen</translation>
+        </message>
+        <message>
+            <source>Link</source>
+            <translation>Link</translation>
+        </message>
     </context>
     <context>
         <name>QObject</name>
@@ -3275,6 +4220,216 @@ Betreff: %4</translation>
         <message>
             <source>File</source>
             <translation>Datei</translation>
+        </message>
+        <message>
+            <source>Personal</source>
+            <translation>Persönlich</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Geschäftlich</translation>
+        </message>
+        <message>
+            <source>To do</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Family</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bills</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>QuickStepEditor</name>
+        <message>
+            <source>Move to folder</source>
+            <translation>In Ordner verschieben</translation>
+        </message>
+        <message>
+            <source>Categorise</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Mark as read</source>
+            <translation>Als gelesen markieren</translation>
+        </message>
+        <message>
+            <source>Mark as unread</source>
+            <translation>Als ungelesen markieren</translation>
+        </message>
+        <message>
+            <source>Flag</source>
+            <translation>Markieren</translation>
+        </message>
+        <message>
+            <source>Pin</source>
+            <translation>Anheften</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Move to Junk email</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Löschen</translation>
+        </message>
+        <message>
+            <source>Reply</source>
+            <translation>Antworten</translation>
+        </message>
+        <message>
+            <source>Reply all</source>
+            <translation>Allen antworten</translation>
+        </message>
+        <message>
+            <source>Forward</source>
+            <translation>Weiterleiten</translation>
+        </message>
+        <message>
+            <source>Edit quick step</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New quick step</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Name</translation>
+        </message>
+        <message>
+            <source>Done, To manager, Team email</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Account</source>
+            <translation>Konto</translation>
+        </message>
+        <message>
+            <source>Actions, in order</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Action %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Ordner</translation>
+        </message>
+        <message>
+            <source>Category</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Entfernen</translation>
+        </message>
+        <message>
+            <source>Add an action</source>
+            <translation>Aktion hinzufügen</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Abbrechen</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Speichern</translation>
+        </message>
+    </context>
+    <context>
+        <name>QuickStepsDialog</name>
+        <message>
+            <source>Move</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Mark as read</source>
+            <translation>Als gelesen markieren</translation>
+        </message>
+        <message>
+            <source>Mark as unread</source>
+            <translation>Als ungelesen markieren</translation>
+        </message>
+        <message>
+            <source>Flag</source>
+            <translation>Markieren</translation>
+        </message>
+        <message>
+            <source>Pin</source>
+            <translation>Anheften</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Junk email</source>
+            <translation>Junk-E-Mail</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Löschen</translation>
+        </message>
+        <message>
+            <source>Reply</source>
+            <translation>Antworten</translation>
+        </message>
+        <message>
+            <source>Reply all</source>
+            <translation>Allen antworten</translation>
+        </message>
+        <message>
+            <source>Forward</source>
+            <translation>Weiterleiten</translation>
+        </message>
+        <message>
+            <source>Move to %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move, asking where</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Manage quick steps</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No quick steps. A quick step runs several actions on the selected messages in one click.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move up</source>
+            <translation>Nach oben</translation>
+        </message>
+        <message>
+            <source>Move down</source>
+            <translation>Nach unten</translation>
+        </message>
+        <message>
+            <source>Edit %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Delete %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>New quick step</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Fertig</translation>
         </message>
     </context>
     <context>
@@ -3369,10 +4524,29 @@ Betreff: %4</translation>
         </message>
         <message>
             <source>Copy</source>
-            <translation type="unfinished" />
+            <translation>Kopieren</translation>
         </message>
         <message>
             <source>Select all</source>
+            <translation>Alles auswählen</translation>
+        </message>
+        <message>
+            <source>%1 asked for a read receipt. Do you want to send one?</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Send receipt</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Don't send</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>RecipientField</name>
+        <message>
+            <source>Suggested people</source>
             <translation type="unfinished" />
         </message>
     </context>
@@ -3421,6 +4595,10 @@ Betreff: %4</translation>
         <message>
             <source>Calendar</source>
             <translation>Kalender</translation>
+        </message>
+        <message>
+            <source>Join</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -3580,6 +4758,72 @@ Betreff: %4</translation>
             <source>Save</source>
             <translation>Speichern</translation>
         </message>
+        <message>
+            <source>Message text</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Size larger than</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Size smaller than</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Received after</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Received before</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move to Junk email</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Size in KB</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>KB</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Date</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Words in the message</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>SendButton</name>
+        <message>
+            <source>Send</source>
+            <translation>Senden</translation>
+        </message>
+        <message>
+            <source>Schedule send</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>SendingBar</name>
+        <message>
+            <source>Sending to %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sending</source>
+            <translation>Wird gesendet</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Rückgängig</translation>
+        </message>
     </context>
     <context>
         <name>SettingsAccounts</name>
@@ -3688,26 +4932,6 @@ Betreff: %4</translation>
             <translation>Name, den andere sehen</translation>
         </message>
         <message>
-            <source>Keep mail on this PC from</source>
-            <translation>Zeitraum für E-Mails auf diesem PC</translation>
-        </message>
-        <message>
-            <source>All time</source>
-            <translation>Alle</translation>
-        </message>
-        <message>
-            <source>The last year</source>
-            <translation>Das letzte Jahr</translation>
-        </message>
-        <message>
-            <source>The last 3 months</source>
-            <translation>Die letzten 3 Monate</translation>
-        </message>
-        <message>
-            <source>The last month</source>
-            <translation>Der letzte Monat</translation>
-        </message>
-        <message>
             <source>Only what I open</source>
             <translation>Nur, was ich öffne</translation>
         </message>
@@ -3775,6 +4999,101 @@ Betreff: %4</translation>
             <source>Move to top</source>
             <translation>Ganz nach oben</translation>
         </message>
+        <message>
+            <source>3 days</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 week</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>2 weeks</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 month</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>3 months</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>6 months</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>1 year</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>2 years</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>5 years</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>All</source>
+            <translation>Alle</translation>
+        </message>
+        <message>
+            <source>Keep mail on this PC from the past</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Extra From addresses</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Separate addresses with commas</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>SettingsJunk</name>
+        <message>
+            <source>Add</source>
+            <translation>Hinzufügen</translation>
+        </message>
+        <message>
+            <source>name@example.com or @example.com</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Abbrechen</translation>
+        </message>
+        <message>
+            <source>whole domain</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Blocked senders and domains</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No one is blocked. Right-click a message and choose Block sender to add its sender here.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Safe senders and domains</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No safe senders yet. Mail from people you add here is never moved to Junk email.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Mail from a blocked sender goes straight to Junk email. Mail from a safe sender is never moved there.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>SettingsPage</name>
@@ -3819,14 +5138,6 @@ Betreff: %4</translation>
             <translation>Lesebereich</translation>
         </message>
         <message>
-            <source>Off opens messages in the whole window</source>
-            <translation>Aus öffnet Nachrichten im ganzen Fenster</translation>
-        </message>
-        <message>
-            <source>On the right</source>
-            <translation>Rechts</translation>
-        </message>
-        <message>
             <source>Off</source>
             <translation>Aus</translation>
         </message>
@@ -3843,16 +5154,8 @@ Betreff: %4</translation>
             <translation>Als gelesen markieren</translation>
         </message>
         <message>
-            <source>After a message has been open for 2 seconds</source>
-            <translation>Nachdem eine Nachricht 2 Sekunden geöffnet war</translation>
-        </message>
-        <message>
             <source>After deleting or archiving</source>
             <translation>Nach dem Löschen oder Archivieren</translation>
-        </message>
-        <message>
-            <source>The next message opens</source>
-            <translation>Die nächste Nachricht wird geöffnet</translation>
         </message>
         <message>
             <source>trackers blocked this week</source>
@@ -3999,14 +5302,6 @@ Betreff: %4</translation>
             <translation>pst thunderbird evolution mbox sicherung wiederherstellen exportieren importieren kontakte kalender vcard ics</translation>
         </message>
         <message>
-            <source>Appearance</source>
-            <translation>Darstellung</translation>
-        </message>
-        <message>
-            <source>reading pane layout conversations density preview</source>
-            <translation>lesebereich layout unterhaltungen dichte vorschau</translation>
-        </message>
-        <message>
             <source>Find a setting</source>
             <translation>Einstellung suchen</translation>
         </message>
@@ -4037,6 +5332,178 @@ Betreff: %4</translation>
         <message>
             <source>Logos come from each company's own website and are kept on this PC. No other service is asked.</source>
             <translation>Logos stammen von der eigenen Website des jeweiligen Unternehmens und werden auf diesem PC gespeichert. Kein anderer Dienst wird gefragt.</translation>
+        </message>
+        <message>
+            <source>Junk email</source>
+            <translation>Junk-E-Mail</translation>
+        </message>
+        <message>
+            <source>spam block blocked safe senders domain</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>reading pane layout conversations density preview text size quick actions bottom undo send theme dark light appearance</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Senders whose mail always or never goes to Junk email</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Hide opens messages in the whole window</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show on the right</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show on the bottom</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Hide</source>
+            <translation>Ausblenden</translation>
+        </message>
+        <message>
+            <source>Density</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Roomy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Cosy</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Compact</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Text size</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>For the list and for messages you read.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1%</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Undo send</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How long you can cancel a message after pressing Send.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>5 seconds</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>10 seconds</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Quick actions</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Shown when you point at a message. Up to four.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Löschen</translation>
+        </message>
+        <message>
+            <source>Flag</source>
+            <translation>Markieren</translation>
+        </message>
+        <message>
+            <source>Read</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pin</source>
+            <translation>Anheften</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Keine</translation>
+        </message>
+        <message>
+            <source>Theme</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Mail can stay light or dark whatever Wild OS uses.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Follow Wild OS</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Light</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Dark</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>When a message you open counts as read.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>As soon as I open it</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>After 2 seconds</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>After 5 seconds</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>When I move to another message</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Never, I'll mark them myself</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>What opens once a message leaves the list.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The next message</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The previous message</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Back to the list</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4167,6 +5634,10 @@ Betreff: %4</translation>
             <source>Mail sends these itself, so they go out while this PC is on and Mail can reach your email provider.</source>
             <translation>E-Mail sendet diese selbst, daher gehen sie raus, solange dieser PC an ist und E-Mail Ihren E-Mail-Anbieter erreicht.</translation>
         </message>
+        <message>
+            <source>Your email provider sends these from its own servers, so they go out when this PC is off.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>SettingsRules</name>
@@ -4277,6 +5748,38 @@ Betreff: %4</translation>
         <message>
             <source>Delete rule</source>
             <translation>Regel löschen</translation>
+        </message>
+        <message>
+            <source>Message text has</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Larger than %1 KB</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Smaller than %1 KB</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Received after %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Received before %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move to Junk email</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>, keeping the latest</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>, once older than %1 days</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -4630,6 +6133,41 @@ Betreff: %4</translation>
         </message>
     </context>
     <context>
+        <name>SourceDialog</name>
+        <message>
+            <source>Message source</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Save message source</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Email messages (*.eml)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Text files (*.txt)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>The file couldn't be saved there. Try another folder.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Kopieren</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Schließen</translation>
+        </message>
+    </context>
+    <context>
         <name>Splash</name>
         <message>
             <source>Calendar</source>
@@ -4658,6 +6196,49 @@ Betreff: %4</translation>
         <message>
             <source>Gmail, iCloud and other IMAP accounts</source>
             <translation>Gmail, iCloud und andere IMAP-Konten</translation>
+        </message>
+    </context>
+    <context>
+        <name>SweepDialog</name>
+        <message>
+            <source>Deleted items</source>
+            <translation>Gelöschte Elemente</translation>
+        </message>
+        <message>
+            <source>Messages from %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Sweep</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move all messages from the %1 folder</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move all messages from the %1 folder and any future messages</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Always keep the latest message and move the rest</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Always move messages older than 10 days</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move to</source>
+            <translation>Verschieben nach</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Abbrechen</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

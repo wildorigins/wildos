@@ -2,6 +2,7 @@
 
 #include <QDateTime>
 #include <QObject>
+#include <QPointer>
 #include <QStringList>
 #include <QTimer>
 #include <QUrl>
@@ -85,6 +86,9 @@ public:
     // Files the draft now if a save is waiting, so closing the message
     // and starting another straight away loses nothing.
     Q_INVOKABLE void flushDraft();
+    // Carries on the message another composer was writing (Pop out): the
+    // fields, attachments and its draft, which isn't saved twice.
+    Q_INVOKABLE void takeOver(Composer *from);
 
 Q_SIGNALS:
     void changed();
@@ -137,4 +141,7 @@ private:
     bool m_started = false;
     bool m_autoReply = false;
     QTimer m_draftTimer;
+    // Where this message went on Pop out, so a draft still being filed
+    // reaches the composer that has it now.
+    QPointer<Composer> m_handedTo;
 };
