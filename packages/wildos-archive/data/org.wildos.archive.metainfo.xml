@@ -37,6 +37,16 @@
   <developer id="io.wildos">
     <name>Wild OS</name>
   </developer>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Open an archive and extract what you need</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.archive/1-b58b4b5e.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Archive in the dark theme</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.archive/2-3f7d62b0.png</image>
+    </screenshot>
+  </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
     <release version="0.1.0" date="2026-11-12"/>

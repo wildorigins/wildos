@@ -7,10 +7,12 @@ override_dh_auto_configure:
 	dh_auto_configure -- -Wno-dev -DCMAKE_BUILD_TYPE=Release
 
 # Everything goes in wildos-office, the shared part, except each app's
-# launcher and its own LibreOffice settings: those are the app's own
-# package, so Write, Tables and Slides can be removed one at a time.
+# launcher, Store listing and its own LibreOffice settings: those are the
+# app's own package, so Write, Tables and Slides can be removed one at a
+# time.
 L = usr/share/wildos/launchers
 R = usr/lib/libreoffice/share/registry
+M = usr/share/metainfo
 override_dh_auto_install:
 	dh_auto_install --destdir=debian/wildos-office
 	mkdir -p debian/wildos-write/$(L) debian/wildos-tables/$(L) debian/wildos-slides/$(L)
@@ -22,6 +24,11 @@ override_dh_auto_install:
 	mv debian/wildos-office/$(L)/libreoffice-calc.desktop debian/wildos-tables/$(L)/
 	mv debian/wildos-office/$(L)/libreoffice-impress.desktop debian/wildos-slides/$(L)/
 	rmdir debian/wildos-office/$(L)
+	mkdir -p debian/wildos-write/$(M) debian/wildos-tables/$(M) debian/wildos-slides/$(M)
+	mv debian/wildos-office/$(M)/org.wildos.write.metainfo.xml debian/wildos-write/$(M)/
+	mv debian/wildos-office/$(M)/org.wildos.tables.metainfo.xml debian/wildos-tables/$(M)/
+	mv debian/wildos-office/$(M)/org.wildos.slides.metainfo.xml debian/wildos-slides/$(M)/
+	rmdir debian/wildos-office/$(M)
 
 # Started by postinst once dpkg has finished, never during the install.
 override_dh_installsystemd:

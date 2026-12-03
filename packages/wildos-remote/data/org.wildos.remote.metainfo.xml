@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.wildos.remote</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Remote</name>
+  <summary>Connect to Windows PCs with Remote Desktop and to servers over SSH</summary>
+  <description>
+    <p>
+      Remote keeps all your hosts in one place. Windows PCs and
+      servers open with Remote Desktop, full screen or in a window,
+      drawn by the same engine as Windows mode.
+    </p>
+    <p>
+      SSH hosts open in tabs with saved snippets and suggestions from
+      your own history, a file view that copies over SFTP, and a
+      keychain for your keys. A host whose identity has changed is
+      never accepted without asking, and passwords are kept in your
+      keyring only if you tick it.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.wildos.remote.desktop</launchable>
+  <icon type="stock">org.wildos.remote</icon>
+  <categories>
+    <category>Network</category>
+    <category>RemoteAccess</category>
+  </categories>
+  <provides>
+    <binary>wildos-remote</binary>
+  </provides>
+  <pkgname>wildos-remote</pkgname>
+  <url type="homepage">https://wildos.io</url>
+  <developer id="io.wildos">
+    <name>Wild OS</name>
+  </developer>
+  <screenshots>
+    <screenshot type="default">
+      <caption>All your hosts in one place</caption>
+      <image type="source" width="1600" height="1000">https://deb.wildos.io/screenshots/org.wildos.remote/1-48fbfecb.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>SSH with tabs and saved snippets</caption>
+      <image type="source" width="1600" height="1000">https://deb.wildos.io/screenshots/org.wildos.remote/2-2ca3712d.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Move files between this PC and a server</caption>
+      <image type="source" width="1600" height="1000">https://deb.wildos.io/screenshots/org.wildos.remote/3-f23b25fc.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>A Remote Desktop session</caption>
+      <image type="source" width="1600" height="1000">https://deb.wildos.io/screenshots/org.wildos.remote/4-d60e9df9.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Keys kept in the keychain</caption>
+      <image type="source" width="1600" height="1000">https://deb.wildos.io/screenshots/org.wildos.remote/5-cb154d8b.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.19" date="2026-12-03"/>
+  </releases>
+</component>

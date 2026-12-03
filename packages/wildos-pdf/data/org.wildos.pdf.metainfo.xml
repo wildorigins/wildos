@@ -31,6 +31,16 @@
   <developer id="io.wildos">
     <name>Wild OS</name>
   </developer>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Fill in and sign a form</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.pdf/1-93f4cb72.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The same form in the dark theme</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.pdf/2-27b4e0d2.png</image>
+    </screenshot>
+  </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
     <release version="0.1.0" date="2026-11-11"/>

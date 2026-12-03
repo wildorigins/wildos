@@ -33,6 +33,16 @@
   <developer id="io.wildos">
     <name>Wild OS</name>
   </developer>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Notebooks, notes and checklists</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.notes/1-ec56e95b.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Notes in the dark theme</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.notes/2-25bc6bab.png</image>
+    </screenshot>
+  </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
     <release version="0.1.0" date="2026-11-11"/>

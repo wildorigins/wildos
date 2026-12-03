@@ -95,6 +95,8 @@ install(DIRECTORY lo/extension/wildos-office DESTINATION ${LO}/share/extensions)
 # /usr/share/wildos/applications, ahead of the stock ones.
 install(FILES launchers/libreoffice-writer.desktop launchers/libreoffice-calc.desktop launchers/libreoffice-impress.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/launchers)
+install(FILES data/org.wildos.write.metainfo.xml data/org.wildos.tables.metainfo.xml data/org.wildos.slides.metainfo.xml
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
 install(FILES environment.d/70-wildos-office.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/environment.d)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by

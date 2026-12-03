@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.wildos.slides</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later AND MPL-2.0</project_license>
+  <name>Slides</name>
+  <summary>Make and show presentations, and open and save PowerPoint files</summary>
+  <description>
+    <p>
+      Slides is for making and showing presentations. Add pictures,
+      shapes, charts and tables from the ribbon, and keep your notes
+      under each slide.
+    </p>
+    <p>
+      When you present, the presenter view shows your notes, a timer
+      and the next slide on your own screen. PowerPoint files open in
+      Slides and save back as .pptx unless you choose otherwise.
+      Slides is LibreOffice Impress with the Wild OS start screen,
+      ribbon and defaults.
+    </p>
+  </description>
+  <launchable type="desktop-id">libreoffice-impress.desktop</launchable>
+  <icon type="stock">org.wildos.slides</icon>
+  <categories>
+    <category>Office</category>
+    <category>Presentation</category>
+  </categories>
+  <provides>
+    <binary>wildos-slides</binary>
+  </provides>
+  <pkgname>wildos-slides</pkgname>
+  <url type="homepage">https://wildos.io</url>
+  <developer id="io.wildos">
+    <name>Wild OS</name>
+  </developer>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Editing a presentation</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.slides/1-35874d33.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The same presentation in the dark theme</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.slides/2-8e760a75.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Presenter view with notes, a timer and the next slide</caption>
+      <image type="source" width="2160" height="1350">https://deb.wildos.io/screenshots/org.wildos.slides/3-1ec05c52.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.13" date="2026-12-03"/>
+  </releases>
+</component>

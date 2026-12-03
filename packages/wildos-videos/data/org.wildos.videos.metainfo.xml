@@ -34,6 +34,16 @@
   <developer id="io.wildos">
     <name>Wild OS</name>
   </developer>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Playing a video, with the rest of the folder alongside</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.videos/1-9ecd964e.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Videos in the light theme</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.videos/2-1ab96572.png</image>
+    </screenshot>
+  </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
     <release version="0.1.0" date="2026-11-11"/>

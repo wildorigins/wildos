@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.wildos.write</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later AND MPL-2.0</project_license>
+  <name>Write</name>
+  <summary>Write letters, reports and CVs, and open and save Word files</summary>
+  <description>
+    <p>
+      Write is for letters, reports, CVs and anything else on a page.
+      Start from a blank document or one of the templates, and pick up
+      recent files from the start screen.
+    </p>
+    <p>
+      Word files open in Write and save back as .docx unless you
+      choose otherwise, so they still open in Word. It also saves
+      OpenDocument, rich text and plain text, and exports PDFs. Write
+      is LibreOffice Writer with the Wild OS start screen, ribbon and
+      defaults.
+    </p>
+  </description>
+  <launchable type="desktop-id">libreoffice-writer.desktop</launchable>
+  <icon type="stock">org.wildos.write</icon>
+  <categories>
+    <category>Office</category>
+    <category>WordProcessor</category>
+  </categories>
+  <provides>
+    <binary>wildos-write</binary>
+  </provides>
+  <pkgname>wildos-write</pkgname>
+  <url type="homepage">https://wildos.io</url>
+  <developer id="io.wildos">
+    <name>Wild OS</name>
+  </developer>
+  <screenshots>
+    <screenshot type="default">
+      <caption>A document open in Write</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.write/1-6e27e8cb.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The same document in the dark theme</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.write/2-27bc9987.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Start from a blank page or a template</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.write/3-2175f8c9.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Print with a preview of every page</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.write/4-1158aad6.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Save as Word, OpenDocument, rich text or plain text</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.write/5-de4d9827.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.13" date="2026-12-03"/>
+  </releases>
+</component>

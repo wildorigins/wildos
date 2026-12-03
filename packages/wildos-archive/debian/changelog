@@ -1,3 +1,9 @@
+wildos-archive (0.1.12) trixie; urgency=medium
+
+  * The Store shows screenshots on this app's page.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 19:44:32 +0000
+
 wildos-archive (0.1.11) trixie; urgency=medium
 
   * The loading screen says what the app does, instead of repeating that

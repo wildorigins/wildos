@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.wildos.mail</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Mail</name>
+  <summary>Mail, calendar, people and tasks in one window</summary>
+  <description>
+    <p>
+      Mail keeps your IMAP accounts on this PC so you can read them
+      offline. Messages are shown without scripts, pictures from the
+      web stay blocked until you ask for them, trackers are blocked
+      even then, and photos you attach have their location removed
+      before sending.
+    </p>
+    <p>
+      Calendar, People and Tasks sit beside it in the same window:
+      day, week and month views, Google, iCloud, CalDAV and web
+      calendars, invitations answered from Mail, reminders as
+      notifications, and contacts and tasks synced with the same
+      accounts.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.wildos.mail.desktop</launchable>
+  <icon type="stock">org.wildos.mail</icon>
+  <categories>
+    <category>Network</category>
+    <category>Email</category>
+  </categories>
+  <provides>
+    <binary>wildos-mail</binary>
+  </provides>
+  <pkgname>wildos-mail</pkgname>
+  <url type="homepage">https://wildos.io</url>
+  <developer id="io.wildos">
+    <name>Wild OS</name>
+  </developer>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Inbox with the reading pane</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.mail/1-62372afc.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Writing a message</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.mail/2-f31092c7.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Search across mail and people</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.mail/3-074389ba.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Calendar, week view</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.mail/4-eea14ffa.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>People</caption>
+      <image type="source" width="2079" height="1206">https://deb.wildos.io/screenshots/org.wildos.mail/5-84e72ad7.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.2.25" date="2026-12-03"/>
+  </releases>
+</component>
