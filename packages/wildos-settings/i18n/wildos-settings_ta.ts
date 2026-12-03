@@ -972,7 +972,7 @@
         </message>
         <message>
             <source>None</source>
-            <translation type="unfinished">எதுவுமில்லை</translation>
+            <translation>எதுவுமில்லை</translation>
         </message>
         <message>
             <source>Weak</source>
@@ -984,7 +984,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">வலுவானது</translation>
+            <translation>வலுவானது</translation>
         </message>
         <message>
             <source>Very strong</source>
@@ -2884,6 +2884,14 @@
             <source>The setting could not be changed.</source>
             <translation>அமைப்பை மாற்ற முடியவில்லை.</translation>
         </message>
+        <message>
+            <source>Gamescope could not be downloaded. Check you're online and try again.</source>
+            <translation>gamescope-ஐப் பதிவிறக்க முடியவில்லை. நீங்கள் ஆன்லைனில் உள்ளீர்களா எனச் சரிபார்த்து மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Gamescope could not be removed.</source>
+            <translation>gamescope-ஐ அகற்ற முடியவில்லை.</translation>
+        </message>
     </context>
     <context>
         <name>CustomColourSwatch</name>
@@ -4125,11 +4133,11 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">இயக்கத்தில்</translation>
+            <translation>இயக்கத்தில்</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">முடக்கத்தில்</translation>
+            <translation>முடக்கத்தில்</translation>
         </message>
         <message>
             <source>Choose widgets</source>
@@ -5742,6 +5750,212 @@
         <message>
             <source>Battery %1%</source>
             <translation>பேட்டரி %1%</translation>
+        </message>
+    </context>
+    <context>
+        <name>GameOverlaySection</name>
+        <message>
+            <source>Performance overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show a performance overlay in games</source>
+            <translation type="unfinished">விளையாட்டுகளில் செயல்திறன் மேலடுக்கைக் காட்டு</translation>
+        </message>
+        <message>
+            <source>Turning it off…</source>
+            <translation>முடக்குகிறது…</translation>
+        </message>
+        <message>
+            <source>Downloading the overlay…</source>
+            <translation type="unfinished">மேலடுக்கைப் பதிவிறக்குகிறது…</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics readings, in Vulkan and Proton games. Install Steam from the Store first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics readings, in Vulkan and Proton games.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation>இயக்கத்தில்</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>முடக்கத்தில்</translation>
+        </message>
+        <message>
+            <source>Detail</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How much the overlay shows when a game starts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Frame rate</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bar</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>நிலையானது</translation>
+        </message>
+        <message>
+            <source>Detailed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Corner</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Where it sits on screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Top left</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Top right</source>
+            <translation>மேலே வலது</translation>
+        </message>
+        <message>
+            <source>Bottom left</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bottom right</source>
+            <translation>கீழே வலது</translation>
+        </message>
+        <message>
+            <source>Transparency</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How much of the game shows through the panel.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>Frame rate cap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Holds games at this rate to keep the PC cooler and quieter.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 FPS</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keys</source>
+            <translation>விசைகள்</translation>
+        </message>
+        <message>
+            <source>Change the overlay without leaving the game.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show keys</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source> plus </source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show or hide the overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Right Shift</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move it to another corner</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch between detail levels</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turn the frame rate cap on or off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Left Shift</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start or stop logging to a file</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reload the settings</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>While a game is running</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>GamescopeSection</name>
+        <message>
+            <source>Gamescope</source>
+            <translation>Gamescope</translation>
+        </message>
+        <message>
+            <source>Gamescope for games</source>
+            <translation>விளையாட்டுகளுக்கு gamescope</translation>
+        </message>
+        <message>
+            <source>Removing gamescope…</source>
+            <translation>gamescope அகற்றப்படுகிறது…</translation>
+        </message>
+        <message>
+            <source>Downloading gamescope…</source>
+            <translation>gamescope பதிவிறக்கப்படுகிறது…</translation>
+        </message>
+        <message>
+            <source>Runs a game in a window of its own size: upscale an older game to your screen, or give it a resolution or frame rate cap of its own. Install Steam from the Store first.</source>
+            <translation>ஒரு விளையாட்டை அதன் சொந்த அளவிலான சாளரத்தில் இயக்கும்: பழைய விளையாட்டை உங்கள் திரை அளவுக்குப் பெரிதாக்கவும், அல்லது அதற்கென தெளிவுத்திறன் அல்லது பிரேம் வீத வரம்பைக் கொடுக்கவும். முதலில் Store இலிருந்து Steam ஐ நிறுவவும்.</translation>
+        </message>
+        <message>
+            <source>Runs a game in a window of its own size: upscale an older game to your screen, or give it a resolution or frame rate cap of its own.</source>
+            <translation>ஒரு விளையாட்டை அதன் சொந்த அளவிலான சாளரத்தில் இயக்கும்: பழைய விளையாட்டை உங்கள் திரை அளவுக்குப் பெரிதாக்கவும், அல்லது அதற்கென தெளிவுத்திறன் அல்லது பிரேம் வீத வரம்பைக் கொடுக்கவும்.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>இயக்கத்தில்</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>முடக்கத்தில்</translation>
+        </message>
+        <message>
+            <source>In Steam, right-click a game, choose Properties and paste this into its launch options. Add -F fsr before the -- to upscale with FSR. If a game stutters or shows a black screen, take it out again.</source>
+            <translation>Steam-இல் ஒரு விளையாட்டை வலது கிளிக் செய்து, Properties-ஐத் தேர்ந்தெடுத்து, இதை அதன் தொடக்க விருப்பங்களில் ஒட்டவும். FSR மூலம் பெரிதாக்க -- க்கு முன் -F fsr சேர்க்கவும். விளையாட்டு தடுமாறினால் அல்லது கருப்புத் திரை காட்டினால், மீண்டும் அதை நீக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>நகலெடுக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>நகலெடு</translation>
         </message>
     </context>
     <context>
@@ -11189,7 +11403,7 @@
         </message>
         <message>
             <source>Not paired</source>
-            <translation type="unfinished">இணைக்கப்படவில்லை</translation>
+            <translation>இணைக்கப்படவில்லை</translation>
         </message>
         <message>
             <source>Pair a phone</source>
@@ -11217,15 +11431,15 @@
         </message>
         <message>
             <source>Close</source>
-            <translation type="unfinished">மூடு</translation>
+            <translation>மூடு</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">ரத்துசெய்</translation>
+            <translation>ரத்துசெய்</translation>
         </message>
         <message>
             <source>Try again</source>
-            <translation type="unfinished">மீண்டும் முயல்</translation>
+            <translation>மீண்டும் முயல்</translation>
         </message>
         <message>
             <source>Codes match, pair</source>
@@ -11233,7 +11447,7 @@
         </message>
         <message>
             <source>Connected</source>
-            <translation type="unfinished">இணைக்கப்பட்டது</translation>
+            <translation>இணைக்கப்பட்டது</translation>
         </message>
         <message>
             <source>On your phone, open Settings &gt; Computer and choose Pair. Keep Bluetooth on and both on the same Wi-Fi, or connect them with a cable.</source>
@@ -11546,11 +11760,11 @@
         </message>
         <message>
             <source>Not connected</source>
-            <translation type="unfinished">இணைக்கப்படவில்லை</translation>
+            <translation>இணைக்கப்படவில்லை</translation>
         </message>
         <message>
             <source>%1%</source>
-            <translation type="unfinished">%1%</translation>
+            <translation>%1%</translation>
         </message>
         <message>
             <source>Wild OS Mobile</source>
@@ -11574,7 +11788,7 @@
         </message>
         <message>
             <source>Notifications</source>
-            <translation type="unfinished">அறிவிப்புகள்</translation>
+            <translation>அறிவிப்புகள்</translation>
         </message>
         <message>
             <source>Phone notifications show here, and you can reply from them</source>
@@ -11614,15 +11828,15 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">இயக்கத்தில்</translation>
+            <translation>இயக்கத்தில்</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">முடக்கத்தில்</translation>
+            <translation>முடக்கத்தில்</translation>
         </message>
         <message>
             <source>Security</source>
-            <translation type="unfinished">பாதுகாப்பு</translation>
+            <translation>பாதுகாப்பு</translation>
         </message>
         <message>
             <source>Approve with your phone</source>
@@ -11646,7 +11860,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">ரத்துசெய்</translation>
+            <translation>ரத்துசெய்</translation>
         </message>
         <message>
             <source>Phone link is experimental. For now it only works with phones running Wild OS Mobile.</source>
@@ -12003,6 +12217,26 @@
         <message>
             <source>Put my device to sleep after</source>
             <translation>இதற்குப் பிறகு என் சாதனத்தை உறக்கத்தில் வை</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>நினைவகம்</translation>
+        </message>
+        <message>
+            <source>Compresses memory that hasn't been used for a while. Apps can take a moment longer to open after the PC has been idle.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Memory is left as it is, so apps open as fast as they can.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Speed first</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Save memory</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -13096,7 +13330,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">தொடர்</translation>
+            <translation>தொடர்</translation>
         </message>
         <message>
             <source>Secure Boot on</source>
@@ -13144,7 +13378,7 @@
         </message>
         <message>
             <source>Waiting</source>
-            <translation type="unfinished">காத்திருக்கிறது</translation>
+            <translation>காத்திருக்கிறது</translation>
         </message>
         <message>
             <source>Didn't work</source>
@@ -13160,7 +13394,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">முடிந்தது</translation>
+            <translation>முடிந்தது</translation>
         </message>
         <message>
             <source>The PC will go cold once to check everything works: it wipes the key from memory and sleeps. Wake it, and it asks for %1. That's exactly what waking after the cut-off looks like from now on.</source>
@@ -13179,11 +13413,11 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">வட்டுக் குறியாக்கம்</translation>
+            <translation>வட்டுக் குறியாக்கம்</translation>
         </message>
         <message>
             <source>Ready</source>
-            <translation type="unfinished">தயார்</translation>
+            <translation>தயார்</translation>
         </message>
         <message>
             <source>On. %1 with a slow, memory-hard password key</source>
@@ -13195,7 +13429,7 @@
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">முடக்கத்தில்</translation>
+            <translation>முடக்கத்தில்</translation>
         </message>
         <message>
             <source>Off. Anyone who takes this PC can read what's on it</source>
@@ -13215,7 +13449,7 @@
         </message>
         <message>
             <source>Not ready</source>
-            <translation type="unfinished">தயாராக இல்லை</translation>
+            <translation>தயாராக இல்லை</translation>
         </message>
         <message>
             <source>Found, but it isn't ready to use. It may be switched off in the firmware</source>
@@ -13231,11 +13465,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Secure Boot</translation>
+            <translation>Secure Boot</translation>
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">இயக்கத்தில்</translation>
+            <translation>இயக்கத்தில்</translation>
         </message>
         <message>
             <source>To do</source>
@@ -13247,7 +13481,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">கிடைக்கவில்லை</translation>
+            <translation>கிடைக்கவில்லை</translation>
         </message>
         <message>
             <source>This PC started the old way (legacy BIOS), which has no Secure Boot</source>
@@ -13255,7 +13489,7 @@
         </message>
         <message>
             <source>Security key</source>
-            <translation type="unfinished">பாதுகாப்பு விசை</translation>
+            <translation>பாதுகாப்பு விசை</translation>
         </message>
         <message>
             <source>%1 plugged in</source>
@@ -13275,7 +13509,7 @@
         </message>
         <message>
             <source>Sleep</source>
-            <translation type="unfinished">உறக்கம்</translation>
+            <translation>உறக்கம்</translation>
         </message>
         <message>
             <source>Goes cold by hibernating to the encrypted disk</source>
@@ -13287,7 +13521,7 @@
         </message>
         <message>
             <source>Fingerprint reader</source>
-            <translation type="unfinished">கைரேகை ரீடர்</translation>
+            <translation>கைரேகை ரீடர்</translation>
         </message>
         <message>
             <source>Found. Never used to open the disk</source>
@@ -13295,11 +13529,11 @@
         </message>
         <message>
             <source>Graphics</source>
-            <translation type="unfinished">வரைகலை</translation>
+            <translation>வரைகலை</translation>
         </message>
         <message>
             <source>Check</source>
-            <translation type="unfinished">சரிபார்ப்பு</translation>
+            <translation>சரிபார்ப்பு</translation>
         </message>
         <message>
             <source>NVIDIA's own driver needs Wild OS's key in the firmware before Secure Boot goes on</source>
@@ -13341,7 +13575,7 @@
         <name>ProtectDonePage</name>
         <message>
             <source>None</source>
-            <translation type="unfinished">எதுவுமில்லை</translation>
+            <translation>எதுவுமில்லை</translation>
         </message>
         <message>
             <source>Weak</source>
@@ -13353,7 +13587,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">வலுவானது</translation>
+            <translation>வலுவானது</translation>
         </message>
         <message>
             <source>Very strong</source>
@@ -13385,7 +13619,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">முடிந்தது</translation>
+            <translation>முடிந்தது</translation>
         </message>
         <message>
             <source>Print a summary</source>
@@ -13405,7 +13639,7 @@
         </message>
         <message>
             <source>Stopped</source>
-            <translation type="unfinished">நிறுத்தப்பட்டது</translation>
+            <translation>நிறுத்தப்பட்டது</translation>
         </message>
         <message>
             <source>Not stopped</source>
@@ -13469,11 +13703,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Secure Boot</translation>
+            <translation>Secure Boot</translation>
         </message>
         <message>
             <source>Secure Boot is off</source>
-            <translation type="unfinished">Secure Boot முடக்கத்தில் உள்ளது</translation>
+            <translation>Secure Boot முடக்கத்தில் உள்ளது</translation>
         </message>
         <message>
             <source>Copies the disk to guess the password</source>
@@ -13572,7 +13806,7 @@
         <name>ProtectEncryptionPage</name>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">வட்டுக் குறியாக்கம்</translation>
+            <translation>வட்டுக் குறியாக்கம்</translation>
         </message>
         <message>
             <source>The foundation everything else builds on. Your disk was encrypted when Wild OS was installed.</source>
@@ -13604,7 +13838,7 @@
         </message>
         <message>
             <source>Status</source>
-            <translation type="unfinished">நிலை</translation>
+            <translation>நிலை</translation>
         </message>
         <message>
             <source>On, for Wild OS and everything you save</source>
@@ -13679,7 +13913,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">முடிந்தது</translation>
+            <translation>முடிந்தது</translation>
         </message>
         <message>
             <source>Turn encryption off</source>
@@ -13801,7 +14035,7 @@
         </message>
         <message>
             <source>Hibernate</source>
-            <translation type="unfinished">உறக்கநிலை</translation>
+            <translation>உறக்கநிலை</translation>
         </message>
         <message>
             <source>Saves everything to the encrypted disk and powers off</source>
@@ -13821,7 +14055,7 @@
         </message>
         <message>
             <source>Change</source>
-            <translation type="unfinished">மாற்று</translation>
+            <translation>மாற்று</translation>
         </message>
         <message>
             <source>Set password</source>
@@ -13837,7 +14071,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">ரத்துசெய்</translation>
+            <translation>ரத்துசெய்</translation>
         </message>
         <message>
             <source>When you trigger it</source>
@@ -13916,7 +14150,7 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">வட்டுக் குறியாக்கம்</translation>
+            <translation>வட்டுக் குறியாக்கம்</translation>
         </message>
         <message>
             <source>Lockdown with Ctrl+Alt+End</source>
@@ -14026,7 +14260,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">தொடர்</translation>
+            <translation>தொடர்</translation>
         </message>
         <message>
             <source>Skip this step</source>
@@ -14034,7 +14268,7 @@
         </message>
         <message>
             <source>Back</source>
-            <translation type="unfinished">பின்</translation>
+            <translation>பின்</translation>
         </message>
     </context>
     <context>
@@ -14056,7 +14290,7 @@
         </message>
         <message>
             <source>Start</source>
-            <translation type="unfinished">தொடங்கு</translation>
+            <translation>தொடங்கு</translation>
         </message>
         <message>
             <source>Nothing left to set up.</source>
@@ -14076,11 +14310,11 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">வட்டுக் குறியாக்கம்</translation>
+            <translation>வட்டுக் குறியாக்கம்</translation>
         </message>
         <message>
             <source>Turn on Secure Boot</source>
-            <translation type="unfinished">Secure Boot ஐ இயக்கு</translation>
+            <translation>Secure Boot ஐ இயக்கு</translation>
         </message>
         <message>
             <source>Open the disk with a YubiKey plus PIN</source>
@@ -14148,7 +14382,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">கிடைக்கவில்லை</translation>
+            <translation>கிடைக்கவில்லை</translation>
         </message>
         <message>
             <source>No TPM chip</source>
@@ -14164,7 +14398,7 @@
         </message>
         <message>
             <source>%1 min</source>
-            <translation type="unfinished">%1 நிமி</translation>
+            <translation>%1 நிமி</translation>
         </message>
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
@@ -14215,7 +14449,7 @@
         <name>ProtectPrint</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">அச்சிடு</translation>
+            <translation>அச்சிடு</translation>
         </message>
     </context>
     <context>
@@ -14245,7 +14479,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">தொடர்</translation>
+            <translation>தொடர்</translation>
         </message>
         <message>
             <source>Type your recovery key</source>
@@ -14265,7 +14499,7 @@
         </message>
         <message>
             <source>Check</source>
-            <translation type="unfinished">சரிபார்ப்பு</translation>
+            <translation>சரிபார்ப்பு</translation>
         </message>
         <message>
             <source>That key opens the disk. Keep your copy where it is.</source>
@@ -14301,7 +14535,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">ரத்துசெய்</translation>
+            <translation>ரத்துசெய்</translation>
         </message>
         <message>
             <source>Your new recovery key</source>
@@ -14309,7 +14543,7 @@
         </message>
         <message>
             <source>Print</source>
-            <translation type="unfinished">அச்சிடு</translation>
+            <translation>அச்சிடு</translation>
         </message>
         <message>
             <source>Wild OS recovery key</source>
@@ -14412,7 +14646,7 @@
         </message>
         <message>
             <source>Turn on Secure Boot</source>
-            <translation type="unfinished">Secure Boot ஐ இயக்கு</translation>
+            <translation>Secure Boot ஐ இயக்கு</translation>
         </message>
         <message>
             <source>Makes sure only Wild OS's own start-up files can run, so nobody can quietly swap them while you're away.</source>
@@ -14420,7 +14654,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">தொடர்</translation>
+            <translation>தொடர்</translation>
         </message>
         <message>
             <source>I've switched it on</source>
@@ -14440,7 +14674,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">முடிந்தது</translation>
+            <translation>முடிந்தது</translation>
         </message>
         <message>
             <source>Wild OS key added to this PC's firmware list</source>
@@ -14460,7 +14694,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">கிடைக்கவில்லை</translation>
+            <translation>கிடைக்கவில்லை</translation>
         </message>
         <message>
             <source>One thing we can't do from here</source>
@@ -14480,7 +14714,7 @@
         </message>
         <message>
             <source>Restart now</source>
-            <translation type="unfinished">இப்போது மறுதொடக்கம் செய்</translation>
+            <translation>இப்போது மறுதொடக்கம் செய்</translation>
         </message>
         <message>
             <source>Restart into firmware</source>
@@ -14488,7 +14722,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">ரத்துசெய்</translation>
+            <translation>ரத்துசெய்</translation>
         </message>
         <message>
             <source>Where to find it</source>
@@ -14551,7 +14785,7 @@
         </message>
         <message>
             <source>1 hour</source>
-            <translation type="unfinished">1 மணிநேரம்</translation>
+            <translation>1 மணிநேரம்</translation>
         </message>
         <message>
             <source>3 hours</source>
@@ -14559,7 +14793,7 @@
         </message>
         <message>
             <source>Never</source>
-            <translation type="unfinished">ஒருபோதும் இல்லை</translation>
+            <translation>ஒருபோதும் இல்லை</translation>
         </message>
         <message>
             <source>Sleep that turns cold</source>
@@ -14646,7 +14880,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">தொடர்</translation>
+            <translation>தொடர்</translation>
         </message>
         <message>
             <source>Change PIN</source>
@@ -14744,7 +14978,7 @@
         </message>
         <message>
             <source>Password</source>
-            <translation type="unfinished">கடவுச்சொல்</translation>
+            <translation>கடவுச்சொல்</translation>
         </message>
         <message>
             <source>Strong with 5 or 6 random words</source>
@@ -14764,7 +14998,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">வலுவானது</translation>
+            <translation>வலுவானது</translation>
         </message>
         <message>
             <source>A short PIN is safe: the chip locks out after a few wrong tries</source>
@@ -14863,11 +15097,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Secure Boot</translation>
+            <translation>Secure Boot</translation>
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">வட்டுக் குறியாக்கம்</translation>
+            <translation>வட்டுக் குறியாக்கம்</translation>
         </message>
         <message>
             <source>Start-up unlock</source>
@@ -14875,7 +15109,7 @@
         </message>
         <message>
             <source>Recovery</source>
-            <translation type="unfinished">மீட்பு</translation>
+            <translation>மீட்பு</translation>
         </message>
         <message>
             <source>Lockdown</source>
@@ -14907,7 +15141,7 @@
         </message>
         <message>
             <source>1 hour</source>
-            <translation type="unfinished">1 மணிநேரம்</translation>
+            <translation>1 மணிநேரம்</translation>
         </message>
         <message>
             <source>3 hours</source>
@@ -14915,11 +15149,11 @@
         </message>
         <message>
             <source>%1 minutes</source>
-            <translation type="unfinished">%1 நிமிடங்கள்</translation>
+            <translation>%1 நிமிடங்கள்</translation>
         </message>
         <message>
             <source>Unknown</source>
-            <translation type="unfinished">தெரியவில்லை</translation>
+            <translation>தெரியவில்லை</translation>
         </message>
         <message>
             <source>The administrator password wasn't given, so nothing was changed.</source>
@@ -14950,7 +15184,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">தொடர்</translation>
+            <translation>தொடர்</translation>
         </message>
         <message>
             <source>Link the key</source>
@@ -15006,7 +15240,7 @@
         </message>
         <message>
             <source>Check again</source>
-            <translation type="unfinished">மீண்டும் சரிபார்</translation>
+            <translation>மீண்டும் சரிபார்</translation>
         </message>
         <message>
             <source>Key PIN</source>
@@ -17338,26 +17572,6 @@
             <translation>கடுமையான மற்றும் அதிகபட்ச பாதுகாப்பு இதை முடக்கத்தில் வைத்திருக்கும்</translation>
         </message>
         <message>
-            <source>Show a performance overlay in games</source>
-            <translation>விளையாட்டுகளில் செயல்திறன் மேலடுக்கைக் காட்டு</translation>
-        </message>
-        <message>
-            <source>Turning it off…</source>
-            <translation>முடக்குகிறது…</translation>
-        </message>
-        <message>
-            <source>Downloading the overlay…</source>
-            <translation>மேலடுக்கைப் பதிவிறக்குகிறது…</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
-            <translation>பிரேம் வீதம், பிரேம் நேரம், மற்றும் செயலி மற்றும் கிராபிக்ஸ் சுமையும் வெப்பநிலையும். முதலில் Store இலிருந்து Steam ஐ நிறுவவும்.</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
-            <translation>Vulkan மற்றும் Proton விளையாட்டுகளில் பிரேம் வீதம், பிரேம் நேரம், மற்றும் செயலி மற்றும் கிராபிக்ஸ் சுமையும் வெப்பநிலையும். இடது Shift+F12 அதை மறைக்கும்.</translation>
-        </message>
-        <message>
             <source>Restart to apply</source>
             <translation>பயன்படுத்த மறுதொடக்கம் செய்</translation>
         </message>
@@ -18351,6 +18565,10 @@
         <message>
             <source>Swipes with two, three or four fingers</source>
             <translation>இரண்டு, மூன்று அல்லது நான்கு விரல்களால் ஸ்வைப்கள்</translation>
+        </message>
+        <message>
+            <source>Scrolling speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -19400,7 +19618,7 @@
         </message>
         <message>
             <source>Drive</source>
-            <translation type="unfinished">டிரைவ்</translation>
+            <translation>டிரைவ்</translation>
         </message>
         <message>
             <source>%1 (%2 GB)</source>
@@ -19408,7 +19626,7 @@
         </message>
         <message>
             <source>The setting could not be changed.</source>
-            <translation type="unfinished">அமைப்பை மாற்ற முடியவில்லை.</translation>
+            <translation>அமைப்பை மாற்ற முடியவில்லை.</translation>
         </message>
         <message>
             <source>Install Steam from the Store and open it once first.</source>
@@ -19432,7 +19650,7 @@
         </message>
         <message>
             <source>Nothing was changed because the password was not given.</source>
-            <translation type="unfinished">கடவுச்சொல் கொடுக்கப்படாததால் எதுவும் மாற்றப்படவில்லை.</translation>
+            <translation>கடவுச்சொல் கொடுக்கப்படாததால் எதுவும் மாற்றப்படவில்லை.</translation>
         </message>
         <message>
             <source>The drive could not be set up.</source>
@@ -19475,7 +19693,7 @@
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">நிறுவப்பட்டது</translation>
+            <translation>நிறுவப்பட்டது</translation>
         </message>
         <message>
             <source>Install</source>
@@ -19495,11 +19713,11 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">இயக்கத்தில்</translation>
+            <translation>இயக்கத்தில்</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">முடக்கத்தில்</translation>
+            <translation>முடக்கத்தில்</translation>
         </message>
         <message>
             <source>Use Wild OS Proton for every Windows game</source>

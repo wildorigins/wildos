@@ -972,7 +972,7 @@
         </message>
         <message>
             <source>None</source>
-            <translation type="unfinished">Brez</translation>
+            <translation>Brez</translation>
         </message>
         <message>
             <source>Weak</source>
@@ -984,7 +984,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">Močno</translation>
+            <translation>Močno</translation>
         </message>
         <message>
             <source>Very strong</source>
@@ -2890,6 +2890,14 @@
             <source>The setting could not be changed.</source>
             <translation>Nastavitve ni bilo mogoče spremeniti.</translation>
         </message>
+        <message>
+            <source>Gamescope could not be downloaded. Check you're online and try again.</source>
+            <translation>gamescope ni bilo mogoče prenesti. Preverite, ali ste povezani, in poskusite znova.</translation>
+        </message>
+        <message>
+            <source>Gamescope could not be removed.</source>
+            <translation>gamescope ni bilo mogoče odstraniti.</translation>
+        </message>
     </context>
     <context>
         <name>CustomColourSwatch</name>
@@ -4131,11 +4139,11 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Vklopljeno</translation>
+            <translation>Vklopljeno</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Izklopljeno</translation>
+            <translation>Izklopljeno</translation>
         </message>
         <message>
             <source>Choose widgets</source>
@@ -5748,6 +5756,212 @@
         <message>
             <source>Battery %1%</source>
             <translation>Baterija %1 %</translation>
+        </message>
+    </context>
+    <context>
+        <name>GameOverlaySection</name>
+        <message>
+            <source>Performance overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show a performance overlay in games</source>
+            <translation type="unfinished">Prikaži prekrivni prikaz zmogljivosti v igrah</translation>
+        </message>
+        <message>
+            <source>Turning it off…</source>
+            <translation>Izklapljanje …</translation>
+        </message>
+        <message>
+            <source>Downloading the overlay…</source>
+            <translation type="unfinished">Prenašanje prekrivnega prikaza …</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics readings, in Vulkan and Proton games. Install Steam from the Store first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics readings, in Vulkan and Proton games.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Vklopljeno</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Izklopljeno</translation>
+        </message>
+        <message>
+            <source>Detail</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How much the overlay shows when a game starts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Frame rate</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bar</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Standardna</translation>
+        </message>
+        <message>
+            <source>Detailed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Corner</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Where it sits on screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Top left</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Top right</source>
+            <translation>Zgoraj desno</translation>
+        </message>
+        <message>
+            <source>Bottom left</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bottom right</source>
+            <translation>Spodaj desno</translation>
+        </message>
+        <message>
+            <source>Transparency</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How much of the game shows through the panel.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1%</source>
+            <translation>%1 %</translation>
+        </message>
+        <message>
+            <source>Frame rate cap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Holds games at this rate to keep the PC cooler and quieter.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 FPS</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keys</source>
+            <translation>Tipke</translation>
+        </message>
+        <message>
+            <source>Change the overlay without leaving the game.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show keys</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source> plus </source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show or hide the overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Right Shift</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move it to another corner</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch between detail levels</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turn the frame rate cap on or off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Left Shift</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start or stop logging to a file</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reload the settings</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>While a game is running</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>GamescopeSection</name>
+        <message>
+            <source>Gamescope</source>
+            <translation>Gamescope</translation>
+        </message>
+        <message>
+            <source>Gamescope for games</source>
+            <translation>gamescope za igre</translation>
+        </message>
+        <message>
+            <source>Removing gamescope…</source>
+            <translation>Odstranjevanje gamescope…</translation>
+        </message>
+        <message>
+            <source>Downloading gamescope…</source>
+            <translation>Prenašanje gamescope…</translation>
+        </message>
+        <message>
+            <source>Runs a game in a window of its own size: upscale an older game to your screen, or give it a resolution or frame rate cap of its own. Install Steam from the Store first.</source>
+            <translation>Zažene igro v oknu lastne velikosti: povečajte starejšo igro na zaslon ali ji določite lastno ločljivost ali omejitev sličic. Najprej namestite Steam iz trgovine Store.</translation>
+        </message>
+        <message>
+            <source>Runs a game in a window of its own size: upscale an older game to your screen, or give it a resolution or frame rate cap of its own.</source>
+            <translation>Zažene igro v oknu lastne velikosti: povečajte starejšo igro na zaslon ali ji določite lastno ločljivost ali omejitev sličic.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Vklopljeno</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Izklopljeno</translation>
+        </message>
+        <message>
+            <source>In Steam, right-click a game, choose Properties and paste this into its launch options. Add -F fsr before the -- to upscale with FSR. If a game stutters or shows a black screen, take it out again.</source>
+            <translation>V Steamu z desno tipko kliknite igro, izberite Lastnosti in to prilepite v možnosti zagona. Za povečavo s FSR pred -- dodajte -F fsr. Če se igra zatika ali kaže črn zaslon, to spet odstranite.</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>Kopirano</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Kopiraj</translation>
         </message>
     </context>
     <context>
@@ -11205,7 +11419,7 @@
         </message>
         <message>
             <source>Not paired</source>
-            <translation type="unfinished">Ni seznanjeno</translation>
+            <translation>Ni seznanjeno</translation>
         </message>
         <message>
             <source>Pair a phone</source>
@@ -11233,15 +11447,15 @@
         </message>
         <message>
             <source>Close</source>
-            <translation type="unfinished">Zapri</translation>
+            <translation>Zapri</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Prekliči</translation>
+            <translation>Prekliči</translation>
         </message>
         <message>
             <source>Try again</source>
-            <translation type="unfinished">Poskusi znova</translation>
+            <translation>Poskusi znova</translation>
         </message>
         <message>
             <source>Codes match, pair</source>
@@ -11249,7 +11463,7 @@
         </message>
         <message>
             <source>Connected</source>
-            <translation type="unfinished">Povezano</translation>
+            <translation>Povezano</translation>
         </message>
         <message>
             <source>On your phone, open Settings &gt; Computer and choose Pair. Keep Bluetooth on and both on the same Wi-Fi, or connect them with a cable.</source>
@@ -11562,11 +11776,11 @@
         </message>
         <message>
             <source>Not connected</source>
-            <translation type="unfinished">Ni povezave</translation>
+            <translation>Ni povezave</translation>
         </message>
         <message>
             <source>%1%</source>
-            <translation type="unfinished">%1 %</translation>
+            <translation>%1 %</translation>
         </message>
         <message>
             <source>Wild OS Mobile</source>
@@ -11590,7 +11804,7 @@
         </message>
         <message>
             <source>Notifications</source>
-            <translation type="unfinished">Obvestila</translation>
+            <translation>Obvestila</translation>
         </message>
         <message>
             <source>Phone notifications show here, and you can reply from them</source>
@@ -11630,15 +11844,15 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Vklopljeno</translation>
+            <translation>Vklopljeno</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Izklopljeno</translation>
+            <translation>Izklopljeno</translation>
         </message>
         <message>
             <source>Security</source>
-            <translation type="unfinished">Varnost</translation>
+            <translation>Varnost</translation>
         </message>
         <message>
             <source>Approve with your phone</source>
@@ -11662,7 +11876,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Prekliči</translation>
+            <translation>Prekliči</translation>
         </message>
         <message>
             <source>Phone link is experimental. For now it only works with phones running Wild OS Mobile.</source>
@@ -12027,6 +12241,26 @@
         <message>
             <source>Put my device to sleep after</source>
             <translation>Preklopi mojo napravo v spanje po</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Pomnilnik</translation>
+        </message>
+        <message>
+            <source>Compresses memory that hasn't been used for a while. Apps can take a moment longer to open after the PC has been idle.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Memory is left as it is, so apps open as fast as they can.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Speed first</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Save memory</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -13120,7 +13354,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Nadaljuj</translation>
+            <translation>Nadaljuj</translation>
         </message>
         <message>
             <source>Secure Boot on</source>
@@ -13168,7 +13402,7 @@
         </message>
         <message>
             <source>Waiting</source>
-            <translation type="unfinished">Čakanje</translation>
+            <translation>Čakanje</translation>
         </message>
         <message>
             <source>Didn't work</source>
@@ -13184,7 +13418,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Končano</translation>
+            <translation>Končano</translation>
         </message>
         <message>
             <source>The PC will go cold once to check everything works: it wipes the key from memory and sleeps. Wake it, and it asks for %1. That's exactly what waking after the cut-off looks like from now on.</source>
@@ -13203,11 +13437,11 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Šifriranje diska</translation>
+            <translation>Šifriranje diska</translation>
         </message>
         <message>
             <source>Ready</source>
-            <translation type="unfinished">Pripravljeno</translation>
+            <translation>Pripravljeno</translation>
         </message>
         <message>
             <source>On. %1 with a slow, memory-hard password key</source>
@@ -13219,7 +13453,7 @@
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Izklopljeno</translation>
+            <translation>Izklopljeno</translation>
         </message>
         <message>
             <source>Off. Anyone who takes this PC can read what's on it</source>
@@ -13239,7 +13473,7 @@
         </message>
         <message>
             <source>Not ready</source>
-            <translation type="unfinished">Ni pripravljeno</translation>
+            <translation>Ni pripravljeno</translation>
         </message>
         <message>
             <source>Found, but it isn't ready to use. It may be switched off in the firmware</source>
@@ -13255,11 +13489,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Varni zagon</translation>
+            <translation>Varni zagon</translation>
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Vklopljeno</translation>
+            <translation>Vklopljeno</translation>
         </message>
         <message>
             <source>To do</source>
@@ -13271,7 +13505,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">Ni na voljo</translation>
+            <translation>Ni na voljo</translation>
         </message>
         <message>
             <source>This PC started the old way (legacy BIOS), which has no Secure Boot</source>
@@ -13279,7 +13513,7 @@
         </message>
         <message>
             <source>Security key</source>
-            <translation type="unfinished">Varnostni ključ</translation>
+            <translation>Varnostni ključ</translation>
         </message>
         <message>
             <source>%1 plugged in</source>
@@ -13299,7 +13533,7 @@
         </message>
         <message>
             <source>Sleep</source>
-            <translation type="unfinished">Spanje</translation>
+            <translation>Spanje</translation>
         </message>
         <message>
             <source>Goes cold by hibernating to the encrypted disk</source>
@@ -13311,7 +13545,7 @@
         </message>
         <message>
             <source>Fingerprint reader</source>
-            <translation type="unfinished">Bralnik prstnih odtisov</translation>
+            <translation>Bralnik prstnih odtisov</translation>
         </message>
         <message>
             <source>Found. Never used to open the disk</source>
@@ -13319,11 +13553,11 @@
         </message>
         <message>
             <source>Graphics</source>
-            <translation type="unfinished">Grafika</translation>
+            <translation>Grafika</translation>
         </message>
         <message>
             <source>Check</source>
-            <translation type="unfinished">Preverjanje</translation>
+            <translation>Preverjanje</translation>
         </message>
         <message>
             <source>NVIDIA's own driver needs Wild OS's key in the firmware before Secure Boot goes on</source>
@@ -13367,7 +13601,7 @@
         <name>ProtectDonePage</name>
         <message>
             <source>None</source>
-            <translation type="unfinished">Brez</translation>
+            <translation>Brez</translation>
         </message>
         <message>
             <source>Weak</source>
@@ -13379,7 +13613,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">Močno</translation>
+            <translation>Močno</translation>
         </message>
         <message>
             <source>Very strong</source>
@@ -13411,7 +13645,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Končano</translation>
+            <translation>Končano</translation>
         </message>
         <message>
             <source>Print a summary</source>
@@ -13431,7 +13665,7 @@
         </message>
         <message>
             <source>Stopped</source>
-            <translation type="unfinished">Ustavljeno</translation>
+            <translation>Ustavljeno</translation>
         </message>
         <message>
             <source>Not stopped</source>
@@ -13495,11 +13729,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Varni zagon</translation>
+            <translation>Varni zagon</translation>
         </message>
         <message>
             <source>Secure Boot is off</source>
-            <translation type="unfinished">Varni zagon je izklopljen</translation>
+            <translation>Varni zagon je izklopljen</translation>
         </message>
         <message>
             <source>Copies the disk to guess the password</source>
@@ -13598,7 +13832,7 @@
         <name>ProtectEncryptionPage</name>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Šifriranje diska</translation>
+            <translation>Šifriranje diska</translation>
         </message>
         <message>
             <source>The foundation everything else builds on. Your disk was encrypted when Wild OS was installed.</source>
@@ -13630,7 +13864,7 @@
         </message>
         <message>
             <source>Status</source>
-            <translation type="unfinished">Stanje</translation>
+            <translation>Stanje</translation>
         </message>
         <message>
             <source>On, for Wild OS and everything you save</source>
@@ -13705,7 +13939,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Končano</translation>
+            <translation>Končano</translation>
         </message>
         <message>
             <source>Turn encryption off</source>
@@ -13827,7 +14061,7 @@
         </message>
         <message>
             <source>Hibernate</source>
-            <translation type="unfinished">Mirovanje</translation>
+            <translation>Mirovanje</translation>
         </message>
         <message>
             <source>Saves everything to the encrypted disk and powers off</source>
@@ -13847,7 +14081,7 @@
         </message>
         <message>
             <source>Change</source>
-            <translation type="unfinished">Spremeni</translation>
+            <translation>Spremeni</translation>
         </message>
         <message>
             <source>Set password</source>
@@ -13863,7 +14097,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Prekliči</translation>
+            <translation>Prekliči</translation>
         </message>
         <message>
             <source>When you trigger it</source>
@@ -13942,7 +14176,7 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Šifriranje diska</translation>
+            <translation>Šifriranje diska</translation>
         </message>
         <message>
             <source>Lockdown with Ctrl+Alt+End</source>
@@ -14052,7 +14286,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Nadaljuj</translation>
+            <translation>Nadaljuj</translation>
         </message>
         <message>
             <source>Skip this step</source>
@@ -14060,7 +14294,7 @@
         </message>
         <message>
             <source>Back</source>
-            <translation type="unfinished">Nazaj</translation>
+            <translation>Nazaj</translation>
         </message>
     </context>
     <context>
@@ -14082,7 +14316,7 @@
         </message>
         <message>
             <source>Start</source>
-            <translation type="unfinished">Zagon</translation>
+            <translation>Začni</translation>
         </message>
         <message>
             <source>Nothing left to set up.</source>
@@ -14102,11 +14336,11 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Šifriranje diska</translation>
+            <translation>Šifriranje diska</translation>
         </message>
         <message>
             <source>Turn on Secure Boot</source>
-            <translation type="unfinished">Vklopi varni zagon</translation>
+            <translation>Vklopi varni zagon</translation>
         </message>
         <message>
             <source>Open the disk with a YubiKey plus PIN</source>
@@ -14174,7 +14408,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">Ni na voljo</translation>
+            <translation>Ni na voljo</translation>
         </message>
         <message>
             <source>No TPM chip</source>
@@ -14190,7 +14424,7 @@
         </message>
         <message>
             <source>%1 min</source>
-            <translation type="unfinished">%1 min</translation>
+            <translation>%1 min</translation>
         </message>
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
@@ -14241,7 +14475,7 @@
         <name>ProtectPrint</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Natisni</translation>
+            <translation>Natisni</translation>
         </message>
     </context>
     <context>
@@ -14271,7 +14505,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Nadaljuj</translation>
+            <translation>Nadaljuj</translation>
         </message>
         <message>
             <source>Type your recovery key</source>
@@ -14291,7 +14525,7 @@
         </message>
         <message>
             <source>Check</source>
-            <translation type="unfinished">Preverjanje</translation>
+            <translation>Preverjanje</translation>
         </message>
         <message>
             <source>That key opens the disk. Keep your copy where it is.</source>
@@ -14327,7 +14561,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Prekliči</translation>
+            <translation>Prekliči</translation>
         </message>
         <message>
             <source>Your new recovery key</source>
@@ -14335,7 +14569,7 @@
         </message>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Natisni</translation>
+            <translation>Natisni</translation>
         </message>
         <message>
             <source>Wild OS recovery key</source>
@@ -14438,7 +14672,7 @@
         </message>
         <message>
             <source>Turn on Secure Boot</source>
-            <translation type="unfinished">Vklopi varni zagon</translation>
+            <translation>Vklopi varni zagon</translation>
         </message>
         <message>
             <source>Makes sure only Wild OS's own start-up files can run, so nobody can quietly swap them while you're away.</source>
@@ -14446,7 +14680,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Nadaljuj</translation>
+            <translation>Nadaljuj</translation>
         </message>
         <message>
             <source>I've switched it on</source>
@@ -14466,7 +14700,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Končano</translation>
+            <translation>Končano</translation>
         </message>
         <message>
             <source>Wild OS key added to this PC's firmware list</source>
@@ -14486,7 +14720,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">Ni na voljo</translation>
+            <translation>Ni na voljo</translation>
         </message>
         <message>
             <source>One thing we can't do from here</source>
@@ -14506,7 +14740,7 @@
         </message>
         <message>
             <source>Restart now</source>
-            <translation type="unfinished">Znova zaženi zdaj</translation>
+            <translation>Znova zaženi zdaj</translation>
         </message>
         <message>
             <source>Restart into firmware</source>
@@ -14514,7 +14748,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Prekliči</translation>
+            <translation>Prekliči</translation>
         </message>
         <message>
             <source>Where to find it</source>
@@ -14577,7 +14811,7 @@
         </message>
         <message>
             <source>1 hour</source>
-            <translation type="unfinished">1 ura</translation>
+            <translation>1 ura</translation>
         </message>
         <message>
             <source>3 hours</source>
@@ -14585,7 +14819,7 @@
         </message>
         <message>
             <source>Never</source>
-            <translation type="unfinished">Nikoli</translation>
+            <translation>Nikoli</translation>
         </message>
         <message>
             <source>Sleep that turns cold</source>
@@ -14672,7 +14906,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Nadaljuj</translation>
+            <translation>Nadaljuj</translation>
         </message>
         <message>
             <source>Change PIN</source>
@@ -14770,7 +15004,7 @@
         </message>
         <message>
             <source>Password</source>
-            <translation type="unfinished">Geslo</translation>
+            <translation>Geslo</translation>
         </message>
         <message>
             <source>Strong with 5 or 6 random words</source>
@@ -14790,7 +15024,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">Močno</translation>
+            <translation>Močno</translation>
         </message>
         <message>
             <source>A short PIN is safe: the chip locks out after a few wrong tries</source>
@@ -14889,11 +15123,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Varni zagon</translation>
+            <translation>Varni zagon</translation>
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Šifriranje diska</translation>
+            <translation>Šifriranje diska</translation>
         </message>
         <message>
             <source>Start-up unlock</source>
@@ -14901,7 +15135,7 @@
         </message>
         <message>
             <source>Recovery</source>
-            <translation type="unfinished">Obnovitev</translation>
+            <translation>Obnovitev</translation>
         </message>
         <message>
             <source>Lockdown</source>
@@ -14933,7 +15167,7 @@
         </message>
         <message>
             <source>1 hour</source>
-            <translation type="unfinished">1 ura</translation>
+            <translation>1 ura</translation>
         </message>
         <message>
             <source>3 hours</source>
@@ -14941,11 +15175,11 @@
         </message>
         <message>
             <source>%1 minutes</source>
-            <translation type="unfinished">%1 min</translation>
+            <translation>%1 min</translation>
         </message>
         <message>
             <source>Unknown</source>
-            <translation type="unfinished">Neznano</translation>
+            <translation>Neznano</translation>
         </message>
         <message>
             <source>The administrator password wasn't given, so nothing was changed.</source>
@@ -14976,7 +15210,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Nadaljuj</translation>
+            <translation>Nadaljuj</translation>
         </message>
         <message>
             <source>Link the key</source>
@@ -15032,7 +15266,7 @@
         </message>
         <message>
             <source>Check again</source>
-            <translation type="unfinished">Preveri znova</translation>
+            <translation>Preveri znova</translation>
         </message>
         <message>
             <source>Key PIN</source>
@@ -17364,26 +17598,6 @@
             <translation>Stroga in največja zaščita ohranjata to izklopljeno</translation>
         </message>
         <message>
-            <source>Show a performance overlay in games</source>
-            <translation>Prikaži prekrivni prikaz zmogljivosti v igrah</translation>
-        </message>
-        <message>
-            <source>Turning it off…</source>
-            <translation>Izklapljanje …</translation>
-        </message>
-        <message>
-            <source>Downloading the overlay…</source>
-            <translation>Prenašanje prekrivnega prikaza …</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
-            <translation>Hitrost sličic, čas sličice ter obremenitev in temperatura procesorja in grafike. Najprej namestite Steam iz trgovine Store.</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
-            <translation>Hitrost sličic, čas sličice ter obremenitev in temperatura procesorja in grafike v igrah Vulkan in Proton. Levi Shift+F12 ga skrije.</translation>
-        </message>
-        <message>
             <source>Restart to apply</source>
             <translation>Znova zaženi za uveljavitev</translation>
         </message>
@@ -18377,6 +18591,10 @@
         <message>
             <source>Swipes with two, three or four fingers</source>
             <translation>Podrsavanje z dvema, tremi ali štirimi prsti</translation>
+        </message>
+        <message>
+            <source>Scrolling speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -19426,7 +19644,7 @@
         </message>
         <message>
             <source>Drive</source>
-            <translation type="unfinished">Pogon</translation>
+            <translation>Pogon</translation>
         </message>
         <message>
             <source>%1 (%2 GB)</source>
@@ -19434,7 +19652,7 @@
         </message>
         <message>
             <source>The setting could not be changed.</source>
-            <translation type="unfinished">Nastavitve ni bilo mogoče spremeniti.</translation>
+            <translation>Nastavitve ni bilo mogoče spremeniti.</translation>
         </message>
         <message>
             <source>Install Steam from the Store and open it once first.</source>
@@ -19458,7 +19676,7 @@
         </message>
         <message>
             <source>Nothing was changed because the password was not given.</source>
-            <translation type="unfinished">Nič ni bilo spremenjeno, ker geslo ni bilo vneseno.</translation>
+            <translation>Nič ni bilo spremenjeno, ker geslo ni bilo vneseno.</translation>
         </message>
         <message>
             <source>The drive could not be set up.</source>
@@ -19501,7 +19719,7 @@
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">Nameščeno</translation>
+            <translation>Nameščeno</translation>
         </message>
         <message>
             <source>Install</source>
@@ -19521,11 +19739,11 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Vklopljeno</translation>
+            <translation>Vklopljeno</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Izklopljeno</translation>
+            <translation>Izklopljeno</translation>
         </message>
         <message>
             <source>Use Wild OS Proton for every Windows game</source>

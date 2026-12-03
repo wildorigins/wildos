@@ -2,6 +2,7 @@
 
 #include <QObject>
 #include <QQmlEngine>
+#include <QStringList>
 
 class QFileSystemWatcher;
 
@@ -38,6 +39,11 @@ class Compat32 : public QObject
     Q_PROPERTY(QString overlayCorner READ overlayCorner NOTIFY overlayStyleChanged)
     Q_PROPERTY(int overlayTransparency READ overlayTransparency NOTIFY overlayStyleChanged)
     Q_PROPERTY(int overlayCap READ overlayCap NOTIFY overlayStyleChanged)
+    // Steam from Valve's own package (Debian's /usr/bin/steam).
+    Q_PROPERTY(bool steamDeb READ steamDeb NOTIFY changed)
+    // Gamescope installed for whichever Steam there is (settings-gamescope).
+    Q_PROPERTY(bool gamescope READ gamescope NOTIFY changed)
+    Q_PROPERTY(bool gamescopeBusy READ gamescopeBusy NOTIFY changed)
     // GameMode for this account: on unless its service is masked. It only
     // does anything while 32-bit apps are on (its helpers need them).
     Q_PROPERTY(bool gameModeInstalled READ gameModeInstalled CONSTANT)
@@ -60,6 +66,9 @@ public:
     int overlayCap() const;
     bool gameModeInstalled() const;
     bool gameMode() const;
+    bool steamDeb() const;
+    bool gamescope() const;
+    bool gamescopeBusy() const { return m_gamescopeBusy; }
 
     Q_INVOKABLE void setEnabled(bool on);
     Q_INVOKABLE void setOverlay(bool on);
@@ -68,17 +77,23 @@ public:
     Q_INVOKABLE void setOverlayTransparency(int percent);
     Q_INVOKABLE void setOverlayCap(int fps);
     Q_INVOKABLE void setGameMode(bool on);
+    Q_INVOKABLE void setGamescope(bool on);
 
 Q_SIGNALS:
     void changed();
     void failed(const QString &message);
     void overlayStyleChanged();
+    void gamescopeFailed(const QString &message);
 
 private:
     void writeOverlayConfig() const;
     void saveOverlayStyle(const char *key, const QVariant &value);
+    void nextGamescopeStep();
 
     QFileSystemWatcher *m_watcher = nullptr;
     bool m_busy = false;
     bool m_overlayBusy = false;
+    bool m_gamescopeBusy = false;
+    bool m_gamescopeTurningOn = false;
+    QList<QStringList> m_gamescopeSteps;
 };

@@ -972,7 +972,7 @@
         </message>
         <message>
             <source>None</source>
-            <translation type="unfinished">কিছু নয়</translation>
+            <translation>কিছু নয়</translation>
         </message>
         <message>
             <source>Weak</source>
@@ -984,7 +984,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">জোরালো</translation>
+            <translation>জোরালো</translation>
         </message>
         <message>
             <source>Very strong</source>
@@ -2884,6 +2884,14 @@
             <source>The setting could not be changed.</source>
             <translation>সেটিংটি বদলানো যায়নি।</translation>
         </message>
+        <message>
+            <source>Gamescope could not be downloaded. Check you're online and try again.</source>
+            <translation>gamescope ডাউনলোড করা যায়নি। আপনি অনলাইনে আছেন কিনা দেখে আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Gamescope could not be removed.</source>
+            <translation>gamescope সরানো যায়নি।</translation>
+        </message>
     </context>
     <context>
         <name>CustomColourSwatch</name>
@@ -4125,11 +4133,11 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">চালু</translation>
+            <translation>চালু</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">বন্ধ</translation>
+            <translation>বন্ধ</translation>
         </message>
         <message>
             <source>Choose widgets</source>
@@ -5742,6 +5750,212 @@
         <message>
             <source>Battery %1%</source>
             <translation>ব্যাটারি %1%</translation>
+        </message>
+    </context>
+    <context>
+        <name>GameOverlaySection</name>
+        <message>
+            <source>Performance overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show a performance overlay in games</source>
+            <translation type="unfinished">গেমে পারফরম্যান্স ওভারলে দেখান</translation>
+        </message>
+        <message>
+            <source>Turning it off…</source>
+            <translation>বন্ধ করা হচ্ছে…</translation>
+        </message>
+        <message>
+            <source>Downloading the overlay…</source>
+            <translation type="unfinished">ওভারলে ডাউনলোড হচ্ছে…</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics readings, in Vulkan and Proton games. Install Steam from the Store first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics readings, in Vulkan and Proton games.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation>চালু</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>বন্ধ</translation>
+        </message>
+        <message>
+            <source>Detail</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How much the overlay shows when a game starts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Frame rate</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bar</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>স্ট্যান্ডার্ড</translation>
+        </message>
+        <message>
+            <source>Detailed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Corner</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Where it sits on screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Top left</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Top right</source>
+            <translation>উপরে ডানে</translation>
+        </message>
+        <message>
+            <source>Bottom left</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bottom right</source>
+            <translation>নিচে ডানে</translation>
+        </message>
+        <message>
+            <source>Transparency</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How much of the game shows through the panel.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>Frame rate cap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Holds games at this rate to keep the PC cooler and quieter.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 FPS</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keys</source>
+            <translation>কী</translation>
+        </message>
+        <message>
+            <source>Change the overlay without leaving the game.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show keys</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source> plus </source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show or hide the overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Right Shift</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move it to another corner</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch between detail levels</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turn the frame rate cap on or off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Left Shift</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start or stop logging to a file</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reload the settings</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>While a game is running</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>GamescopeSection</name>
+        <message>
+            <source>Gamescope</source>
+            <translation>Gamescope</translation>
+        </message>
+        <message>
+            <source>Gamescope for games</source>
+            <translation>গেমের জন্য gamescope</translation>
+        </message>
+        <message>
+            <source>Removing gamescope…</source>
+            <translation>gamescope সরানো হচ্ছে…</translation>
+        </message>
+        <message>
+            <source>Downloading gamescope…</source>
+            <translation>gamescope ডাউনলোড হচ্ছে…</translation>
+        </message>
+        <message>
+            <source>Runs a game in a window of its own size: upscale an older game to your screen, or give it a resolution or frame rate cap of its own. Install Steam from the Store first.</source>
+            <translation>একটি গেমকে তার নিজের মাপের উইন্ডোতে চালায়: পুরোনো গেমকে আপনার স্ক্রিন জুড়ে বড় করুন, বা তাকে নিজস্ব রেজোলিউশন বা ফ্রেম রেট সীমা দিন। আগে Store থেকে Steam ইনস্টল করুন।</translation>
+        </message>
+        <message>
+            <source>Runs a game in a window of its own size: upscale an older game to your screen, or give it a resolution or frame rate cap of its own.</source>
+            <translation>একটি গেমকে তার নিজের মাপের উইন্ডোতে চালায়: পুরোনো গেমকে আপনার স্ক্রিন জুড়ে বড় করুন, বা তাকে নিজস্ব রেজোলিউশন বা ফ্রেম রেট সীমা দিন।</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>চালু</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>বন্ধ</translation>
+        </message>
+        <message>
+            <source>In Steam, right-click a game, choose Properties and paste this into its launch options. Add -F fsr before the -- to upscale with FSR. If a game stutters or shows a black screen, take it out again.</source>
+            <translation>Steam-এ একটি গেমে রাইট-ক্লিক করুন, Properties বেছে নিন এবং এটি লঞ্চ অপশনে পেস্ট করুন। FSR দিয়ে বড় করতে -- এর আগে -F fsr যোগ করুন। গেম আটকে গেলে বা কালো স্ক্রিন দেখালে, এটি আবার সরিয়ে দিন।</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>কপি হয়েছে</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>কপি করুন</translation>
         </message>
     </context>
     <context>
@@ -11189,7 +11403,7 @@
         </message>
         <message>
             <source>Not paired</source>
-            <translation type="unfinished">পেয়ার করা নেই</translation>
+            <translation>পেয়ার করা নেই</translation>
         </message>
         <message>
             <source>Pair a phone</source>
@@ -11217,15 +11431,15 @@
         </message>
         <message>
             <source>Close</source>
-            <translation type="unfinished">বন্ধ করুন</translation>
+            <translation>বন্ধ করুন</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">বাতিল</translation>
+            <translation>বাতিল</translation>
         </message>
         <message>
             <source>Try again</source>
-            <translation type="unfinished">আবার চেষ্টা করুন</translation>
+            <translation>আবার চেষ্টা করুন</translation>
         </message>
         <message>
             <source>Codes match, pair</source>
@@ -11233,7 +11447,7 @@
         </message>
         <message>
             <source>Connected</source>
-            <translation type="unfinished">সংযুক্ত</translation>
+            <translation>সংযুক্ত</translation>
         </message>
         <message>
             <source>On your phone, open Settings &gt; Computer and choose Pair. Keep Bluetooth on and both on the same Wi-Fi, or connect them with a cable.</source>
@@ -11546,11 +11760,11 @@
         </message>
         <message>
             <source>Not connected</source>
-            <translation type="unfinished">সংযুক্ত নেই</translation>
+            <translation>সংযুক্ত নেই</translation>
         </message>
         <message>
             <source>%1%</source>
-            <translation type="unfinished">%1%</translation>
+            <translation>%1%</translation>
         </message>
         <message>
             <source>Wild OS Mobile</source>
@@ -11574,7 +11788,7 @@
         </message>
         <message>
             <source>Notifications</source>
-            <translation type="unfinished">বিজ্ঞপ্তি</translation>
+            <translation>বিজ্ঞপ্তি</translation>
         </message>
         <message>
             <source>Phone notifications show here, and you can reply from them</source>
@@ -11614,15 +11828,15 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">চালু</translation>
+            <translation>চালু</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">বন্ধ</translation>
+            <translation>বন্ধ</translation>
         </message>
         <message>
             <source>Security</source>
-            <translation type="unfinished">নিরাপত্তা</translation>
+            <translation>নিরাপত্তা</translation>
         </message>
         <message>
             <source>Approve with your phone</source>
@@ -11646,7 +11860,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">বাতিল</translation>
+            <translation>বাতিল</translation>
         </message>
         <message>
             <source>Phone link is experimental. For now it only works with phones running Wild OS Mobile.</source>
@@ -12003,6 +12217,26 @@
         <message>
             <source>Put my device to sleep after</source>
             <translation>আমার ডিভাইস স্লিপে পাঠান</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>মেমরি</translation>
+        </message>
+        <message>
+            <source>Compresses memory that hasn't been used for a while. Apps can take a moment longer to open after the PC has been idle.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Memory is left as it is, so apps open as fast as they can.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Speed first</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Save memory</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -13096,7 +13330,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">চালিয়ে যান</translation>
+            <translation>চালিয়ে যান</translation>
         </message>
         <message>
             <source>Secure Boot on</source>
@@ -13144,7 +13378,7 @@
         </message>
         <message>
             <source>Waiting</source>
-            <translation type="unfinished">অপেক্ষা করছে</translation>
+            <translation>অপেক্ষা করছে</translation>
         </message>
         <message>
             <source>Didn't work</source>
@@ -13160,7 +13394,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">সম্পন্ন</translation>
+            <translation>সম্পন্ন</translation>
         </message>
         <message>
             <source>The PC will go cold once to check everything works: it wipes the key from memory and sleeps. Wake it, and it asks for %1. That's exactly what waking after the cut-off looks like from now on.</source>
@@ -13179,11 +13413,11 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">ডিস্ক এনক্রিপশন</translation>
+            <translation>ডিস্ক এনক্রিপশন</translation>
         </message>
         <message>
             <source>Ready</source>
-            <translation type="unfinished">প্রস্তুত</translation>
+            <translation>প্রস্তুত</translation>
         </message>
         <message>
             <source>On. %1 with a slow, memory-hard password key</source>
@@ -13195,7 +13429,7 @@
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">বন্ধ</translation>
+            <translation>বন্ধ</translation>
         </message>
         <message>
             <source>Off. Anyone who takes this PC can read what's on it</source>
@@ -13215,7 +13449,7 @@
         </message>
         <message>
             <source>Not ready</source>
-            <translation type="unfinished">প্রস্তুত নয়</translation>
+            <translation>প্রস্তুত নয়</translation>
         </message>
         <message>
             <source>Found, but it isn't ready to use. It may be switched off in the firmware</source>
@@ -13231,11 +13465,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">সিকিউর বুট</translation>
+            <translation>সিকিউর বুট</translation>
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">চালু</translation>
+            <translation>চালু</translation>
         </message>
         <message>
             <source>To do</source>
@@ -13247,7 +13481,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">উপলব্ধ নেই</translation>
+            <translation>উপলব্ধ নেই</translation>
         </message>
         <message>
             <source>This PC started the old way (legacy BIOS), which has no Secure Boot</source>
@@ -13255,7 +13489,7 @@
         </message>
         <message>
             <source>Security key</source>
-            <translation type="unfinished">সিকিউরিটি কী</translation>
+            <translation>সিকিউরিটি কী</translation>
         </message>
         <message>
             <source>%1 plugged in</source>
@@ -13275,7 +13509,7 @@
         </message>
         <message>
             <source>Sleep</source>
-            <translation type="unfinished">স্লিপ</translation>
+            <translation>স্লিপ</translation>
         </message>
         <message>
             <source>Goes cold by hibernating to the encrypted disk</source>
@@ -13287,7 +13521,7 @@
         </message>
         <message>
             <source>Fingerprint reader</source>
-            <translation type="unfinished">আঙুলের ছাপ রিডার</translation>
+            <translation>আঙুলের ছাপ রিডার</translation>
         </message>
         <message>
             <source>Found. Never used to open the disk</source>
@@ -13295,11 +13529,11 @@
         </message>
         <message>
             <source>Graphics</source>
-            <translation type="unfinished">গ্রাফিক্স</translation>
+            <translation>গ্রাফিক্স</translation>
         </message>
         <message>
             <source>Check</source>
-            <translation type="unfinished">পরীক্ষা</translation>
+            <translation>পরীক্ষা</translation>
         </message>
         <message>
             <source>NVIDIA's own driver needs Wild OS's key in the firmware before Secure Boot goes on</source>
@@ -13341,7 +13575,7 @@
         <name>ProtectDonePage</name>
         <message>
             <source>None</source>
-            <translation type="unfinished">কিছু নয়</translation>
+            <translation>কিছু নয়</translation>
         </message>
         <message>
             <source>Weak</source>
@@ -13353,7 +13587,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">জোরালো</translation>
+            <translation>জোরালো</translation>
         </message>
         <message>
             <source>Very strong</source>
@@ -13385,7 +13619,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">সম্পন্ন</translation>
+            <translation>সম্পন্ন</translation>
         </message>
         <message>
             <source>Print a summary</source>
@@ -13405,7 +13639,7 @@
         </message>
         <message>
             <source>Stopped</source>
-            <translation type="unfinished">বন্ধ আছে</translation>
+            <translation>বন্ধ আছে</translation>
         </message>
         <message>
             <source>Not stopped</source>
@@ -13469,11 +13703,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">সিকিউর বুট</translation>
+            <translation>সিকিউর বুট</translation>
         </message>
         <message>
             <source>Secure Boot is off</source>
-            <translation type="unfinished">Secure Boot বন্ধ আছে</translation>
+            <translation>Secure Boot বন্ধ আছে</translation>
         </message>
         <message>
             <source>Copies the disk to guess the password</source>
@@ -13572,7 +13806,7 @@
         <name>ProtectEncryptionPage</name>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">ডিস্ক এনক্রিপশন</translation>
+            <translation>ডিস্ক এনক্রিপশন</translation>
         </message>
         <message>
             <source>The foundation everything else builds on. Your disk was encrypted when Wild OS was installed.</source>
@@ -13604,7 +13838,7 @@
         </message>
         <message>
             <source>Status</source>
-            <translation type="unfinished">অবস্থা</translation>
+            <translation>অবস্থা</translation>
         </message>
         <message>
             <source>On, for Wild OS and everything you save</source>
@@ -13679,7 +13913,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">সম্পন্ন</translation>
+            <translation>সম্পন্ন</translation>
         </message>
         <message>
             <source>Turn encryption off</source>
@@ -13801,7 +14035,7 @@
         </message>
         <message>
             <source>Hibernate</source>
-            <translation type="unfinished">হাইবারনেট</translation>
+            <translation>হাইবারনেট</translation>
         </message>
         <message>
             <source>Saves everything to the encrypted disk and powers off</source>
@@ -13821,7 +14055,7 @@
         </message>
         <message>
             <source>Change</source>
-            <translation type="unfinished">পরিবর্তন করুন</translation>
+            <translation>পরিবর্তন করুন</translation>
         </message>
         <message>
             <source>Set password</source>
@@ -13837,7 +14071,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">বাতিল</translation>
+            <translation>বাতিল</translation>
         </message>
         <message>
             <source>When you trigger it</source>
@@ -13916,7 +14150,7 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">ডিস্ক এনক্রিপশন</translation>
+            <translation>ডিস্ক এনক্রিপশন</translation>
         </message>
         <message>
             <source>Lockdown with Ctrl+Alt+End</source>
@@ -14026,7 +14260,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">চালিয়ে যান</translation>
+            <translation>চালিয়ে যান</translation>
         </message>
         <message>
             <source>Skip this step</source>
@@ -14034,7 +14268,7 @@
         </message>
         <message>
             <source>Back</source>
-            <translation type="unfinished">পিছনে</translation>
+            <translation>পিছনে</translation>
         </message>
     </context>
     <context>
@@ -14056,7 +14290,7 @@
         </message>
         <message>
             <source>Start</source>
-            <translation type="unfinished">শুরু</translation>
+            <translation>শুরু করুন</translation>
         </message>
         <message>
             <source>Nothing left to set up.</source>
@@ -14076,11 +14310,11 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">ডিস্ক এনক্রিপশন</translation>
+            <translation>ডিস্ক এনক্রিপশন</translation>
         </message>
         <message>
             <source>Turn on Secure Boot</source>
-            <translation type="unfinished">সিকিউর বুট চালু করুন</translation>
+            <translation>সিকিউর বুট চালু করুন</translation>
         </message>
         <message>
             <source>Open the disk with a YubiKey plus PIN</source>
@@ -14148,7 +14382,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">উপলব্ধ নেই</translation>
+            <translation>উপলব্ধ নেই</translation>
         </message>
         <message>
             <source>No TPM chip</source>
@@ -14164,7 +14398,7 @@
         </message>
         <message>
             <source>%1 min</source>
-            <translation type="unfinished">%1 মিনিট</translation>
+            <translation>%1 মিনিট</translation>
         </message>
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
@@ -14215,7 +14449,7 @@
         <name>ProtectPrint</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">প্রিন্ট করুন</translation>
+            <translation>প্রিন্ট করুন</translation>
         </message>
     </context>
     <context>
@@ -14245,7 +14479,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">চালিয়ে যান</translation>
+            <translation>চালিয়ে যান</translation>
         </message>
         <message>
             <source>Type your recovery key</source>
@@ -14265,7 +14499,7 @@
         </message>
         <message>
             <source>Check</source>
-            <translation type="unfinished">পরীক্ষা</translation>
+            <translation>পরীক্ষা</translation>
         </message>
         <message>
             <source>That key opens the disk. Keep your copy where it is.</source>
@@ -14301,7 +14535,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">বাতিল</translation>
+            <translation>বাতিল</translation>
         </message>
         <message>
             <source>Your new recovery key</source>
@@ -14309,7 +14543,7 @@
         </message>
         <message>
             <source>Print</source>
-            <translation type="unfinished">প্রিন্ট করুন</translation>
+            <translation>প্রিন্ট করুন</translation>
         </message>
         <message>
             <source>Wild OS recovery key</source>
@@ -14412,7 +14646,7 @@
         </message>
         <message>
             <source>Turn on Secure Boot</source>
-            <translation type="unfinished">সিকিউর বুট চালু করুন</translation>
+            <translation>সিকিউর বুট চালু করুন</translation>
         </message>
         <message>
             <source>Makes sure only Wild OS's own start-up files can run, so nobody can quietly swap them while you're away.</source>
@@ -14420,7 +14654,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">চালিয়ে যান</translation>
+            <translation>চালিয়ে যান</translation>
         </message>
         <message>
             <source>I've switched it on</source>
@@ -14440,7 +14674,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">সম্পন্ন</translation>
+            <translation>সম্পন্ন</translation>
         </message>
         <message>
             <source>Wild OS key added to this PC's firmware list</source>
@@ -14460,7 +14694,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">উপলব্ধ নেই</translation>
+            <translation>উপলব্ধ নেই</translation>
         </message>
         <message>
             <source>One thing we can't do from here</source>
@@ -14480,7 +14714,7 @@
         </message>
         <message>
             <source>Restart now</source>
-            <translation type="unfinished">এখনই রিস্টার্ট করুন</translation>
+            <translation>এখনই রিস্টার্ট করুন</translation>
         </message>
         <message>
             <source>Restart into firmware</source>
@@ -14488,7 +14722,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">বাতিল</translation>
+            <translation>বাতিল</translation>
         </message>
         <message>
             <source>Where to find it</source>
@@ -14551,7 +14785,7 @@
         </message>
         <message>
             <source>1 hour</source>
-            <translation type="unfinished">1 ঘণ্টা</translation>
+            <translation>1 ঘণ্টা</translation>
         </message>
         <message>
             <source>3 hours</source>
@@ -14559,7 +14793,7 @@
         </message>
         <message>
             <source>Never</source>
-            <translation type="unfinished">কখনও না</translation>
+            <translation>কখনও না</translation>
         </message>
         <message>
             <source>Sleep that turns cold</source>
@@ -14646,7 +14880,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">চালিয়ে যান</translation>
+            <translation>চালিয়ে যান</translation>
         </message>
         <message>
             <source>Change PIN</source>
@@ -14744,7 +14978,7 @@
         </message>
         <message>
             <source>Password</source>
-            <translation type="unfinished">পাসওয়ার্ড</translation>
+            <translation>পাসওয়ার্ড</translation>
         </message>
         <message>
             <source>Strong with 5 or 6 random words</source>
@@ -14764,7 +14998,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">জোরালো</translation>
+            <translation>জোরালো</translation>
         </message>
         <message>
             <source>A short PIN is safe: the chip locks out after a few wrong tries</source>
@@ -14863,11 +15097,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">সিকিউর বুট</translation>
+            <translation>সিকিউর বুট</translation>
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">ডিস্ক এনক্রিপশন</translation>
+            <translation>ডিস্ক এনক্রিপশন</translation>
         </message>
         <message>
             <source>Start-up unlock</source>
@@ -14875,7 +15109,7 @@
         </message>
         <message>
             <source>Recovery</source>
-            <translation type="unfinished">রিকভারি</translation>
+            <translation>রিকভারি</translation>
         </message>
         <message>
             <source>Lockdown</source>
@@ -14907,7 +15141,7 @@
         </message>
         <message>
             <source>1 hour</source>
-            <translation type="unfinished">1 ঘণ্টা</translation>
+            <translation>1 ঘণ্টা</translation>
         </message>
         <message>
             <source>3 hours</source>
@@ -14915,11 +15149,11 @@
         </message>
         <message>
             <source>%1 minutes</source>
-            <translation type="unfinished">%1 মিনিট</translation>
+            <translation>%1 মিনিট</translation>
         </message>
         <message>
             <source>Unknown</source>
-            <translation type="unfinished">অজানা</translation>
+            <translation>অজানা</translation>
         </message>
         <message>
             <source>The administrator password wasn't given, so nothing was changed.</source>
@@ -14950,7 +15184,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">চালিয়ে যান</translation>
+            <translation>চালিয়ে যান</translation>
         </message>
         <message>
             <source>Link the key</source>
@@ -15006,7 +15240,7 @@
         </message>
         <message>
             <source>Check again</source>
-            <translation type="unfinished">আবার পরীক্ষা করুন</translation>
+            <translation>আবার পরীক্ষা করুন</translation>
         </message>
         <message>
             <source>Key PIN</source>
@@ -17338,26 +17572,6 @@
             <translation>কড়া ও সর্বোচ্চ সুরক্ষা এটি বন্ধ রাখে</translation>
         </message>
         <message>
-            <source>Show a performance overlay in games</source>
-            <translation>গেমে পারফরম্যান্স ওভারলে দেখান</translation>
-        </message>
-        <message>
-            <source>Turning it off…</source>
-            <translation>বন্ধ করা হচ্ছে…</translation>
-        </message>
-        <message>
-            <source>Downloading the overlay…</source>
-            <translation>ওভারলে ডাউনলোড হচ্ছে…</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
-            <translation>ফ্রেম রেট, ফ্রেম টাইম, এবং প্রসেসর ও গ্রাফিক্সের লোড ও তাপমাত্রা। আগে Store থেকে Steam ইনস্টল করুন।</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
-            <translation>Vulkan ও Proton গেমে ফ্রেম রেট, ফ্রেম টাইম, এবং প্রসেসর ও গ্রাফিক্সের লোড ও তাপমাত্রা। বাঁ Shift+F12 এটি লুকায়।</translation>
-        </message>
-        <message>
             <source>Restart to apply</source>
             <translation>প্রয়োগ করতে রিস্টার্ট করুন</translation>
         </message>
@@ -18351,6 +18565,10 @@
         <message>
             <source>Swipes with two, three or four fingers</source>
             <translation>দুই, তিন বা চার আঙুলে সোয়াইপ</translation>
+        </message>
+        <message>
+            <source>Scrolling speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -19400,7 +19618,7 @@
         </message>
         <message>
             <source>Drive</source>
-            <translation type="unfinished">ড্রাইভ</translation>
+            <translation>ড্রাইভ</translation>
         </message>
         <message>
             <source>%1 (%2 GB)</source>
@@ -19408,7 +19626,7 @@
         </message>
         <message>
             <source>The setting could not be changed.</source>
-            <translation type="unfinished">সেটিংটি বদলানো যায়নি।</translation>
+            <translation>সেটিংটি বদলানো যায়নি।</translation>
         </message>
         <message>
             <source>Install Steam from the Store and open it once first.</source>
@@ -19432,7 +19650,7 @@
         </message>
         <message>
             <source>Nothing was changed because the password was not given.</source>
-            <translation type="unfinished">পাসওয়ার্ড দেওয়া হয়নি বলে কিছুই বদলানো হয়নি।</translation>
+            <translation>পাসওয়ার্ড দেওয়া হয়নি বলে কিছুই বদলানো হয়নি।</translation>
         </message>
         <message>
             <source>The drive could not be set up.</source>
@@ -19475,7 +19693,7 @@
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">ইনস্টল হয়েছে</translation>
+            <translation>ইনস্টল হয়েছে</translation>
         </message>
         <message>
             <source>Install</source>
@@ -19495,11 +19713,11 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">চালু</translation>
+            <translation>চালু</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">বন্ধ</translation>
+            <translation>বন্ধ</translation>
         </message>
         <message>
             <source>Use Wild OS Proton for every Windows game</source>

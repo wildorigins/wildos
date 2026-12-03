@@ -972,7 +972,7 @@
         </message>
         <message>
             <source>None</source>
-            <translation type="unfinished" />
+            <translation>Ninguno</translation>
         </message>
         <message>
             <source>Weak</source>
@@ -984,7 +984,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">Fuerte</translation>
+            <translation>Fuerte</translation>
         </message>
         <message>
             <source>Very strong</source>
@@ -2884,6 +2884,14 @@
             <source>The setting could not be changed.</source>
             <translation>No se pudo cambiar la configuración.</translation>
         </message>
+        <message>
+            <source>Gamescope could not be downloaded. Check you're online and try again.</source>
+            <translation>No se pudo descargar gamescope. Comprueba que tienes conexión e inténtalo de nuevo.</translation>
+        </message>
+        <message>
+            <source>Gamescope could not be removed.</source>
+            <translation>No se pudo quitar gamescope.</translation>
+        </message>
     </context>
     <context>
         <name>CustomColourSwatch</name>
@@ -4125,11 +4133,11 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Activado</translation>
+            <translation>Activado</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Desactivado</translation>
+            <translation>Desactivado</translation>
         </message>
         <message>
             <source>Choose widgets</source>
@@ -5742,6 +5750,212 @@
         <message>
             <source>Battery %1%</source>
             <translation>Batería al %1 %</translation>
+        </message>
+    </context>
+    <context>
+        <name>GameOverlaySection</name>
+        <message>
+            <source>Performance overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show a performance overlay in games</source>
+            <translation type="unfinished">Mostrar una superposición de rendimiento en los juegos</translation>
+        </message>
+        <message>
+            <source>Turning it off…</source>
+            <translation>Desactivando…</translation>
+        </message>
+        <message>
+            <source>Downloading the overlay…</source>
+            <translation type="unfinished">Descargando la superposición…</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics readings, in Vulkan and Proton games. Install Steam from the Store first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics readings, in Vulkan and Proton games.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Activado</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Desactivado</translation>
+        </message>
+        <message>
+            <source>Detail</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How much the overlay shows when a game starts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Frame rate</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bar</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Estándar</translation>
+        </message>
+        <message>
+            <source>Detailed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Corner</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Where it sits on screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Top left</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Top right</source>
+            <translation>Arriba a la derecha</translation>
+        </message>
+        <message>
+            <source>Bottom left</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bottom right</source>
+            <translation>Abajo a la derecha</translation>
+        </message>
+        <message>
+            <source>Transparency</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How much of the game shows through the panel.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>Frame rate cap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Holds games at this rate to keep the PC cooler and quieter.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 FPS</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keys</source>
+            <translation>Teclas</translation>
+        </message>
+        <message>
+            <source>Change the overlay without leaving the game.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show keys</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source> plus </source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show or hide the overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Right Shift</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move it to another corner</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch between detail levels</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turn the frame rate cap on or off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Left Shift</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start or stop logging to a file</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reload the settings</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>While a game is running</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>GamescopeSection</name>
+        <message>
+            <source>Gamescope</source>
+            <translation>Gamescope</translation>
+        </message>
+        <message>
+            <source>Gamescope for games</source>
+            <translation>gamescope para juegos</translation>
+        </message>
+        <message>
+            <source>Removing gamescope…</source>
+            <translation>Quitando gamescope…</translation>
+        </message>
+        <message>
+            <source>Downloading gamescope…</source>
+            <translation>Descargando gamescope…</translation>
+        </message>
+        <message>
+            <source>Runs a game in a window of its own size: upscale an older game to your screen, or give it a resolution or frame rate cap of its own. Install Steam from the Store first.</source>
+            <translation>Ejecuta un juego en una ventana de su propio tamaño: escala un juego antiguo a tu pantalla, o dale su propia resolución o límite de fotogramas. Instala primero Steam desde Store.</translation>
+        </message>
+        <message>
+            <source>Runs a game in a window of its own size: upscale an older game to your screen, or give it a resolution or frame rate cap of its own.</source>
+            <translation>Ejecuta un juego en una ventana de su propio tamaño: escala un juego antiguo a tu pantalla, o dale su propia resolución o límite de fotogramas.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Activado</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Desactivado</translation>
+        </message>
+        <message>
+            <source>In Steam, right-click a game, choose Properties and paste this into its launch options. Add -F fsr before the -- to upscale with FSR. If a game stutters or shows a black screen, take it out again.</source>
+            <translation>En Steam, haz clic derecho en un juego, elige Propiedades y pega esto en sus opciones de lanzamiento. Añade -F fsr antes de -- para escalar con FSR. Si un juego va a tirones o muestra una pantalla negra, vuelve a quitarlo.</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>Copiado</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Copiar</translation>
         </message>
     </context>
     <context>
@@ -11189,7 +11403,7 @@
         </message>
         <message>
             <source>Not paired</source>
-            <translation type="unfinished">Sin emparejar</translation>
+            <translation>Sin emparejar</translation>
         </message>
         <message>
             <source>Pair a phone</source>
@@ -11217,15 +11431,15 @@
         </message>
         <message>
             <source>Close</source>
-            <translation type="unfinished">Cerrar</translation>
+            <translation>Cerrar</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Cancelar</translation>
+            <translation>Cancelar</translation>
         </message>
         <message>
             <source>Try again</source>
-            <translation type="unfinished">Reintentar</translation>
+            <translation>Reintentar</translation>
         </message>
         <message>
             <source>Codes match, pair</source>
@@ -11233,7 +11447,7 @@
         </message>
         <message>
             <source>Connected</source>
-            <translation type="unfinished">Conectado</translation>
+            <translation>Conectado</translation>
         </message>
         <message>
             <source>On your phone, open Settings &gt; Computer and choose Pair. Keep Bluetooth on and both on the same Wi-Fi, or connect them with a cable.</source>
@@ -11546,11 +11760,11 @@
         </message>
         <message>
             <source>Not connected</source>
-            <translation type="unfinished">No conectado</translation>
+            <translation>No conectado</translation>
         </message>
         <message>
             <source>%1%</source>
-            <translation type="unfinished">%1%</translation>
+            <translation>%1%</translation>
         </message>
         <message>
             <source>Wild OS Mobile</source>
@@ -11574,7 +11788,7 @@
         </message>
         <message>
             <source>Notifications</source>
-            <translation type="unfinished">Notificaciones</translation>
+            <translation>Notificaciones</translation>
         </message>
         <message>
             <source>Phone notifications show here, and you can reply from them</source>
@@ -11614,15 +11828,15 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Activado</translation>
+            <translation>Activado</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Desactivado</translation>
+            <translation>Desactivado</translation>
         </message>
         <message>
             <source>Security</source>
-            <translation type="unfinished">Seguridad</translation>
+            <translation>Seguridad</translation>
         </message>
         <message>
             <source>Approve with your phone</source>
@@ -11646,7 +11860,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Cancelar</translation>
+            <translation>Cancelar</translation>
         </message>
         <message>
             <source>Phone link is experimental. For now it only works with phones running Wild OS Mobile.</source>
@@ -12003,6 +12217,26 @@
                 <numerusform>%n hora</numerusform>
                 <numerusform>%n horas</numerusform>
             </translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Memoria</translation>
+        </message>
+        <message>
+            <source>Compresses memory that hasn't been used for a while. Apps can take a moment longer to open after the PC has been idle.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Memory is left as it is, so apps open as fast as they can.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Speed first</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Save memory</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -13096,7 +13330,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Continuar</translation>
+            <translation>Continuar</translation>
         </message>
         <message>
             <source>Secure Boot on</source>
@@ -13144,7 +13378,7 @@
         </message>
         <message>
             <source>Waiting</source>
-            <translation type="unfinished">Esperando</translation>
+            <translation>Esperando</translation>
         </message>
         <message>
             <source>Didn't work</source>
@@ -13160,7 +13394,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Listo</translation>
+            <translation>Listo</translation>
         </message>
         <message>
             <source>The PC will go cold once to check everything works: it wipes the key from memory and sleeps. Wake it, and it asks for %1. That's exactly what waking after the cut-off looks like from now on.</source>
@@ -13179,11 +13413,11 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Cifrado del disco</translation>
+            <translation>Cifrado del disco</translation>
         </message>
         <message>
             <source>Ready</source>
-            <translation type="unfinished">Lista</translation>
+            <translation>Listo</translation>
         </message>
         <message>
             <source>On. %1 with a slow, memory-hard password key</source>
@@ -13195,7 +13429,7 @@
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Desactivado</translation>
+            <translation>Desactivado</translation>
         </message>
         <message>
             <source>Off. Anyone who takes this PC can read what's on it</source>
@@ -13215,7 +13449,7 @@
         </message>
         <message>
             <source>Not ready</source>
-            <translation type="unfinished">No está listo</translation>
+            <translation>No está listo</translation>
         </message>
         <message>
             <source>Found, but it isn't ready to use. It may be switched off in the firmware</source>
@@ -13231,11 +13465,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Arranque seguro</translation>
+            <translation>Arranque seguro</translation>
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Activado</translation>
+            <translation>Activado</translation>
         </message>
         <message>
             <source>To do</source>
@@ -13247,7 +13481,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">No disponible</translation>
+            <translation>No disponible</translation>
         </message>
         <message>
             <source>This PC started the old way (legacy BIOS), which has no Secure Boot</source>
@@ -13255,7 +13489,7 @@
         </message>
         <message>
             <source>Security key</source>
-            <translation type="unfinished">Llave de seguridad</translation>
+            <translation>Llave de seguridad</translation>
         </message>
         <message>
             <source>%1 plugged in</source>
@@ -13275,7 +13509,7 @@
         </message>
         <message>
             <source>Sleep</source>
-            <translation type="unfinished" />
+            <translation>Suspensión</translation>
         </message>
         <message>
             <source>Goes cold by hibernating to the encrypted disk</source>
@@ -13287,7 +13521,7 @@
         </message>
         <message>
             <source>Fingerprint reader</source>
-            <translation type="unfinished">Lector de huellas digitales</translation>
+            <translation>Lector de huellas digitales</translation>
         </message>
         <message>
             <source>Found. Never used to open the disk</source>
@@ -13295,11 +13529,11 @@
         </message>
         <message>
             <source>Graphics</source>
-            <translation type="unfinished">Tarjeta gráfica</translation>
+            <translation>Tarjeta gráfica</translation>
         </message>
         <message>
             <source>Check</source>
-            <translation type="unfinished">Comprobación</translation>
+            <translation>Comprobación</translation>
         </message>
         <message>
             <source>NVIDIA's own driver needs Wild OS's key in the firmware before Secure Boot goes on</source>
@@ -13341,7 +13575,7 @@
         <name>ProtectDonePage</name>
         <message>
             <source>None</source>
-            <translation type="unfinished" />
+            <translation>Ninguno</translation>
         </message>
         <message>
             <source>Weak</source>
@@ -13353,7 +13587,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">Fuerte</translation>
+            <translation>Fuerte</translation>
         </message>
         <message>
             <source>Very strong</source>
@@ -13385,7 +13619,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Listo</translation>
+            <translation>Listo</translation>
         </message>
         <message>
             <source>Print a summary</source>
@@ -13405,7 +13639,7 @@
         </message>
         <message>
             <source>Stopped</source>
-            <translation type="unfinished">Detenido</translation>
+            <translation>Detenido</translation>
         </message>
         <message>
             <source>Not stopped</source>
@@ -13469,11 +13703,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Arranque seguro</translation>
+            <translation>Arranque seguro</translation>
         </message>
         <message>
             <source>Secure Boot is off</source>
-            <translation type="unfinished">el arranque seguro está desactivado</translation>
+            <translation>el arranque seguro está desactivado</translation>
         </message>
         <message>
             <source>Copies the disk to guess the password</source>
@@ -13572,7 +13806,7 @@
         <name>ProtectEncryptionPage</name>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Cifrado del disco</translation>
+            <translation>Cifrado del disco</translation>
         </message>
         <message>
             <source>The foundation everything else builds on. Your disk was encrypted when Wild OS was installed.</source>
@@ -13604,7 +13838,7 @@
         </message>
         <message>
             <source>Status</source>
-            <translation type="unfinished">Estado</translation>
+            <translation>Estado</translation>
         </message>
         <message>
             <source>On, for Wild OS and everything you save</source>
@@ -13679,7 +13913,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Listo</translation>
+            <translation>Listo</translation>
         </message>
         <message>
             <source>Turn encryption off</source>
@@ -13801,7 +14035,7 @@
         </message>
         <message>
             <source>Hibernate</source>
-            <translation type="unfinished">Hibernar</translation>
+            <translation>Hibernar</translation>
         </message>
         <message>
             <source>Saves everything to the encrypted disk and powers off</source>
@@ -13821,7 +14055,7 @@
         </message>
         <message>
             <source>Change</source>
-            <translation type="unfinished">Cambiar</translation>
+            <translation>Cambiar</translation>
         </message>
         <message>
             <source>Set password</source>
@@ -13837,7 +14071,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Cancelar</translation>
+            <translation>Cancelar</translation>
         </message>
         <message>
             <source>When you trigger it</source>
@@ -13916,7 +14150,7 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Cifrado del disco</translation>
+            <translation>Cifrado del disco</translation>
         </message>
         <message>
             <source>Lockdown with Ctrl+Alt+End</source>
@@ -14026,7 +14260,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Continuar</translation>
+            <translation>Continuar</translation>
         </message>
         <message>
             <source>Skip this step</source>
@@ -14034,7 +14268,7 @@
         </message>
         <message>
             <source>Back</source>
-            <translation type="unfinished">Atrás</translation>
+            <translation>Atrás</translation>
         </message>
     </context>
     <context>
@@ -14056,7 +14290,7 @@
         </message>
         <message>
             <source>Start</source>
-            <translation type="unfinished">Empezar</translation>
+            <translation>Empezar</translation>
         </message>
         <message>
             <source>Nothing left to set up.</source>
@@ -14076,11 +14310,11 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Cifrado del disco</translation>
+            <translation>Cifrado del disco</translation>
         </message>
         <message>
             <source>Turn on Secure Boot</source>
-            <translation type="unfinished">Activar el Arranque seguro</translation>
+            <translation>Activar el Arranque seguro</translation>
         </message>
         <message>
             <source>Open the disk with a YubiKey plus PIN</source>
@@ -14148,7 +14382,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">No disponible</translation>
+            <translation>No disponible</translation>
         </message>
         <message>
             <source>No TPM chip</source>
@@ -14164,7 +14398,7 @@
         </message>
         <message>
             <source>%1 min</source>
-            <translation type="unfinished">%1 min</translation>
+            <translation>%1 min</translation>
         </message>
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
@@ -14215,7 +14449,7 @@
         <name>ProtectPrint</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Imprimir</translation>
+            <translation>Imprimir</translation>
         </message>
     </context>
     <context>
@@ -14245,7 +14479,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Continuar</translation>
+            <translation>Continuar</translation>
         </message>
         <message>
             <source>Type your recovery key</source>
@@ -14265,7 +14499,7 @@
         </message>
         <message>
             <source>Check</source>
-            <translation type="unfinished">Comprobación</translation>
+            <translation>Comprobación</translation>
         </message>
         <message>
             <source>That key opens the disk. Keep your copy where it is.</source>
@@ -14301,7 +14535,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Cancelar</translation>
+            <translation>Cancelar</translation>
         </message>
         <message>
             <source>Your new recovery key</source>
@@ -14309,7 +14543,7 @@
         </message>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Imprimir</translation>
+            <translation>Imprimir</translation>
         </message>
         <message>
             <source>Wild OS recovery key</source>
@@ -14412,7 +14646,7 @@
         </message>
         <message>
             <source>Turn on Secure Boot</source>
-            <translation type="unfinished">Activar el Arranque seguro</translation>
+            <translation>Activar el Arranque seguro</translation>
         </message>
         <message>
             <source>Makes sure only Wild OS's own start-up files can run, so nobody can quietly swap them while you're away.</source>
@@ -14420,7 +14654,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Continuar</translation>
+            <translation>Continuar</translation>
         </message>
         <message>
             <source>I've switched it on</source>
@@ -14440,7 +14674,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Listo</translation>
+            <translation>Listo</translation>
         </message>
         <message>
             <source>Wild OS key added to this PC's firmware list</source>
@@ -14460,7 +14694,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">No disponible</translation>
+            <translation>No disponible</translation>
         </message>
         <message>
             <source>One thing we can't do from here</source>
@@ -14480,7 +14714,7 @@
         </message>
         <message>
             <source>Restart now</source>
-            <translation type="unfinished">Reiniciar ahora</translation>
+            <translation>Reiniciar ahora</translation>
         </message>
         <message>
             <source>Restart into firmware</source>
@@ -14488,7 +14722,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Cancelar</translation>
+            <translation>Cancelar</translation>
         </message>
         <message>
             <source>Where to find it</source>
@@ -14551,7 +14785,7 @@
         </message>
         <message>
             <source>1 hour</source>
-            <translation type="unfinished">1 hora</translation>
+            <translation>1 hora</translation>
         </message>
         <message>
             <source>3 hours</source>
@@ -14559,7 +14793,7 @@
         </message>
         <message>
             <source>Never</source>
-            <translation type="unfinished">Nunca</translation>
+            <translation>Nunca</translation>
         </message>
         <message>
             <source>Sleep that turns cold</source>
@@ -14646,7 +14880,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Continuar</translation>
+            <translation>Continuar</translation>
         </message>
         <message>
             <source>Change PIN</source>
@@ -14744,7 +14978,7 @@
         </message>
         <message>
             <source>Password</source>
-            <translation type="unfinished">Contraseña</translation>
+            <translation>Contraseña</translation>
         </message>
         <message>
             <source>Strong with 5 or 6 random words</source>
@@ -14764,7 +14998,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">Fuerte</translation>
+            <translation>Fuerte</translation>
         </message>
         <message>
             <source>A short PIN is safe: the chip locks out after a few wrong tries</source>
@@ -14863,11 +15097,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Arranque seguro</translation>
+            <translation>Arranque seguro</translation>
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Cifrado del disco</translation>
+            <translation>Cifrado del disco</translation>
         </message>
         <message>
             <source>Start-up unlock</source>
@@ -14875,7 +15109,7 @@
         </message>
         <message>
             <source>Recovery</source>
-            <translation type="unfinished">Recuperación</translation>
+            <translation>Recuperación</translation>
         </message>
         <message>
             <source>Lockdown</source>
@@ -14907,7 +15141,7 @@
         </message>
         <message>
             <source>1 hour</source>
-            <translation type="unfinished">1 hora</translation>
+            <translation>1 hora</translation>
         </message>
         <message>
             <source>3 hours</source>
@@ -14915,11 +15149,11 @@
         </message>
         <message>
             <source>%1 minutes</source>
-            <translation type="unfinished">%1 minutos</translation>
+            <translation>%1 minutos</translation>
         </message>
         <message>
             <source>Unknown</source>
-            <translation type="unfinished">Desconocido</translation>
+            <translation>Desconocido</translation>
         </message>
         <message>
             <source>The administrator password wasn't given, so nothing was changed.</source>
@@ -14950,7 +15184,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Continuar</translation>
+            <translation>Continuar</translation>
         </message>
         <message>
             <source>Link the key</source>
@@ -15006,7 +15240,7 @@
         </message>
         <message>
             <source>Check again</source>
-            <translation type="unfinished">Comprobar de nuevo</translation>
+            <translation>Volver a comprobar</translation>
         </message>
         <message>
             <source>Key PIN</source>
@@ -17338,26 +17572,6 @@
             <translation>La protección Estricta y Máxima lo mantienen desactivado</translation>
         </message>
         <message>
-            <source>Show a performance overlay in games</source>
-            <translation>Mostrar una superposición de rendimiento en los juegos</translation>
-        </message>
-        <message>
-            <source>Turning it off…</source>
-            <translation>Desactivando…</translation>
-        </message>
-        <message>
-            <source>Downloading the overlay…</source>
-            <translation>Descargando la superposición…</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
-            <translation>Fotogramas por segundo, tiempo de fotograma, y carga y temperatura del procesador y de los gráficos. Instala primero Steam desde la Store.</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
-            <translation>Fotogramas por segundo, tiempo de fotograma, y carga y temperatura del procesador y de los gráficos, en juegos de Vulkan y Proton. Mayús izquierda+F12 la oculta.</translation>
-        </message>
-        <message>
             <source>Restart to apply</source>
             <translation>Reiniciar para aplicar</translation>
         </message>
@@ -18351,6 +18565,10 @@
         <message>
             <source>Swipes with two, three or four fingers</source>
             <translation>Deslizamientos con dos, tres o cuatro dedos</translation>
+        </message>
+        <message>
+            <source>Scrolling speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -19400,7 +19618,7 @@
         </message>
         <message>
             <source>Drive</source>
-            <translation type="unfinished">Unidad</translation>
+            <translation>Unidad</translation>
         </message>
         <message>
             <source>%1 (%2 GB)</source>
@@ -19408,7 +19626,7 @@
         </message>
         <message>
             <source>The setting could not be changed.</source>
-            <translation type="unfinished">No se pudo cambiar la configuración.</translation>
+            <translation>No se pudo cambiar la configuración.</translation>
         </message>
         <message>
             <source>Install Steam from the Store and open it once first.</source>
@@ -19432,7 +19650,7 @@
         </message>
         <message>
             <source>Nothing was changed because the password was not given.</source>
-            <translation type="unfinished">No se ha cambiado nada porque no se dio la contraseña.</translation>
+            <translation>No se cambió nada porque no se introdujo la contraseña.</translation>
         </message>
         <message>
             <source>The drive could not be set up.</source>
@@ -19475,7 +19693,7 @@
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">Instalando</translation>
+            <translation>Instalando</translation>
         </message>
         <message>
             <source>Install</source>
@@ -19495,11 +19713,11 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Activado</translation>
+            <translation>Activado</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Desactivado</translation>
+            <translation>Desactivado</translation>
         </message>
         <message>
             <source>Use Wild OS Proton for every Windows game</source>

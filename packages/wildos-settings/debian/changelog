@@ -1,3 +1,11 @@
+wildos-settings (0.1.162) trixie; urgency=medium
+
+  * Steam and games has a Gamescope switch, off by default. It installs
+    gamescope for Valve's Steam package or Steam from Flathub, and shows
+    the launch option for this screen with a Copy button.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 19:51:16 +0000
+
 wildos-settings (0.1.161) trixie; urgency=medium
 
   * New installs start on Save memory on PCs with 4 GB of memory or less,

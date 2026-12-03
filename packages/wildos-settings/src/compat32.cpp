@@ -18,6 +18,7 @@ const QString wildosDir = QStringLiteral("/etc/wildos");
 const QString choiceFile = QStringLiteral("/etc/wildos/32bit");
 const QString helper = QStringLiteral("/usr/libexec/wildos/settings-32bit");
 const QString overlayHelper = QStringLiteral("/usr/libexec/wildos/settings-game-overlay");
+const QString gamescopeHelper = QStringLiteral("/usr/libexec/wildos/settings-gamescope");
 const QString steamId = QStringLiteral("com.valvesoftware.Steam");
 
 QString userFlatpak()
@@ -332,6 +333,77 @@ void Compat32::setOverlay(bool on)
         Q_EMIT changed();
     });
     process->start(overlayHelper, {on ? QStringLiteral("on") : QStringLiteral("off")});
+}
+
+bool Compat32::steamDeb() const
+{
+    return QFile::exists(QStringLiteral("/usr/bin/steam"));
+}
+
+bool Compat32::gamescope() const
+{
+    if (QFile::exists(QStringLiteral("/usr/games/gamescope"))) {
+        return true;
+    }
+    const QString layer = QStringLiteral("/runtime/org.freedesktop.Platform.VulkanLayer.gamescope");
+    return QFile::exists(userFlatpak() + layer) || QFile::exists(QStringLiteral("/var/lib/flatpak") + layer);
+}
+
+// Debian's package for Valve's Steam (through pkexec), then the Flatpak
+// layer for Steam from Flathub, for whichever of the two is on this PC. Off
+// takes away both, whatever is installed now.
+void Compat32::setGamescope(bool on)
+{
+    if (m_gamescopeBusy || on == gamescope()) {
+        return;
+    }
+    QList<QStringList> steps;
+    if (on ? steamDeb() : QFile::exists(QStringLiteral("/usr/games/gamescope"))) {
+        steps.append({QStringLiteral("pkexec"), gamescopeHelper, QStringLiteral("system"), on ? QStringLiteral("on") : QStringLiteral("off")});
+    }
+    if (!on || steamInstalled()) {
+        steps.append({gamescopeHelper, QStringLiteral("flatpak"), on ? QStringLiteral("on") : QStringLiteral("off")});
+    }
+    if (steps.isEmpty()) {
+        Q_EMIT gamescopeFailed(tr("Install Steam from the Store first."));
+        Q_EMIT changed();
+        return;
+    }
+    m_gamescopeBusy = true;
+    m_gamescopeTurningOn = on;
+    m_gamescopeSteps = steps;
+    Q_EMIT changed();
+    nextGamescopeStep();
+}
+
+void Compat32::nextGamescopeStep()
+{
+    if (m_gamescopeSteps.isEmpty()) {
+        m_gamescopeBusy = false;
+        Q_EMIT changed();
+        return;
+    }
+    const QStringList step = m_gamescopeSteps.takeFirst();
+    auto process = new QProcess(this);
+    connect(process, &QProcess::finished, this, [this, process](int code) {
+        process->deleteLater();
+        if (code == 0) {
+            nextGamescopeStep();
+            return;
+        }
+        if (code == 126 || code == 127) {
+            Q_EMIT gamescopeFailed(tr("Nothing was changed because the password was not given."));
+        } else if (code == 3) {
+            Q_EMIT gamescopeFailed(tr("Install Steam from the Store first."));
+        } else {
+            Q_EMIT gamescopeFailed(m_gamescopeTurningOn ? tr("Gamescope could not be downloaded. Check you're online and try again.")
+                                               : tr("Gamescope could not be removed."));
+        }
+        m_gamescopeSteps.clear();
+        m_gamescopeBusy = false;
+        Q_EMIT changed();
+    });
+    process->start(step.first(), step.mid(1));
 }
 
 bool Compat32::available() const

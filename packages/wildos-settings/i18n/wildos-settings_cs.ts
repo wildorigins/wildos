@@ -972,7 +972,7 @@
         </message>
         <message>
             <source>None</source>
-            <translation type="unfinished" />
+            <translation>Žádný</translation>
         </message>
         <message>
             <source>Weak</source>
@@ -984,7 +984,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">Silný</translation>
+            <translation>Silný</translation>
         </message>
         <message>
             <source>Very strong</source>
@@ -2887,6 +2887,14 @@
             <source>The setting could not be changed.</source>
             <translation>Nastavení se nepodařilo změnit.</translation>
         </message>
+        <message>
+            <source>Gamescope could not be downloaded. Check you're online and try again.</source>
+            <translation>gamescope se nepodařilo stáhnout. Zkontrolujte připojení k internetu a zkuste to znovu.</translation>
+        </message>
+        <message>
+            <source>Gamescope could not be removed.</source>
+            <translation>gamescope se nepodařilo odebrat.</translation>
+        </message>
     </context>
     <context>
         <name>CustomColourSwatch</name>
@@ -4128,11 +4136,11 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Zapnuto</translation>
+            <translation>Zapnuto</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Vypnuto</translation>
+            <translation>Vypnuto</translation>
         </message>
         <message>
             <source>Choose widgets</source>
@@ -5745,6 +5753,212 @@
         <message>
             <source>Battery %1%</source>
             <translation>Baterie %1 %</translation>
+        </message>
+    </context>
+    <context>
+        <name>GameOverlaySection</name>
+        <message>
+            <source>Performance overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show a performance overlay in games</source>
+            <translation type="unfinished">Zobrazovat ve hrách překryvnou vrstvu s výkonem</translation>
+        </message>
+        <message>
+            <source>Turning it off…</source>
+            <translation>Vypínání…</translation>
+        </message>
+        <message>
+            <source>Downloading the overlay…</source>
+            <translation type="unfinished">Stahování překryvné vrstvy…</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics readings, in Vulkan and Proton games. Install Steam from the Store first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics readings, in Vulkan and Proton games.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Zapnuto</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Vypnuto</translation>
+        </message>
+        <message>
+            <source>Detail</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How much the overlay shows when a game starts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Frame rate</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bar</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Standardní</translation>
+        </message>
+        <message>
+            <source>Detailed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Corner</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Where it sits on screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Top left</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Top right</source>
+            <translation>Vpravo nahoře</translation>
+        </message>
+        <message>
+            <source>Bottom left</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bottom right</source>
+            <translation>Vpravo dole</translation>
+        </message>
+        <message>
+            <source>Transparency</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How much of the game shows through the panel.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1%</source>
+            <translation>%1 %</translation>
+        </message>
+        <message>
+            <source>Frame rate cap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Holds games at this rate to keep the PC cooler and quieter.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 FPS</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keys</source>
+            <translation>Klávesy</translation>
+        </message>
+        <message>
+            <source>Change the overlay without leaving the game.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show keys</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source> plus </source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show or hide the overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Right Shift</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move it to another corner</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch between detail levels</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turn the frame rate cap on or off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Left Shift</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start or stop logging to a file</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reload the settings</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>While a game is running</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>GamescopeSection</name>
+        <message>
+            <source>Gamescope</source>
+            <translation>Gamescope</translation>
+        </message>
+        <message>
+            <source>Gamescope for games</source>
+            <translation>gamescope pro hry</translation>
+        </message>
+        <message>
+            <source>Removing gamescope…</source>
+            <translation>Odebírá se gamescope…</translation>
+        </message>
+        <message>
+            <source>Downloading gamescope…</source>
+            <translation>Stahuje se gamescope…</translation>
+        </message>
+        <message>
+            <source>Runs a game in a window of its own size: upscale an older game to your screen, or give it a resolution or frame rate cap of its own. Install Steam from the Store first.</source>
+            <translation>Spustí hru v okně vlastní velikosti: roztáhne starší hru na celou obrazovku, nebo jí dá vlastní rozlišení či omezení snímků. Nejprve nainstalujte Steam ze Store.</translation>
+        </message>
+        <message>
+            <source>Runs a game in a window of its own size: upscale an older game to your screen, or give it a resolution or frame rate cap of its own.</source>
+            <translation>Spustí hru v okně vlastní velikosti: roztáhne starší hru na celou obrazovku, nebo jí dá vlastní rozlišení či omezení snímků.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Zapnuto</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Vypnuto</translation>
+        </message>
+        <message>
+            <source>In Steam, right-click a game, choose Properties and paste this into its launch options. Add -F fsr before the -- to upscale with FSR. If a game stutters or shows a black screen, take it out again.</source>
+            <translation>Ve Steamu klikněte pravým tlačítkem na hru, zvolte Vlastnosti a vložte toto do možností spuštění. Pro zvětšení pomocí FSR přidejte před -- ještě -F fsr. Pokud se hra trhá nebo ukazuje černou obrazovku, zase to odeberte.</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>Zkopírováno</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Kopírovat</translation>
         </message>
     </context>
     <context>
@@ -11197,7 +11411,7 @@
         </message>
         <message>
             <source>Not paired</source>
-            <translation type="unfinished">Nespárováno</translation>
+            <translation>Nespárováno</translation>
         </message>
         <message>
             <source>Pair a phone</source>
@@ -11225,15 +11439,15 @@
         </message>
         <message>
             <source>Close</source>
-            <translation type="unfinished">Zavřít</translation>
+            <translation>Zavřít</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Zrušit</translation>
+            <translation>Zrušit</translation>
         </message>
         <message>
             <source>Try again</source>
-            <translation type="unfinished">Zkusit znovu</translation>
+            <translation>Zkusit znovu</translation>
         </message>
         <message>
             <source>Codes match, pair</source>
@@ -11241,7 +11455,7 @@
         </message>
         <message>
             <source>Connected</source>
-            <translation type="unfinished">Připojeno</translation>
+            <translation>Připojeno</translation>
         </message>
         <message>
             <source>On your phone, open Settings &gt; Computer and choose Pair. Keep Bluetooth on and both on the same Wi-Fi, or connect them with a cable.</source>
@@ -11554,11 +11768,11 @@
         </message>
         <message>
             <source>Not connected</source>
-            <translation type="unfinished">Nepřipojeno</translation>
+            <translation>Nepřipojeno</translation>
         </message>
         <message>
             <source>%1%</source>
-            <translation type="unfinished">%1 %</translation>
+            <translation>%1 %</translation>
         </message>
         <message>
             <source>Wild OS Mobile</source>
@@ -11582,7 +11796,7 @@
         </message>
         <message>
             <source>Notifications</source>
-            <translation type="unfinished">Oznámení</translation>
+            <translation>Oznámení</translation>
         </message>
         <message>
             <source>Phone notifications show here, and you can reply from them</source>
@@ -11622,15 +11836,15 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Zapnuto</translation>
+            <translation>Zapnuto</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Vypnuto</translation>
+            <translation>Vypnuto</translation>
         </message>
         <message>
             <source>Security</source>
-            <translation type="unfinished">Zabezpečení</translation>
+            <translation>Zabezpečení</translation>
         </message>
         <message>
             <source>Approve with your phone</source>
@@ -11654,7 +11868,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Zrušit</translation>
+            <translation>Zrušit</translation>
         </message>
         <message>
             <source>Phone link is experimental. For now it only works with phones running Wild OS Mobile.</source>
@@ -12015,6 +12229,26 @@
         <message>
             <source>Put my device to sleep after</source>
             <translation>Přepnout zařízení do režimu spánku po</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Paměť</translation>
+        </message>
+        <message>
+            <source>Compresses memory that hasn't been used for a while. Apps can take a moment longer to open after the PC has been idle.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Memory is left as it is, so apps open as fast as they can.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Speed first</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Save memory</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -13108,7 +13342,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Pokračovat</translation>
+            <translation>Pokračovat</translation>
         </message>
         <message>
             <source>Secure Boot on</source>
@@ -13156,7 +13390,7 @@
         </message>
         <message>
             <source>Waiting</source>
-            <translation type="unfinished">Čekání</translation>
+            <translation>Čekání</translation>
         </message>
         <message>
             <source>Didn't work</source>
@@ -13172,7 +13406,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Hotovo</translation>
+            <translation>Hotovo</translation>
         </message>
         <message>
             <source>The PC will go cold once to check everything works: it wipes the key from memory and sleeps. Wake it, and it asks for %1. That's exactly what waking after the cut-off looks like from now on.</source>
@@ -13191,11 +13425,11 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Šifrování disku</translation>
+            <translation>Šifrování disku</translation>
         </message>
         <message>
             <source>Ready</source>
-            <translation type="unfinished">Připraveno</translation>
+            <translation>Připraveno</translation>
         </message>
         <message>
             <source>On. %1 with a slow, memory-hard password key</source>
@@ -13207,7 +13441,7 @@
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Vypnuto</translation>
+            <translation>Vypnuto</translation>
         </message>
         <message>
             <source>Off. Anyone who takes this PC can read what's on it</source>
@@ -13227,7 +13461,7 @@
         </message>
         <message>
             <source>Not ready</source>
-            <translation type="unfinished">Není připraveno</translation>
+            <translation>Není připraveno</translation>
         </message>
         <message>
             <source>Found, but it isn't ready to use. It may be switched off in the firmware</source>
@@ -13243,11 +13477,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Zabezpečené spuštění</translation>
+            <translation>Zabezpečené spuštění</translation>
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Zapnuto</translation>
+            <translation>Zapnuto</translation>
         </message>
         <message>
             <source>To do</source>
@@ -13259,7 +13493,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">Není k dispozici</translation>
+            <translation>Není k dispozici</translation>
         </message>
         <message>
             <source>This PC started the old way (legacy BIOS), which has no Secure Boot</source>
@@ -13267,7 +13501,7 @@
         </message>
         <message>
             <source>Security key</source>
-            <translation type="unfinished">Bezpečnostní klíč</translation>
+            <translation>Bezpečnostní klíč</translation>
         </message>
         <message>
             <source>%1 plugged in</source>
@@ -13287,7 +13521,7 @@
         </message>
         <message>
             <source>Sleep</source>
-            <translation type="unfinished">Režim spánku</translation>
+            <translation>Režim spánku</translation>
         </message>
         <message>
             <source>Goes cold by hibernating to the encrypted disk</source>
@@ -13299,7 +13533,7 @@
         </message>
         <message>
             <source>Fingerprint reader</source>
-            <translation type="unfinished">Čtečka otisků prstů</translation>
+            <translation>Čtečka otisků prstů</translation>
         </message>
         <message>
             <source>Found. Never used to open the disk</source>
@@ -13307,11 +13541,11 @@
         </message>
         <message>
             <source>Graphics</source>
-            <translation type="unfinished">Grafika</translation>
+            <translation>Grafika</translation>
         </message>
         <message>
             <source>Check</source>
-            <translation type="unfinished">Kontrola</translation>
+            <translation>Kontrola</translation>
         </message>
         <message>
             <source>NVIDIA's own driver needs Wild OS's key in the firmware before Secure Boot goes on</source>
@@ -13354,7 +13588,7 @@
         <name>ProtectDonePage</name>
         <message>
             <source>None</source>
-            <translation type="unfinished" />
+            <translation>Žádný</translation>
         </message>
         <message>
             <source>Weak</source>
@@ -13366,7 +13600,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">Silný</translation>
+            <translation>Silný</translation>
         </message>
         <message>
             <source>Very strong</source>
@@ -13398,7 +13632,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Hotovo</translation>
+            <translation>Hotovo</translation>
         </message>
         <message>
             <source>Print a summary</source>
@@ -13418,7 +13652,7 @@
         </message>
         <message>
             <source>Stopped</source>
-            <translation type="unfinished">Zastaveno</translation>
+            <translation>Zastaveno</translation>
         </message>
         <message>
             <source>Not stopped</source>
@@ -13482,11 +13716,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Zabezpečené spuštění</translation>
+            <translation>Zabezpečené spuštění</translation>
         </message>
         <message>
             <source>Secure Boot is off</source>
-            <translation type="unfinished">Zabezpečené spuštění je vypnuté</translation>
+            <translation>Zabezpečené spuštění je vypnuté</translation>
         </message>
         <message>
             <source>Copies the disk to guess the password</source>
@@ -13585,7 +13819,7 @@
         <name>ProtectEncryptionPage</name>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Šifrování disku</translation>
+            <translation>Šifrování disku</translation>
         </message>
         <message>
             <source>The foundation everything else builds on. Your disk was encrypted when Wild OS was installed.</source>
@@ -13617,7 +13851,7 @@
         </message>
         <message>
             <source>Status</source>
-            <translation type="unfinished">Stav</translation>
+            <translation>Stav</translation>
         </message>
         <message>
             <source>On, for Wild OS and everything you save</source>
@@ -13692,7 +13926,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Hotovo</translation>
+            <translation>Hotovo</translation>
         </message>
         <message>
             <source>Turn encryption off</source>
@@ -13814,7 +14048,7 @@
         </message>
         <message>
             <source>Hibernate</source>
-            <translation type="unfinished">Hibernace</translation>
+            <translation>Hibernace</translation>
         </message>
         <message>
             <source>Saves everything to the encrypted disk and powers off</source>
@@ -13834,7 +14068,7 @@
         </message>
         <message>
             <source>Change</source>
-            <translation type="unfinished">Změnit</translation>
+            <translation>Změnit</translation>
         </message>
         <message>
             <source>Set password</source>
@@ -13850,7 +14084,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Zrušit</translation>
+            <translation>Zrušit</translation>
         </message>
         <message>
             <source>When you trigger it</source>
@@ -13929,7 +14163,7 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Šifrování disku</translation>
+            <translation>Šifrování disku</translation>
         </message>
         <message>
             <source>Lockdown with Ctrl+Alt+End</source>
@@ -14039,7 +14273,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Pokračovat</translation>
+            <translation>Pokračovat</translation>
         </message>
         <message>
             <source>Skip this step</source>
@@ -14047,7 +14281,7 @@
         </message>
         <message>
             <source>Back</source>
-            <translation type="unfinished">Zpět</translation>
+            <translation>Zpět</translation>
         </message>
     </context>
     <context>
@@ -14069,7 +14303,7 @@
         </message>
         <message>
             <source>Start</source>
-            <translation type="unfinished">Spustit</translation>
+            <translation>Začít</translation>
         </message>
         <message>
             <source>Nothing left to set up.</source>
@@ -14089,11 +14323,11 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Šifrování disku</translation>
+            <translation>Šifrování disku</translation>
         </message>
         <message>
             <source>Turn on Secure Boot</source>
-            <translation type="unfinished">Zapnout Zabezpečené spuštění</translation>
+            <translation>Zapnout Zabezpečené spuštění</translation>
         </message>
         <message>
             <source>Open the disk with a YubiKey plus PIN</source>
@@ -14161,7 +14395,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">Není k dispozici</translation>
+            <translation>Není k dispozici</translation>
         </message>
         <message>
             <source>No TPM chip</source>
@@ -14177,7 +14411,7 @@
         </message>
         <message>
             <source>%1 min</source>
-            <translation type="unfinished">%1 min</translation>
+            <translation>%1 min</translation>
         </message>
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
@@ -14228,7 +14462,7 @@
         <name>ProtectPrint</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Tisk</translation>
+            <translation>Tisk</translation>
         </message>
     </context>
     <context>
@@ -14258,7 +14492,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Pokračovat</translation>
+            <translation>Pokračovat</translation>
         </message>
         <message>
             <source>Type your recovery key</source>
@@ -14278,7 +14512,7 @@
         </message>
         <message>
             <source>Check</source>
-            <translation type="unfinished">Kontrola</translation>
+            <translation>Kontrola</translation>
         </message>
         <message>
             <source>That key opens the disk. Keep your copy where it is.</source>
@@ -14314,7 +14548,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Zrušit</translation>
+            <translation>Zrušit</translation>
         </message>
         <message>
             <source>Your new recovery key</source>
@@ -14322,7 +14556,7 @@
         </message>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Tisk</translation>
+            <translation>Tisk</translation>
         </message>
         <message>
             <source>Wild OS recovery key</source>
@@ -14425,7 +14659,7 @@
         </message>
         <message>
             <source>Turn on Secure Boot</source>
-            <translation type="unfinished">Zapnout Zabezpečené spuštění</translation>
+            <translation>Zapnout Zabezpečené spuštění</translation>
         </message>
         <message>
             <source>Makes sure only Wild OS's own start-up files can run, so nobody can quietly swap them while you're away.</source>
@@ -14433,7 +14667,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Pokračovat</translation>
+            <translation>Pokračovat</translation>
         </message>
         <message>
             <source>I've switched it on</source>
@@ -14453,7 +14687,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Hotovo</translation>
+            <translation>Hotovo</translation>
         </message>
         <message>
             <source>Wild OS key added to this PC's firmware list</source>
@@ -14473,7 +14707,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">Není k dispozici</translation>
+            <translation>Není k dispozici</translation>
         </message>
         <message>
             <source>One thing we can't do from here</source>
@@ -14493,7 +14727,7 @@
         </message>
         <message>
             <source>Restart now</source>
-            <translation type="unfinished">Restartovat hned</translation>
+            <translation>Restartovat hned</translation>
         </message>
         <message>
             <source>Restart into firmware</source>
@@ -14501,7 +14735,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Zrušit</translation>
+            <translation>Zrušit</translation>
         </message>
         <message>
             <source>Where to find it</source>
@@ -14564,7 +14798,7 @@
         </message>
         <message>
             <source>1 hour</source>
-            <translation type="unfinished">1 h</translation>
+            <translation>1 h</translation>
         </message>
         <message>
             <source>3 hours</source>
@@ -14572,7 +14806,7 @@
         </message>
         <message>
             <source>Never</source>
-            <translation type="unfinished">Nikdy</translation>
+            <translation>Nikdy</translation>
         </message>
         <message>
             <source>Sleep that turns cold</source>
@@ -14659,7 +14893,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Pokračovat</translation>
+            <translation>Pokračovat</translation>
         </message>
         <message>
             <source>Change PIN</source>
@@ -14757,7 +14991,7 @@
         </message>
         <message>
             <source>Password</source>
-            <translation type="unfinished">Heslo</translation>
+            <translation>Heslo</translation>
         </message>
         <message>
             <source>Strong with 5 or 6 random words</source>
@@ -14777,7 +15011,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">Silný</translation>
+            <translation>Silný</translation>
         </message>
         <message>
             <source>A short PIN is safe: the chip locks out after a few wrong tries</source>
@@ -14876,11 +15110,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Zabezpečené spuštění</translation>
+            <translation>Zabezpečené spuštění</translation>
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Šifrování disku</translation>
+            <translation>Šifrování disku</translation>
         </message>
         <message>
             <source>Start-up unlock</source>
@@ -14888,7 +15122,7 @@
         </message>
         <message>
             <source>Recovery</source>
-            <translation type="unfinished">Obnovení</translation>
+            <translation>Obnovení</translation>
         </message>
         <message>
             <source>Lockdown</source>
@@ -14920,7 +15154,7 @@
         </message>
         <message>
             <source>1 hour</source>
-            <translation type="unfinished">1 h</translation>
+            <translation>1 h</translation>
         </message>
         <message>
             <source>3 hours</source>
@@ -14928,11 +15162,11 @@
         </message>
         <message>
             <source>%1 minutes</source>
-            <translation type="unfinished">%1 min</translation>
+            <translation>%1 min</translation>
         </message>
         <message>
             <source>Unknown</source>
-            <translation type="unfinished">Neznámé</translation>
+            <translation>Neznámé</translation>
         </message>
         <message>
             <source>The administrator password wasn't given, so nothing was changed.</source>
@@ -14963,7 +15197,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Pokračovat</translation>
+            <translation>Pokračovat</translation>
         </message>
         <message>
             <source>Link the key</source>
@@ -15019,7 +15253,7 @@
         </message>
         <message>
             <source>Check again</source>
-            <translation type="unfinished">Zkontrolovat znovu</translation>
+            <translation>Zkontrolovat znovu</translation>
         </message>
         <message>
             <source>Key PIN</source>
@@ -17351,26 +17585,6 @@
             <translation>Ochrany Přísná a Maximální ponechávají toto vypnuté</translation>
         </message>
         <message>
-            <source>Show a performance overlay in games</source>
-            <translation>Zobrazovat ve hrách překryvnou vrstvu s výkonem</translation>
-        </message>
-        <message>
-            <source>Turning it off…</source>
-            <translation>Vypínání…</translation>
-        </message>
-        <message>
-            <source>Downloading the overlay…</source>
-            <translation>Stahování překryvné vrstvy…</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
-            <translation>Snímková frekvence, doba snímku a zatížení a teplota procesoru a grafiky. Nejdřív nainstalujte Steam ze Storu.</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
-            <translation>Snímková frekvence, doba snímku a zatížení a teplota procesoru a grafiky ve hrách Vulkan a Proton. Levý Shift+F12 ji skryje.</translation>
-        </message>
-        <message>
             <source>Restart to apply</source>
             <translation>Restartovat pro použití</translation>
         </message>
@@ -18364,6 +18578,10 @@
         <message>
             <source>Swipes with two, three or four fingers</source>
             <translation>Přejetí dvěma, třemi nebo čtyřmi prsty</translation>
+        </message>
+        <message>
+            <source>Scrolling speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -19413,7 +19631,7 @@
         </message>
         <message>
             <source>Drive</source>
-            <translation type="unfinished">Jednotka</translation>
+            <translation>Jednotka</translation>
         </message>
         <message>
             <source>%1 (%2 GB)</source>
@@ -19421,7 +19639,7 @@
         </message>
         <message>
             <source>The setting could not be changed.</source>
-            <translation type="unfinished">Nastavení se nepodařilo změnit.</translation>
+            <translation>Nastavení se nepodařilo změnit.</translation>
         </message>
         <message>
             <source>Install Steam from the Store and open it once first.</source>
@@ -19445,7 +19663,7 @@
         </message>
         <message>
             <source>Nothing was changed because the password was not given.</source>
-            <translation type="unfinished">Nic nebylo změněno, protože nebylo zadáno heslo.</translation>
+            <translation>Nic se nezměnilo, protože nebylo zadáno heslo.</translation>
         </message>
         <message>
             <source>The drive could not be set up.</source>
@@ -19488,7 +19706,7 @@
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">Nainstalováno</translation>
+            <translation>Nainstalováno</translation>
         </message>
         <message>
             <source>Install</source>
@@ -19508,11 +19726,11 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Zapnuto</translation>
+            <translation>Zapnuto</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Vypnuto</translation>
+            <translation>Vypnuto</translation>
         </message>
         <message>
             <source>Use Wild OS Proton for every Windows game</source>

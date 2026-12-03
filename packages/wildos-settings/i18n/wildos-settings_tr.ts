@@ -972,7 +972,7 @@
         </message>
         <message>
             <source>None</source>
-            <translation type="unfinished">Yok</translation>
+            <translation>Yok</translation>
         </message>
         <message>
             <source>Weak</source>
@@ -984,7 +984,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">Güçlü</translation>
+            <translation>Güçlü</translation>
         </message>
         <message>
             <source>Very strong</source>
@@ -2881,6 +2881,14 @@
             <source>The setting could not be changed.</source>
             <translation>Ayar değiştirilemedi.</translation>
         </message>
+        <message>
+            <source>Gamescope could not be downloaded. Check you're online and try again.</source>
+            <translation>gamescope indirilemedi. Çevrimiçi olduğunuzu kontrol edip yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Gamescope could not be removed.</source>
+            <translation>gamescope kaldırılamadı.</translation>
+        </message>
     </context>
     <context>
         <name>CustomColourSwatch</name>
@@ -4122,11 +4130,11 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Açık</translation>
+            <translation>Açık</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Kapalı</translation>
+            <translation>Kapalı</translation>
         </message>
         <message>
             <source>Choose widgets</source>
@@ -5739,6 +5747,212 @@
         <message>
             <source>Battery %1%</source>
             <translation>Pil %%1</translation>
+        </message>
+    </context>
+    <context>
+        <name>GameOverlaySection</name>
+        <message>
+            <source>Performance overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show a performance overlay in games</source>
+            <translation type="unfinished">Oyunlarda performans yer paylaşımı göster</translation>
+        </message>
+        <message>
+            <source>Turning it off…</source>
+            <translation>Kapatılıyor…</translation>
+        </message>
+        <message>
+            <source>Downloading the overlay…</source>
+            <translation type="unfinished">Yer paylaşımı indiriliyor…</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics readings, in Vulkan and Proton games. Install Steam from the Store first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics readings, in Vulkan and Proton games.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Açık</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Kapalı</translation>
+        </message>
+        <message>
+            <source>Detail</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How much the overlay shows when a game starts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Frame rate</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bar</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Standart</translation>
+        </message>
+        <message>
+            <source>Detailed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Corner</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Where it sits on screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Top left</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Top right</source>
+            <translation>Sağ üst</translation>
+        </message>
+        <message>
+            <source>Bottom left</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bottom right</source>
+            <translation>Sağ alt</translation>
+        </message>
+        <message>
+            <source>Transparency</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How much of the game shows through the panel.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1%</source>
+            <translation>%%1</translation>
+        </message>
+        <message>
+            <source>Frame rate cap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Holds games at this rate to keep the PC cooler and quieter.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 FPS</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keys</source>
+            <translation>Tuşlar</translation>
+        </message>
+        <message>
+            <source>Change the overlay without leaving the game.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show keys</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source> plus </source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show or hide the overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Right Shift</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move it to another corner</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch between detail levels</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turn the frame rate cap on or off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Left Shift</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start or stop logging to a file</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reload the settings</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>While a game is running</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>GamescopeSection</name>
+        <message>
+            <source>Gamescope</source>
+            <translation>Gamescope</translation>
+        </message>
+        <message>
+            <source>Gamescope for games</source>
+            <translation>Oyunlar için gamescope</translation>
+        </message>
+        <message>
+            <source>Removing gamescope…</source>
+            <translation>gamescope kaldırılıyor…</translation>
+        </message>
+        <message>
+            <source>Downloading gamescope…</source>
+            <translation>gamescope indiriliyor…</translation>
+        </message>
+        <message>
+            <source>Runs a game in a window of its own size: upscale an older game to your screen, or give it a resolution or frame rate cap of its own. Install Steam from the Store first.</source>
+            <translation>Bir oyunu kendi boyutundaki bir pencerede çalıştırır: eski bir oyunu ekranınıza büyütün ya da ona kendi çözünürlüğünü veya kare hızı sınırını verin. Önce Store'dan Steam'i yükleyin.</translation>
+        </message>
+        <message>
+            <source>Runs a game in a window of its own size: upscale an older game to your screen, or give it a resolution or frame rate cap of its own.</source>
+            <translation>Bir oyunu kendi boyutundaki bir pencerede çalıştırır: eski bir oyunu ekranınıza büyütün ya da ona kendi çözünürlüğünü veya kare hızı sınırını verin.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Açık</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Kapalı</translation>
+        </message>
+        <message>
+            <source>In Steam, right-click a game, choose Properties and paste this into its launch options. Add -F fsr before the -- to upscale with FSR. If a game stutters or shows a black screen, take it out again.</source>
+            <translation>Steam'de bir oyuna sağ tıklayın, Özellikler'i seçin ve bunu başlatma seçeneklerine yapıştırın. FSR ile büyütmek için -- öncesine -F fsr ekleyin. Oyun takılırsa veya siyah ekran gösterirse, yeniden çıkarın.</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>Kopyalandı</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Kopyala</translation>
         </message>
     </context>
     <context>
@@ -11181,7 +11395,7 @@
         </message>
         <message>
             <source>Not paired</source>
-            <translation type="unfinished">Eşleştirilmedi</translation>
+            <translation>Eşleştirilmedi</translation>
         </message>
         <message>
             <source>Pair a phone</source>
@@ -11209,15 +11423,15 @@
         </message>
         <message>
             <source>Close</source>
-            <translation type="unfinished">Kapat</translation>
+            <translation>Kapat</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">İptal</translation>
+            <translation>İptal</translation>
         </message>
         <message>
             <source>Try again</source>
-            <translation type="unfinished">Yeniden dene</translation>
+            <translation>Yeniden dene</translation>
         </message>
         <message>
             <source>Codes match, pair</source>
@@ -11225,7 +11439,7 @@
         </message>
         <message>
             <source>Connected</source>
-            <translation type="unfinished">Bağlı</translation>
+            <translation>Bağlı</translation>
         </message>
         <message>
             <source>On your phone, open Settings &gt; Computer and choose Pair. Keep Bluetooth on and both on the same Wi-Fi, or connect them with a cable.</source>
@@ -11538,11 +11752,11 @@
         </message>
         <message>
             <source>Not connected</source>
-            <translation type="unfinished">Bağlı değil</translation>
+            <translation>Bağlı değil</translation>
         </message>
         <message>
             <source>%1%</source>
-            <translation type="unfinished">%%1</translation>
+            <translation>%%1</translation>
         </message>
         <message>
             <source>Wild OS Mobile</source>
@@ -11566,7 +11780,7 @@
         </message>
         <message>
             <source>Notifications</source>
-            <translation type="unfinished">Bildirimler</translation>
+            <translation>Bildirimler</translation>
         </message>
         <message>
             <source>Phone notifications show here, and you can reply from them</source>
@@ -11606,15 +11820,15 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Açık</translation>
+            <translation>Açık</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Kapalı</translation>
+            <translation>Kapalı</translation>
         </message>
         <message>
             <source>Security</source>
-            <translation type="unfinished">Güvenlik</translation>
+            <translation>Güvenlik</translation>
         </message>
         <message>
             <source>Approve with your phone</source>
@@ -11638,7 +11852,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">İptal</translation>
+            <translation>İptal</translation>
         </message>
         <message>
             <source>Phone link is experimental. For now it only works with phones running Wild OS Mobile.</source>
@@ -11991,6 +12205,26 @@
         <message>
             <source>Put my device to sleep after</source>
             <translation>Cihazımı şu süre sonra uyut</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Bellek</translation>
+        </message>
+        <message>
+            <source>Compresses memory that hasn't been used for a while. Apps can take a moment longer to open after the PC has been idle.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Memory is left as it is, so apps open as fast as they can.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Speed first</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Save memory</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -13084,7 +13318,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Devam</translation>
+            <translation>Devam</translation>
         </message>
         <message>
             <source>Secure Boot on</source>
@@ -13132,7 +13366,7 @@
         </message>
         <message>
             <source>Waiting</source>
-            <translation type="unfinished">Bekliyor</translation>
+            <translation>Bekliyor</translation>
         </message>
         <message>
             <source>Didn't work</source>
@@ -13148,7 +13382,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Bitti</translation>
+            <translation>Bitti</translation>
         </message>
         <message>
             <source>The PC will go cold once to check everything works: it wipes the key from memory and sleeps. Wake it, and it asks for %1. That's exactly what waking after the cut-off looks like from now on.</source>
@@ -13167,11 +13401,11 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Disk şifreleme</translation>
+            <translation>Disk şifreleme</translation>
         </message>
         <message>
             <source>Ready</source>
-            <translation type="unfinished">Hazır</translation>
+            <translation>Hazır</translation>
         </message>
         <message>
             <source>On. %1 with a slow, memory-hard password key</source>
@@ -13183,7 +13417,7 @@
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Kapalı</translation>
+            <translation>Kapalı</translation>
         </message>
         <message>
             <source>Off. Anyone who takes this PC can read what's on it</source>
@@ -13203,7 +13437,7 @@
         </message>
         <message>
             <source>Not ready</source>
-            <translation type="unfinished">Hazır değil</translation>
+            <translation>Hazır değil</translation>
         </message>
         <message>
             <source>Found, but it isn't ready to use. It may be switched off in the firmware</source>
@@ -13219,11 +13453,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Güvenli Önyükleme</translation>
+            <translation>Güvenli Önyükleme</translation>
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Açık</translation>
+            <translation>Açık</translation>
         </message>
         <message>
             <source>To do</source>
@@ -13235,7 +13469,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">Kullanılamıyor</translation>
+            <translation>Kullanılamıyor</translation>
         </message>
         <message>
             <source>This PC started the old way (legacy BIOS), which has no Secure Boot</source>
@@ -13243,7 +13477,7 @@
         </message>
         <message>
             <source>Security key</source>
-            <translation type="unfinished">Güvenlik anahtarı</translation>
+            <translation>Güvenlik anahtarı</translation>
         </message>
         <message>
             <source>%1 plugged in</source>
@@ -13263,7 +13497,7 @@
         </message>
         <message>
             <source>Sleep</source>
-            <translation type="unfinished">Uyku</translation>
+            <translation>Uyku</translation>
         </message>
         <message>
             <source>Goes cold by hibernating to the encrypted disk</source>
@@ -13275,7 +13509,7 @@
         </message>
         <message>
             <source>Fingerprint reader</source>
-            <translation type="unfinished">Parmak izi okuyucu</translation>
+            <translation>Parmak izi okuyucu</translation>
         </message>
         <message>
             <source>Found. Never used to open the disk</source>
@@ -13283,11 +13517,11 @@
         </message>
         <message>
             <source>Graphics</source>
-            <translation type="unfinished">Grafikler</translation>
+            <translation>Grafikler</translation>
         </message>
         <message>
             <source>Check</source>
-            <translation type="unfinished">Denetle</translation>
+            <translation>Denetle</translation>
         </message>
         <message>
             <source>NVIDIA's own driver needs Wild OS's key in the firmware before Secure Boot goes on</source>
@@ -13328,7 +13562,7 @@
         <name>ProtectDonePage</name>
         <message>
             <source>None</source>
-            <translation type="unfinished">Yok</translation>
+            <translation>Yok</translation>
         </message>
         <message>
             <source>Weak</source>
@@ -13340,7 +13574,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">Güçlü</translation>
+            <translation>Güçlü</translation>
         </message>
         <message>
             <source>Very strong</source>
@@ -13372,7 +13606,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Bitti</translation>
+            <translation>Bitti</translation>
         </message>
         <message>
             <source>Print a summary</source>
@@ -13392,7 +13626,7 @@
         </message>
         <message>
             <source>Stopped</source>
-            <translation type="unfinished">Durduruldu</translation>
+            <translation>Durduruldu</translation>
         </message>
         <message>
             <source>Not stopped</source>
@@ -13456,11 +13690,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Güvenli Önyükleme</translation>
+            <translation>Güvenli Önyükleme</translation>
         </message>
         <message>
             <source>Secure Boot is off</source>
-            <translation type="unfinished">Güvenli Önyükleme kapalı</translation>
+            <translation>Güvenli Önyükleme kapalı</translation>
         </message>
         <message>
             <source>Copies the disk to guess the password</source>
@@ -13559,7 +13793,7 @@
         <name>ProtectEncryptionPage</name>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Disk şifreleme</translation>
+            <translation>Disk şifreleme</translation>
         </message>
         <message>
             <source>The foundation everything else builds on. Your disk was encrypted when Wild OS was installed.</source>
@@ -13591,7 +13825,7 @@
         </message>
         <message>
             <source>Status</source>
-            <translation type="unfinished">Durum</translation>
+            <translation>Durum</translation>
         </message>
         <message>
             <source>On, for Wild OS and everything you save</source>
@@ -13666,7 +13900,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Bitti</translation>
+            <translation>Bitti</translation>
         </message>
         <message>
             <source>Turn encryption off</source>
@@ -13788,7 +14022,7 @@
         </message>
         <message>
             <source>Hibernate</source>
-            <translation type="unfinished">Hazırda beklet</translation>
+            <translation>Hazırda beklet</translation>
         </message>
         <message>
             <source>Saves everything to the encrypted disk and powers off</source>
@@ -13808,7 +14042,7 @@
         </message>
         <message>
             <source>Change</source>
-            <translation type="unfinished">Değiştir</translation>
+            <translation>Değiştir</translation>
         </message>
         <message>
             <source>Set password</source>
@@ -13824,7 +14058,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">İptal</translation>
+            <translation>İptal</translation>
         </message>
         <message>
             <source>When you trigger it</source>
@@ -13903,7 +14137,7 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Disk şifreleme</translation>
+            <translation>Disk şifreleme</translation>
         </message>
         <message>
             <source>Lockdown with Ctrl+Alt+End</source>
@@ -14013,7 +14247,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Devam</translation>
+            <translation>Devam</translation>
         </message>
         <message>
             <source>Skip this step</source>
@@ -14021,7 +14255,7 @@
         </message>
         <message>
             <source>Back</source>
-            <translation type="unfinished">Geri</translation>
+            <translation>Geri</translation>
         </message>
     </context>
     <context>
@@ -14043,7 +14277,7 @@
         </message>
         <message>
             <source>Start</source>
-            <translation type="unfinished">Başlat</translation>
+            <translation>Başlat</translation>
         </message>
         <message>
             <source>Nothing left to set up.</source>
@@ -14063,11 +14297,11 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Disk şifreleme</translation>
+            <translation>Disk şifreleme</translation>
         </message>
         <message>
             <source>Turn on Secure Boot</source>
-            <translation type="unfinished">Güvenli Önyükleme'yi aç</translation>
+            <translation>Güvenli Önyükleme'yi aç</translation>
         </message>
         <message>
             <source>Open the disk with a YubiKey plus PIN</source>
@@ -14135,7 +14369,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">Kullanılamıyor</translation>
+            <translation>Kullanılamıyor</translation>
         </message>
         <message>
             <source>No TPM chip</source>
@@ -14151,7 +14385,7 @@
         </message>
         <message>
             <source>%1 min</source>
-            <translation type="unfinished">%1 dk</translation>
+            <translation>%1 dk</translation>
         </message>
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
@@ -14202,7 +14436,7 @@
         <name>ProtectPrint</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Yazdır</translation>
+            <translation>Yazdır</translation>
         </message>
     </context>
     <context>
@@ -14232,7 +14466,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Devam</translation>
+            <translation>Devam</translation>
         </message>
         <message>
             <source>Type your recovery key</source>
@@ -14252,7 +14486,7 @@
         </message>
         <message>
             <source>Check</source>
-            <translation type="unfinished">Denetle</translation>
+            <translation>Denetle</translation>
         </message>
         <message>
             <source>That key opens the disk. Keep your copy where it is.</source>
@@ -14288,7 +14522,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">İptal</translation>
+            <translation>İptal</translation>
         </message>
         <message>
             <source>Your new recovery key</source>
@@ -14296,7 +14530,7 @@
         </message>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Yazdır</translation>
+            <translation>Yazdır</translation>
         </message>
         <message>
             <source>Wild OS recovery key</source>
@@ -14399,7 +14633,7 @@
         </message>
         <message>
             <source>Turn on Secure Boot</source>
-            <translation type="unfinished">Güvenli Önyükleme'yi aç</translation>
+            <translation>Güvenli Önyükleme'yi aç</translation>
         </message>
         <message>
             <source>Makes sure only Wild OS's own start-up files can run, so nobody can quietly swap them while you're away.</source>
@@ -14407,7 +14641,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Devam</translation>
+            <translation>Devam</translation>
         </message>
         <message>
             <source>I've switched it on</source>
@@ -14427,7 +14661,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Bitti</translation>
+            <translation>Bitti</translation>
         </message>
         <message>
             <source>Wild OS key added to this PC's firmware list</source>
@@ -14447,7 +14681,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">Kullanılamıyor</translation>
+            <translation>Kullanılamıyor</translation>
         </message>
         <message>
             <source>One thing we can't do from here</source>
@@ -14467,7 +14701,7 @@
         </message>
         <message>
             <source>Restart now</source>
-            <translation type="unfinished">Şimdi yeniden başlat</translation>
+            <translation>Şimdi yeniden başlat</translation>
         </message>
         <message>
             <source>Restart into firmware</source>
@@ -14475,7 +14709,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">İptal</translation>
+            <translation>İptal</translation>
         </message>
         <message>
             <source>Where to find it</source>
@@ -14538,7 +14772,7 @@
         </message>
         <message>
             <source>1 hour</source>
-            <translation type="unfinished">1 saat</translation>
+            <translation>1 saat</translation>
         </message>
         <message>
             <source>3 hours</source>
@@ -14546,7 +14780,7 @@
         </message>
         <message>
             <source>Never</source>
-            <translation type="unfinished">Hiçbir zaman</translation>
+            <translation>Hiçbir zaman</translation>
         </message>
         <message>
             <source>Sleep that turns cold</source>
@@ -14633,7 +14867,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Devam</translation>
+            <translation>Devam</translation>
         </message>
         <message>
             <source>Change PIN</source>
@@ -14731,7 +14965,7 @@
         </message>
         <message>
             <source>Password</source>
-            <translation type="unfinished">Parola</translation>
+            <translation>Parola</translation>
         </message>
         <message>
             <source>Strong with 5 or 6 random words</source>
@@ -14751,7 +14985,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">Güçlü</translation>
+            <translation>Güçlü</translation>
         </message>
         <message>
             <source>A short PIN is safe: the chip locks out after a few wrong tries</source>
@@ -14850,11 +15084,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Güvenli Önyükleme</translation>
+            <translation>Güvenli Önyükleme</translation>
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Disk şifreleme</translation>
+            <translation>Disk şifreleme</translation>
         </message>
         <message>
             <source>Start-up unlock</source>
@@ -14862,7 +15096,7 @@
         </message>
         <message>
             <source>Recovery</source>
-            <translation type="unfinished">Kurtarma</translation>
+            <translation>Kurtarma</translation>
         </message>
         <message>
             <source>Lockdown</source>
@@ -14894,7 +15128,7 @@
         </message>
         <message>
             <source>1 hour</source>
-            <translation type="unfinished">1 saat</translation>
+            <translation>1 saat</translation>
         </message>
         <message>
             <source>3 hours</source>
@@ -14902,11 +15136,11 @@
         </message>
         <message>
             <source>%1 minutes</source>
-            <translation type="unfinished">%1 dakika</translation>
+            <translation>%1 dakika</translation>
         </message>
         <message>
             <source>Unknown</source>
-            <translation type="unfinished">Bilinmiyor</translation>
+            <translation>Bilinmiyor</translation>
         </message>
         <message>
             <source>The administrator password wasn't given, so nothing was changed.</source>
@@ -14937,7 +15171,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Devam</translation>
+            <translation>Devam</translation>
         </message>
         <message>
             <source>Link the key</source>
@@ -14993,7 +15227,7 @@
         </message>
         <message>
             <source>Check again</source>
-            <translation type="unfinished">Yeniden denetle</translation>
+            <translation>Yeniden denetle</translation>
         </message>
         <message>
             <source>Key PIN</source>
@@ -17325,26 +17559,6 @@
             <translation>Sıkı ve Maksimum koruma bunu kapalı tutar</translation>
         </message>
         <message>
-            <source>Show a performance overlay in games</source>
-            <translation>Oyunlarda performans yer paylaşımı göster</translation>
-        </message>
-        <message>
-            <source>Turning it off…</source>
-            <translation>Kapatılıyor…</translation>
-        </message>
-        <message>
-            <source>Downloading the overlay…</source>
-            <translation>Yer paylaşımı indiriliyor…</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
-            <translation>Kare hızı, kare süresi ile işlemci ve grafik yükü ve sıcaklığı. Önce Store'dan Steam'i yükleyin.</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
-            <translation>Vulkan ve Proton oyunlarında kare hızı, kare süresi ile işlemci ve grafik yükü ve sıcaklığı. Sol Shift+F12 gizler.</translation>
-        </message>
-        <message>
             <source>Restart to apply</source>
             <translation>Uygulamak için yeniden başlatın</translation>
         </message>
@@ -18338,6 +18552,10 @@
         <message>
             <source>Swipes with two, three or four fingers</source>
             <translation>İki, üç veya dört parmakla kaydırmalar</translation>
+        </message>
+        <message>
+            <source>Scrolling speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -19387,7 +19605,7 @@
         </message>
         <message>
             <source>Drive</source>
-            <translation type="unfinished">Sürücü</translation>
+            <translation>Sürücü</translation>
         </message>
         <message>
             <source>%1 (%2 GB)</source>
@@ -19395,7 +19613,7 @@
         </message>
         <message>
             <source>The setting could not be changed.</source>
-            <translation type="unfinished">Ayar değiştirilemedi.</translation>
+            <translation>Ayar değiştirilemedi.</translation>
         </message>
         <message>
             <source>Install Steam from the Store and open it once first.</source>
@@ -19419,7 +19637,7 @@
         </message>
         <message>
             <source>Nothing was changed because the password was not given.</source>
-            <translation type="unfinished">Parola verilmediği için hiçbir şey değiştirilmedi.</translation>
+            <translation>Parola girilmediği için hiçbir şey değiştirilmedi.</translation>
         </message>
         <message>
             <source>The drive could not be set up.</source>
@@ -19462,7 +19680,7 @@
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">Yüklendi</translation>
+            <translation>Yüklendi</translation>
         </message>
         <message>
             <source>Install</source>
@@ -19482,11 +19700,11 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Açık</translation>
+            <translation>Açık</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Kapalı</translation>
+            <translation>Kapalı</translation>
         </message>
         <message>
             <source>Use Wild OS Proton for every Windows game</source>

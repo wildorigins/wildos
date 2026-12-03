@@ -219,10 +219,10 @@ QtObject {
         // security, Power under System).
         "gaming": { title: QT_TR_NOOP("Gaming"), icon: "games", component: "CategoryPage",
             children: ["steamgames", "graphicsdriver", "gamecontrollers", "power", "anticheat"],
-            keywords: "gaming games game steam play gamer gamemode game mode performance fps" },
+            keywords: "gaming games game steam play gamer gamemode game mode performance fps gamescope upscale fsr" },
         "steamgames": { title: QT_TR_NOOP("Steam and games"), parent: "gaming", icon: "games", component: "SteamGamesPage",
             description: QT_TR_NOOP("Steam, Windows games, GameMode and the performance overlay"),
-            keywords: "wild os proton ge-proton windows games hdr in games mods mod loader reshade windows drive fast startup steam 32-bit 32 bit i386 multiarch proton games gamemode game mode feral performance overlay mangohud fps counter frame rate frametime older games lutris heroic" },
+            keywords: "wild os proton ge-proton windows games hdr in games mods mod loader reshade windows drive fast startup steam 32-bit 32 bit i386 multiarch proton games gamemode game mode feral performance overlay mangohud fps counter frame rate frametime older games lutris heroic gamescope upscale upscaling fsr resolution" },
         // Whether games with Easy Anti-Cheat for Linux (version 2) can start
         // here, and getting the PC ready for them.
         "anticheat": { title: QT_TR_NOOP("Anti-cheat"), parent: "gaming", icon: "shield-check", component: "AntiCheatPage",

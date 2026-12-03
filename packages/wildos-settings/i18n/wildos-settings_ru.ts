@@ -972,7 +972,7 @@
         </message>
         <message>
             <source>None</source>
-            <translation type="unfinished">Нет</translation>
+            <translation>Нет</translation>
         </message>
         <message>
             <source>Weak</source>
@@ -984,7 +984,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">Сильное</translation>
+            <translation>Сильное</translation>
         </message>
         <message>
             <source>Very strong</source>
@@ -2887,6 +2887,14 @@
             <source>The setting could not be changed.</source>
             <translation>Не удалось изменить параметр.</translation>
         </message>
+        <message>
+            <source>Gamescope could not be downloaded. Check you're online and try again.</source>
+            <translation>Не удалось загрузить gamescope. Проверьте подключение к интернету и попробуйте ещё раз.</translation>
+        </message>
+        <message>
+            <source>Gamescope could not be removed.</source>
+            <translation>Не удалось удалить gamescope.</translation>
+        </message>
     </context>
     <context>
         <name>CustomColourSwatch</name>
@@ -4128,11 +4136,11 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Вкл.</translation>
+            <translation>Вкл.</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Откл.</translation>
+            <translation>Откл.</translation>
         </message>
         <message>
             <source>Choose widgets</source>
@@ -5745,6 +5753,212 @@
         <message>
             <source>Battery %1%</source>
             <translation>Аккумулятор %1%</translation>
+        </message>
+    </context>
+    <context>
+        <name>GameOverlaySection</name>
+        <message>
+            <source>Performance overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show a performance overlay in games</source>
+            <translation type="unfinished">Показывать индикатор производительности в играх</translation>
+        </message>
+        <message>
+            <source>Turning it off…</source>
+            <translation>Выключение…</translation>
+        </message>
+        <message>
+            <source>Downloading the overlay…</source>
+            <translation type="unfinished">Загрузка индикатора…</translation>
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics readings, in Vulkan and Proton games. Install Steam from the Store first.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Frame rate, frame time, and processor and graphics readings, in Vulkan and Proton games.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Вкл.</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Откл.</translation>
+        </message>
+        <message>
+            <source>Detail</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How much the overlay shows when a game starts.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Frame rate</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bar</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Стандартная</translation>
+        </message>
+        <message>
+            <source>Detailed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Corner</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Where it sits on screen.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Top left</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Top right</source>
+            <translation>Справа вверху</translation>
+        </message>
+        <message>
+            <source>Bottom left</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Bottom right</source>
+            <translation>Справа внизу</translation>
+        </message>
+        <message>
+            <source>Transparency</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>How much of the game shows through the panel.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1%</source>
+            <translation>%1%</translation>
+        </message>
+        <message>
+            <source>Frame rate cap</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Holds games at this rate to keep the PC cooler and quieter.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 FPS</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Keys</source>
+            <translation>Клавиши</translation>
+        </message>
+        <message>
+            <source>Change the overlay without leaving the game.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show keys</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source> plus </source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Show or hide the overlay</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Right Shift</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Move it to another corner</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Switch between detail levels</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Turn the frame rate cap on or off</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Left Shift</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Start or stop logging to a file</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Reload the settings</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>While a game is running</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>GamescopeSection</name>
+        <message>
+            <source>Gamescope</source>
+            <translation>Gamescope</translation>
+        </message>
+        <message>
+            <source>Gamescope for games</source>
+            <translation>gamescope для игр</translation>
+        </message>
+        <message>
+            <source>Removing gamescope…</source>
+            <translation>Удаление gamescope…</translation>
+        </message>
+        <message>
+            <source>Downloading gamescope…</source>
+            <translation>Загрузка gamescope…</translation>
+        </message>
+        <message>
+            <source>Runs a game in a window of its own size: upscale an older game to your screen, or give it a resolution or frame rate cap of its own. Install Steam from the Store first.</source>
+            <translation>Запускает игру в окне собственного размера: растяните старую игру на весь экран или задайте ей своё разрешение или ограничение кадров. Сначала установите Steam из Store.</translation>
+        </message>
+        <message>
+            <source>Runs a game in a window of its own size: upscale an older game to your screen, or give it a resolution or frame rate cap of its own.</source>
+            <translation>Запускает игру в окне собственного размера: растяните старую игру на весь экран или задайте ей своё разрешение или ограничение кадров.</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Вкл.</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Откл.</translation>
+        </message>
+        <message>
+            <source>In Steam, right-click a game, choose Properties and paste this into its launch options. Add -F fsr before the -- to upscale with FSR. If a game stutters or shows a black screen, take it out again.</source>
+            <translation>В Steam щёлкните игру правой кнопкой, выберите «Свойства» и вставьте это в параметры запуска. Добавьте -F fsr перед --, чтобы масштабировать с FSR. Если игра подтормаживает или показывает чёрный экран, уберите это обратно.</translation>
+        </message>
+        <message>
+            <source>Copied</source>
+            <translation>Скопировано</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Копировать</translation>
         </message>
     </context>
     <context>
@@ -11197,7 +11411,7 @@
         </message>
         <message>
             <source>Not paired</source>
-            <translation type="unfinished">Не сопряжено</translation>
+            <translation>Не сопряжено</translation>
         </message>
         <message>
             <source>Pair a phone</source>
@@ -11225,15 +11439,15 @@
         </message>
         <message>
             <source>Close</source>
-            <translation type="unfinished">Закрыть</translation>
+            <translation>Закрыть</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Отмена</translation>
+            <translation>Отмена</translation>
         </message>
         <message>
             <source>Try again</source>
-            <translation type="unfinished">Повторить</translation>
+            <translation>Повторить</translation>
         </message>
         <message>
             <source>Codes match, pair</source>
@@ -11241,7 +11455,7 @@
         </message>
         <message>
             <source>Connected</source>
-            <translation type="unfinished">Подключено</translation>
+            <translation>Подключено</translation>
         </message>
         <message>
             <source>On your phone, open Settings &gt; Computer and choose Pair. Keep Bluetooth on and both on the same Wi-Fi, or connect them with a cable.</source>
@@ -11554,11 +11768,11 @@
         </message>
         <message>
             <source>Not connected</source>
-            <translation type="unfinished">Нет подключения</translation>
+            <translation>Нет подключения</translation>
         </message>
         <message>
             <source>%1%</source>
-            <translation type="unfinished">%1%</translation>
+            <translation>%1%</translation>
         </message>
         <message>
             <source>Wild OS Mobile</source>
@@ -11582,7 +11796,7 @@
         </message>
         <message>
             <source>Notifications</source>
-            <translation type="unfinished">Уведомления</translation>
+            <translation>Уведомления</translation>
         </message>
         <message>
             <source>Phone notifications show here, and you can reply from them</source>
@@ -11622,15 +11836,15 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Вкл.</translation>
+            <translation>Вкл.</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Откл.</translation>
+            <translation>Откл.</translation>
         </message>
         <message>
             <source>Security</source>
-            <translation type="unfinished">Безопасность</translation>
+            <translation>Безопасность</translation>
         </message>
         <message>
             <source>Approve with your phone</source>
@@ -11654,7 +11868,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Отмена</translation>
+            <translation>Отмена</translation>
         </message>
         <message>
             <source>Phone link is experimental. For now it only works with phones running Wild OS Mobile.</source>
@@ -12015,6 +12229,26 @@
         <message>
             <source>Put my device to sleep after</source>
             <translation>Переводить устройство в спящий режим через</translation>
+        </message>
+        <message>
+            <source>Memory</source>
+            <translation>Память</translation>
+        </message>
+        <message>
+            <source>Compresses memory that hasn't been used for a while. Apps can take a moment longer to open after the PC has been idle.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Memory is left as it is, so apps open as fast as they can.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Speed first</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Save memory</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -13108,7 +13342,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Продолжить</translation>
+            <translation>Продолжить</translation>
         </message>
         <message>
             <source>Secure Boot on</source>
@@ -13156,7 +13390,7 @@
         </message>
         <message>
             <source>Waiting</source>
-            <translation type="unfinished">Ожидание</translation>
+            <translation>Ожидание</translation>
         </message>
         <message>
             <source>Didn't work</source>
@@ -13172,7 +13406,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Готово</translation>
+            <translation>Готово</translation>
         </message>
         <message>
             <source>The PC will go cold once to check everything works: it wipes the key from memory and sleeps. Wake it, and it asks for %1. That's exactly what waking after the cut-off looks like from now on.</source>
@@ -13191,11 +13425,11 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Шифрование диска</translation>
+            <translation>Шифрование диска</translation>
         </message>
         <message>
             <source>Ready</source>
-            <translation type="unfinished">Готово</translation>
+            <translation>Готово</translation>
         </message>
         <message>
             <source>On. %1 with a slow, memory-hard password key</source>
@@ -13207,7 +13441,7 @@
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Откл.</translation>
+            <translation>Откл.</translation>
         </message>
         <message>
             <source>Off. Anyone who takes this PC can read what's on it</source>
@@ -13227,7 +13461,7 @@
         </message>
         <message>
             <source>Not ready</source>
-            <translation type="unfinished">Не готово</translation>
+            <translation>Не готово</translation>
         </message>
         <message>
             <source>Found, but it isn't ready to use. It may be switched off in the firmware</source>
@@ -13243,11 +13477,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Безопасная загрузка</translation>
+            <translation>Безопасная загрузка</translation>
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Вкл.</translation>
+            <translation>Вкл.</translation>
         </message>
         <message>
             <source>To do</source>
@@ -13259,7 +13493,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">Недоступно</translation>
+            <translation>Недоступно</translation>
         </message>
         <message>
             <source>This PC started the old way (legacy BIOS), which has no Secure Boot</source>
@@ -13267,7 +13501,7 @@
         </message>
         <message>
             <source>Security key</source>
-            <translation type="unfinished">Ключ безопасности</translation>
+            <translation>Ключ безопасности</translation>
         </message>
         <message>
             <source>%1 plugged in</source>
@@ -13287,7 +13521,7 @@
         </message>
         <message>
             <source>Sleep</source>
-            <translation type="unfinished">Спящий режим</translation>
+            <translation>Спящий режим</translation>
         </message>
         <message>
             <source>Goes cold by hibernating to the encrypted disk</source>
@@ -13299,7 +13533,7 @@
         </message>
         <message>
             <source>Fingerprint reader</source>
-            <translation type="unfinished">Сканер отпечатков пальцев</translation>
+            <translation>Сканер отпечатков пальцев</translation>
         </message>
         <message>
             <source>Found. Never used to open the disk</source>
@@ -13307,11 +13541,11 @@
         </message>
         <message>
             <source>Graphics</source>
-            <translation type="unfinished">Графика</translation>
+            <translation>Графика</translation>
         </message>
         <message>
             <source>Check</source>
-            <translation type="unfinished">Проверка</translation>
+            <translation>Проверка</translation>
         </message>
         <message>
             <source>NVIDIA's own driver needs Wild OS's key in the firmware before Secure Boot goes on</source>
@@ -13354,7 +13588,7 @@
         <name>ProtectDonePage</name>
         <message>
             <source>None</source>
-            <translation type="unfinished">Нет</translation>
+            <translation>Нет</translation>
         </message>
         <message>
             <source>Weak</source>
@@ -13366,7 +13600,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">Сильное</translation>
+            <translation>Сильное</translation>
         </message>
         <message>
             <source>Very strong</source>
@@ -13398,7 +13632,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Готово</translation>
+            <translation>Готово</translation>
         </message>
         <message>
             <source>Print a summary</source>
@@ -13418,7 +13652,7 @@
         </message>
         <message>
             <source>Stopped</source>
-            <translation type="unfinished">Остановлено</translation>
+            <translation>Остановлено</translation>
         </message>
         <message>
             <source>Not stopped</source>
@@ -13482,11 +13716,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Безопасная загрузка</translation>
+            <translation>Безопасная загрузка</translation>
         </message>
         <message>
             <source>Secure Boot is off</source>
-            <translation type="unfinished">Безопасная загрузка отключена</translation>
+            <translation>Безопасная загрузка отключена</translation>
         </message>
         <message>
             <source>Copies the disk to guess the password</source>
@@ -13585,7 +13819,7 @@
         <name>ProtectEncryptionPage</name>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Шифрование диска</translation>
+            <translation>Шифрование диска</translation>
         </message>
         <message>
             <source>The foundation everything else builds on. Your disk was encrypted when Wild OS was installed.</source>
@@ -13617,7 +13851,7 @@
         </message>
         <message>
             <source>Status</source>
-            <translation type="unfinished">Состояние</translation>
+            <translation>Состояние</translation>
         </message>
         <message>
             <source>On, for Wild OS and everything you save</source>
@@ -13692,7 +13926,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Готово</translation>
+            <translation>Готово</translation>
         </message>
         <message>
             <source>Turn encryption off</source>
@@ -13814,7 +14048,7 @@
         </message>
         <message>
             <source>Hibernate</source>
-            <translation type="unfinished">Гибернация</translation>
+            <translation>Гибернация</translation>
         </message>
         <message>
             <source>Saves everything to the encrypted disk and powers off</source>
@@ -13834,7 +14068,7 @@
         </message>
         <message>
             <source>Change</source>
-            <translation type="unfinished">Изменить</translation>
+            <translation>Изменить</translation>
         </message>
         <message>
             <source>Set password</source>
@@ -13850,7 +14084,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Отмена</translation>
+            <translation>Отмена</translation>
         </message>
         <message>
             <source>When you trigger it</source>
@@ -13929,7 +14163,7 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Шифрование диска</translation>
+            <translation>Шифрование диска</translation>
         </message>
         <message>
             <source>Lockdown with Ctrl+Alt+End</source>
@@ -14039,7 +14273,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Продолжить</translation>
+            <translation>Продолжить</translation>
         </message>
         <message>
             <source>Skip this step</source>
@@ -14047,7 +14281,7 @@
         </message>
         <message>
             <source>Back</source>
-            <translation type="unfinished">Назад</translation>
+            <translation>Назад</translation>
         </message>
     </context>
     <context>
@@ -14069,7 +14303,7 @@
         </message>
         <message>
             <source>Start</source>
-            <translation type="unfinished">Запуск</translation>
+            <translation>Начать</translation>
         </message>
         <message>
             <source>Nothing left to set up.</source>
@@ -14089,11 +14323,11 @@
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Шифрование диска</translation>
+            <translation>Шифрование диска</translation>
         </message>
         <message>
             <source>Turn on Secure Boot</source>
-            <translation type="unfinished">Включить безопасную загрузку</translation>
+            <translation>Включить безопасную загрузку</translation>
         </message>
         <message>
             <source>Open the disk with a YubiKey plus PIN</source>
@@ -14161,7 +14395,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">Недоступно</translation>
+            <translation>Недоступно</translation>
         </message>
         <message>
             <source>No TPM chip</source>
@@ -14177,7 +14411,7 @@
         </message>
         <message>
             <source>%1 min</source>
-            <translation type="unfinished">%1 мин</translation>
+            <translation>%1 мин</translation>
         </message>
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
@@ -14228,7 +14462,7 @@
         <name>ProtectPrint</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Печать</translation>
+            <translation>Печать</translation>
         </message>
     </context>
     <context>
@@ -14258,7 +14492,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Продолжить</translation>
+            <translation>Продолжить</translation>
         </message>
         <message>
             <source>Type your recovery key</source>
@@ -14278,7 +14512,7 @@
         </message>
         <message>
             <source>Check</source>
-            <translation type="unfinished">Проверка</translation>
+            <translation>Проверка</translation>
         </message>
         <message>
             <source>That key opens the disk. Keep your copy where it is.</source>
@@ -14314,7 +14548,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Отмена</translation>
+            <translation>Отмена</translation>
         </message>
         <message>
             <source>Your new recovery key</source>
@@ -14322,7 +14556,7 @@
         </message>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Печать</translation>
+            <translation>Печать</translation>
         </message>
         <message>
             <source>Wild OS recovery key</source>
@@ -14425,7 +14659,7 @@
         </message>
         <message>
             <source>Turn on Secure Boot</source>
-            <translation type="unfinished">Включить безопасную загрузку</translation>
+            <translation>Включить безопасную загрузку</translation>
         </message>
         <message>
             <source>Makes sure only Wild OS's own start-up files can run, so nobody can quietly swap them while you're away.</source>
@@ -14433,7 +14667,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Продолжить</translation>
+            <translation>Продолжить</translation>
         </message>
         <message>
             <source>I've switched it on</source>
@@ -14453,7 +14687,7 @@
         </message>
         <message>
             <source>Done</source>
-            <translation type="unfinished">Готово</translation>
+            <translation>Готово</translation>
         </message>
         <message>
             <source>Wild OS key added to this PC's firmware list</source>
@@ -14473,7 +14707,7 @@
         </message>
         <message>
             <source>Not available</source>
-            <translation type="unfinished">Недоступно</translation>
+            <translation>Недоступно</translation>
         </message>
         <message>
             <source>One thing we can't do from here</source>
@@ -14493,7 +14727,7 @@
         </message>
         <message>
             <source>Restart now</source>
-            <translation type="unfinished">Перезагрузить сейчас</translation>
+            <translation>Перезагрузить сейчас</translation>
         </message>
         <message>
             <source>Restart into firmware</source>
@@ -14501,7 +14735,7 @@
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Отмена</translation>
+            <translation>Отмена</translation>
         </message>
         <message>
             <source>Where to find it</source>
@@ -14564,7 +14798,7 @@
         </message>
         <message>
             <source>1 hour</source>
-            <translation type="unfinished">1 ч</translation>
+            <translation>1 ч</translation>
         </message>
         <message>
             <source>3 hours</source>
@@ -14572,7 +14806,7 @@
         </message>
         <message>
             <source>Never</source>
-            <translation type="unfinished">Никогда</translation>
+            <translation>Никогда</translation>
         </message>
         <message>
             <source>Sleep that turns cold</source>
@@ -14659,7 +14893,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Продолжить</translation>
+            <translation>Продолжить</translation>
         </message>
         <message>
             <source>Change PIN</source>
@@ -14757,7 +14991,7 @@
         </message>
         <message>
             <source>Password</source>
-            <translation type="unfinished">Пароль</translation>
+            <translation>Пароль</translation>
         </message>
         <message>
             <source>Strong with 5 or 6 random words</source>
@@ -14777,7 +15011,7 @@
         </message>
         <message>
             <source>Strong</source>
-            <translation type="unfinished">Сильное</translation>
+            <translation>Сильное</translation>
         </message>
         <message>
             <source>A short PIN is safe: the chip locks out after a few wrong tries</source>
@@ -14876,11 +15110,11 @@
         </message>
         <message>
             <source>Secure Boot</source>
-            <translation type="unfinished">Безопасная загрузка</translation>
+            <translation>Безопасная загрузка</translation>
         </message>
         <message>
             <source>Disk encryption</source>
-            <translation type="unfinished">Шифрование диска</translation>
+            <translation>Шифрование диска</translation>
         </message>
         <message>
             <source>Start-up unlock</source>
@@ -14888,7 +15122,7 @@
         </message>
         <message>
             <source>Recovery</source>
-            <translation type="unfinished">Восстановление</translation>
+            <translation>Восстановление</translation>
         </message>
         <message>
             <source>Lockdown</source>
@@ -14920,7 +15154,7 @@
         </message>
         <message>
             <source>1 hour</source>
-            <translation type="unfinished">1 ч</translation>
+            <translation>1 ч</translation>
         </message>
         <message>
             <source>3 hours</source>
@@ -14928,11 +15162,11 @@
         </message>
         <message>
             <source>%1 minutes</source>
-            <translation type="unfinished">%1 мин</translation>
+            <translation>%1 мин</translation>
         </message>
         <message>
             <source>Unknown</source>
-            <translation type="unfinished">Неизвестно</translation>
+            <translation>Неизвестно</translation>
         </message>
         <message>
             <source>The administrator password wasn't given, so nothing was changed.</source>
@@ -14963,7 +15197,7 @@
         </message>
         <message>
             <source>Continue</source>
-            <translation type="unfinished">Продолжить</translation>
+            <translation>Продолжить</translation>
         </message>
         <message>
             <source>Link the key</source>
@@ -15019,7 +15253,7 @@
         </message>
         <message>
             <source>Check again</source>
-            <translation type="unfinished">Проверить снова</translation>
+            <translation>Проверить снова</translation>
         </message>
         <message>
             <source>Key PIN</source>
@@ -17351,26 +17585,6 @@
             <translation>На Строгом и Максимальном уровнях защиты это остаётся отключённым</translation>
         </message>
         <message>
-            <source>Show a performance overlay in games</source>
-            <translation>Показывать индикатор производительности в играх</translation>
-        </message>
-        <message>
-            <source>Turning it off…</source>
-            <translation>Выключение…</translation>
-        </message>
-        <message>
-            <source>Downloading the overlay…</source>
-            <translation>Загрузка индикатора…</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.</source>
-            <translation>Частота кадров, время кадра, нагрузка и температура процессора и графики. Сначала установите Steam из Store.</translation>
-        </message>
-        <message>
-            <source>Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.</source>
-            <translation>Частота кадров, время кадра, нагрузка и температура процессора и графики в играх на Vulkan и Proton. Left Shift+F12 скрывает его.</translation>
-        </message>
-        <message>
             <source>Restart to apply</source>
             <translation>Перезагрузить для применения</translation>
         </message>
@@ -18364,6 +18578,10 @@
         <message>
             <source>Swipes with two, three or four fingers</source>
             <translation>Проведения двумя, тремя или четырьмя пальцами</translation>
+        </message>
+        <message>
+            <source>Scrolling speed</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -19413,7 +19631,7 @@
         </message>
         <message>
             <source>Drive</source>
-            <translation type="unfinished">Накопитель</translation>
+            <translation>Накопитель</translation>
         </message>
         <message>
             <source>%1 (%2 GB)</source>
@@ -19421,7 +19639,7 @@
         </message>
         <message>
             <source>The setting could not be changed.</source>
-            <translation type="unfinished">Не удалось изменить параметр.</translation>
+            <translation>Не удалось изменить параметр.</translation>
         </message>
         <message>
             <source>Install Steam from the Store and open it once first.</source>
@@ -19445,7 +19663,7 @@
         </message>
         <message>
             <source>Nothing was changed because the password was not given.</source>
-            <translation type="unfinished">Ничего не изменено, так как пароль не был введён.</translation>
+            <translation>Ничего не изменено, так как пароль не был введён.</translation>
         </message>
         <message>
             <source>The drive could not be set up.</source>
@@ -19488,7 +19706,7 @@
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">Установлено</translation>
+            <translation>Установлено</translation>
         </message>
         <message>
             <source>Install</source>
@@ -19508,11 +19726,11 @@
         </message>
         <message>
             <source>On</source>
-            <translation type="unfinished">Вкл.</translation>
+            <translation>Вкл.</translation>
         </message>
         <message>
             <source>Off</source>
-            <translation type="unfinished">Откл.</translation>
+            <translation>Откл.</translation>
         </message>
         <message>
             <source>Use Wild OS Proton for every Windows game</source>

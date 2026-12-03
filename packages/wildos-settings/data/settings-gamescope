@@ -1,0 +1,64 @@
+#!/bin/sh
+# "Gamescope" on the Steam and games page in Settings: Valve's compositor
+# that a game can run inside, for upscaling an older game to the screen, a
+# resolution the desktop doesn't use, or a frame rate cap of its own. It is
+# installed only while the switch is on, and nothing uses it until a game's
+# launch options start the game with it.
+#
+# Steam from Valve's own package runs games with this PC's programs, so it
+# needs Debian's gamescope (system, as root through pkexec,
+# org.wildos.settings.gamescope). Steam from Flathub only sees its own
+# runtime: there it is the gamescope layer on the branch of Steam's runtime
+# (flatpak, as the signed-in user), as the performance overlay is.
+#
+#   system on|off    install or remove Debian's gamescope
+#   flatpak on|off   install or remove the layer for Steam from Flathub
+#   status           prints on or off
+
+set -u
+
+APP=com.valvesoftware.Steam
+LAYER=org.freedesktop.Platform.VulkanLayer.gamescope
+
+flatpak_layers() {
+    for scope in --user --system; do
+        flatpak list "$scope" --runtime --columns=ref 2>/dev/null | grep "^$LAYER/" | sed "s|^|$scope |"
+    done
+}
+
+case "${1:-} ${2:-}" in
+"system on")
+    DEBIAN_FRONTEND=noninteractive apt-get -y -q --no-install-recommends \
+        -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold install gamescope >/dev/null || exit 4
+    ;;
+"system off")
+    DEBIAN_FRONTEND=noninteractive apt-get -y -q remove gamescope >/dev/null || exit 4
+    ;;
+"flatpak on")
+    scope=--user
+    flatpak info --user "$APP" >/dev/null 2>&1 || scope=--system
+    branch=$(flatpak info "$scope" -m "$APP" 2>/dev/null | sed -n 's|^runtime=.*/||p' | head -n 1)
+    if [ -z "$branch" ]; then
+        echo "Steam is not installed." >&2
+        exit 3
+    fi
+    origin=$(flatpak info "$scope" --show-origin "$APP" 2>/dev/null)
+    flatpak install "$scope" -y --noninteractive "${origin:-flathub}" "$LAYER//$branch" >/dev/null || exit 4
+    ;;
+"flatpak off")
+    flatpak_layers | while read -r scope ref; do
+        flatpak uninstall "$scope" -y --noninteractive "$ref" >/dev/null 2>&1 || true
+    done
+    ;;
+"status ")
+    if [ -x /usr/games/gamescope ] || [ -n "$(flatpak_layers)" ]; then
+        echo on
+    else
+        echo off
+    fi
+    ;;
+*)
+    echo "usage: $0 system on|off | flatpak on|off | status" >&2
+    exit 2
+    ;;
+esac
