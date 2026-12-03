@@ -67,31 +67,6 @@ Item {
     implicitWidth: strip ? stripWidth : stackWidth - 16
     implicitHeight: strip ? stripHeight - 16 : topPadding + bottomPadding + (body.children.length > 0 ? body.children[0].implicitHeight : 0)
 
-    // The card's shadow, a shared nine-patch from edgeshadow (shadowprovider)
-    // stretched under the plate. A layer with MultiEffect per card held an
-    // offscreen copy and blur passes at the screen's scale for every card
-    // shown. Overclock trades the drop shadow for its red glow.
-    BorderImage {
-        readonly property color tint: widget.overclock ? Qt.alpha(Style.accent, 0.14) : Qt.rgba(0, 0, 0, 0.18)
-        readonly property int blur: widget.overclock ? 22 : 24
-        readonly property int offset: widget.overclock ? 0 : 8
-        readonly property int reach: 2 * blur
-
-        function hex(v: real): string {
-            return ("0" + Math.round(v * 255).toString(16)).slice(-2);
-        }
-
-        visible: plate.visible
-        x: -blur
-        y: -blur + offset
-        width: parent.width + 2 * blur
-        height: parent.height + 2 * blur
-        source: "image://edgeshadow/" + hex(tint.a) + hex(tint.r) + hex(tint.g) + hex(tint.b) + "/" + blur + "/" + plate.radius
-        border { left: reach; right: reach; top: reach; bottom: reach }
-        smooth: true
-        cache: true
-    }
-
     Rectangle {
         id: plate
         anchors.fill: parent
@@ -100,6 +75,16 @@ Item {
         color: Style.glassFloat
         border.width: 1
         border.color: widget.overclock ? Qt.alpha(Style.accent, 0.28) : Style.borderGlass
+
+        layer.enabled: visible
+        layer.effect: MultiEffect {
+            shadowEnabled: true
+            // Overclock trades the drop shadow for its red glow.
+            shadowColor: widget.overclock ? Qt.alpha(Style.accent, 0.14) : Qt.rgba(0, 0, 0, 0.18)
+            shadowVerticalOffset: widget.overclock ? 0 : 8
+            shadowBlur: 1.0
+            blurMax: widget.overclock ? 22 : 24
+        }
     }
 
     Item {

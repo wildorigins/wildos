@@ -1,7 +1,6 @@
 #include "edgecore.h"
 #include "edgeapp.h"
 #include "edgeconfig.h"
-#include "shadowprovider.h"
 
 #include <QGuiApplication>
 #include <QPointer>
@@ -27,9 +26,6 @@ bool EdgeCore::start(QQmlEngine *engine)
     }
     if (QScreen *primary = QGuiApplication::primaryScreen()) {
         EdgeConfig::instance()->seedFirstRun(primary->name());
-    }
-    if (!engine->imageProvider(QStringLiteral("edgeshadow"))) {
-        engine->addImageProvider(QStringLiteral("edgeshadow"), new ShadowProvider);
     }
     // Inside wildos-session, the host shows this part's windows under its
     // own app id by this name.

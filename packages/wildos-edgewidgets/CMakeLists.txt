@@ -52,7 +52,6 @@ qt_add_qml_module(wildos-edgewidgets
         src/core/edgeapp.cpp src/core/edgeapp.h
         src/core/edgeconfig.cpp src/core/edgeconfig.h
         src/core/stacksurface.cpp src/core/stacksurface.h
-        src/core/shadowprovider.cpp src/core/shadowprovider.h
         src/core/edgecore.cpp src/core/edgecore.h
         ${WIDGET_SOURCES}
 )
