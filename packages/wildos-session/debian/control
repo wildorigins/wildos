@@ -1,0 +1,22 @@
+Source: wildos-session
+Section: x11
+Priority: optional
+Maintainer: Wild OS Developers <dev@wildos.io>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ qt6-base-dev,
+ qt6-declarative-dev,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: wildos-session
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ qml6-module-qtquick,
+Description: Wild OS helpers in one process
+ Runs Wild OS's resident helpers, such as clipboard history and the
+ widgets along the screen edges, as parts of one program, so the memory
+ every Qt Quick program needs for itself is used once.

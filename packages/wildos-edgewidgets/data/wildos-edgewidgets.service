@@ -1,20 +1,16 @@
 [Unit]
 Description=Wild OS widgets along the screen edges
-PartOf=graphical-session.target
-After=plasma-plasmashell.service
+# The widgets run inside wildos-session, which starts and stops them as the
+# setting changes. This unit is how Settings and D-Bus activation ask for
+# them by name.
+Wants=wildos-session.service
+After=wildos-session.service
 # The sign-in screen's account has no desktop.
 ConditionUser=!@system
 
 [Service]
-Type=dbus
-BusName=org.wildos.EdgeWidgets
-# Wanted in every session, but it runs only while Settings has widgets on;
-# Settings starts and stops it when they are switched.
+Type=oneshot
+RemainAfterExit=yes
 ExecCondition=/usr/bin/wildos-edgewidgets --check-enabled
-ExecStart=/usr/bin/wildos-edgewidgets
-Slice=app.slice
-Restart=on-failure
-RestartSec=2
-
-[Install]
-WantedBy=plasma-workspace.target
+ExecStart=/usr/bin/wildos-session --start edgewidgets
+ExecStop=/usr/bin/wildos-session --stop edgewidgets

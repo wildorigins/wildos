@@ -1,0 +1,1 @@
+rm_conffile /etc/xdg/autostart/org.wildos.clipboard.desktop 0.1.16~

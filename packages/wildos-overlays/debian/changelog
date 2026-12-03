@@ -1,3 +1,10 @@
+wildos-overlays (0.1.16) trixie; urgency=medium
+
+  * Clipboard history runs inside wildos-session with the other Wild OS
+    helpers instead of as a program of its own, using less memory.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 17:00:00 +0000
+
 wildos-overlays (0.1.15) trixie; urgency=medium
 
   * Num Lock and Caps Lock no longer put their card over a game you are

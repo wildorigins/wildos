@@ -14,10 +14,14 @@ find_package(LayerShellQt REQUIRED)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
-# One app, run as a user service while widgets are on, holding the QML
-# module org.wildos.edgewidgets: the core (stacks, edit mode, config, layer
-# shell) and every widget with its backend.
-qt_add_executable(wildos-edgewidgets src/core/main.cpp)
+# A library holding the QML module org.wildos.edgewidgets: the core
+# (stacks, edit mode, config, layer shell) and every widget with its
+# backend. wildos-session loads it as a part beside the other helpers, so
+# they share one Qt Quick engine and its memory; wildos-edgewidgets runs it
+# on its own. The target keeps the old name so the widget folders'
+# build.cmake files link their libraries to it unchanged.
+qt_add_library(wildos-edgewidgets SHARED)
+set_target_properties(wildos-edgewidgets PROPERTIES OUTPUT_NAME wildos-edgewidgets-core)
 
 file(GLOB CORE_QML RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} qml/core/*.qml)
 set_source_files_properties(qml/core/EdgeMetrics.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
@@ -41,6 +45,7 @@ file(GLOB_RECURSE WIDGET_SOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}
 qt_add_qml_module(wildos-edgewidgets
     URI org.wildos.edgewidgets
     VERSION 1.0
+    NO_PLUGIN
     QML_FILES ${CORE_QML} ${WIDGET_QML}
     RESOURCES ${WIDGET_ASSETS}
     SOURCES
@@ -48,6 +53,7 @@ qt_add_qml_module(wildos-edgewidgets
         src/core/edgeconfig.cpp src/core/edgeconfig.h
         src/core/stacksurface.cpp src/core/stacksurface.h
         src/core/shadowprovider.cpp src/core/shadowprovider.h
+        src/core/edgecore.cpp src/core/edgecore.h
         ${WIDGET_SOURCES}
 )
 target_include_directories(wildos-edgewidgets PRIVATE
@@ -66,7 +72,26 @@ target_link_libraries(wildos-edgewidgets PRIVATE
 include(src/system/build.cmake OPTIONAL)
 include(src/apps/build.cmake OPTIONAL)
 
-install(TARGETS wildos-edgewidgets RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(TARGETS wildos-edgewidgets LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}/wildos NAMELINK_SKIP)
+
+qt_add_executable(wildos-edgewidgets-app src/core/main.cpp)
+target_link_libraries(wildos-edgewidgets-app PRIVATE wildos-edgewidgets Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickControls2 KF6::ConfigCore)
+target_include_directories(wildos-edgewidgets-app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/core)
+set_target_properties(wildos-edgewidgets-app PROPERTIES
+    OUTPUT_NAME wildos-edgewidgets
+    INSTALL_RPATH ${CMAKE_INSTALL_FULL_LIBDIR}/wildos)
+install(TARGETS wildos-edgewidgets-app RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+
+add_library(wildos-session-edgewidgets MODULE src/core/part.cpp)
+target_link_libraries(wildos-session-edgewidgets PRIVATE wildos-edgewidgets Qt6::Qml KF6::ConfigCore)
+target_include_directories(wildos-session-edgewidgets PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/core)
+set_target_properties(wildos-session-edgewidgets PROPERTIES
+    OUTPUT_NAME edgewidgets PREFIX ""
+    INSTALL_RPATH ${CMAKE_INSTALL_FULL_LIBDIR}/wildos)
+install(TARGETS wildos-session-edgewidgets LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}/wildos-session)
+
+# Settings starts and stops this unit when widgets are switched, and the
+# D-Bus activation file names it; both now ask wildos-session's part.
 # Under /usr/lib whatever the library layout: systemd only looks there.
 install(FILES data/wildos-edgewidgets.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
 install(FILES data/org.wildos.EdgeWidgets.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)

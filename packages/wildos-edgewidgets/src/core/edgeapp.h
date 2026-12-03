@@ -29,6 +29,7 @@ public:
     static EdgeApp *create(QQmlEngine *, QJSEngine *);
 
     bool registerOnBus();
+    void unregisterFromBus();
 
     bool editing() const { return m_editing; }
     bool locked() const { return m_locked; }

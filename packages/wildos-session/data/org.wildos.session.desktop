@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Wild OS helpers
+Comment=Clipboard history and widgets, in one process
+Icon=preferences-system
+Exec=/usr/bin/wildos-session
+NoDisplay=true
+# KWin hands these out by the program's desktop file. The clipboard part
+# types and pastes into the app it was opened over and lists windows.
+X-KDE-Wayland-Interfaces=org_kde_kwin_fake_input,org_kde_plasma_window_management

@@ -67,14 +67,18 @@ add_custom_command(
     DEPENDS tools/make-emoji.py
     COMMENT "Building the emoji list from Unicode and CLDR data")
 
-qt_add_executable(wildos-clipboard clipboard/main.cpp)
+# The clipboard panel is a library: wildos-clipboard runs it on its own,
+# and wildos-session loads it as a part beside the other helpers, so the
+# two share one Qt Quick engine and its memory.
+qt_add_library(wildos-clipboard-core SHARED clipboard/clipboardcore.cpp clipboard/clipboardcore.h)
 file(GLOB CLIPBOARD_QML RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} clipboard/qml/*.qml)
 foreach(file ${CLIPBOARD_QML})
     get_filename_component(name ${file} NAME)
     set_source_files_properties(${file} PROPERTIES QT_RESOURCE_ALIAS ${name})
 endforeach()
-qt_add_qml_module(wildos-clipboard
+qt_add_qml_module(wildos-clipboard-core
     URI WildOS.Clipboard
+    NO_PLUGIN
     QML_FILES ${CLIPBOARD_QML}
     SOURCES
         clipboard/panelapp.cpp clipboard/panelapp.h
@@ -83,20 +87,33 @@ qt_add_qml_module(wildos-clipboard
         clipboard/emojimodel.cpp clipboard/emojimodel.h
 )
 set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/emoji.json PROPERTIES QT_RESOURCE_ALIAS emoji.json)
-qt_add_resources(wildos-clipboard emojidata PREFIX /wildos FILES ${CMAKE_CURRENT_BINARY_DIR}/emoji.json)
-target_include_directories(wildos-clipboard PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/clipboard)
-target_link_libraries(wildos-clipboard PRIVATE
+qt_add_resources(wildos-clipboard-core emojidata PREFIX /wildos FILES ${CMAKE_CURRENT_BINARY_DIR}/emoji.json)
+target_include_directories(wildos-clipboard-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/clipboard)
+target_link_libraries(wildos-clipboard-core PUBLIC
     Qt6::Widgets Qt6::DBus Qt6::Qml Qt6::Quick Qt6::QuickControls2
     KF6::DBusAddons KF6::GuiAddons KF6::ConfigCore KF6::WindowSystem
     wildosoverlays-wayland
 )
+# A private library, beside its two users only.
+set(WILDOS_PRIVATE_LIBDIR ${CMAKE_INSTALL_LIBDIR}/wildos)
+set(WILDOS_SESSION_PARTS_DIR ${CMAKE_INSTALL_LIBDIR}/wildos-session)
+install(TARGETS wildos-clipboard-core LIBRARY DESTINATION ${WILDOS_PRIVATE_LIBDIR} NAMELINK_SKIP)
+
+qt_add_executable(wildos-clipboard clipboard/main.cpp)
+target_link_libraries(wildos-clipboard PRIVATE wildos-clipboard-core)
+set_target_properties(wildos-clipboard PROPERTIES INSTALL_RPATH ${CMAKE_INSTALL_FULL_LIBDIR}/wildos)
+
+add_library(wildos-session-clipboard MODULE clipboard/part.cpp)
+target_link_libraries(wildos-session-clipboard PRIVATE wildos-clipboard-core)
+set_target_properties(wildos-session-clipboard PROPERTIES
+    OUTPUT_NAME clipboard PREFIX "" AUTOMOC ON
+    INSTALL_RPATH ${CMAKE_INSTALL_FULL_LIBDIR}/wildos)
+install(TARGETS wildos-session-clipboard LIBRARY DESTINATION ${WILDOS_SESSION_PARTS_DIR})
 
 install(TARGETS wildos-clipboard RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES
     data/org.wildos.clipboard.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES data/org.wildos.clipboard-autostart.desktop
-    DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart RENAME org.wildos.clipboard.desktop)
 install(FILES data/klipperrc DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg)
 # Plasma reads the on-screen display from its shell package only; this shim
 # there loads the Wild OS one from the look-and-feel package.

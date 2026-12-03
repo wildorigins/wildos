@@ -1,3 +1,10 @@
+wildos-edgewidgets (0.1.13) trixie; urgency=medium
+
+  * The widgets run inside wildos-session with the other Wild OS helpers
+    instead of as a program of their own, using less memory.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 17:00:00 +0000
+
 wildos-edgewidgets (0.1.12) trixie; urgency=medium
 
   * Widget cards draw their shadows from one small shared image instead

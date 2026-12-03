@@ -1,0 +1,19 @@
+[Unit]
+Description=Wild OS helpers (clipboard history, widgets)
+PartOf=graphical-session.target
+After=plasma-plasmashell.service
+# The sign-in screen's account has no desktop.
+ConditionUser=!@system
+
+[Service]
+Type=dbus
+BusName=org.wildos.Session
+ExecStart=/usr/bin/wildos-session
+Slice=app.slice
+# A part that crashes takes the host with it; starting again brings every
+# part back.
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=plasma-workspace.target

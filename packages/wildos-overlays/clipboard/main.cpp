@@ -1,14 +1,16 @@
+#include "clipboardcore.h"
 #include "panelapp.h"
-#include "secretwiper.h"
 
 #include <KDBusService>
 
 #include <QApplication>
-#include <QQmlApplicationEngine>
-#include <QQmlContext>
+#include <QQmlEngine>
 #include <QQuickStyle>
 #include <QQuickWindow>
 
+// The clipboard on its own. In a Wild OS session wildos-session runs it as
+// a part and owns org.wildos.clipboard, so this hands its arguments (Win+V,
+// Win+full stop, --clear) to that one through KDBusService and ends.
 int main(int argc, char *argv[])
 {
     // The history model comes from Plasma's clipboard module, a widgets-era
@@ -27,19 +29,15 @@ int main(int argc, char *argv[])
 
     KDBusService service(KDBusService::Unique);
 
-    PanelApp panel;
-    SecretWiper wiper;
-    QObject::connect(&service, &KDBusService::activateRequested, &panel, [&panel](const QStringList &arguments, const QString &) {
-        panel.handle(arguments);
-    });
-
     // The one instance, which D-Bus activation also reaches.
-    QQmlApplicationEngine engine;
-    engine.rootContext()->setContextProperty(QStringLiteral("PanelApp"), &panel);
-    engine.loadFromModule("WildOS.Clipboard", "Main");
-    if (engine.rootObjects().isEmpty()) {
+    QQmlEngine engine;
+    ClipboardCore core;
+    QObject::connect(&service, &KDBusService::activateRequested, core.panel(), [&core](const QStringList &arguments, const QString &) {
+        core.panel()->handle(arguments);
+    });
+    if (!core.load(&engine)) {
         return 1;
     }
-    panel.handle(app.arguments());
+    core.panel()->handle(app.arguments());
     return app.exec();
 }

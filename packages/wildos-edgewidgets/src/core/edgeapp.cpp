@@ -54,6 +54,13 @@ bool EdgeApp::registerOnBus()
     return bus.registerObject(objectPath, this, QDBusConnection::ExportScriptableSlots);
 }
 
+void EdgeApp::unregisterFromBus()
+{
+    QDBusConnection bus = QDBusConnection::sessionBus();
+    bus.unregisterObject(objectPath);
+    bus.unregisterService(busName);
+}
+
 void EdgeApp::screenSaverChanged(bool active)
 {
     if (active != m_locked) {
