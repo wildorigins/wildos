@@ -214,11 +214,31 @@ void MessageModel::reset(const QList<MessageRow> &rows)
     });
 
     QStringList oldKeys;
+    QHash<QString, MessageRow> oldRows;
     for (int v : std::as_const(m_visible)) {
         oldKeys.append(m_all.at(v).key());
+        oldRows.insert(oldKeys.constLast(), m_all.at(v));
     }
     const QList<MessageRow> oldAll = m_all;
     const QList<int> oldVisible = m_visible;
+    const QHash<QString, int> oldThreadCounts = m_threadCounts;
+    // Only rows whose shown details changed are redrawn. Telling the list
+    // every row changed on every reload re-ran every delegate's bindings
+    // many times a second while a big mailbox synced, which kept QML's
+    // garbage collector busy enough to crash Qt 6.8.
+    const auto announceChanged = [this, &oldRows, &oldThreadCounts]() {
+        for (int j = 0; j < m_visible.size(); ++j) {
+            const MessageRow &now = m_all.at(m_visible.at(j));
+            const auto was = oldRows.constFind(now.key());
+            if (was == oldRows.constEnd()) {
+                continue;
+            }
+            const QString t = topic(now.subject);
+            if (!(*was == now) || oldThreadCounts.value(t, 1) != m_threadCounts.value(t, 1)) {
+                Q_EMIT dataChanged(index(j), index(j));
+            }
+        }
+    };
     m_all = sorted;
     m_visible.clear();
     applyFilter();
@@ -228,9 +248,7 @@ void MessageModel::reset(const QList<MessageRow> &rows)
         newKeys.append(m_all.at(v).key());
     }
     if (oldKeys == newKeys) {
-        if (!m_visible.isEmpty()) {
-            Q_EMIT dataChanged(index(0), index(m_visible.size() - 1));
-        }
+        announceChanged();
         Q_EMIT countChanged();
         return;
     }
@@ -259,7 +277,12 @@ void MessageModel::reset(const QList<MessageRow> &rows)
     // show both at once.
     const qsizetype changes = (oldKeys.size() - oldCommon.size()) + (newKeys.size() - newCommon.size());
     if (oldCommon != newCommon || oldCommon.isEmpty() || changes > 20) {
+        // The views still hold the old rows until the reset begins.
+        m_all = oldAll;
+        m_visible = oldVisible;
         beginResetModel();
+        m_all = sorted;
+        m_visible = newVisible;
         endResetModel();
         Q_EMIT countChanged();
         return;
@@ -286,9 +309,7 @@ void MessageModel::reset(const QList<MessageRow> &rows)
             endInsertRows();
         }
     }
-    if (!m_visible.isEmpty()) {
-        Q_EMIT dataChanged(index(0), index(m_visible.size() - 1));
-    }
+    announceChanged();
     Q_EMIT countChanged();
 }
 

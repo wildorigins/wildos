@@ -462,6 +462,12 @@ QObject *showSplash(QQmlApplicationEngine *engine, bool calendar)
 
 int main(int argc, char *argv[])
 {
+    // Qt 6.8's QML garbage collector works in slices between frames, and a
+    // big mailbox syncing crashed Mail inside it (QV4::Heap::Base::mark,
+    // known Qt 6.8 bugs). Collecting in one go avoids that path.
+    if (!qEnvironmentVariableIsSet("QV4_GC_TIMELIMIT")) {
+        qputenv("QV4_GC_TIMELIMIT", "0");
+    }
     // One program: wildos-calendar is a link to it, and opens Mail's window
     // on its Calendar tab; --new-window gives Calendar a window of its own
     // (the rail's Open in new window), --reminders runs without a window.

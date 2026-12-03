@@ -1,3 +1,11 @@
+wildos-mail (0.2.19) trixie; urgency=medium
+
+  * Mail no longer crashes a few seconds after opening while a large
+    mailbox syncs, and the message list redraws only the rows that
+    changed.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 10:40:00 +0000
+
 wildos-mail (0.2.18) trixie; urgency=medium
 
   * Animations use one ease out and settle on their target without

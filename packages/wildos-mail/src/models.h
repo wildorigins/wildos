@@ -86,6 +86,8 @@ struct MessageRow {
     QString toAddress;
     QDateTime snoozedUntil;
 
+    bool operator==(const MessageRow &) const = default;
+
     QString key() const
     {
         return accountId + QLatin1Char('\x1f') + folder + QLatin1Char('\x1f') + uid;
