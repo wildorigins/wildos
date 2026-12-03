@@ -1,5 +1,6 @@
 #include "edgeapp.h"
 #include "edgeconfig.h"
+#include "shadowprovider.h"
 
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
@@ -45,6 +46,7 @@ int main(int argc, char *argv[])
     });
 
     QQmlApplicationEngine engine;
+    engine.addImageProvider(QStringLiteral("edgeshadow"), new ShadowProvider);
     engine.loadFromModule("org.wildos.edgewidgets", "Main");
     if (engine.rootObjects().isEmpty()) {
         return 1;
