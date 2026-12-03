@@ -12,13 +12,13 @@ UI.Dialog {
     id: source
 
     property string key
-    property string body
+    property string rawText
     property bool loading: false
     property bool saveFailed: false
 
     function ask(k) {
         key = k;
-        body = "";
+        rawText = "";
         loading = true;
         saveFailed = false;
         MailEngine.loadSource(k);
@@ -32,7 +32,7 @@ UI.Dialog {
         target: MailEngine
         function onSourceReady(k, text) {
             if (k === source.key) {
-                source.body = text;
+                source.rawText = text;
                 source.loading = false;
             }
         }
@@ -67,7 +67,7 @@ UI.Dialog {
                 selectByMouse: true
                 wrapMode: TextEdit.WrapAnywhere
                 textFormat: TextEdit.PlainText
-                text: source.body
+                text: source.rawText
                 // The system's fixed-width face, so headers line up.
                 font.family: "monospace"
                 font.pixelSize: 12
@@ -86,7 +86,7 @@ UI.Dialog {
         defaultSuffix: "eml"
         nameFilters: [qsTr("Email messages (*.eml)"), qsTr("Text files (*.txt)")]
         currentFolder: StandardPaths.writableLocation(StandardPaths.DocumentsLocation)
-        onAccepted: source.saveFailed = !MailEngine.saveText(selectedFile, source.body)
+        onAccepted: source.saveFailed = !MailEngine.saveText(selectedFile, source.rawText)
     }
     UI.Label {
         Layout.fillWidth: true
@@ -100,7 +100,7 @@ UI.Dialog {
     buttons: [
         UI.Button {
             text: qsTr("Copy")
-            enabled: !source.loading && source.body.length > 0
+            enabled: !source.loading && source.rawText.length > 0
             onClicked: {
                 sourceText.selectAll();
                 sourceText.copy();
@@ -109,7 +109,7 @@ UI.Dialog {
         },
         UI.Button {
             text: qsTr("Save as…")
-            enabled: !source.loading && source.body.length > 0
+            enabled: !source.loading && source.rawText.length > 0
             onClicked: saveDialog.open()
         },
         UI.Button {

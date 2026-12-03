@@ -1,3 +1,9 @@
+wildos-mail (0.2.23) trixie; urgency=medium
+
+  * Mail opens again. The last update stopped its window from loading.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 16:20:00 +0000
+
 wildos-mail (0.2.22) trixie; urgency=medium
 
   * The rule editor and quick steps windows are wide enough for their
