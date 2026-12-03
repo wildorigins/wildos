@@ -4,8 +4,13 @@
 # the Store puts Steam in the user's own Flatpak installation, so the
 # overlay goes there too. Valve's own Steam package runs games with this
 # PC's programs, so there it is Debian's mangohud (system, as root through
-# pkexec, org.wildos.settings.game-overlay), and Wild OS Proton's
-# wildos-run turns it on in each game it starts while it is installed.
+# pkexec, org.wildos.settings.game-overlay), 64-bit and 32-bit. Steam's
+# menu entry is then shadowed in ~/.local/share/applications by one that
+# starts Steam through steam-overlay, which sets MangoHud up the way its own
+# `mangohud` command does (MANGOHUD=1 for Vulkan, its OpenGL library
+# preloaded), so every game Steam starts inherits it: native or Proton,
+# Vulkan or OpenGL. Wild OS Proton's wildos-run also sets MANGOHUD=1, so
+# Windows games show it before Steam has been restarted.
 #
 # The overlay is MangoHud's Vulkan layer as a Flatpak extension, on the
 # branch of Steam's own runtime (a layer on another branch is never loaded).
@@ -23,6 +28,7 @@
 #
 #   on | off          install or remove the layer and set Steam's overrides
 #   system on | off   install or remove Debian's mangohud
+#   steam on | off    shadow Valve's Steam menu entry, or stop shadowing it
 #   config            point Steam at the config files again, without downloading
 #   status            prints on or off
 
@@ -39,6 +45,21 @@ scope=--user
 flatpak info --user "$APP" >/dev/null 2>&1 || scope=--system
 branch=$(flatpak info "$scope" -m "$APP" 2>/dev/null | sed -n 's|^runtime=.*/||p' | head -n 1)
 
+ENTRY="${XDG_DATA_HOME:-$HOME/.local/share}/applications/steam.desktop"
+MARK="X-WildOS-Overlay=true"
+
+steam_entry() {
+    [ -f /usr/share/applications/steam.desktop ] || return 0
+    mkdir -p "${ENTRY%/*}" || return 4
+    # A steam.desktop of the person's own is left alone.
+    if [ -e "$ENTRY" ] && ! grep -qx "$MARK" "$ENTRY"; then
+        return 0
+    fi
+    sed -e 's|^Exec=/usr/bin/steam|Exec=/usr/libexec/wildos/steam-overlay|' \
+        -e "s|^\[Desktop Entry\]\$|&\n$MARK|" \
+        /usr/share/applications/steam.desktop > "$ENTRY.new" && mv "$ENTRY.new" "$ENTRY"
+}
+
 point() {
     flatpak override --user --env=MANGOHUD=1 \
         "--env=MANGOHUD_CONFIGFILE=$CONFIG_DIR/wildos.conf" \
@@ -48,11 +69,26 @@ point() {
 
 case "${1:-} ${2:-}" in
 "system on")
+    packages=mangohud
+    # 32-bit games need the 32-bit layer and library.
+    if dpkg --print-foreign-architectures | grep -qx i386; then
+        packages="$packages mangohud:i386"
+    fi
+    # shellcheck disable=SC2086
     DEBIAN_FRONTEND=noninteractive apt-get -y -q --no-install-recommends \
-        -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold install mangohud >/dev/null || exit 4
+        -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold install $packages >/dev/null || exit 4
     ;;
 "system off")
-    DEBIAN_FRONTEND=noninteractive apt-get -y -q remove mangohud >/dev/null || exit 4
+    DEBIAN_FRONTEND=noninteractive apt-get -y -q remove mangohud 'mangohud:i386' >/dev/null 2>&1 \
+        || DEBIAN_FRONTEND=noninteractive apt-get -y -q remove mangohud >/dev/null || exit 4
+    ;;
+"steam on")
+    steam_entry || exit 4
+    ;;
+"steam off")
+    if [ -f "$ENTRY" ] && grep -qx "$MARK" "$ENTRY"; then
+        rm -f "$ENTRY"
+    fi
     ;;
 "on ")
     if [ -z "$branch" ]; then
@@ -64,7 +100,11 @@ case "${1:-} ${2:-}" in
     point
     ;;
 "config ")
-    point
+    # Valve's entry may have changed since it was shadowed.
+    if [ -f "$ENTRY" ] && grep -qx "$MARK" "$ENTRY"; then
+        steam_entry
+    fi
+    flatpak info "$APP" >/dev/null 2>&1 && point
     ;;
 "off ")
     flatpak override --user --unset-env=MANGOHUD --unset-env=MANGOHUD_CONFIG \
@@ -83,7 +123,7 @@ case "${1:-} ${2:-}" in
     fi
     ;;
 *)
-    echo "usage: $0 on|off | system on|off | config | status" >&2
+    echo "usage: $0 on|off | system on|off | steam on|off | config | status" >&2
     exit 2
     ;;
 esac

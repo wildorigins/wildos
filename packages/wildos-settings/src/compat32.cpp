@@ -334,6 +334,11 @@ void Compat32::setOverlay(bool on)
     if (on ? steamDeb() : hostOverlay()) {
         steps.append({QStringLiteral("pkexec"), overlayHelper, QStringLiteral("system"), on ? QStringLiteral("on") : QStringLiteral("off")});
     }
+    // Steam's menu entry starts it through steam-overlay, so every game it
+    // starts has the overlay, not only the ones through Wild OS Proton.
+    if (on ? steamDeb() : true) {
+        steps.append({overlayHelper, QStringLiteral("steam"), on ? QStringLiteral("on") : QStringLiteral("off")});
+    }
     if (!on || steamInstalled()) {
         steps.append({overlayHelper, on ? QStringLiteral("on") : QStringLiteral("off")});
     }

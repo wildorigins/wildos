@@ -9,8 +9,9 @@ import WildOS.UI as UI
 // transparency, frame rate cap) and the keys that change it in a game.
 // MangoHud draws it; Compat32 writes its settings to ~/.config/MangoHud and
 // settings-game-overlay puts it in Steam: the Flatpak layer for Steam from
-// Flathub, Debian's mangohud for Valve's Steam package (Wild OS Proton turns
-// it on in each game there). It needs 32-bit apps on, as Steam does.
+// Flathub, Debian's mangohud (64-bit and 32-bit) for Valve's Steam package,
+// started through steam-overlay as MangoHud's own command would. It needs
+// 32-bit apps on, as Steam does.
 ColumnLayout {
     id: section
 

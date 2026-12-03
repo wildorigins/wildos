@@ -1,7 +1,8 @@
 wildos-settings (0.1.163) trixie; urgency=medium
 
-  * The performance overlay switch works with Valve's Steam package too: it
-    installs Debian's mangohud, and Wild OS Proton shows it in each game.
+  * The performance overlay switch works with Valve's Steam package too, in
+    every game Steam starts as MangoHud's own command would: native and
+    Windows, Vulkan and OpenGL, 64-bit and 32-bit.
 
  -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 21:45:00 +0000
 

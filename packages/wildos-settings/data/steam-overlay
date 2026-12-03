@@ -1,0 +1,21 @@
+#!/bin/sh
+# Starts Valve's Steam package with the performance overlay set up the way
+# MangoHud's own `mangohud` command does it, so every game Steam starts
+# inherits it. Steam's menu entry points here while the overlay is on in
+# Settings (see settings-game-overlay); if mangohud has gone since, Steam
+# starts as usual.
+
+if ls /usr/share/vulkan/implicit_layer.d/MangoHud*.json >/dev/null 2>&1; then
+    config="${XDG_CONFIG_HOME:-$HOME/.config}/MangoHud"
+    export MANGOHUD=1
+    [ -f "$config/wildos.conf" ] && export MANGOHUD_CONFIGFILE="$config/wildos.conf"
+    [ -f "$config/wildos-presets.conf" ] && export MANGOHUD_PRESETSFILE="$config/wildos-presets.conf"
+    # $LIB is the dynamic linker's, so 32-bit and 64-bit programs each load
+    # their own copy.
+    lib='/usr/$LIB/mangohud/libMangoHud_opengl.so'
+    case ":${LD_PRELOAD-}:" in
+    *":$lib:"*) ;;
+    *) export LD_PRELOAD="${LD_PRELOAD:+$LD_PRELOAD:}$lib" ;;
+    esac
+fi
+exec /usr/bin/steam "$@"
