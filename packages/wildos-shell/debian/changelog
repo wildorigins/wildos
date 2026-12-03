@@ -1,3 +1,11 @@
+wildos-shell (0.1.68) trixie; urgency=medium
+
+  * The clock's calendar and notifications slide in on time on slower PCs
+    instead of waiting off screen, and nothing shows at the screen's edge
+    while they wait.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 10:20:00 +0000
+
 wildos-shell (0.1.67) trixie; urgency=medium
 
   * Drawing, CAD, 3D, map and development apps, games and Windows mode

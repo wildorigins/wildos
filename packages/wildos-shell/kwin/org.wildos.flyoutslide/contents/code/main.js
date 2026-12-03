@@ -23,6 +23,9 @@ const openTime = animationTime(320);
 const closeTime = animationTime(180);
 const quietTime = 34;
 const waitTime = 300;
+// Past the edge by this much more, so the glass's blur and shadow, which
+// reach outside the window, stay off the screen too.
+const clearance = 64;
 
 let pending = [];
 let firstAt = 0;
@@ -41,9 +44,9 @@ function screenOf(w) {
 function offscreen(w) {
     const s = screenOf(w);
     if (w.x + w.width / 2 < s.x + s.width / 2) {
-        return s.x - (w.x + w.width);
+        return s.x - (w.x + w.width) - clearance;
     }
-    return s.x + s.width - w.x;
+    return s.x + s.width - w.x + clearance;
 }
 
 // Scripted effects take only Qt's named curves; OutQuint is the nearest to
@@ -105,11 +108,19 @@ effects.windowAdded.connect(w => {
     pending.push(w);
     if (!w.wildosFlyoutWatched) {
         w.wildosFlyoutWatched = true;
+        // Moving restarts the wait, but never past waitTime: on a slow
+        // machine the card kept settling for most of a second and the panel
+        // sat off screen all that time.
         w.windowFrameGeometryChanged.connect(() => {
-            if (pending.indexOf(w) >= 0) {
-                for (const p of pending) {
-                    hold(p);
-                }
+            if (pending.indexOf(w) < 0) {
+                return;
+            }
+            if (Date.now() - firstAt >= waitTime) {
+                release();
+                return;
+            }
+            for (const p of pending) {
+                hold(p);
             }
         });
     }
