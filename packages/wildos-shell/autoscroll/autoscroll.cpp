@@ -9,7 +9,10 @@
 #include <core/inputdevice.h>
 #include <pointer_input.h>
 
+#include <QFile>
+#include <QHash>
 #include <QLineF>
+#include <QStandardPaths>
 
 #include <cmath>
 
@@ -33,7 +36,58 @@ const char *const ownMiddleButton[] = {
     "libreoffice", "soffice",
     "konsole", "terminal", "kitty", "alacritty", "foot", "wezterm",
     "steam", "lutris", "heroic", "gamescope", "wine", ".exe",
+    // Windows mode apps are real Windows apps with their own middle button.
+    "wildos-rdp", "wildos-winmode",
 };
+
+// Kinds of app that pan or orbit with the middle button held (CAD, 3D,
+// drawing, maps, editors with timelines, games). On Windows they keep it,
+// as autoscroll there is something each app does for itself.
+const char *const ownMiddleCategories[] = {
+    "Graphics", "2DGraphics", "3DGraphics", "VectorGraphics", "RasterGraphics", "Engineering",
+    "Science", "Geography", "Maps", "Development", "IDE", "Game", "AudioVideoEditing",
+    "Building",
+};
+
+// Whether the app's .desktop entry lets autoscroll in. A window with no
+// entry to read is some app run from a file (an AppImage, a CAD package
+// unpacked in a folder) that may well pan with the middle button, so it is
+// left alone too.
+bool desktopEntryWelcomes(const QString &desktopFileName)
+{
+    static QHash<QString, bool> known;
+    if (desktopFileName.isEmpty()) {
+        return false;
+    }
+    const auto found = known.constFind(desktopFileName);
+    if (found != known.constEnd()) {
+        return *found;
+    }
+    QString id = desktopFileName;
+    if (!id.endsWith(QLatin1String(".desktop"))) {
+        id += QLatin1String(".desktop");
+    }
+    bool welcome = false;
+    QFile file(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QLatin1String("applications/") + id));
+    if (file.open(QIODevice::ReadOnly)) {
+        welcome = true;
+        while (!file.atEnd()) {
+            const QString line = QString::fromUtf8(file.readLine()).trimmed();
+            if (!line.startsWith(QLatin1String("Categories="))) {
+                continue;
+            }
+            const QStringList categories = line.mid(11).split(QLatin1Char(';'), Qt::SkipEmptyParts);
+            for (const char *own : ownMiddleCategories) {
+                if (categories.contains(QLatin1String(own))) {
+                    welcome = false;
+                }
+            }
+            break;
+        }
+    }
+    known.insert(desktopFileName, welcome);
+    return welcome;
+}
 
 qreal along(qreal offset)
 {
@@ -78,7 +132,7 @@ bool Autoscroll::wanted(KWin::Window *window)
             return false;
         }
     }
-    return true;
+    return desktopEntryWelcomes(window->desktopFileName());
 }
 
 void Autoscroll::start(const QPointF &origin)
