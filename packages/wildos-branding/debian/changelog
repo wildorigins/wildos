@@ -1,3 +1,10 @@
+wildos-branding (0.1.165) trixie; urgency=medium
+
+  * The resize arrows at window edges and corners are white with a thin
+    dark outline and wide heads, matching the mouse pointer.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 12:20:00 +0000
+
 wildos-branding (0.1.164) trixie; urgency=medium
 
   * Weather finds Vietnam's provinces, districts and wards, by today's

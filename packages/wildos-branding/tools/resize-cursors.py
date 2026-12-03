@@ -30,19 +30,14 @@ NOMINAL = 24
 SIZES = [12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72]
 CENTRE = 16
 
-# The arrow lying left to right, centred on the canvas, measured from
-# Windows 11's own aero_ew at 32 px: 23 px tip to tip and 9 px across the
-# heads with their edge, 5 px long heads, and a shaft one white pixel wide
-# between two black ones. The edge is drawn outside these points, which sit
-# on whole pixels at the 32 px size so the lines stay sharp.
-ARROW = [(5, 15.5), (9, 12), (9, 15), (23, 15), (23, 12), (27, 15.5),
-         (23, 19), (23, 16), (9, 16), (9, 19)]
-
-# The corner arrow is drawn on its own rather than turned: Windows gives it
-# right-angled heads whose sides run along the window edges (aero_nwse at
-# 32 px is 17 px square), joined by a slim shaft. Top left to bottom right.
-DIAGONAL = [(8, 8), (14, 8), (11.7, 10.3), (21.7, 20.3), (24, 18), (24, 24),
-            (18, 24), (20.3, 21.7), (10.3, 11.7), (8, 14)]
+# The arrow lying left to right, centred on the canvas: 24 px tip to tip,
+# wide 45 degree heads 9 px across, and a white shaft 2 px thick inside a
+# 1 px outline. The outline runs along half pixels at the 32 px size, so it
+# lands on whole pixels and stays sharp. The corner arrows are this one
+# turned, which puts the sides of their heads along the window's edges, as
+# on Windows.
+ARROW = [(4, 16), (8.5, 11.5), (8.5, 14.5), (23.5, 14.5), (23.5, 11.5), (28, 16),
+         (23.5, 20.5), (23.5, 17.5), (8.5, 17.5), (8.5, 20.5)]
 
 # Each shape and how far the arrow is turned for it. The sides and corners
 # get the same arrows, as on Windows.
@@ -58,22 +53,17 @@ XCURSOR_IMAGE = 0xFFFD0002
 
 
 def svg(angle):
-    if angle in (45, -45):
-        points = " ".join("%g,%g" % p for p in DIAGONAL)
-        # The other diagonal is the mirror image.
-        turn = 'transform="matrix(-1 0 0 1 %d 0)"' % CANVAS if angle < 0 else ""
-    else:
-        points = " ".join("%g,%g" % p for p in ARROW)
-        turn = 'transform="rotate(%d %d %d)"' % (angle, CENTRE, CENTRE)
-    # A soft shadow below and right, as Breeze's; then the dark edge, drawn
-    # under the white so 1 px of it shows all round.
+    points = " ".join("%g,%g" % p for p in ARROW)
+    turn = 'transform="rotate(%d %d %d)"' % (angle, CENTRE, CENTRE)
+    # White with a thin dark outline, as the pointer is, and its soft shadow
+    # 1 px below (blur .657, 20%) so it stays clear on white pages.
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{CANVAS}" height="{CANVAS}" viewBox="0 0 {CANVAS} {CANVAS}">
   <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-    <feGaussianBlur stdDeviation="0.8"/>
+    <feGaussianBlur stdDeviation="0.657"/>
   </filter>
   <g {turn}>
-    <polygon points="{points}" transform="translate(0.6 0.9)" fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="round" opacity="0.28" filter="url(#shadow)"/>
-    <polygon points="{points}" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" paint-order="stroke"/>
+    <polygon points="{points}" transform="translate(0 1)" fill="#000" stroke="#000" stroke-width="1" opacity="0.2" filter="url(#shadow)"/>
+    <polygon points="{points}" fill="#fff" stroke="#1b1e20" stroke-width="1" stroke-linejoin="miter" stroke-miterlimit="4"/>
   </g>
 </svg>
 """
