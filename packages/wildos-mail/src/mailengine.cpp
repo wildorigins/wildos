@@ -19,6 +19,7 @@
 #include "composer.h"
 #include "microsoftsignin.h"
 #include <QSaveFile>
+#include <QSslSocket>
 #include <QJsonDocument>
 #include <QJsonArray>
 #include <QFileInfo>
@@ -223,6 +224,9 @@ MessageRow rowFrom(const QString &accountId, const QString &folder, CamelMessage
     if (const gchar *snooze = camel_message_info_get_user_tag(mi, "wildos-snooze")) {
         r.snoozedUntil = QDateTime::fromString(str(snooze), Qt::ISODate);
     }
+    if (const gchar *due = camel_message_info_get_user_tag(mi, "due-by")) {
+        r.due = QDateTime::fromString(str(due), Qt::ISODate);
+    }
     return r;
 }
 
@@ -322,6 +326,7 @@ MailEngine::MailEngine(QObject *parent)
         }, Qt::QueuedConnection);
     });
     loadRules();
+    loadJunkLists();
     loadSignatures();
     m_messageModel->folderName = [this](const QString &accountId, const QString &folder) {
         return folderLabel(accountId, folder);
@@ -956,6 +961,19 @@ void MailEngine::rebuildFolderModel()
             }
             entries.append(e);
         }
+        // Folders added to Favourites, in the order they were added.
+        for (const QString &item : QSettings().value(QStringLiteral("mail/favourites")).toStringList()) {
+            const QString accountId = item.section(keySep, 0, 0);
+            const QString fullName = item.section(keySep, 1);
+            for (const FolderEntry &f : m_live.value(accountId).folders) {
+                if (f.fullName == fullName) {
+                    FolderEntry e = f;
+                    e.accountId = accountId;
+                    e.depth = 1;
+                    entries.append(e);
+                }
+            }
+        }
     }
 
     for (const Account &a : accounts) {
@@ -1297,6 +1315,11 @@ void MailEngine::reloadMessages()
                 checkNewMail(accountId, *folderRows);
             }
             m_folderRows.insert(folderKey, *folderRows);
+            for (const FolderEntry &f : m_live.value(accountId).folders) {
+                if (folderKey == accountId + keySep + f.fullName && f.role == QLatin1String("junk")) {
+                    applyJunkLists(f.role, *folderRows);
+                }
+            }
             if (generation == m_generation) {
                 showFolderRows(folderKey);
             }
@@ -1351,23 +1374,91 @@ void MailEngine::checkNewMail(const QString &accountId, const QList<MessageRow> 
     Live &live = m_live[accountId];
     m_lastInbox.insert(accountId, inboxRows);
     QList<MessageRow> arrived;
+    QSet<QString> now;
     for (const MessageRow &r : inboxRows) {
+        now.insert(r.uid);
         if (live.inboxPrimed && !live.knownInboxUids.contains(r.uid)) {
             arrived.append(r);
         }
     }
-    const QSet<QString> handled = applyRules(arrived);
+    live.knownInboxUids.unite(now);
+    live.inboxPrimed = live.connected || live.inboxPrimed;
+    applyJunkLists(QStringLiteral("inbox"), inboxRows);
+    applySweeps(accountId, inboxRows);
+    if (arrived.isEmpty()) {
+        return;
+    }
+
+    // Rules that look inside the message need its text, which Camel searches
+    // off the main thread; the rest of the arrival waits for that answer so
+    // the rules still run in their order.
+    QStringList bodyTexts;
+    for (const QVariant &v : std::as_const(m_rules)) {
+        const QVariantMap rule = v.toMap();
+        if (!rule.value(QStringLiteral("enabled"), true).toBool() || rule.value(QStringLiteral("accountId")).toString() != accountId) {
+            continue;
+        }
+        for (const QVariant &c : rule.value(QStringLiteral("conditions")).toList()) {
+            const QVariantMap condition = c.toMap();
+            const QString text = condition.value(QStringLiteral("text")).toString().trimmed();
+            if (condition.value(QStringLiteral("field")).toString() == QLatin1String("body") && !text.isEmpty() && !bodyTexts.contains(text)) {
+                bodyTexts.append(text);
+            }
+        }
+    }
+    if (bodyTexts.isEmpty()) {
+        processArrived(accountId, arrived);
+        return;
+    }
+    const QString full = arrived.first().folder;
+    QStringList uids;
+    for (const MessageRow &r : std::as_const(arrived)) {
+        uids.append(r.uid);
+    }
+    auto hits = std::make_shared<QSet<QString>>();
+    run([this, accountId, full, uids, bodyTexts, hits]() {
+        CamelFolder *folder = folderSync(accountId, full, nullptr);
+        if (!folder) {
+            return;
+        }
+        QString uidList;
+        for (const QString &uid : uids) {
+            uidList += QStringLiteral(" \"") + uid + QLatin1Char('"');
+        }
+        for (const QString &text : bodyTexts) {
+            QString quoted = text;
+            quoted.replace(QLatin1Char('\\'), QStringLiteral("\\\\")).replace(QLatin1Char('"'), QStringLiteral("\\\""));
+            const QByteArray expression = QStringLiteral("(match-all (and (uid%1) (body-contains \"%2\")))").arg(uidList, quoted).toUtf8();
+            GPtrArray *found = camel_folder_search_by_expression(folder, expression.constData(), nullptr, nullptr);
+            if (!found) {
+                continue;
+            }
+            for (guint i = 0; i < found->len; ++i) {
+                hits->insert(str(static_cast<const char *>(found->pdata[i])) + keySep + text);
+            }
+            camel_folder_search_free(folder, found);
+        }
+    }, [this, accountId, arrived, hits]() {
+        m_bodyHits = *hits;
+        processArrived(accountId, arrived);
+        m_bodyHits.clear();
+    });
+}
+
+void MailEngine::processArrived(const QString &accountId, const QList<MessageRow> &arrived)
+{
+    QSet<QString> handled = applyRules(arrived);
+    for (const MessageRow &r : arrived) {
+        if (listed(m_blocked, r.fromAddress) && !listed(m_safe, r.fromAddress)) {
+            handled.insert(r.key());
+        }
+    }
     sendAutoReplies(accountId, arrived, handled);
-    QSet<QString> now;
-    for (const MessageRow &r : inboxRows) {
-        now.insert(r.uid);
-        if (live.inboxPrimed && r.unread && !live.knownInboxUids.contains(r.uid) && !handled.contains(r.key())
-            && r.date > QDateTime::currentDateTime().addDays(-1)) {
+    for (const MessageRow &r : arrived) {
+        if (r.unread && !handled.contains(r.key()) && r.date > QDateTime::currentDateTime().addDays(-1)) {
             Q_EMIT newMail(r.key(), r.fromName, r.subject, r.preview);
         }
     }
-    live.knownInboxUids.unite(now);
-    live.inboxPrimed = live.connected || live.inboxPrimed;
 }
 
 QString MailEngine::defaultAccount() const
@@ -2073,7 +2164,7 @@ QVariantList MailEngine::moveTargets(const QString &accountId) const
     return list;
 }
 
-void MailEngine::createFolder(const QString &accountId, const QString &name)
+void MailEngine::createFolder(const QString &accountId, const QString &name, const QString &parentFullName)
 {
     if (!m_live.contains(accountId) || name.trimmed().isEmpty()) {
         return;
@@ -2082,9 +2173,10 @@ void MailEngine::createFolder(const QString &accountId, const QString &name)
     g_object_ref(store);
     auto error = std::make_shared<QString>();
     const QByteArray n = name.trimmed().toUtf8();
-    run([store, n, error]() {
+    const QByteArray parent = parentFullName.toUtf8();
+    run([store, n, parent, error]() {
         GError *gerror = nullptr;
-        if (CamelFolderInfo *fi = camel_store_create_folder_sync(store, nullptr, n.constData(), nullptr, &gerror)) {
+        if (CamelFolderInfo *fi = camel_store_create_folder_sync(store, parent.isEmpty() ? nullptr : parent.constData(), n.constData(), nullptr, &gerror)) {
             camel_folder_info_free(fi);
         } else {
             *error = plainError(gerror, tr("The folder couldn't be created. Try again in a moment."));
@@ -2273,6 +2365,7 @@ void MailEngine::findFlagged()
                 {QStringLiteral("subject"), r.subject.isEmpty() ? tr("(No subject)") : r.subject},
                 {QStringLiteral("from"), r.fromName.isEmpty() ? r.fromAddress : r.fromName},
                 {QStringLiteral("date"), r.date},
+                {QStringLiteral("due"), r.due.isValid() ? QVariant(r.due) : QVariant()},
             };
         }
         Q_EMIT flaggedFound(out);
@@ -2516,7 +2609,7 @@ void MailEngine::setRules(const QVariantList &rules)
 namespace
 {
 // Whether one rule's conditions hold for a message: any of them, or all.
-bool ruleMatches(const QVariantMap &rule, const MessageRow &r)
+bool ruleMatches(const QVariantMap &rule, const MessageRow &r, const QSet<QString> &bodyHits = {})
 {
     const QVariantList conditions = rule.value(QStringLiteral("conditions")).toList();
     if (conditions.isEmpty()) {
@@ -2532,6 +2625,15 @@ bool ruleMatches(const QVariantMap &rule, const MessageRow &r)
             holds = r.list;
         } else if (field == QLatin1String("attachment")) {
             holds = r.attachment;
+        } else if (field == QLatin1String("body")) {
+            holds = !text.isEmpty() && bodyHits.contains(r.uid + keySep + text);
+        } else if (field == QLatin1String("larger") || field == QLatin1String("smaller")) {
+            // Sizes are given in KB, as Outlook asks for them.
+            const qint64 limit = condition.value(QStringLiteral("size")).toLongLong() * 1024;
+            holds = limit > 0 && (field == QLatin1String("larger") ? r.size > limit : r.size < limit);
+        } else if (field == QLatin1String("before") || field == QLatin1String("after")) {
+            const QDate day = QDate::fromString(condition.value(QStringLiteral("date")).toString(), Qt::ISODate);
+            holds = day.isValid() && (field == QLatin1String("before") ? r.date.date() < day : r.date.date() > day);
         } else if (!text.isEmpty()) {
             const QString haystack = field == QLatin1String("subject") ? r.subject
                 : field == QLatin1String("to")                         ? r.to + QLatin1Char(' ') + r.toAddress
@@ -2566,8 +2668,11 @@ QSet<QString> MailEngine::applyRules(const QList<MessageRow> &rows, const QStrin
             if (!onlyRule.isEmpty() && rule.value(QStringLiteral("id")).toString() != onlyRule) {
                 continue;
             }
+            if (rule.contains(QStringLiteral("sweep"))) {
+                continue;
+            }
             if ((onlyRule.isEmpty() && !rule.value(QStringLiteral("enabled"), true).toBool())
-                || rule.value(QStringLiteral("accountId")).toString() != r.accountId || !ruleMatches(rule, r)) {
+                || rule.value(QStringLiteral("accountId")).toString() != r.accountId || !ruleMatches(rule, r, m_bodyHits)) {
                 continue;
             }
             for (const QVariant &a : rule.value(QStringLiteral("actions")).toList()) {
@@ -2578,7 +2683,7 @@ QSet<QString> MailEngine::applyRules(const QList<MessageRow> &rows, const QStrin
                     if (!folder.isEmpty() && folder != r.folder) {
                         moveOf.insert(r.key(), QStringLiteral("move\x1f") + folder);
                     }
-                } else if (type == QLatin1String("archive") || type == QLatin1String("delete")) {
+                } else if (type == QLatin1String("archive") || type == QLatin1String("delete") || type == QLatin1String("junk")) {
                     moveOf.insert(r.key(), type);
                 } else if (type == QLatin1String("pin")) {
                     if (!r.pinned) {
@@ -2613,6 +2718,8 @@ QSet<QString> MailEngine::applyRules(const QList<MessageRow> &rows, const QStrin
             archiveKeys(it.value());
         } else if (it.key() == QLatin1String("delete")) {
             removeKeys(it.value());
+        } else if (it.key() == QLatin1String("junk")) {
+            junkKeys(it.value());
         }
     }
     m_quiet = false;
@@ -2706,7 +2813,8 @@ void MailEngine::loadAutoReply(const QString &accountId)
                                            {QStringLiteral("end"), account->autoReplyEnd},
                                            {QStringLiteral("subject"), account->autoReplySubject},
                                            {QStringLiteral("audience"), account->autoReplyAudience},
-                                           {QStringLiteral("server"), false}});
+                                           {QStringLiteral("server"), false},
+                                           {QStringLiteral("sieve"), QSettings().value(QStringLiteral("autoReplyOnServer/") + accountId, false).toBool()}});
         return;
     }
     const QString refresh = Session::instance().password(accountId);
@@ -2743,6 +2851,130 @@ void MailEngine::loadAutoReply(const QString &accountId)
     });
 }
 
+namespace
+{
+// ManageSieve (RFC 5804) on the IMAP server's host: where a provider runs
+// it, automatic replies become a Sieve vacation script and go out from the
+// server while this PC is off, as Microsoft's do. The script is Mail's own;
+// a provider with someone else's script active is left alone.
+const QString sieveScriptName = QStringLiteral("wildos-automatic-reply");
+
+bool sieveRead(QSslSocket &socket, QString *last, QStringList *lines = nullptr)
+{
+    for (;;) {
+        while (!socket.canReadLine()) {
+            if (!socket.waitForReadyRead(15000)) {
+                return false;
+            }
+        }
+        const QString line = QString::fromUtf8(socket.readLine()).trimmed();
+        if (line.startsWith(QLatin1String("OK")) || line.startsWith(QLatin1String("NO")) || line.startsWith(QLatin1String("BYE"))) {
+            *last = line;
+            return line.startsWith(QLatin1String("OK"));
+        }
+        if (lines) {
+            lines->append(line);
+        }
+    }
+}
+
+bool sieveSend(QSslSocket &socket, const QByteArray &command, QString *last, QStringList *lines = nullptr)
+{
+    socket.write(command);
+    socket.flush();
+    return sieveRead(socket, last, lines);
+}
+
+QByteArray sieveQuoted(const QString &text)
+{
+    QString t = text;
+    t.replace(QLatin1Char('\\'), QStringLiteral("\\\\")).replace(QLatin1Char('"'), QStringLiteral("\\\""));
+    return "\"" + t.toUtf8() + "\"";
+}
+
+// Returns false with *unsupported set when the server has no ManageSieve,
+// or holds a script of someone else's that Mail mustn't replace.
+bool sieveVacation(const QString &host, const QString &user, const QString &password, const QByteArray &script, QString *error, bool *unsupported)
+{
+    *unsupported = true;
+    QSslSocket socket;
+    socket.connectToHost(host, 4190);
+    if (!socket.waitForConnected(8000)) {
+        return false;
+    }
+    QString last;
+    QStringList caps;
+    if (!sieveRead(socket, &last, &caps)) {
+        return false;
+    }
+    if (caps.join(QLatin1Char(' ')).contains(QLatin1String("\"STARTTLS\""), Qt::CaseInsensitive)) {
+        if (!sieveSend(socket, "STARTTLS\r\n", &last)) {
+            return false;
+        }
+        socket.startClientEncryption();
+        if (!socket.waitForEncrypted(10000)) {
+            return false;
+        }
+        caps.clear();
+        if (!sieveRead(socket, &last, &caps)) {
+            return false;
+        }
+    } else {
+        // Mail never sends a password over a connection that isn't encrypted.
+        return false;
+    }
+    if (!caps.join(QLatin1Char(' ')).contains(QLatin1String("vacation"), Qt::CaseInsensitive)) {
+        return false;
+    }
+    const QByteArray plain = QByteArray("\0", 1) + user.toUtf8() + QByteArray("\0", 1) + password.toUtf8();
+    if (!sieveSend(socket, "AUTHENTICATE \"PLAIN\" \"" + plain.toBase64() + "\"\r\n", &last)) {
+        *unsupported = false;
+        *error = MailEngine::tr("Your email provider didn't accept the sign-in for automatic replies.");
+        return false;
+    }
+    QStringList scripts;
+    if (!sieveSend(socket, "LISTSCRIPTS\r\n", &last, &scripts)) {
+        return false;
+    }
+    for (const QString &line : std::as_const(scripts)) {
+        if (line.endsWith(QLatin1String("ACTIVE"), Qt::CaseInsensitive) && !line.contains(sieveScriptName)) {
+            return false;
+        }
+    }
+    *unsupported = false;
+    if (script.isEmpty()) {
+        sieveSend(socket, "SETACTIVE \"\"\r\n", &last);
+        sieveSend(socket, "DELETESCRIPT " + sieveQuoted(sieveScriptName) + "\r\n", &last);
+    } else {
+        const QByteArray put = "PUTSCRIPT " + sieveQuoted(sieveScriptName) + " {" + QByteArray::number(script.size()) + "+}\r\n" + script + "\r\n";
+        if (!sieveSend(socket, put, &last) || !sieveSend(socket, "SETACTIVE " + sieveQuoted(sieveScriptName) + "\r\n", &last)) {
+            *error = MailEngine::tr("Your email provider didn't save the automatic reply. %1").arg(last);
+            return false;
+        }
+    }
+    sieveSend(socket, "LOGOUT\r\n", &last);
+    return true;
+}
+
+QByteArray vacationScript(const Account &account)
+{
+    QByteArray script = "require [\"vacation\", \"date\", \"relational\"];\r\n";
+    QByteArray vacation = "vacation :days 1";
+    if (!account.autoReplySubject.isEmpty()) {
+        vacation += " :subject " + sieveQuoted(account.autoReplySubject);
+    }
+    vacation += " " + sieveQuoted(account.autoReplyMessage) + ";";
+    if (account.autoReplyStart.isValid() && account.autoReplyEnd.isValid()) {
+        script += "if allof (currentdate :value \"ge\" \"iso8601\" " + sieveQuoted(account.autoReplyStart.toUTC().toString(Qt::ISODate))
+            + ", currentdate :value \"le\" \"iso8601\" " + sieveQuoted(account.autoReplyEnd.toUTC().toString(Qt::ISODate)) + ") {\r\n    "
+            + vacation + "\r\n}\r\n";
+    } else {
+        script += vacation + "\r\n";
+    }
+    return script;
+}
+}
+
 void MailEngine::saveAutoReply(const QString &accountId, const QVariantMap &settings)
 {
     const Account *found = m_store.find(accountId);
@@ -2766,7 +2998,29 @@ void MailEngine::saveAutoReply(const QString &accountId, const QVariantMap &sett
         account.autoReplySubject = settings.value(QStringLiteral("subject")).toString().trimmed();
         account.autoReplyAudience = settings.value(QStringLiteral("audience"), QStringLiteral("all")).toString();
         m_store.update(account);
-        Q_EMIT autoReplySaved(accountId, true, {}, false);
+        if (account.auth != QLatin1String("password") || account.imapHost.isEmpty()) {
+            Q_EMIT autoReplySaved(accountId, true, {}, false);
+            return;
+        }
+        // Tried on the provider's ManageSieve first; Mail sends the replies
+        // itself only where the provider can't.
+        const QString host = account.imapHost;
+        const QString user = account.user;
+        const QString password = Session::instance().password(accountId);
+        const QByteArray script = enabled && !message.isEmpty() ? vacationScript(account) : QByteArray();
+        auto error = std::make_shared<QString>();
+        auto unsupported = std::make_shared<bool>(true);
+        auto done = std::make_shared<bool>(false);
+        run([host, user, password, script, error, unsupported, done]() {
+            *done = sieveVacation(host, user, password, script, error.get(), unsupported.get());
+        }, [this, accountId, error, unsupported, done]() {
+            QSettings().setValue(QStringLiteral("autoReplyOnServer/") + accountId, *done);
+            if (!*done && !*unsupported && !error->isEmpty()) {
+                Q_EMIT autoReplySaved(accountId, false, *error, false);
+            } else {
+                Q_EMIT autoReplySaved(accountId, true, {}, false);
+            }
+        });
         return;
     }
     const QString audience = settings.value(QStringLiteral("audience"), QStringLiteral("all")).toString();
@@ -2808,6 +3062,11 @@ void MailEngine::sendAutoReplies(const QString &accountId, const QList<MessageRo
 {
     const Account *account = m_store.find(accountId);
     if (!account || !account->autoReply || account->auth == QLatin1String("microsoft") || arrived.isEmpty()) {
+        return;
+    }
+    // The provider's Sieve vacation sends them; sending here too would
+    // answer everyone twice.
+    if (QSettings().value(QStringLiteral("autoReplyOnServer/") + accountId, false).toBool()) {
         return;
     }
     const QDateTime now = QDateTime::currentDateTime();
@@ -4105,4 +4364,402 @@ void MailEngine::sendOutbox()
             }
         });
     }
+}
+
+namespace
+{
+QString junkListsPath()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation) + QStringLiteral("/junk.json");
+}
+
+QString normalisedSender(const QString &entry)
+{
+    QString e = entry.trimmed().toLower();
+    if (e.startsWith(QLatin1Char('<')) && e.endsWith(QLatin1Char('>'))) {
+        e = e.mid(1, e.size() - 2);
+    }
+    return e;
+}
+}
+
+void MailEngine::loadJunkLists()
+{
+    QFile file(junkListsPath());
+    if (!file.open(QIODevice::ReadOnly)) {
+        return;
+    }
+    const QJsonObject json = QJsonDocument::fromJson(file.readAll()).object();
+    m_blocked = json.value(QStringLiteral("blocked")).toVariant().toStringList();
+    m_safe = json.value(QStringLiteral("safe")).toVariant().toStringList();
+}
+
+void MailEngine::saveJunkLists()
+{
+    QDir().mkpath(QFileInfo(junkListsPath()).absolutePath());
+    QSaveFile file(junkListsPath());
+    if (file.open(QIODevice::WriteOnly)) {
+        file.write(QJsonDocument(QJsonObject{{QStringLiteral("blocked"), QJsonArray::fromStringList(m_blocked)},
+                                             {QStringLiteral("safe"), QJsonArray::fromStringList(m_safe)}})
+                       .toJson());
+        file.commit();
+    }
+    Q_EMIT junkListsChanged();
+}
+
+bool MailEngine::listed(const QStringList &list, const QString &address) const
+{
+    const QString a = normalisedSender(address);
+    if (a.isEmpty()) {
+        return false;
+    }
+    for (const QString &entry : list) {
+        if (entry.startsWith(QLatin1Char('@')) ? a.endsWith(entry) : a == entry) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void MailEngine::addBlockedSender(const QString &entry)
+{
+    const QString e = normalisedSender(entry);
+    if (e.isEmpty() || m_blocked.contains(e)) {
+        return;
+    }
+    // One list or the other: blocking someone takes them off the safe list.
+    m_safe.removeAll(e);
+    m_blocked.append(e);
+    saveJunkLists();
+}
+
+void MailEngine::addSafeSender(const QString &entry)
+{
+    const QString e = normalisedSender(entry);
+    if (e.isEmpty() || m_safe.contains(e)) {
+        return;
+    }
+    m_blocked.removeAll(e);
+    m_safe.append(e);
+    saveJunkLists();
+}
+
+void MailEngine::removeBlockedSender(const QString &entry)
+{
+    if (m_blocked.removeAll(entry) > 0) {
+        saveJunkLists();
+    }
+}
+
+void MailEngine::removeSafeSender(const QString &entry)
+{
+    if (m_safe.removeAll(entry) > 0) {
+        saveJunkLists();
+    }
+}
+
+QString MailEngine::senderOf(const QString &key) const
+{
+    if (const MessageRow *r = m_messageModel->row(key)) {
+        return r->fromAddress;
+    }
+    return {};
+}
+
+QString MailEngine::senderNameOf(const QString &key) const
+{
+    if (const MessageRow *r = m_messageModel->row(key)) {
+        return r->fromName.isEmpty() ? r->fromAddress : r->fromName;
+    }
+    return {};
+}
+
+QVariantMap MailEngine::messageInfo(const QString &key) const
+{
+    const MessageRow *r = m_messageModel->row(key);
+    if (!r) {
+        return {};
+    }
+    return {{QStringLiteral("subject"), r->subject},
+            {QStringLiteral("from"), r->fromName.isEmpty() ? r->fromAddress : r->fromName},
+            {QStringLiteral("address"), r->fromAddress},
+            {QStringLiteral("date"), r->date},
+            {QStringLiteral("preview"), r->preview}};
+}
+
+void MailEngine::blockSender(const QString &key)
+{
+    const QString address = senderOf(key);
+    if (address.isEmpty()) {
+        return;
+    }
+    addBlockedSender(address);
+    if (m_folderRole != QLatin1String("junk")) {
+        junkKeys({key});
+    }
+    Q_EMIT notice(tr("Mail from %1 now goes to Junk email.").arg(address));
+}
+
+void MailEngine::neverBlockSender(const QString &key)
+{
+    const QString address = senderOf(key);
+    if (address.isEmpty()) {
+        return;
+    }
+    addSafeSender(address);
+    if (m_folderRole == QLatin1String("junk")) {
+        notJunk(key);
+    }
+    Q_EMIT notice(tr("Mail from %1 will never go to Junk email.").arg(address));
+}
+
+void MailEngine::applyJunkLists(const QString &role, const QList<MessageRow> &rows)
+{
+    QStringList keys;
+    for (const MessageRow &r : rows) {
+        const bool blocked = listed(m_blocked, r.fromAddress) && !listed(m_safe, r.fromAddress);
+        if (role == QLatin1String("inbox") ? blocked : listed(m_safe, r.fromAddress)) {
+            keys.append(r.key());
+        }
+    }
+    if (keys.isEmpty()) {
+        return;
+    }
+    m_quiet = true;
+    if (role == QLatin1String("inbox")) {
+        junkKeys(keys);
+    } else {
+        for (const QString &key : std::as_const(keys)) {
+            notJunk(key);
+        }
+    }
+    m_quiet = false;
+}
+
+void MailEngine::sweep(const QString &key, int choice, const QString &target)
+{
+    const MessageRow *picked = m_messageModel->row(key);
+    if (!picked) {
+        return;
+    }
+    const QString accountId = picked->accountId;
+    const QString folder = picked->folder;
+    const QString address = normalisedSender(picked->fromAddress);
+    const QList<MessageRow> rows = m_folderRows.value(accountId + keySep + folder);
+    QList<MessageRow> theirs;
+    for (const MessageRow &r : rows) {
+        if (normalisedSender(r.fromAddress) == address) {
+            theirs.append(r);
+        }
+    }
+    std::sort(theirs.begin(), theirs.end(), [](const MessageRow &a, const MessageRow &b) {
+        return a.date > b.date;
+    });
+    QStringList now;
+    const QDateTime tenDaysAgo = QDateTime::currentDateTime().addDays(-10);
+    for (int i = 0; i < theirs.size(); ++i) {
+        if ((choice == 2 && i == 0) || (choice == 3 && theirs[i].date >= tenDaysAgo)) {
+            continue;
+        }
+        now.append(theirs[i].key());
+    }
+    if (!now.isEmpty()) {
+        if (target.isEmpty()) {
+            removeKeys(now);
+        } else {
+            moveKeys(now, target);
+        }
+    }
+    if (choice < 1 || choice > 3) {
+        return;
+    }
+    const QVariantMap action = target.isEmpty() ? QVariantMap{{QStringLiteral("type"), QStringLiteral("delete")}}
+                                                : QVariantMap{{QStringLiteral("type"), QStringLiteral("move")}, {QStringLiteral("folder"), target}};
+    QVariantMap rule{{QStringLiteral("id"), AccountStore::newId()},
+                     {QStringLiteral("name"), tr("Sweep: %1").arg(picked->fromName.isEmpty() ? address : picked->fromName)},
+                     {QStringLiteral("enabled"), true},
+                     {QStringLiteral("accountId"), accountId},
+                     {QStringLiteral("match"), QStringLiteral("any")},
+                     {QStringLiteral("conditions"), QVariantList{QVariantMap{{QStringLiteral("field"), QStringLiteral("from")}, {QStringLiteral("text"), address}}}},
+                     {QStringLiteral("actions"), QVariantList{action}},
+                     {QStringLiteral("stop"), true}};
+    if (choice == 2) {
+        rule.insert(QStringLiteral("sweep"), QStringLiteral("latest"));
+    } else if (choice == 3) {
+        rule.insert(QStringLiteral("sweep"), QStringLiteral("older"));
+        rule.insert(QStringLiteral("days"), 10);
+    }
+    QVariantList rules = m_rules;
+    rules.append(rule);
+    setRules(rules);
+}
+
+void MailEngine::applySweeps(const QString &accountId, const QList<MessageRow> &inboxRows)
+{
+    QHash<QString, QStringList> moves;
+    for (const QVariant &v : std::as_const(m_rules)) {
+        const QVariantMap rule = v.toMap();
+        const QString kind = rule.value(QStringLiteral("sweep")).toString();
+        if (kind.isEmpty() || !rule.value(QStringLiteral("enabled"), true).toBool()
+            || rule.value(QStringLiteral("accountId")).toString() != accountId) {
+            continue;
+        }
+        const QVariantList conditions = rule.value(QStringLiteral("conditions")).toList();
+        const QString address = conditions.isEmpty() ? QString() : normalisedSender(conditions.first().toMap().value(QStringLiteral("text")).toString());
+        QList<MessageRow> theirs;
+        for (const MessageRow &r : inboxRows) {
+            if (!address.isEmpty() && normalisedSender(r.fromAddress) == address) {
+                theirs.append(r);
+            }
+        }
+        std::sort(theirs.begin(), theirs.end(), [](const MessageRow &a, const MessageRow &b) {
+            return a.date > b.date;
+        });
+        const QDateTime cutoff = QDateTime::currentDateTime().addDays(-rule.value(QStringLiteral("days"), 10).toInt());
+        const QVariantList actions = rule.value(QStringLiteral("actions")).toList();
+        const QVariantMap action = actions.isEmpty() ? QVariantMap() : actions.first().toMap();
+        const QString where = action.value(QStringLiteral("type")).toString() == QLatin1String("move")
+            ? action.value(QStringLiteral("folder")).toString()
+            : QString();
+        for (int i = 0; i < theirs.size(); ++i) {
+            if ((kind == QLatin1String("latest") && i == 0) || (kind == QLatin1String("older") && theirs[i].date >= cutoff)) {
+                continue;
+            }
+            moves[where].append(theirs[i].key());
+        }
+    }
+    if (moves.isEmpty()) {
+        return;
+    }
+    m_quiet = true;
+    for (auto it = moves.cbegin(); it != moves.cend(); ++it) {
+        if (it.key().isEmpty()) {
+            removeKeys(it.value());
+        } else {
+            moveKeys(it.value(), it.key());
+        }
+    }
+    m_quiet = false;
+}
+
+void MailEngine::flagFor(const QStringList &keys, const QDateTime &due)
+{
+    const QByteArray when = due.isValid() ? due.toString(Qt::ISODate).toUtf8() : QByteArray();
+    for (const QString &key : keys) {
+        QString accountId, full, uid;
+        if (!splitKey(key, &accountId, &full, &uid)) {
+            continue;
+        }
+        run([this, accountId, full, uid, when]() {
+            if (CamelFolder *folder = folderSync(accountId, full, nullptr)) {
+                if (CamelMessageInfo *mi = camel_folder_get_message_info(folder, uid.toUtf8().constData())) {
+                    camel_message_info_set_flags(mi, CAMEL_MESSAGE_FLAGGED, CAMEL_MESSAGE_FLAGGED);
+                    camel_message_info_set_user_tag(mi, "due-by", when.isEmpty() ? nullptr : when.constData());
+                    camel_message_info_set_user_tag(mi, "completed-on", nullptr);
+                    g_object_unref(mi);
+                }
+            }
+        }, [this]() {
+            reloadMessages();
+        });
+    }
+}
+
+void MailEngine::completeFlag(const QStringList &keys)
+{
+    const QByteArray now = QDateTime::currentDateTime().toString(Qt::ISODate).toUtf8();
+    for (const QString &key : keys) {
+        QString accountId, full, uid;
+        if (!splitKey(key, &accountId, &full, &uid)) {
+            continue;
+        }
+        run([this, accountId, full, uid, now]() {
+            if (CamelFolder *folder = folderSync(accountId, full, nullptr)) {
+                if (CamelMessageInfo *mi = camel_folder_get_message_info(folder, uid.toUtf8().constData())) {
+                    camel_message_info_set_flags(mi, CAMEL_MESSAGE_FLAGGED, 0);
+                    camel_message_info_set_user_tag(mi, "completed-on", now.constData());
+                    g_object_unref(mi);
+                }
+            }
+        }, [this]() {
+            reloadMessages();
+        });
+    }
+}
+
+void MailEngine::clearFlag(const QStringList &keys)
+{
+    for (const QString &key : keys) {
+        QString accountId, full, uid;
+        if (!splitKey(key, &accountId, &full, &uid)) {
+            continue;
+        }
+        run([this, accountId, full, uid]() {
+            if (CamelFolder *folder = folderSync(accountId, full, nullptr)) {
+                if (CamelMessageInfo *mi = camel_folder_get_message_info(folder, uid.toUtf8().constData())) {
+                    camel_message_info_set_flags(mi, CAMEL_MESSAGE_FLAGGED, 0);
+                    camel_message_info_set_user_tag(mi, "due-by", nullptr);
+                    camel_message_info_set_user_tag(mi, "completed-on", nullptr);
+                    g_object_unref(mi);
+                }
+            }
+        }, [this]() {
+            reloadMessages();
+        });
+    }
+}
+
+void MailEngine::loadSource(const QString &key)
+{
+    QString accountId, full, uid;
+    if (!splitKey(key, &accountId, &full, &uid)) {
+        return;
+    }
+    auto text = std::make_shared<QString>();
+    run([this, accountId, full, uid, text]() {
+        GError *error = nullptr;
+        CamelFolder *folder = folderSync(accountId, full, &error);
+        CamelMimeMessage *message = folder ? camel_folder_get_message_sync(folder, uid.toUtf8().constData(), nullptr, &error) : nullptr;
+        if (message) {
+            GByteArray *bytes = g_byte_array_new();
+            CamelStream *stream = camel_stream_mem_new_with_byte_array(bytes);
+            camel_data_wrapper_write_to_stream_sync(CAMEL_DATA_WRAPPER(message), stream, nullptr, nullptr);
+            *text = QString::fromUtf8(reinterpret_cast<const char *>(bytes->data), int(bytes->len));
+            g_object_unref(stream);
+            g_object_unref(message);
+        } else {
+            *text = tr("This message isn't on this PC yet, and the server couldn't be reached.");
+        }
+        g_clear_error(&error);
+    }, [this, key, text]() {
+        Q_EMIT sourceReady(key, *text);
+    });
+}
+
+bool MailEngine::saveText(const QUrl &file, const QString &text) const
+{
+    QSaveFile out(file.isLocalFile() ? file.toLocalFile() : file.toString());
+    if (!out.open(QIODevice::WriteOnly)) {
+        return false;
+    }
+    out.write(text.toUtf8());
+    return out.commit();
+}
+
+bool MailEngine::isFavourite(const QString &accountId, const QString &fullName) const
+{
+    return QSettings().value(QStringLiteral("mail/favourites")).toStringList().contains(accountId + keySep + fullName);
+}
+
+void MailEngine::setFavourite(const QString &accountId, const QString &fullName, bool on)
+{
+    QSettings settings;
+    QStringList list = settings.value(QStringLiteral("mail/favourites")).toStringList();
+    const QString item = accountId + keySep + fullName;
+    list.removeAll(item);
+    if (on) {
+        list.append(item);
+    }
+    settings.setValue(QStringLiteral("mail/favourites"), list);
+    rebuildFolderModel();
 }

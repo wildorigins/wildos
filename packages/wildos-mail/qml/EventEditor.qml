@@ -48,10 +48,10 @@ Rectangle {
             repeat = original.repeat || "none";
             reminder = original.reminder === undefined ? -1 : original.reminder;
         } else {
-            title.text = "";
+            title.text = (defaults && defaults.title) || "";
             people.setText((defaults && defaults.attendees) ? defaults.attendees.join(", ") : "");
             location.text = "";
-            notes.text = "";
+            notes.text = (defaults && defaults.notes) || "";
             calendarUid = CalendarEngine.defaultCalendar;
             allDay = defaults && defaults.allDay === true;
             const s = defaults && defaults.start ? new Date(defaults.start) : new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() + 1);

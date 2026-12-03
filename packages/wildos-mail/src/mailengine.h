@@ -87,6 +87,11 @@ public:
     // accountId and folder for move}]. Kept in rules.json beside
     // accounts.json.
     Q_PROPERTY(QVariantList rules READ rules NOTIFY rulesChanged)
+    // Settings > Mail > Junk email, as Outlook has them: addresses, or whole
+    // domains written "@example.com". Mail from a blocked sender goes to
+    // Junk email; mail from a safe sender is never left there.
+    Q_PROPERTY(QStringList blockedSenders READ blockedSenders NOTIFY junkListsChanged)
+    Q_PROPERTY(QStringList safeSenders READ safeSenders NOTIFY junkListsChanged)
     // The account new mail is sent from unless another is chosen ("Send new
     // mail from this account"); the first account when none is set.
     Q_PROPERTY(QString defaultAccount READ defaultAccount WRITE setDefaultAccount NOTIFY accountsChanged)
@@ -222,7 +227,11 @@ public:
     Q_INVOKABLE void moveTo(const QString &key, const QString &fullName);
     Q_INVOKABLE void snooze(const QString &key, const QDateTime &until);
     Q_INVOKABLE QVariantList moveTargets(const QString &accountId) const;
-    Q_INVOKABLE void createFolder(const QString &accountId, const QString &name);
+    // A folder inside parentFullName, or at the top when it's empty.
+    Q_INVOKABLE void createFolder(const QString &accountId, const QString &name, const QString &parentFullName = {});
+    // Any folder can sit in Favourites beside Inbox, Sent items and Drafts.
+    Q_INVOKABLE bool isFavourite(const QString &accountId, const QString &fullName) const;
+    Q_INVOKABLE void setFavourite(const QString &accountId, const QString &fullName, bool on);
     Q_INVOKABLE QString accountForKey(const QString &key) const;
 
     Q_INVOKABLE void search(const QString &text);
@@ -259,6 +268,44 @@ public:
     Q_INVOKABLE void runRule(const QString &id);
     // How many messages in the account's Inbox a rule (as being edited) fits.
     Q_INVOKABLE int countRuleMatches(const QVariantMap &rule) const;
+
+    // Outlook's Sweep for the sender of key in its folder: 0 moves all their
+    // messages now; 1 also every future one; 2 always keeps only the latest;
+    // 3 always moves what is older than 10 days. target is a folder's full
+    // name, or empty for Deleted items. 1 to 3 become rules.
+    Q_INVOKABLE void sweep(const QString &key, int choice, const QString &target);
+    Q_INVOKABLE QString senderOf(const QString &key) const;
+    Q_INVOKABLE QString senderNameOf(const QString &key) const;
+    // Subject, sender, date and preview of a listed message, for making an
+    // event or a task from it.
+    Q_INVOKABLE QVariantMap messageInfo(const QString &key) const;
+
+    QStringList blockedSenders() const
+    {
+        return m_blocked;
+    }
+    QStringList safeSenders() const
+    {
+        return m_safe;
+    }
+    Q_INVOKABLE void addBlockedSender(const QString &entry);
+    Q_INVOKABLE void addSafeSender(const QString &entry);
+    Q_INVOKABLE void removeBlockedSender(const QString &entry);
+    Q_INVOKABLE void removeSafeSender(const QString &entry);
+    // The right-click menu's Block sender: the sender is blocked and this
+    // message goes to Junk email. Never block sender makes them safe.
+    Q_INVOKABLE void blockSender(const QString &key);
+    Q_INVOKABLE void neverBlockSender(const QString &key);
+
+    // Outlook's dated flags: the message is flagged and shows in Tasks on
+    // that day. An invalid date flags without one.
+    Q_INVOKABLE void flagFor(const QStringList &keys, const QDateTime &due);
+    Q_INVOKABLE void completeFlag(const QStringList &keys);
+    Q_INVOKABLE void clearFlag(const QStringList &keys);
+
+    // The raw message, headers and all, answered with sourceReady.
+    Q_INVOKABLE void loadSource(const QString &key);
+    Q_INVOKABLE bool saveText(const QUrl &file, const QString &text) const;
     // Automatic replies: from Microsoft's server for a Microsoft account,
     // otherwise sent by Mail. Answered with autoReplyLoaded and
     // autoReplySaved: {enabled, message, start, end, outside, server,
@@ -379,6 +426,8 @@ Q_SIGNALS:
     void newMail(const QString &key, const QString &from, const QString &subject, const QString &preview);
     void foundWith(const QString &address, const QVariantList &messages);
     void flaggedFound(const QVariantList &messages);
+    void junkListsChanged();
+    void sourceReady(const QString &key, const QString &text);
 
 private:
     struct Live {
@@ -439,12 +488,28 @@ private:
     void setProblem(const QString &id, const QString &kind, const QString &text);
     void setSyncStatus(const QString &status);
     void checkNewMail(const QString &accountId, const QList<MessageRow> &inboxRows);
+    // What new mail goes through once it is known: rules, auto replies and
+    // the notification.
+    void processArrived(const QString &accountId, const QList<MessageRow> &arrived);
+    // Message text matches for the arrival being processed, uid and text.
+    QSet<QString> m_bodyHits;
     // Applies the rules to these Inbox messages; returns the ones a rule
     // took care of, which get no notification.
     QSet<QString> applyRules(const QList<MessageRow> &rows, const QString &onlyRule = {});
     void loadRules();
     void sendAutoReplies(const QString &accountId, const QList<MessageRow> &arrived, const QSet<QString> &handled);
     QVariantList m_rules;
+    QStringList m_blocked;
+    QStringList m_safe;
+    void loadJunkLists();
+    void saveJunkLists();
+    bool listed(const QStringList &list, const QString &address) const;
+    // Blocked senders out of the Inbox and safe ones back from Junk email,
+    // for the rows just read from a folder with that role.
+    void applyJunkLists(const QString &role, const QList<MessageRow> &rows);
+    // Sweep's "always" rules, which look at everything from the sender in
+    // the Inbox rather than at one new message.
+    void applySweeps(const QString &accountId, const QList<MessageRow> &inboxRows);
     QVariantList m_signatures;
     void loadSignatures();
     void writeSignatures() const;

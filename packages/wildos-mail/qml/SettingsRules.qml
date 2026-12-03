@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import WildOS.Mail
 import WildOS.UI as UI
+import "Formats.js" as Formats
 
 // Settings, Rules (MailMsSetRules.dc): each account's rules in the order
 // they run, switched on and off and dragged into order, with New rule and
@@ -45,8 +46,18 @@ ColumnLayout {
 
     // What a rule does, in words, for its row.
     function describe(rule) {
-        const fields = { from: qsTr("From"), to: qsTr("Sent to"), subject: qsTr("Subject has"), list: qsTr("Sent to a mailing list"), attachment: qsTr("Has an attachment") };
-        const when = (rule.conditions || []).map(c => c.field === "list" || c.field === "attachment" ? fields[c.field] : fields[c.field] + " " + c.text)
+        const fields = { from: qsTr("From"), to: qsTr("Sent to"), subject: qsTr("Subject has"), body: qsTr("Message text has"), list: qsTr("Sent to a mailing list"), attachment: qsTr("Has an attachment") };
+        const when = (rule.conditions || []).map(c => {
+            switch (c.field) {
+            case "list":
+            case "attachment": return fields[c.field];
+            case "larger": return qsTr("Larger than %1 KB").arg(c.size);
+            case "smaller": return qsTr("Smaller than %1 KB").arg(c.size);
+            case "after": return qsTr("Received after %1").arg(Formats.mediumDate(new Date(c.date + "T00:00:00")));
+            case "before": return qsTr("Received before %1").arg(Formats.mediumDate(new Date(c.date + "T00:00:00")));
+            }
+            return fields[c.field] + " " + c.text;
+        })
             .join(rule.match === "all" ? qsTr(" and ") : qsTr(" or "));
         const folders = MailEngine.moveTargets(rule.accountId);
         const does = (rule.actions || []).map(a => {
@@ -56,11 +67,14 @@ ColumnLayout {
             case "flag": return qsTr("Flag");
             case "pin": return qsTr("Pin to the top");
             case "archive": return qsTr("Archive");
+            case "junk": return qsTr("Move to Junk email");
             case "delete": return qsTr("Delete");
             }
             return "";
         }).join(", ");
-        return when + "  →  " + does;
+        const sweep = rule.sweep === "latest" ? qsTr(", keeping the latest")
+            : rule.sweep === "older" ? qsTr(", once older than %1 days").arg(rule.days || 10) : "";
+        return when + "  →  " + does + sweep;
     }
 
     ListModel {

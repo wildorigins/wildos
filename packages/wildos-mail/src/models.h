@@ -85,10 +85,13 @@ struct MessageRow {
     bool outgoing = false;
     QString toAddress;
     QDateTime snoozedUntil;
+    // Bytes, for sorting by size and for rules that look at size.
     qint64 size = 0;
     // The message's keywords (IMAP keywords, Camel's user flags); those that
     // name a category show as coloured tags.
     QStringList keywords;
+    // A dated follow-up flag (Camel's "due-by" tag, as Evolution writes it).
+    QDateTime due;
 
     bool operator==(const MessageRow &) const = default;
 

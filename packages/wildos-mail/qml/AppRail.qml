@@ -14,6 +14,9 @@ Rectangle {
     property bool squareCorner: false
 
     signal picked(string app)
+    // Messages dropped on Calendar or Tasks, to become an event or a task,
+    // as dragging mail onto them does in Outlook.
+    signal messagesDropped(string app, var keys)
 
     implicitWidth: 60
     color: UI.Style.shade(0.30, 0.04)
@@ -45,7 +48,9 @@ Rectangle {
                     enabled: mouse.containsMouse
                     ColorAnimation { duration: UI.Style.hoverDuration }
                 }
-                color: active ? UI.Style.surfaceSelected : mouse.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+                color: active || drop.containsDrag ? UI.Style.surfaceSelected : mouse.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+                border.width: drop.containsDrag ? 1 : 0
+                border.color: UI.Style.accent
                 Accessible.role: Accessible.PageTab
                 Accessible.name: modelData.name
                 Accessible.selected: active
@@ -94,6 +99,19 @@ Rectangle {
                         size: 10
                         font.weight: item.active ? UI.Style.weightSemiBold : UI.Style.weightRegular
                         color: item.active ? UI.Style.ink : UI.Style.inkMuted
+                    }
+                }
+                DropArea {
+                    id: drop
+                    anchors.fill: parent
+                    enabled: item.modelData.id === "calendar" || item.modelData.id === "tasks"
+                    keys: ["wildos-mail-messages"]
+                    onDropped: function (event) {
+                        const keys = event.source.keys || [];
+                        if (keys.length > 0) {
+                            rail.messagesDropped(item.modelData.id, keys);
+                            event.accept();
+                        }
                     }
                 }
                 MouseArea {

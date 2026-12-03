@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import WildOS.Mail
 import WildOS.UI as UI
+import "Formats.js" as Formats
 
 // Editing a rule (MailMsRuleEdit.dc): its name, conditions matched on any or
 // all, actions, whether later rules still run, and whether to run it now on
@@ -30,15 +31,27 @@ UI.Dialog {
         { value: "from", text: qsTr("From") },
         { value: "to", text: qsTr("Sent to") },
         { value: "subject", text: qsTr("Subject") },
+        { value: "body", text: qsTr("Message text") },
         { value: "list", text: qsTr("Sent to a mailing list") },
-        { value: "attachment", text: qsTr("Has an attachment") }
+        { value: "attachment", text: qsTr("Has an attachment") },
+        { value: "larger", text: qsTr("Size larger than") },
+        { value: "smaller", text: qsTr("Size smaller than") },
+        { value: "after", text: qsTr("Received after") },
+        { value: "before", text: qsTr("Received before") }
     ]
+    // What each kind of condition asks for besides its field.
+    function needs(field) {
+        return field === "larger" || field === "smaller" ? "size"
+            : field === "before" || field === "after" ? "date"
+            : field === "list" || field === "attachment" ? "" : "text";
+    }
     readonly property var actionChoices: [
         { value: "move", text: qsTr("Move to folder") },
         { value: "read", text: qsTr("Mark as read") },
         { value: "flag", text: qsTr("Flag") },
         { value: "pin", text: qsTr("Pin to the top") },
         { value: "archive", text: qsTr("Archive") },
+        { value: "junk", text: qsTr("Move to Junk email") },
         { value: "delete", text: qsTr("Delete") }
     ]
 
@@ -64,7 +77,8 @@ UI.Dialog {
         actions = list;
     }
     readonly property bool complete: revision >= 0 && nameField.text.trim().length > 0 && conditions.length > 0 && actions.length > 0
-        && conditions.every(c => c.field === "list" || c.field === "attachment" || (c.text || "").trim().length > 0)
+        && conditions.every(c => needs(c.field) === "" || (needs(c.field) === "size" ? Number(c.size) > 0
+            : needs(c.field) === "date" ? (c.date || "").length > 0 : (c.text || "").trim().length > 0))
         && actions.every(a => a.type !== "move" || (a.folder || "").length > 0)
 
     title: rule.id ? qsTr("Edit rule") : qsTr("New rule")
@@ -111,7 +125,8 @@ UI.Dialog {
                 id: conditionRow
                 required property var modelData
                 required property int index
-                readonly property bool needsText: modelData.field !== "list" && modelData.field !== "attachment"
+                readonly property string needs: editor.needs(modelData.field)
+                readonly property bool needsText: needs === "text"
                 Layout.fillWidth: true
                 spacing: 8
                 UI.ComboBox {
@@ -119,7 +134,38 @@ UI.Dialog {
                     model: editor.fieldChoices
                     currentIndex: editor.fieldChoices.findIndex(c => c.value === conditionRow.modelData.field)
                     onActivated: function (i) {
-                        editor.setCondition(conditionRow.index, { field: editor.fieldChoices[i].value });
+                        const field = editor.fieldChoices[i].value;
+                        const today = new Date();
+                        editor.setCondition(conditionRow.index, editor.needs(field) === "date" && !conditionRow.modelData.date
+                            ? { field: field, date: Qt.formatDate(today, "yyyy-MM-dd") } : { field: field });
+                    }
+                }
+                UI.TextField {
+                    visible: conditionRow.needs === "size"
+                    Layout.preferredWidth: 110
+                    text: conditionRow.modelData.size ? String(conditionRow.modelData.size) : ""
+                    placeholderText: "100"
+                    inputMethodHints: Qt.ImhDigitsOnly
+                    validator: IntValidator { bottom: 1; top: 10000000 }
+                    Accessible.name: qsTr("Size in KB")
+                    onTextEdited: {
+                        editor.conditions[conditionRow.index].size = Number(text);
+                        editor.revision++;
+                    }
+                }
+                UI.Label {
+                    visible: conditionRow.needs === "size"
+                    text: qsTr("KB")
+                    size: 13
+                }
+                UI.Button {
+                    visible: conditionRow.needs === "date"
+                    Layout.fillWidth: true
+                    iconName: "calendar"
+                    text: conditionRow.modelData.date ? Formats.longDate(new Date(conditionRow.modelData.date + "T00:00:00")) : ""
+                    onClicked: {
+                        datePicker.row = conditionRow.index;
+                        datePicker.ask(qsTr("Date"), new Date(conditionRow.modelData.date + "T00:00:00"), false);
                     }
                 }
                 UI.Label {
@@ -131,14 +177,15 @@ UI.Dialog {
                     visible: conditionRow.needsText
                     Layout.fillWidth: true
                     text: conditionRow.modelData.text || ""
-                    placeholderText: conditionRow.modelData.field === "subject" ? qsTr("Words in the subject") : qsTr("A name or address")
+                    placeholderText: conditionRow.modelData.field === "subject" ? qsTr("Words in the subject")
+                        : conditionRow.modelData.field === "body" ? qsTr("Words in the message") : qsTr("A name or address")
                     onTextEdited: {
                         editor.conditions[conditionRow.index].text = text;
                         editor.revision++;
                     }
                 }
                 Item {
-                    visible: !conditionRow.needsText
+                    visible: conditionRow.needs === "" || conditionRow.needs === "size"
                     Layout.fillWidth: true
                 }
                 UI.IconButton {
@@ -218,6 +265,16 @@ UI.Dialog {
                 text: editor.matching === 1 ? qsTr("1 message matches") : qsTr("%1 messages match").arg(editor.matching)
                 size: 12
                 color: UI.Style.inkMuted
+            }
+        }
+    }
+
+    DueDialog {
+        id: datePicker
+        property int row: -1
+        onChosen: function (when) {
+            if (row >= 0) {
+                editor.setCondition(row, { date: Qt.formatDate(when, "yyyy-MM-dd") });
             }
         }
     }

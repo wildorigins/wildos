@@ -32,6 +32,17 @@ Item {
     readonly property var openRows: TasksEngine.revision >= 0 && view !== "flagged" ? TasksEngine.tasks(view, filterText, false, prefs.sort) : []
     readonly property var doneRows: TasksEngine.revision >= 0 && view !== "flagged" ? TasksEngine.tasks(view, filterText, true, prefs.sort) : []
     readonly property var flaggedRows: filterText ? flagged.filter(f => f.subject.toLowerCase().indexOf(filterText.toLowerCase()) >= 0) : flagged
+    // Flagged email with a date joins My day on that day and Planned from
+    // the day it is flagged, as Outlook's flags do in To Do.
+    readonly property var datedMail: {
+        if (view !== "myday" && view !== "planned") {
+            return [];
+        }
+        const endOfToday = new Date();
+        endOfToday.setHours(23, 59, 59, 999);
+        return flaggedRows.filter(f => f.due && (view === "planned" || new Date(f.due) <= endOfToday))
+            .map(f => Object.assign({ fromMail: true }, f));
+    }
     readonly property var currentList: TasksEngine.lists.find(l => l.uid === view) || ({})
     readonly property string viewTitle: {
         switch (view) {
@@ -726,14 +737,14 @@ Item {
                                 spacing: 4
 
                                 Repeater {
-                                    model: page.view === "flagged" ? page.flaggedRows : page.openRows
+                                    model: page.view === "flagged" ? page.flaggedRows : page.openRows.concat(page.datedMail)
                                     delegate: TaskRow {
                                         required property var modelData
                                         Layout.fillWidth: true
                                         Layout.leftMargin: 10
                                         Layout.rightMargin: 10
                                         task: modelData
-                                        fromMail: page.view === "flagged"
+                                        fromMail: page.view === "flagged" || modelData.fromMail === true
                                         current: page.openKey === modelData.key
                                         showList: page.smartView || page.view !== modelData.listUid
                                         showMyDay: page.view !== "myday"
@@ -802,7 +813,7 @@ Item {
                         anchors.centerIn: parent
                         anchors.verticalCenterOffset: 30
                         width: parent.width - 80
-                        visible: TasksEngine.ready && (page.view === "flagged" ? page.flaggedRows.length === 0 : page.openRows.length === 0 && page.doneRows.length === 0)
+                        visible: TasksEngine.ready && (page.view === "flagged" ? page.flaggedRows.length === 0 : page.openRows.length === 0 && page.doneRows.length === 0 && page.datedMail.length === 0)
                         horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.WordWrap
                         text: page.filterText ? qsTr("No tasks match \"%1\".").arg(page.filterText)

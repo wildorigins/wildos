@@ -129,6 +129,12 @@ Rectangle {
                         if (card.fromMail) {
                             out.push({ icon: "", text: d.from || "" });
                             out.push({ icon: "mail", text: d.date ? Formats.shortDayAndMonth(new Date(d.date)) : "" });
+                            if (d.due) {
+                                const due = new Date(d.due);
+                                const today = new Date();
+                                today.setHours(0, 0, 0, 0);
+                                out.push({ icon: "calendar", text: Formats.shortDayAndMonth(due), danger: due < today });
+                            }
                             return out;
                         }
                         if (card.showList && d.listName) {

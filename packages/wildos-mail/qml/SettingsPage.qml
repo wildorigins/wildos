@@ -32,6 +32,7 @@ Rectangle {
         { id: "writing", name: qsTr("Writing and signatures"), icon: "signature", words: qsTr("signature spelling plain rich text") },
         { id: "replies", name: qsTr("Automatic replies"), icon: "airplane", words: qsTr("away holiday out of office vacation") },
         { id: "rules", name: qsTr("Rules"), icon: "sort", words: qsTr("filter sort move folder") },
+        { id: "junk", name: qsTr("Junk email"), icon: "junk", words: qsTr("spam block blocked safe senders domain") },
         { id: "privacy", name: qsTr("Privacy and security"), icon: "shield", words: qsTr("pictures trackers read receipts location") },
         { id: "notifications", name: qsTr("Notifications"), icon: "bell", words: qsTr("sound alert new mail closed") },
         { id: "transfer", name: qsTr("Import and export"), icon: "send", words: qsTr("pst thunderbird evolution mbox backup restore export import contacts calendars vcard ics") },
@@ -152,6 +153,7 @@ Rectangle {
                         : page.section === "transfer" ? qsTr("Move mail, contacts and calendars in and out of Wild OS")
                         : page.section === "replies" ? qsTr("A reply that sends itself while you are away")
                         : page.section === "rules" ? qsTr("Sort, tag and tidy mail as it arrives")
+                        : page.section === "junk" ? qsTr("Senders whose mail always or never goes to Junk email")
                         : page.section === "privacy" ? qsTr("What senders can learn about you, and what leaves this PC")
                         : qsTr("When Mail lets you know")
                 }
@@ -184,6 +186,11 @@ Rectangle {
 
                 SettingsRules {
                     visible: page.section === "rules"
+                    Layout.fillWidth: true
+                }
+
+                SettingsJunk {
+                    visible: page.section === "junk"
                     Layout.fillWidth: true
                 }
 

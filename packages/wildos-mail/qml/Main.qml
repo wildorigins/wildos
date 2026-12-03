@@ -4,6 +4,7 @@ import QtQuick.Controls as QQC
 import QtQuick.Layouts
 import WildOS.Mail
 import WildOS.UI as UI
+import "Formats.js" as Formats
 
 // Wild OS Mail (MailMicrosoft.dc and the boards after it): the title bar
 // with search, the app rail, the ribbon, then folders, messages and the
@@ -472,6 +473,9 @@ UI.AppWindow {
                     search.text = "";
                     window.section = app;
                 }
+                onMessagesDropped: function (app, keys) {
+                    window.makeFromMessage(app, keys[0]);
+                }
             }
 
             // Calendar, made the first time its tab is chosen.
@@ -714,6 +718,12 @@ UI.AppWindow {
                                 iconName: "clock"
                                 enabled: MailEngine.selection.length > 0
                                 menu: snoozeMenu
+                            }
+                            CommandButton {
+                                id: quickStepsButton
+                                text: qsTr("Quick steps")
+                                iconName: "bolt"
+                                menu: quickStepsMenu
                             }
                             Item {
                                 Layout.fillWidth: true
@@ -1021,6 +1031,155 @@ UI.AppWindow {
         id: addAccount
     }
 
+    SweepDialog {
+        id: sweepDialog
+    }
+
+    // A message dropped on Calendar or Tasks: an event or a task named after
+    // it, with who sent it and its text in the notes, as Outlook makes them.
+    property string pendingTaskNotes: ""
+    function makeFromMessage(app, key) {
+        const info = MailEngine.messageInfo(key);
+        if (!info.subject && !info.from) {
+            return;
+        }
+        const subject = info.subject || qsTr("(No subject)");
+        const body = readingPane.view.key === key && readingPane.view.plainText ? readingPane.view.plainText : (info.preview || "");
+        const notes = qsTr("From: %1").arg(info.from) + "\n" + qsTr("Subject: %1").arg(subject) + "\n\n" + body;
+        if (app === "calendar") {
+            window.section = "calendar";
+            Qt.callLater(() => calendarLoader.item.newEvent({ title: subject, notes: notes }));
+        } else {
+            pendingTaskNotes = notes;
+            TasksEngine.addTask(subject, "all", {});
+            window.section = "tasks";
+        }
+    }
+    Connections {
+        target: TasksEngine
+        function onAdded(key) {
+            if (window.pendingTaskNotes.length > 0) {
+                TasksEngine.setNotes(key, window.pendingTaskNotes);
+                window.pendingTaskNotes = "";
+            }
+        }
+    }
+
+    // Quick steps, as in Outlook: named lists of actions run on the selected
+    // messages in one click. Kept as JSON; until one is changed Mail offers
+    // Outlook's own three.
+    Settings {
+        id: stepPrefs
+        category: "QuickSteps"
+        property string steps: ""
+    }
+    readonly property var defaultQuickSteps: [
+        { id: "move", name: qsTr("Move to folder"), actions: [{ type: "move", folder: "" }] },
+        { id: "done", name: qsTr("Done"), actions: [{ type: "read" }, { type: "archive" }] },
+        { id: "replydelete", name: qsTr("Reply and delete"), actions: [{ type: "reply" }, { type: "delete" }] }
+    ]
+    readonly property var quickSteps: {
+        try {
+            return stepPrefs.steps.length > 0 ? JSON.parse(stepPrefs.steps) : defaultQuickSteps;
+        } catch (e) {
+            return defaultQuickSteps;
+        }
+    }
+    function runQuickStep(step) {
+        const keys = MailEngine.selection;
+        if (keys.length === 0) {
+            toast.show(qsTr("Select a message first."));
+            return;
+        }
+        const account = MailEngine.accountForKey(keys[0]);
+        for (const a of step.actions || []) {
+            switch (a.type) {
+            case "move":
+                if (!a.folder) {
+                    // Outlook's Move to folder asks where the first time it's
+                    // used; here it asks each time, from the same menu as Move.
+                    moveMenu.openFor(quickStepsButton);
+                    return;
+                }
+                if (step.accountId && step.accountId !== account) {
+                    toast.show(qsTr("%1 moves mail in another account.").arg(step.name));
+                    return;
+                }
+                MailEngine.moveKeys(keys, a.folder);
+                return;
+            case "read":
+                MailEngine.setReadKeys(keys, true);
+                break;
+            case "unread":
+                MailEngine.setReadKeys(keys, false);
+                break;
+            case "flag":
+                MailEngine.setFlaggedKeys(keys, true);
+                break;
+            case "pin":
+                keys.forEach(k => MailEngine.togglePin(k));
+                break;
+            case "reply":
+            case "replyAll":
+            case "forward":
+                window.reply(a.type);
+                break;
+            case "archive":
+                MailEngine.archiveKeys(keys);
+                return;
+            case "junk":
+                MailEngine.junkKeys(keys);
+                return;
+            case "delete":
+                MailEngine.removeKeys(keys);
+                return;
+            }
+        }
+    }
+    UI.Menu {
+        id: quickStepsMenu
+        entries: window.quickSteps.map(step => ({ text: step.name, enabled: MailEngine.selection.length > 0, run: () => window.runQuickStep(step) }))
+            .concat([
+                { separator: true },
+                { text: qsTr("New quick step"), icon: "plus", run: () => newStepEditor.edit({}) },
+                { text: qsTr("Manage quick steps"), icon: "pencil", run: () => { quickStepsDialog.steps = window.quickSteps; quickStepsDialog.open(); } }
+            ])
+    }
+    QuickStepsDialog {
+        id: quickStepsDialog
+        onChanged: function (list) {
+            stepPrefs.steps = JSON.stringify(list);
+            steps = list;
+        }
+    }
+    QuickStepEditor {
+        id: newStepEditor
+        onSaved: function (step) {
+            stepPrefs.steps = JSON.stringify(window.quickSteps.concat([Object.assign({}, step, { id: String(Date.now()) })]));
+        }
+    }
+    SourceDialog {
+        id: sourceDialog
+    }
+    DueDialog {
+        id: snoozePicker
+        needsTime: true
+        onChosen: function (when, allDay) {
+            MailEngine.snooze(MailEngine.selected, when);
+        }
+    }
+    DueDialog {
+        id: flagPicker
+        property var keys: []
+        onChosen: function (when, allDay) {
+            const due = new Date(when);
+            if (allDay) {
+                due.setHours(17, 0, 0, 0);
+            }
+            MailEngine.flagFor(keys, due);
+        }
+    }
+
     UI.Menu {
         id: messageMenu
         entries: {
@@ -1030,8 +1189,8 @@ UI.AppWindow {
             return several ? [
                 { text: qsTr("Mark as read"), run: () => MailEngine.setReadKeys(keys, true) },
                 { text: qsTr("Mark as unread"), run: () => MailEngine.setReadKeys(keys, false) },
-                { text: qsTr("Flag"), run: () => MailEngine.setFlaggedKeys(keys, true) },
                 { text: qsTr("Categorise"), icon: "tag", submenu: categories.entries(keys) },
+                { text: qsTr("Flag"), submenu: flagEntries(keys) },
                 { separator: true },
                 { text: qsTr("Archive"), run: () => MailEngine.archiveKeys(keys) },
                 { text: qsTr("Move to"), submenu: moveEntries() },
@@ -1046,15 +1205,20 @@ UI.AppWindow {
                 { text: qsTr("Forward"), icon: "forward", run: () => window.reply("forward") },
                 { separator: true },
                 { text: qsTr("Read or unread"), run: () => MailEngine.toggleRead(k) },
-                { text: qsTr("Flag"), run: () => MailEngine.toggleFlag(k) },
                 { text: qsTr("Categorise"), icon: "tag", submenu: categories.entries([k]) },
+                { text: qsTr("Flag"), submenu: flagEntries([k]) },
+                { text: qsTr("Snooze"), icon: "clock", submenu: snoozeEntries() },
                 { text: qsTr("Pin"), icon: "pin", run: () => MailEngine.togglePin(k) },
-                { text: qsTr("Snooze"), submenu: snoozeEntries() },
                 { separator: true },
                 { text: qsTr("Archive"), run: () => MailEngine.archiveKeys([k]) },
                 { text: qsTr("Move to"), submenu: moveEntries() },
                 { text: MailEngine.folderRole === "junk" ? qsTr("Not junk") : qsTr("Report as junk"), run: () => MailEngine.folderRole === "junk" ? MailEngine.notJunk(k) : MailEngine.reportJunk(k) },
                 { separator: true },
+                { text: qsTr("Sweep…"), icon: "brush", run: () => sweepDialog.ask(k) },
+                { text: qsTr("Block sender"), icon: "shield-alert", run: () => MailEngine.blockSender(k) },
+                { text: qsTr("Never block sender"), run: () => MailEngine.neverBlockSender(k) },
+                { separator: true },
+                { text: qsTr("View message source"), icon: "code", run: () => sourceDialog.ask(k) },
                 { text: qsTr("Print"), icon: "printer", shortcut: "Ctrl+P", enabled: readingPane.hasMessage, run: () => readingPane.print() },
                 { separator: true },
                 { text: qsTr("Delete"), icon: "delete", danger: true, run: () => MailEngine.removeKeys([k]) }
@@ -1063,11 +1227,42 @@ UI.AppWindow {
     }
 
     function snoozeEntries() {
+        const at = choice => Formats.time(snoozeUntil(choice));
         return [
-            { text: qsTr("Later today"), run: () => MailEngine.snooze(MailEngine.selected, snoozeUntil("later")) },
-            { text: qsTr("Tomorrow"), run: () => MailEngine.snooze(MailEngine.selected, snoozeUntil("tomorrow")) },
-            { text: qsTr("This weekend"), run: () => MailEngine.snooze(MailEngine.selected, snoozeUntil("weekend")) },
-            { text: qsTr("Next week"), run: () => MailEngine.snooze(MailEngine.selected, snoozeUntil("week")) }
+            { text: qsTr("Later today"), shortcut: at("later"), run: () => MailEngine.snooze(MailEngine.selected, snoozeUntil("later")) },
+            { text: qsTr("Tomorrow"), shortcut: at("tomorrow"), run: () => MailEngine.snooze(MailEngine.selected, snoozeUntil("tomorrow")) },
+            { text: qsTr("This weekend"), shortcut: Qt.locale().dayName(snoozeUntil("weekend").getDay(), Locale.ShortFormat) + " " + at("weekend"), run: () => MailEngine.snooze(MailEngine.selected, snoozeUntil("weekend")) },
+            { text: qsTr("Next week"), shortcut: Qt.locale().dayName(snoozeUntil("week").getDay(), Locale.ShortFormat) + " " + at("week"), run: () => MailEngine.snooze(MailEngine.selected, snoozeUntil("week")) },
+            { separator: true },
+            { text: qsTr("Choose a date"), icon: "clock", run: () => snoozePicker.ask(qsTr("Snooze until"), snoozeUntil("tomorrow"), true) }
+        ];
+    }
+    // Outlook's follow-up dates. The flag is due at the end of the working
+    // day it names, and the message shows in Tasks on that day.
+    function flagDay(choice) {
+        const d = new Date();
+        if (choice === "tomorrow") {
+            d.setDate(d.getDate() + 1);
+        } else if (choice === "thisweek") {
+            d.setDate(d.getDate() + Math.max(0, 5 - d.getDay()));
+        } else if (choice === "nextweek") {
+            d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7));
+        }
+        d.setHours(17, 0, 0, 0);
+        return d;
+    }
+    function flagEntries(keys) {
+        return [
+            { header: qsTr("Flag") },
+            { text: qsTr("Today"), run: () => MailEngine.flagFor(keys, flagDay("today")) },
+            { text: qsTr("Tomorrow"), run: () => MailEngine.flagFor(keys, flagDay("tomorrow")) },
+            { text: qsTr("This week"), run: () => MailEngine.flagFor(keys, flagDay("thisweek")) },
+            { text: qsTr("Next week"), run: () => MailEngine.flagFor(keys, flagDay("nextweek")) },
+            { text: qsTr("No date"), run: () => MailEngine.flagFor(keys, new Date(NaN)) },
+            { text: qsTr("Custom…"), run: () => { flagPicker.keys = keys; flagPicker.ask(qsTr("Flag for"), flagDay("tomorrow"), false); } },
+            { separator: true },
+            { text: qsTr("Mark complete"), icon: "check", run: () => MailEngine.completeFlag(keys) },
+            { text: qsTr("Clear flag"), run: () => MailEngine.clearFlag(keys) }
         ];
     }
     function moveEntries() {
@@ -1087,7 +1282,11 @@ UI.AppWindow {
             { text: qsTr("Mark all as read"), run: () => MailEngine.markFolderRead(folderMenu.accountId, folderMenu.fullName) },
             { text: qsTr("Empty folder"), visible: true, enabled: role === "trash" || role === "junk", run: () => emptyConfirm.ask(folderMenu.accountId, folderMenu.fullName, folderMenu.name) },
             { separator: true },
-            { text: qsTr("Create new folder"), icon: "new-folder", run: () => newFolderDialog.ask(folderMenu.accountId) },
+            { text: MailEngine.isFavourite(folderMenu.accountId, folderMenu.fullName) ? qsTr("Remove from Favourites") : qsTr("Add to Favourites"), icon: "star",
+              run: () => MailEngine.setFavourite(folderMenu.accountId, folderMenu.fullName, !MailEngine.isFavourite(folderMenu.accountId, folderMenu.fullName)) },
+            { text: qsTr("New subfolder"), icon: "plus", run: () => newFolderDialog.ask(folderMenu.accountId, folderMenu.fullName) },
+            { separator: true },
+            { text: qsTr("Create new folder"), icon: "new-folder", run: () => newFolderDialog.ask(folderMenu.accountId, "") },
             { text: qsTr("Rename"), enabled: !special, run: () => renameDialog.ask(folderMenu.accountId, folderMenu.fullName, folderMenu.name) },
             { text: qsTr("Delete folder"), icon: "delete", danger: true, enabled: !special, run: () => deleteFolderConfirm.ask(folderMenu.accountId, folderMenu.fullName, folderMenu.name) }
         ]
@@ -1250,13 +1449,15 @@ UI.AppWindow {
     UI.Dialog {
         id: newFolderDialog
         property string accountId
-        function ask(id) {
+        property string parentFullName
+        function ask(id, parent) {
             accountId = id;
+            parentFullName = parent || "";
             folderName.text = "";
             open();
             folderName.forceActiveFocus();
         }
-        title: qsTr("Create new folder")
+        title: parentFullName.length > 0 ? qsTr("New subfolder") : qsTr("Create new folder")
         UI.TextField {
             id: folderName
             Layout.fillWidth: true
@@ -1274,7 +1475,7 @@ UI.AppWindow {
                 text: qsTr("Create")
                 enabled: folderName.text.trim().length > 0
                 onClicked: {
-                    MailEngine.createFolder(newFolderDialog.accountId, folderName.text);
+                    MailEngine.createFolder(newFolderDialog.accountId, folderName.text, newFolderDialog.parentFullName);
                     newFolderDialog.close();
                 }
             }

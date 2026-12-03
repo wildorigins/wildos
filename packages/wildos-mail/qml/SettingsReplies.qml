@@ -311,7 +311,8 @@ ColumnLayout {
     UI.Label {
         Layout.fillWidth: true
         text: page.reply.server === true ? qsTr("Microsoft sends these from its own servers, so they go out when this PC is off.")
-                                         : qsTr("Mail sends these itself, so they go out while this PC is on and Mail can reach your email provider.")
+            : page.reply.sieve === true ? qsTr("Your email provider sends these from its own servers, so they go out when this PC is off.")
+            : qsTr("Mail sends these itself, so they go out while this PC is on and Mail can reach your email provider.")
         size: 12
         color: UI.Style.inkMuted
         wrapMode: Text.WordWrap
