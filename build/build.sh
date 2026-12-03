@@ -457,7 +457,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         DEBIAN_FRONTEND=noninteractive apt-get install -y -qq crossbuild-essential-i386 >/dev/null
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq -a i386 . >/dev/null
         DEB_BUILD_OPTIONS="nocheck parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -B -a i386 -Pnocheck >/dev/null
-        DEBIAN_FRONTEND=noninteractive apt-get purge -y -qq crossbuild-essential-i386 $(dpkg-query -W -f '${binary:Package}\n' | grep ':i386$') >/dev/null
+        # libgcc-s1:i386 is marked protected; only i386 packages go here, in
+        # the throwaway build container, so apt is told that is meant.
+        DEBIAN_FRONTEND=noninteractive apt-get purge -y -qq --allow-remove-essential crossbuild-essential-i386 \
+            $(dpkg-query -W -f '${binary:Package}\n' | grep ':i386$') >/dev/null
         DEBIAN_FRONTEND=noninteractive apt-get autoremove -y -qq >/dev/null
         dpkg --remove-architecture i386
         fill="$cached.part.$BASHPID"

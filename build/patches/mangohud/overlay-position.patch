@@ -1,0 +1,75 @@
+Description: Corners keep their offset and an unstretched bar fits its readings
+ The offsets were added on every side, so a panel in a right or bottom
+ corner was pushed off the screen by them instead of kept in from it. An
+ unstretched horizontal bar estimated its width as the space left minus
+ 64 pixels a column, which put it off screen in the right-hand corners;
+ it now takes the width the table measured.
+Author: Wild OS Developers <dev@wildos.io>
+---
+--- a/src/overlay.cpp
++++ b/src/overlay.cpp
+@@ -366,7 +366,7 @@
+       ImGui::SetNextWindowPos(data.main_window_pos, ImGuiCond_Always);
+       break;
+    case LAYER_POSITION_TOP_RIGHT:
+-      data.main_window_pos = ImVec2(width - window_size.x - margin + real_params->offset_x, margin + real_params->offset_y);
++      data.main_window_pos = ImVec2(width - window_size.x - margin - real_params->offset_x, margin + real_params->offset_y);
+       ImGui::SetNextWindowPos(data.main_window_pos, ImGuiCond_Always);
+       break;
+    case LAYER_POSITION_MIDDLE_LEFT:
+@@ -374,33 +374,23 @@
+       ImGui::SetNextWindowPos(data.main_window_pos, ImGuiCond_Always);
+       break;
+    case LAYER_POSITION_MIDDLE_RIGHT:
+-      data.main_window_pos = ImVec2(width - window_size.x - margin + real_params->offset_x, height / 2 - window_size.y / 2 - margin + real_params->offset_y);
++      data.main_window_pos = ImVec2(width - window_size.x - margin - real_params->offset_x, height / 2 - window_size.y / 2 - margin + real_params->offset_y);
+       ImGui::SetNextWindowPos(data.main_window_pos, ImGuiCond_Always);
+       break;
+    case LAYER_POSITION_BOTTOM_LEFT:
+-      data.main_window_pos = ImVec2(margin +real_params->offset_x, height - window_size.y - margin + real_params->offset_y);
++      data.main_window_pos = ImVec2(margin + real_params->offset_x, height - window_size.y - margin - real_params->offset_y);
+       ImGui::SetNextWindowPos(data.main_window_pos, ImGuiCond_Always);
+       break;
+    case LAYER_POSITION_BOTTOM_RIGHT:
+-      data.main_window_pos = ImVec2(width - window_size.x - margin + real_params->offset_x, height - window_size.y - margin + real_params->offset_y);
++      data.main_window_pos = ImVec2(width - window_size.x - margin - real_params->offset_x, height - window_size.y - margin - real_params->offset_y);
+       ImGui::SetNextWindowPos(data.main_window_pos, ImGuiCond_Always);
+       break;
+    case LAYER_POSITION_TOP_CENTER:
+-      if (real_params->enabled[OVERLAY_PARAM_ENABLED_horizontal] && !real_params->enabled[OVERLAY_PARAM_ENABLED_horizontal_stretch]) {
+-         float content_width = ( real_params->table_columns  * 64);
+-         data.main_window_pos = ImVec2((width / 2) - (window_size.x / 2) - content_width, margin +  real_params->offset_y);
+-      }
+-      else
+-         data.main_window_pos = ImVec2((width / 2) - (window_size.x / 2), margin + real_params->offset_y);
++      data.main_window_pos = ImVec2((width / 2) - (window_size.x / 2), margin + real_params->offset_y);
+       ImGui::SetNextWindowPos(data.main_window_pos, ImGuiCond_Always);
+       break;
+    case LAYER_POSITION_BOTTOM_CENTER:
+-      if (real_params->enabled[OVERLAY_PARAM_ENABLED_horizontal] && !real_params->enabled[OVERLAY_PARAM_ENABLED_horizontal_stretch]) {
+-         float content_width = (real_params->table_columns  * 64);
+-         data.main_window_pos = ImVec2((width / 2) - (window_size.x / 2) - content_width,  height - window_size.y - margin + real_params->offset_y);
+-      }
+-      else
+-         data.main_window_pos = ImVec2((width / 2) - (window_size.x / 2), height - window_size.y - margin + real_params->offset_y);
++      data.main_window_pos = ImVec2((width / 2) - (window_size.x / 2), height - window_size.y - margin - real_params->offset_y);
+       ImGui::SetNextWindowPos(data.main_window_pos, ImGuiCond_Always);
+       break;
+    case LAYER_POSITION_COUNT:
+@@ -710,12 +700,12 @@
+          if (real_params->enabled[OVERLAY_PARAM_ENABLED_horizontal]) {
+             if (HUDElements.table_columns_count > 0 && HUDElements.table_columns_count < 65 )
+                real_params->table_columns = HUDElements.table_columns_count;
+-            if(!real_params->enabled[OVERLAY_PARAM_ENABLED_horizontal_stretch]) {
+-               float content_width = ImGui::GetContentRegionAvail().x - (real_params->table_columns * 64);
+-               window_size = ImVec2(content_width, real_params->height);
+-            }
+          }
+          ImGui::EndTable();
++         // The table fits its readings (NoHostExtendX), so an unstretched
++         // bar is the table's own width plus the window's padding.
++         if (real_params->enabled[OVERLAY_PARAM_ENABLED_horizontal] && !real_params->enabled[OVERLAY_PARAM_ENABLED_horizontal_stretch])
++            window_size = ImVec2(ImGui::GetItemRectSize().x + ImGui::GetStyle().WindowPadding.x * 2, real_params->height);
+          HUDElements.table_columns_count = 0;
+       }
+ 
