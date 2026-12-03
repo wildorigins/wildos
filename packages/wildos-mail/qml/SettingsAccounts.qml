@@ -354,6 +354,33 @@ ColumnLayout {
                             }
                         }
                     }
+                    // Other addresses this mailbox sends as, offered under From
+                    // in a new message; replies go from the one written to.
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        spacing: 6
+                        UI.Label {
+                            text: qsTr("Extra From addresses")
+                            size: 12
+                            color: UI.Style.inkMuted
+                        }
+                        UI.TextField {
+                            Layout.fillWidth: true
+                            placeholderText: qsTr("Separate addresses with commas")
+                            text: (row.account.aliases || []).join(", ")
+                            function save() {
+                                const a = MailEngine.account(row.accountId);
+                                const list = text.split(/\s*[,;]\s*/).map(x => x.trim()).filter(x => x.length > 0 && x.indexOf("@") > 0);
+                                if (JSON.stringify(list) !== JSON.stringify(a.aliases || [])) {
+                                    a.aliases = list;
+                                    MailEngine.updateAccount(a);
+                                }
+                            }
+                            onEditingFinished: if (!textMenuOpen) save()
+                            onTextMenuFocusLeft: save()
+                        }
+                    }
                     ColumnLayout {
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1

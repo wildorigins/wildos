@@ -341,6 +341,10 @@ MailEngine::MailEngine(QObject *parent)
     // shared pool stays free for the servers.
     m_localPool.setMaxThreadCount(3);
 
+    m_outboxTimer.setSingleShot(true);
+    connect(&m_outboxTimer, &QTimer::timeout, this, &MailEngine::sendOutbox);
+    QTimer::singleShot(0, this, &MailEngine::scheduleOutbox);
+
     m_reloadTimer.setSingleShot(true);
     m_reloadTimer.setInterval(250);
     connect(&m_reloadTimer, &QTimer::timeout, this, [this]() {
@@ -1264,7 +1268,11 @@ void MailEngine::reloadMessages()
                     r.fromName = r.to;
                     r.draft = true;
                     r.subject = str(camel_mime_message_get_subject(message));
-                    r.date = file.lastModified();
+                    const QDateTime sendAt = MailEngine::outboxSendAt(file.fileName());
+                    r.date = sendAt.isValid() ? sendAt : file.lastModified();
+                    if (sendAt.isValid()) {
+                        r.preview = MailEngine::tr("Sends %1").arg(QLocale().toString(sendAt, QLocale::ShortFormat));
+                    }
                     rows->append(r);
                 }
                 g_clear_object(&stream);
@@ -1320,6 +1328,7 @@ void MailEngine::reloadMessages()
                     applyJunkLists(f.role, *folderRows);
                 }
             }
+            m_correspondentsDirty = true;
             if (generation == m_generation) {
                 showFolderRows(folderKey);
             }
@@ -4283,15 +4292,206 @@ void MailEngine::signInAgain(const QString &id, const QString &password)
     connectAccount(id);
 }
 
-void MailEngine::queueOutbox(const QString &accountId, const QByteArray &message)
+QString MailEngine::queueOutbox(const QString &accountId, const QByteArray &message, const QDateTime &sendAt)
 {
     QDir().mkpath(outboxDir(accountId));
-    QFile file(outboxDir(accountId) + QStringLiteral("/") + QUuid::createUuid().toString(QUuid::Id128) + QStringLiteral(".eml"));
+    // The time to send goes in the name, so the Outbox needs nothing beside
+    // the message itself and a restart keeps the schedule.
+    const QString name = (sendAt.isValid() ? QStringLiteral("at%1_").arg(sendAt.toSecsSinceEpoch()) : QString())
+        + QUuid::createUuid().toString(QUuid::Id128) + QStringLiteral(".eml");
+    QFile file(outboxDir(accountId) + QStringLiteral("/") + name);
     if (file.open(QIODevice::WriteOnly)) {
         file.write(message);
     }
+    file.close();
     Q_EMIT outboxChanged();
     rebuildFolderModel();
+    if (m_folderRole == QLatin1String("outbox")) {
+        reloadMessages();
+    }
+    scheduleOutbox();
+    return name;
+}
+
+QDateTime MailEngine::outboxSendAt(const QString &fileName)
+{
+    static const QRegularExpression at(QStringLiteral("^at(\\d+)_"));
+    const auto m = at.match(fileName);
+    return m.hasMatch() ? QDateTime::fromSecsSinceEpoch(m.captured(1).toLongLong()) : QDateTime();
+}
+
+bool MailEngine::cancelOutbox(const QString &accountId, const QString &fileName)
+{
+    // A message on its way has been renamed out of the Outbox's list, so
+    // this finds nothing to take back.
+    const bool taken = QFile::remove(outboxDir(accountId) + QStringLiteral("/") + fileName);
+    Q_EMIT outboxChanged();
+    rebuildFolderModel();
+    if (m_folderRole == QLatin1String("outbox")) {
+        reloadMessages();
+    }
+    scheduleOutbox();
+    return taken;
+}
+
+void MailEngine::scheduleOutbox()
+{
+    QDateTime next;
+    for (const Account &a : m_store.accounts()) {
+        for (const QString &name : QDir(outboxDir(a.id)).entryList({QStringLiteral("at*.eml")}, QDir::Files)) {
+            const QDateTime when = outboxSendAt(name);
+            if (when.isValid() && (!next.isValid() || when < next)) {
+                next = when;
+            }
+        }
+    }
+    if (!next.isValid()) {
+        m_outboxTimer.stop();
+        return;
+    }
+    const qint64 wait = QDateTime::currentDateTime().msecsTo(next);
+    m_outboxTimer.start(int(qBound<qint64>(0, wait, 24LL * 3600 * 1000)));
+}
+
+void MailEngine::rememberRecipients(const QStringList &addresses)
+{
+    QSettings settings;
+    QStringList list = settings.value(QStringLiteral("mail/recipients")).toStringList();
+    for (const QString &a : addresses) {
+        const QString t = a.trimmed();
+        if (t.isEmpty()) {
+            continue;
+        }
+        list.removeIf([&t](const QString &e) {
+            return e.compare(t, Qt::CaseInsensitive) == 0;
+        });
+        list.prepend(t);
+    }
+    while (list.size() > 300) {
+        list.removeLast();
+    }
+    settings.setValue(QStringLiteral("mail/recipients"), list);
+}
+
+QStringList MailEngine::fromAddresses(const QString &accountId) const
+{
+    const Account *a = m_store.find(accountId);
+    if (!a) {
+        return {};
+    }
+    QStringList out{a->fullName.isEmpty() ? a->email : QStringLiteral("%1 <%2>").arg(a->fullName, a->email)};
+    for (const QString &alias : a->aliases) {
+        const QString t = alias.trimmed();
+        if (t.isEmpty()) {
+            continue;
+        }
+        out << (t.contains(QLatin1Char('<')) || a->fullName.isEmpty() ? t : QStringLiteral("%1 <%2>").arg(a->fullName, t));
+    }
+    return out;
+}
+
+QVariantList MailEngine::suggestRecipients(const QString &text, int limit)
+{
+    const QString needle = text.trimmed();
+    QVariantList out;
+    if (needle.isEmpty()) {
+        return out;
+    }
+    QSet<QString> seen;
+    static const QRegularExpression wordBreak(QStringLiteral("[\\s,.]+"));
+    const auto matches = [&needle](const QString &name, const QString &address) {
+        if (address.startsWith(needle, Qt::CaseInsensitive)) {
+            return true;
+        }
+        for (const QString &word : name.split(wordBreak, Qt::SkipEmptyParts)) {
+            if (word.startsWith(needle, Qt::CaseInsensitive)) {
+                return true;
+            }
+        }
+        return name.startsWith(needle, Qt::CaseInsensitive);
+    };
+    const auto add = [&](const QString &name, const QString &address) {
+        const QString key = address.toLower();
+        if (address.isEmpty() || seen.contains(key) || out.size() >= limit) {
+            return;
+        }
+        seen.insert(key);
+        out << QVariantMap{{QStringLiteral("kind"), QStringLiteral("person")},
+                           {QStringLiteral("name"), name.isEmpty() ? address : name},
+                           {QStringLiteral("address"), address},
+                           {QStringLiteral("detail"), address}};
+    };
+
+    // People first, as Outlook puts contacts before other addresses.
+    if (PeopleEngine *people = PeopleEngine::instance()) {
+        for (const QVariant &g : people->groups()) {
+            const QVariantMap group = g.toMap();
+            const QString name = group.value(QStringLiteral("name")).toString();
+            if (out.size() >= limit || !name.contains(needle, Qt::CaseInsensitive)) {
+                continue;
+            }
+            QStringList members;
+            for (const QVariant &m : people->list(QStringLiteral("group"), name, {})) {
+                const QVariantMap person = m.toMap();
+                if (person.value(QStringLiteral("hasEmail")).toBool()) {
+                    const QString address = person.value(QStringLiteral("detail")).toString();
+                    const QString who = person.value(QStringLiteral("name")).toString();
+                    members << (who.isEmpty() || who == address ? address : QStringLiteral("%1 <%2>").arg(who, address));
+                }
+            }
+            if (members.isEmpty()) {
+                continue;
+            }
+            out << QVariantMap{{QStringLiteral("kind"), QStringLiteral("group")},
+                               {QStringLiteral("name"), name},
+                               {QStringLiteral("address"), QString()},
+                               {QStringLiteral("detail"), members.size() == 1 ? tr("1 person") : tr("%1 people").arg(members.size())},
+                               {QStringLiteral("members"), members}};
+        }
+        for (const QVariant &p : people->list(QStringLiteral("all"), {}, needle)) {
+            const QVariantMap person = p.toMap();
+            if (person.value(QStringLiteral("hasEmail")).toBool()) {
+                add(person.value(QStringLiteral("name")).toString(), person.value(QStringLiteral("detail")).toString());
+            }
+        }
+    }
+
+    // Then whoever was written to from here, newest first.
+    static const QRegularExpression named(QStringLiteral("^\\s*\"?([^\"<]*?)\"?\\s*<([^>]+)>\\s*$"));
+    for (const QString &entry : QSettings().value(QStringLiteral("mail/recipients")).toStringList()) {
+        const auto m = named.match(entry);
+        const QString name = m.hasMatch() ? m.captured(1) : QString();
+        const QString address = m.hasMatch() ? m.captured(2) : entry;
+        if (matches(name, address)) {
+            add(name, address);
+        }
+    }
+
+    // Then anyone in the mail already read.
+    if (m_correspondentsDirty) {
+        m_correspondentsDirty = false;
+        m_correspondents.clear();
+        QSet<QString> known;
+        for (const QList<MessageRow> &rows : std::as_const(m_folderRows)) {
+            for (const MessageRow &r : rows) {
+                const QString name = r.outgoing ? QString() : r.fromName;
+                const QString address = r.outgoing ? r.toAddress : r.fromAddress;
+                if (!address.isEmpty() && !known.contains(address.toLower())) {
+                    known.insert(address.toLower());
+                    m_correspondents.append({name, address});
+                }
+            }
+        }
+    }
+    for (const auto &[name, address] : std::as_const(m_correspondents)) {
+        if (out.size() >= limit) {
+            break;
+        }
+        if (matches(name, address)) {
+            add(name, address);
+        }
+    }
+    return out;
 }
 
 // Sends what waited in the Outbox, oldest first, once the account is
@@ -4302,7 +4502,14 @@ void MailEngine::sendOutbox()
         return;
     }
     for (const Account &a : m_store.accounts()) {
-        const QFileInfoList files = QDir(outboxDir(a.id)).entryInfoList({QStringLiteral("*.eml")}, QDir::Files, QDir::Time | QDir::Reversed);
+        QFileInfoList files;
+        const QDateTime now = QDateTime::currentDateTime();
+        for (const QFileInfo &file : QDir(outboxDir(a.id)).entryInfoList({QStringLiteral("*.eml")}, QDir::Files, QDir::Time | QDir::Reversed)) {
+            const QDateTime when = outboxSendAt(file.fileName());
+            if (!when.isValid() || when <= now.addSecs(1)) {
+                files << file;
+            }
+        }
         if (files.isEmpty() || !m_live.value(a.id).smtp || Session::instance().password(a.id).isEmpty()) {
             continue;
         }
@@ -4314,8 +4521,14 @@ void MailEngine::sendOutbox()
         auto failure = std::make_shared<QString>();
         run([this, smtp, files, id, gmail, failed, failure]() {
             for (const QFileInfo &file : files) {
+                // Claimed by renaming: Undo send and a second send of the
+                // Outbox both leave a claimed message alone.
+                const QString claimed = file.filePath() + QStringLiteral(".sending");
+                if (!QFile::rename(file.filePath(), claimed)) {
+                    continue;
+                }
                 CamelMimeMessage *message = camel_mime_message_new();
-                CamelStream *stream = camel_stream_fs_new_with_name(file.filePath().toUtf8().constData(), O_RDONLY, 0, nullptr);
+                CamelStream *stream = camel_stream_fs_new_with_name(claimed.toUtf8().constData(), O_RDONLY, 0, nullptr);
                 bool sent = false;
                 if (stream && camel_data_wrapper_construct_from_stream_sync(CAMEL_DATA_WRAPPER(message), stream, nullptr, nullptr)) {
                     CamelAddress *from = CAMEL_ADDRESS(camel_mime_message_get_from(message));
@@ -4348,9 +4561,10 @@ void MailEngine::sendOutbox()
                 g_clear_object(&stream);
                 g_object_unref(message);
                 if (!sent) {
+                    QFile::rename(claimed, file.filePath());
                     break;
                 }
-                QFile::remove(file.filePath());
+                QFile::remove(claimed);
             }
             g_object_unref(smtp);
         }, [this, failed, failure]() {
@@ -4362,6 +4576,7 @@ void MailEngine::sendOutbox()
             if (m_folderRole == QLatin1String("outbox")) {
                 reloadMessages();
             }
+            scheduleOutbox();
         });
     }
 }

@@ -1,3 +1,4 @@
+import QtCore
 import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Layouts
@@ -261,6 +262,28 @@ Rectangle {
                                     horizontalAlignment: Text.AlignRight
                                     text: qsTr("%1%").arg(Math.round(MailPrefs.textScale * 100))
                                     color: UI.Style.inkMuted
+                                }
+                            }
+                        }
+                        UI.SettingRow {
+                            Layout.fillWidth: true
+                            title: qsTr("Undo send")
+                            description: qsTr("How long you can cancel a message after pressing Send.")
+                            Settings {
+                                id: sendPrefs
+                                category: "Mail"
+                                property int undoSend: 10
+                            }
+                            Row {
+                                spacing: 4
+                                Repeater {
+                                    model: [{ value: 0, text: qsTr("Off") }, { value: 5, text: qsTr("5 seconds") }, { value: 10, text: qsTr("10 seconds") }]
+                                    delegate: UI.SegmentButton {
+                                        required property var modelData
+                                        text: modelData.text
+                                        checked: sendPrefs.undoSend === modelData.value
+                                        onClicked: sendPrefs.undoSend = modelData.value
+                                    }
                                 }
                             }
                         }

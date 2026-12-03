@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QDateTime>
 #include <QString>
+#include <QStringList>
 #include <QVariantMap>
 
 #include <functional>
@@ -48,6 +49,9 @@ struct Account {
     // IDLE), -1 only when asked.
     int checkEvery = 0;
     QString signature;
+    // Other addresses this mailbox sends as ("Name <address>" or a bare
+    // address), offered under From as Outlook does.
+    QStringList aliases;
     // The named signatures (MailEngine::signatures) added to new messages
     // and to replies and forwards; empty for none.
     QString signatureNew;

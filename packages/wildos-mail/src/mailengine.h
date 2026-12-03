@@ -389,8 +389,29 @@ public:
     // A failure as a plain sentence; the server's own words go to the log.
     static QString plainError(const GError *error, const QString &otherwise);
     QString folderLabel(const QString &accountId, const QString &fullName) const;
-    void queueOutbox(const QString &accountId, const QByteArray &message);
+    // Files a message in the Outbox, to go at once or at sendAt (Schedule
+    // send, and the wait Undo send gives). Returns its file's name.
+    QString queueOutbox(const QString &accountId, const QByteArray &message, const QDateTime &sendAt = {});
     void sendOutbox();
+    // Takes a message that hasn't gone yet back out of the Outbox; false
+    // once it is on its way.
+    Q_INVOKABLE bool cancelOutbox(const QString &accountId, const QString &fileName);
+    // When a file in the Outbox is due, from its name; invalid for "now".
+    static QDateTime outboxSendAt(const QString &fileName);
+    // Who to suggest while an address is typed: People first (a contact
+    // group as one entry with its members), then anyone written to or heard
+    // from. [{name, address, kind: "person"|"group", detail, members}].
+    Q_INVOKABLE QVariantList suggestRecipients(const QString &text, int limit = 8);
+    // Remembers who a message went to, for suggestions.
+    void rememberRecipients(const QStringList &addresses);
+    // Every address an account sends as: its own first, then its extra From
+    // addresses, each "Name <address>".
+    Q_INVOKABLE QStringList fromAddresses(const QString &accountId) const;
+    // The account's signature as rich text, for the Signature button.
+    Q_INVOKABLE QString signatureHtml(const QString &accountId, bool reply) const
+    {
+        return signatureFor(accountId, reply);
+    }
 
     // Runs work on a worker thread, then done on this one.
     void run(std::function<void()> work, std::function<void()> done = {});
@@ -565,4 +586,13 @@ private:
     void pollDue();
     void refreshAccount(const QString &id);
     QTimer m_snoozeTimer;
+    // The next scheduled message in the Outbox.
+    QTimer m_outboxTimer;
+    void scheduleOutbox();
+    bool m_sendingOutbox = false;
+    bool m_outboxAgain = false;
+    // Names and addresses seen in the folders read so far, built when a
+    // suggestion is first asked for after they change.
+    QList<QPair<QString, QString>> m_correspondents;
+    bool m_correspondentsDirty = true;
 };

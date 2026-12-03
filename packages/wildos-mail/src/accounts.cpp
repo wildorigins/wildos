@@ -78,6 +78,7 @@ QVariantMap Account::toMap() const
         {QStringLiteral("signature"), signature},
         {QStringLiteral("signatureNew"), signatureNew},
         {QStringLiteral("signatureReply"), signatureReply},
+        {QStringLiteral("aliases"), aliases},
         {QStringLiteral("autoReply"), autoReply},
         {QStringLiteral("autoReplyMessage"), autoReplyMessage},
         {QStringLiteral("autoReplyStart"), autoReplyStart.isValid() ? autoReplyStart.toString(Qt::ISODate) : QString()},
@@ -115,6 +116,7 @@ Account Account::fromMap(const QVariantMap &map)
     a.signature = map.value(QStringLiteral("signature")).toString();
     a.signatureNew = map.value(QStringLiteral("signatureNew")).toString();
     a.signatureReply = map.value(QStringLiteral("signatureReply")).toString();
+    a.aliases = map.value(QStringLiteral("aliases")).toStringList();
     a.autoReply = map.value(QStringLiteral("autoReply"), false).toBool();
     a.autoReplyMessage = map.value(QStringLiteral("autoReplyMessage")).toString();
     a.autoReplyStart = QDateTime::fromString(map.value(QStringLiteral("autoReplyStart")).toString(), Qt::ISODate);

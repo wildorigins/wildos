@@ -139,6 +139,11 @@ void Composer::start(const QVariantMap &data)
     if (m_accountId.isEmpty()) {
         m_accountId = MailEngine::instance()->defaultAccount();
     }
+    m_fromAddress = data.value(QStringLiteral("from")).toString();
+    m_replyTo.clear();
+    m_importance.clear();
+    m_readReceipt = false;
+    m_deliveryReceipt = false;
     m_to = data.value(QStringLiteral("to")).toStringList().join(QStringLiteral(", "));
     m_cc = data.value(QStringLiteral("cc")).toStringList().join(QStringLiteral(", "));
     m_bcc.clear();
@@ -222,6 +227,14 @@ void Composer::removeAttachment(int index)
     }
 }
 
+void Composer::flushDraft()
+{
+    if (m_draftTimer.isActive()) {
+        m_draftTimer.stop();
+        saveDraft();
+    }
+}
+
 void Composer::touch()
 {
     if (m_started && !m_sending) {
@@ -234,11 +247,35 @@ QByteArray Composer::build(bool draft, int *cleanedPhotos) const
     const Account *account = MailEngine::instance()->accountData(m_accountId);
     CamelMimeMessage *message = camel_mime_message_new();
     CamelInternetAddress *from = camel_internet_address_new();
-    if (account) {
+    if (!m_fromAddress.trimmed().isEmpty() && account && MailEngine::instance()->fromAddresses(m_accountId).contains(m_fromAddress)) {
+        camel_address_unformat(CAMEL_ADDRESS(from), m_fromAddress.toUtf8().constData());
+    } else if (account) {
         camel_internet_address_add(from, account->fullName.toUtf8().constData(), account->email.toUtf8().constData());
     }
     camel_mime_message_set_from(message, from);
+    if (!m_replyTo.trimmed().isEmpty()) {
+        CamelInternetAddress *replyTo = addresses(m_replyTo);
+        camel_mime_message_set_reply_to(message, replyTo);
+        g_object_unref(replyTo);
+    }
+    // Read and delivery receipts go back to the address sending.
+    gchar *self = camel_address_encode(CAMEL_ADDRESS(from));
+    if (m_readReceipt && self) {
+        camel_medium_set_header(CAMEL_MEDIUM(message), "Disposition-Notification-To", self);
+    }
+    if (m_deliveryReceipt && self) {
+        camel_medium_set_header(CAMEL_MEDIUM(message), "Return-Receipt-To", self);
+    }
+    g_free(self);
     g_object_unref(from);
+    // Importance as Outlook writes it, and the older X-Priority others read.
+    if (m_importance == QLatin1String("high")) {
+        camel_medium_set_header(CAMEL_MEDIUM(message), "Importance", "high");
+        camel_medium_set_header(CAMEL_MEDIUM(message), "X-Priority", "1");
+    } else if (m_importance == QLatin1String("low")) {
+        camel_medium_set_header(CAMEL_MEDIUM(message), "Importance", "low");
+        camel_medium_set_header(CAMEL_MEDIUM(message), "X-Priority", "5");
+    }
     for (const auto &[type, text] : {std::pair{CAMEL_RECIPIENT_TYPE_TO, m_to}, std::pair{CAMEL_RECIPIENT_TYPE_CC, m_cc}, std::pair{CAMEL_RECIPIENT_TYPE_BCC, m_bcc}}) {
         CamelInternetAddress *list = addresses(text);
         camel_mime_message_set_recipients(message, type, list);
@@ -362,13 +399,13 @@ QByteArray Composer::build(bool draft, int *cleanedPhotos) const
     return out;
 }
 
-bool Composer::send()
+bool Composer::check()
 {
     if (m_to.trimmed().isEmpty() && m_cc.trimmed().isEmpty() && m_bcc.trimmed().isEmpty()) {
         Q_EMIT problem(tr("Add someone to send this to."));
         return false;
     }
-    for (const QString &field : {m_to, m_cc, m_bcc}) {
+    for (const QString &field : {m_to, m_cc, m_bcc, m_replyTo}) {
         QString bad;
         if (!validAddresses(field, &bad)) {
             Q_EMIT problem(tr("\"%1\" doesn't look like an email address.").arg(bad));
@@ -379,6 +416,14 @@ bool Composer::send()
         Q_EMIT problem(tr("Add an account to send mail from."));
         return false;
     }
+    return true;
+}
+
+bool Composer::queue(const QDateTime &when, QString *fileName)
+{
+    if (!check()) {
+        return false;
+    }
     m_draftTimer.stop();
     m_sending = true;
     Q_EMIT sendingChanged();
@@ -386,8 +431,18 @@ bool Composer::send()
     const QByteArray message = build(false, &cleaned);
     MailEngine *engine = MailEngine::instance();
     engine->countCleanedPhotos(cleaned);
-    engine->queueOutbox(m_accountId, message);
-    engine->sendOutbox();
+    QStringList everyone;
+    for (const QString &field : {m_to, m_cc, m_bcc}) {
+        everyone << field.split(QLatin1Char(','), Qt::SkipEmptyParts);
+    }
+    engine->rememberRecipients(everyone);
+    const QString name = engine->queueOutbox(m_accountId, message, when);
+    if (fileName) {
+        *fileName = name;
+    }
+    if (!when.isValid()) {
+        engine->sendOutbox();
+    }
     deleteDraft(m_draftUid);
     m_draftUid.clear();
     m_started = false;
@@ -395,6 +450,97 @@ bool Composer::send()
     Q_EMIT sendingChanged();
     Q_EMIT sent();
     return true;
+}
+
+bool Composer::send()
+{
+    m_undo.reset();
+    return queue({}, nullptr);
+}
+
+bool Composer::sendAt(const QDateTime &when)
+{
+    m_undo.reset();
+    return queue(when.isValid() ? when : QDateTime::currentDateTime(), nullptr);
+}
+
+bool Composer::sendWithUndo(int delaySeconds)
+{
+    if (delaySeconds <= 0) {
+        return send();
+    }
+    Snapshot snap{m_accountId, m_fromAddress, m_replyTo, m_importance, m_to, m_cc, m_bcc, m_subject, m_bodyHtml, m_bodyText, m_quoteHeader,
+                  m_quote, m_inReplyTo, m_references, {}, m_readReceipt, m_deliveryReceipt, m_attachments};
+    QString name;
+    if (!queue(QDateTime::currentDateTime().addSecs(delaySeconds), &name)) {
+        return false;
+    }
+    snap.fileName = name;
+    m_undo = snap;
+    return true;
+}
+
+bool Composer::undoSend()
+{
+    if (!m_undo || !MailEngine::instance()->cancelOutbox(m_undo->accountId, m_undo->fileName)) {
+        m_undo.reset();
+        return false;
+    }
+    const Snapshot snap = *m_undo;
+    m_undo.reset();
+    m_accountId = snap.accountId;
+    m_fromAddress = snap.fromAddress;
+    m_replyTo = snap.replyTo;
+    m_importance = snap.importance;
+    m_readReceipt = snap.readReceipt;
+    m_deliveryReceipt = snap.deliveryReceipt;
+    m_to = snap.to;
+    m_cc = snap.cc;
+    m_bcc = snap.bcc;
+    m_subject = snap.subject;
+    m_bodyHtml = snap.bodyHtml;
+    m_bodyText = snap.bodyText;
+    m_quoteHeader = snap.quoteHeader;
+    m_quote = snap.quote;
+    m_inReplyTo = snap.inReplyTo;
+    m_references = snap.references;
+    m_attachments = snap.attachments;
+    m_draftUid.clear();
+    m_savedAt.clear();
+    m_started = true;
+    Q_EMIT changed();
+    Q_EMIT attachmentsChanged();
+    Q_EMIT savedAtChanged();
+    Q_EMIT restored();
+    // Filed as a draft straight away, so it is safe even if Mail closes.
+    saveDraft();
+    return true;
+}
+
+QVariantList Composer::templates() const
+{
+    return QSettings().value(QStringLiteral("mail/templates")).toList();
+}
+
+void Composer::saveTemplate(const QString &name, const QString &subject, const QString &html)
+{
+    QVariantList list = templates();
+    list.append(QVariantMap{{QStringLiteral("id"), QUuid::createUuid().toString(QUuid::Id128)},
+                            {QStringLiteral("name"), name.trimmed().isEmpty() ? tr("Template") : name.trimmed()},
+                            {QStringLiteral("subject"), subject},
+                            {QStringLiteral("html"), html}});
+    QSettings().setValue(QStringLiteral("mail/templates"), list);
+    Q_EMIT templatesChanged();
+}
+
+void Composer::removeTemplate(const QString &id)
+{
+    QVariantList list = templates();
+    list.removeIf([&id](const QVariant &t) {
+        return t.toMap().value(QStringLiteral("id")).toString() == id;
+    });
+    QSettings().setValue(QStringLiteral("mail/templates"), list);
+    Q_EMIT templatesChanged();
 }
 
 void Composer::discard()

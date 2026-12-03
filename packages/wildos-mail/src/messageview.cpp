@@ -13,6 +13,7 @@
 #include <QStringDecoder>
 #include <QTextDocumentFragment>
 #include <QUrl>
+#include <QUuid>
 
 #include <camel/camel.h>
 
@@ -277,7 +278,8 @@ void MessageView::load()
 
     struct Result {
         QString error;
-        QString subject, fromName, fromAddress, replyTo, to, cc, toAddresses, ccAddresses, messageId, references;
+        QString subject, fromName, fromAddress, replyTo, to, cc, toAddresses, ccAddresses, messageId, references, receiptTo;
+        bool receiptAnswered = false;
         QDateTime date;
         Parsed parsed;
     };
@@ -296,6 +298,10 @@ void MessageView::load()
             g_clear_object(&stream);
         } else if (CamelFolder *folder = engine->folderSync(accountId, folderName, &error)) {
             message = camel_folder_get_message_sync(folder, uid.toUtf8().constData(), nullptr, &error);
+            result->receiptAnswered = camel_folder_get_message_user_flag(folder, uid.toUtf8().constData(), "$MDNSent");
+            // Mail sent from here and drafts never ask.
+            const guint32 flags = camel_folder_get_message_flags(folder, uid.toUtf8().constData());
+            result->receiptAnswered = result->receiptAnswered || (flags & CAMEL_MESSAGE_DRAFT);
         }
         if (!message) {
             result->error = MailEngine::plainError(error, MessageView::tr("Mail couldn't get it from your email provider. Try again in a moment."));
@@ -318,12 +324,15 @@ void MessageView::load()
         result->cc = formatList(camel_mime_message_get_recipients(message, CAMEL_RECIPIENT_TYPE_CC), &result->ccAddresses);
         result->messageId = str(camel_mime_message_get_message_id(message));
         result->references = str(camel_medium_get_header(CAMEL_MEDIUM(message), "References"));
+        if (!outbox) {
+            result->receiptTo = str(camel_medium_get_header(CAMEL_MEDIUM(message), "Disposition-Notification-To")).trimmed();
+        }
         gint offset = 0;
         const gint64 when = camel_mime_message_get_date(message, &offset);
         result->date = when > 0 ? QDateTime::fromSecsSinceEpoch(when) : QDateTime();
         walk(CAMEL_MIME_PART(message), result->parsed);
         g_object_unref(message);
-    }, [this, generation, result]() {
+    }, [this, generation, result, accountId]() {
         if (generation != m_generation) {
             return;
         }
@@ -339,6 +348,15 @@ void MessageView::load()
         m_ccAddresses = result->ccAddresses;
         m_messageId = result->messageId;
         m_references = result->references;
+        m_receiptTo = result->receiptTo;
+        m_receiptAnswered = result->receiptAnswered;
+        if (const Account *account = MailEngine::instance()->accountData(accountId)) {
+            // Own mail in Sent or a reply to oneself.
+            if (m_fromAddress.compare(account->email, Qt::CaseInsensitive) == 0) {
+                m_receiptAnswered = true;
+            }
+        }
+        Q_EMIT receiptChanged();
         m_date = result->date;
         m_inline = result->parsed.inlineParts;
 
@@ -461,6 +479,16 @@ QVariantMap MessageView::replyData(const QString &mode) const
 
     QVariantMap data;
     data.insert(QStringLiteral("accountId"), accountId);
+    // Replies go from the address the message was sent to, when that is one
+    // of the account's extra From addresses.
+    QStringList own;
+    for (const QString &address : MailEngine::instance()->fromAddresses(accountId)) {
+        const QString bare = address.section(QLatin1Char('<'), 1).section(QLatin1Char('>'), 0, 0);
+        own << (bare.isEmpty() ? address : bare).toLower();
+        if (own.size() > 1 && (m_toAddresses + QLatin1Char(' ') + m_ccAddresses).toLower().contains(own.last())) {
+            data.insert(QStringLiteral("from"), address);
+        }
+    }
     QString subject = m_subject;
     static const QRegularExpression prefix(QStringLiteral(R"(^\s*(re|fw|fwd|aw|sv|antw)\s*:\s*)"), QRegularExpression::CaseInsensitiveOption);
     if (mode == QLatin1String("forward")) {
@@ -478,12 +506,18 @@ QVariantMap MessageView::replyData(const QString &mode) const
         QStringList cc;
         if (mode == QLatin1String("replyAll")) {
             for (const QString &a : m_toAddresses.split(QStringLiteral(", "), Qt::SkipEmptyParts)) {
-                if (!a.toLower().contains(self) && !a.toLower().contains(m_fromAddress.toLower())) {
+                const bool mine = std::any_of(own.cbegin(), own.cend(), [&a](const QString &o) {
+                    return a.toLower().contains(o);
+                });
+                if (!a.toLower().contains(self) && !mine && !a.toLower().contains(m_fromAddress.toLower())) {
                     to << a;
                 }
             }
             for (const QString &a : m_ccAddresses.split(QStringLiteral(", "), Qt::SkipEmptyParts)) {
-                if (!a.toLower().contains(self)) {
+                const bool mine = std::any_of(own.cbegin(), own.cend(), [&a](const QString &o) {
+                    return a.toLower().contains(o);
+                });
+                if (!a.toLower().contains(self) && !mine) {
                     cc << a;
                 }
             }
@@ -503,6 +537,81 @@ QVariantMap MessageView::replyData(const QString &mode) const
         data.insert(QStringLiteral("forwardKey"), m_key);
     }
     return data;
+}
+
+void MessageView::answerReceipt(bool send)
+{
+    QString accountId, folderName, uid;
+    if (m_receiptTo.isEmpty() || !MailEngine::splitKey(m_key, &accountId, &folderName, &uid)) {
+        return;
+    }
+    m_receiptAnswered = true;
+    Q_EMIT receiptChanged();
+    MailEngine *engine = MailEngine::instance();
+    const Account *account = engine->accountData(accountId);
+    if (send && account) {
+        // The address the message came to, when it is one of the account's
+        // own: the receipt is from whoever the sender wrote to.
+        QString self = account->email;
+        for (const QString &address : engine->fromAddresses(accountId)) {
+            const QString bare = address.section(QLatin1Char('<'), 1).section(QLatin1Char('>'), 0, 0);
+            const QString plain = bare.isEmpty() ? address : bare;
+            if ((m_toAddresses + QLatin1Char(' ') + m_ccAddresses).contains(plain, Qt::CaseInsensitive)) {
+                self = plain;
+            }
+        }
+        CamelMimeMessage *message = camel_mime_message_new();
+        CamelInternetAddress *from = camel_internet_address_new();
+        camel_internet_address_add(from, account->fullName.toUtf8().constData(), self.toUtf8().constData());
+        camel_mime_message_set_from(message, from);
+        g_object_unref(from);
+        CamelInternetAddress *to = camel_internet_address_new();
+        camel_address_unformat(CAMEL_ADDRESS(to), m_receiptTo.toUtf8().constData());
+        camel_mime_message_set_recipients(message, CAMEL_RECIPIENT_TYPE_TO, to);
+        g_object_unref(to);
+        camel_mime_message_set_subject(message, tr("Read: %1").arg(m_subject).toUtf8().constData());
+        camel_mime_message_set_date(message, CAMEL_MESSAGE_DATE_CURRENT, 0);
+        camel_mime_message_set_message_id(message, (QUuid::createUuid().toString(QUuid::Id128) + QLatin1Char('@') + self.section(QLatin1Char('@'), 1)).toUtf8().constData());
+        camel_medium_set_header(CAMEL_MEDIUM(message), "Auto-Submitted", "auto-replied");
+
+        // A disposition notification (RFC 8098): words for people, then the
+        // part mail programs read to tick the message as read.
+        CamelMultipart *report = camel_multipart_new();
+        camel_data_wrapper_set_mime_type(CAMEL_DATA_WRAPPER(report), "multipart/report; report-type=disposition-notification");
+        camel_multipart_set_boundary(report, nullptr);
+        const QString words = tr("Your message\n\nTo: %1\nSubject: %2\nSent: %3\n\nwas read on %4.")
+                                  .arg(m_to, m_subject, date(), QLocale().toString(QDateTime::currentDateTime(), QLocale::LongFormat));
+        CamelMimePart *text = camel_mime_part_new();
+        const QByteArray wordBytes = words.toUtf8();
+        camel_mime_part_set_content(text, wordBytes.constData(), wordBytes.size(), "text/plain; charset=utf-8");
+        camel_mime_part_set_encoding(text, CAMEL_TRANSFER_ENCODING_QUOTEDPRINTABLE);
+        camel_multipart_add_part(report, text);
+        g_object_unref(text);
+        const QByteArray fields = "Final-Recipient: rfc822; " + self.toUtf8() + "\r\n"
+            + (m_messageId.isEmpty() ? QByteArray() : "Original-Message-ID: <" + m_messageId.toUtf8() + ">\r\n")
+            + "Disposition: manual-action/MDN-sent-manually; displayed\r\n";
+        CamelMimePart *notification = camel_mime_part_new();
+        camel_mime_part_set_content(notification, fields.constData(), fields.size(), "message/disposition-notification");
+        camel_multipart_add_part(report, notification);
+        g_object_unref(notification);
+        camel_medium_set_content(CAMEL_MEDIUM(message), CAMEL_DATA_WRAPPER(report));
+        g_object_unref(report);
+
+        GByteArray *bytes = g_byte_array_new();
+        CamelStream *stream = camel_stream_mem_new_with_byte_array(bytes);
+        camel_data_wrapper_write_to_stream_sync(CAMEL_DATA_WRAPPER(message), stream, nullptr, nullptr);
+        const QByteArray out(reinterpret_cast<const char *>(bytes->data), int(bytes->len));
+        g_object_unref(stream);
+        g_object_unref(message);
+        engine->queueOutbox(accountId, out);
+        engine->sendOutbox();
+    }
+    engine->run([engine, accountId, folderName, uid]() {
+        if (CamelFolder *folder = engine->folderSync(accountId, folderName, nullptr)) {
+            camel_folder_set_message_user_flag(folder, uid.toUtf8().constData(), "$MDNSent", TRUE);
+            camel_folder_synchronize_sync(folder, FALSE, nullptr, nullptr);
+        }
+    });
 }
 
 void MessageView::copyText() const

@@ -124,14 +124,12 @@ UI.AppWindow {
     }
     // The account's signature where the cursor is, or Settings to make one.
     function insertSignature() {
-        const account = MailEngine.account(composePane.composer.accountId);
-        if (!account.signature) {
-            settingsPage.section = "writing";
-            window.showSettings = true;
-            toast.show(qsTr("Write your signature here, then add it from the message."));
-            return;
-        }
-        composePane.formatter.insertText("\n" + account.signature);
+        composePane.insertSignature();
+    }
+    function makeSignature() {
+        settingsPage.section = "writing";
+        window.showSettings = true;
+        toast.show(qsTr("Write your signature here, then add it from the message."));
     }
 
     Component {
@@ -961,6 +959,13 @@ UI.AppWindow {
                                 toast.show(text);
                             }
                             onSentMessage: toast.show(MailEngine.online ? qsTr("Sending") : qsTr("Saved in the Outbox. It goes when you're back online."))
+                            onNeedsSignature: window.makeSignature()
+                            onSentWithUndo: function (name, seconds) {
+                                sendingBar.show(name, seconds);
+                            }
+                            onScheduled: function (when) {
+                                toast.show(qsTr("Scheduled for %1. It waits in the Outbox until then.").arg(when));
+                            }
                         }
                     }
 
@@ -1576,6 +1581,23 @@ UI.AppWindow {
                 onClicked: shortcutsDialog.close()
             }
         ]
+    }
+
+    SendingBar {
+        id: sendingBar
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 24
+        z: 62
+        onUndo: {
+            window.section = "mail";
+            window.showSettings = false;
+            window.composing = true;
+            if (!composePane.composer.undoSend()) {
+                window.composing = false;
+                toast.show(qsTr("It had already gone."));
+            }
+        }
     }
 
     UndoBar {

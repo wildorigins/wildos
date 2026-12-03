@@ -1,11 +1,15 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Templates as T
 import WildOS.Mail
 import WildOS.UI as UI
 
 // To, Cc or Bcc (MailMsCompose.dc): each address becomes a chip with the
-// person's initials once a comma, Enter or Tab follows it. A focus scope,
-// so focusing the field puts the cursor in it.
+// person's initials once a comma, Enter or Tab follows it. While an address
+// is typed, suggestions open under it as in Outlook: People first, then
+// anyone written to or heard from; Up and Down pick, Enter or Tab takes
+// one, Escape closes them. A focus scope, so focusing the field puts the
+// cursor in it.
 FocusScope {
     id: field
 
@@ -18,6 +22,39 @@ FocusScope {
     default property alias trailing: extras.data
 
     signal edited()
+
+    property var suggestions: []
+    property int current: 0
+
+    function suggest() {
+        const typed = input.text.trim();
+        suggestions = typed.length > 0 && !/[,;]/.test(typed) ? MailEngine.suggestRecipients(typed, 8) : [];
+        current = 0;
+        if (suggestions.length > 0 && input.activeFocus) {
+            suggestionPopup.open();
+        } else {
+            suggestionPopup.close();
+        }
+    }
+    function choose(index) {
+        const s = suggestions[index];
+        if (!s) {
+            return;
+        }
+        let added;
+        if (s.kind === "group") {
+            added = s.members;
+        } else {
+            // A comma in a name would split it in two at the next read.
+            const name = s.name.replace(/[,;"]/g, " ").trim();
+            added = [name.length > 0 && name !== s.address ? name + " <" + s.address + ">" : s.address];
+        }
+        people = people.concat(added.filter(a => people.indexOf(a) < 0));
+        input.text = "";
+        suggestions = [];
+        suggestionPopup.close();
+        edited();
+    }
 
     function setText(value) {
         people = value.split(/\s*,\s*/).filter(s => s.length > 0);
@@ -151,8 +188,10 @@ FocusScope {
                 if (/[,;]/.test(text)) {
                     field.commit();
                 }
+                field.suggest();
                 field.edited();
             }
+            onActiveFocusChanged: if (!activeFocus) suggestionPopup.close()
             // The text menu holds focus while it is open; what is typed so
             // far is not a whole address yet.
             onEditingFinished: if (!inputMenu.opened) field.commit()
@@ -164,8 +203,28 @@ FocusScope {
                 color: UI.Style.inkPlaceholder
                 font: input.font
             }
-            Keys.onReturnPressed: field.commit()
+            Keys.onReturnPressed: suggestionPopup.visible ? field.choose(field.current) : field.commit()
+            Keys.onEnterPressed: suggestionPopup.visible ? field.choose(field.current) : field.commit()
+            Keys.onUpPressed: function (event) {
+                event.accepted = suggestionPopup.visible;
+                if (suggestionPopup.visible) {
+                    field.current = (field.current + field.suggestions.length - 1) % field.suggestions.length;
+                }
+            }
+            Keys.onDownPressed: function (event) {
+                event.accepted = suggestionPopup.visible;
+                if (suggestionPopup.visible) {
+                    field.current = (field.current + 1) % field.suggestions.length;
+                }
+            }
+            Keys.onEscapePressed: function (event) {
+                event.accepted = suggestionPopup.visible;
+                suggestionPopup.close();
+            }
             Keys.onTabPressed: function (event) {
+                if (suggestionPopup.visible) {
+                    field.choose(field.current);
+                }
                 field.commit();
                 if (field.next) {
                     field.next.forceActiveFocus();
@@ -186,6 +245,97 @@ FocusScope {
             UI.TextMenu {
                 id: inputMenu
                 onFocusLeft: field.commit()
+            }
+        }
+    }
+
+    ComposePopup {
+        id: suggestionPopup
+        // Under the text being typed, as Outlook opens them.
+        x: Math.min(flow.x + input.x - 6, field.width - width)
+        y: field.height + 2
+        width: Math.min(Math.max(330, field.width * 0.6), 420)
+        closePolicy: T.Popup.CloseOnPressOutsideParent
+
+        contentItem: ListView {
+            id: suggestionList
+            // Rows are a fixed height, so the panel is its full size the
+            // moment it opens rather than growing as rows are made.
+            implicitHeight: count * 44
+            interactive: false
+            clip: true
+            model: field.suggestions
+            currentIndex: field.current
+            Accessible.role: Accessible.List
+            Accessible.name: qsTr("Suggested people")
+
+            delegate: Item {
+                id: suggestion
+                required property var modelData
+                required property int index
+                readonly property bool lit: field.current === index
+                width: ListView.view.width
+                height: 44
+                Accessible.role: Accessible.ListItem
+                Accessible.name: modelData.name + ", " + modelData.detail
+                Accessible.selected: lit
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: UI.Style.radiusMenuRow
+                    color: suggestionMouse.pressed ? UI.Style.surfacePressed : suggestion.lit ? UI.Style.surfaceSelected : "transparent"
+                }
+                SenderBadge {
+                    id: badge
+                    visible: suggestion.modelData.kind !== "group"
+                    x: 8
+                    anchors.verticalCenter: parent.verticalCenter
+                    size: 30
+                    initials: Apps.initialsOf(suggestion.modelData.name)
+                    colourIndex: Apps.colourOf(suggestion.modelData.address)
+                }
+                Rectangle {
+                    visible: suggestion.modelData.kind === "group"
+                    x: 8
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 30
+                    height: 30
+                    radius: 15
+                    color: UI.Style.accentChip
+                    MailIcon {
+                        anchors.centerIn: parent
+                        name: "group"
+                        size: 16
+                        color: UI.Style.accentText
+                    }
+                }
+                Column {
+                    x: 8 + 30 + 10
+                    width: parent.width - x - 10
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 1
+                    UI.Label {
+                        width: parent.width
+                        text: suggestion.modelData.name
+                        size: 13
+                        font.weight: UI.Style.weightSemiBold
+                        elide: Text.ElideRight
+                    }
+                    UI.Label {
+                        width: parent.width
+                        text: suggestion.modelData.detail
+                        size: 12
+                        color: UI.Style.inkMuted
+                        elide: Text.ElideRight
+                    }
+                }
+                MouseArea {
+                    id: suggestionMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onEntered: field.current = suggestion.index
+                    onClicked: field.choose(suggestion.index)
+                }
             }
         }
     }

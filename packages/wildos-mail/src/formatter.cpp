@@ -10,6 +10,7 @@
 #include <QTextCursor>
 #include <QTextDocument>
 #include <QTextList>
+#include <QTextTable>
 
 void Formatter::setDocument(QQuickTextDocument *document)
 {
@@ -106,6 +107,111 @@ void Formatter::setColour(const QColor &colour)
     merge(f);
 }
 
+QString Formatter::fontFamily() const
+{
+    const QStringList families = current().fontFamilies().toStringList();
+    return families.value(0);
+}
+
+int Formatter::pointSize() const
+{
+    return qRound(current().fontPointSize());
+}
+
+bool Formatter::bulleted() const
+{
+    QTextCursor c = cursor();
+    return !c.isNull() && c.currentList() && c.currentList()->format().style() == QTextListFormat::ListDisc;
+}
+
+bool Formatter::numbered() const
+{
+    QTextCursor c = cursor();
+    return !c.isNull() && c.currentList() && c.currentList()->format().style() == QTextListFormat::ListDecimal;
+}
+
+void Formatter::setFontFamily(const QString &family)
+{
+    QTextCharFormat f;
+    f.setFontFamilies({family});
+    merge(f);
+}
+
+void Formatter::setHighlight(const QColor &colour)
+{
+    if (colour.alpha() == 0) {
+        // mergeCharFormat can't take a property away, so the format is set
+        // whole without its background.
+        QTextCursor c = cursor();
+        if (c.isNull()) {
+            return;
+        }
+        if (!c.hasSelection()) {
+            c.select(QTextCursor::WordUnderCursor);
+        }
+        // Fragment by fragment, so bold, colours and fonts inside the
+        // selection stay as they were.
+        const int from = c.selectionStart();
+        const int to = c.selectionEnd();
+        QTextDocument *doc = c.document();
+        c.beginEditBlock();
+        for (QTextBlock block = doc->findBlock(from); block.isValid() && block.position() <= to; block = block.next()) {
+            for (auto it = block.begin(); !it.atEnd(); ++it) {
+                const QTextFragment fragment = it.fragment();
+                const int start = qMax(from, fragment.position());
+                const int end = qMin(to, fragment.position() + fragment.length());
+                if (start >= end) {
+                    continue;
+                }
+                QTextCursor piece(doc);
+                piece.setPosition(start);
+                piece.setPosition(end, QTextCursor::KeepAnchor);
+                QTextCharFormat format = fragment.charFormat();
+                format.clearBackground();
+                piece.setCharFormat(format);
+            }
+        }
+        c.endEditBlock();
+        Q_EMIT formatChanged();
+        return;
+    }
+    QTextCharFormat f;
+    f.setBackground(colour);
+    // Highlights are pale, so text on them is dark wherever it is read: in
+    // a dark Mail as on the white page of the one receiving it. Text given
+    // a colour of its own keeps it.
+    if (!current().hasProperty(QTextFormat::ForegroundBrush)) {
+        f.setForeground(QColor(0x1c, 0x1e, 0x24));
+    }
+    merge(f);
+}
+
+void Formatter::insertTable(int rows, int columns)
+{
+    QTextCursor c = cursor();
+    if (c.isNull() || rows < 1 || columns < 1) {
+        return;
+    }
+    // Thin grey cell borders that other mail programs draw the same.
+    QTextTableFormat format;
+    format.setBorder(1);
+    format.setBorderBrush(QColor(0xcf, 0xd3, 0xdc));
+    format.setBorderStyle(QTextFrameFormat::BorderStyle_Solid);
+    format.setBorderCollapse(true);
+    format.setCellPadding(5);
+    format.setCellSpacing(0);
+    c.insertTable(rows, columns, format);
+    Q_EMIT formatChanged();
+}
+
+void Formatter::insertHtml(const QString &html)
+{
+    QTextCursor c = cursor();
+    if (!c.isNull()) {
+        c.insertHtml(html);
+    }
+}
+
 void Formatter::setPointSize(int size)
 {
     QTextCharFormat f;
@@ -169,7 +275,7 @@ void Formatter::insertLink(const QString &url, const QString &text)
     c.insertText(QStringLiteral(" "), QTextCharFormat());
 }
 
-void Formatter::insertPicture(const QUrl &file)
+void Formatter::insertPicture(const QUrl &file, int width)
 {
     QTextCursor c = cursor();
     QImage image(file.toLocalFile());
@@ -183,7 +289,7 @@ void Formatter::insertPicture(const QUrl &file)
     QBuffer buffer(&data);
     buffer.open(QIODevice::WriteOnly);
     image.save(&buffer, "PNG");
-    const int shown = qMin(320, image.width());
+    const int shown = qMin(width, image.width());
     c.insertHtml(QStringLiteral("<img src=\"data:image/png;base64,%1\" width=\"%2\">").arg(QString::fromLatin1(data.toBase64())).arg(shown));
 }
 

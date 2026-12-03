@@ -22,6 +22,12 @@ class Formatter : public QObject
     Q_PROPERTY(bool bold READ bold NOTIFY formatChanged)
     Q_PROPERTY(bool italic READ italic NOTIFY formatChanged)
     Q_PROPERTY(bool underline READ underline NOTIFY formatChanged)
+    // The font and size at the cursor, for the toolbar's two boxes; empty
+    // and 0 where the text keeps the message's own (Albert Sans, 11).
+    Q_PROPERTY(QString fontFamily READ fontFamily NOTIFY formatChanged)
+    Q_PROPERTY(int pointSize READ pointSize NOTIFY formatChanged)
+    Q_PROPERTY(bool bulleted READ bulleted NOTIFY formatChanged)
+    Q_PROPERTY(bool numbered READ numbered NOTIFY formatChanged)
 
 public:
     using QObject::QObject;
@@ -34,12 +40,21 @@ public:
     bool bold() const;
     bool italic() const;
     bool underline() const;
+    QString fontFamily() const;
+    int pointSize() const;
+    bool bulleted() const;
+    bool numbered() const;
 
     Q_INVOKABLE void toggleBold();
     Q_INVOKABLE void toggleItalic();
     Q_INVOKABLE void toggleUnderline();
     Q_INVOKABLE void setColour(const QColor &colour);
     Q_INVOKABLE void setPointSize(int size);
+    Q_INVOKABLE void setFontFamily(const QString &family);
+    // A transparent colour takes the highlight away.
+    Q_INVOKABLE void setHighlight(const QColor &colour);
+    Q_INVOKABLE void insertTable(int rows, int columns);
+    Q_INVOKABLE void insertHtml(const QString &html);
     Q_INVOKABLE void bullets();
     Q_INVOKABLE void numbering();
     Q_INVOKABLE void indent(int step);
@@ -47,7 +62,7 @@ public:
     Q_INVOKABLE void insertText(const QString &text);
     // A picture from a file, kept in the text itself (a signature's logo),
     // at most 320px wide.
-    Q_INVOKABLE void insertPicture(const QUrl &file);
+    Q_INVOKABLE void insertPicture(const QUrl &file, int width = 320);
     // The words as HTML for sending, without Qt's document boilerplate
     // and with Albert Sans as the font.
     Q_INVOKABLE QString html() const;

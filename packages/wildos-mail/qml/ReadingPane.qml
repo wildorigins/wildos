@@ -312,6 +312,51 @@ Rectangle {
                 }
             }
 
+            // A read receipt the sender asked for, answered as Outlook asks:
+            // send one or don't. Never sent without the person saying so.
+            Rectangle {
+                visible: message.receiptRequested
+                Layout.fillWidth: true
+                Layout.leftMargin: 14
+                Layout.rightMargin: 14
+                Layout.topMargin: 10
+                implicitHeight: receiptNotice.implicitHeight + 16
+                radius: UI.Style.radiusXs
+                color: UI.Style.accentSoft
+                border.width: 1
+                border.color: Qt.alpha(UI.Style.accent, 0.3)
+
+                RowLayout {
+                    id: receiptNotice
+                    anchors.fill: parent
+                    anchors.leftMargin: 12
+                    anchors.rightMargin: 12
+                    spacing: 10
+
+                    MailIcon {
+                        name: "read-unread"
+                        size: 15
+                        color: UI.Style.accentText
+                    }
+                    UI.Label {
+                        Layout.fillWidth: true
+                        wrapMode: Text.WordWrap
+                        size: 12.5
+                        text: qsTr("%1 asked for a read receipt. Do you want to send one?").arg(message.fromName || message.fromAddress)
+                    }
+                    UI.LinkButton {
+                        text: qsTr("Send receipt")
+                        size: 13
+                        onClicked: message.answerReceipt(true)
+                    }
+                    UI.LinkButton {
+                        text: qsTr("Don't send")
+                        size: 13
+                        onClicked: message.answerReceipt(false)
+                    }
+                }
+            }
+
             // Pictures from the web wait for the person (MailMicrosoft.dc).
             Rectangle {
                 visible: message.remoteImages > 0

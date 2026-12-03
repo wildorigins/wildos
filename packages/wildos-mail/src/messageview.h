@@ -37,6 +37,8 @@ class MessageView : public QObject
     Q_PROPERTY(QString plainText READ plainText NOTIFY loaded)
     // The event in an invitation, as iCalendar text; empty for other mail.
     Q_PROPERTY(QString calendarData READ calendarData NOTIFY loaded)
+    // The sender asked for a read receipt and hasn't been answered yet.
+    Q_PROPERTY(bool receiptRequested READ receiptRequested NOTIFY receiptChanged)
 
 public:
     explicit MessageView(QObject *parent = nullptr);
@@ -131,6 +133,14 @@ public:
     // The message body can't be selected (litehtml draws it), so its text
     // and links are copied whole.
     Q_INVOKABLE void copyText() const;
+    bool receiptRequested() const
+    {
+        return !m_receiptTo.isEmpty() && !m_receiptAnswered;
+    }
+    // Outlook's prompt: send the receipt, or don't. Either way the message
+    // is marked ($MDNSent, as other mail apps mark it) so it isn't asked
+    // again here or in them.
+    Q_INVOKABLE void answerReceipt(bool send);
     Q_INVOKABLE static void copyToClipboard(const QString &text);
 
     static QString plainToHtml(const QString &text);
@@ -140,6 +150,7 @@ Q_SIGNALS:
     void loaded();
     void showPicturesChanged();
     void attachmentSaved(const QString &path);
+    void receiptChanged();
 
 private:
     struct Attachment {
@@ -165,6 +176,8 @@ private:
     QString m_messageId;
     QString m_references;
     QDateTime m_date;
+    QString m_receiptTo;
+    bool m_receiptAnswered = false;
     QString m_accountName;
     QString m_html;
     QString m_plain;
