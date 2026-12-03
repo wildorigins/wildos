@@ -30,6 +30,14 @@ class Compat32 : public QObject
     // "Show a performance overlay in games" (settings-game-overlay).
     Q_PROPERTY(bool overlay READ overlay NOTIFY changed)
     Q_PROPERTY(bool overlayBusy READ overlayBusy NOTIFY changed)
+    // The overlay's look, written to ~/.config/MangoHud for the next game:
+    // detail level 1 to 4 (frame rate, bar, standard, detailed), the corner
+    // ("top-left" and so on), transparency 0 to 80 and the frame rate cap
+    // (0 for none).
+    Q_PROPERTY(int overlayLevel READ overlayLevel NOTIFY overlayStyleChanged)
+    Q_PROPERTY(QString overlayCorner READ overlayCorner NOTIFY overlayStyleChanged)
+    Q_PROPERTY(int overlayTransparency READ overlayTransparency NOTIFY overlayStyleChanged)
+    Q_PROPERTY(int overlayCap READ overlayCap NOTIFY overlayStyleChanged)
     // GameMode for this account: on unless its service is masked. It only
     // does anything while 32-bit apps are on (its helpers need them).
     Q_PROPERTY(bool gameModeInstalled READ gameModeInstalled CONSTANT)
@@ -46,18 +54,30 @@ public:
     bool steamInstalled() const;
     bool overlay() const;
     bool overlayBusy() const { return m_overlayBusy; }
+    int overlayLevel() const;
+    QString overlayCorner() const;
+    int overlayTransparency() const;
+    int overlayCap() const;
     bool gameModeInstalled() const;
     bool gameMode() const;
 
     Q_INVOKABLE void setEnabled(bool on);
     Q_INVOKABLE void setOverlay(bool on);
+    Q_INVOKABLE void setOverlayLevel(int level);
+    Q_INVOKABLE void setOverlayCorner(const QString &corner);
+    Q_INVOKABLE void setOverlayTransparency(int percent);
+    Q_INVOKABLE void setOverlayCap(int fps);
     Q_INVOKABLE void setGameMode(bool on);
 
 Q_SIGNALS:
     void changed();
     void failed(const QString &message);
+    void overlayStyleChanged();
 
 private:
+    void writeOverlayConfig() const;
+    void saveOverlayStyle(const char *key, const QVariant &value);
+
     QFileSystemWatcher *m_watcher = nullptr;
     bool m_busy = false;
     bool m_overlayBusy = false;

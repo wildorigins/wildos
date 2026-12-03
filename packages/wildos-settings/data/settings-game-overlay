@@ -1,8 +1,8 @@
 #!/bin/sh
-# "Show a performance overlay in games", under Steam and 32-bit apps in
-# Settings > Privacy and security. Runs as the signed-in user, not root:
-# Steam comes from Flathub and the Store puts it in the user's own Flatpak
-# installation, so the overlay goes there too.
+# "Show a performance overlay in games", on the Steam and games page in
+# Settings. Runs as the signed-in user, not root: Steam comes from Flathub
+# and the Store puts it in the user's own Flatpak installation, so the
+# overlay goes there too.
 #
 # The overlay is MangoHud's Vulkan layer as a Flatpak extension, on the
 # branch of Steam's own runtime (a layer on another branch is never loaded).
@@ -10,29 +10,37 @@
 # Flatpak overrides puts it in every Vulkan game Steam starts, including
 # Windows games through Proton. Native OpenGL games don't show it.
 #
-#   on | off   install or remove the layer and set Steam's override
+# Settings writes the look and the detail levels to ~/.config/MangoHud
+# (wildos.conf and wildos-presets.conf, so a MangoHud.conf of the person's
+# own is left alone). Steam's Flatpak already sees that folder, read-only,
+# at the same path, so the overrides only point MangoHud at the two files.
+# MANGOHUD_CONFIG is cleared: earlier versions set the whole look there, and
+# while it is set MangoHud skips the config file. Logs go to "Game logs" in
+# Documents, the one folder there Steam is let write to.
+#
+#   on | off   install or remove the layer and set Steam's overrides
+#   config     point Steam at the config files again, without downloading
 #   status     prints on or off
 
 set -u
 
 APP=com.valvesoftware.Steam
 LAYER=org.freedesktop.Platform.VulkanLayer.MangoHud
-FONT=/run/host/fonts/truetype/albert-sans/AlbertSans[wght].ttf
-
-# A few numbers in a quiet panel: frame rate, frame time, and load and
-# temperature for the processor and graphics. Labels in grey, figures in
-# white, no graph, no colour changes. Left Shift+F12 hides it in a game.
-CONFIG="legacy_layout=0,hud_compact,position=top-left,offset_x=16,offset_y=16"
-CONFIG="$CONFIG,round_corners=10,background_alpha=0.55,background_color=101114"
-CONFIG="$CONFIG,font_size=18,text_color=F2F2F4,gpu_color=9A9CA6,cpu_color=9A9CA6,engine_color=9A9CA6"
-CONFIG="$CONFIG,fps_color_change=0,fps,frametime,cpu_stats,cpu_temp,gpu_stats,gpu_temp"
-CONFIG="$CONFIG,toggle_hud=Shift_L+F12,font_file=$FONT"
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/MangoHud"
+LOGS="xdg-documents/Game logs"
 
 # Steam's installation: the user's own, or the system one if it came from
 # elsewhere (flatpak then asks for the password itself).
 scope=--user
 flatpak info --user "$APP" >/dev/null 2>&1 || scope=--system
 branch=$(flatpak info "$scope" -m "$APP" 2>/dev/null | sed -n 's|^runtime=.*/||p' | head -n 1)
+
+point() {
+    flatpak override --user --env=MANGOHUD=1 \
+        "--env=MANGOHUD_CONFIGFILE=$CONFIG_DIR/wildos.conf" \
+        "--env=MANGOHUD_PRESETSFILE=$CONFIG_DIR/wildos-presets.conf" \
+        --unset-env=MANGOHUD_CONFIG "--filesystem=$LOGS:create" "$APP"
+}
 
 case "${1:-}" in
 on)
@@ -42,10 +50,15 @@ on)
     fi
     origin=$(flatpak info "$scope" --show-origin "$APP" 2>/dev/null)
     flatpak install "$scope" -y --noninteractive "${origin:-flathub}" "$LAYER//$branch" >/dev/null || exit 4
-    flatpak override --user --env=MANGOHUD=1 "--env=MANGOHUD_CONFIG=$CONFIG" "$APP"
+    point
+    ;;
+config)
+    point
     ;;
 off)
-    flatpak override --user --unset-env=MANGOHUD --unset-env=MANGOHUD_CONFIG "$APP" 2>/dev/null || true
+    flatpak override --user --unset-env=MANGOHUD --unset-env=MANGOHUD_CONFIG \
+        --unset-env=MANGOHUD_CONFIGFILE --unset-env=MANGOHUD_PRESETSFILE \
+        "--nofilesystem=$LOGS" "$APP" 2>/dev/null || true
     for ref in $(flatpak list "$scope" --runtime --columns=ref 2>/dev/null | grep "^$LAYER/"); do
         flatpak uninstall "$scope" -y --noninteractive "$ref" >/dev/null 2>&1 || true
     done
@@ -58,7 +71,7 @@ status)
     fi
     ;;
 *)
-    echo "usage: $0 on|off|status" >&2
+    echo "usage: $0 on|off|config|status" >&2
     exit 2
     ;;
 esac

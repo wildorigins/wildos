@@ -70,31 +70,6 @@ ColumnLayout {
                 }
             }
 
-            // MangoHud for Flathub Steam (settings-game-overlay), only
-            // while 32-bit apps are on.
-            UI.SettingRow {
-                visible: Compat32.enabled && !Compat32.locked
-                title: qsTr("Show a performance overlay in games")
-                description: Compat32.overlayBusy
-                    ? (Compat32.overlay ? qsTr("Turning it off…") : qsTr("Downloading the overlay…"))
-                    : !Compat32.steamInstalled && !Compat32.overlay
-                    ? qsTr("Frame rate, frame time, and processor and graphics load and temperature. Install Steam from the Store first.")
-                    : qsTr("Frame rate, frame time, and processor and graphics load and temperature, in Vulkan and Proton games. Left Shift+F12 hides it.")
-                status: overlayToggle.checked ? qsTr("On") : qsTr("Off")
-
-                UI.Toggle {
-                    id: overlayToggle
-                    anchors.verticalCenter: parent.verticalCenter
-                    checked: Compat32.overlay
-                    enabled: !Compat32.overlayBusy && (Compat32.steamInstalled || Compat32.overlay)
-                    Accessible.name: qsTr("Show a performance overlay in games")
-                    onToggled: {
-                        compatError.text = "";
-                        Compat32.setOverlay(checked);
-                    }
-                }
-            }
-
             UI.SettingRow {
                 visible: compatCard.pending && !Compat32.locked
                 title: qsTr("Restart to apply")
@@ -113,10 +88,6 @@ ColumnLayout {
             // A cancelled password leaves the choice as it was, so the switch goes back to it.
             function onChanged() {
                 compatToggle.checked = Compat32.enabled && !Compat32.locked;
-                // Stays where it was flipped while the layer downloads.
-                if (!Compat32.overlayBusy) {
-                    overlayToggle.checked = Compat32.overlay;
-                }
             }
             function onFailed(message) { compatError.text = message }
         }

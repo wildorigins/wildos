@@ -1,11 +1,16 @@
 #include "compat32.h"
 
 #include <QFile>
+#include <algorithm>
 #include <QFileInfo>
 #include <QDir>
 #include <QFileSystemWatcher>
 #include <QProcess>
+#include <QSaveFile>
 #include <QStandardPaths>
+
+#include <KConfigGroup>
+#include <KSharedConfig>
 
 namespace
 {
@@ -18,6 +23,107 @@ const QString steamId = QStringLiteral("com.valvesoftware.Steam");
 QString userFlatpak()
 {
     return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/flatpak");
+}
+
+const QStringList corners{QStringLiteral("top-left"), QStringLiteral("top-right"),
+                          QStringLiteral("bottom-left"), QStringLiteral("bottom-right")};
+
+// Steam's Flatpak sees ~/.config/MangoHud read-only at the same path; the
+// helper points MangoHud at these files there.
+QString mangoHudDir()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/MangoHud");
+}
+
+KConfigGroup overlayGroup()
+{
+    return KSharedConfig::openConfig(QStringLiteral("wildosrc"), KConfig::SimpleConfig)->group(QStringLiteral("GameOverlay"));
+}
+
+// The readings for each detail level, in the order they show. Every level
+// lists its own: MangoHud puts a preset's lines first and the main file's
+// after, so the main file holds only the look and the keys.
+const char *const presets = R"([preset 1]
+fps_only
+
+[preset 2]
+horizontal
+hud_compact
+fps
+frametime
+gpu_stats
+gpu_temp
+cpu_stats
+cpu_temp
+vram
+ram
+
+[preset 3]
+fps
+fps_metrics=0.01
+frame_timing
+frametime
+gpu_stats
+gpu_temp
+cpu_stats
+cpu_temp
+vram
+ram
+show_fps_limit
+
+[preset 4]
+fps
+fps_metrics=0.01
+frame_timing
+frametime
+gpu_stats
+gpu_temp
+gpu_power
+gpu_core_clock
+gpu_fan
+cpu_stats
+cpu_temp
+cpu_power
+cpu_mhz
+vram
+ram
+battery
+battery_time
+show_fps_limit
+gamemode
+resolution
+wine
+)";
+
+// The theme's accent for the frame time graph. kdeglobals keeps it as
+// "r,g,b"; a "#rrggbb" written by hand works too.
+QString accentHex()
+{
+    const QString value = KSharedConfig::openConfig(QStringLiteral("kdeglobals"))
+                              ->group(QStringLiteral("General")).readEntry("AccentColor", QString()).trimmed();
+    const QStringList parts = value.split(QLatin1Char(','));
+    if (parts.size() >= 3) {
+        QString hex;
+        for (int i = 0; i < 3; ++i) {
+            bool ok = false;
+            const int channel = parts.at(i).trimmed().toInt(&ok);
+            if (!ok || channel < 0 || channel > 255) {
+                return QStringLiteral("8FA8FF");
+            }
+            hex += QStringLiteral("%1").arg(channel, 2, 16, QLatin1Char('0'));
+        }
+        return hex.toUpper();
+    }
+    if (value.startsWith(QLatin1Char('#')) && value.size() == 7) {
+        return value.mid(1).toUpper();
+    }
+    return QStringLiteral("8FA8FF");
+}
+
+bool writeFile(const QString &path, const QByteArray &data)
+{
+    QSaveFile file(path);
+    return file.open(QIODevice::WriteOnly) && file.write(data) == data.size() && file.commit();
 }
 }
 
@@ -41,7 +147,145 @@ Compat32::Compat32(QObject *parent)
     });
     if (!enabled() && overlay()) {
         setOverlay(false);
+    } else if (overlay()) {
+        // The accent may have changed since, and an overlay turned on by an
+        // earlier version still has its whole look in MANGOHUD_CONFIG, which
+        // stops MangoHud reading the files.
+        writeOverlayConfig();
+        QFile overrides(userFlatpak() + QStringLiteral("/overrides/") + steamId);
+        if (overrides.open(QIODevice::ReadOnly) && !overrides.readAll().contains("MANGOHUD_CONFIGFILE=")) {
+            QProcess::startDetached(overlayHelper, {QStringLiteral("config")});
+        }
     }
+}
+
+int Compat32::overlayLevel() const
+{
+    return std::clamp(overlayGroup().readEntry("Level", 3), 1, 4);
+}
+
+QString Compat32::overlayCorner() const
+{
+    const QString corner = overlayGroup().readEntry("Corner", QString());
+    return corners.contains(corner) ? corner : corners.first();
+}
+
+int Compat32::overlayTransparency() const
+{
+    return std::clamp(overlayGroup().readEntry("Transparency", 40), 0, 80);
+}
+
+int Compat32::overlayCap() const
+{
+    return std::max(0, overlayGroup().readEntry("Cap", 0));
+}
+
+void Compat32::saveOverlayStyle(const char *key, const QVariant &value)
+{
+    KConfigGroup group = overlayGroup();
+    group.writeEntry(key, value);
+    group.sync();
+    writeOverlayConfig();
+    Q_EMIT overlayStyleChanged();
+}
+
+void Compat32::setOverlayLevel(int level)
+{
+    if (level >= 1 && level <= 4 && level != overlayLevel()) {
+        saveOverlayStyle("Level", level);
+    }
+}
+
+void Compat32::setOverlayCorner(const QString &corner)
+{
+    if (corners.contains(corner) && corner != overlayCorner()) {
+        saveOverlayStyle("Corner", corner);
+    }
+}
+
+void Compat32::setOverlayTransparency(int percent)
+{
+    percent = std::clamp(percent / 5 * 5, 0, 80);
+    if (percent != overlayTransparency()) {
+        saveOverlayStyle("Transparency", percent);
+    }
+}
+
+void Compat32::setOverlayCap(int fps)
+{
+    if (fps >= 0 && fps != overlayCap()) {
+        saveOverlayStyle("Cap", fps);
+    }
+}
+
+// MangoHud reads these when a game starts, so a change shows from the next
+// game. The keys are MangoHud's own, which its guides and forums all use.
+void Compat32::writeOverlayConfig() const
+{
+    const QString dir = mangoHudDir();
+    if (!QDir().mkpath(dir)) {
+        return;
+    }
+    // A copy beside the config: the Steam runtime inside Steam's Flatpak
+    // doesn't see the system's fonts at a path that stays the same, but it
+    // does see this folder.
+    const QString font = dir + QStringLiteral("/AlbertSans.ttf");
+    const QString systemFont = QStringLiteral("/usr/share/fonts/truetype/albert-sans/AlbertSans[wght].ttf");
+    if (QFile::exists(systemFont) && QFileInfo(font).size() != QFileInfo(systemFont).size()) {
+        QFile::remove(font);
+        QFile::copy(systemFont, font);
+    }
+    const QString logs = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) + QStringLiteral("/Game logs");
+
+    // Starting at the chosen level, the detail key steps through all four.
+    const int level = overlayLevel();
+    QStringList order;
+    for (int i = 0; i < 4; ++i) {
+        order << QString::number((level - 1 + i) % 4 + 1);
+    }
+    // The cap key turns the chosen cap off and on; with none chosen it caps
+    // at 60.
+    const int cap = overlayCap();
+    const QString limits = cap > 0 ? QStringLiteral("%1,0").arg(cap) : QStringLiteral("0,60");
+    const QString label = QStringLiteral("9A9CA6");
+
+    QStringList lines{
+        QStringLiteral("legacy_layout=0"),
+        QStringLiteral("preset=") + order.join(QLatin1Char(',')),
+        QStringLiteral("position=") + overlayCorner(),
+        QStringLiteral("offset_x=16"),
+        QStringLiteral("offset_y=16"),
+        QStringLiteral("round_corners=10"),
+        QStringLiteral("background_color=0C0D10"),
+        QStringLiteral("background_alpha=%1").arg(1.0 - overlayTransparency() / 100.0, 0, 'f', 2),
+        QStringLiteral("font_size=18"),
+        QStringLiteral("text_color=F2F2F4"),
+        QStringLiteral("text_outline=0"),
+        QStringLiteral("fps_color_change=0"),
+        QStringLiteral("gpu_load_change=0"),
+        QStringLiteral("cpu_load_change=0"),
+        QStringLiteral("frametime_color=") + accentHex(),
+        QStringLiteral("horizontal_separator_color=33353A"),
+        QStringLiteral("fps_limit=") + limits,
+        QStringLiteral("toggle_hud=Shift_R+F12"),
+        QStringLiteral("toggle_hud_position=Shift_R+F11"),
+        QStringLiteral("toggle_preset=Shift_R+F10"),
+        QStringLiteral("toggle_fps_limit=Shift_L+F1"),
+        QStringLiteral("toggle_logging=Shift_L+F2"),
+        QStringLiteral("reload_cfg=Shift_L+F4"),
+        QStringLiteral("output_folder=") + logs,
+    };
+    for (const char *name : {"gpu_color", "cpu_color", "vram_color", "ram_color", "engine_color", "io_color",
+                             "battery_color", "wine_color", "network_color", "media_player_color"}) {
+        lines << QString::fromLatin1(name) + QLatin1Char('=') + label;
+    }
+    if (QFile::exists(font)) {
+        lines << QStringLiteral("font_file=") + font;
+    }
+    writeFile(dir + QStringLiteral("/wildos.conf"),
+              (QStringLiteral("# Written by Wild OS Settings > Steam and games, which replaces it on every change.\n")
+               + lines.join(QLatin1Char('\n')) + QLatin1Char('\n')).toUtf8());
+    writeFile(dir + QStringLiteral("/wildos-presets.conf"), QByteArray(presets));
 }
 
 bool Compat32::steamInstalled() const
@@ -72,6 +316,9 @@ void Compat32::setOverlay(bool on)
         return;
     }
     m_overlayBusy = true;
+    if (on) {
+        writeOverlayConfig();
+    }
     Q_EMIT changed();
     auto process = new QProcess(this);
     connect(process, &QProcess::finished, this, [this, process](int code) {

@@ -1,3 +1,13 @@
+wildos-settings (0.1.158) trixie; urgency=medium
+
+  * The performance overlay for games has its own card on the Steam and
+    games page: how much it shows, which corner it sits in, how see-through
+    it is, a frame rate cap, and the keys that change it in a game. It is
+    drawn as a quiet dark panel with grey labels and white figures, and
+    its logs go to Game logs in Documents.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 14:00:00 +0000
+
 wildos-settings (0.1.157) trixie; urgency=medium
 
   * Touchpad settings have a scrolling speed slider for two-finger
