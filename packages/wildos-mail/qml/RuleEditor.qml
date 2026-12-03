@@ -9,6 +9,8 @@ import "Formats.js" as Formats
 // what is already in the Inbox, with how many messages that would be.
 UI.Dialog {
     id: editor
+    // Its rows need more than the standard dialog's width, in any language.
+    size: "large"
 
     signal saved(var rule, bool runNow)
     signal deleted(string id)

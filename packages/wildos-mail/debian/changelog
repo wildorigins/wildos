@@ -1,3 +1,10 @@
+wildos-mail (0.2.22) trixie; urgency=medium
+
+  * The rule editor and quick steps windows are wide enough for their
+    contents in every language, instead of spilling past their edge.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 15:10:00 +0000
+
 wildos-mail (0.2.21) trixie; urgency=medium
 
   * Sort any folder by date, sender, subject, size, flagged or unread, and

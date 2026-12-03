@@ -7,6 +7,8 @@ import WildOS.UI as UI
 // Quick steps menu shows them, each opened in its editor.
 UI.Dialog {
     id: manage
+    // Its rows need more than the standard dialog's width.
+    size: "large"
 
     property var steps: []
     signal changed(var steps)
