@@ -1,3 +1,11 @@
+wildos-edgewidgets (0.1.11) trixie; urgency=medium
+
+  * Weather finds Vietnam's provinces, districts and wards, by today's
+    names and by those from before July 2025, and shows the weather for
+    exactly that spot.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 11:30:00 +0000
+
 wildos-edgewidgets (0.1.10) trixie; urgency=medium
 
   * In the Phone widget, "You're all caught up" sits in the middle of the

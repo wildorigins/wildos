@@ -8,7 +8,8 @@ import "../Defaults.js" as Defaults
 // The second step of adding Weather, inside the "Add to ..." panel, in its
 // language (TopBarEdit.dc: 13px semibold heading, the 34px field, 44px
 // rows). A place is searched for by name through Plasma's weather
-// providers; the search starts filled in with the city of the system time
+// providers, and Vietnam's provinces, districts and wards through
+// VietnamPlaces; the search starts filled in with the city of the system time
 // zone, so for most people the right place is the first row. Nothing about
 // where the PC is is sent anywhere.
 Item {
@@ -23,7 +24,24 @@ Item {
     implicitWidth: 288
     implicitHeight: column.implicitHeight
 
+    property bool resolving: false
+    property bool unresolved: false
+
     function pick(place: var): void {
+        if (place.vn) {
+            // Put on the map first; only the place picked is looked up.
+            resolving = true;
+            unresolved = false;
+            locator.resolve(place, source => {
+                setup.resolving = false;
+                if (source.length === 0) {
+                    setup.unresolved = true;
+                    return;
+                }
+                setup.done({ type: "weather", source: source, place: place.title });
+            });
+            return;
+        }
         // A source is "provider|weather|place, region|id".
         const name = String(place.source).split("|")[2] || place.name;
         done({ type: "weather", source: place.source, place: name.split(",")[0].trim() });
@@ -87,6 +105,7 @@ Item {
             Component.onCompleted: focusField()
             onTextChanged: {
                 setup.current = 0;
+                setup.unresolved = false;
                 delay.restart();
             }
             onAccepted: {
@@ -119,6 +138,12 @@ Item {
             color: Qt.rgba(1, 1, 1, 0.68)
             text: {
                 const l = setup.locator;
+                if (setup.resolving) {
+                    return qsTr("Finding it on the map");
+                }
+                if (setup.unresolved) {
+                    return qsTr("That place isn't on the map yet. Try its district or province.");
+                }
                 if (!l || field.text.trim().length === 0) {
                     return "";
                 }

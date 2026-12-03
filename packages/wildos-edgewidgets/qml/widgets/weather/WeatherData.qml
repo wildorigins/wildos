@@ -5,7 +5,8 @@ import org.kde.plasma.private.weather as Weather
 // The weather for one place from Plasma's weather engine, the provider and
 // caching the top bar's Weather uses (org.wildos.topbar WeatherSource):
 // connected only while there is a place, refreshed every 30 minutes, as
-// Plasma's Weather widget does.
+// Plasma's Weather widget does. A place found by coordinates (Vietnam's
+// districts and wards) comes from Open-Meteo instead, in the same shape.
 Item {
     id: weather
 
@@ -13,7 +14,9 @@ Item {
     // "c" or "f" from the widget's own setting; empty follows the region.
     property string unit: ""
     readonly property bool fahrenheit: unit === "f" || (unit !== "c" && Qt.locale().measurementSystem === Locale.ImperialUSSystem)
-    readonly property var report: weatherSource.length > 0 ? weatherEngine.data[weatherSource] || null : null
+    readonly property bool byCoordinates: weatherSource.startsWith("wildos-openmeteo|")
+    readonly property var report: weatherSource.length === 0 ? null
+        : byCoordinates ? openMeteo.report : weatherEngine.data[weatherSource] || null
     // Some providers' stations report no reading for a while (BBC's for
     // Lisbon often does); today's forecast stands in for it then.
     readonly property bool observed: report !== null && report["Temperature"] !== undefined && report["Temperature"] !== ""
@@ -82,7 +85,12 @@ Item {
     P5Support.DataSource {
         id: weatherEngine
         engine: "weather"
-        connectedSources: weather.weatherSource.length > 0 ? [weather.weatherSource] : []
+        connectedSources: weather.weatherSource.length > 0 && !weather.byCoordinates ? [weather.weatherSource] : []
         interval: 30 * 60 * 1000
+    }
+
+    OpenMeteoReport {
+        id: openMeteo
+        weatherSource: weather.byCoordinates ? weather.weatherSource : ""
     }
 }

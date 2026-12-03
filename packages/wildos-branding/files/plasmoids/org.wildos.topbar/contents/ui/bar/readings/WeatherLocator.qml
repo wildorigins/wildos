@@ -6,14 +6,28 @@ import org.kde.plasma.private.weather as Weather
 // engine, the same providers and search as Plasma's Weather widget. Nothing
 // about where the PC is leaves it: the only hint is the city of the system
 // time zone ("Europe/London" gives London), read on this PC, which the
-// search starts with.
+// search starts with. Vietnam's provinces, districts and wards, which the
+// providers don't know, come from VietnamPlaces alongside.
 Item {
     id: locator
 
-    // [{ name, source }] from the last search.
-    property var results: []
-    property bool searching: false
+    // [{ name, source }] or, for Vietnam, [{ name, title, vn }] from the
+    // last search.
+    readonly property var results: vietnamFirst
+        ? vietnam.results.concat(providerResults) : providerResults.concat(vietnam.results)
+    property var providerResults: []
+    property bool providersSearching: false
+    readonly property bool searching: providersSearching || vietnam.searching
     property string searchedFor: ""
+
+    // Vietnamese places lead for someone whose regional format or language
+    // is Vietnamese, or who typed Vietnamese letters.
+    readonly property bool vietnamFirst: country === "VN" || Qt.locale().name.startsWith("vi")
+        || vietnam.looksVietnamese(searchedFor)
+
+    function resolve(place: var, done: var): void {
+        vietnam.resolve(place, done);
+    }
 
     // The time engine names the zone's city in the user's language.
     readonly property string timeZoneCity: {
@@ -67,14 +81,19 @@ Item {
     function search(text: string): void {
         const query = text.trim();
         searchedFor = query;
+        vietnam.search(query);
         if (query.length === 0) {
-            searching = false;
-            results = [];
+            providersSearching = false;
+            providerResults = [];
             places.clear();
             return;
         }
-        searching = true;
+        providersSearching = true;
         places.searchLocations(query, providers);
+    }
+
+    VietnamPlaces {
+        id: vietnam
     }
 
     P5Support.DataSource {
@@ -104,8 +123,8 @@ Item {
             }
             const scored = list.map((place, i) => ({ place: place, score: locator.rank(place, searchString), i: i }));
             scored.sort((a, b) => b.score - a.score || a.i - b.i);
-            locator.results = scored.map(s => s.place);
-            locator.searching = false;
+            locator.providerResults = scored.map(s => s.place);
+            locator.providersSearching = false;
         }
     }
 }

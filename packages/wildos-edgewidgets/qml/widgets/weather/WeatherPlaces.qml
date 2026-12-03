@@ -6,14 +6,28 @@ import org.kde.plasma.private.weather as Weather
 // weather engine: the same providers and search as the top bar's Weather
 // (org.wildos.topbar WeatherLocator). Unlike the top bar it never starts
 // from the time zone's city: the place comes only from what is typed.
+// Vietnam's provinces, districts and wards, which the providers don't
+// know, come from VietnamPlaces alongside.
 Item {
     id: places
 
-    // [{ name, source }] from the last search, places named exactly as
-    // typed first.
-    property var results: []
-    property bool searching: false
+    // [{ name, source }] or, for Vietnam, [{ name, title, vn }] from the
+    // last search, places named exactly as typed first.
+    readonly property var results: vietnamFirst
+        ? vietnam.results.concat(providerResults) : providerResults.concat(vietnam.results)
+    property var providerResults: []
+    property bool providersSearching: false
+    readonly property bool searching: providersSearching || vietnam.searching
     property string searchedFor: ""
+
+    // Vietnamese places lead for someone whose regional format or language
+    // is Vietnamese, or who typed Vietnamese letters.
+    readonly property bool vietnamFirst: country === "VN" || Qt.locale().name.startsWith("vi")
+        || vietnam.looksVietnamese(searchedFor)
+
+    function resolve(place: var, done: var): void {
+        vietnam.resolve(place, done);
+    }
 
     // Providers for this PC's part of the world, by the regional format's
     // country, rank first. Nothing is detected: the regional format is a
@@ -46,14 +60,19 @@ Item {
     function search(text: string): void {
         const query = text.trim();
         searchedFor = query;
+        vietnam.search(query);
         if (query.length === 0) {
-            searching = false;
-            results = [];
+            providersSearching = false;
+            providerResults = [];
             locations.clear();
             return;
         }
-        searching = true;
+        providersSearching = true;
         locations.searchLocations(query, providers);
+    }
+
+    VietnamPlaces {
+        id: vietnam
     }
 
     P5Support.DataSource {
@@ -77,8 +96,8 @@ Item {
             }
             const scored = list.map((place, i) => ({ place: place, score: places.rank(place, searchString), i: i }));
             scored.sort((a, b) => b.score - a.score || a.i - b.i);
-            places.results = scored.map(s => s.place);
-            places.searching = false;
+            places.providerResults = scored.map(s => s.place);
+            places.providersSearching = false;
         }
     }
 }

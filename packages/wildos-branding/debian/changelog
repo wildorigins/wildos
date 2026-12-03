@@ -1,3 +1,11 @@
+wildos-branding (0.1.164) trixie; urgency=medium
+
+  * Weather finds Vietnam's provinces, districts and wards, by today's
+    names and by those from before July 2025, and shows the weather for
+    exactly that spot.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 11:30:00 +0000
+
 wildos-branding (0.1.163) trixie; urgency=medium
 
   * The Bluetooth tile in quick settings shows the connected device's

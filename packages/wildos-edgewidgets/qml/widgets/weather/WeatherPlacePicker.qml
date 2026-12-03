@@ -6,7 +6,8 @@ import QtQuick.Templates as T
 import WildOS.UI as UI
 
 // Choosing the Weather widget's place: typed in, searched for by name
-// through Plasma's weather providers, picked from the results. Nothing
+// through Plasma's weather providers (and, for Vietnam, its own list of
+// provinces, districts and wards), picked from the results. Nothing
 // about where the PC is is looked up or sent; the window says that the
 // widget goes online for the place chosen.
 UI.AppWindow {
@@ -28,6 +29,21 @@ UI.AppWindow {
     }
 
     function pick(place: var): void {
+        if (place.vn) {
+            // Put on the map first; only the place picked is looked up.
+            resolving = true;
+            unresolved = false;
+            places.resolve(place, source => {
+                picker.resolving = false;
+                if (source.length === 0) {
+                    picker.unresolved = true;
+                    return;
+                }
+                picker.picked({ source: source, place: place.title });
+                picker.close();
+            });
+            return;
+        }
         // A source is "provider|weather|place, region|id".
         const name = String(place.source).split("|")[2] || place.name;
         picked({ source: place.source, place: name.split(",")[0].trim() });
@@ -35,6 +51,8 @@ UI.AppWindow {
     }
 
     property int current: 0
+    property bool resolving: false
+    property bool unresolved: false
 
     width: 400
     height: 480
@@ -87,6 +105,7 @@ UI.AppWindow {
                 Component.onCompleted: forceActiveFocus()
                 onTextChanged: {
                     picker.current = 0;
+                    picker.unresolved = false;
                     delay.restart();
                 }
                 onAccepted: {
@@ -113,6 +132,12 @@ UI.AppWindow {
                 wrapMode: Text.WordWrap
                 color: UI.Style.inkMuted
                 text: {
+                    if (picker.resolving) {
+                        return qsTr("Finding it on the map");
+                    }
+                    if (picker.unresolved) {
+                        return qsTr("That place isn't on the map yet. Try its district or province.");
+                    }
                     if (field.text.trim().length === 0) {
                         return "";
                     }

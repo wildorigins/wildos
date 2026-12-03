@@ -4,7 +4,8 @@ import org.kde.plasma.private.weather as Weather
 
 // Today's weather for one place from Plasma's weather engine, connected only
 // while the bar is live and refreshed every 30 minutes, as Plasma's Weather
-// widget does.
+// widget does. A place found by coordinates (Vietnam's districts and wards)
+// comes from Open-Meteo instead, in the same shape.
 Item {
     id: weather
 
@@ -13,7 +14,9 @@ Item {
     // "c" or "f" from the item's own setting; empty follows the region.
     property string unit: ""
     readonly property bool fahrenheit: unit === "f" || (unit !== "c" && Qt.locale().measurementSystem === Locale.ImperialUSSystem)
-    readonly property var report: weatherSource.length > 0 ? weatherEngine.data[weatherSource] || null : null
+    readonly property bool byCoordinates: weatherSource.startsWith("wildos-openmeteo|")
+    readonly property var report: weatherSource.length === 0 ? null
+        : byCoordinates ? openMeteo.report : weatherEngine.data[weatherSource] || null
     readonly property bool ready: report !== null && report["Temperature"] !== undefined && report["Temperature"] !== ""
 
     // KUnitConversion's Celsius and Fahrenheit. Plasma's default gives the
@@ -52,7 +55,13 @@ Item {
     P5Support.DataSource {
         id: weatherEngine
         engine: "weather"
-        connectedSources: weather.live && weather.weatherSource.length > 0 ? [weather.weatherSource] : []
+        connectedSources: weather.live && weather.weatherSource.length > 0 && !weather.byCoordinates ? [weather.weatherSource] : []
         interval: 30 * 60 * 1000
+    }
+
+    OpenMeteoReport {
+        id: openMeteo
+        weatherSource: weather.byCoordinates ? weather.weatherSource : ""
+        live: weather.live
     }
 }
