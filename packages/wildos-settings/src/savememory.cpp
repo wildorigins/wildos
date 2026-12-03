@@ -1,5 +1,6 @@
 #include "savememory.h"
 
+#include <QDir>
 #include <QFile>
 #include <QProcess>
 
@@ -34,6 +35,13 @@ void SaveMemory::setOn(bool on)
     }
     m_on = on;
     Q_EMIT changed();
+    // A choice made here wins over the one made or offered at the
+    // account's first sign-in after this feature arrived.
+    QFile::remove(QDir::homePath() + QStringLiteral("/.config/wildos/save-memory-auto"));
+    const QString state = QDir::homePath() + QStringLiteral("/.local/state/wildos");
+    QDir().mkpath(state);
+    QFile asked(state + QStringLiteral("/save-memory-asked"));
+    asked.open(QIODevice::WriteOnly);
     QProcess::startDetached(QStringLiteral("systemctl"),
                             {QStringLiteral("--user"), on ? QStringLiteral("enable") : QStringLiteral("disable"), QStringLiteral("--now"), timer});
 }

@@ -1,0 +1,8 @@
+[Unit]
+Description=Choose or offer Save memory once for this account
+ConditionPathExists=!%S/wildos/save-memory-asked
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/wildos/wildos-save-memory-first-run

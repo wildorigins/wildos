@@ -1,0 +1,46 @@
+#!/bin/sh
+# Settings > Power > Memory, chosen or offered once per account.
+#
+# An account made on a new install carries a marker from /etc/skel: PCs with
+# 4 GB or less start on Save memory, the rest on Speed first, and a
+# notification says which and where to change it.
+#
+# An account that existed before this update has no marker. It keeps what it
+# had and is offered the choice once, as a notification with two buttons;
+# closing it without choosing keeps things as they are.
+state="${XDG_STATE_HOME:-$HOME/.local/state}/wildos"
+asked="$state/save-memory-asked"
+marker="$HOME/.config/wildos/save-memory-auto"
+[ -e "$asked" ] && exit 0
+mkdir -p "$state"
+touch "$asked"
+grep -q /dev/zram /proc/swaps || exit 0
+
+# Sign-in is still settling; a notification sent now could be lost before
+# the notification server is up.
+sleep 30
+
+if [ -e "$marker" ]; then
+    rm -f "$marker"
+    # A 4 GB PC reports about 3.7 to 3.9 GiB once firmware and graphics
+    # have taken their share; 4.5 GiB divides it from 6 and 8 GB PCs.
+    kb=$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)
+    if [ "$kb" -le 4718592 ]; then
+        systemctl --user enable --now wildos-save-memory.timer
+        notify-send --app-name="Wild OS" --icon=preferences-system "Save memory is on" \
+            "This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings > Power."
+    else
+        notify-send --app-name="Wild OS" --icon=preferences-system "Save memory is off" \
+            "This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings > Power at any time."
+    fi
+    exit 0
+fi
+
+systemctl --user is-enabled --quiet wildos-save-memory.timer && exit 0
+choice=$(notify-send --app-name="Wild OS" --icon=preferences-system \
+    --action=on="Turn on" --action=keep="Keep it as it is" \
+    "Use less memory?" \
+    "Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings > Power.")
+if [ "$choice" = "on" ]; then
+    systemctl --user enable --now wildos-save-memory.timer
+fi

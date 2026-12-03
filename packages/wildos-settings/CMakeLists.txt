@@ -214,6 +214,11 @@ install(FILES data/wildos-free-space.service data/wildos-free-space.timer
 install(FILES data/wildos-save-memory.service data/wildos-save-memory.timer
     DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
 install(PROGRAMS data/wildos-save-memory DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
+# New accounts get Save memory chosen by how much memory the PC has; the
+# skel marker keeps accounts from before this update as they were.
+install(PROGRAMS data/wildos-save-memory-first-run DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
+install(FILES data/wildos-save-memory-first-run.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
+install(FILES data/save-memory-auto DESTINATION /etc/skel/.config/wildos)
 # The first start-up after NVIDIA's driver is installed: back to the open
 # driver when no desktop appears (graphics-driver-trial).
 install(FILES data/wildos-graphics-driver-trial.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
