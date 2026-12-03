@@ -493,10 +493,14 @@ PlasmaCore.Dialog {
 
                             // A minimised window has nothing to stream; its
                             // icon stands in, as for an app KWin cannot capture.
+                            // The stream stops while the preview is hidden:
+                            // frames arriving for a hidden window crashed
+                            // plasmashell's render thread after a screen was
+                            // unplugged.
                             Loader {
                                 id: stream
                                 anchors.fill: parent
-                                active: !tile.minimized && tile.winId.length > 0
+                                active: preview.visible && !tile.minimized && tile.winId.length > 0
                                 source: "PipeWireThumbnail.qml"
                                 onLoaded: item.winId = Qt.binding(() => tile.winId)
                             }
@@ -517,6 +521,14 @@ PlasmaCore.Dialog {
                             id: patience
                             interval: 300
                             running: true
+                        }
+                        Connections {
+                            target: preview
+                            function onVisibleChanged(): void {
+                                if (preview.visible) {
+                                    patience.restart();
+                                }
+                            }
                         }
 
                         Kirigami.Icon {

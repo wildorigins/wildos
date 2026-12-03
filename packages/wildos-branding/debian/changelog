@@ -1,3 +1,10 @@
+wildos-branding (0.1.162) trixie; urgency=medium
+
+  * Window previews on the taskbar stop their live pictures while closed,
+    which kept crashing the taskbar after a second screen was unplugged.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 09:10:00 +0000
+
 wildos-branding (0.1.160) trixie; urgency=medium
 
   * Sound turned back on any way (the taskbar, Settings or the volume keys)
