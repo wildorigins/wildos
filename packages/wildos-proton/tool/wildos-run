@@ -132,6 +132,23 @@ def nvidia_fixes(env):
         log("nvidia: opacity micromaps off")
 
 
+def overlay(env):
+    """Settings' performance overlay for Valve's Steam package is Debian's
+    mangohud on the host; its Vulkan layer only draws with MANGOHUD=1, which
+    Steam's own environment never has. The host's /usr is under /run/host
+    in Steam's container."""
+    layers = [os.path.join(root, "usr/share/vulkan/implicit_layer.d") for root in ("/run/host", "/")]
+    if not any(os.path.isdir(d) and any(n.startswith("MangoHud") for n in os.listdir(d)) for d in layers):
+        return
+    config = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.join(HOME, ".config")), "MangoHud")
+    if "MANGOHUD" not in env:
+        env["MANGOHUD"] = "1"
+        log("overlay: mangohud")
+    for name, file in (("MANGOHUD_CONFIGFILE", "wildos.conf"), ("MANGOHUD_PRESETSFILE", "wildos-presets.conf")):
+        if os.path.exists(os.path.join(config, file)):
+            env.setdefault(name, os.path.join(config, file))
+
+
 def hdr_on():
     """Whether KDE is driving any screen in HDR, from KWin's saved layout."""
     path = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.join(HOME, ".config")), "kwinoutputconfig.json")
@@ -280,6 +297,7 @@ def main():
         dll_overrides(env, exe, env.get("STEAM_COMPAT_INSTALL_PATH"))
         nvidia_fixes(env)
         hdr(env, prefs)
+        overlay(env)
         data = env.get("STEAM_COMPAT_DATA_PATH")
         if data:
             prefix = os.path.join(data, "pfx")

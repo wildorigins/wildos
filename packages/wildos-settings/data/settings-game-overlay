@@ -1,8 +1,11 @@
 #!/bin/sh
 # "Show a performance overlay in games", on the Steam and games page in
-# Settings. Runs as the signed-in user, not root: Steam comes from Flathub
-# and the Store puts it in the user's own Flatpak installation, so the
-# overlay goes there too.
+# Settings. For Steam from Flathub it runs as the signed-in user, not root:
+# the Store puts Steam in the user's own Flatpak installation, so the
+# overlay goes there too. Valve's own Steam package runs games with this
+# PC's programs, so there it is Debian's mangohud (system, as root through
+# pkexec, org.wildos.settings.game-overlay), and Wild OS Proton's
+# wildos-run turns it on in each game it starts while it is installed.
 #
 # The overlay is MangoHud's Vulkan layer as a Flatpak extension, on the
 # branch of Steam's own runtime (a layer on another branch is never loaded).
@@ -18,9 +21,10 @@
 # while it is set MangoHud skips the config file. Logs go to "Game logs" in
 # Documents, the one folder there Steam is let write to.
 #
-#   on | off   install or remove the layer and set Steam's overrides
-#   config     point Steam at the config files again, without downloading
-#   status     prints on or off
+#   on | off          install or remove the layer and set Steam's overrides
+#   system on | off   install or remove Debian's mangohud
+#   config            point Steam at the config files again, without downloading
+#   status            prints on or off
 
 set -u
 
@@ -42,8 +46,15 @@ point() {
         --unset-env=MANGOHUD_CONFIG "--filesystem=$LOGS:create" "$APP"
 }
 
-case "${1:-}" in
-on)
+case "${1:-} ${2:-}" in
+"system on")
+    DEBIAN_FRONTEND=noninteractive apt-get -y -q --no-install-recommends \
+        -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold install mangohud >/dev/null || exit 4
+    ;;
+"system off")
+    DEBIAN_FRONTEND=noninteractive apt-get -y -q remove mangohud >/dev/null || exit 4
+    ;;
+"on ")
     if [ -z "$branch" ]; then
         echo "Steam is not installed." >&2
         exit 3
@@ -52,10 +63,10 @@ on)
     flatpak install "$scope" -y --noninteractive "${origin:-flathub}" "$LAYER//$branch" >/dev/null || exit 4
     point
     ;;
-config)
+"config ")
     point
     ;;
-off)
+"off ")
     flatpak override --user --unset-env=MANGOHUD --unset-env=MANGOHUD_CONFIG \
         --unset-env=MANGOHUD_CONFIGFILE --unset-env=MANGOHUD_PRESETSFILE \
         "--nofilesystem=$LOGS" "$APP" 2>/dev/null || true
@@ -63,15 +74,16 @@ off)
         flatpak uninstall "$scope" -y --noninteractive "$ref" >/dev/null 2>&1 || true
     done
     ;;
-status)
-    if flatpak override --user --show "$APP" 2>/dev/null | grep -q '^MANGOHUD=1$'; then
+"status ")
+    if flatpak override --user --show "$APP" 2>/dev/null | grep -q '^MANGOHUD=1$' \
+        || { [ -x /usr/bin/steam ] && ls /usr/share/vulkan/implicit_layer.d/MangoHud*.json >/dev/null 2>&1; }; then
         echo on
     else
         echo off
     fi
     ;;
 *)
-    echo "usage: $0 on|off|config|status" >&2
+    echo "usage: $0 on|off | system on|off | config | status" >&2
     exit 2
     ;;
 esac

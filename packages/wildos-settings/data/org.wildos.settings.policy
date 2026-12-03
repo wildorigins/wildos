@@ -113,6 +113,18 @@
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/wildos/settings-gamescope</annotate>
   </action>
 
+  <action id="org.wildos.settings.game-overlay">
+    <description>Install or remove the performance overlay</description>
+    <message>Install or remove the performance overlay for Steam games?</message>
+    <icon_name>applications-games</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/wildos/settings-game-overlay</annotate>
+  </action>
+
   <action id="org.wildos.settings.graphics-driver">
     <description>Change the graphics driver</description>
     <message>Change which driver your NVIDIA graphics card uses?</message>

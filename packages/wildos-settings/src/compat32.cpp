@@ -295,10 +295,22 @@ bool Compat32::steamInstalled() const
         || QFile::exists(QStringLiteral("/var/lib/flatpak/app/") + steamId);
 }
 
+// Debian's mangohud, which Valve's Steam package uses (see
+// settings-game-overlay).
+bool Compat32::hostOverlay() const
+{
+    return !QDir(QStringLiteral("/usr/share/vulkan/implicit_layer.d"))
+                .entryList({QStringLiteral("MangoHud*.json")}, QDir::Files)
+                .isEmpty();
+}
+
 // Read straight from Steam's override file, as settings-game-overlay status
 // does through flatpak, without starting a process for every look.
 bool Compat32::overlay() const
 {
+    if (steamDeb() && hostOverlay()) {
+        return true;
+    }
     QFile file(userFlatpak() + QStringLiteral("/overrides/") + steamId);
     if (!file.open(QIODevice::ReadOnly)) {
         return false;
@@ -316,23 +328,56 @@ void Compat32::setOverlay(bool on)
     if (m_overlayBusy || on == overlay() || (on && (!enabled() || locked()))) {
         return;
     }
+    // Valve's Steam package through pkexec, then Steam from Flathub, for
+    // whichever of the two is on this PC. Off takes away both.
+    QList<QStringList> steps;
+    if (on ? steamDeb() : hostOverlay()) {
+        steps.append({QStringLiteral("pkexec"), overlayHelper, QStringLiteral("system"), on ? QStringLiteral("on") : QStringLiteral("off")});
+    }
+    if (!on || steamInstalled()) {
+        steps.append({overlayHelper, on ? QStringLiteral("on") : QStringLiteral("off")});
+    }
+    if (steps.isEmpty()) {
+        Q_EMIT failed(tr("Install Steam from the Store first."));
+        Q_EMIT changed();
+        return;
+    }
     m_overlayBusy = true;
     if (on) {
         writeOverlayConfig();
     }
+    m_overlaySteps = steps;
     Q_EMIT changed();
+    nextOverlayStep();
+}
+
+void Compat32::nextOverlayStep()
+{
+    if (m_overlaySteps.isEmpty()) {
+        m_overlayBusy = false;
+        Q_EMIT changed();
+        return;
+    }
+    const QStringList step = m_overlaySteps.takeFirst();
     auto process = new QProcess(this);
     connect(process, &QProcess::finished, this, [this, process](int code) {
         process->deleteLater();
-        m_overlayBusy = false;
-        if (code == 3) {
+        if (code == 0) {
+            nextOverlayStep();
+            return;
+        }
+        if (code == 126 || code == 127) {
+            Q_EMIT failed(tr("Nothing was changed because the password was not given."));
+        } else if (code == 3) {
             Q_EMIT failed(tr("Install Steam from the Store first."));
-        } else if (code != 0) {
+        } else {
             Q_EMIT failed(tr("The overlay could not be downloaded. Check you're online and try again."));
         }
+        m_overlaySteps.clear();
+        m_overlayBusy = false;
         Q_EMIT changed();
     });
-    process->start(overlayHelper, {on ? QStringLiteral("on") : QStringLiteral("off")});
+    process->start(step.first(), step.mid(1));
 }
 
 bool Compat32::steamDeb() const

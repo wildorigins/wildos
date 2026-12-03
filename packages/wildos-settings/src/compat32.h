@@ -89,6 +89,8 @@ private:
     void writeOverlayConfig() const;
     void saveOverlayStyle(const char *key, const QVariant &value);
     void nextGamescopeStep();
+    void nextOverlayStep();
+    bool hostOverlay() const;
 
     QFileSystemWatcher *m_watcher = nullptr;
     bool m_busy = false;
@@ -96,4 +98,5 @@ private:
     bool m_gamescopeBusy = false;
     bool m_gamescopeTurningOn = false;
     QList<QStringList> m_gamescopeSteps;
+    QList<QStringList> m_overlaySteps;
 };

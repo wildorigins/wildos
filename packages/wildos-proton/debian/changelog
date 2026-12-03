@@ -1,3 +1,10 @@
+wildos-proton (0.1.3) trixie; urgency=medium
+
+  * Games show the performance overlay when it is on in Settings, with
+    Valve's Steam package as well as Steam from Flathub.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 21:45:00 +0000
+
 wildos-proton (0.1.2) trixie; urgency=medium
 
   * Game mode: while a Steam game runs, notifications wait until it closes,

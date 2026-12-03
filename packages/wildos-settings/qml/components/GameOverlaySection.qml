@@ -8,8 +8,9 @@ import WildOS.UI as UI
 // switch, then how it looks when a game starts (detail, corner,
 // transparency, frame rate cap) and the keys that change it in a game.
 // MangoHud draws it; Compat32 writes its settings to ~/.config/MangoHud and
-// settings-game-overlay puts it in Steam. It needs Steam from Flathub and
-// 32-bit apps on, as Steam does.
+// settings-game-overlay puts it in Steam: the Flatpak layer for Steam from
+// Flathub, Debian's mangohud for Valve's Steam package (Wild OS Proton turns
+// it on in each game there). It needs 32-bit apps on, as Steam does.
 ColumnLayout {
     id: section
 
@@ -36,7 +37,7 @@ ColumnLayout {
                 title: qsTr("Show a performance overlay in games")
                 description: Compat32.overlayBusy
                     ? (Compat32.overlay ? qsTr("Turning it off…") : qsTr("Downloading the overlay…"))
-                    : !Compat32.steamInstalled && !Compat32.overlay
+                    : !Compat32.steamInstalled && !Compat32.steamDeb && !Compat32.overlay
                     ? qsTr("Frame rate, frame time, and processor and graphics readings, in Vulkan and Proton games. Install Steam from the Store first.")
                     : qsTr("Frame rate, frame time, and processor and graphics readings, in Vulkan and Proton games.")
                 status: overlayToggle.checked ? qsTr("On") : qsTr("Off")
@@ -45,7 +46,7 @@ ColumnLayout {
                     id: overlayToggle
                     anchors.verticalCenter: parent.verticalCenter
                     checked: Compat32.overlay
-                    enabled: !Compat32.overlayBusy && (Compat32.steamInstalled || Compat32.overlay)
+                    enabled: !Compat32.overlayBusy && (Compat32.steamInstalled || Compat32.steamDeb || Compat32.overlay)
                     Accessible.name: qsTr("Show a performance overlay in games")
                     onToggled: {
                         overlayError.text = "";
