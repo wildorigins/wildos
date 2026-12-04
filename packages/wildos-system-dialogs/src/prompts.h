@@ -20,7 +20,8 @@
 //   restart   when an installed update needs a restart (/run/reboot-
 //             required, or an offline update PackageKit has prepared):
 //             restart now, pick a time, or not now (asked again in four
-//             hours). Nothing restarts unless the person chose it; at a
+//             hours). It waits while updates are paused and through
+//             active hours (Settings > Updates). Nothing restarts unless the person chose it; at a
 //             time they picked there is still a minute's warning they can
 //             stop.
 //

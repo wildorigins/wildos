@@ -34,6 +34,10 @@ PlasmoidItem {
     // Queued, or waiting for apt's lock or the password: there, but still.
     readonly property bool working: installing && status.waiting !== "yes"
     readonly property bool byAuto: status.by === "auto"
+    readonly property bool byBackground: status.by === "background"
+    // Paused in Settings > Updates: nothing checks or installs until then.
+    readonly property bool paused: number(status.paused) * 1000 > now
+    readonly property bool showPaused: paused && !busy
     readonly property bool restartNeeded: status.restart === "yes"
     readonly property bool ready: phase === "available"
     readonly property bool failed: phase === "error"
@@ -81,7 +85,7 @@ PlasmoidItem {
 
     // A restart only stands out once nothing else is going on.
     readonly property bool restartShown: restartNeeded && (phase === "current" || phase === "unchecked")
-    readonly property bool canCheck: loaded && phase !== "na" && !busy
+    readonly property bool canCheck: loaded && phase !== "na" && !busy && !paused
 
     function number(value: var): int {
         const n = parseInt(value, 10);
@@ -133,8 +137,13 @@ PlasmoidItem {
         ? plural(securityCount, qsTr("1 security fix is ready to install"), qsTr("%1 security fixes are ready to install"))
         : plural(count, qsTr("1 update is ready to install"), qsTr("%1 updates are ready to install"))
 
+    readonly property string resumeText: paused ? qsTr("Updates will resume on %1.").arg(dateText(new Date(number(status.paused) * 1000))) : ""
+
     // One line for the tooltip and the screen reader.
     readonly property string summary: {
+        if (showPaused) {
+            return qsTr("Updates are paused");
+        }
         switch (phase) {
         case "loading": return qsTr("Updates");
         case "na": return status.why === "live" ? qsTr("Updates start once Wild OS is installed") : qsTr("Updates are not available");
@@ -148,6 +157,9 @@ PlasmoidItem {
     }
 
     readonly property string title: {
+        if (showPaused) {
+            return qsTr("Updates are paused");
+        }
         switch (phase) {
         case "loading": return qsTr("Updates");
         case "na": return status.why === "live" ? qsTr("Updates start once Wild OS is installed") : qsTr("Updates are not available");
@@ -161,10 +173,15 @@ PlasmoidItem {
     }
 
     readonly property string detail: {
+        if (showPaused) {
+            return resumeText;
+        }
         switch (phase) {
         case "loading": return "";
         case "na": return status.why === "live" ? qsTr("Wild OS keeps itself up to date once it is on your computer.") : qsTr("The update service is not installed on this computer.");
-        case "installing": return byAuto ? qsTr("Small fixes install by themselves. You can keep working.") : qsTr("You can keep working while they install.");
+        case "installing": return byAuto ? qsTr("Small fixes install by themselves. You can keep working.")
+            : byBackground ? qsTr("Wild OS updates install by themselves. You can keep working.")
+            : qsTr("You can keep working while they install.");
         case "checking": return qsTr("This can take a minute on a slow connection.");
         case "error": return status.error || qsTr("Try again in a few minutes.");
         case "available": return count === 1

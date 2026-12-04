@@ -79,6 +79,7 @@ PageScroll {
         function onUpdatePolicyFailed(reason) {
             page.policyError = reason;
             autoToggle.checked = Qt.binding(() => page.policy.auto === true);
+            installToggle.checked = Qt.binding(() => page.policy.autoInstall === true);
         }
         function onUpdatePolicyChanged() {
             page.policyError = "";
@@ -87,6 +88,22 @@ PageScroll {
 
     readonly property bool working: Updates.state === "checking" || Updates.state === "installing"
     readonly property var policy: System.updatePolicy
+    // Paused in Settings, until a date; a pause that has run out is over
+    // without anyone doing anything.
+    readonly property bool paused: page.now, page.policy.paused === true && Format.isValid(page.policy.pausedUntil) && page.policy.pausedUntil > page.now
+    readonly property string resumeDay: paused ? Format.longDate(page.policy.pausedUntil) : ""
+    readonly property bool scheduleAvailable: page.policy.scheduleAvailable === true
+    readonly property int activeStart: typeof page.policy.activeStart === "number" ? page.policy.activeStart : 8
+    readonly property int activeEnd: typeof page.policy.activeEnd === "number" ? page.policy.activeEnd : 17
+
+    function hourText(hour) {
+        return Format.time(new Date(2000, 0, 1, hour, 0));
+    }
+
+    // Windows allows at most 18 hours of active hours.
+    function hourSpan(start, end) {
+        return (end - start + 24) % 24;
+    }
     // "Wild OS 0.1 Beta 2, build 1024.": the build is what changes from day
     // to day, so it is shown with the version.
     readonly property string version: {
@@ -222,7 +239,7 @@ PageScroll {
         // earlier, the tick is already there.
         property bool ranHere: false
         onWorkingChanged: if (working) ranHere = true
-        customIcon: working || done ? orbitIcon : null
+        customIcon: !showPaused && (working || done) ? orbitIcon : null
 
         Component {
             id: orbitIcon
@@ -238,14 +255,19 @@ PageScroll {
                 settled: statusBanner.done && !statusBanner.ranHere
             }
         }
-        tone: done ? "success"
+        readonly property bool showPaused: page.paused && !working
+        tone: showPaused ? "accent" : done ? "success"
             : restartWaiting || Updates.state === "error" || (Updates.state === "available" && Updates.securityCount > 0) ? "warning"
             : "accent"
-        iconName: Updates.state === "error" ? "warning"
+        iconName: showPaused ? "update"
+                : Updates.state === "error" ? "warning"
                 : done ? "checkmark"
                 : restartWaiting ? "restart"
                 : "update"
         title: {
+            if (showPaused) {
+                return qsTr("Updates are paused");
+            }
             switch (Updates.state) {
             case "checking": return qsTr("Checking for updates");
             case "installing": return qsTr("Installing updates");
@@ -260,6 +282,9 @@ PageScroll {
             }
         }
         description: {
+            if (showPaused) {
+                return qsTr("Updates will resume on %1.").arg(page.resumeDay);
+            }
             switch (Updates.state) {
             case "checking":
                 if (Updates.clockWaiting)
@@ -299,7 +324,15 @@ PageScroll {
         }
 
         UI.Button {
-            visible: Updates.state === "available"
+            visible: statusBanner.showPaused
+            enabled: page.scheduleAvailable
+            text: qsTr("Resume updates")
+            kind: "primary"
+            onClicked: System.setUpdateSchedule(["resume"])
+        }
+
+        UI.Button {
+            visible: Updates.state === "available" && !statusBanner.showPaused
             text: qsTr("Install now")
             kind: !Updates.restartNeeded ? "primary" : "secondary"
             onClicked: Updates.install()
@@ -308,7 +341,7 @@ PageScroll {
         // Stays beside Install now, so a list found a while ago can be
         // brought up to date before installing it.
         UI.Button {
-            visible: Updates.state !== "installing"
+            visible: Updates.state !== "installing" && !statusBanner.showPaused
             enabled: Updates.available && !page.busy
             text: Updates.state === "checking" ? (Updates.clockWaiting ? qsTr("Waiting for the clock") : qsTr("Checking"))
                 : Updates.state === "error" && Updates.checkFailed ? qsTr("Try again")
@@ -417,6 +450,40 @@ PageScroll {
         Column {
             width: parent.width
 
+            // Windows' Pause updates: nothing checks, downloads or installs
+            // until the date, then updates carry on by themselves.
+            UI.SettingRow {
+                title: qsTr("Pause updates")
+                description: page.paused ? qsTr("Paused until %1").arg(page.resumeDay)
+                    : qsTr("Stop checking for and installing updates for a while")
+                enabled: page.scheduleAvailable
+
+                UI.ComboBox {
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: qsTr("Pause updates")
+                    model: [1, 2, 3, 4, 5].map(n => ({ value: n, text: Format.count(n, qsTr("Pause for 1 week"), qsTr("Pause for %n weeks", "", n)) }))
+                    readonly property int weeksLeft: page.paused ? Math.round((page.policy.pausedUntil - page.now) / (7 * 86400000)) : 1
+                    currentIndex: Math.max(0, Math.min(4, weeksLeft - 1))
+                    onActivated: index => System.setUpdateSchedule(["pause", String(model[index].value)])
+                }
+            }
+
+            UI.SettingRow {
+                title: qsTr("Install updates automatically")
+                description: page.policy.autoInstall === true ? qsTr("Wild OS updates download and install in the background. You only choose when to restart.")
+                    : qsTr("Wild OS finds updates and waits for you to install them.")
+                enabled: page.policy.available === true
+                status: page.policy.autoInstall === true ? qsTr("On") : qsTr("Off")
+
+                UI.Toggle {
+                    id: installToggle
+                    anchors.verticalCenter: parent.verticalCenter
+                    checked: page.policy.autoInstall === true
+                    Accessible.name: qsTr("Install updates automatically")
+                    onToggled: System.setUpdatePolicy("install", checked ? "auto" : "manual")
+                }
+            }
+
             UI.SettingRow {
                 title: qsTr("Install security updates automatically")
                 description: page.policyError.length > 0 ? page.policyError
@@ -449,6 +516,78 @@ PageScroll {
                     readonly property var choice: page.policy.restart || "ask"
                     currentIndex: model ? model.findIndex(o => o.value === choice) : -1
                     onActivated: index => System.setUpdatePolicy("restart", model[index].value)
+                }
+            }
+
+            // Windows' active hours: a restart for updates never happens
+            // inside them, and the restart prompt waits until they end.
+            UI.SettingRow {
+                title: qsTr("Active hours")
+                description: {
+                    const span = qsTr("Wild OS won't restart for updates between %1 and %2.").arg(page.hourText(page.activeStart)).arg(page.hourText(page.activeEnd));
+                    if (page.policy.activeAuto !== true) {
+                        return span;
+                    }
+                    return page.policy.activeLearned === true ? span + " " + qsTr("Set from when you use this PC.")
+                        : span + " " + qsTr("These change once Wild OS learns when you use this PC.");
+                }
+                enabled: page.scheduleAvailable
+
+                UI.ComboBox {
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: qsTr("Adjust active hours")
+                    model: [
+                        { value: "auto", text: qsTr("Automatically") },
+                        { value: "manual", text: qsTr("Manually") }
+                    ]
+                    readonly property string choice: page.policy.activeAuto === true ? "auto" : "manual"
+                    currentIndex: model.findIndex(o => o.value === choice)
+                    onActivated: index => {
+                        if (model[index].value === choice) {
+                            return;
+                        }
+                        System.setUpdateSchedule(model[index].value === "auto" ? ["active", "auto"]
+                            : ["active", String(page.activeStart), String(page.activeEnd)]);
+                    }
+                }
+            }
+
+            UI.SettingRow {
+                id: hoursRow
+                visible: page.policy.activeAuto !== true
+                title: qsTr("Start and end time")
+                enabled: page.scheduleAvailable
+
+                readonly property var hourChoices: Array.from({ length: 24 }, (_, h) => ({ value: h, text: page.hourText(h) }))
+                readonly property int startHour: page.activeStart
+                readonly property int endHour: page.activeEnd
+
+                UI.ComboBox {
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: qsTr("Start time")
+                    model: hoursRow.hourChoices
+                    currentIndex: hoursRow.startHour
+                    onActivated: index => {
+                        const span = page.hourSpan(index, hoursRow.endHour);
+                        const end = span === 0 || span > 18 ? (index + 9) % 24 : hoursRow.endHour;
+                        System.setUpdateSchedule(["active", String(index), String(end)]);
+                    }
+                }
+
+                UI.Label {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: qsTr("to")
+                    size: 13
+                    color: UI.Style.inkMuted
+                }
+
+                UI.ComboBox {
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: qsTr("End time")
+                    // Up to 18 hours after the start, as Windows allows.
+                    model: hoursRow.hourChoices.filter(o => page.hourSpan(hoursRow.startHour, o.value) > 0 && page.hourSpan(hoursRow.startHour, o.value) <= 18)
+                    currentIndex: model.findIndex(o => o.value === hoursRow.endHour)
+                    onActivated: index => System.setUpdateSchedule(["active", String(hoursRow.startHour), String(model[index].value)])
                 }
             }
 

@@ -78,6 +78,48 @@ PageScroll {
         "performance": { text: qsTr("Best performance"), description: qsTr("As fast as possible, using more energy") }
     })
 
+    // Battery saver is powerdevil's low battery profile switching to
+    // power-saver, which happens below its low battery level; "always" is
+    // the battery profile doing it, so it is on whenever the PC runs on
+    // battery. The plugged-in profile asks for balanced (powerdevilrc in
+    // /etc/xdg), so it always ends when the charger goes in.
+    readonly property var saverChoice: {
+        revision;
+        if (System.config("powerdevilrc", "Battery/Performance", "PowerProfile", "") === "power-saver") {
+            return "always";
+        }
+        if (System.config("powerdevilrc", "LowBattery/Performance", "PowerProfile", "") !== "power-saver") {
+            return "never";
+        }
+        return System.config("powerdevilrc", "BatteryManagement", "BatteryLowLevel", 10);
+    }
+
+    function saverChoices(current) {
+        const levels = [10, 20, 30, 40, 50];
+        if (typeof current === "number" && !levels.includes(current)) {
+            levels.push(current);
+            levels.sort((a, b) => a - b);
+        }
+        return [{ value: "never", text: qsTr("Never") }]
+            .concat(levels.map(n => ({ value: n, text: qsTr("%1%").arg(n) })))
+            .concat([{ value: "always", text: qsTr("Always") }]);
+    }
+
+    function setSaver(choice) {
+        System.setConfig("powerdevilrc", "Battery/Performance", "PowerProfile", choice === "always" ? "power-saver" : "");
+        System.setConfig("powerdevilrc", "LowBattery/Performance", "PowerProfile", choice === "never" ? "" : "power-saver");
+        if (typeof choice === "number") {
+            System.setConfig("powerdevilrc", "BatteryManagement", "BatteryLowLevel", choice);
+            // powerdevil needs the critical level below the low one, or the
+            // low battery warning never comes.
+            if (System.config("powerdevilrc", "BatteryManagement", "BatteryCriticalLevel", 5) >= choice) {
+                System.setConfig("powerdevilrc", "BatteryManagement", "BatteryCriticalLevel", 5);
+            }
+        }
+        System.reloadPowerManagement();
+        revision++;
+    }
+
     function duration(msec) {
         const minutes = Math.round(msec / 60000);
         const h = Math.floor(minutes / 60);
@@ -123,6 +165,24 @@ PageScroll {
                     readonly property var choice: System.powerProfile
                     currentIndex: model ? model.findIndex(o => o.value === choice) : -1
                     onActivated: index => System.setPowerProfile(model[index].value)
+                }
+            }
+
+            UI.SettingRow {
+                visible: page.hasBattery && System.powerProfiles.includes("power-saver")
+                iconName: "battery"
+                title: qsTr("Turn battery saver on automatically at")
+                description: page.saverChoice === "always" ? qsTr("Best battery life whenever this PC runs on battery, until you plug in.")
+                    : page.saverChoice === "never" ? qsTr("Battery saver stays off unless you choose Best battery life")
+                    : qsTr("Below this charge the power mode switches to Best battery life, until you plug in.")
+
+                UI.ComboBox {
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: qsTr("Turn battery saver on automatically at")
+                    readonly property var choice: page.saverChoice
+                    model: page.saverChoices(choice)
+                    currentIndex: model ? model.findIndex(o => o.value === choice) : -1
+                    onActivated: index => page.setSaver(model[index].value)
                 }
             }
         }

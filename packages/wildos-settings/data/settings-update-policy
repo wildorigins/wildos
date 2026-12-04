@@ -1,13 +1,17 @@
 #!/bin/sh
 # Writes the automatic update choices from Settings > Updates into apt's
 # configuration for unattended-upgrades. Runs as root through pkexec (see
-# org.wildos.settings.policy), so it takes exactly one of six requests and
-# only ever writes the three files below.
+# org.wildos.settings.policy), so it takes exactly one of eight requests and
+# only ever writes the four files below.
 #
 #   auto on|off            Install security updates automatically.
+#   install auto|manual    "auto" installs Wild OS updates in the background
+#                          (updates-background install); "manual" leaves
+#                          them waiting for Install in Settings.
 #   restart ask|idle       "ask" leaves restarting to the person; "idle" lets
 #                          a night-time restart happen, but only when nobody
-#                          is signed in, so work in progress is never lost.
+#                          is signed in, so work in progress is never lost,
+#                          and never inside active hours.
 #   channel stable|beta    Which Wild OS update channel this computer follows.
 
 set -eu
@@ -15,6 +19,7 @@ set -eu
 AUTO=/etc/apt/apt.conf.d/20auto-upgrades
 RESTART=/etc/apt/apt.conf.d/52wildos-restart
 CHANNEL=/etc/apt/sources.list.d/wildos.sources
+INSTALL=/etc/wildos/updates-auto-install
 
 write() {
     printf '%s' "$2" > "$1.wildos-new"
@@ -43,6 +48,15 @@ Unattended-Upgrade::Automatic-Reboot "true";
 Unattended-Upgrade::Automatic-Reboot-WithUsers "false";
 Unattended-Upgrade::Automatic-Reboot-Time "03:00";
 '
+        /usr/libexec/wildos/updates-background reboot-time || true
+        ;;
+    "install auto")
+        mkdir -p /etc/wildos
+        write "$INSTALL" '# Written by Wild OS Settings: install Wild OS updates in the background.
+'
+        ;;
+    "install manual")
+        rm -f "$INSTALL"
         ;;
     # Only the Suites line of the Wild OS source changes, so the choice
     # survives updates of wildos-base, which ships the file.
@@ -51,7 +65,7 @@ Unattended-Upgrade::Automatic-Reboot-Time "03:00";
         apt-get update -q >/dev/null 2>&1 || true
         ;;
     *)
-        echo "usage: settings-update-policy auto on|off | restart ask|idle | channel stable|beta" >&2
+        echo "usage: settings-update-policy auto on|off | install auto|manual | restart ask|idle | channel stable|beta" >&2
         exit 2
         ;;
 esac

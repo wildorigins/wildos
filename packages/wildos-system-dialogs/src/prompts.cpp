@@ -115,6 +115,57 @@ KConfigGroup restartConfig()
     return KSharedConfig::openConfig(Prompts::configFile())->group(QStringLiteral("Restart"));
 }
 
+// Settings > Updates' pause and active hours (wildos-settings
+// updateschedule.h and updates-background read the same files).
+KConfigGroup systemGroup(const QString &path, const QString &name)
+{
+    KSharedConfigPtr config = KSharedConfig::openConfig(path, KConfig::SimpleConfig);
+    config->reparseConfiguration();
+    return config->group(name);
+}
+
+bool parseHours(const QString &text, int *start, int *end)
+{
+    static const QRegularExpression pattern(QStringLiteral("^\\s*(\\d{1,2})-(\\d{1,2})\\s*$"));
+    const auto match = pattern.match(text);
+    if (!match.hasMatch()) {
+        return false;
+    }
+    const int s = match.captured(1).toInt();
+    const int e = match.captured(2).toInt();
+    if (s > 23 || e > 23 || s == e) {
+        return false;
+    }
+    *start = s;
+    *end = e;
+    return true;
+}
+
+// The restart prompt does not come up by itself while updates are paused,
+// nor inside active hours (08:00 to 17:00 unless changed, or the hours
+// learned from when the PC is used); it waits for them to end, as Windows
+// waits to restart. A time the person picked still stands.
+bool quietForUpdates(const QDateTime &now)
+{
+    const KConfigGroup schedule = systemGroup(QStringLiteral("/etc/wildos/updates-schedule"), QStringLiteral("Updates"));
+    if (schedule.readEntry("PausedUntil", qint64(0)) > now.toSecsSinceEpoch()) {
+        return true;
+    }
+    int start = 8;
+    int end = 17;
+    const QString chosen = schedule.readEntry("ActiveHours", QString()).trimmed();
+    if (chosen == QLatin1String("auto")) {
+        const KConfigGroup learned = systemGroup(QStringLiteral("/var/lib/wildos/active-hours"), QStringLiteral("Learned"));
+        if (learned.readEntry("Samples", 0) >= 48) {
+            parseHours(learned.readEntry("Start", QString()) + QLatin1Char('-') + learned.readEntry("End", QString()), &start, &end);
+        }
+    } else {
+        parseHours(chosen, &start, &end);
+    }
+    const int hour = now.time().hour();
+    return start < end ? hour >= start && hour < end : hour >= start || hour < end;
+}
+
 // "Tonight at 23:00", "Tomorrow at 12:00", in the regional format chosen in
 // Settings, on the 12 or 24-hour clock if one is chosen there.
 QString describe(const QDateTime &when, const QDateTime &now)
@@ -566,7 +617,7 @@ void Prompts::checkRestart()
         show(QStringLiteral("restart"));
         return;
     }
-    if (m_showing.isEmpty() && (!m_snoozedUntil.isValid() || now >= m_snoozedUntil)) {
+    if (m_showing.isEmpty() && (!m_snoozedUntil.isValid() || now >= m_snoozedUntil) && !quietForUpdates(now)) {
         showRestart();
     }
 }

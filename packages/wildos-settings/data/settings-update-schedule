@@ -1,0 +1,71 @@
+#!/bin/sh
+# Pausing updates and active hours from Settings > Updates. Runs as root
+# through pkexec (see org.wildos.settings.policy) without a password, as on
+# Windows, so it takes only these requests and only ever writes
+# /etc/wildos/updates-schedule, then lets updates-background move the
+# night-time restart out of the new active hours.
+#
+#   pause 1..5         no checks, downloads or installs for that many weeks
+#   resume             updates run again now
+#   active START END   active hours, whole hours 0 to 23, at most 18 apart
+#   active auto        active hours learned from when the PC is in use
+
+set -eu
+
+FILE=/etc/wildos/updates-schedule
+
+current() {
+    [ -f "$FILE" ] && sed -n "s/^$1=//p" "$FILE" | head -n 1 || true
+}
+
+paused=$(current PausedUntil)
+active=$(current ActiveHours)
+
+usage() {
+    echo "usage: settings-update-schedule pause 1..5 | resume | active START END | active auto" >&2
+    exit 2
+}
+
+case "${1:-}" in
+    pause)
+        case "${2:-}" in
+            1|2|3|4|5) paused=$(( $(date +%s) + $2 * 7 * 86400 )) ;;
+            *) usage ;;
+        esac
+        ;;
+    resume)
+        paused=""
+        ;;
+    active)
+        if [ "${2:-}" = "auto" ]; then
+            active=auto
+        else
+            start=${2:-x}
+            end=${3:-x}
+            case "$start$end" in *[!0-9]*|"") usage ;; esac
+            # "08" would read as octal in the sums below.
+            # expr says 0 by failing, so that is not an error here.
+            start=$(expr "$start" + 0 || true)
+            end=$(expr "$end" + 0 || true)
+            [ "$start" -le 23 ] && [ "$end" -le 23 ] && [ "$start" -ne "$end" ] || usage
+            span=$(( (end - start + 24) % 24 ))
+            [ "$span" -le 18 ] || usage
+            active="$start-$end"
+        fi
+        ;;
+    *)
+        usage
+        ;;
+esac
+
+mkdir -p /etc/wildos
+{
+    echo "# Written by Wild OS Settings > Updates."
+    echo "[Updates]"
+    [ -z "$paused" ] || echo "PausedUntil=$paused"
+    [ -z "$active" ] || echo "ActiveHours=$active"
+} > "$FILE.wildos-new"
+chmod 644 "$FILE.wildos-new"
+mv -f "$FILE.wildos-new" "$FILE"
+
+/usr/libexec/wildos/updates-background reboot-time || true

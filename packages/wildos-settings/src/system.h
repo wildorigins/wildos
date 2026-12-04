@@ -259,6 +259,8 @@ public:
     Q_INVOKABLE void restartToFirmware();
     Q_INVOKABLE void setUpdatePolicy(const QString &key, const QString &value);
     Q_INVOKABLE void refreshUpdatePolicy();
+    // pause 1..5, resume, active START END or active auto.
+    Q_INVOKABLE void setUpdateSchedule(const QStringList &request);
     Q_INVOKABLE void setProtectionLevel(const QString &level);
     Q_INVOKABLE void refreshAppUpdates();
     Q_INVOKABLE void openStore(const QString &mode = {});
@@ -362,6 +364,7 @@ private:
     QString m_protectionLevel;
     bool m_protectionBusy = false;
     void readProtectionLevel();
+    void readUpdateSchedule();
     void applyLockTimes(const QString &level);
     int m_appUpdates = -1;
     QString m_powerProfile;

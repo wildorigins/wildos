@@ -17,8 +17,11 @@ Keys, in the order printed:
                      successfully since. "unchecked"
                      when the list has not been refreshed for a week, so
                      "current" would be a guess.
-  by=you|auto        Who is installing or checking: "auto" is apt's daily
-                     refresh and the automatic security updates.
+  by=you|auto|background
+                     Who is installing or checking: "auto" is apt's daily
+                     refresh and the automatic security updates,
+                     "background" Wild OS updates installing by themselves
+                     (Install updates automatically, in Settings).
   waiting=yes|no     The install is queued, or waiting for apt's lock or
                      the password, so nothing is downloading or installing
                      at this moment.
@@ -34,6 +37,8 @@ Keys, in the order printed:
   checked=EPOCH      When the list of updates was last refreshed; 0 if never.
   restart=yes|no     An installed update takes effect after a restart.
   auto=on|off        Security updates install by themselves.
+  paused=EPOCH       Updates are paused in Settings until then; 0 when not.
+                     Nothing checks or installs meanwhile, "check" included.
   error=TEXT         Why the last check failed, when state is error, in the
                      same words as Settings > Updates.
 
@@ -214,6 +219,15 @@ def auto_updates():
         return "off"
     result = subprocess.run(["apt-config", "dump"], capture_output=True, text=True)
     return "on" if 'APT::Periodic::Unattended-Upgrade "1";' in result.stdout else "off"
+
+
+def paused_until():
+    """When the pause set in Settings > Updates ends, or 0."""
+    for line in read_lines("/etc/wildos/updates-schedule"):
+        if line.startswith("PausedUntil="):
+            until = number(line.split("=", 1)[1].strip())
+            return until if until > time.time() else 0
+    return 0
 
 
 def system_property(bus, name, path, interface, prop):
@@ -726,7 +740,8 @@ def main():
         print("why=missing")
         return
 
-    if len(sys.argv) > 1 and sys.argv[1] == "check":
+    paused = paused_until()
+    if len(sys.argv) > 1 and sys.argv[1] == "check" and not paused:
         check(pk)
 
     roles = pk.roles()
@@ -734,6 +749,8 @@ def main():
     stage, progress = "", -1
     if unit_busy("apt-daily-upgrade.service"):
         busy, by = "installing", "auto"
+    elif unit_busy("wildos-auto-update.service"):
+        busy, by = "installing", "background"
     elif ROLE_UPDATE_PACKAGES in roles or ROLE_UPGRADE_SYSTEM in roles:
         busy, by = "installing", "you"
         statuses = pk.statuses.get(ROLE_UPDATE_PACKAGES, []) + pk.statuses.get(ROLE_UPGRADE_SYSTEM, [])
@@ -803,6 +820,7 @@ def main():
     print("checked=%d" % checked)
     print("restart=" + ("yes" if restart else "no"))
     print("auto=" + auto_updates())
+    print("paused=%d" % paused)
     print("error=" + error)
     let_packagekit_rest(pk, busy, roles)
 

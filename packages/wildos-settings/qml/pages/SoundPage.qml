@@ -185,6 +185,39 @@ PageScroll {
         return list.find(d => d.name === name) || null;
     }
 
+    // The channels of a device on one side ("left" or "right"), by
+    // PulseAudio's own names (front-left, rear-left, side-left), so a
+    // surround system's balance moves every speaker on that side.
+    function sideChannels(device, side) {
+        const raw = device && device.rawChannels ? device.rawChannels : [];
+        const list = [];
+        for (let i = 0; i < raw.length; ++i) {
+            if (String(raw[i]).indexOf(side) >= 0) {
+                list.push(i);
+            }
+        }
+        return list;
+    }
+
+    function hasBalance(device) {
+        return sideChannels(device, "left").length > 0 && sideChannels(device, "right").length > 0;
+    }
+
+    function sideLevel(device, side) {
+        const volumes = device && device.channelVolumes ? device.channelVolumes : [];
+        let level = 0;
+        for (const i of sideChannels(device, side)) {
+            level = Math.max(level, percent(volumes[i] || 0));
+        }
+        return Math.min(100, level);
+    }
+
+    function setSideLevel(device, side, value) {
+        for (const i of sideChannels(device, side)) {
+            device.setChannelVolume(i, toVolume(value));
+        }
+    }
+
     // Physical devices only, as the volume flyout lists them.
     PulseObjectFilterModel {
         id: sinks
@@ -381,6 +414,42 @@ PageScroll {
                         text: qsTr("%1%").arg(volumeRow.level)
                     }
                 }
+
+                // Windows keeps these in the device's properties as Left
+                // channel and Right channel; each is that side's own level.
+                Repeater {
+                    model: page.output !== null && page.hasBalance(page.output)
+                        ? [{ side: "left", title: qsTr("Left channel"), note: qsTr("Balance for the left speaker or earbud") },
+                           { side: "right", title: qsTr("Right channel"), note: qsTr("Balance for the right speaker or earbud") }] : []
+
+                    UI.SettingRow {
+                        id: sideRow
+                        required property var modelData
+                        title: modelData.title
+                        description: modelData.note
+
+                        readonly property int level: page.output ? page.sideLevel(page.output, modelData.side) : 0
+
+                        UI.Slider {
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: 260
+                            flat: true
+                            accessibleName: sideRow.modelData.title
+                            dimmed: page.output !== null && page.output.muted
+                            value: sideRow.level
+                            onMoved: {
+                                if (page.output) {
+                                    page.setSideLevel(page.output, sideRow.modelData.side, Math.round(value));
+                                }
+                            }
+                        }
+
+                        Percent {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: qsTr("%1%").arg(sideRow.level)
+                        }
+                    }
+                }
             }
         }
     }
@@ -467,6 +536,40 @@ PageScroll {
                                 device.default = true;
                             }
                         }
+                    }
+                }
+
+                // How loud the microphone records, as Windows' Input volume.
+                UI.SettingRow {
+                    id: inputVolumeRow
+                    visible: page.input !== null
+                    title: qsTr("Input volume")
+                    minHeight: 50
+
+                    readonly property int level: page.input ? Math.min(100, page.percent(page.input.volume)) : 0
+
+                    UI.Slider {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 260
+                        flat: true
+                        accessibleName: qsTr("Input volume")
+                        dimmed: page.input !== null && page.input.muted
+                        value: inputVolumeRow.level
+                        onMoved: {
+                            const device = page.input;
+                            if (!device) {
+                                return;
+                            }
+                            device.volume = page.toVolume(value);
+                            if (device.muted && value > 0) {
+                                device.muted = false;
+                            }
+                        }
+                    }
+
+                    Percent {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: qsTr("%1%").arg(inputVolumeRow.level)
                     }
                 }
             }

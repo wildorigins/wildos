@@ -38,13 +38,13 @@ QtObject {
             keywords: "night mode night shift blue light filter warm warmer colour color temperature evening sleep eye strain reading schedule sunset sunrise strength redshift flux" },
         "sound": { title: QT_TR_NOOP("Sound"), parent: "system", icon: "sound", component: "SoundPage", fallback: "kcm_pulseaudio",
             description: QT_TR_NOOP("Volume, output and input devices"),
-            keywords: "volume audio speaker speakers headphones headset earphones microphone mic input output device mute unmute loud quiet balance mixer volume mixer app volume per app system sounds notification sounds windows apps hdmi bluetooth sound scheme sound theme startup sound start-up sound login sound beeps test" },
+            keywords: "volume audio speaker speakers headphones headset earphones microphone mic input output device mute unmute loud quiet balance left channel right channel left right input volume microphone volume mic volume mic level recording level mixer volume mixer app volume per app system sounds notification sounds windows apps hdmi bluetooth sound scheme sound theme startup sound start-up sound login sound beeps test" },
         "notifications": { title: QT_TR_NOOP("Notifications"), parent: "system", icon: "bell", component: "NotificationsPage", fallback: "kcm_notifications",
             description: QT_TR_NOOP("Alerts from apps and Wild OS, do not disturb"),
             keywords: "alerts do not disturb dnd focus focus assist quiet hours urgent banners popups toasts badges notification centre notification sounds how long" },
         "power": { title: QT_TR_NOOP("Power and battery"), parent: "system", icon: "battery", component: "PowerPage", fallback: "kcm_powerdevilprofilesconfig",
             description: QT_TR_NOOP("Sleep, screen off and battery saving"),
-            keywords: "battery sleep suspend hibernate lid screen off turn off screen screen timeout idle energy power mode power plan saver battery saver energy saver performance best performance balanced battery life charging processor threads smt hyperthreading" },
+            keywords: "battery sleep suspend hibernate lid screen off turn off screen screen timeout idle energy power mode power plan saver battery saver energy saver turn on automatically low battery performance best performance balanced battery life charging processor threads smt hyperthreading" },
         "storage": { title: QT_TR_NOOP("Storage"), parent: "system", icon: "storage", component: "StoragePage",
             description: QT_TR_NOOP("Disk space and the Recycle Bin"),
             keywords: "disk disks space drive drives free space free up space full bin trash recycle recycle bin empty hard drive hard disk ssd clean up cleanup disk cleanup storage sense volumes partitions usage" },
@@ -298,7 +298,7 @@ QtObject {
             keywords: "activity history recent files recently opened documents clear history forget" },
 
         "update": { title: QT_TR_NOOP("Updates"), icon: "update", component: "UpdatePage",
-            keywords: "update updates upgrade patch security updates check for updates install windows update update channel beta stable whats new release notes restart" }
+            keywords: "update updates upgrade patch security updates check for updates install windows update update channel beta stable whats new release notes restart pause pause updates resume updates install automatically automatic updates active hours restart time" }
     })
 
     // The pages as shown: title and description in the display language.
@@ -739,5 +739,35 @@ QtObject {
 
     function search(text) {
         return find(text).ids;
+    }
+
+    // The words of a query that say something, as find() reads them.
+    function queryTokens(text) {
+        const typed = fold(text);
+        const tokens = typed.length > 0 ? typed.split(" ") : [];
+        const meaningful = tokens.filter(t => stopWords.indexOf(t) < 0 && stopWords.indexOf(stem(t)) < 0);
+        return meaningful.length > 0 ? meaningful : tokens;
+    }
+
+    // How many of those words a piece of text has, whole or as the start
+    // of a word of three letters or more. Used to find the setting on a
+    // page that a search result was opened for.
+    function textMatch(tokens, text) {
+        const fieldWords = searchWords(text, true);
+        let matched = 0;
+        for (const t of tokens) {
+            if (matchLevel(forms(t), fieldWords, 3) > 0) {
+                ++matched;
+            }
+        }
+        return matched;
+    }
+
+    // The query's words that are not just the name of the page or the
+    // pages above it ("sound" in "sound balance" opens Sound; "balance" is
+    // the setting on it).
+    function settingTokens(id, text) {
+        const names = trail(id).map(key => all[key].title + " " + shown[key].title).join(" ");
+        return queryTokens(text).filter(t => textMatch([t], names) === 0);
     }
 }

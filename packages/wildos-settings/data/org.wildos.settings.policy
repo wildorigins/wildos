@@ -4,7 +4,8 @@
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <!-- The password prompts behind Settings. Each action runs one helper in
      /usr/libexec/wildos, which takes only its own fixed requests:
-     settings-update-policy (Updates), settings-users and
+     settings-update-policy and settings-update-schedule (Updates),
+     settings-users and
      settings-fingerprint (Accounts),
      settings-locale and settings-time-source (Time and language),
      settings-protection,
@@ -27,6 +28,21 @@
       <allow_active>auth_admin_keep</allow_active>
     </defaults>
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/wildos/settings-update-policy</annotate>
+  </action>
+
+  <!-- Pausing updates and active hours ask for no password, as on
+       Windows: a pause ends by itself within five weeks, and active hours
+       only move when a restart may happen. -->
+  <action id="org.wildos.settings.update-schedule">
+    <description>Pause updates or change active hours</description>
+    <message>Change when Wild OS updates?</message>
+    <icon_name>preferences-system</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/wildos/settings-update-schedule</annotate>
   </action>
 
   <action id="org.wildos.settings.time-source">

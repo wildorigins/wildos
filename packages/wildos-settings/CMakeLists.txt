@@ -139,7 +139,7 @@ install(TARGETS wildos-settings RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES data/org.wildos.settings.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 # The helpers are looked up by these exact paths (polkit pins the update
 # helper to it), so they do not follow the distribution's libexec layout.
-install(PROGRAMS data/settings-update-policy data/settings-users data/settings-locale data/settings-protection data/settings-firewall data/settings-firewall-off data/settings-history data/settings-devices data/settings-network data/settings-cpu-threads data/settings-32bit data/settings-game-overlay data/steam-overlay data/settings-gamescope data/settings-graphics-driver data/settings-anticheat data/anticheat-check data/settings-wifi-driver data/settings-input-method data/graphics-driver-trial data/nvidia-kernel-check data/settings-brave-spelling data/settings-fingerprint data/settings-free-space data/settings-advanced data/advanced-protection-apply data/settings-time-source DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
+install(PROGRAMS data/settings-update-policy data/settings-users data/settings-locale data/settings-protection data/settings-firewall data/settings-firewall-off data/settings-history data/settings-devices data/settings-network data/settings-cpu-threads data/settings-32bit data/settings-game-overlay data/steam-overlay data/settings-gamescope data/settings-graphics-driver data/settings-anticheat data/anticheat-check data/settings-wifi-driver data/settings-input-method data/graphics-driver-trial data/nvidia-kernel-check data/settings-brave-spelling data/settings-fingerprint data/settings-free-space data/settings-advanced data/advanced-protection-apply data/settings-time-source data/settings-update-schedule data/updates-background DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
 install(FILES data/org.wildos.settings.policy DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/actions)
 # Not in polkit's own folder: settings-32bit links it in while Steam and
 # 32-bit apps are on.
@@ -153,6 +153,13 @@ install(PROGRAMS data/advanced-protection.d/usb_locked data/advanced-protection.
 install(PROGRAMS data/wildos-radios-idle DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
 install(FILES data/wildos-usb-lock.service data/wildos-radios-idle.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
 install(FILES data/wildos-advanced-session.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
+# Updates in the background (updates-background): installing Wild OS
+# updates by themselves when chosen, learning active hours, and a pause
+# that apt's daily check and the automatic security updates both obey.
+install(FILES data/wildos-auto-update.service data/wildos-auto-update.timer data/wildos-active-hours.service data/wildos-active-hours.timer
+    DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
+install(FILES data/updates-paused.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system/apt-daily.service.d RENAME wildos-pause.conf)
+install(FILES data/updates-paused.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system/apt-daily-upgrade.service.d RENAME wildos-pause.conf)
 # Opened from About > Credits. Not under /usr/share/doc, which the ISO
 # leaves out.
 install(FILES data/fluent/LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos-settings/licences RENAME fluent-ui-system-icons.txt)

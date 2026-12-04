@@ -187,6 +187,7 @@ FocusScope {
                         title: flyout.updates.ready ? flyout.updates.plural(flyout.updates.count, qsTr("1 update ready"), qsTr("%1 updates ready"))
                             : flyout.updates.phase === "checking" ? qsTr("Checking now")
                             : flyout.updates.phase === "installing" ? qsTr("Installing now")
+                            : flyout.updates.paused ? qsTr("Updates are paused")
                             : qsTr("System updates")
                         interactive: true
                         onClicked: flyout.updates.openUpdates()
@@ -196,7 +197,7 @@ FocusScope {
                             spacing: 6
 
                             UI.Button {
-                                visible: flyout.updates.phase !== "installing"
+                                visible: flyout.updates.phase !== "installing" && !flyout.updates.paused
                                 size: "small"
                                 kind: flyout.updates.ready ? "text" : "secondary"
                                 text: flyout.updates.phase === "checking" ? qsTr("Checking") : flyout.updates.failed ? qsTr("Try again") : qsTr("Check now")
@@ -207,7 +208,7 @@ FocusScope {
                             }
 
                             UI.Button {
-                                visible: flyout.updates.ready
+                                visible: flyout.updates.ready && !flyout.updates.paused
                                 size: "small"
                                 text: qsTr("Install")
                                 focusPolicy: Qt.NoFocus

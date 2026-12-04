@@ -1,0 +1,9 @@
+[Unit]
+Description=Note whether this PC is in use, for automatic active hours
+Documentation=file:///usr/libexec/wildos/updates-background
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/wildos/updates-background learn
+Nice=10
+IOSchedulingClass=idle

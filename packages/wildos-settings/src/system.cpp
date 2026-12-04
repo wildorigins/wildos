@@ -1,4 +1,5 @@
 #include "system.h"
+#include "updateschedule.h"
 
 #include <KConfigGroup>
 #include <KPluginMetaData>
@@ -1743,6 +1744,7 @@ void System::restartToFirmware()
 namespace
 {
 const QString policyHelper = QStringLiteral("/usr/libexec/wildos/settings-update-policy");
+const QString scheduleHelper = QStringLiteral("/usr/libexec/wildos/settings-update-schedule");
 const QString protectionHelper = QStringLiteral("/usr/libexec/wildos/settings-protection");
 }
 
@@ -1834,6 +1836,7 @@ void System::refreshUpdatePolicy()
             {QStringLiteral("restart"),
              value(QStringLiteral("Unattended-Upgrade::Automatic-Reboot")) == QLatin1String("true") ? QStringLiteral("idle") : QStringLiteral("ask")},
         };
+        readUpdateSchedule();
         Q_EMIT updatePolicyChanged();
     });
     process->start(QStringLiteral("apt-config"), {QStringLiteral("dump")});
@@ -1860,10 +1863,44 @@ void System::setUpdatePolicy(const QString &key, const QString &value)
         m_updatePolicy.insert(QStringLiteral("auto"), value == QLatin1String("on"));
     } else if (key == QLatin1String("channel")) {
         m_updatePolicy.insert(QStringLiteral("channel"), value);
+    } else if (key == QLatin1String("install")) {
+        m_updatePolicy.insert(QStringLiteral("autoInstall"), value == QLatin1String("auto"));
     } else {
         m_updatePolicy.insert(QStringLiteral("restart"), value);
     }
     Q_EMIT updatePolicyChanged();
+}
+
+// Pausing and active hours, kept beside the apt settings above so the page
+// reads one map.
+void System::readUpdateSchedule()
+{
+    const QDateTime paused = UpdateSchedule::pausedUntil();
+    const UpdateSchedule::Hours hours = UpdateSchedule::activeHours();
+    m_updatePolicy.insert(QStringLiteral("scheduleAvailable"), QFileInfo(scheduleHelper).isExecutable());
+    m_updatePolicy.insert(QStringLiteral("pausedUntil"), paused);
+    m_updatePolicy.insert(QStringLiteral("paused"), paused.isValid());
+    m_updatePolicy.insert(QStringLiteral("activeAuto"), UpdateSchedule::automatic());
+    m_updatePolicy.insert(QStringLiteral("activeLearned"), hours.learned);
+    m_updatePolicy.insert(QStringLiteral("activeStart"), hours.start);
+    m_updatePolicy.insert(QStringLiteral("activeEnd"), hours.end);
+    m_updatePolicy.insert(QStringLiteral("autoInstall"), QFileInfo::exists(UpdateSchedule::autoInstallFile));
+}
+
+// No password: settings-update-schedule takes only a pause, resume or
+// active hours (org.wildos.settings.update-schedule).
+void System::setUpdateSchedule(const QStringList &request)
+{
+    auto process = new QProcess(this);
+    connect(process, &QProcess::finished, this, [this, process](int code) {
+        process->deleteLater();
+        if (code != 0) {
+            Q_EMIT updatePolicyFailed(tr("The setting could not be changed."));
+        }
+        readUpdateSchedule();
+        Q_EMIT updatePolicyChanged();
+    });
+    process->start(QStringLiteral("pkexec"), QStringList{scheduleHelper} + request);
 }
 
 // Apps from the Store are Flatpaks, which update there rather than with the

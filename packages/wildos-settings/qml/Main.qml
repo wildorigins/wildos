@@ -159,11 +159,141 @@ UI.AppWindow {
     function openResult(index) {
         const ids = searchFound.ids;
         if (ids.length > 0) {
+            const query = search.text;
             openPage(ids[Math.max(0, Math.min(index, ids.length - 1))]);
+            revealQuery = query;
+            revealTries = 0;
+            revealTimer.restart();
         }
         // Picking the page already showing changes nothing else, and the
         // list would otherwise stay open over it.
         search.text = "";
+    }
+
+    // After a search result opens, the setting on the page that the search
+    // was for is scrolled to and lit for a moment, as in Windows Settings.
+    // Any row with a title and description (UI.SettingRow and the cards
+    // built like it) counts, so a page needs nothing of its own for this.
+    property string revealQuery: ""
+    property int revealTries: 0
+
+    function findSetting(root, tokens) {
+        let best = null;
+        let bestScore = 0;
+        let bestFull = false;
+        const visit = item => {
+            if (!item || !item.visible) {
+                return;
+            }
+            if (typeof item.title === "string" && typeof item.description === "string" && item.title.length > 0 && item.height > 0) {
+                const inTitle = Pages.textMatch(tokens, item.title);
+                const inAll = Pages.textMatch(tokens, item.title + " " + item.description);
+                // Every word somewhere in the row beats some of them, and
+                // the title beats the description.
+                const score = inAll === 0 ? 0 : (inAll === tokens.length ? 100 : 0) + inAll * 10 + inTitle;
+                if (score > bestScore) {
+                    best = item;
+                    bestScore = score;
+                    bestFull = inAll === tokens.length;
+                }
+            }
+            const children = item.children;
+            for (let i = 0; i < children.length; ++i) {
+                visit(children[i]);
+            }
+        };
+        visit(root);
+        return { item: best, full: bestFull };
+    }
+
+    function revealSetting() {
+        const page = pageLoader.item;
+        if (!page || revealQuery.length === 0) {
+            return true;
+        }
+        const tokens = Pages.settingTokens(currentId, revealQuery);
+        if (tokens.length === 0) {
+            return true;
+        }
+        // A row with only some of the words may be beaten by one still on
+        // its way from a model, so it waits for the last few tries.
+        const found = findSetting(page, tokens);
+        const row = found.item;
+        if (!row || (!found.full && revealTries < 4)) {
+            return false;
+        }
+        let flick = row.parent;
+        while (flick && (flick.contentY === undefined || flick.contentItem === undefined || flick.flickableDirection === undefined)) {
+            flick = flick.parent;
+        }
+        if (flick) {
+            const top = row.mapToItem(flick.contentItem, 0, 0).y;
+            const last = Math.max(flick.originY, flick.originY + flick.contentHeight - flick.height);
+            const wanted = Math.max(flick.originY, Math.min(last, top - Math.max(24, (flick.height - row.height) / 3)));
+            if (Math.abs(wanted - flick.contentY) > 1) {
+                revealScroll.stop();
+                revealScroll.target = flick;
+                revealScroll.to = wanted;
+                revealScroll.start();
+            }
+        }
+        settingFlash.createObject(row);
+        return true;
+    }
+
+    Timer {
+        id: revealTimer
+        // Rows from models fill in just after the page appears, so a page
+        // is looked through a few times before giving up.
+        interval: 150
+        onTriggered: {
+            if (window.revealSetting() || ++window.revealTries >= 8) {
+                window.revealQuery = "";
+            } else {
+                restart();
+            }
+        }
+    }
+
+    NumberAnimation {
+        id: revealScroll
+        property: "contentY"
+        duration: UI.Style.motionSlow
+        easing: UI.Style.easeOut
+    }
+
+    Component {
+        id: settingFlash
+
+        Item {
+            id: flash
+            anchors.fill: parent
+            z: 100
+            opacity: 0
+
+            Rectangle {
+                anchors.fill: parent
+                radius: UI.Style.radiusSm
+                color: UI.Style.accent
+                opacity: 0.12
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                radius: UI.Style.radiusSm
+                color: "transparent"
+                border.width: 2
+                border.color: UI.Style.accent
+            }
+
+            SequentialAnimation {
+                running: true
+                NumberAnimation { target: flash; property: "opacity"; to: 1; duration: UI.Style.motionFast }
+                PauseAnimation { duration: 1400 }
+                NumberAnimation { target: flash; property: "opacity"; to: 0; duration: 600 }
+                ScriptAction { script: flash.destroy() }
+            }
+        }
     }
 
     function moveResult(step) {

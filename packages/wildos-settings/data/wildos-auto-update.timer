@@ -1,0 +1,14 @@
+[Unit]
+Description=Install Wild OS updates in the background now and again
+Documentation=file:///usr/libexec/wildos/updates-background
+
+[Timer]
+# Off unless "Install updates automatically" is on in Settings > Updates,
+# which the service checks for. Once start-up has settled, then every few
+# hours, so a new build arrives the same day.
+OnBootSec=20min
+OnUnitActiveSec=4h
+RandomizedDelaySec=15min
+
+[Install]
+WantedBy=timers.target

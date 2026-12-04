@@ -1,5 +1,6 @@
 #include "updates.h"
 #include "securetime.h"
+#include "updateschedule.h"
 
 #include <algorithm>
 #include <ctime>
@@ -655,6 +656,10 @@ void Updates::check()
     if (m_state == QLatin1String("checking") || m_state == QLatin1String("installing")) {
         return;
     }
+    // Paused, nothing checks, as on Windows; Resume updates comes first.
+    if (UpdateSchedule::pausedUntil().isValid()) {
+        return;
+    }
     // One check at a time: when the taskbar's icon is already checking,
     // its result is this one's too.
     if (otherChecking()) {
@@ -1126,7 +1131,7 @@ void Updates::readUpdates(bool quiet)
 
 void Updates::install()
 {
-    if (m_pending.isEmpty() || m_state == QLatin1String("installing")) {
+    if (m_pending.isEmpty() || m_state == QLatin1String("installing") || UpdateSchedule::pausedUntil().isValid()) {
         return;
     }
     m_staleRetried = false;

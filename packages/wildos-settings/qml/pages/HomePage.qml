@@ -490,6 +490,7 @@ PageScroll {
             // powerdevil's low battery profile switches to power-saver only
             // when set to; its own default leaves the power mode alone.
             readonly property bool saverOn: System.config("powerdevilrc", "LowBattery/Performance", "PowerProfile", "") === "power-saver"
+            readonly property bool saverAlways: System.config("powerdevilrc", "Battery/Performance", "PowerProfile", "") === "power-saver"
             Layout.fillHeight: false
             Layout.preferredHeight: page.rowUnit
             iconName: page.hasBattery ? (battery.pluggedIn ? "plug" : "battery") : "power"
@@ -528,7 +529,8 @@ PageScroll {
                 iconName: "leaf"
                 iconColor: UI.Style.iconInk
                 title: qsTr("Battery saver")
-                value: powerCard.saverOn ? qsTr("Turns on at %1%").arg(powerCard.lowLevel) : qsTr("Off")
+                value: powerCard.saverAlways ? qsTr("On whenever on battery")
+                    : powerCard.saverOn ? qsTr("Turns on at %1%").arg(powerCard.lowLevel) : qsTr("Off")
                 onClicked: Navigator.open("power")
             }
 

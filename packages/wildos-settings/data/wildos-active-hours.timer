@@ -1,0 +1,10 @@
+[Unit]
+Description=Note once an hour whether this PC is in use
+Documentation=file:///usr/libexec/wildos/updates-background
+
+[Timer]
+OnCalendar=*-*-* *:30:00
+AccuracySec=5min
+
+[Install]
+WantedBy=timers.target

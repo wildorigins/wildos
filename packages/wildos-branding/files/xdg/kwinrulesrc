@@ -1,0 +1,16 @@
+# Settings opens where it was last closed, as on Windows. A Wayland app
+# cannot place its own window, so KWin remembers the spot; Settings itself
+# remembers its size and whether it was maximised (wildos-ui's
+# WindowMemory). A rule someone adds in KDE's window rules is saved with
+# this one in their own kwinrulesrc.
+[General]
+count=1
+rules=wildos-settings-position
+
+[wildos-settings-position]
+Description=Settings opens where it was last closed
+positionrule=4
+types=1
+wmclass=org.wildos.settings
+wmclasscomplete=false
+wmclassmatch=1
