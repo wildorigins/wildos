@@ -40,6 +40,13 @@ wildos-branding (0.1.166) trixie; urgency=medium
     Windows does.
   * Win+A opens quick settings on accounts made before it, instead of walking through activities.
   * The wait after signing in shows the Updates ring above Welcome.
+  * GTK apps such as Firefox, GIMP and the file dialogs now use a Wild OS
+    look instead of KDE's Breeze: the same buttons, fields, switches, menus
+    and scroll bars as the rest of Wild OS, in the accent and light or dark
+    mode you pick. Browsers like Brave and Chrome on their GTK look show the
+    Wild OS minimise, maximise and close buttons, with the red close.
+    Existing accounts switch once at sign-in unless another GTK theme was
+    chosen.
 
  -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 18:00:00 +0000
 

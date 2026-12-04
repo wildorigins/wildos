@@ -27,6 +27,8 @@ files/kvantum/WildOSOffice/* usr/share/Kvantum/WildOSOffice/
 files/kvantum/WildOSOfficeLight/* usr/share/Kvantum/WildOSOfficeLight/
 files/aurorae/WildOS/* usr/share/aurorae/themes/WildOS/
 files/aurorae/WildOSLight/* usr/share/aurorae/themes/WildOSLight/
+files/gtk/WildOS/* usr/share/themes/WildOS/
+files/glib/90_wildos-gtk-theme.gschema.override usr/share/glib-2.0/schemas/
 files/skel/.config etc/skel/
 files/polkit/* usr/share/polkit-1/actions/
 files/grub/45_wildos_theme.cfg etc/default/grub.d/

@@ -1,0 +1,33 @@
+#!/bin/sh
+# Moves GTK apps from KDE's Breeze theme to the Wild OS one, once, for
+# accounts made before Wild OS had its own. New accounts start on it (their
+# settings.ini and the GNOME default). The change goes through KDE's GTK
+# settings service, which writes settings.ini for GTK 3 and 4, the GNOME
+# setting and the settings running apps listen to, so they all agree and
+# open apps switch at once. Anyone who picked another GTK theme keeps it.
+
+set -u
+
+state=${XDG_STATE_HOME:-$HOME/.local/state}/wildos
+marker=$state/gtk-theme
+[ -e "$marker" ] && exit 0
+
+gtk() {
+    busctl --user call org.kde.GtkConfig /GtkConfig org.kde.GtkConfig "$@"
+}
+
+# The service is a kded module, which loads with the session.
+i=0
+until current=$(gtk gtkTheme 2>/dev/null); do
+    i=$((i + 1))
+    [ "$i" -ge 120 ] && exit 0
+    sleep 1
+done
+
+case $current in
+    's "Breeze"' | 's ""')
+        gtk setGtkTheme s WildOS >/dev/null || exit 0
+        ;;
+esac
+
+mkdir -p "$state" && : > "$marker"

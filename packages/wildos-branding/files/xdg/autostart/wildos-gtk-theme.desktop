@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Wild OS GTK theme
+Exec=/usr/libexec/wildos/gtk-theme
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

@@ -510,9 +510,16 @@ def symbolic_glyphs():
     g["padlock"] = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
     g["close"] = '<path d="M6 6l12 12M18 6L6 18"/>'
     g["minus"] = '<path d="M5 12h14"/>'
-    g["maximise"] = '<rect x="5" y="5" width="14" height="14" rx="3"/>'
-    g["restore"] = ('<rect x="4" y="8" width="12" height="12" rx="2.5"/>'
-                    '<path d="M8 8V6.5A2.5 2.5 0 0 1 10.5 4h7A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H16"/>')
+    # Title-bar buttons copy the Wild OS window decoration (files/aurorae):
+    # its 11 px glyphs and thin strokes, scaled into the 16 px icon. GTK
+    # apps and Chromium browsers on their GTK look draw their window buttons
+    # from these names, so they match the windows KWin decorates.
+    g["title-close"] = '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke-width="1.79"/>'
+    g["title-minimise"] = '<path d="M5.81 12h12.38" stroke-width="1.79" stroke-linecap="butt"/>'
+    g["title-maximise"] = '<rect x="5.81" y="5.81" width="12.38" height="12.38" rx="2.48" stroke-width="1.65"/>'
+    g["title-restore"] = ('<rect x="5.81" y="8.56" width="9.63" height="9.63" rx="2.06" stroke-width="1.65"/>'
+                          '<path d="M8.56 8.56V7.88A2.06 2.06 0 0 1 10.63 5.81h5.5A2.06 2.06 0 0 1 18.19 7.88v5.5'
+                          'A2.06 2.06 0 0 1 16.13 15.44H15.44" stroke-width="1.65"/>')
     g["pin"] = '<path d="M12 17v5M8 3h8l-1 7 3 3v2H6v-2l3-3z"/>'
     g["plus"] = '<path d="M12 5v14M5 12h14"/>'
     g["tick"] = '<path d="M5 12l5 5 9-10"/>'
@@ -672,10 +679,12 @@ def symbolic_names():
     add("restart", "system-reboot", "view-refresh")
     add("sign-out", "system-log-out")
     add("padlock", "system-lock-screen")
-    add("close", "window-close", "edit-clear")
-    add("minus", "window-minimize", "list-remove")
-    add("maximise", "window-maximize")
-    add("restore", "window-restore")
+    add("close", "edit-clear")
+    add("title-close", "window-close")
+    add("minus", "list-remove")
+    add("title-minimise", "window-minimize")
+    add("title-maximise", "window-maximize")
+    add("title-restore", "window-restore")
     add("pin", "window-pin")
     add("plus", "list-add")
     add("tick", "dialog-ok", "checkmark")
