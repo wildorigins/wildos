@@ -24,6 +24,7 @@ foreach(file ${QML_SOURCES})
     get_filename_component(name ${file} NAME)
     set_source_files_properties(${file} PROPERTIES QT_RESOURCE_ALIAS ${name})
 endforeach()
+set_source_files_properties(qml/InstallInk.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
 qt_add_qml_module(wildos-dialogs
     URI WildOS.SystemDialogs
@@ -36,6 +37,7 @@ qt_add_qml_module(wildos-dialogs
         src/prompts.cpp src/prompts.h
         src/session.cpp src/session.h
         src/devices.cpp src/devices.h
+        src/installs.cpp src/installs.h
 )
 
 target_include_directories(wildos-dialogs PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)

@@ -9,7 +9,7 @@ import WildOS.SystemDialogs.Backend
 // design reviews. The compositor's blur is stood in for by blurring the
 // picture itself. Boards: permission (and permission-unverified,
 // permission-admins, permission-wrong), security, prompts, and Windows
-// mode's winmode-shutdown (9.9) and winmode-devices (9.10).
+// mode's winmode-shutdown (9.9) and winmode-devices (9.10), and installs.
 Window {
     id: window
 
@@ -38,6 +38,7 @@ Window {
     MultiEffect {
         anchors.fill: parent
         source: picture
+        visible: window.board !== "installs"
         blurEnabled: window.board !== "prompts"
         blur: 1.0
         blurMax: window.board === "security" ? 60 : 16
@@ -46,6 +47,7 @@ Window {
 
     Rectangle {
         anchors.fill: parent
+        visible: window.board !== "installs"
         color: window.permission ? Qt.rgba(UI.Style.scrim.r, UI.Style.scrim.g, UI.Style.scrim.b, 0.55)
              : window.winmode ? UI.Style.scrim
              : window.board === "security" ? Qt.rgba(UI.Style.wallpaperDim.r, UI.Style.wallpaperDim.g, UI.Style.wallpaperDim.b, 0.5)
@@ -97,6 +99,30 @@ Window {
             y: 440
             appName: "Invoice Maker"
             iconSource: window.appIcon
+        }
+    }
+
+    // The install card over the board's backdrop, following what the
+    // install service (or tools/fake-installs) reports.
+    Rectangle {
+        anchors.fill: parent
+        visible: window.board === "installs"
+        gradient: Gradient {
+            GradientStop { position: 0; color: UI.Style.dark ? "#2a3350" : "#c9d6f2" }
+            GradientStop { position: 0.55; color: UI.Style.dark ? "#1b2030" : "#e6e9f2" }
+            GradientStop { position: 1; color: UI.Style.dark ? "#3a2c3c" : "#f0dcdc" }
+        }
+
+        InstallCard {
+            x: Math.round((parent.width - width) / 2)
+            y: Math.round((parent.height - height) / 2)
+            height: implicitHeight
+            jobs: Installs.jobs
+            currentId: Installs.current
+            details: Installs.details
+            log: Installs.log
+            onHideRequested: Installs.hide()
+            onDetailsToggled: open => Installs.details = open
         }
     }
 

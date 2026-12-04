@@ -26,6 +26,7 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  wildos-ui (>= 0.1.41),
+ fonts-cascadia-code,
  polkitd,
  kwin-common,
  dpkg,
@@ -60,3 +61,6 @@ Description: Wild OS system dialogs
     controllers and Bluetooth devices;
   * "32-bit apps are turned off", in place of a bare "Exec format error"
     when a 32-bit program such as Steam is opened while they are off.
+  * the install card, which follows every install on the PC (from the
+    Store, a terminal or a script) and asks for answers when the installer
+    stops to ask something.

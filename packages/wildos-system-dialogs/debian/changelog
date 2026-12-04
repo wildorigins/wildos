@@ -1,3 +1,15 @@
+wildos-system-dialogs (0.1.36) trixie; urgency=medium
+
+  * Installing an app now shows a card with its progress, wherever the
+    install was started: downloading, installing, a long setup step by
+    step, and when the installer stops to ask something or needs your
+    password. Show details shows the installer's own text, with a box to
+    answer its questions. Hide sends the card to a ring on the taskbar; it
+    comes back when the install is done or has failed, with Open or Try
+    again. Several installs share one card.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 18:30:00 +0000
+
 wildos-system-dialogs (0.1.35) trixie; urgency=medium
 
   * Plugging in a USB stick, memory card or phone shows the AutoPlay toast,

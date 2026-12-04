@@ -1,3 +1,12 @@
+wildos-branding (0.1.169) trixie; urgency=medium
+
+  * A ring left of the security shield shows an install whose card you
+    hid. It fills as the install goes and turns sand while the install
+    waits for you; pointing at it says what is installing, and a click
+    brings the card back.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 18:30:00 +0000
+
 wildos-branding (0.1.168) trixie; urgency=medium
 
   * A window that would open partly off the screen is moved onto it, so

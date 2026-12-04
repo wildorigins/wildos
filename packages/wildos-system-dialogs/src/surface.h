@@ -40,6 +40,9 @@ class Surface : public QObject
     Q_PROPERTY(QString parentHandle READ parentHandle WRITE setParentHandle NOTIFY changed)
     Q_PROPERTY(bool blurAvailable READ blurAvailable NOTIFY blurAvailableChanged)
     Q_PROPERTY(bool shown READ shown NOTIFY shownChanged)
+    // False for a surface that must not take the keyboard as it shows (the
+    // install card, which is there to watch until it asks something).
+    Q_PROPERTY(bool activates READ activates WRITE setActivates NOTIFY changed)
 
 public:
     explicit Surface(QObject *parent = nullptr);
@@ -60,9 +63,13 @@ public:
     void setParentHandle(const QString &handle);
     bool blurAvailable() const { return m_blurAvailable; }
     bool shown() const { return m_window && m_window->isVisible(); }
+    bool activates() const { return m_activates; }
+    void setActivates(bool on);
 
     Q_INVOKABLE void show();
     Q_INVOKABLE void hide();
+    // Asks for the keyboard now, for a surface that did not take it.
+    Q_INVOKABLE void activate();
 
     // True on a Wayland session with layer-shell, where the roles above
     // hold; false on X11 and in the preview.
@@ -90,4 +97,5 @@ private:
     QString m_parentHandle;
     bool m_blurAvailable = false;
     bool m_prepared = false;
+    bool m_activates = true;
 };

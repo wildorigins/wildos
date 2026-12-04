@@ -1,0 +1,209 @@
+#!/usr/bin/python3
+"""A stand-in for wildos-installs on the system bus, for trying the install
+card without installing anything.
+
+    fake-installs <scene>
+
+Scenes: downloading, installing, setup, question, password, done, failed,
+two, live (one install that goes through every state, answering a question
+on the way). It serves org.wildos.Installs1 at /org/wildos/Installs with the
+interface's own signals, so the card reads it exactly as it reads the real
+service. Point DBUS_SYSTEM_BUS_ADDRESS at a private bus to run it without
+root, e.g. under dbus-daemon --session --print-address.
+"""
+
+import os
+import sys
+
+from gi.repository import Gio, GLib
+
+XML = """
+<node>
+  <interface name="org.wildos.Installs1">
+    <method name="Jobs"><arg type="a{sa{sv}}" direction="out"/></method>
+    <method name="Log"><arg type="s" direction="in"/><arg type="s" direction="out"/></method>
+    <method name="Answer"><arg type="s" direction="in"/><arg type="s" direction="in"/></method>
+    <method name="Retry"><arg type="s" direction="in"/></method>
+    <method name="Raise"><arg type="s" direction="in"/></method>
+    <signal name="JobAdded"><arg type="s"/><arg type="a{sv}"/></signal>
+    <signal name="JobChanged"><arg type="s"/><arg type="a{sv}"/></signal>
+    <signal name="JobRemoved"><arg type="s"/></signal>
+    <signal name="LogLine"><arg type="s"/><arg type="s"/></signal>
+  </interface>
+</node>
+"""
+
+PATH = "/org/wildos/Installs"
+IFACE = "org.wildos.Installs1"
+
+LOG = """Get:14 wildos stable/main i386 libgl1-mesa-dri 25.0.7 [8,412 kB]
+Get:15 wildos stable/main i386 libglx-mesa0 25.0.7 [164 kB]
+Fetched 305 MB in 36s (8,472 kB/s)
+Selecting previously unselected package libc6:i386.
+Preparing to unpack .../libc6_2.41-12_i386.deb ...
+Unpacking libc6:i386 (2.41-12) ...
+Selecting previously unselected package libgl1-mesa-dri:i386.
+Preparing to unpack .../libgl1-mesa-dri_25.0.7_i386.deb ...
+Unpacking libgl1-mesa-dri:i386 (25.0.7) ...
+Setting up libc6:i386 (2.41-12) ...
+Setting up libgl1-mesa-dri:i386 (25.0.7) ...
+"""
+
+QUESTION = """
+Steam needs to add its software source to keep itself updated.
+Add it now? [Y/n] """
+
+NVIDIA_NOTE = "Save your work while this runs. Once it finishes, apps may not open until the PC restarts."
+NVIDIA_STAGES = ["Download the driver", "Check the download", "Build it for this PC", "Sign it for Secure Boot",
+                 "Set it to start with the PC"]
+
+
+def steam(**extra):
+    props = {"app": "Steam", "icon": "steam", "desktopId": "steam.desktop", "owner": os.getuid(),
+             "source": "apt", "retryable": False, "progress": 0.0, "left": "", "right": "", "note": ""}
+    props.update(extra)
+    return props
+
+
+def nvidia(active):
+    stages = [(title, "done" if i < active else "active" if i == active else "pending")
+              for i, title in enumerate(NVIDIA_STAGES)]
+    return {"app": "NVIDIA's driver", "icon": "nvidia", "desktopId": "", "owner": 0, "source": "helper",
+            "state": "setup", "progress": active / len(NVIDIA_STAGES), "left": "", "right": "Step %d of 5" % (active + 1),
+            "note": NVIDIA_NOTE, "stages": stages, "stageHint": "The long step. About 5 minutes on most PCs.",
+            "retryable": False}
+
+
+SCENES = {
+    "downloading": {"steam": steam(state="downloading", progress=0.42, left="128 MB of 305 MB", right="8.4 MB/s")},
+    "installing": {"steam": steam(state="installing", progress=0.25, left="Adding 32-bit graphics support", right="3 of 12")},
+    "setup": {"nvidia": nvidia(2)},
+    "question": {"steam": steam(state="waiting-input", progress=0.58, left="Waiting for you", right="7 of 12",
+                                note="Add it now? [Y/n]")},
+    "password": {"steam": steam(state="waiting-password", progress=0.58, left="Waiting for you", right="7 of 12")},
+    "done": {"steam": steam(state="done", progress=1.0)},
+    "failed": {"steam": steam(state="failed", retryable=True,
+                              note="The download stopped because the internet connection dropped. Nothing on this PC was changed.")},
+    "two": {
+        "steam": steam(state="installing", progress=0.25, left="Adding 32-bit graphics support", right="3 of 12"),
+        "libreoffice": {"app": "LibreOffice", "icon": "libreoffice-startcenter", "desktopId": "libreoffice-startcenter.desktop",
+                        "owner": os.getuid(), "state": "queued", "progress": 0.0, "queuedBehind": "steam", "source": "apt",
+                        "left": "", "right": "", "note": "", "retryable": False},
+    },
+}
+
+
+def variant(value):
+    if isinstance(value, bool):
+        return GLib.Variant("b", value)
+    if isinstance(value, int):
+        return GLib.Variant("u", value)
+    if isinstance(value, float):
+        return GLib.Variant("d", value)
+    if isinstance(value, list):
+        return GLib.Variant("a(ss)", value)
+    return GLib.Variant("s", value)
+
+
+def packed(props):
+    return {key: variant(value) for key, value in props.items()}
+
+
+class Service:
+    def __init__(self, scene):
+        self.scene = scene
+        self.jobs = {}
+        self.logs = {}
+        self.bus = None
+
+    def emit(self, name, params):
+        self.bus.emit_signal(None, PATH, IFACE, name, params)
+
+    def add(self, job_id, props):
+        self.jobs[job_id] = dict(props)
+        self.logs.setdefault(job_id, "")
+        self.emit("JobAdded", GLib.Variant("(sa{sv})", (job_id, packed(props))))
+
+    def change(self, job_id, **props):
+        self.jobs[job_id].update(props)
+        self.emit("JobChanged", GLib.Variant("(sa{sv})", (job_id, packed(props))))
+
+    def log(self, job_id, text):
+        self.logs[job_id] = self.logs.get(job_id, "") + text
+        self.emit("LogLine", GLib.Variant("(ss)", (job_id, text)))
+
+    def call(self, conn, sender, path, iface, method, params, invocation):
+        args = params.unpack()
+        if method == "Jobs":
+            invocation.return_value(GLib.Variant("(a{sa{sv}})", ({k: packed(v) for k, v in self.jobs.items()},)))
+        elif method == "Log":
+            invocation.return_value(GLib.Variant("(s)", (self.logs.get(args[0], ""),)))
+        elif method == "Answer":
+            print("Answer", args, flush=True)
+            invocation.return_value(None)
+            self.log(args[0], args[1] + "\n")
+            if self.jobs.get(args[0], {}).get("state") == "waiting-input":
+                self.change(args[0], state="installing", left="Adding its software source", right="8 of 12", progress=0.66)
+                GLib.timeout_add(1500, self.finish, args[0])
+        elif method == "Retry":
+            print("Retry", args, flush=True)
+            invocation.return_value(None)
+            self.change(args[0], state="downloading", progress=0.05, left="15 MB of 305 MB", right="8.1 MB/s", note="")
+        elif method == "Raise":
+            print("Raise", args, flush=True)
+            invocation.return_value(None)
+        else:
+            invocation.return_dbus_error("org.freedesktop.DBus.Error.UnknownMethod", method)
+
+    def finish(self, job_id):
+        self.change(job_id, state="done", progress=1.0, left="", right="")
+        return False
+
+    def start(self, conn, name):
+        self.bus = conn
+        if self.scene == "live":
+            self.live()
+            return
+        GLib.timeout_add(800, self.stage)
+
+    def stage(self):
+        # A moment after the card has started, so it sees each job arrive.
+        for job_id, props in SCENES[self.scene].items():
+            self.add(job_id, props)
+            self.log(job_id, LOG + (QUESTION if props.get("state") == "waiting-input" else ""))
+        return False
+
+    def live(self):
+        steps = [
+            (0, lambda: self.add("steam", steam(state="downloading", progress=0.1, left="30 MB of 305 MB", right="8.4 MB/s"))),
+            (1000, lambda: self.change("steam", progress=0.42, left="128 MB of 305 MB")),
+            (2500, lambda: self.change("steam", state="installing", progress=0.25, left="Adding 32-bit graphics support", right="3 of 12")),
+            (2600, lambda: self.log("steam", LOG)),
+            (4000, lambda: self.change("steam", state="waiting-input", progress=0.58, left="Waiting for you", right="7 of 12",
+                                       note="Add it now? [Y/n]")),
+            (4100, lambda: self.log("steam", QUESTION)),
+        ]
+        for delay, step in steps:
+            GLib.timeout_add(delay, lambda s=step: (s(), False)[1])
+
+
+def main():
+    scene = sys.argv[1] if len(sys.argv) > 1 else "live"
+    if scene != "live" and scene not in SCENES:
+        sys.exit("Scenes: " + ", ".join(list(SCENES) + ["live"]))
+    service = Service(scene)
+    node = Gio.DBusNodeInfo.new_for_xml(XML)
+
+    def acquired(conn, name):
+        conn.register_object(PATH, node.interfaces[0], service.call, None, None)
+
+    def got_name(conn, name):
+        service.start(conn, name)
+
+    Gio.bus_own_name(Gio.BusType.SYSTEM, "org.wildos.Installs", Gio.BusNameOwnerFlags.NONE, acquired, got_name,
+                     lambda *a: sys.exit("Could not take org.wildos.Installs"))
+    GLib.MainLoop().run()
+
+
+if __name__ == "__main__":
+    main()

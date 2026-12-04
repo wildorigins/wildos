@@ -78,6 +78,8 @@ rightSpacer.writeConfig("expanding", "true");
 // The camera and microphone lights, left of the shield. They take no room
 // until an app uses one or one is switched off.
 bar.addWidget("org.wildos.lights");
+// The install ring, only there while an install's card is hidden.
+bar.addWidget("org.wildos.installs");
 bar.addWidget("org.wildos.protected");
 // Only there while an update downloads or installs.
 bar.addWidget("org.wildos.updates");

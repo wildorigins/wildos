@@ -82,6 +82,21 @@ void Surface::setBlurRadius(qreal radius)
     }
 }
 
+void Surface::setActivates(bool on)
+{
+    if (m_activates != on) {
+        m_activates = on;
+        Q_EMIT changed();
+    }
+}
+
+void Surface::activate()
+{
+    if (m_window && m_window->isVisible()) {
+        m_window->requestActivate();
+    }
+}
+
 void Surface::setParentHandle(const QString &handle)
 {
     if (m_parentHandle != handle) {
@@ -160,7 +175,9 @@ void Surface::show()
         KWindowSystem::setMainWindow(m_window, m_parentHandle);
     }
     m_window->raise();
-    m_window->requestActivate();
+    if (m_activates) {
+        m_window->requestActivate();
+    }
     applyBlur();
 }
 

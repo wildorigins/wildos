@@ -1,5 +1,6 @@
 #include "agent.h"
 #include "devices.h"
+#include "installs.h"
 #include "prompts.h"
 #include "security.h"
 #include "session.h"
@@ -12,6 +13,7 @@
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQmlComponent>
+#include <QQuickWindow>
 #include <QPointer>
 #include <QTimer>
 #include <QQuickStyle>
@@ -121,6 +123,7 @@ int main(int argc, char *argv[])
     const QCommandLineOption sessionOption(QStringLiteral("session"), QStringLiteral("Run the session service."));
     const QCommandLineOption previewOption(QStringLiteral("preview"), QStringLiteral("Draw a board for a design review."), QStringLiteral("board"));
     const QCommandLineOption backdropOption(QStringLiteral("backdrop"), QStringLiteral("The picture behind a preview."), QStringLiteral("image"));
+    const QCommandLineOption grabOption(QStringLiteral("grab"), QStringLiteral("Save a preview as a picture and quit."), QStringLiteral("png"));
     const QCommandLineOption demoOption(QStringLiteral("demo"), QStringLiteral("Show a prompt with made-up values on the real desktop."), QStringLiteral("kind"));
     // KWin's kill helper arguments.
     const QCommandLineOption pidOption(QStringLiteral("pid"), QStringLiteral("Process of the app."), QStringLiteral("pid"));
@@ -134,7 +137,7 @@ int main(int argc, char *argv[])
     const QCommandLineOption nameOption(QStringLiteral("name"), QStringLiteral("Windows app name."), QStringLiteral("name"));
     const QCommandLineOption iconOption(QStringLiteral("icon"), QStringLiteral("Windows app icon."), QStringLiteral("icon"));
     const QCommandLineOption targetOption(QStringLiteral("target"), QStringLiteral("Program to start."), QStringLiteral("path"));
-    parser.addOptions({sessionOption, previewOption, backdropOption, demoOption, pidOption, hostOption, captionOption, appOption, widOption,
+    parser.addOptions({sessionOption, previewOption, backdropOption, grabOption, demoOption, pidOption, hostOption, captionOption, appOption, widOption,
                        timestampOption, idOption, nameOption, iconOption, targetOption});
     parser.process(app);
 
@@ -191,9 +194,11 @@ int main(int argc, char *argv[])
     auto *agent = new Agent;
     auto *security = new Security(&app);
     auto *prompts = new Prompts(&app);
+    auto *installs = new Installs(&app);
     qmlRegisterSingletonInstance("WildOS.SystemDialogs.Backend", 1, 0, "Agent", agent);
     qmlRegisterSingletonInstance("WildOS.SystemDialogs.Backend", 1, 0, "Security", security);
     qmlRegisterSingletonInstance("WildOS.SystemDialogs.Backend", 1, 0, "Prompts", prompts);
+    qmlRegisterSingletonInstance("WildOS.SystemDialogs.Backend", 1, 0, "Installs", installs);
 
     QQuickStyle::setStyle(QStringLiteral("Basic"));
     QQmlApplicationEngine engine;
@@ -211,8 +216,32 @@ int main(int argc, char *argv[])
             const QString kind = preview.section(QLatin1Char('-'), 1);
             agent->demo(kind.isEmpty() ? QStringLiteral("verified") : kind);
         }
+        // The install card follows whatever is installing, or a stand-in
+        // service (packages/wildos-system-dialogs/tools/fake-installs).
+        if (preview == QLatin1String("installs")) {
+            installs->watch();
+            // --demo details or --demo compact opens or closes the
+            // details once the card is up, as the links would.
+            const QString demo = parser.value(demoOption);
+            if (!demo.isEmpty()) {
+                QTimer::singleShot(2800, installs, [installs, demo] {
+                    installs->setDetails(demo == QLatin1String("details"));
+                });
+            }
+        }
         engine.loadFromModule("WildOS.SystemDialogs", "Preview");
         app.setQuitOnLastWindowClosed(true);
+        const QString grab = parser.value(grabOption);
+        if (!grab.isEmpty() && !engine.rootObjects().isEmpty()) {
+            // Long enough for a new install to pass its quiet moment and
+            // for the card's motion to settle.
+            QTimer::singleShot(3400, &app, [&engine, grab] {
+                if (auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst())) {
+                    window->grabWindow().save(grab);
+                }
+                QCoreApplication::quit();
+            });
+        }
         return app.exec();
     }
 
@@ -267,6 +296,11 @@ int main(int argc, char *argv[])
         QObject::connect(agent, &Agent::activeChanged, permission, &OnDemand::update);
         auto *promptWindow = new OnDemand(&engine, "PromptWindow", [prompts] { return !prompts->showing().isEmpty(); }, &app);
         QObject::connect(prompts, &Prompts::showingChanged, promptWindow, &OnDemand::update);
+        // The install card: made when an install shows, dropped a minute
+        // after it goes.
+        auto *installsWindow = new OnDemand(&engine, "InstallsWindow", [installs] { return installs->shown(); }, &app);
+        QObject::connect(installs, &Installs::shownChanged, installsWindow, &OnDemand::update);
+        installs->watch();
         auto *devices = new Devices(prompts, &app);
         QObject::connect(service, &DialogsService::printerNoticeRequested, devices, &Devices::printerNotice);
         agent->start();

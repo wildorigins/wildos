@@ -1,0 +1,15 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Email": "dev@wildos.io", "Name": "Wild OS" }],
+        "Category": "System Information",
+        "Description": "A ring that fills while an install hidden from view runs, and brings its card back",
+        "Icon": "download",
+        "Id": "org.wildos.installs",
+        "License": "GPL-3.0-or-later",
+        "Name": "Installs",
+        "Version": "0.1.0",
+        "Website": "https://wildos.io"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
