@@ -6,7 +6,7 @@ wildos-settings (0.1.169) trixie; urgency=medium
     installer is doing. Going back to the open driver shows its two. The
     install card follows the same stages with Settings closed.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 19:00:00 +0000
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 20:00:00 +0000
 
 wildos-settings (0.1.168) trixie; urgency=medium
 
