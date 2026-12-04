@@ -98,14 +98,14 @@ DeskDialog {
             onClicked: prompt.reply("both")
         },
         UI.Button {
-            visible: (prompt.kind === "conflict" && prompt.p.canSkip === true) || prompt.kind === "skip"
-            text: qsTr("Skip")
-            onClicked: prompt.reply("skip")
-        },
-        UI.Button {
             visible: prompt.kind === "skip"
             text: qsTr("Try again")
             onClicked: prompt.reply("retry")
+        },
+        UI.Button {
+            visible: (prompt.kind === "conflict" && prompt.p.canSkip === true) || prompt.kind === "skip"
+            text: qsTr("Skip")
+            onClicked: prompt.reply("skip")
         },
         UI.Button {
             visible: prompt.kind === "confirm"

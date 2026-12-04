@@ -25,14 +25,14 @@ PromptCard {
 
     buttons: [
         UI.Button {
-            text: qsTr("Cancel")
-            onClicked: card.cancelled()
-        },
-        UI.Button {
             id: useButton
             kind: "primary"
             text: qsTr("Use Windows mode")
             onClicked: card.accepted()
+        },
+        UI.Button {
+            text: qsTr("Cancel")
+            onClicked: card.cancelled()
         }
     ]
 

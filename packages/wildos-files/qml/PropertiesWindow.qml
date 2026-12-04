@@ -579,13 +579,13 @@ UI.AppWindow {
             Item { Layout.fillWidth: true }
 
             UI.Button {
-                text: qsTr("Cancel")
-                onClicked: props.close()
-            }
-            UI.Button {
                 kind: "primary"
                 text: qsTr("OK")
                 onClicked: props.apply()
+            }
+            UI.Button {
+                text: qsTr("Cancel")
+                onClicked: props.close()
             }
         }
     }

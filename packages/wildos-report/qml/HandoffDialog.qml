@@ -135,6 +135,9 @@ UI.Dialog {
         }
     }
 
+    // Close window closes it, so it stays at the right-hand end, as Close does
+    // on Windows.
+    primaryLast: true
     buttons: [
         UI.Button {
             visible: dialog.stage === "waiting"

@@ -46,7 +46,7 @@ T.AbstractButton {
         // the change in hover first.
         Behavior on color {
             enabled: control.lit
-            ColorAnimation { duration: Style.hoverDuration }
+            ColorAnimation { duration: Style.hoverDuration; easing: Style.easeOut }
         }
         color: control.checked ? Style.accentTint : control.down ? Style.surfacePressed : control.lit ? Style.surfaceHover : Style.surfaceRest
         border.width: control.checked ? 2 : 1

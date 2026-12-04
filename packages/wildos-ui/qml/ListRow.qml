@@ -98,7 +98,7 @@ T.AbstractButton {
         // the change in hover first.
         Behavior on color {
             enabled: row.lit
-            ColorAnimation { duration: Style.hoverDuration }
+            ColorAnimation { duration: Style.hoverDuration; easing: Style.easeOut }
         }
         color: row.interactive && row.down ? Style.surfacePressed : row.lit ? Style.surfaceHover : Style.surfaceHoverClear
 

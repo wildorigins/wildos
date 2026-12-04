@@ -551,10 +551,6 @@ UI.AppWindow {
                 Layout.fillWidth: true
             }
 
-            UI.Button {
-                text: qsTr("Cancel")
-                onClicked: win.chooser.cancel()
-            }
 
             UI.Button {
                 kind: "primary"
@@ -562,6 +558,10 @@ UI.AppWindow {
                 enabled: win.choosingFolder ? !win.folder.isComputer || win.folder.selectedCount > 0
                                             : nameField.text.trim().length > 0 || win.folder.selectedCount > 0
                 onClicked: win.accept(nameField.text)
+            }
+            UI.Button {
+                text: qsTr("Cancel")
+                onClicked: win.chooser.cancel()
             }
         }
     }

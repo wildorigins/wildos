@@ -41,15 +41,15 @@ PromptCard {
 
     buttons: [
         UI.Button {
-            id: noButton
-            text: qsTr("No")
-            onClicked: card.declined()
-        },
-        UI.Button {
             id: turnOnButton
             kind: "primary"
             text: qsTr("Turn on")
             onClicked: card.accepted()
+        },
+        UI.Button {
+            id: noButton
+            text: qsTr("No")
+            onClicked: card.declined()
         }
     ]
 

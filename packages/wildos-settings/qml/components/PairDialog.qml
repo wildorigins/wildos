@@ -179,10 +179,6 @@ T.Dialog {
                 Layout.fillWidth: true
             }
 
-            UI.Button {
-                text: dialog.pairState === "failed" ? qsTr("Close") : qsTr("Cancel")
-                onClicked: dialog.close()
-            }
 
             UI.Button {
                 visible: dialog.pairState === "failed"
@@ -198,6 +194,10 @@ T.Dialog {
                 kind: "primary"
                 text: qsTr("Codes match, pair")
                 onClicked: PhoneLink.confirmPairing(true)
+            }
+            UI.Button {
+                text: dialog.pairState === "failed" ? qsTr("Close") : qsTr("Cancel")
+                onClicked: dialog.close()
             }
         }
     }

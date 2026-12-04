@@ -172,10 +172,6 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 10
 
-                UI.Button {
-                    text: qsTr("Don't allow")
-                    onClicked: card.denied()
-                }
 
                 UI.Button {
                     id: allowButton
@@ -183,6 +179,10 @@ Item {
                     text: qsTr("Allow while open")
                     enabled: card.cameras.length > 0 || card.microphones.length > 0
                     onClicked: card.allowed(card.cameras.length > 0 ? camera.currentValue : "", card.microphones.length > 0 ? microphone.currentValue : "")
+                }
+                UI.Button {
+                    text: qsTr("Don't allow")
+                    onClicked: card.denied()
                 }
             }
         }

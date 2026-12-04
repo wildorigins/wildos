@@ -8,11 +8,21 @@ import QtQuick.Window
 // content and buttons that say what they do. The glass is the design's one
 // drawn dialog (WinApp.dc: radius 18, rgba(25,27,31,0.90), a 0.13 edge,
 // 0 40px 110px shadow, dimmed backdrop rgba(12,14,18,0.35)). Buttons sit at
-// the bottom right with the main action at the right-hand end, as the system
-// dialog boards draw them (Cancel, then Save). The dialog moves primary
-// buttons to the end itself, so callers may declare them in any order; set
-// primaryLast false for the rare prompt drawn the other way round (the
-// permission prompt's Yes, No).
+// the bottom right in Windows 11's order, the main action first and Cancel
+// last: [Save] [Don't save] [Cancel]. The dialog moves primary buttons to
+// the front itself; the others keep the order they are declared in, so
+// declare them as they should read. A dialog whose main button is the one
+// that closes it ([Details] [OK], [Copy] [Close]) sets primaryLast to keep
+// it at the right-hand end, where Windows puts Close.
+//
+// Every button gets an access key, as Windows dialogs have: the first free
+// letter of its text unless it brings its own ("&Save" or accessKey), shown
+// underlined while Alt is held and pressed with Alt and the letter.
+//
+// `severity` ("info", "warning", "error" or "question") picks the icon, as
+// a Windows message box does. Ctrl+C copies the title and text of any
+// dialog; the text of a warning or an error can also be selected, and each
+// one shown is kept in a list Settings can show later (MessageLog).
 //
 // size "medium" (440 wide, 24 padding, 18px title, 13px text, 36px
 // buttons) is for confirmations inside an app; "large" (640 wide, 30 / 32
@@ -26,9 +36,64 @@ T.Dialog {
     property string iconName
     default property alias body: extra.data
     property alias buttons: buttonRow.data
-    property bool primaryLast: true
+    property bool primaryLast: false
+    property string severity
+    // Off for a warning that is not news (a preview, a confirmation that
+    // only looks like one), so it stays out of the list in Settings.
+    property bool keepInHistory: true
 
     readonly property bool large: size === "large"
+    readonly property bool alarming: severity === "warning" || severity === "error"
+    readonly property string shownIcon: iconName.length > 0 ? iconName
+        : severity === "error" ? "alert" : severity === "warning" ? "warning"
+        : severity === "info" ? "info" : severity === "question" ? "question" : ""
+
+    // Title and text, as Ctrl+C on a Windows message box gives them.
+    function copyAll() {
+        if (bodyText.selectedText.length > 0) {
+            bodyText.copy();
+            return;
+        }
+        MessageLog.copy([control.title, control.text].filter(t => t.length > 0).join("\n\n"));
+    }
+
+    // Letters already taken inside the dialog by controls that bring their
+    // own ("&Remember me"), so the buttons' letters never clash with them.
+    function ownKeys(item, into) {
+        for (const child of item.children) {
+            if (child.accessKeys === true && typeof child.text === "string" && child.visible) {
+                const at = AccessKeys.index(child.text);
+                if (at >= 0) {
+                    into.push(AccessKeys.plain(child.text).charAt(at).toLowerCase());
+                } else if (child.accessKey && !buttonRow.picked.includes(child)) {
+                    into.push(child.accessKey.toLowerCase());
+                }
+            }
+            ownKeys(child, into);
+        }
+        return into;
+    }
+
+    function giveAccessKeys() {
+        for (const b of buttonRow.picked) {
+            b.accessKey = "";
+        }
+        const taken = ownKeys(control.contentItem, []);
+        const picked = [];
+        for (const b of buttonRow.children) {
+            if (b.accessKeys !== true || b.accessKey === undefined || !b.visible || b.accessKey || AccessKeys.index(b.text) >= 0) {
+                continue;
+            }
+            const shown = AccessKeys.plain(b.text);
+            const at = AccessKeys.pick(shown, taken.join(""));
+            if (at >= 0) {
+                b.accessKey = shown.charAt(at).toLowerCase();
+                taken.push(b.accessKey);
+                picked.push(b);
+            }
+        }
+        buttonRow.picked = picked;
+    }
 
     function holdsFocus(item) {
         for (let i = item; i; i = i.parent) {
@@ -65,7 +130,12 @@ T.Dialog {
         if (!holdsFocus(w ? w.activeFocusItem : null)) {
             contentItem.forceActiveFocus(Qt.PopupFocusReason);
         }
+        if (alarming && keepInHistory) {
+            MessageLog.record(severity, title, text);
+        }
     }
+    // Once its buttons count as shown, which they don't before it opens.
+    onVisibleChanged: if (visible) Qt.callLater(giveAccessKeys)
 
     parent: T.Overlay.overlay
     anchors.centerIn: parent
@@ -84,7 +154,12 @@ T.Dialog {
         radius: Window.window && Window.window.visibility !== Window.Maximized && Window.window.visibility !== Window.FullScreen ? Style.windowRadius : 0
         color: Style.scrim
         Behavior on opacity {
-            NumberAnimation { duration: Style.motionFast }
+            id: dimFade
+            NumberAnimation {
+                duration: Style.motionFast
+                easing.type: dimFade.targetValue > 0 ? Easing.BezierSpline : Style.easeExit
+                easing.bezierCurve: Style.easeOutCurve
+            }
         }
     }
 
@@ -108,16 +183,22 @@ T.Dialog {
         focus: true
         Keys.onReturnPressed: event => control.pressDefault(event)
         Keys.onEnterPressed: event => control.pressDefault(event)
+        Keys.onPressed: event => {
+            if (event.matches(StandardKey.Copy) || (event.key === Qt.Key_Insert && event.modifiers === Qt.ControlModifier)) {
+                control.copyAll();
+                event.accepted = true;
+            }
+        }
 
         RowLayout {
             Layout.fillWidth: true
             spacing: 14
 
             Icon {
-                visible: control.iconName.length > 0
-                name: control.iconName
+                visible: control.shownIcon.length > 0
+                name: control.shownIcon
                 size: control.large ? 28 : 22
-                color: Style.accent
+                color: control.severity === "error" ? Style.danger : control.severity === "warning" ? Style.warning : Style.accent
             }
 
             Label {
@@ -132,13 +213,37 @@ T.Dialog {
 
         Label {
             Layout.fillWidth: true
-            visible: control.text.length > 0
+            visible: control.text.length > 0 && !control.alarming
             text: control.text
             size: control.large ? 14 : 13
             color: Style.inkStatus
             lineHeight: control.large ? 1.55 : 1.4
             wrapMode: Text.Wrap
             elide: Text.ElideNone
+        }
+
+        // A warning's or an error's text can be selected with the pointer,
+        // to paste into a search or a report. Rich text only for the line
+        // spacing, which a TextEdit has no property for.
+        TextEdit {
+            id: bodyText
+            Layout.fillWidth: true
+            visible: control.text.length > 0 && control.alarming
+            text: visible ? "<div style=\"line-height: " + (control.large ? 155 : 140) + "%\">"
+                + control.text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>") + "</div>" : ""
+            textFormat: TextEdit.RichText
+            readOnly: true
+            selectByMouse: true
+            activeFocusOnPress: false
+            wrapMode: TextEdit.Wrap
+            color: Style.inkStatus
+            selectionColor: Style.textSelection
+            selectedTextColor: Style.ink
+            font.family: Style.fontFamily
+            font.pixelSize: Style.px(control.large ? 14 : 13)
+            font.letterSpacing: Style.tracking(Style.px(control.large ? 14 : 13))
+            Accessible.role: Accessible.StaticText
+            Accessible.name: control.text
         }
 
         ColumnLayout {
@@ -186,39 +291,45 @@ T.Dialog {
                     spacing: 8
 
                     property bool ordering: false
-                    function placePrimaryLast() {
-                        if (!control.primaryLast || ordering) {
+                    // The buttons whose letters giveAccessKeys chose.
+                    property var picked: []
+                    function arrange() {
+                        if (ordering) {
                             return;
                         }
                         ordering = true;
                         const kids = Array.from(children);
                         const primaries = kids.filter(c => c.primary === true);
-                        // Only moves them when they are not already the last
-                        // ones. Moving changes children and runs this again,
-                        // so a dialog with two primaries (Files' questions)
-                        // used to move them for ever, and every move took the
-                        // keyboard off the button being clicked and cancelled
-                        // the click.
-                        const tail = kids.slice(kids.length - primaries.length);
-                        if (primaries.some((b, i) => tail[i] !== b)) {
-                            // Re-adding an item appends it, so this moves the
-                            // primary buttons to the end in their own order.
-                            for (const b of primaries) {
+                        const others = kids.filter(c => c.primary !== true);
+                        // Primaries at the front (Windows) or the end. Only
+                        // moves anything when they are not there already.
+                        // Moving changes children and runs this again, so a
+                        // dialog with two primaries (Files' questions) used
+                        // to move them for ever, and every move took the
+                        // keyboard off the button being clicked and
+                        // cancelled the click.
+                        const wanted = control.primaryLast ? others.concat(primaries) : primaries.concat(others);
+                        if (wanted.some((b, i) => kids[i] !== b)) {
+                            // Re-adding an item appends it, so the ones that
+                            // should come second are moved to the end, each
+                            // group keeping its own order.
+                            for (const b of control.primaryLast ? primaries : others) {
                                 b.parent = null;
                                 b.parent = buttonRow;
                             }
                         }
                         ordering = false;
                     }
-                    onChildrenChanged: Qt.callLater(placePrimaryLast)
-                    Component.onCompleted: placePrimaryLast()
+                    onChildrenChanged: Qt.callLater(arrange)
+                    Component.onCompleted: arrange()
                 }
             }
         }
     }
 
+    // Fade and growth finish together.
     enter: Transition {
-        NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Style.motionFast; easing: Style.easeOut }
+        NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Style.motionNormal; easing: Style.easeOut }
         NumberAnimation { property: "scale"; from: Style.scaleEnter; to: 1; duration: Style.motionNormal; easing: Style.easeOut }
     }
     exit: Transition {

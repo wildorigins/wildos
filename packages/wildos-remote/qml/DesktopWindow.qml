@@ -258,13 +258,13 @@ UI.AppWindow {
                     Layout.topMargin: 6
                     spacing: 10
                     UI.Button {
-                        text: window.lost ? qsTr("Stop trying") : qsTr("Close")
-                        onClicked: window.lost ? window.desktop.stopTrying() : window.close()
-                    }
-                    UI.Button {
                         kind: "primary"
                         text: window.lost ? qsTr("Try now") : qsTr("Reconnect")
                         onClicked: window.lost ? window.desktop.tryNow() : window.reconnect()
+                    }
+                    UI.Button {
+                        text: window.lost ? qsTr("Stop trying") : qsTr("Close")
+                        onClicked: window.lost ? window.desktop.stopTrying() : window.close()
                     }
                 }
             }

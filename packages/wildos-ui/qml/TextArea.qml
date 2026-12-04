@@ -62,7 +62,7 @@ T.TextArea {
         border.width: 1
         border.color: control.error ? Style.danger : control.editingNow ? Style.accentBorderStrong : Style.borderField
         Behavior on border.color {
-            ColorAnimation { duration: Style.hoverDuration }
+            ColorAnimation { duration: Style.hoverDuration; easing: Style.easeOut }
         }
     }
 

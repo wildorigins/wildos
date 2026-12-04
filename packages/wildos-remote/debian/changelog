@@ -1,3 +1,10 @@
+wildos-remote (0.1.20) trixie; urgency=medium
+
+  * Sign-in, host and reconnect dialogs put the main button first and
+    Cancel last, as Windows does.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 12:00:00 +0000
+
 wildos-remote (0.1.19) trixie; urgency=medium
 
   * Remote's page in the Store has a description and screenshots.

@@ -41,17 +41,17 @@ PromptCard {
 
     buttons: [
         UI.Button {
-            id: notNowButton
-            text: qsTr("Not now")
-            onClicked: card.cancelled()
-        },
-        UI.Button {
             id: mainButton
             kind: "primary"
             busy: card.busy
             enabled: !card.busy
             text: card.mode === "pending" ? qsTr("Restart now") : card.mode === "locked" ? qsTr("Open Settings") : qsTr("Turn on and restart")
             onClicked: card.accepted()
+        },
+        UI.Button {
+            id: notNowButton
+            text: qsTr("Not now")
+            onClicked: card.cancelled()
         }
     ]
 

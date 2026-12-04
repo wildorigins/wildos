@@ -80,7 +80,7 @@ T.Slider {
         border.color: Style.borderControl
         scale: control.pressed ? 1.12 : control.lit ? 1.06 : 1
         Behavior on scale {
-            NumberAnimation { duration: Style.motionFast }
+            NumberAnimation { duration: Style.motionFast; easing: Style.easeOut }
         }
 
         FocusRing {

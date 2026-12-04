@@ -127,11 +127,6 @@ Panel {
             Item { Layout.fillWidth: true }
             UI.Button {
                 size: "large"
-                text: qsTr("Cancel")
-                onClicked: dialog.close()
-            }
-            UI.Button {
-                size: "large"
                 kind: "primary"
                 text: qsTr("Connect")
                 onClicked: {
@@ -139,6 +134,11 @@ Panel {
                     dialog.close();
                     dialog.accepted(dialog.host, Object.assign({}, dialog.result, { remember: dialog.remember }));
                 }
+            }
+            UI.Button {
+                size: "large"
+                text: qsTr("Cancel")
+                onClicked: dialog.close()
             }
         }
     }

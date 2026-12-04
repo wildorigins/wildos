@@ -386,6 +386,9 @@ QtObject {
     // Colour fades stay at full length with reduced motion, as before.
     readonly property int hoverDuration: reducedMotion ? 150 : Math.round(150 * animationFactor)
     readonly property int quickDuration: reducedMotion ? 120 : Math.round(120 * animationFactor)
+    // Menu and list rows light up faster than other hovers, as Windows'
+    // menus do.
+    readonly property int rowHoverDuration: reducedMotion ? 80 : Math.round(80 * animationFactor)
     // Movement (slides, scaling, travelling highlights) stops when this is
     // on; colour and opacity changes may stay.
     readonly property bool reducedMotion: Theme.reducedMotion
@@ -410,8 +413,18 @@ QtObject {
     readonly property int travelSmall: reducedMotion ? 0 : 8
     readonly property int travelMedium: reducedMotion ? 0 : 16
     readonly property int travelLarge: reducedMotion ? 0 : 32
-    // A dialog grows to full size from this as it fades in.
-    readonly property real scaleEnter: reducedMotion ? 1 : 0.96
+    // A dialog grows to full size from this as it fades in, as WinUI's
+    // content dialogs do.
+    readonly property real scaleEnter: reducedMotion ? 1 : 0.9
+    // A scroll bar widens once the pointer has rested on it this long, so
+    // passing over it on the way somewhere else leaves it thin.
+    readonly property int expandDelay: 300
+    // Work going on with no end in sight (Spinner, ProgressBar's sweep,
+    // the loading splash): one full cycle. They keep running with reduced
+    // motion, which only takes away their changes of shape, since a still
+    // ring would read as stuck.
+    readonly property int busyCycle: 1400
+    readonly property int busySweep: 1200
 
     readonly property var accents: [
         { name: qsTr("Glacier"), colour: "#8fb4ff" },

@@ -579,11 +579,6 @@ PageScroll {
 
         buttons: [
             UI.Button {
-                text: qsTr("Cancel")
-                enabled: !WindowsMode.activating
-                onClicked: keyDialog.close()
-            },
-            UI.Button {
                 text: qsTr("Use this PC's licence")
                 visible: page.licence.source !== "firmware"
                 enabled: !WindowsMode.activating
@@ -591,6 +586,11 @@ PageScroll {
                     keyDialog.keyProblem = "";
                     WindowsMode.setProductKey("firmware");
                 }
+            },
+            UI.Button {
+                text: qsTr("Cancel")
+                enabled: !WindowsMode.activating
+                onClicked: keyDialog.close()
             },
             UI.Button {
                 kind: "primary"

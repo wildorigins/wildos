@@ -19,6 +19,12 @@ import QtQuick.Templates as T
 // its label and icon take the danger red and the fill stays neutral. A
 // primary button keeps the accent, as the confirm button of a Windows
 // "Delete" dialog does, so `danger` changes nothing there.
+//
+// Access keys, as on Windows: text "&Save" shows "Save" with the S
+// underlined while Alt is held, and Alt+S presses it (see AccessKeys for
+// the rule). `accessKey: "s"` does the same without an "&" in the text,
+// which is how Dialog gives its buttons theirs. `accessKeys: false` shows
+// the text exactly as given.
 T.Button {
     id: control
 
@@ -38,6 +44,9 @@ T.Button {
     // the dark-mode fill, edge and light text in either scheme, since the
     // backdrop stays dark.
     property bool onWallpaper: false
+    property string accessKey
+    property bool accessKeys: true
+    property QtObject accessShortcut: null
     // Lets the gallery and design reviews show hover and focus without a
     // pointer or keyboard.
     property bool previewHover: false
@@ -60,8 +69,20 @@ T.Button {
     hoverEnabled: true
     opacity: enabled ? 1 : Style.disabledOpacity
 
-    Accessible.name: text
+    Accessible.name: label.plainText
     Accessible.role: Accessible.Button
+
+    readonly property bool needsShortcut: accessKeys && accessKey.length > 0 && (text.indexOf("&") < 0 || AccessKeys.index(text) < 0)
+    function syncShortcut() {
+        if (needsShortcut && !accessShortcut) {
+            accessShortcut = Qt.createComponent(Qt.resolvedUrl("AccessShortcut.qml")).createObject(control, { button: control });
+        } else if (!needsShortcut && accessShortcut) {
+            accessShortcut.destroy();
+            accessShortcut = null;
+        }
+    }
+    onNeedsShortcutChanged: syncShortcut()
+    Component.onCompleted: syncShortcut()
 
     background: Rectangle {
         radius: control.size === "large" ? 10 : Style.radiusSm
@@ -74,7 +95,7 @@ T.Button {
         border.width: control.primary || control.textKind ? 0 : 1
         border.color: control.onWallpaper ? Style.borderControlOnWallpaper : Style.borderControl
         Behavior on color {
-            ColorAnimation { duration: Style.hoverDuration }
+            ColorAnimation { duration: Style.hoverDuration; easing: Style.easeOut }
         }
 
         FocusRing {
@@ -102,9 +123,12 @@ T.Button {
                 color: control.iconColor
             }
 
-            Label {
+            AccessLabel {
+                id: label
                 anchors.verticalCenter: parent.verticalCenter
-                text: control.text
+                source: control.text
+                key: control.accessKey
+                keys: control.accessKeys
                 size: control.fontSize
                 font.weight: control.primary ? Style.weightSemiBold : control.textKind ? Style.weightRegular : Style.weightMedium
                 color: control.textColor

@@ -52,6 +52,7 @@ T.ToolTip {
         size: 12
         wrapMode: Text.Wrap
         elide: Text.ElideNone
+        tipWhenTruncated: false
     }
 
     background: Rectangle {
@@ -62,9 +63,9 @@ T.ToolTip {
     }
 
     enter: Transition {
-        NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Style.motionFast }
+        NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Style.motionFast; easing: Style.easeOut }
     }
     exit: Transition {
-        NumberAnimation { property: "opacity"; from: 1; to: 0; duration: Math.round(Style.motionFast / 2) }
+        NumberAnimation { property: "opacity"; from: 1; to: 0; duration: Math.round(Style.motionFast / 2); easing.type: Style.easeExit }
     }
 }

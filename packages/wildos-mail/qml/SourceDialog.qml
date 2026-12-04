@@ -97,6 +97,9 @@ UI.Dialog {
         wrapMode: Text.Wrap
     }
 
+    // Close closes it, so it stays at the right-hand end, as Close does
+    // on Windows.
+    primaryLast: true
     buttons: [
         UI.Button {
             text: qsTr("Copy")

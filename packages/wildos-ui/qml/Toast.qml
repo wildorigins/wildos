@@ -40,8 +40,14 @@ Rectangle {
     border.color: Style.borderMenu
     opacity: 0
     visible: opacity > 0
+    // Arrives on the ease out and leaves on the ease in, like a flyout.
     Behavior on opacity {
-        NumberAnimation { duration: Style.motionNormal; easing: Style.easeOut }
+        id: fade
+        NumberAnimation {
+            duration: Style.motionNormal
+            easing.type: fade.targetValue > 0 ? Easing.BezierSpline : Style.easeExit
+            easing.bezierCurve: Style.easeOutCurve
+        }
     }
     // Rises into place from just below as it fades in, and sinks as it
     // fades out, so it reads as coming from the bottom edge.

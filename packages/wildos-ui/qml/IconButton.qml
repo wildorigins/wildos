@@ -54,7 +54,7 @@ T.Button {
         color: control.selected ? (control.down ? Style.accentPressed : control.lit ? Style.accentHover : Style.accent)
             : control.down ? Style.surfacePressed : control.lit || control.checked ? Style.surfaceHover : Style.surfaceHoverClear
         Behavior on color {
-            ColorAnimation { duration: Style.hoverDuration }
+            ColorAnimation { duration: Style.hoverDuration; easing: Style.easeOut }
         }
 
         FocusRing {

@@ -85,18 +85,12 @@ UI.Dialog {
         onToggled: prompt.all = checked
     }
 
-    // The main choice sits at the right, as in DialogCopy.dc.html.
+    // The main choice comes first and Cancel last, as on Windows 11.
     buttons: [
         UI.Button {
-            id: cancelButton
-            visible: prompt.p.informational !== true
-            text: prompt.kind === "confirm" ? "Cancel" : "Stop"
-            onClicked: prompt.reply("cancel")
-        },
-        UI.Button {
-            visible: (prompt.kind === "conflict" && prompt.p.canSkip === true) || prompt.kind === "skip"
-            text: qsTr("Skip")
-            onClicked: prompt.reply("skip")
+            visible: prompt.kind === "conflict" && prompt.p.canKeepBoth === true
+            text: qsTr("Keep both")
+            onClicked: prompt.reply("both")
         },
         UI.Button {
             visible: prompt.kind === "skip"
@@ -104,14 +98,9 @@ UI.Dialog {
             onClicked: prompt.reply("retry")
         },
         UI.Button {
-            visible: prompt.kind === "conflict" && prompt.p.canKeepBoth === true
-            text: qsTr("Keep both")
-            onClicked: prompt.reply("both")
-        },
-        UI.Button {
-            visible: prompt.kind === "confirm" && (prompt.p.secondary ?? "").length > 0
-            text: prompt.p.secondary ?? ""
-            onClicked: prompt.reply("secondary")
+            visible: (prompt.kind === "conflict" && prompt.p.canSkip === true) || prompt.kind === "skip"
+            text: qsTr("Skip")
+            onClicked: prompt.reply("skip")
         },
         UI.Button {
             visible: prompt.kind === "conflict" && prompt.p.canReplace === true
@@ -125,6 +114,17 @@ UI.Dialog {
             danger: prompt.cancelDefault
             text: prompt.p.primary ?? qsTr("Continue")
             onClicked: prompt.reply("primary")
+        },
+        UI.Button {
+            visible: prompt.kind === "confirm" && (prompt.p.secondary ?? "").length > 0
+            text: prompt.p.secondary ?? ""
+            onClicked: prompt.reply("secondary")
+        },
+        UI.Button {
+            id: cancelButton
+            visible: prompt.p.informational !== true
+            text: prompt.kind === "confirm" ? "Cancel" : "Stop"
+            onClicked: prompt.reply("cancel")
         }
     ]
 }

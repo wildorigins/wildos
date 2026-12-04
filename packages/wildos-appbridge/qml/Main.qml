@@ -468,8 +468,8 @@ Window {
                 color: UI.Style.borderSubtle
             }
 
-            // Buttons at the bottom right, the main action on the right, as
-            // WinApp.dc.html draws them.
+            // Buttons at the bottom right, the main action first and Cancel
+            // last, as Windows 11 orders them.
             RowLayout {
                 id: footerRow
                 anchors.fill: parent
@@ -489,12 +489,6 @@ Window {
                         text: qsTr("Other ways to run it")
                         onClicked: Bridge.openSettings()
                     }
-                }
-
-                UI.Button {
-                    size: "large"
-                    text: root.busy ? qsTr("Stop") : root.state === "done" ? qsTr("Done") : root.state === "failed" || (Bridge.compat === "no" && !root.callsRoute) ? qsTr("Close") : qsTr("Cancel")
-                    onClicked: root.busy ? Bridge.stop() : Bridge.close()
                 }
 
                 UI.Button {
@@ -524,6 +518,11 @@ Window {
                             Bridge.install();
                         }
                     }
+                }
+                UI.Button {
+                    size: "large"
+                    text: root.busy ? qsTr("Stop") : root.state === "done" ? qsTr("Done") : root.state === "failed" || (Bridge.compat === "no" && !root.callsRoute) ? qsTr("Close") : qsTr("Cancel")
+                    onClicked: root.busy ? Bridge.stop() : Bridge.close()
                 }
             }
         }

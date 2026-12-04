@@ -71,14 +71,14 @@ PromptCard {
 
     buttons: [
         UI.Button {
-            text: card.picked ? qsTr("Schedule") : qsTr("Not now")
-            onClicked: card.picked ? card.scheduleAt(when.currentValue) : card.notNow()
-        },
-        UI.Button {
             id: nowButton
             kind: "primary"
             text: qsTr("Restart now")
             onClicked: card.restartNow()
+        },
+        UI.Button {
+            text: card.picked ? qsTr("Schedule") : qsTr("Not now")
+            onClicked: card.picked ? card.scheduleAt(when.currentValue) : card.notNow()
         }
     ]
 

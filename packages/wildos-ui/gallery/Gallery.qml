@@ -267,6 +267,16 @@ Window {
                     UI.ProgressBar { implicitWidth: 120; value: 0.92; warning: true }
                     UI.Spinner {}
                 }
+                States {
+                    label: "Expander"
+                    UI.Expander { implicitWidth: 300; title: "Advanced"; description: "Proxy and metered connection" }
+                    UI.Expander {
+                        implicitWidth: 300
+                        title: "Advanced"
+                        expanded: true
+                        UI.CheckBox { text: "&Metered connection" }
+                    }
+                }
             }
 
             Section {
@@ -584,6 +594,24 @@ Window {
                 anchors.centerIn: undefined
                 buttons: [
                     UI.Button { kind: "primary"; text: "Delete" },
+                    UI.Button { text: "Cancel" }
+                ]
+                Component.onCompleted: open()
+            }
+
+            UI.Dialog {
+                title: "Couldn't copy Budget 2026.xlsx"
+                text: "There isn't enough space on USB DISK. Free up 1.2 GB and try again."
+                severity: "error"
+                keepInHistory: false
+                closePolicy: T.Popup.NoAutoClose
+                modal: false
+                x: 40
+                y: 300
+                anchors.centerIn: undefined
+                buttons: [
+                    UI.Button { kind: "primary"; text: "Try again" },
+                    UI.Button { text: "Skip" },
                     UI.Button { text: "Cancel" }
                 ]
                 Component.onCompleted: open()

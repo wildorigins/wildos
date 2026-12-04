@@ -1014,6 +1014,9 @@ UI.AppWindow {
         id: unsignedDialog
         title: qsTr("Close without saving a signed copy?")
         text: qsTr("The signature you placed isn't saved anywhere yet.")
+        // Keep working closes it, so it stays at the right-hand end, as Close does
+        // on Windows.
+        primaryLast: true
         buttons: [
             UI.Button {
                 text: qsTr("Close anyway")

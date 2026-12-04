@@ -449,15 +449,15 @@ Item {
         text: qsTr("Keep both, and the restored copy gets “(restored %1)” in its name. Or replace what's there now with the copy from the backup.").arg(Qt.formatDate(Restore.snapshotTime, "d MMM"))
         buttons: [
             UI.Button {
-                text: qsTr("Cancel")
-                onClicked: clashDialog.close()
-            },
-            UI.Button {
                 text: qsTr("Replace")
                 onClicked: {
                     clashDialog.close();
                     Restore.restore(page.pendingDestination, true);
                 }
+            },
+            UI.Button {
+                text: qsTr("Cancel")
+                onClicked: clashDialog.close()
             },
             UI.Button {
                 kind: "primary"
@@ -479,6 +479,9 @@ Item {
         // The backup tool's own words, added under the sentence on Details.
         property string detail
         title: qsTr("Some files couldn't be restored")
+        severity: "error"
+        // OK closes it, so it stays at the right-hand end.
+        primaryLast: true
         buttons: [
             UI.Button {
                 visible: failDialog.detail.length > 0

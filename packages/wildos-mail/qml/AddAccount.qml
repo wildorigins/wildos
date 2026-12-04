@@ -788,12 +788,6 @@ Item {
                         Layout.fillWidth: true
                     }
                     UI.Button {
-                        visible: dialog.step !== "done"
-                        text: qsTr("Cancel")
-                        enabled: !dialog.testing
-                        onClicked: dialog.close()
-                    }
-                    UI.Button {
                         id: continueButton
                         visible: dialog.step !== "google" && dialog.step !== "microsoft"
                         kind: "primary"
@@ -841,6 +835,12 @@ Item {
                                 dialog.close();
                             }
                         }
+                    }
+                    UI.Button {
+                        visible: dialog.step !== "done"
+                        text: qsTr("Cancel")
+                        enabled: !dialog.testing
+                        onClicked: dialog.close()
                     }
                 }
             }

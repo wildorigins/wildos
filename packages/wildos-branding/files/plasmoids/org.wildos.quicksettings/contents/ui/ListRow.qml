@@ -6,7 +6,10 @@ import WildOS.UI as UI
 // One row in a detail page list: an icon, a name and a status line. The row
 // in use is tinted like the design's highlighted notification. Rows can open
 // to show buttons or a password field underneath, which WildOS.UI's ListRow
-// does not do, so this one stays local on the shared tokens.
+// does not do, so this one stays local on the shared tokens. It opens as
+// UI.Expander does: the row takes its full height at once and the details
+// slide down from under the head, so the list is not laid out again on
+// every frame.
 FocusScope {
     id: row
 
@@ -19,9 +22,46 @@ FocusScope {
 
     signal clicked()
 
-    implicitHeight: head.height + (expanded ? detailsColumn.implicitHeight + 12 : 0)
-    Behavior on implicitHeight {
-        NumberAnimation { duration: UI.Style.motionFast; easing: UI.Style.easeOut }
+    // Stays true while the details slide away.
+    property bool open: false
+    readonly property real detailsHeight: detailsColumn.implicitHeight + 12
+
+    implicitHeight: head.height + (open ? detailsHeight : 0)
+
+    function play(animated) {
+        opening.stop();
+        closing.stop();
+        if (expanded) {
+            open = true;
+            if (animated) {
+                slide.y = -detailsHeight;
+                detailsColumn.opacity = 0;
+                opening.start();
+            } else {
+                slide.y = 0;
+                detailsColumn.opacity = 1;
+            }
+        } else if (animated && open) {
+            closing.start();
+        } else {
+            open = false;
+        }
+    }
+    onExpandedChanged: play(visible)
+    Component.onCompleted: play(false)
+
+    ParallelAnimation {
+        id: opening
+        NumberAnimation { target: slide; property: "y"; to: 0; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
+        NumberAnimation { target: detailsColumn; property: "opacity"; to: 1; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
+    }
+    SequentialAnimation {
+        id: closing
+        ParallelAnimation {
+            NumberAnimation { target: slide; property: "y"; to: -row.detailsHeight; duration: UI.Style.motionFast; easing.type: UI.Style.easeExit }
+            NumberAnimation { target: detailsColumn; property: "opacity"; to: 0; duration: UI.Style.motionFast; easing.type: UI.Style.easeExit }
+        }
+        PropertyAction { target: row; property: "open"; value: false }
     }
 
     Rectangle {
@@ -97,20 +137,22 @@ FocusScope {
         }
     }
 
-    // Clipped so the details slide open with the row instead of spilling
-    // over the rows below while it grows.
+    // Clipped so the details come out from under the head.
     Item {
         y: head.height
         width: parent.width
-        height: Math.max(0, row.height - head.height)
+        height: row.detailsHeight
         clip: true
-        visible: row.expanded || height > 0
+        visible: row.open
 
         ColumnLayout {
             id: detailsColumn
             x: 44
             width: parent.width - 44 - 12
             spacing: 8
+            transform: Translate {
+                id: slide
+            }
         }
     }
 }

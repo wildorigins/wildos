@@ -366,10 +366,6 @@ FocusScope {
                     Layout.alignment: Qt.AlignRight
                     spacing: 8
 
-                    UI.Button {
-                        text: qsTr("Cancel")
-                        onClicked: page.joiningHidden = false
-                    }
 
                     UI.Button {
                         id: joinButton
@@ -379,6 +375,10 @@ FocusScope {
                         enabled: hiddenName.text.length > 0 && !page.joinBusy
                             && (hiddenPassword.text.length === 0 || hiddenPassword.text.length >= 8)
                         onClicked: page.joinHidden()
+                    }
+                    UI.Button {
+                        text: qsTr("Cancel")
+                        onClicked: page.joiningHidden = false
                     }
                 }
             }

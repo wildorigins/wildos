@@ -9,7 +9,9 @@ import QtQuick.Templates as T
 // choose on the closed control, keyboard focus inside the list, and a list
 // that opens upwards when the window has no room below (it used to be cut
 // off at the window edge). The list uses the Menu glass and rows; the
-// current choice has the Settings accent bar.
+// current choice has the Settings accent bar. As on Windows, the list
+// opens out from the current choice: the glass starts as that one row and
+// grows up and down to its full size as it fades in.
 //
 // Give it `model: [{ value, text }]` (textRole "text", valueRole "value"
 // are the defaults), read `currentValue`, and set the choice from the
@@ -70,7 +72,7 @@ T.ComboBox {
         border.width: 1
         border.color: control.field ? (control.popup.visible ? Style.accentBorderStrong : Style.borderControl) : Style.borderMenu
         Behavior on color {
-            ColorAnimation { duration: Style.hoverDuration }
+            ColorAnimation { duration: Style.hoverDuration; easing: Style.easeOut }
         }
 
         FocusRing {
@@ -153,13 +155,25 @@ T.ComboBox {
         id: list
 
         property bool upwards: false
+        // The part of the list shown while it opens, from the current
+        // choice's row out to the whole list.
+        property real shownTop: 0
+        property real shownBottom: height
+        property real rowTop: 0
+        property real rowBottom: 0
 
         // Positions are not bindable, so the room below is measured each
-        // time the list opens.
+        // time the list opens. Long lists, such as the hours of the day,
+        // open at the choice.
         onAboutToShow: {
             const top = control.mapToItem(null, 0, 0).y;
             const below = control.Window.height - top - control.height;
             upwards = below < implicitHeight + 10 && top > below;
+            view.positionViewAtIndex(Math.max(0, control.currentIndex), ListView.Center);
+            const row = Style.menuItemHeight + view.spacing;
+            const at = Math.max(0, control.currentIndex) * row - view.contentY + view.originY;
+            rowTop = Math.max(0, Math.min(implicitHeight - Style.menuItemHeight, topPadding + at));
+            rowBottom = rowTop + Style.menuItemHeight;
         }
 
         y: upwards ? -implicitHeight - 4 : control.height + 4
@@ -169,37 +183,65 @@ T.ComboBox {
         padding: 6
         margins: 6
 
-        // Long lists, such as the hours of the day, open at the choice.
-        onOpened: view.positionViewAtIndex(Math.max(0, control.currentIndex), ListView.Center)
-
-        contentItem: ListView {
-            id: view
-            implicitHeight: contentHeight
-            model: control.delegateModel
-            currentIndex: control.highlightedIndex
-            clip: true
-            spacing: 2
-            boundsBehavior: Flickable.StopAtBounds
-            T.ScrollBar.vertical: ScrollBar {}
+        onOpened: {
+            view.positionViewAtIndex(Math.max(0, control.currentIndex), ListView.Center);
+            shownTop = 0;
+            shownBottom = Qt.binding(() => list.height);
         }
 
-        background: Rectangle {
-            radius: Style.radiusLg
-            color: Style.glassMenu
-            border.width: 1
-            border.color: Style.borderMenu
-            layer.enabled: true
-            layer.effect: MultiEffect {
-                shadowEnabled: true
-                shadowColor: Style.shadowMenu
-                shadowVerticalOffset: 12
-                shadowBlur: 1.0
-                blurMax: 32
+        // Clipped to the shown part while the list opens; the rows stay
+        // still and are uncovered around the choice.
+        contentItem: Item {
+            implicitHeight: view.implicitHeight
+            implicitWidth: view.implicitWidth
+
+            Item {
+                y: Math.max(0, list.shownTop - list.topPadding)
+                width: parent.width
+                height: Math.max(0, Math.min(parent.height, list.shownBottom - list.topPadding) - y)
+                clip: true
+
+                ListView {
+                    id: view
+                    y: -parent.y
+                    width: parent.width
+                    height: list.availableHeight
+                    implicitHeight: contentHeight
+                    model: control.delegateModel
+                    currentIndex: control.highlightedIndex
+                    clip: true
+                    spacing: 2
+                    boundsBehavior: Flickable.StopAtBounds
+                    T.ScrollBar.vertical: ScrollBar {}
+                }
             }
         }
 
+        background: Item {
+            Rectangle {
+                y: list.shownTop
+                width: parent.width
+                height: list.shownBottom - list.shownTop
+                radius: Style.radiusLg
+                color: Style.glassMenu
+                border.width: 1
+                border.color: Style.borderMenu
+                layer.enabled: true
+                layer.effect: MultiEffect {
+                    shadowEnabled: true
+                    shadowColor: Style.shadowMenu
+                    shadowVerticalOffset: 12
+                    shadowBlur: 1.0
+                    blurMax: 32
+                }
+            }
+        }
+
+        // With reduced motion the durations are 0, so it simply appears.
         enter: Transition {
             NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Style.motionFast; easing: Style.easeOut }
+            NumberAnimation { target: list; property: "shownTop"; from: list.rowTop; to: 0; duration: Style.motionNormal; easing: Style.easeOut }
+            NumberAnimation { target: list; property: "shownBottom"; from: list.rowBottom; to: list.height; duration: Style.motionNormal; easing: Style.easeOut }
         }
         exit: Transition {
             NumberAnimation { property: "opacity"; from: 1; to: 0; duration: Style.motionFast; easing.type: Style.easeExit }

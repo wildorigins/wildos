@@ -3,22 +3,33 @@ import QtQuick
 // Text in Albert Sans at the design's UI size, scaled with the system text size.
 // Set `size` to a design pixel size; it is scaled for you.
 //
-// `tipWhenTruncated` shows the whole text in a tooltip while the pointer
-// rests on a label that had to be cut short. It is asked for label by
-// label, so the many labels that never need it carry no hover handler.
+// A label that has to be cut short shows its whole text in a tooltip while
+// the pointer rests on it, as Windows does. The tooltip is only made once
+// the text no longer fits, so the many labels that always fit carry no
+// hover handler at all. A label inside something with a tooltip of its own
+// (a tab, a file name) sets `tipWhenTruncated: false`.
 Text {
     id: label
 
     property real size: 13
-    property bool tipWhenTruncated: false
+    property bool tipWhenTruncated: true
+    // What the tooltip shows, when the text drawn is marked up (a button's
+    // access key underlined).
+    property string tipText: text
     property Item truncatedTip: null
 
-    onTipWhenTruncatedChanged: {
-        if (tipWhenTruncated && !truncatedTip) {
-            // Loaded by name when asked for: Tooltip is itself made of a
+    // A label laid out at no width yet counts as cut short for a moment;
+    // only one with room that still can't fit gets the tooltip.
+    readonly property bool wantsTip: tipWhenTruncated && truncated && width > 0
+    onWantsTipChanged: {
+        if (wantsTip && !truncatedTip) {
+            // Loaded by name when needed: Tooltip is itself made of a
             // Label, and the two files cannot name each other.
             truncatedTip = Qt.createComponent(Qt.resolvedUrl("TruncatedTip.qml")).createObject(label, { label: label });
-        } else if (!tipWhenTruncated && truncatedTip) {
+        }
+    }
+    onTipWhenTruncatedChanged: {
+        if (!tipWhenTruncated && truncatedTip) {
             truncatedTip.destroy();
             truncatedTip = null;
         }

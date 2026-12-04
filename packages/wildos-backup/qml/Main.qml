@@ -183,6 +183,9 @@ UI.AppWindow {
         id: errorDialog
         // The backup tool's own words, added under the sentence on Details.
         property string detail
+        severity: "error"
+        // OK closes it, so it stays at the right-hand end.
+        primaryLast: true
         function show(heading, message, more) {
             title = heading;
             text = message;

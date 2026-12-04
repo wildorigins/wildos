@@ -288,6 +288,8 @@ CardButton {
                 UI.Label {
                     id: body
                     Layout.fillWidth: true
+                    // A long body opens in place with the expand button.
+                    tipWhenTruncated: false
                     visible: text.length > 0
                     text: item.n?.body || ""
                     color: UI.Style.inkStatus

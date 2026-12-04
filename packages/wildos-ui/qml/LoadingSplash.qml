@@ -80,7 +80,8 @@ Window {
         target: card
         property: "opacity"
         to: 0
-        duration: Style.reducedMotion ? 0 : 200
+        duration: Style.motionNormal
+        easing.type: Style.easeExit
         onFinished: {
             splash.visible = false;
             splash.finished();
@@ -252,8 +253,8 @@ Window {
                 SequentialAnimation on x {
                     running: !Style.reducedMotion && splash.visible
                     loops: Animation.Infinite
-                    NumberAnimation { from: 0; to: 364; duration: 1200; easing.type: Easing.InOutQuad }
-                    NumberAnimation { from: 364; to: 0; duration: 1200; easing.type: Easing.InOutQuad }
+                    NumberAnimation { from: 0; to: 364; duration: Style.busySweep; easing.type: Easing.InOutQuad }
+                    NumberAnimation { from: 364; to: 0; duration: Style.busySweep; easing.type: Easing.InOutQuad }
                 }
             }
         }

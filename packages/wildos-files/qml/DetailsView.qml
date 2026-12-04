@@ -272,6 +272,8 @@ FocusScope {
 
             UI.Label {
                 id: rowName
+                // The item shows the whole name itself (ItemBase).
+                tipWhenTruncated: false
                 visible: !row.renaming
                 anchors.left: fileIcon.right
                 anchors.leftMargin: 10

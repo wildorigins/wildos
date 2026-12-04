@@ -136,6 +136,9 @@ Item {
                 color: UI.Style.inkMuted
             }
         }
+        // Done closes it, so it stays at the right-hand end, as Close does
+        // on Windows.
+        primaryLast: true
         buttons: [
             UI.Button {
                 text: qsTr("New category…")

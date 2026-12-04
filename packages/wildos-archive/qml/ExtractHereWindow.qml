@@ -260,19 +260,6 @@ UI.AppWindow {
                     Layout.fillWidth: true
                 }
                 UI.Button {
-                    visible: window.problemTitle.length > 0 && archive.destination.length > 0 && archive.state === "ready" && !window.asking
-                    text: qsTr("Show folder")
-                    onClicked: {
-                        ArchiveApp.showFolder(archive.destination);
-                        window.finish();
-                    }
-                }
-                UI.Button {
-                    visible: window.clash.length > 0
-                    text: qsTr("Replace")
-                    onClicked: window.choose("replace")
-                }
-                UI.Button {
                     visible: window.clash.length > 0
                     kind: "primary"
                     text: qsTr("Keep both")
@@ -286,6 +273,19 @@ UI.AppWindow {
                     onClicked: {
                         archive.setPassword(passwordField.text);
                         passwordField.text = "";
+                    }
+                }
+                UI.Button {
+                    visible: window.clash.length > 0
+                    text: qsTr("Replace")
+                    onClicked: window.choose("replace")
+                }
+                UI.Button {
+                    visible: window.problemTitle.length > 0 && archive.destination.length > 0 && archive.state === "ready" && !window.asking
+                    text: qsTr("Show folder")
+                    onClicked: {
+                        ArchiveApp.showFolder(archive.destination);
+                        window.finish();
                     }
                 }
                 UI.Button {

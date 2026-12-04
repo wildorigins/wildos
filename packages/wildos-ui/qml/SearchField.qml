@@ -37,7 +37,7 @@ TextField {
         border.width: 1
         border.color: field.editingNow ? Style.accentBorderStrong : Style.borderField
         Behavior on border.color {
-            ColorAnimation { duration: Style.hoverDuration }
+            ColorAnimation { duration: Style.hoverDuration; easing: Style.easeOut }
         }
     }
 

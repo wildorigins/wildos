@@ -63,7 +63,7 @@ T.TabButton {
             // the change in hover first.
             Behavior on color {
                 enabled: control.lit
-                ColorAnimation { duration: Style.hoverDuration }
+                ColorAnimation { duration: Style.hoverDuration; easing: Style.easeOut }
             }
             color: control.lit ? Style.tone(0.05) : "transparent"
         }
@@ -100,6 +100,8 @@ T.TabButton {
             width: (close.visible ? close.x - 4 : parent.width - 8) - x
             anchors.verticalCenter: parent.verticalCenter
             text: control.text
+            // The tab shows its own tooltip, which knows about the close button.
+            tipWhenTruncated: false
             font.weight: control.checked ? Style.weightMedium : Style.weightRegular
             color: control.checked ? Style.ink : Style.inkMuted
         }

@@ -623,8 +623,10 @@ Panel {
             Item { Layout.fillWidth: true }
             UI.Button {
                 size: "large"
-                text: qsTr("Cancel")
-                onClicked: dialog.close()
+                kind: "primary"
+                text: qsTr("Save and connect")
+                enabled: address.text.trim().length > 0 && (port.text.length === 0 || port.acceptableInput)
+                onClicked: dialog.save(true)
             }
             UI.Button {
                 size: "large"
@@ -634,10 +636,8 @@ Panel {
             }
             UI.Button {
                 size: "large"
-                kind: "primary"
-                text: qsTr("Save and connect")
-                enabled: address.text.trim().length > 0 && (port.text.length === 0 || port.acceptableInput)
-                onClicked: dialog.save(true)
+                text: qsTr("Cancel")
+                onClicked: dialog.close()
             }
         }
     }

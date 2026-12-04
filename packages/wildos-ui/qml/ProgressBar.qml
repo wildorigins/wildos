@@ -48,7 +48,7 @@ T.ProgressBar {
                     && control.Window.visibility !== Window.Minimized
                 from: -sweep.width
                 to: control.width
-                duration: 1400
+                duration: Style.busyCycle
                 loops: Animation.Infinite
                 easing.type: Easing.InOutQuad
             }

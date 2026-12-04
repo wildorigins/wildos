@@ -37,7 +37,7 @@ Item {
              : button.isClose ? (button.down ? Style.closePressed : Style.closeHover)
              : button.down ? Style.surfacePressed : Style.surfaceHover
         Behavior on color {
-            ColorAnimation { duration: Style.hoverDuration }
+            ColorAnimation { duration: Style.hoverDuration; easing: Style.easeOut }
         }
     }
 

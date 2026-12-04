@@ -157,11 +157,6 @@ Panel {
             spacing: 10
             Item { Layout.fillWidth: true }
             UI.Button {
-                size: "large"
-                text: qsTr("Cancel")
-                onClicked: dialog.close()
-            }
-            UI.Button {
                 id: go
                 size: "large"
                 kind: "primary"
@@ -172,6 +167,11 @@ Panel {
                     AskPass.answer(dialog.askId, password.text, save.checked);
                     dialog.close();
                 }
+            }
+            UI.Button {
+                size: "large"
+                text: qsTr("Cancel")
+                onClicked: dialog.close()
             }
         }
     }

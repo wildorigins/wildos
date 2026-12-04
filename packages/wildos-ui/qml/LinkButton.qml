@@ -18,6 +18,13 @@ T.AbstractButton {
     Accessible.name: text
     Accessible.role: Accessible.Link
 
+    // The hand, as every link on Windows shows. A HoverHandler leaves the
+    // clicks to the button.
+    HoverHandler {
+        enabled: control.enabled
+        cursorShape: Qt.PointingHandCursor
+    }
+
     background: Item {
         FocusRing {
             visible: control.visualFocus || control.previewFocus

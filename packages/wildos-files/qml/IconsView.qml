@@ -191,6 +191,8 @@ FocusScope {
 
                 UI.Label {
                     id: tileName
+                    // The item shows the whole name itself (ItemBase).
+                    tipWhenTruncated: false
                     visible: !tile.renaming
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
@@ -244,6 +246,8 @@ FocusScope {
 
                     UI.Label {
                         id: rowName
+                        // The item shows the whole name itself (ItemBase).
+                        tipWhenTruncated: false
                         visible: !tile.renaming
                         width: parent.width
                         text: tile.name
@@ -303,6 +307,8 @@ FocusScope {
 
                     UI.Label {
                         id: driveName
+                        // The item shows the whole name itself (ItemBase).
+                        tipWhenTruncated: false
                         width: parent.width
                         text: tile.name
                         color: tile.selected ? UI.Style.inkStrong : UI.Style.ink

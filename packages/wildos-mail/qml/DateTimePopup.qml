@@ -118,13 +118,13 @@ ComposePopup {
                 Layout.fillWidth: true
             }
             UI.Button {
-                text: qsTr("Cancel")
-                onClicked: card.close()
-            }
-            UI.Button {
                 kind: "primary"
                 text: card.action
                 onClicked: card.accept()
+            }
+            UI.Button {
+                text: qsTr("Cancel")
+                onClicked: card.close()
             }
         }
     }

@@ -205,16 +205,16 @@ UI.AppWindow {
                 Layout.fillWidth: true
             }
 
-            UI.Button {
-                id: cancelButton
-                text: qsTr("Cancel")
-                onClicked: win.clash.answer("cancel", false)
-            }
 
             UI.Button {
                 kind: "primary"
                 text: qsTr("Continue")
                 onClicked: win.go()
+            }
+            UI.Button {
+                id: cancelButton
+                text: qsTr("Cancel")
+                onClicked: win.clash.answer("cancel", false)
             }
         }
     }

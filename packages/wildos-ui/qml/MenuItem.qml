@@ -57,7 +57,7 @@ T.MenuItem {
         // the change in hover first.
         Behavior on color {
             enabled: control.lit
-            ColorAnimation { duration: 80 }
+            ColorAnimation { duration: Style.rowHoverDuration; easing: Style.easeOut }
         }
         color: control.down ? Style.surfacePressed : control.lit ? Style.surfaceSelected : "transparent"
     }

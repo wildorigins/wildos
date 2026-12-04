@@ -7,8 +7,9 @@ import QtQuick.Templates as T
 // artboards draw every one of them (MenusShell.dc, MenusApps.dc): radius
 // 12, rgba(23,25,29,0.86), a 0.12 edge and a 0 20px 50px shadow, 6px of
 // padding, 34px rows with 7px corners (icon column at 10, label at 38,
-// shortcuts and submenus on the right). Opens with the lock screen
-// GlassMenu's short fade and scale.
+// shortcuts and submenus on the right). Opens as Windows 11's do: a short
+// fade while it slides 8px down from just under what opened it, or up when
+// there was no room below and it opens upwards.
 //
 // Declare MenuItem / MenuSeparator / MenuHeader / Menu children, or hand
 // it `entries`, the array wildos-files already builds:
@@ -242,6 +243,27 @@ T.Menu {
         boundsBehavior: Flickable.StopAtBounds
         T.ScrollBar.vertical: ScrollBar {}
         header: control.quickActions.length > 0 ? quickRow : null
+        transform: drop
+    }
+
+    // Moves the panel and its rows together while it opens.
+    Translate {
+        id: drop
+    }
+
+    // Whether it opened upwards: it sits wholly above what opened it (a
+    // taskbar or bottom bar button), or it was pushed up against the foot
+    // of the window to fit.
+    function openedUpwards(): bool {
+        if (y + height <= 1) {
+            return true;
+        }
+        const window = parent ? parent.Window.window : null;
+        if (!window || popupType !== T.Popup.Item) {
+            return false;
+        }
+        const bottom = parent.mapToItem(null, 0, y + height).y;
+        return bottom >= window.height - Math.max(0, bottomMargin) - 1;
     }
 
     Component {
@@ -288,6 +310,7 @@ T.Menu {
 
     background: Item {
         implicitWidth: control.minimumWidth
+        transform: drop
 
         Item {
             anchors.fill: parent
@@ -340,10 +363,17 @@ T.Menu {
     }
 
     // As Dialog: the Style durations follow the system's animation speed and
-    // are 0 with reduced motion, when the menu also stops scaling.
+    // are 0 with reduced motion, as is the slide.
     enter: Transition {
-        NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Style.motionFast; easing: Style.easeOut }
-        NumberAnimation { property: "scale"; from: Style.reducedMotion ? 1 : 0.97; to: 1; duration: Style.motionFast; easing: Style.easeOut }
+        SequentialAnimation {
+            ScriptAction {
+                script: drop.y = control.openedUpwards() ? Style.travelSmall : -Style.travelSmall
+            }
+            ParallelAnimation {
+                NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Style.motionNormal; easing: Style.easeOut }
+                NumberAnimation { target: drop; property: "y"; to: 0; duration: Style.motionNormal; easing: Style.easeOut }
+            }
+        }
     }
     exit: Transition {
         NumberAnimation { property: "opacity"; from: 1; to: 0; duration: Style.motionFast; easing.type: Style.easeExit }

@@ -323,11 +323,6 @@ Item {
                     Layout.fillWidth: true
                 }
                 UI.Button {
-                    visible: dialog.step !== "done"
-                    text: qsTr("Cancel")
-                    onClicked: dialog.close()
-                }
-                UI.Button {
                     id: googleButton
                     visible: dialog.step === "google"
                     kind: "primary"
@@ -389,6 +384,11 @@ Item {
                     visible: dialog.step === "done"
                     kind: "primary"
                     text: qsTr("Done")
+                    onClicked: dialog.close()
+                }
+                UI.Button {
+                    visible: dialog.step !== "done"
+                    text: qsTr("Cancel")
                     onClicked: dialog.close()
                 }
             }
