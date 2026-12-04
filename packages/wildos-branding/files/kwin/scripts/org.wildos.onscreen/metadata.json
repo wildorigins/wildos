@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "dev@wildos.io",
+                "Name": "Wild OS"
+            }
+        ],
+        "Description": "Moves a window that opens partly off the screen back onto it",
+        "EnabledByDefault": true,
+        "Id": "org.wildos.onscreen",
+        "License": "GPL-3.0-or-later",
+        "Name": "Windows open on the screen",
+        "Version": "0.1.0",
+        "Website": "https://wildos.io"
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}
