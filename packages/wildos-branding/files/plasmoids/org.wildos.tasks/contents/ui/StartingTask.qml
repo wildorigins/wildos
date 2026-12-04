@@ -81,6 +81,17 @@ Item {
         text: starting.modelData.name || ""
     }
 
+    Loader {
+        active: starting.tasksRoot.loaded
+        sourceComponent: StartingCard {
+            button: starting
+            tasksRoot: starting.tasksRoot
+            desktopId: starting.modelData.desktopId
+            appName: starting.modelData.name || ""
+            appIcon: starting.modelData.icon || "application-x-executable"
+        }
+    }
+
     // Under the icon, or upright on the screen edge side of it on a rail;
     // length is the line's extent either way, which the stretch animates.
     Rectangle {

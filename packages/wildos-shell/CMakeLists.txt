@@ -18,7 +18,7 @@ qt_add_qml_module(wildosshell
     OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/wildos/shell
     NO_GENERATE_PLUGIN_SOURCE
     CLASS_NAME WildOSShellPlugin
-    SOURCES src/pillmask.cpp src/pillmask.h src/plugin.cpp src/launchwatcher.cpp src/launchwatcher.h src/taskbarstyle.cpp src/taskbarstyle.h
+    SOURCES src/pillmask.cpp src/pillmask.h src/plugin.cpp src/launchwatcher.cpp src/launchwatcher.h src/launchtimes.cpp src/launchtimes.h src/taskbarstyle.cpp src/taskbarstyle.h
             src/underglow.cpp src/underglow.h src/underglowsettings.cpp src/underglowsettings.h
             src/session.cpp src/session.h src/shellrequests.cpp src/shellrequests.h src/keepawake.cpp src/keepawake.h src/donotdisturbrules.cpp src/donotdisturbrules.h
             src/topbarsettings.cpp src/topbarsettings.h src/barshadow.cpp src/barshadow.h

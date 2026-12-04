@@ -59,6 +59,7 @@ QtObject {
     // the icon, and popups open beside the bar.
     readonly property bool vertical: WildOS.TaskbarStyle.vertical
     readonly property bool leftEdge: WildOS.TaskbarStyle.edge === "left"
+    readonly property bool topEdge: WildOS.TaskbarStyle.edge === "top"
     readonly property int button: Math.round(48 * s)
     // With more apps open than the taskbar has room for, the buttons
     // narrow to this before anything is pushed off the bar: the 21 px icon

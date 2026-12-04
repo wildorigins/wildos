@@ -24,6 +24,7 @@ import org.kde.plasma.private.mpris as Mpris
 
 import org.kde.taskmanager as TaskManager
 import org.kde.plasma.private.taskmanager as TaskManagerApplet
+import org.wildos.shell as WildOS
 
 PlasmoidItem {
     id: tasks
@@ -114,6 +115,11 @@ PlasmoidItem {
         });
         launches = next;
         launchExpiry.restart();
+        keys.forEach(key => {
+            if (key) {
+                launchBegan(key);
+            }
+        });
     }
 
     function launchedRecently(keys: var): bool {
@@ -126,6 +132,7 @@ PlasmoidItem {
     // recent launch for one still on its way and pulse.
     function windowOpened(keys: var): void {
         const ids = keys.filter(key => key);
+        launchSucceeded(ids.map(key => desktopIdOf(key)));
         if (ids.some(key => launches[key] !== undefined)) {
             const next = Object.assign({}, launches);
             ids.forEach(key => delete next[key]);
@@ -182,6 +189,12 @@ PlasmoidItem {
         const ended = Object.keys(followed).filter(key => listed[key] !== true);
         followed = now;
         if (ended.length > 0) {
+            // The daemon gives up on a window after 20 seconds; a launch it
+            // ended sooner found one, which may be a splash screen no
+            // button stands for.
+            const now = Date.now();
+            launchSucceeded(ended.filter(key => launchStarts[key] !== undefined && now - launchStarts[key] < 19500));
+            launchEnded(ended);
             const next = Object.assign({}, launches);
             Object.keys(next).forEach(key => {
                 if (ended.indexOf(desktopIdOf(key)) >= 0) {
@@ -231,6 +244,79 @@ PlasmoidItem {
             }
         }
         return daemonLaunches.filter(launch => !shown[launch.desktopId]);
+    }
+
+    // When each launch still on its way began, by lower-case desktop id,
+    // for the Starting card's wait and for learning how long each app
+    // takes to show a window (LaunchTimes in org.wildos.shell).
+    property var launchStarts: ({})
+    // When a window of each app last appeared. A button that Plasma marks
+    // as starting a moment after its window is up is not a new launch.
+    property var lastOpened: ({})
+    readonly property int longestLaunch: 65000
+
+    // Returns when the launch began, noting it if it is new.
+    function launchBegan(key: string): double {
+        const id = desktopIdOf(key);
+        const now = Date.now();
+        if (id.length === 0) {
+            return now;
+        }
+        if (launchStarts[id] !== undefined && now - launchStarts[id] < longestLaunch) {
+            return launchStarts[id];
+        }
+        if (lastOpened[id] !== undefined && now - lastOpened[id] < 3000) {
+            return now;
+        }
+        const next = {};
+        Object.keys(launchStarts).forEach(other => {
+            if (now - launchStarts[other] < longestLaunch) {
+                next[other] = launchStarts[other];
+            }
+        });
+        next[id] = now;
+        launchStarts = next;
+        return now;
+    }
+
+    function launchSucceeded(ids: var): void {
+        const now = Date.now();
+        ids.forEach(id => {
+            lastOpened[id] = now;
+            if (launchStarts[id] !== undefined && WildOS.LaunchTimes) {
+                WildOS.LaunchTimes.record(id, now - launchStarts[id]);
+            }
+        });
+        launchEnded(ids);
+    }
+
+    function launchEnded(ids: var): void {
+        if (!ids.some(id => launchStarts[id] !== undefined)) {
+            return;
+        }
+        const next = Object.assign({}, launchStarts);
+        ids.forEach(id => delete next[id]);
+        launchStarts = next;
+    }
+
+    function startingDelay(id: string): int {
+        return WildOS.LaunchTimes ? WildOS.LaunchTimes.delayFor(id) : 4000;
+    }
+
+    // One card per app, however many of its buttons are starting at once
+    // (a pin and Plasma's own starting button, for a moment).
+    property var cardOwners: ({})
+    function claimCard(id: string, owner: QtObject): bool {
+        if (cardOwners[id] && cardOwners[id] !== owner) {
+            return false;
+        }
+        cardOwners[id] = owner;
+        return true;
+    }
+    function releaseCard(id: string, owner: QtObject): void {
+        if (cardOwners[id] === owner) {
+            delete cardOwners[id];
+        }
     }
 
     Timer {

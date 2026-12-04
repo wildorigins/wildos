@@ -297,6 +297,18 @@ Item {
         }
     }
 
+    // Above the button once the app is slower to open than usual.
+    Loader {
+        active: task.starting && task.visible && task.tasksRoot.loaded
+        sourceComponent: StartingCard {
+            button: task
+            tasksRoot: task.tasksRoot
+            desktopId: task.desktopKey
+            appName: task.model.display || ""
+            appIcon: task.model.decoration
+        }
+    }
+
     readonly property bool dropTarget: tasksRoot.dropHovered === task
 
     // Sized by the artwork's visible shape, so every app sits at the same

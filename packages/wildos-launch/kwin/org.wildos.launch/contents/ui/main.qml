@@ -21,9 +21,16 @@ Item {
         return keys;
     }
 
+    // An app's own splash screen counts: it is the app showing that it
+    // has started, so the taskbar's Starting card goes as it appears.
     function isAppWindow(window) {
-        return window && !window.deleted && window.normalWindow && !window.specialWindow && !window.transient
-            && !window.skipTaskbar;
+        if (!window || window.deleted) {
+            return false;
+        }
+        if (window.splash) {
+            return true;
+        }
+        return window.normalWindow && !window.specialWindow && !window.transient && !window.skipTaskbar;
     }
 
     Component {
