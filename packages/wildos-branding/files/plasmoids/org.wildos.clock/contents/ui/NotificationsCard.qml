@@ -81,6 +81,38 @@ ColumnLayout {
     Component.onCompleted: regroup()
 
     // Every button in reading order, for the flyout's keyboard focus.
+    // Clear all, as on Windows: the notifications slide away one after
+    // another from the top, then the list is emptied. Running jobs stay.
+    property bool clearing: false
+
+    function clearAnimated(): void {
+        if (clearing) {
+            return;
+        }
+        const leaving = [];
+        for (let g = 0; g < groups.count; g++) {
+            const group = groups.itemAt(g);
+            for (let i = 0; group && i < group.items.count; i++) {
+                const entry = group.items.itemAt(i);
+                if (entry && !entry.runningJob) {
+                    leaving.push(entry);
+                }
+            }
+        }
+        if (leaving.length === 0) {
+            card.clock.clearAll();
+            return;
+        }
+        clearing = true;
+        let left = leaving.length;
+        leaving.forEach((entry, i) => entry.leave(Math.min(i, 8) * 30, () => {
+            if (--left === 0) {
+                card.clock.clearAll();
+                card.clearing = false;
+            }
+        }));
+    }
+
     function stops(): var {
         if (card.empty) {
             return [dndButton, settingsLink];
@@ -237,7 +269,7 @@ ColumnLayout {
             radius: 6
             hoverColor: "transparent"
             accessibleName: qsTr("Clear all notifications")
-            onClicked: card.clock.clearAll()
+            onClicked: card.clearAnimated()
 
             UI.Label {
                 id: clearLabel
@@ -300,6 +332,8 @@ ColumnLayout {
                         height: 14
                         spacing: 8
                         visible: group.modelData.length > 0 && items.count > 0
+                        opacity: card.clearing ? 0 : 1
+                        Behavior on opacity { NumberAnimation { duration: UI.Style.motionNormal; easing.type: UI.Style.easeExit } }
 
                         Kirigami.Icon {
                             anchors.verticalCenter: parent.verticalCenter
@@ -340,7 +374,58 @@ ColumnLayout {
 
                             onDefaultActionInvoked: card.clock.invokeDefault(card.history, sourceIndex(), !!model.resident)
                             onActionInvoked: name => card.clock.invokeAction(card.history, sourceIndex(), name, !!model.resident)
-                            onCloseRequested: card.clock.closeNotification(card.history, sourceIndex())
+                            onCloseRequested: leave(0, () => card.clock.closeNotification(card.history, entry.sourceIndex()))
+
+                            // Leaving, as on Windows: it slides off to the
+                            // right as it fades, then the gap closes up.
+                            // Removed from the model only once it is gone.
+                            property real collapse: 1
+                            property bool leaving: false
+                            height: implicitHeight * collapse
+                            clip: leaving
+                            transform: Translate { id: slide }
+
+                            function leave(delay: int, done: var): void {
+                                if (leaving) {
+                                    return;
+                                }
+                                leaving = true;
+                                leaveAnim.delay = delay;
+                                leaveAnim.done = done;
+                                leaveAnim.start();
+                            }
+
+                            // A notification that stays (a running job, or one
+                            // the app keeps) comes back into place.
+                            function settle(): void {
+                                leaveAnim.stop();
+                                leaving = false;
+                                slide.x = 0;
+                                opacity = 1;
+                                collapse = 1;
+                            }
+
+                            SequentialAnimation {
+                                id: leaveAnim
+                                property int delay: 0
+                                property var done: null
+                                PauseAnimation { duration: leaveAnim.delay }
+                                ParallelAnimation {
+                                    NumberAnimation { target: slide; property: "x"; to: entry.width * 0.5; duration: UI.Style.motionNormal; easing.type: UI.Style.easeExit }
+                                    NumberAnimation { target: entry; property: "opacity"; to: 0; duration: UI.Style.motionNormal; easing.type: UI.Style.easeExit }
+                                }
+                                NumberAnimation { target: entry; property: "collapse"; to: 0; duration: UI.Style.motionFast; easing: UI.Style.easeOut }
+                                ScriptAction {
+                                    script: {
+                                        const done = leaveAnim.done;
+                                        leaveAnim.done = null;
+                                        if (done) {
+                                            done();
+                                        }
+                                        Qt.callLater(() => { if (entry && entry.leaving) entry.settle(); });
+                                    }
+                                }
+                            }
                             onKillJobRequested: card.history.killJob(sourceIndex())
                             onLinkActivated: link => {
                                 Qt.openUrlExternally(link);
@@ -357,7 +442,19 @@ ColumnLayout {
     // EmptyStates.dc: a calm answer instead of a blank card, and where to
     // change what may notify.
     ColumnLayout {
+        id: emptyState
         visible: card.empty
+        onVisibleChanged: if (visible) emptyIn.restart()
+
+        NumberAnimation {
+            id: emptyIn
+            target: emptyState
+            property: "opacity"
+            from: 0
+            to: 1
+            duration: UI.Style.motionNormal
+            easing: UI.Style.easeOut
+        }
         Layout.fillWidth: true
         Layout.topMargin: 14
         Layout.bottomMargin: 2
