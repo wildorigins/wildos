@@ -1,7 +1,8 @@
 import QtQuick
 import WildOS.UI as UI
 
-// "Battery low: 10%" (SystemPrompts.dc, top middle). Battery saver is the
+// "Battery low: 10%" (SystemPrompts.dc, top middle), and "Battery very
+// low" at the reserve level, as Windows words it. Battery saver is the
 // power-saver profile; its button is only there when the computer has one
 // and it is not already on.
 PromptCard {
@@ -11,6 +12,7 @@ PromptCard {
     property int minutes: 0
     property bool saver: false
     property bool saverOn: false
+    property bool reserve: false
 
     signal dismissed()
     signal saverChosen()
@@ -38,12 +40,15 @@ PromptCard {
     }
 
     width: 420
-    title: qsTr("Battery low: %1%").arg(percent)
-    text: timeLeft(minutes) + (offerSaver ? qsTr("Plug in soon, or turn on battery saver to make it last longer.")
+    title: reserve ? qsTr("Battery very low: %1%").arg(percent) : qsTr("Battery low: %1%").arg(percent)
+    text: timeLeft(minutes) + (reserve ? qsTr("You're running on reserve power. Plug in now, or save your work before the battery runs out.")
+                          : offerSaver ? qsTr("Plug in soon, or turn on battery saver to make it last longer.")
                           : saverOn ? qsTr("Plug in soon. Battery saver is already on.")
                           : qsTr("Plug in soon."))
 
-    picture: BatteryPicture {}
+    picture: BatteryPicture {
+        critical: card.reserve
+    }
 
     buttons: [
         UI.Button {

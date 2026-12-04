@@ -11,6 +11,8 @@ find_package(KF6Service REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 find_package(LayerShellQt REQUIRED)
 find_package(PolkitQt6-1 REQUIRED)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(UDEV REQUIRED IMPORTED_TARGET libudev)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
@@ -33,6 +35,7 @@ qt_add_qml_module(wildos-dialogs
         src/security.cpp src/security.h
         src/prompts.cpp src/prompts.h
         src/session.cpp src/session.h
+        src/devices.cpp src/devices.h
 )
 
 target_include_directories(wildos-dialogs PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
@@ -41,6 +44,7 @@ target_link_libraries(wildos-dialogs PRIVATE
     KF6::ConfigCore KF6::Service KF6::WindowSystem
     LayerShellQt::Interface
     PolkitQt6-1::Agent PolkitQt6-1::Core
+    PkgConfig::UDEV
 )
 
 # Runs inside whatever started a 32-bit program, sandboxes included, so it

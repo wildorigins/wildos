@@ -189,11 +189,32 @@ get() {
     return 0
 }
 
-# Notifications for everyone signed in at the screen. ID files keep one
-# notification per person and printer, so "Getting the driver" turns into
-# "ready" rather than piling up.
+# Notifications for everyone signed in at the screen. Wild OS's session
+# service (wildos-system-dialogs) words them in the language each person
+# chose and keeps one per printer, so "Setting up" turns into "ready"
+# rather than piling up. Without it they are in English, and ID files do
+# the same. stage: setting-up, failed, ready or has-driver.
 notify() {
-    tag=$1 title=$2 body=$3
+    tag=$1 stage=$2 name=$3
+    case $stage in
+    setting-up)
+        title="Setting up $name"
+        body="Getting its driver. This takes a minute or two."
+        ;;
+    failed)
+        title="$name couldn't be set up"
+        body="Wild OS couldn't download its driver. Check you're online, then unplug the printer and plug it back in."
+        ;;
+    ready)
+        title="$name is ready"
+        body="It's set up and ready to print."
+        ;;
+    has-driver)
+        title="$name has its driver"
+        body="Finish setting it up in Settings, Printers and scanners."
+        ;;
+    *) return ;;
+    esac
     for s in $(loginctl list-sessions --no-legend 2>/dev/null | awk '{ print $1 }'); do
         [ "$(loginctl show-session "$s" -P Active 2>/dev/null)" = yes ] || continue
         case $(loginctl show-session "$s" -P Type 2>/dev/null) in wayland | x11) ;; *) continue ;; esac
@@ -201,11 +222,13 @@ notify() {
         user=$(loginctl show-session "$s" -P Name 2>/dev/null)
         case $uid in '' | *[!0-9]*) continue ;; esac
         [ -S "/run/user/$uid/bus" ] || continue
+        if timeout 10 runuser -u "$user" -- env DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus"             dbus-send --session --print-reply --dest=org.wildos.SystemDialogs /Dialogs             org.wildos.SystemDialogs.PrinterNotice "string:$tag" "string:$stage" "string:$name" > /dev/null 2>&1; then
+            continue
+        fi
         idfile="$STATE/notice-$uid-$tag"
         id=$(cat "$idfile" 2>/dev/null)
         case $id in '' | *[!0-9]*) id=0 ;; esac
-        new=$(timeout 10 runuser -u "$user" -- env DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" \
-            notify-send --app-name="Wild OS" --icon=printer --print-id --replace-id="$id" "$title" "$body" 2>/dev/null)
+        new=$(timeout 10 runuser -u "$user" -- env DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus"             notify-send --app-name="Wild OS" --icon=printer --print-id --replace-id="$id" "$title" "$body" 2>/dev/null)
         case $new in '' | *[!0-9]*) ;; *) echo "$new" > "$idfile" ;; esac
     done
 }
@@ -242,11 +265,11 @@ plugged() {
             get "$did" > /dev/null || log "firmware for $name: failed"
             continue
         fi
-        notify "$tag" "Setting up $name" "Getting its driver. This takes a minute or two."
+        notify "$tag" setting-up "$name"
         if get "$did" > /dev/null; then
             printf '%s\t%s\t%s\t%s\n' "$uri" "$tag" "$name" "$(key_of "$did")" >> "$STATE/$1"
         else
-            notify "$tag" "$name couldn't be set up" "Wild OS couldn't download its driver. Check you're online, then unplug the printer and plug it back in."
+            notify "$tag" failed "$name"
         fi
     done
     return 0
@@ -272,9 +295,9 @@ ready() {
                 lpadmin -p "$queue" -E -v "$uri" -m "$ppd" -D "$name" >> "$LOG" 2>&1
         fi
         if has_queue "$uri"; then
-            notify "$tag" "$name is ready" "It's set up and ready to print."
+            notify "$tag" ready "$name"
         else
-            notify "$tag" "$name has its driver" "Finish setting it up in Settings, Printers and scanners."
+            notify "$tag" has-driver "$name"
         fi
     done < "$STATE/$1"
     rm -f "$STATE/$1"

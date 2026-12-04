@@ -52,6 +52,36 @@ constexpr int compat32QuietMinutes = 5;
 const QString compat32Helper = QStringLiteral("/usr/libexec/wildos/settings-32bit");
 const QString compat32Choice = QStringLiteral("/etc/wildos/32bit");
 
+// Windows' low and reserve battery levels. The battery saver level and
+// the critical one are powerdevil's, set in Settings.
+constexpr int lowLevel = 10;
+constexpr int reserveLevel = 7;
+
+// A sound from the scheme chosen in Settings, as Settings previews them:
+// straight through PipeWire, since canberra-gtk-play follows GTK's sound
+// theme rather than KDE's. The freedesktop theme fills in what a scheme
+// lacks.
+void playSound(const QString &name)
+{
+    const KConfigGroup sounds = KSharedConfig::openConfig(QStringLiteral("kdeglobals"))->group(QStringLiteral("Sounds"));
+    if (!sounds.readEntry("Enable", true)) {
+        return;
+    }
+    const QString theme = sounds.readEntry("Theme", QStringLiteral("ocean"));
+    QString file;
+    for (const QString &dir : {theme, QStringLiteral("freedesktop")}) {
+        file = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("sounds/%1/stereo/%2.oga").arg(dir, name));
+        if (!file.isEmpty()) {
+            break;
+        }
+    }
+    if (file.isEmpty()) {
+        return;
+    }
+    const QString player = !QStandardPaths::findExecutable(QStringLiteral("pw-play")).isEmpty() ? QStringLiteral("pw-play") : QStringLiteral("paplay");
+    QProcess::startDetached(player, {file});
+}
+
 // UPower's states: 2 discharging, 6 pending discharge.
 bool discharging(uint state)
 {
@@ -430,31 +460,48 @@ void Prompts::upowerChanged(const QString &interface, const QVariantMap &changed
 
 void Prompts::onBatteryChanged()
 {
-    const int low = KSharedConfig::openConfig(QStringLiteral("powerdevilrc"))->group(QStringLiteral("BatteryManagement")).readEntry("BatteryLowLevel", 10);
-    const bool isLow = m_isBattery && discharging(m_state) && m_percent <= low;
-    if (!isLow) {
-        // Plugged in or charged above the line: the next drop warns again.
-        m_batteryWarned = false;
-        if (m_showing == QLatin1String("battery") && !discharging(m_state)) {
+    const KConfigGroup levels = KSharedConfig::openConfig(QStringLiteral("powerdevilrc"))->group(QStringLiteral("BatteryManagement"));
+    const int saverLevel = levels.readEntry("BatteryLowLevel", 10);
+    const int criticalLevel = levels.readEntry("BatteryCriticalLevel", 5);
+    if (!m_isBattery || !discharging(m_state)) {
+        // Plugged in: the next discharge warns at each level again.
+        m_batteryTier = 0;
+        if (m_showing == QLatin1String("battery")) {
             m_showing.clear();
             Q_EMIT showingChanged();
         }
         return;
     }
+    // A level the person moved battery saver or the critical warning
+    // over is not warned about twice.
+    int tier = 0;
+    if (m_percent <= reserveLevel && reserveLevel > criticalLevel) {
+        tier = 3;
+    } else if (m_percent <= lowLevel && lowLevel > criticalLevel && lowLevel < saverLevel) {
+        tier = 2;
+    } else if (m_percent <= saverLevel) {
+        tier = 1;
+    }
+    if (tier == 0) {
+        return;
+    }
     m_info.insert(QStringLiteral("percent"), qRound(m_percent));
     m_info.insert(QStringLiteral("minutes"), m_timeToEmpty > 0 ? int(m_timeToEmpty / 60) : 0);
-    if (m_showing == QLatin1String("battery")) {
-        Q_EMIT infoChanged();
+    // At the critical level powerdevil's own warning, with its countdown,
+    // is the one that speaks.
+    if (tier <= m_batteryTier || m_percent <= criticalLevel) {
+        if (m_showing == QLatin1String("battery")) {
+            Q_EMIT infoChanged();
+        }
         return;
     }
-    if (m_batteryWarned) {
-        return;
-    }
-    m_batteryWarned = true;
+    m_batteryTier = tier;
+    m_info.insert(QStringLiteral("reserve"), tier == 3);
     const QStringList choices = profileCall(QStringLiteral("profileChoices")).split(QLatin1Char(','), Qt::SkipEmptyParts);
     const QString current = profileCall(QStringLiteral("currentProfile"));
     m_info.insert(QStringLiteral("saver"), choices.contains(QLatin1String("power-saver")));
     m_info.insert(QStringLiteral("saverOn"), current == QLatin1String("power-saver"));
+    playSound(tier == 3 ? QStringLiteral("battery-caution") : QStringLiteral("battery-low"));
     show(QStringLiteral("battery"));
 }
 
@@ -851,12 +898,45 @@ void Prompts::windowsStartingDone()
     }
 }
 
+void Prompts::showAutoPlay(const QVariantMap &info)
+{
+    // A prompt already up matters more; the toast stays in the
+    // notification list to be chosen from later.
+    if (!m_showing.isEmpty() && m_showing != QLatin1String("autoplay")) {
+        return;
+    }
+    m_info = info;
+    show(QStringLiteral("autoplay"));
+}
+
+void Prompts::chooseAutoPlay(const QString &choice, bool always)
+{
+    const int token = m_info.value(QStringLiteral("token")).toInt();
+    m_showing.clear();
+    Q_EMIT showingChanged();
+    if (!m_demo && token > 0) {
+        Q_EMIT autoPlayChosen(token, choice, always);
+    }
+}
+
+void Prompts::cancelAutoPlay(int token)
+{
+    if (m_showing == QLatin1String("autoplay") && m_info.value(QStringLiteral("token")).toInt() == token) {
+        m_showing.clear();
+        Q_EMIT showingChanged();
+    }
+}
+
 void Prompts::demo(const QString &kind)
 {
     m_demo = true;
     if (kind == QLatin1String("battery")) {
         m_info = {{QStringLiteral("percent"), 10}, {QStringLiteral("minutes"), 25}, {QStringLiteral("saver"), true}, {QStringLiteral("saverOn"), false}};
         show(kind);
+    } else if (kind == QLatin1String("batteryreserve")) {
+        m_info = {{QStringLiteral("percent"), 7}, {QStringLiteral("minutes"), 9}, {QStringLiteral("saver"), true}, {QStringLiteral("saverOn"), true},
+                  {QStringLiteral("reserve"), true}};
+        show(QStringLiteral("battery"));
     } else if (kind == QLatin1String("restart")) {
         showRestart();
     } else if (kind == QLatin1String("countdown")) {
@@ -894,6 +974,13 @@ void Prompts::demo(const QString &kind)
         m_info = {{QStringLiteral("appName"), QStringLiteral("Steam")}, {QStringLiteral("iconName"), QStringLiteral("steam")},
                   {QStringLiteral("mode"), mode.isEmpty() ? QStringLiteral("off") : mode}};
         show(QStringLiteral("compat32"));
+    } else if (kind.startsWith(QLatin1String("autoplay"))) {
+        // autoplay, autoplay-card or autoplay-phone
+        const QString type = kind.section(QLatin1Char('-'), 1);
+        m_info = {{QStringLiteral("name"), type == QLatin1String("phone") ? QStringLiteral("Pixel 8") : QStringLiteral("KINGSTON")},
+                  {QStringLiteral("kind"), type.isEmpty() ? QStringLiteral("removable") : type},
+                  {QStringLiteral("canImport"), true}};
+        show(QStringLiteral("autoplay"));
     } else if (kind == QLatin1String("stickykeys")) {
         m_info.clear();
         show(kind);

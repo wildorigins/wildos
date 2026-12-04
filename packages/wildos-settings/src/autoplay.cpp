@@ -19,6 +19,17 @@ KSharedConfigPtr config()
     return KSharedConfig::openConfig(configFile, KConfig::NoGlobals);
 }
 
+KConfigGroup choicesGroup()
+{
+    KSharedConfigPtr cfg = KSharedConfig::openConfig(QStringLiteral("wildos-autoplayrc"), KConfig::NoGlobals);
+    // The AutoPlay chooser's "Always do this" writes here too.
+    cfg->reparseConfiguration();
+    return cfg->group(QStringLiteral("AutoPlay"));
+}
+
+const QStringList kinds = {QStringLiteral("Removable"), QStringLiteral("MemoryCard"), QStringLiteral("Phone")};
+const QStringList choiceValues = {QStringLiteral("ask"), QStringLiteral("open"), QStringLiteral("import"), QStringLiteral("none")};
+
 void callKded(const QString &method, const QVariantList &arguments)
 {
     auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kded6"), QStringLiteral("/kded"), QStringLiteral("org.kde.kded6"), method);
@@ -38,6 +49,13 @@ void AutoPlay::reload()
     KSharedConfigPtr cfg = config();
     // The automounter writes here as drives come and go.
     cfg->reparseConfiguration();
+    const KConfigGroup choices = choicesGroup();
+    m_enabled = choices.readEntry("Enabled", true);
+    m_choices.clear();
+    for (const QString &kind : kinds) {
+        const QString choice = choices.readEntry(kind, QStringLiteral("ask"));
+        m_choices.insert(kind, choiceValues.contains(choice) ? choice : QStringLiteral("ask"));
+    }
     const KConfigGroup general(cfg, QStringLiteral("General"));
     m_onPlugin = general.readEntry("AutomountOnPlugin", false);
     m_onLogin = general.readEntry("AutomountOnLogin", false);
@@ -86,6 +104,33 @@ void AutoPlay::save()
 
     callKded(QStringLiteral("setModuleAutoloading"), {module, enabled});
     callKded(enabled ? QStringLiteral("loadModule") : QStringLiteral("unloadModule"), {module});
+    reload();
+}
+
+void AutoPlay::setEnabled(bool on)
+{
+    KConfigGroup group = choicesGroup();
+    if (on) {
+        group.revertToDefault("Enabled", KConfig::Notify);
+    } else {
+        group.writeEntry("Enabled", false, KConfig::Notify);
+    }
+    group.sync();
+    reload();
+}
+
+void AutoPlay::setChoice(const QString &kind, const QString &choice)
+{
+    if (!kinds.contains(kind) || !choiceValues.contains(choice)) {
+        return;
+    }
+    KConfigGroup group = choicesGroup();
+    if (choice == QLatin1String("ask")) {
+        group.revertToDefault(kind, KConfig::Notify);
+    } else {
+        group.writeEntry(kind, choice, KConfig::Notify);
+    }
+    group.sync();
     reload();
 }
 

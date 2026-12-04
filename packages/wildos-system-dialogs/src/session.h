@@ -27,6 +27,9 @@ QDBusObjectPath path();
 //
 // KWin's sticky keys shortcut (wildos-shell) calls StickyKeysShortcut after
 // Shift is pressed five times.
+//
+// printer-driver (wildos-settings), as root through runuser, calls
+// PrinterNotice for its setting-up toasts.
 class DialogsService : public QObject, protected QDBusContext
 {
     Q_OBJECT
@@ -58,6 +61,9 @@ public Q_SLOTS:
     Q_SCRIPTABLE void ShowWindowsStarting(const QString &appName, const QString &iconName, int seconds, bool cold);
     Q_SCRIPTABLE void HideWindowsStarting();
     Q_SCRIPTABLE void StickyKeysShortcut();
+    // tag: a short hex name for the printer, so each stage replaces the
+    // last toast; stage: setting-up, ready, has-driver or failed.
+    Q_SCRIPTABLE void PrinterNotice(const QString &tag, const QString &stage, const QString &name);
 
 Q_SIGNALS:
     void securityRequested();
@@ -67,4 +73,5 @@ Q_SIGNALS:
     void windowsStartingRequested(const QString &appName, const QString &iconName, int seconds, bool cold);
     void windowsStartingDone();
     void stickyKeysShortcutRequested();
+    void printerNoticeRequested(const QString &tag, const QString &stage, const QString &name);
 };

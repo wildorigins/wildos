@@ -3,12 +3,18 @@ import QtQuick.Shapes
 import WildOS.UI as UI
 
 // The low battery mark from SystemPrompts.dc: an outline with one short
-// bar of charge left, amber on a soft amber disc.
+// bar of charge left, amber on a soft amber disc, red when the battery is
+// down to its reserve.
 Rectangle {
+    id: mark
+
+    property bool critical: false
+    readonly property color tone: critical ? UI.Style.danger : UI.Style.warning
+
     width: 40
     height: 40
     radius: 20
-    color: UI.Style.warningSoft
+    color: critical ? Qt.rgba(tone.r, tone.g, tone.b, 0.12) : UI.Style.warningSoft
 
     Item {
         anchors.centerIn: parent
@@ -21,7 +27,7 @@ Rectangle {
             preferredRendererType: Shape.CurveRenderer
 
             ShapePath {
-                strokeColor: UI.Style.warning
+                strokeColor: mark.tone
                 strokeWidth: 2
                 fillColor: "transparent"
                 capStyle: ShapePath.RoundCap
@@ -38,7 +44,7 @@ Rectangle {
             width: 3
             height: 6
             radius: 1
-            color: UI.Style.warning
+            color: mark.tone
         }
     }
 }

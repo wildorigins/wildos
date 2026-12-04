@@ -15,6 +15,8 @@ Build-Depends:
  liblayershellqtinterface-dev,
  libpolkit-qt6-1-dev,
  libpam0g-dev,
+ libudev-dev,
+ pkgconf,
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
 
@@ -50,8 +52,11 @@ Description: Wild OS system dialogs
   * the Ctrl+Alt+Del screen (lock, switch user, sign out, change password,
     Task Manager), which works even when an app or the desktop has frozen;
   * "not responding", in place of KWin's own;
-  * low battery with battery saver, restart to finish updating with a
-    time of the person's choosing, and the App Bridge's Windows mode
-    prompt;
+  * low battery with battery saver, then the low and reserve warnings,
+    restart to finish updating with a time of the person's choosing, and
+    the App Bridge's Windows mode prompt;
+  * AutoPlay for drives, memory cards and phones, and the "Setting up"
+    and "ready" toasts for new mice, keyboards, headsets, webcams, game
+    controllers and Bluetooth devices;
   * "32-bit apps are turned off", in place of a bare "Exec format error"
     when a 32-bit program such as Steam is opened while they are off.

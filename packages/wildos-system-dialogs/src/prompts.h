@@ -10,9 +10,13 @@
 // The system prompts of board 8.9.
 //
 // In the session service (watch()):
-//   battery   at the low level powerdevil uses (10% unless changed) while
-//             running on battery, once per discharge, with battery saver
-//             (the power-saver profile) when the computer has one
+//   battery   while running on battery, as Windows warns: at the battery
+//             saver level powerdevil uses (20% on Wild OS), with battery
+//             saver (the power-saver profile) when the computer has one,
+//             then low at 10% and reserve at 7%, each with a sound, each
+//             once per discharge. powerdevil's own critical warning (5%
+//             unless changed) keeps its countdown and cancel button, so
+//             a level at or below it is left to powerdevil.
 //   restart   when an installed update needs a restart (/run/reboot-
 //             required, or an offline update PackageKit has prepared):
 //             restart now, pick a time, or not now (asked again in four
@@ -35,6 +39,10 @@
 //   windowsstarting  a Windows app is waiting for Windows to start or wake
 //   windowsdevices   a call app in Windows mode wants the camera and
 //                    microphone (9.10)
+//
+// Asked by Devices when the AutoPlay toast is clicked:
+//   autoplay       what to do with a drive, memory card or phone just
+//                  plugged in, and whether to always do it for that kind
 //
 // Asked by KWin (wildos-shell's sticky keys shortcut) over D-Bus:
 //   stickykeys     Shift was pressed five times while sticky keys are off:
@@ -89,6 +97,12 @@ public:
     // Windows is starting so an app can open; yields to any other prompt.
     void windowsStarting(const QString &appName, const QString &iconName, int seconds, bool cold);
     void windowsStartingDone();
+    // AutoPlay's chooser for one device: {token, name, kind, canImport}.
+    void showAutoPlay(const QVariantMap &info);
+    // open, import or none
+    Q_INVOKABLE void chooseAutoPlay(const QString &choice, bool always);
+    // The device went before anything was chosen.
+    void cancelAutoPlay(int token);
 
     // Where Settings reads the restart Wild OS will make, if one is set.
     static QString configFile() { return QStringLiteral("wildos-restartrc"); }
@@ -100,6 +114,7 @@ Q_SIGNALS:
     void showingChanged();
     void infoChanged();
     void countdownChanged();
+    void autoPlayChosen(int token, const QString &choice, bool always);
 
 private:
     void show(const QString &kind);
@@ -125,7 +140,8 @@ private:
     uint m_state = 0;
     qint64 m_timeToEmpty = 0;
     bool m_isBattery = false;
-    bool m_batteryWarned = false;
+    // 0 none yet this discharge, 1 saver, 2 low, 3 reserve
+    int m_batteryTier = 0;
 
     QTimer m_restartCheck;
     QTimer m_scheduleTimer;

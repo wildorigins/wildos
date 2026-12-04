@@ -45,6 +45,7 @@ Window {
             case "windowsstarting": return windowsStarting;
             case "compat32": return compat32;
             case "stickykeys": return stickyKeys;
+            case "autoplay": return autoPlay;
             default: return null;
             }
         }
@@ -70,6 +71,7 @@ Window {
             minutes: Prompts.info.minutes || 0
             saver: Prompts.info.saver === true
             saverOn: Prompts.info.saverOn === true
+            reserve: Prompts.info.reserve === true
             onDismissed: Prompts.dismiss()
             onSaverChosen: Prompts.batterySaver()
         }
@@ -165,6 +167,17 @@ Window {
             onDeclined: Prompts.dismiss()
             onAccepted: Prompts.turnOnStickyKeys()
             onSettingsChosen: Prompts.openKeyboardSettings()
+        }
+    }
+
+    Component {
+        id: autoPlay
+        AutoPlayCard {
+            deviceName: Prompts.info.name || ""
+            kind: Prompts.info.kind || "removable"
+            canImport: Prompts.info.canImport === true
+            onChosen: (choice, always) => Prompts.chooseAutoPlay(choice, always)
+            onDismissed: Prompts.dismiss()
         }
     }
 }

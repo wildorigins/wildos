@@ -1,4 +1,5 @@
 #include "agent.h"
+#include "devices.h"
 #include "prompts.h"
 #include "security.h"
 #include "session.h"
@@ -92,7 +93,8 @@ private:
 //                                   permission prompts, Ctrl+Alt+Del kept
 //                                   loaded so it opens at once, battery and
 //                                   restart prompts, the sticky keys
-//                                   shortcut's prompt
+//                                   shortcut's prompt, device toasts and
+//                                   AutoPlay
 //   wildos-dialogs security         Ctrl+Alt+Del (KWin's shortcut)
 //   wildos-dialogs restart          the restart prompt (Settings > Updates)
 //   wildos-dialogs windows-mode     from the App Bridge
@@ -265,8 +267,11 @@ int main(int argc, char *argv[])
         QObject::connect(agent, &Agent::activeChanged, permission, &OnDemand::update);
         auto *promptWindow = new OnDemand(&engine, "PromptWindow", [prompts] { return !prompts->showing().isEmpty(); }, &app);
         QObject::connect(prompts, &Prompts::showingChanged, promptWindow, &OnDemand::update);
+        auto *devices = new Devices(prompts, &app);
+        QObject::connect(service, &DialogsService::printerNoticeRequested, devices, &Devices::printerNotice);
         agent->start();
         prompts->watch();
+        devices->watch();
         return app.exec();
     }
 
