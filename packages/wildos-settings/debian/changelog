@@ -1,4 +1,4 @@
-wildos-settings (0.1.167) trixie; urgency=medium
+wildos-settings (0.1.168) trixie; urgency=medium
 
   * Settings > System > Notifications can turn do not disturb on by
     itself when playing a game or using an app full screen. Both are on to
@@ -24,6 +24,13 @@ wildos-settings (0.1.167) trixie; urgency=medium
   * Settings fits half a small screen: under 900 pixels the navigation opens from a menu button over the page.
 
  -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 18:00:00 +0000
+
+wildos-settings (0.1.167) trixie; urgency=medium
+
+  * Accessibility has a Shake to find the pointer switch: shaking the mouse
+    makes the pointer bigger for a moment. Off by default, as on Windows.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 12:14:08 +0000
 
 wildos-settings (0.1.166) trixie; urgency=medium
 
