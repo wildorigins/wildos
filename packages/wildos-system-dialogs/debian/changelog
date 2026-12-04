@@ -1,3 +1,19 @@
+wildos-system-dialogs (0.1.35) trixie; urgency=medium
+
+  * Plugging in a USB stick, memory card or phone shows the AutoPlay toast,
+    as on Windows. Choose to open its files, import its photos and videos,
+    or do nothing, and whether to always do that for this kind of device.
+  * New mice, keyboards, headsets, webcams, game controllers and Bluetooth
+    devices say "Setting up" and then "ready" the first time they're
+    connected.
+  * The battery now also warns at 10% and, in red, at 7% reserve power, with
+    the low battery sound, once each time it runs down.
+  * Printer setup messages are shown in your language.
+  * The restart prompt after updates waits while updates are paused and
+    until active hours are over.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 16:00:00 +0000
+
 wildos-system-dialogs (0.1.34) trixie; urgency=medium
 
   * Signing in with a fingerprint on the sign-in screen leaves a note that

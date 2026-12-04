@@ -1,5 +1,15 @@
 wildos-shell (0.1.69) trixie; urgency=medium
 
+  * The clock knows whether do not disturb should turn on while an app is
+    full screen.
+  * The clock's flyout opens and closes at the same pace as every other
+    flyout, and minimising eases into the taskbar like restoring does.
+  * Changing the animation speed or reduced motion applies to flyouts, the
+    desktop peek and snapping straight away.
+  * Docked window outlines and the hot corner hint use the system's timing
+    and easing.
+  * Laptops with a camera privacy key show Camera on or Camera off when it
+    is pressed.
   * Windows key shortcuts work as on Windows 11: Win+Up maximises and
     Win+Down restores or minimises, stepping through snapped halves and
     quarters; Win+Home minimises every window but the one in use and
@@ -7,7 +17,7 @@ wildos-shell (0.1.69) trixie; urgency=medium
     it back; Win+X opens the Start button's menu, Win+A quick settings and
     Win+Alt+D the calendar.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 12:00:00 +0000
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 16:00:00 +0000
 
 wildos-shell (0.1.68) trixie; urgency=medium
 

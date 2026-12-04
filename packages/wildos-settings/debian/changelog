@@ -1,3 +1,27 @@
+wildos-settings (0.1.166) trixie; urgency=medium
+
+  * Settings > System > Notifications can turn do not disturb on by
+    itself when playing a game or using an app full screen. Both are on to
+    start with, as on Windows.
+  * AutoPlay in Settings chooses what happens when a removable drive, memory
+    card or phone is plugged in. Ask every time, open its files, import
+    photos and videos, or do nothing.
+  * Printer setup messages are shown in your language.
+  * Settings > Shortcuts lists the new Windows key shortcuts: maximise and
+    restore with Win+Up and Win+Down, minimise the others or everything,
+    the Start button's menu, quick settings, the calendar and the whole
+    screen screenshot.
+  * Sound has an input volume slider for the microphone, and left and right
+    channel sliders to balance the speakers or headphones.
+  * Updates can be paused for one to five weeks, can install Wild OS updates
+    by themselves in the background, and keep restarts out of active hours,
+    set by hand or learned from when the PC is in use.
+  * Power and battery chooses when battery saver turns on by itself.
+  * Choosing a search result scrolls to the matching setting and lights it
+    for a moment.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 16:00:00 +0000
+
 wildos-settings (0.1.165) trixie; urgency=medium
 
   * Mouse pointer speed shows on laptops with a mouse plugged in, where the
