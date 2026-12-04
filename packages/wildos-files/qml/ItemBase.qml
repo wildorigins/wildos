@@ -25,7 +25,13 @@ Item {
     required property bool faded
     required property string subtitle
     required property real usage
+    required property string group
+    required property bool collapsed
+    required property var extra
     property bool renaming: false
+    // Space left under the item that still belongs to it in the list, so
+    // a folded group leaves no gaps behind.
+    property real gap: 0
     // The label that draws the name. When it has to cut the name short,
     // resting the pointer on the item shows the whole of it.
     property Item nameLabel: null
@@ -65,6 +71,7 @@ Item {
     MouseArea {
         id: mouse
         anchors.fill: parent
+        anchors.bottomMargin: entry.gap
         hoverEnabled: true
         preventStealing: true
         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
@@ -125,6 +132,7 @@ Item {
     UI.FocusRing {
         visible: entry.focusMarked
         anchors.margins: 0
+        anchors.bottomMargin: entry.gap
         targetRadius: entry.corner - 4
         z: 1
     }
@@ -141,6 +149,7 @@ Item {
     DropArea {
         id: drop
         anchors.fill: parent
+        anchors.bottomMargin: entry.gap
         enabled: entry.isDir && !entry.selected
         onEntered: dragEvent => dragEvent.accept(dragEvent.proposedAction)
         onDropped: dropEvent => entry.view.dropUrls(dropEvent, entry.url)

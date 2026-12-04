@@ -227,7 +227,9 @@ FocusScope {
 
                 FileIcon {
                     id: rowIcon
-                    x: icons.mode === "tiles" ? 10 : 6
+                    // Small icons and List keep the check box beside the
+                    // icon rather than over it.
+                    x: icons.mode === "tiles" ? 10 : 6 + (Settings.itemCheckBoxes ? 24 : 0)
                     anchors.verticalCenter: parent.verticalCenter
                     size: icons.iconSize
                     iconName: tile.iconName
@@ -335,6 +337,12 @@ FocusScope {
                         color: UI.Style.inkMuted
                     }
                 }
+            }
+
+            ItemCheck {
+                owner: tile
+                x: icons.vertical || icons.mode === "tiles" ? 5 : 4
+                y: icons.vertical || icons.mode === "tiles" ? 5 : (parent.height - height) / 2
             }
         }
     }

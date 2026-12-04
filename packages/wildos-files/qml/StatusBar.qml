@@ -66,7 +66,7 @@ Item {
             width: 26
             height: 24
             radius: 5
-            enabled: status.folder && status.folder.kind !== "computer"
+            enabled: status.folder && status.folder.kind !== "computer" && status.folder.kind !== "home"
             iconName: "list"
             iconSize: 14
             tip: qsTr("Details")
@@ -79,7 +79,7 @@ Item {
             width: 26
             height: 24
             radius: 5
-            enabled: status.folder && status.folder.kind !== "computer"
+            enabled: status.folder && status.folder.kind !== "computer" && status.folder.kind !== "home"
             iconName: "grid"
             iconSize: 14
             tip: qsTr("Icons")

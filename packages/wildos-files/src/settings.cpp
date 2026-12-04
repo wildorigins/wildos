@@ -42,6 +42,16 @@ Settings::Settings(QObject *parent)
     }
     m_sidebarWidth = std::clamp(group.readEntry("SidebarWidth", 196), 140, 420);
     m_restoreTabs = group.readEntry("RestoreTabs", false);
+    m_itemCheckBoxes = group.readEntry("ItemCheckBoxes", false);
+}
+
+void Settings::setItemCheckBoxes(bool on)
+{
+    if (on != m_itemCheckBoxes) {
+        m_itemCheckBoxes = on;
+        write("ItemCheckBoxes", on);
+        Q_EMIT itemCheckBoxesChanged();
+    }
 }
 
 void Settings::setRestoreTabs(bool on)
@@ -197,7 +207,8 @@ void Settings::sortFor(const QUrl &url, int *column, bool *descending) const
     const KConfigGroup group(m_config, QStringLiteral("FolderSorts"));
     const QStringList saved = group.readEntry(url.toString(QUrl::StripTrailingSlash), QString()).split(QLatin1Char(','));
     if (saved.size() == 2) {
-        *column = std::clamp(saved.at(0).toInt(), 0, 3);
+        // Four fixed columns and up to four added ones.
+        *column = std::clamp(saved.at(0).toInt(), 0, 7);
         *descending = saved.at(1) == QLatin1String("1");
     }
 }
@@ -251,4 +262,103 @@ void Settings::setViewFor(const QUrl &url, const QString &mode)
     group.writeEntry(url.toString(QUrl::StripTrailingSlash), mode);
     m_config->sync();
     Q_EMIT viewsChanged();
+}
+
+void Settings::groupFor(const QUrl &url, int *by, bool *descending) const
+{
+    *by = 0;
+    *descending = false;
+    const KConfigGroup group(m_config, QStringLiteral("FolderGroups"));
+    const QStringList saved = group.readEntry(url.toString(QUrl::StripTrailingSlash), QString()).split(QLatin1Char(','));
+    if (saved.size() == 2) {
+        *by = std::clamp(saved.at(0).toInt(), 0, 4);
+        *descending = saved.at(1) == QLatin1String("1");
+    }
+}
+
+void Settings::setGroupFor(const QUrl &url, int by, bool descending)
+{
+    KConfigGroup group(m_config, QStringLiteral("FolderGroups"));
+    const QString key = url.toString(QUrl::StripTrailingSlash);
+    if (by == 0) {
+        group.deleteEntry(key);
+    } else {
+        group.writeEntry(key, QStringLiteral("%1,%2").arg(by).arg(descending ? 1 : 0));
+    }
+    m_config->sync();
+}
+
+QStringList Settings::columnsFor(const QUrl &url) const
+{
+    const KConfigGroup group(m_config, QStringLiteral("FolderColumns"));
+    return group.readEntry(url.toString(QUrl::StripTrailingSlash), QStringList());
+}
+
+void Settings::setColumnsFor(const QUrl &url, const QStringList &columns)
+{
+    KConfigGroup group(m_config, QStringLiteral("FolderColumns"));
+    const QString key = url.toString(QUrl::StripTrailingSlash);
+    if (columns.isEmpty()) {
+        group.deleteEntry(key);
+    } else {
+        group.writeEntry(key, columns);
+    }
+    m_config->sync();
+}
+
+QStringList Settings::favourites() const
+{
+    return KConfigGroup(m_config, QStringLiteral("Home")).readEntry("Favourites", QStringList());
+}
+
+void Settings::setFavourites(const QStringList &urls)
+{
+    KConfigGroup(m_config, QStringLiteral("Home")).writeEntry("Favourites", urls);
+    m_config->sync();
+}
+
+bool Settings::showRecent() const
+{
+    return KConfigGroup(m_config, QStringLiteral("Home")).readEntry("ShowRecent", true);
+}
+
+void Settings::setShowRecent(bool on)
+{
+    KConfigGroup(m_config, QStringLiteral("Home")).writeEntry("ShowRecent", on);
+    m_config->sync();
+}
+
+bool Settings::showFrequent() const
+{
+    return KConfigGroup(m_config, QStringLiteral("Home")).readEntry("ShowFrequent", true);
+}
+
+void Settings::setShowFrequent(bool on)
+{
+    KConfigGroup(m_config, QStringLiteral("Home")).writeEntry("ShowFrequent", on);
+    m_config->sync();
+}
+
+QHash<QString, QPair<int, qint64>> Settings::folderVisits() const
+{
+    QHash<QString, QPair<int, qint64>> visits;
+    const KConfigGroup group(m_config, QStringLiteral("FolderVisits"));
+    const QStringList keys = group.keyList();
+    for (const QString &key : keys) {
+        const QStringList value = group.readEntry(key, QString()).split(QLatin1Char(','));
+        if (value.size() == 2) {
+            visits.insert(key, {value.at(0).toInt(), value.at(1).toLongLong()});
+        }
+    }
+    return visits;
+}
+
+void Settings::setFolderVisits(const QHash<QString, QPair<int, qint64>> &visits)
+{
+    m_config->deleteGroup(QStringLiteral("FolderVisits"));
+    KConfigGroup group(m_config, QStringLiteral("FolderVisits"));
+    for (auto it = visits.cbegin(); it != visits.cend(); ++it) {
+        group.writeEntry(it.key(), QStringLiteral("%1,%2").arg(it.value().first).arg(it.value().second));
+    }
+    m_config->sync();
 }

@@ -80,6 +80,8 @@ class FileOps : public QObject
     Q_PROPERTY(QObject *activeWindow READ activeWindow WRITE setActiveWindow NOTIFY activeWindowChanged)
     Q_PROPERTY(bool canUndo READ canUndo NOTIFY undoChanged)
     Q_PROPERTY(QString undoText READ undoText NOTIFY undoChanged)
+    Q_PROPERTY(bool canRedo READ canRedo NOTIFY undoChanged)
+    Q_PROPERTY(QString redoText READ redoText NOTIFY undoChanged)
 
 public:
     static FileOps *instance();
@@ -94,6 +96,8 @@ public:
     bool canUndo() const { return !m_undo.isEmpty(); }
     // "Undo move", "Undo delete": names the last thing done, as on Windows.
     QString undoText() const;
+    bool canRedo() const { return !m_redo.isEmpty(); }
+    QString redoText() const;
 
     Q_INVOKABLE void open(const QList<QUrl> &urls);
     Q_INVOKABLE QVariantList appsFor(const QUrl &url) const;
@@ -117,6 +121,8 @@ public:
     // new folder made in any Files window. Copies and new folders go to
     // the Recycle Bin rather than being deleted for good.
     Q_INVOKABLE void undo();
+    // Does again what Undo took back, until something new is done.
+    Q_INVOKABLE void redo();
 
     // Rename takes the name as shown: with extensions hidden, the hidden
     // extension is kept, as on Windows.
@@ -210,15 +216,22 @@ private:
         // Where each item was, and where it is now. A copy or a new folder
         // was nowhere before.
         QList<QPair<QUrl, QUrl>> items;
+        // A copy or new folder taken back: where it went in the Recycle
+        // Bin, so Redo can put it back.
+        QList<QPair<QUrl, QUrl>> binned;
     };
-    void remember(UndoStep::Kind kind, const QList<QPair<QUrl, QUrl>> &items);
-    void bin(const QList<QUrl> &urls, bool undoable);
+    using Binned = std::function<void(const QList<QPair<QUrl, QUrl>> &)>;
+    // A new action (fresh) clears what Redo could do; Redo itself does not.
+    void remember(UndoStep::Kind kind, const QList<QPair<QUrl, QUrl>> &items, bool fresh = true);
+    void bin(const QList<QUrl> &urls, const Binned &done);
+    static QString stepText(UndoStep::Kind kind, bool redo);
 
     Sharer *m_sharer;
     KCoreDirLister *m_bin;
     int m_binCount = 0;
     QSet<QUrl> m_cut;
     QList<UndoStep> m_undo;
+    QList<UndoStep> m_redo;
     QList<QVariantMap> m_prompts;
     QList<std::function<void(const QString &, bool)>> m_replies;
     QPointer<QObject> m_activeWindow;

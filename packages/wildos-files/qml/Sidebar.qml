@@ -231,7 +231,7 @@ Item {
                 DropArea {
                     id: placeDrop
                     anchors.fill: parent
-                    enabled: place.kind !== "computer" && place.url.toString().length > 0
+                    enabled: place.kind !== "computer" && place.kind !== "home" && place.url.toString().length > 0
                     onEntered: drag => drag.accept(drag.proposedAction)
                     onDropped: drop => sidebar.view.dropUrls(drop, place.url)
                 }

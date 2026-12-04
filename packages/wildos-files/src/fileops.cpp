@@ -775,10 +775,12 @@ void FileOps::transfer(const QList<QUrl> &urls, const QUrl &folder, bool move)
 
 void FileOps::trash(const QList<QUrl> &urls)
 {
-    bin(urls, true);
+    bin(urls, [this](const QList<QPair<QUrl, QUrl>> &binned) {
+        remember(UndoStep::Trash, binned);
+    });
 }
 
-void FileOps::bin(const QList<QUrl> &urls, bool undoable)
+void FileOps::bin(const QList<QUrl> &urls, const Binned &done)
 {
     if (urls.isEmpty()) {
         return;
@@ -801,9 +803,9 @@ void FileOps::bin(const QList<QUrl> &urls, bool undoable)
                 binned->append(qMakePair(from, to));
             }
         });
-        connect(job, &KJob::result, this, [this, job, local, binned, undoable] {
-            if (undoable) {
-                remember(UndoStep::Trash, *binned);
+        connect(job, &KJob::result, this, [this, job, local, binned, done] {
+            if (done) {
+                done(*binned);
             }
             if (!job->error() || job->error() == KIO::ERR_USER_CANCELED) {
                 return;
@@ -938,12 +940,15 @@ void FileOps::newFolder(const QUrl &folder)
     watchJob(job, QCoreApplication::translate("FileOps", "make a folder"));
 }
 
-void FileOps::remember(UndoStep::Kind kind, const QList<QPair<QUrl, QUrl>> &items)
+void FileOps::remember(UndoStep::Kind kind, const QList<QPair<QUrl, QUrl>> &items, bool fresh)
 {
     if (items.isEmpty()) {
         return;
     }
-    m_undo.append(UndoStep{kind, items});
+    if (fresh) {
+        m_redo.clear();
+    }
+    m_undo.append(UndoStep{kind, items, {}});
     // Further back than anyone retraces their steps.
     while (m_undo.size() > 20) {
         m_undo.removeFirst();
@@ -951,24 +956,31 @@ void FileOps::remember(UndoStep::Kind kind, const QList<QPair<QUrl, QUrl>> &item
     Q_EMIT undoChanged();
 }
 
+QString FileOps::stepText(UndoStep::Kind kind, bool redo)
+{
+    switch (kind) {
+    case UndoStep::Move:
+        return redo ? QCoreApplication::translate("FileOps", "Redo move") : QCoreApplication::translate("FileOps", "Undo move");
+    case UndoStep::Copy:
+        return redo ? QCoreApplication::translate("FileOps", "Redo copy") : QCoreApplication::translate("FileOps", "Undo copy");
+    case UndoStep::Rename:
+        return redo ? QCoreApplication::translate("FileOps", "Redo rename") : QCoreApplication::translate("FileOps", "Undo rename");
+    case UndoStep::Trash:
+        return redo ? QCoreApplication::translate("FileOps", "Redo delete") : QCoreApplication::translate("FileOps", "Undo delete");
+    case UndoStep::NewFolder:
+        return redo ? QCoreApplication::translate("FileOps", "Redo new folder") : QCoreApplication::translate("FileOps", "Undo new folder");
+    }
+    return redo ? QCoreApplication::translate("FileOps", "Redo") : QCoreApplication::translate("FileOps", "Undo");
+}
+
 QString FileOps::undoText() const
 {
-    if (m_undo.isEmpty()) {
-        return QCoreApplication::translate("FileOps", "Undo");
-    }
-    switch (m_undo.constLast().kind) {
-    case UndoStep::Move:
-        return QCoreApplication::translate("FileOps", "Undo move");
-    case UndoStep::Copy:
-        return QCoreApplication::translate("FileOps", "Undo copy");
-    case UndoStep::Rename:
-        return QCoreApplication::translate("FileOps", "Undo rename");
-    case UndoStep::Trash:
-        return QCoreApplication::translate("FileOps", "Undo delete");
-    case UndoStep::NewFolder:
-        return QCoreApplication::translate("FileOps", "Undo new folder");
-    }
-    return QCoreApplication::translate("FileOps", "Undo");
+    return m_undo.isEmpty() ? QCoreApplication::translate("FileOps", "Undo") : stepText(m_undo.constLast().kind, false);
+}
+
+QString FileOps::redoText() const
+{
+    return m_redo.isEmpty() ? QCoreApplication::translate("FileOps", "Redo") : stepText(m_redo.constLast().kind, true);
 }
 
 void FileOps::undo()
@@ -977,6 +989,11 @@ void FileOps::undo()
         return;
     }
     const UndoStep step = m_undo.takeLast();
+    // A copy or new folder is ready to redo once the Recycle Bin says
+    // where it went.
+    if (step.kind != UndoStep::Copy && step.kind != UndoStep::NewFolder) {
+        m_redo.append(step);
+    }
     Q_EMIT undoChanged();
 
     switch (step.kind) {
@@ -1029,7 +1046,15 @@ void FileOps::undo()
                 made.append(item.second);
             }
         }
-        bin(made, false);
+        bin(made, [this, step](const QList<QPair<QUrl, QUrl>> &binned) {
+            if (binned.isEmpty()) {
+                return;
+            }
+            UndoStep undone = step;
+            undone.binned = binned;
+            m_redo.append(undone);
+            Q_EMIT undoChanged();
+        });
         break;
     }
     case UndoStep::Trash: {
@@ -1071,6 +1096,80 @@ void FileOps::undo()
             return;
         }
         restore(binned);
+        break;
+    }
+    }
+}
+
+void FileOps::redo()
+{
+    if (m_redo.isEmpty()) {
+        return;
+    }
+    const UndoStep step = m_redo.takeLast();
+    Q_EMIT undoChanged();
+
+    switch (step.kind) {
+    case UndoStep::Move:
+    case UndoStep::Rename: {
+        // The same moves again, grouped by the folder they go to.
+        QHash<QUrl, QList<QUrl>> together;
+        for (const auto &item : step.items) {
+            const QUrl from = item.first;
+            const QUrl to = item.second;
+            const QUrl folder = KIO::upUrl(to).adjusted(QUrl::StripTrailingSlash);
+            if (from.fileName() == to.fileName()) {
+                together[folder].append(from);
+                continue;
+            }
+            auto job = KIO::moveAs(from, to, KIO::HideProgressInfo);
+            job->setUiDelegate(delegate());
+            connect(job, &KJob::result, this, [this, job, folder, to] {
+                if (!job->error()) {
+                    Q_EMIT created(folder, {to}, false);
+                }
+            });
+            watchJob(job, QCoreApplication::translate("FileOps", "move files"));
+        }
+        for (auto it = together.cbegin(); it != together.cend(); ++it) {
+            const QUrl folder = it.key();
+            QList<QUrl> there;
+            for (const QUrl &from : it.value()) {
+                there.append(childUrl(folder, from.fileName()));
+            }
+            auto job = KIO::move(it.value(), folder);
+            job->setUiDelegate(delegate());
+            connect(job, &KJob::result, this, [this, job, folder, there] {
+                if (!job->error()) {
+                    Q_EMIT created(folder, there, false);
+                }
+            });
+            watchJob(job, QCoreApplication::translate("FileOps", "move files"));
+        }
+        remember(step.kind, step.items, false);
+        break;
+    }
+    case UndoStep::Copy:
+    case UndoStep::NewFolder: {
+        // What Undo put in the Recycle Bin comes back out.
+        QList<QUrl> inBin;
+        QList<QPair<QUrl, QUrl>> items;
+        for (const auto &item : step.binned) {
+            inBin.append(item.second);
+            items.append({QUrl(), item.first});
+        }
+        restore(inBin);
+        remember(step.kind, items, false);
+        break;
+    }
+    case UndoStep::Trash: {
+        QList<QUrl> back;
+        for (const auto &item : step.items) {
+            back.append(item.first);
+        }
+        bin(back, [this](const QList<QPair<QUrl, QUrl>> &binned) {
+            remember(UndoStep::Trash, binned, false);
+        });
         break;
     }
     }

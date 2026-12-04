@@ -14,6 +14,10 @@ Item {
         if (folder.errorText.length > 0) {
             return folder.errorText;
         }
+        // Home says so under Quick access itself.
+        if (folder.kind === "home" && folder.searchText.length === 0) {
+            return "";
+        }
         if (folder.count > 0 || (folder.loading && folder.searchText.length === 0)) {
             return "";
         }

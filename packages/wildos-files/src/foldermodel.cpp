@@ -3,10 +3,14 @@
 #include "drives.h"
 #include "fileops.h"
 #include "format.h"
+#include "home.h"
 #include "settings.h"
 
 #include <KCoreDirLister>
 #include <KDesktopFile>
+#include <KFileMetaData/ExtractorCollection>
+#include <KFileMetaData/Properties>
+#include <KFileMetaData/SimpleExtractionResult>
 #include <KIO/ListJob>
 #include <KIO/PreviewJob>
 #include <KIO/UDSEntry>
@@ -14,10 +18,13 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QImageReader>
 #include <QLocale>
 #include <QMimeDatabase>
+#include <QPointer>
 #include <QStandardPaths>
 #include <QStorageInfo>
+#include <QtConcurrentRun>
 
 namespace
 {
@@ -46,6 +53,154 @@ bool isComputer(const QUrl &url)
     return url == FolderModel::computerUrl();
 }
 
+bool isHome(const QUrl &url)
+{
+    return url == Home::pageUrl();
+}
+
+// The home folder goes by its own name, as the user folder does on
+// Windows; "Home" is the page of recent and favourite files.
+QString homeName()
+{
+    return QDir::home().dirName();
+}
+
+// The columns that can be added to Details, in the order they are offered.
+const char *const extraIds[] = {"created", "dimensions", "length", "authors"};
+
+QString extraTitle(const QString &id)
+{
+    if (id == QLatin1String("created")) {
+        return QCoreApplication::translate("FolderModel", "Date created");
+    }
+    if (id == QLatin1String("dimensions")) {
+        return QCoreApplication::translate("FolderModel", "Dimensions");
+    }
+    if (id == QLatin1String("length")) {
+        return QCoreApplication::translate("FolderModel", "Length");
+    }
+    if (id == QLatin1String("authors")) {
+        return QCoreApplication::translate("FolderModel", "Authors");
+    }
+    return QString();
+}
+
+// Hours, minutes and seconds, the way Windows writes a song's length.
+QString duration(qint64 seconds)
+{
+    return QStringLiteral("%1:%2:%3")
+        .arg(seconds / 3600, 2, 10, QLatin1Char('0'))
+        .arg((seconds / 60) % 60, 2, 10, QLatin1Char('0'))
+        .arg(seconds % 60, 2, 10, QLatin1Char('0'));
+}
+
+bool isDocument(const QString &mime)
+{
+    return mime == QLatin1String("application/pdf") || mime == QLatin1String("application/epub+zip") || mime == QLatin1String("application/msword")
+        || mime.startsWith(QLatin1String("application/vnd.oasis.opendocument")) || mime.startsWith(QLatin1String("application/vnd.openxmlformats-officedocument"))
+        || mime.startsWith(QLatin1String("application/vnd.ms-"));
+}
+
+// File Explorer's groups for Date modified, oldest first; the rank orders
+// them.
+QString dateGroup(qint64 seconds, int *rank)
+{
+    const QDate today = QDate::currentDate();
+    const QDate day = seconds > 0 ? QDateTime::fromSecsSinceEpoch(seconds).toLocalTime().date() : QDate();
+    const int firstDay = int(QLocale::system().firstDayOfWeek());
+    const QDate weekStart = today.addDays(-((today.dayOfWeek() - firstDay + 7) % 7));
+    if (day.isValid() && day >= today) {
+        *rank = 7;
+        return QCoreApplication::translate("FolderModel", "Today");
+    }
+    if (day.isValid() && day == today.addDays(-1)) {
+        *rank = 6;
+        return QCoreApplication::translate("FolderModel", "Yesterday");
+    }
+    if (day.isValid() && day >= weekStart) {
+        *rank = 5;
+        return QCoreApplication::translate("FolderModel", "Earlier this week");
+    }
+    if (day.isValid() && day >= weekStart.addDays(-7)) {
+        *rank = 4;
+        return QCoreApplication::translate("FolderModel", "Last week");
+    }
+    if (day.isValid() && day.year() == today.year() && day.month() == today.month()) {
+        *rank = 3;
+        return QCoreApplication::translate("FolderModel", "Earlier this month");
+    }
+    const QDate lastMonth = today.addMonths(-1);
+    if (day.isValid() && day.year() == lastMonth.year() && day.month() == lastMonth.month()) {
+        *rank = 2;
+        return QCoreApplication::translate("FolderModel", "Last month");
+    }
+    if (day.isValid() && day.year() == today.year()) {
+        *rank = 1;
+        return QCoreApplication::translate("FolderModel", "Earlier this year");
+    }
+    *rank = 0;
+    return QCoreApplication::translate("FolderModel", "A long time ago");
+}
+
+// File Explorer's size groups, smallest first.
+QString sizeGroup(qint64 bytes, int *rank)
+{
+    constexpr qint64 kb = 1024;
+    constexpr qint64 mb = 1024 * kb;
+    constexpr qint64 gb = 1024 * mb;
+    if (bytes <= 0) {
+        *rank = 0;
+        return QCoreApplication::translate("FolderModel", "Empty");
+    }
+    if (bytes < 16 * kb) {
+        *rank = 1;
+        return QCoreApplication::translate("FolderModel", "Tiny (under 16 KB)");
+    }
+    if (bytes < mb) {
+        *rank = 2;
+        return QCoreApplication::translate("FolderModel", "Small (16 KB to 1 MB)");
+    }
+    if (bytes < 128 * mb) {
+        *rank = 3;
+        return QCoreApplication::translate("FolderModel", "Medium (1 to 128 MB)");
+    }
+    if (bytes < gb) {
+        *rank = 4;
+        return QCoreApplication::translate("FolderModel", "Large (128 MB to 1 GB)");
+    }
+    if (bytes < 4 * gb) {
+        *rank = 5;
+        return QCoreApplication::translate("FolderModel", "Huge (1 to 4 GB)");
+    }
+    *rank = 6;
+    return QCoreApplication::translate("FolderModel", "Gigantic (over 4 GB)");
+}
+
+// File Explorer's name groups: digits, three runs of letters, the rest.
+QString nameGroup(const QString &name, int *rank)
+{
+    const QString plain = name.normalized(QString::NormalizationForm_D);
+    const QChar first = plain.isEmpty() ? QChar() : plain.at(0).toUpper();
+    if (first.isDigit()) {
+        *rank = 0;
+        return QStringLiteral("0 - 9");
+    }
+    if (first >= QLatin1Char('A') && first <= QLatin1Char('H')) {
+        *rank = 1;
+        return QStringLiteral("A - H");
+    }
+    if (first >= QLatin1Char('I') && first <= QLatin1Char('P')) {
+        *rank = 2;
+        return QStringLiteral("I - P");
+    }
+    if (first >= QLatin1Char('Q') && first <= QLatin1Char('Z')) {
+        *rank = 3;
+        return QStringLiteral("Q - Z");
+    }
+    *rank = 4;
+    return QCoreApplication::translate("FolderModel", "Other");
+}
+
 bool isUnder(const QString &path, const QString &root)
 {
     return path == root || path.startsWith(root.endsWith(QLatin1Char('/')) ? root : root + QLatin1Char('/'));
@@ -57,8 +212,7 @@ QString friendlyPath(const QString &path)
 {
     const QString home = homePath();
     if (isUnder(path, home)) {
-        const QString rest = path.mid(home.size());
-        return rest.isEmpty() ? QCoreApplication::translate("FolderModel", "Home") : QCoreApplication::translate("FolderModel", "Home") + rest;
+        return homeName() + path.mid(home.size());
     }
     const Drive drive = Drives::instance()->driveFor(path);
     const QString root = drive.mountPath == QStringLiteral("/") ? QString() : drive.mountPath;
@@ -107,6 +261,11 @@ QUrl FolderModel::binUrl()
     return QUrl(QStringLiteral("trash:/"));
 }
 
+QUrl FolderModel::homeUrl()
+{
+    return Home::pageUrl();
+}
+
 FolderModel::FolderModel(QObject *parent)
     : QAbstractListModel(parent)
     , m_lister(new KCoreDirLister(this))
@@ -152,7 +311,18 @@ FolderModel::FolderModel(QObject *parent)
         }
         rebuild();
     });
-    connect(settings, &Settings::viewsChanged, this, &FolderModel::viewModeChanged);
+    connect(settings, &Settings::viewsChanged, this, [this] {
+        Q_EMIT viewModeChanged();
+        // Groups show only in Details.
+        if (groupingWanted() != m_grouping) {
+            rebuild();
+        }
+    });
+    connect(Home::instance(), &Home::changed, this, [this] {
+        if (isHome(m_url)) {
+            rebuild();
+        }
+    });
     connect(FileOps::instance(), &FileOps::clipboardChanged, this, [this] {
         if (!m_rows.isEmpty()) {
             Q_EMIT dataChanged(index(0), index(int(m_rows.size()) - 1), {FadedRole});
@@ -184,6 +354,7 @@ FolderModel::FolderModel(QObject *parent)
 FolderModel::~FolderModel()
 {
     stopSearch();
+    Home::instance()->detach(this);
 }
 
 int FolderModel::rowCount(const QModelIndex &parent) const
@@ -212,6 +383,9 @@ QHash<int, QByteArray> FolderModel::roleNames() const
         {MimeRole, "mimeType"},
         {ChipRole, "chip"},
         {RemovableRole, "removable"},
+        {GroupRole, "group"},
+        {CollapsedRole, "collapsed"},
+        {ExtraRole, "extra"},
     };
 }
 
@@ -259,6 +433,18 @@ QVariant FolderModel::data(const QModelIndex &index, int role) const
         return e.chip;
     case RemovableRole:
         return e.removable;
+    case GroupRole:
+        return e.group;
+    case CollapsedRole:
+        return !e.group.isEmpty() && m_collapsed.contains(e.group);
+    case ExtraRole: {
+        QStringList texts;
+        const QStringList columns = extraColumns();
+        for (const QString &id : columns) {
+            texts.append(extraText(e, id));
+        }
+        return texts;
+    }
     }
     return {};
 }
@@ -267,6 +453,9 @@ QString FolderModel::kind() const
 {
     if (isComputer(m_url)) {
         return QStringLiteral("computer");
+    }
+    if (isHome(m_url)) {
+        return QStringLiteral("home");
     }
     if (isBin(m_url)) {
         return QStringLiteral("bin");
@@ -278,6 +467,9 @@ QString FolderModel::title() const
 {
     if (isComputer(m_url)) {
         return QCoreApplication::translate("FolderModel", "This computer");
+    }
+    if (isHome(m_url)) {
+        return QCoreApplication::translate("FolderModel", "Home");
     }
     if (isBin(m_url)) {
         const QString path = m_url.path();
@@ -295,7 +487,7 @@ QString FolderModel::title() const
         const QString path = m_url.toLocalFile();
         const QString clean = QDir::cleanPath(path);
         if (clean == homePath()) {
-            return QCoreApplication::translate("FolderModel", "Home");
+            return homeName();
         }
         const auto drives = Drives::instance()->list();
         for (const Drive &drive : drives) {
@@ -313,6 +505,9 @@ QString FolderModel::iconName() const
 {
     if (isComputer(m_url)) {
         return QStringLiteral("computer");
+    }
+    if (isHome(m_url)) {
+        return QStringLiteral("user-home");
     }
     if (isBin(m_url) && (m_url.path().isEmpty() || m_url.path() == QStringLiteral("/"))) {
         return m_rows.isEmpty() ? QStringLiteral("user-trash") : QStringLiteral("user-trash-full");
@@ -333,6 +528,9 @@ QString FolderModel::editText() const
 {
     if (isComputer(m_url)) {
         return QCoreApplication::translate("FolderModel", "This computer");
+    }
+    if (isHome(m_url)) {
+        return QCoreApplication::translate("FolderModel", "Home");
     }
     if (isBin(m_url)) {
         return QCoreApplication::translate("FolderModel", "Recycle Bin");
@@ -360,6 +558,10 @@ QVariantList FolderModel::crumbs() const
         add(QCoreApplication::translate("FolderModel", "This computer"), computerUrl());
         return list;
     }
+    if (isHome(m_url)) {
+        add(QCoreApplication::translate("FolderModel", "Home"), homeUrl());
+        return list;
+    }
     if (isBin(m_url)) {
         add(QCoreApplication::translate("FolderModel", "Recycle Bin"), binUrl());
         const QStringList parts = m_url.path().split(QLatin1Char('/'), Qt::SkipEmptyParts);
@@ -380,7 +582,7 @@ QVariantList FolderModel::crumbs() const
         QString base;
         if (isUnder(path, homePath())) {
             base = homePath();
-            add(QCoreApplication::translate("FolderModel", "Home"), QUrl::fromLocalFile(base));
+            add(homeName(), QUrl::fromLocalFile(base));
         } else {
             const Drive drive = Drives::instance()->driveFor(path);
             base = drive.mountPath;
@@ -420,7 +622,7 @@ bool FolderModel::writable() const
     if (m_url.isLocalFile()) {
         return QFileInfo(m_url.toLocalFile()).isWritable();
     }
-    if (isBin(m_url) || isComputer(m_url)) {
+    if (isBin(m_url) || isComputer(m_url) || isHome(m_url)) {
         return false;
     }
     const KFileItem root = m_lister->rootItem();
@@ -429,7 +631,7 @@ bool FolderModel::writable() const
 
 QString FolderModel::scope() const
 {
-    if (isComputer(m_url)) {
+    if (isComputer(m_url) || isHome(m_url)) {
         return QString();
     }
     if (isBin(m_url)) {
@@ -457,7 +659,7 @@ QString FolderModel::scope() const
 
 QString FolderModel::scopeDetail() const
 {
-    if (isComputer(m_url)) {
+    if (isComputer(m_url) || isHome(m_url)) {
         return QString();
     }
     if (isBin(m_url) || (m_url.isLocalFile() && isUnder(QDir::cleanPath(m_url.toLocalFile()), homePath()))) {
@@ -490,15 +692,251 @@ QStringList FolderModel::columnTitles() const
     if (isBin(m_url)) {
         return {QCoreApplication::translate("FolderModel", "Name"), QCoreApplication::translate("FolderModel", "Date deleted"), QCoreApplication::translate("FolderModel", "Original location"), QCoreApplication::translate("FolderModel", "Size")};
     }
-    if (!m_searchText.isEmpty()) {
-        return {QCoreApplication::translate("FolderModel", "Name"), QCoreApplication::translate("FolderModel", "Date modified"), QCoreApplication::translate("FolderModel", "Folder"), QCoreApplication::translate("FolderModel", "Size")};
+    if (isHome(m_url)) {
+        // Favourites show when they were changed, Recent when they were
+        // opened.
+        return {QCoreApplication::translate("FolderModel", "Name"), QCoreApplication::translate("FolderModel", "Date"), QCoreApplication::translate("FolderModel", "File location"), QCoreApplication::translate("FolderModel", "Size")};
     }
-    return {QCoreApplication::translate("FolderModel", "Name"), QCoreApplication::translate("FolderModel", "Date modified"), QCoreApplication::translate("FolderModel", "Type"), QCoreApplication::translate("FolderModel", "Size")};
+    QStringList titles;
+    if (!m_searchText.isEmpty()) {
+        titles = {QCoreApplication::translate("FolderModel", "Name"), QCoreApplication::translate("FolderModel", "Date modified"), QCoreApplication::translate("FolderModel", "Folder"), QCoreApplication::translate("FolderModel", "Size")};
+    } else {
+        titles = {QCoreApplication::translate("FolderModel", "Name"), QCoreApplication::translate("FolderModel", "Date modified"), QCoreApplication::translate("FolderModel", "Type"), QCoreApplication::translate("FolderModel", "Size")};
+    }
+    const QStringList extra = extraColumns();
+    for (const QString &id : extra) {
+        titles.append(extraTitle(id));
+    }
+    return titles;
+}
+
+QStringList FolderModel::extraColumns() const
+{
+    return isComputer(m_url) || isBin(m_url) || isHome(m_url) ? QStringList() : m_extra;
+}
+
+QVariantList FolderModel::columnChoices() const
+{
+    QVariantList list;
+    const QStringList titles = columnTitles();
+    for (int i = 0; i < 4 && i < titles.size(); ++i) {
+        list.append(QVariantMap{{QStringLiteral("id"), QString()}, {QStringLiteral("title"), titles.at(i)}, {QStringLiteral("checked"), true}, {QStringLiteral("fixed"), true}});
+    }
+    if (isComputer(m_url) || isBin(m_url) || isHome(m_url)) {
+        return list;
+    }
+    for (const char *raw : extraIds) {
+        const QString id = QString::fromLatin1(raw);
+        list.append(QVariantMap{{QStringLiteral("id"), id}, {QStringLiteral("title"), extraTitle(id)}, {QStringLiteral("checked"), m_extra.contains(id)}, {QStringLiteral("fixed"), false}});
+    }
+    return list;
+}
+
+void FolderModel::toggleColumn(const QString &id)
+{
+    if (extraTitle(id).isEmpty() || isComputer(m_url) || isBin(m_url) || isHome(m_url)) {
+        return;
+    }
+    const int at = int(m_extra.indexOf(id));
+    if (at >= 0) {
+        m_extra.removeAt(at);
+        // Sorted by the column taken away: back to the name. One after it
+        // moves along with its column.
+        if (m_sortColumn == 4 + at) {
+            m_sortColumn = 0;
+            m_descending = false;
+            Settings::instance()->setSortFor(m_url, m_sortColumn, m_descending);
+            Q_EMIT sortChanged();
+        } else if (m_sortColumn > 4 + at) {
+            m_sortColumn -= 1;
+            Settings::instance()->setSortFor(m_url, m_sortColumn, m_descending);
+            Q_EMIT sortChanged();
+        }
+    } else {
+        // Kept in the order the menu offers them.
+        m_extra.append(id);
+        QStringList ordered;
+        for (const char *raw : extraIds) {
+            if (m_extra.contains(QString::fromLatin1(raw))) {
+                ordered.append(QString::fromLatin1(raw));
+            }
+        }
+        const QString sortedId = m_sortColumn >= 4 ? m_extra.value(m_sortColumn - 4) : QString();
+        m_extra = ordered;
+        if (!sortedId.isEmpty()) {
+            m_sortColumn = 4 + int(m_extra.indexOf(sortedId));
+            Settings::instance()->setSortFor(m_url, m_sortColumn, m_descending);
+            Q_EMIT sortChanged();
+        }
+    }
+    Settings::instance()->setColumnsFor(m_url, m_extra);
+    Q_EMIT columnsChanged();
+    if (!m_rows.isEmpty()) {
+        Q_EMIT dataChanged(index(0), index(int(m_rows.size()) - 1), {ExtraRole});
+    }
+    loadDetails();
+}
+
+QString FolderModel::extraText(const Entry &e, const QString &id) const
+{
+    if (id == QLatin1String("created")) {
+        return e.created > 0 ? Format::date(QDateTime::fromSecsSinceEpoch(e.created)) : QString();
+    }
+    if (id == QLatin1String("dimensions")) {
+        return e.dimensions;
+    }
+    if (id == QLatin1String("length")) {
+        return e.seconds >= 0 ? duration(e.seconds) : QString();
+    }
+    if (id == QLatin1String("authors")) {
+        return e.authors;
+    }
+    return QString();
+}
+
+int FolderModel::compareExtra(const Entry &a, const Entry &b, const QString &id) const
+{
+    auto order = [](qint64 x, qint64 y) {
+        return x < y ? -1 : x > y ? 1 : 0;
+    };
+    if (id == QLatin1String("created")) {
+        return order(a.created, b.created);
+    }
+    if (id == QLatin1String("dimensions")) {
+        return order(a.pixels, b.pixels);
+    }
+    if (id == QLatin1String("length")) {
+        return order(a.seconds, b.seconds);
+    }
+    if (id == QLatin1String("authors")) {
+        return m_collator.compare(a.authors, b.authors);
+    }
+    return 0;
+}
+
+// Dimensions, length and authors mean opening each file, so they are read
+// on a worker thread once the folder is listed, and fill in as they come.
+void FolderModel::loadDetails()
+{
+    const int generation = ++m_detailsGeneration;
+    const QStringList columns = extraColumns();
+    const bool dimensions = columns.contains(QLatin1String("dimensions"));
+    const bool length = columns.contains(QLatin1String("length"));
+    const bool authors = columns.contains(QLatin1String("authors"));
+    if (!dimensions && !length && !authors) {
+        return;
+    }
+    QList<QPair<QUrl, QString>> files;
+    for (const Entry &e : std::as_const(m_base)) {
+        if (e.isDir || !e.url.isLocalFile()) {
+            continue;
+        }
+        const bool picture = e.mime.startsWith(QLatin1String("image/"));
+        const bool media = e.mime.startsWith(QLatin1String("video/")) || e.mime.startsWith(QLatin1String("audio/"));
+        if ((dimensions && (picture || e.mime.startsWith(QLatin1String("video/")))) || (length && media)
+            || (authors && (isDocument(e.mime) || e.mime.startsWith(QLatin1String("audio/"))))) {
+            files.append({e.url, e.mime});
+        }
+        // A folder of thousands of photos fills in the first few thousand.
+        if (files.size() >= 3000) {
+            break;
+        }
+    }
+    if (files.isEmpty()) {
+        return;
+    }
+    struct Found {
+        QString dimensions;
+        qint64 pixels = -1;
+        qint64 seconds = -1;
+        QString authors;
+    };
+    QPointer<FolderModel> self(this);
+    (void)QtConcurrent::run([self, generation, files, dimensions, length, authors] {
+        KFileMetaData::ExtractorCollection collection;
+        QHash<QUrl, Found> found;
+        for (const auto &[url, mime] : files) {
+            if (!self || self->m_detailsGeneration != generation) {
+                return;
+            }
+            const QString path = url.toLocalFile();
+            Found f;
+            if (dimensions && mime.startsWith(QLatin1String("image/"))) {
+                // Only the header is read.
+                const QSize size = QImageReader(path).size();
+                if (size.isValid()) {
+                    f.dimensions = QStringLiteral("%1 x %2").arg(size.width()).arg(size.height());
+                    f.pixels = qint64(size.width()) * size.height();
+                }
+            }
+            const bool needsExtractor = (dimensions && mime.startsWith(QLatin1String("video/"))) || (length && (mime.startsWith(QLatin1String("video/")) || mime.startsWith(QLatin1String("audio/"))))
+                || (authors && !mime.startsWith(QLatin1String("image/")));
+            if (needsExtractor) {
+                KFileMetaData::SimpleExtractionResult result(path, mime, KFileMetaData::ExtractionResult::ExtractMetaData);
+                const auto extractors = collection.fetchExtractors(mime);
+                for (KFileMetaData::Extractor *extractor : extractors) {
+                    extractor->extract(&result);
+                }
+                const auto properties = result.properties();
+                const int width = properties.value(KFileMetaData::Property::Width).toInt();
+                const int height = properties.value(KFileMetaData::Property::Height).toInt();
+                if (dimensions && width > 0 && height > 0 && f.pixels < 0) {
+                    f.dimensions = QStringLiteral("%1 x %2").arg(width).arg(height);
+                    f.pixels = qint64(width) * height;
+                }
+                if (length && properties.contains(KFileMetaData::Property::Duration)) {
+                    f.seconds = qint64(properties.value(KFileMetaData::Property::Duration).toDouble());
+                }
+                if (authors) {
+                    QStringList names;
+                    for (const auto property : {KFileMetaData::Property::Author, KFileMetaData::Property::Artist}) {
+                        const auto values = properties.values(property);
+                        for (const QVariant &value : values) {
+                            const QString name = value.toString().trimmed();
+                            if (!name.isEmpty() && !names.contains(name)) {
+                                names.append(name);
+                            }
+                        }
+                        if (!names.isEmpty()) {
+                            break;
+                        }
+                    }
+                    f.authors = names.join(QStringLiteral("; "));
+                }
+            }
+            found.insert(url, f);
+        }
+        QMetaObject::invokeMethod(qApp, [self, generation, found] {
+            if (!self || self->m_detailsGeneration != generation) {
+                return;
+            }
+            auto apply = [&found](QList<Entry> &entries) {
+                for (Entry &e : entries) {
+                    const auto it = found.constFind(e.url);
+                    if (it != found.cend()) {
+                        e.dimensions = it->dimensions;
+                        e.pixels = it->pixels;
+                        e.seconds = it->seconds;
+                        e.authors = it->authors;
+                    }
+                }
+            };
+            apply(self->m_base);
+            if (self->m_sortColumn >= 4) {
+                self->rebuild();
+                return;
+            }
+            apply(self->m_rows);
+            if (!self->m_rows.isEmpty()) {
+                Q_EMIT self->dataChanged(self->index(0), self->index(int(self->m_rows.size()) - 1), {ExtraRole});
+            }
+        });
+    });
 }
 
 bool FolderModel::canGoUp() const
 {
-    if (isComputer(m_url)) {
+    if (isComputer(m_url) || isHome(m_url)) {
         return false;
     }
     if (isBin(m_url)) {
@@ -523,6 +961,7 @@ QVariantList FolderModel::recent() const
         list.append(QVariantMap{{QStringLiteral("url"), *it},
                                 {QStringLiteral("name"), it->isLocalFile() ? friendlyPath(QDir::cleanPath(it->toLocalFile()))
                                                          : isComputer(*it) ? QCoreApplication::translate("FolderModel", "This computer")
+                                                         : isHome(*it) ? QCoreApplication::translate("FolderModel", "Home")
                                                          : isBin(*it) ? QCoreApplication::translate("FolderModel", "Recycle Bin")
                                                                       : it->toDisplayString()}});
     }
@@ -531,12 +970,16 @@ QVariantList FolderModel::recent() const
 
 QString FolderModel::viewMode() const
 {
+    // Home lists its files in rows under Quick access, as Windows does.
+    if (isHome(m_url)) {
+        return QStringLiteral("details");
+    }
     return Settings::instance()->viewFor(m_url);
 }
 
 void FolderModel::setViewMode(const QString &mode)
 {
-    if (mode != viewMode()) {
+    if (!isHome(m_url) && mode != viewMode()) {
         Settings::instance()->setViewFor(m_url, mode);
     }
 }
@@ -597,7 +1040,7 @@ bool FolderModel::openText(const QString &input)
         return true;
     }
     if (lower == QStringLiteral("home") || lower == tr("Home").toLower()) {
-        openUrl(QUrl::fromLocalFile(homePath()));
+        openUrl(homeUrl());
         return true;
     }
     if (text.startsWith(QLatin1Char('~'))) {
@@ -679,8 +1122,20 @@ void FolderModel::navigate(const QUrl &target, bool record)
     const int sortedBy = m_sortColumn;
     const bool wasDescending = m_descending;
     Settings::instance()->sortFor(m_url, &m_sortColumn, &m_descending);
+    m_extra = Settings::instance()->columnsFor(m_url);
+    m_extra.removeIf([](const QString &id) {
+        return extraTitle(id).isEmpty();
+    });
+    if (m_sortColumn >= 4 + extraColumns().size()) {
+        m_sortColumn = 0;
+        m_descending = false;
+    }
+    Settings::instance()->groupFor(m_url, &m_groupBy, &m_groupDescending);
+    m_collapsed.clear();
+    ++m_detailsGeneration;
     setError(QString());
     rebuild();
+    Q_EMIT groupChanged();
 
     if (m_sortColumn != sortedBy || m_descending != wasDescending) {
         Q_EMIT sortChanged();
@@ -691,6 +1146,14 @@ void FolderModel::navigate(const QUrl &target, bool record)
     Q_EMIT historyChanged();
     Q_EMIT viewModeChanged();
 
+    if (isHome(url)) {
+        m_lister->stop();
+        setLoading(false);
+        Home::instance()->attach(this);
+        rebuild();
+        return;
+    }
+    Home::instance()->detach(this);
     if (isComputer(url)) {
         Drives::instance()->refresh();
         m_lister->stop();
@@ -698,6 +1161,7 @@ void FolderModel::navigate(const QUrl &target, bool record)
         rebuild();
         return;
     }
+    Home::instance()->recordVisit(url);
     m_lister->openUrl(url, KCoreDirLister::NoFlags);
 }
 
@@ -747,6 +1211,10 @@ void FolderModel::up()
 
 void FolderModel::refresh()
 {
+    if (isHome(m_url)) {
+        Home::instance()->refresh();
+        return;
+    }
     if (isComputer(m_url)) {
         Drives::instance()->refresh();
         rebuild();
@@ -837,6 +1305,9 @@ FolderModel::Entry FolderModel::makeEntry(const KFileItem &item, const QString &
     e.icon = icon + QLatin1Char(',') + (e.isDir ? QStringLiteral("folder") : mime.genericIconName());
     const QDateTime modified = item.time(KFileItem::ModificationTime);
     e.modified = modified.isValid() ? modified.toSecsSinceEpoch() : 0;
+    const QDateTime created = item.time(KFileItem::CreationTime);
+    e.created = created.isValid() ? created.toSecsSinceEpoch() : 0;
+    e.typeName = Format::typeName(mime, e.isDir);
     e.sizeKey = e.isDir ? -1 : qint64(item.size());
     e.sizeText = e.isDir ? QString() : Format::size(e.sizeKey);
     // Programs (a Windows .exe, an AppImage) show their own icon whatever
@@ -858,7 +1329,7 @@ FolderModel::Entry FolderModel::makeEntry(const KFileItem &item, const QString &
         if (!relativeDir.isNull()) {
             e.col3 = relativeDir.isEmpty() ? title() : title() + QLatin1Char('/') + relativeDir;
         } else {
-            e.col3 = Format::typeName(mime, e.isDir);
+            e.col3 = e.typeName;
         }
     }
     applyName(e);
@@ -934,6 +1405,16 @@ bool FolderModel::lessThan(const Entry &a, const Entry &b) const
         // The system disk leads, then drives in the order they appeared.
         return false;
     }
+    if (m_grouping) {
+        // Grouped by size, folders have no size and come first.
+        if (m_groupBy == 4 && a.isDir != b.isDir) {
+            return a.isDir;
+        }
+        const int g = m_groupBy == 3 ? m_collator.compare(a.group, b.group) : a.groupRank < b.groupRank ? -1 : a.groupRank > b.groupRank ? 1 : 0;
+        if (g != 0) {
+            return m_groupDescending ? g > 0 : g < 0;
+        }
+    }
     if (a.isDir != b.isDir) {
         return a.isDir;
     }
@@ -948,7 +1429,10 @@ bool FolderModel::lessThan(const Entry &a, const Entry &b) const
     case 3:
         c = a.sizeKey < b.sizeKey ? -1 : a.sizeKey > b.sizeKey ? 1 : 0;
         break;
+    case 0:
+        break;
     default:
+        c = compareExtra(a, b, m_extra.value(m_sortColumn - 4));
         break;
     }
     if (c == 0) {
@@ -977,8 +1461,17 @@ void FolderModel::rebuild()
     const QUrl anchorUrl = (m_anchor >= 0 && m_anchor < m_rows.size()) ? m_rows.at(m_anchor).url : QUrl();
 
     QList<Entry> rows;
+    m_grouping = groupingWanted();
     if (isComputer(m_url)) {
         rows = driveEntries();
+    } else if (isHome(m_url)) {
+        // Favourites, then Recent newest first: an order of their own.
+        const QList<Entry> home = homeEntries();
+        for (const Entry &e : home) {
+            if (matchesSearch(e)) {
+                rows.append(e);
+            }
+        }
     } else {
         rows.reserve(m_base.size() + m_deep.size());
         const bool searching = !m_searchText.isEmpty();
@@ -999,9 +1492,14 @@ void FolderModel::rebuild()
             }
         }
     }
-    std::stable_sort(rows.begin(), rows.end(), [this](const Entry &a, const Entry &b) {
-        return lessThan(a, b);
-    });
+    if (!isHome(m_url)) {
+        for (Entry &e : rows) {
+            assignGroup(e);
+        }
+        std::stable_sort(rows.begin(), rows.end(), [this](const Entry &a, const Entry &b) {
+            return lessThan(a, b);
+        });
+    }
     for (Entry &e : rows) {
         e.selected = selected.contains(e.url);
     }
@@ -1026,10 +1524,153 @@ void FolderModel::rebuild()
     Q_EMIT countChanged();
     Q_EMIT currentIndexChanged();
     Q_EMIT selectionChanged();
+    Q_EMIT groupChanged();
+}
+
+bool FolderModel::groupingWanted() const
+{
+    return m_groupBy > 0 && kind() == QLatin1String("folder") && viewMode() == QLatin1String("details");
+}
+
+void FolderModel::assignGroup(Entry &e) const
+{
+    if (!m_grouping) {
+        e.group.clear();
+        e.groupRank = 0;
+        return;
+    }
+    switch (m_groupBy) {
+    case 1:
+        e.group = nameGroup(e.name, &e.groupRank);
+        break;
+    case 2:
+        e.group = dateGroup(e.modified, &e.groupRank);
+        break;
+    case 3:
+        e.group = e.typeName;
+        e.groupRank = 0;
+        break;
+    case 4:
+        if (e.isDir) {
+            e.group = QCoreApplication::translate("FolderModel", "Folders");
+            e.groupRank = -1;
+        } else {
+            e.group = sizeGroup(e.sizeKey, &e.groupRank);
+        }
+        break;
+    default:
+        e.group.clear();
+        break;
+    }
+}
+
+QList<FolderModel::Entry> FolderModel::homeEntries() const
+{
+    QList<Entry> list;
+    const Home *home = Home::instance();
+    auto where = [](const QUrl &url) {
+        if (url.isLocalFile()) {
+            return friendlyPath(QFileInfo(url.toLocalFile()).absolutePath());
+        }
+        return KIO::upUrl(url).toDisplayString(QUrl::PreferLocalFile | QUrl::StripTrailingSlash);
+    };
+    const auto favourites = home->favourites();
+    for (const Home::File &file : favourites) {
+        Entry e = makeEntry(KFileItem(file.entry, file.url));
+        e.col3 = where(file.url);
+        e.group = QCoreApplication::translate("FolderModel", "Favourites");
+        list.append(e);
+    }
+    const auto recent = home->recent();
+    for (const Home::File &file : recent) {
+        Entry e = makeEntry(KFileItem(file.entry, file.url));
+        // When it was opened, which is what puts it here.
+        e.col2 = Format::date(file.when);
+        e.col2Key = file.when.toSecsSinceEpoch();
+        e.col3 = where(file.url);
+        e.group = QCoreApplication::translate("FolderModel", "Recent");
+        list.append(e);
+    }
+    return list;
+}
+
+bool FolderModel::hiddenAt(int row) const
+{
+    if (m_collapsed.isEmpty() || row < 0 || row >= m_rows.size()) {
+        return false;
+    }
+    const QString &group = m_rows.at(row).group;
+    return !group.isEmpty() && m_collapsed.contains(group);
+}
+
+void FolderModel::toggleGroup(const QString &group)
+{
+    if (group.isEmpty()) {
+        return;
+    }
+    if (!m_collapsed.remove(group)) {
+        m_collapsed.insert(group);
+        // What folds away stops being selected, so nothing unseen is
+        // copied or deleted.
+        bool changed = false;
+        for (Entry &e : m_rows) {
+            if (e.group == group && e.selected) {
+                e.selected = false;
+                changed = true;
+            }
+        }
+        if (changed) {
+            notifySelection();
+        }
+        if (hiddenAt(m_current)) {
+            setCurrentIndex(-1);
+        }
+    }
+    if (!m_rows.isEmpty()) {
+        Q_EMIT dataChanged(index(0), index(int(m_rows.size()) - 1), {CollapsedRole});
+    }
+    Q_EMIT groupChanged();
+}
+
+int FolderModel::groupSize(const QString &group) const
+{
+    return int(std::count_if(m_rows.cbegin(), m_rows.cend(), [&group](const Entry &e) {
+        return e.group == group;
+    }));
+}
+
+void FolderModel::setGroupBy(int by)
+{
+    by = std::clamp(by, 0, 4);
+    if (isComputer(m_url) || isBin(m_url) || isHome(m_url)) {
+        return;
+    }
+    if (by != m_groupBy) {
+        m_groupBy = by;
+        // Dates and sizes read best newest and largest first.
+        m_groupDescending = by == 2 || by == 4;
+        m_collapsed.clear();
+        Settings::instance()->setGroupFor(m_url, m_groupBy, m_groupDescending);
+    }
+    // Groups show in Details, as the board has them.
+    if (by > 0 && viewMode() != QLatin1String("details")) {
+        setViewMode(QStringLiteral("details"));
+    }
+    rebuild();
+}
+
+void FolderModel::setGroupDescending(bool descending)
+{
+    if (descending != m_groupDescending) {
+        m_groupDescending = descending;
+        Settings::instance()->setGroupFor(m_url, m_groupBy, m_groupDescending);
+        rebuild();
+    }
 }
 
 void FolderModel::insertEntry(Entry entry)
 {
+    assignGroup(entry);
     auto pos = std::lower_bound(m_rows.begin(), m_rows.end(), entry, [this](const Entry &a, const Entry &b) {
         return lessThan(a, b);
     });
@@ -1187,6 +1828,7 @@ void FolderModel::onRefreshItems(const QList<QPair<KFileItem, KFileItem>> &items
 void FolderModel::onCompleted()
 {
     setLoading(false);
+    loadDetails();
     if (isBin(m_url)) {
         Q_EMIT urlChanged();
     }
@@ -1245,7 +1887,7 @@ void FolderModel::setSearchText(const QString &text)
     if (wasEmpty != text.isEmpty()) {
         Q_EMIT columnsChanged();
     }
-    if (!text.isEmpty() && !isComputer(m_url) && !isBin(m_url)) {
+    if (!text.isEmpty() && !isComputer(m_url) && !isBin(m_url) && !isHome(m_url)) {
         m_searchDelay.start();
     }
 }
@@ -1352,13 +1994,14 @@ void FolderModel::setCurrentIndex(int row)
 
 void FolderModel::setSortColumn(int column)
 {
-    column = std::clamp(column, 0, 3);
-    if (column == m_sortColumn) {
+    column = std::clamp(column, 0, 3 + int(extraColumns().size()));
+    if (column == m_sortColumn || isHome(m_url)) {
         return;
     }
     m_sortColumn = column;
-    // Dates and sizes read best newest and largest first.
-    m_descending = column == 1 || column == 3;
+    // Dates, sizes and lengths read best newest and largest first.
+    const QString extra = column >= 4 ? m_extra.value(column - 4) : QString();
+    m_descending = column == 1 || column == 3 || (column >= 4 && extra != QLatin1String("authors"));
     Settings::instance()->setSortFor(m_url, m_sortColumn, m_descending);
     rebuild();
     Q_EMIT sortChanged();
@@ -1425,6 +2068,24 @@ void FolderModel::moveCurrent(int row, int modifiers)
         return;
     }
     row = std::clamp(row, 0, int(m_rows.size()) - 1);
+    // The keyboard steps over the items of a folded group.
+    if (hiddenAt(row)) {
+        const int step = row >= m_current ? 1 : -1;
+        int to = row;
+        while (hiddenAt(to)) {
+            to += step;
+        }
+        if (to < 0 || to >= m_rows.size()) {
+            to = row;
+            while (hiddenAt(to)) {
+                to -= step;
+            }
+        }
+        if (to < 0 || to >= m_rows.size()) {
+            return;
+        }
+        row = to;
+    }
     if ((modifiers & Qt::ControlModifier) && !(modifiers & Qt::ShiftModifier)) {
         setCurrentIndex(row);
         return;
@@ -1452,7 +2113,7 @@ void FolderModel::selectRows(const QList<int> &rows, bool additive)
 void FolderModel::selectAll()
 {
     for (Entry &e : m_rows) {
-        e.selected = true;
+        e.selected = e.group.isEmpty() || !m_collapsed.contains(e.group);
     }
     notifySelection();
 }

@@ -136,6 +136,13 @@ FocusScope {
                 border.color: UI.Style.accentBorderStrong
             }
 
+            ItemCheck {
+                owner: row
+                x: 4
+                y: 4
+                z: 2
+            }
+
             FileIcon {
                 id: icon
                 x: 12

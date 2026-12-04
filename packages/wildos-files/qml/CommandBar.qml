@@ -12,6 +12,7 @@ Item {
     required property var view
     readonly property bool inBin: folder && folder.kind === "bin"
     readonly property bool inComputer: folder && folder.kind === "computer"
+    readonly property bool inHome: folder && folder.kind === "home"
     readonly property int selected: folder ? folder.selectedCount : 0
 
     // In a narrow window the buttons with words give them up rather than
@@ -172,7 +173,7 @@ Item {
         CommandButton {
             id: sortButton
             iconName: "sort"
-            enabled: !bar.inComputer
+            enabled: !bar.inComputer && !bar.inHome
             label: qsTr("Sort")
             dropAt: 1
             dropDown: true

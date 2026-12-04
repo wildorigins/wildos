@@ -4,6 +4,7 @@
 #include <QSize>
 #include <QObject>
 #include <QQmlEngine>
+#include <QHash>
 #include <QUrl>
 
 // View options the user changes from the View menu, kept between sessions
@@ -20,6 +21,7 @@ class Settings : public QObject
     Q_PROPERTY(QList<qreal> columnWeights READ columnWeights WRITE setColumnWeights NOTIFY columnWeightsChanged)
     Q_PROPERTY(int sidebarWidth READ sidebarWidth WRITE setSidebarWidth NOTIFY sidebarWidthChanged)
     Q_PROPERTY(bool restoreTabs READ restoreTabs WRITE setRestoreTabs NOTIFY restoreTabsChanged)
+    Q_PROPERTY(bool itemCheckBoxes READ itemCheckBoxes WRITE setItemCheckBoxes NOTIFY itemCheckBoxesChanged)
 
 public:
     static Settings *instance();
@@ -37,6 +39,9 @@ public:
     // had when it closed.
     bool restoreTabs() const { return m_restoreTabs; }
     void setRestoreTabs(bool on);
+    // Show > Item check boxes: a box on each item to tick it, as on Windows.
+    bool itemCheckBoxes() const { return m_itemCheckBoxes; }
+    void setItemCheckBoxes(bool on);
     int sidebarWidth() const { return m_sidebarWidth; }
     void setSidebarWidth(int width);
     // The folders pinned to the sidebar, as addresses, in the order pinned.
@@ -52,6 +57,25 @@ public:
     // folder like its layout; by name, A to Z, for folders never changed.
     void sortFor(const QUrl &url, int *column, bool *descending) const;
     void setSortFor(const QUrl &url, int column, bool descending);
+    // Group by, remembered for each folder like its sort: 0 for none, then
+    // name, date modified, type and size.
+    void groupFor(const QUrl &url, int *by, bool *descending) const;
+    void setGroupFor(const QUrl &url, int by, bool descending);
+    // The columns added to Details from the column header's menu.
+    QStringList columnsFor(const QUrl &url) const;
+    void setColumnsFor(const QUrl &url, const QStringList &columns);
+    // Home: the files marked as favourites, as addresses, newest first.
+    QStringList favourites() const;
+    void setFavourites(const QStringList &urls);
+    // Home's privacy options, as Windows' Folder Options has them.
+    bool showRecent() const;
+    void setShowRecent(bool on);
+    bool showFrequent() const;
+    void setShowFrequent(bool on);
+    // How often each folder has been opened and when last, for the folders
+    // Home offers as frequent.
+    QHash<QString, QPair<int, qint64>> folderVisits() const;
+    void setFolderVisits(const QHash<QString, QPair<int, qint64>> &visits);
     // New windows open at the size the last one was closed at, cut down
     // to the screen if that has become smaller, and maximised if the last
     // one was.
@@ -72,6 +96,7 @@ Q_SIGNALS:
     void columnWeightsChanged();
     void sidebarWidthChanged();
     void restoreTabsChanged();
+    void itemCheckBoxesChanged();
     void viewsChanged();
 
 private:
@@ -86,5 +111,6 @@ private:
     QList<qreal> m_columnWeights;
     int m_sidebarWidth = 196;
     bool m_restoreTabs = false;
+    bool m_itemCheckBoxes = false;
     bool m_tabsTaken = false;
 };

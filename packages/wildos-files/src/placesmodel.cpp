@@ -3,6 +3,7 @@
 #include "drives.h"
 #include "fileops.h"
 #include "foldermodel.h"
+#include "home.h"
 #include "settings.h"
 
 #include <QCoreApplication>
@@ -101,7 +102,11 @@ void PlacesModel::reload()
         }
         places.append({name, icon, QUrl::fromLocalFile(path), QStringLiteral("place"), QString(), false});
     };
-    folder(QCoreApplication::translate("PlacesModel", "Home"), QStringLiteral("home"), QStandardPaths::HomeLocation);
+    // Home is the page of Quick access, Favourites and Recent, as in File
+    // Explorer; the home folder itself goes by its own name, as Windows
+    // shows the user folder.
+    places.append({QCoreApplication::translate("PlacesModel", "Home"), QStringLiteral("home"), Home::pageUrl(), QStringLiteral("home"), QString(), false});
+    places.append({QDir::home().dirName(), QStringLiteral("account"), QUrl::fromLocalFile(QDir::homePath()), QStringLiteral("place"), QString(), false});
     folder(QCoreApplication::translate("PlacesModel", "Desktop"), QStringLiteral("desktop"), QStandardPaths::DesktopLocation);
     folder(QCoreApplication::translate("PlacesModel", "Documents"), QStringLiteral("document"), QStandardPaths::DocumentsLocation);
     folder(QCoreApplication::translate("PlacesModel", "Downloads"), QStringLiteral("download"), QStandardPaths::DownloadLocation);
@@ -248,6 +253,8 @@ void PlacesModel::pin(const QUrl &url)
     pinned.append(pinAddress(url));
     Settings::instance()->setPinnedPlaces(pinned);
     reload();
+    // Quick access on Home shows the same pins.
+    Home::instance()->refresh();
 }
 
 void PlacesModel::unpin(const QUrl &url)
@@ -259,6 +266,8 @@ void PlacesModel::unpin(const QUrl &url)
     pinned.removeAll(pinAddress(m_places.at(rowFor(url)).url));
     Settings::instance()->setPinnedPlaces(pinned);
     reload();
+    // Quick access on Home shows the same pins.
+    Home::instance()->refresh();
 }
 
 void PlacesModel::mount(const QString &udi)

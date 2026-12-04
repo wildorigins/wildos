@@ -58,6 +58,15 @@ class FolderModel : public QAbstractListModel
     Q_PROPERTY(QString searchText READ searchText WRITE setSearchText NOTIFY searchTextChanged)
     Q_PROPERTY(bool searching READ searching NOTIFY searchingChanged)
     Q_PROPERTY(QString viewMode READ viewMode WRITE setViewMode NOTIFY viewModeChanged)
+    // Group by, as in File Explorer: 0 none, 1 name, 2 date modified, 3 type,
+    // 4 size. Groups show in Details, so choosing one there switches to it.
+    Q_PROPERTY(int groupBy READ groupBy WRITE setGroupBy NOTIFY groupChanged)
+    Q_PROPERTY(bool groupDescending READ groupDescending WRITE setGroupDescending NOTIFY groupChanged)
+    // Whether the rows are in groups right now, with a header for each.
+    Q_PROPERTY(bool grouped READ grouped NOTIFY groupChanged)
+    Q_PROPERTY(QStringList collapsedGroups READ collapsedGroups NOTIFY groupChanged)
+    // The columns added after the four Details always has.
+    Q_PROPERTY(QStringList extraColumns READ extraColumns NOTIFY columnsChanged)
 
 public:
     enum Roles {
@@ -79,6 +88,9 @@ public:
         MimeRole,
         ChipRole,
         RemovableRole,
+        GroupRole,
+        CollapsedRole,
+        ExtraRole,
     };
     Q_ENUM(Roles)
 
@@ -87,6 +99,7 @@ public:
 
     static QUrl computerUrl();
     static QUrl binUrl();
+    static QUrl homeUrl();
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     QVariant data(const QModelIndex &index, int role) const override;
@@ -125,6 +138,13 @@ public:
     bool searching() const { return m_searchJob != nullptr; }
     QString viewMode() const;
     void setViewMode(const QString &mode);
+    int groupBy() const { return m_groupBy; }
+    void setGroupBy(int by);
+    bool groupDescending() const { return m_groupDescending; }
+    void setGroupDescending(bool descending);
+    bool grouped() const { return m_grouping; }
+    QStringList collapsedGroups() const { return QStringList(m_collapsed.cbegin(), m_collapsed.cend()); }
+    QStringList extraColumns() const;
 
     Q_INVOKABLE void openUrl(const QUrl &url);
     Q_INVOKABLE void openAsAdmin();
@@ -167,6 +187,13 @@ public:
     // the first one is opened for renaming, as after New folder.
     Q_INVOKABLE void selectWhenListed(const QList<QUrl> &urls, bool rename);
     Q_INVOKABLE QVariantList subfolders(const QUrl &url) const;
+    // The column header's menu: { id, title, checked, fixed } for each
+    // column Details can show.
+    Q_INVOKABLE QVariantList columnChoices() const;
+    Q_INVOKABLE void toggleColumn(const QString &id);
+    // Folds a group away under its header, or opens it again.
+    Q_INVOKABLE void toggleGroup(const QString &group);
+    Q_INVOKABLE int groupSize(const QString &group) const;
 
 Q_SIGNALS:
     void urlChanged();
@@ -181,6 +208,7 @@ Q_SIGNALS:
     void searchTextChanged();
     void searchingChanged();
     void viewModeChanged();
+    void groupChanged();
     void renameRequested(int row);
     void openInNewTab(const QUrl &url);
     void failed(const QString &message);
@@ -203,6 +231,15 @@ private:
         QString chip;
         bool removable = false;
         qint64 modified = 0;
+        qint64 created = 0;
+        QString typeName;
+        QString group;
+        int groupRank = 0;
+        // Read in the background for the columns that need the file opened.
+        QString dimensions;
+        qint64 pixels = -1;
+        qint64 seconds = -1;
+        QString authors;
         qreal usage = -1;
         bool isDir = false;
         bool isDrive = false;
@@ -215,6 +252,13 @@ private:
     Entry makeEntry(const KFileItem &item, const QString &relativeDir = QString()) const;
     QList<Entry> driveEntries() const;
     void applyName(Entry &entry) const;
+    QList<Entry> homeEntries() const;
+    void assignGroup(Entry &entry) const;
+    bool groupingWanted() const;
+    QString extraText(const Entry &entry, const QString &id) const;
+    int compareExtra(const Entry &a, const Entry &b, const QString &id) const;
+    bool hiddenAt(int row) const;
+    void loadDetails();
     bool lessThan(const Entry &a, const Entry &b) const;
     bool matchesSearch(const Entry &entry) const;
     void rebuild();
@@ -259,4 +303,10 @@ private:
     QUrl m_pendingRename;
     QString m_pendingUdi;
     int m_selectionRevision = 0;
+    int m_groupBy = 0;
+    bool m_groupDescending = false;
+    bool m_grouping = false;
+    QSet<QString> m_collapsed;
+    QStringList m_extra;
+    int m_detailsGeneration = 0;
 };

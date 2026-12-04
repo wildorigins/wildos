@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
-import QtCore
 import WildOS.Files
 import WildOS.UI as UI
 
@@ -26,7 +25,8 @@ Item {
     // Whether the keyboard is in the files, not the address bar or a menu.
     readonly property bool contentFocused: content.item !== null && content.item.activeFocus
     property alias menu: menu
-    readonly property url home: StandardPaths.writableLocation(StandardPaths.HomeLocation)
+    // New windows and tabs open on Home, as File Explorer's do.
+    readonly property url home: "wildos:home"
 
     signal closeWindow()
 
@@ -359,8 +359,13 @@ Item {
         { mode: "content", text: qsTr("Content"), icon: "view-content" }
     ]
 
+    // This computer and Home each have one layout of their own.
+    function fixedLayout() {
+        return !folder || folder.kind === "computer" || folder.kind === "home";
+    }
+
     function setLayout(index) {
-        if (folder && folder.kind !== "computer" && index >= 0 && index < layouts.length) {
+        if (!fixedLayout() && index >= 0 && index < layouts.length) {
             folder.viewMode = layouts[index].mode;
         }
     }
@@ -373,7 +378,7 @@ Item {
     property real wheelTravel: 0
 
     function wheelLayout(delta) {
-        if (!folder || folder.kind === "computer") {
+        if (fixedLayout()) {
             return;
         }
         wheelTravel += delta;
@@ -393,7 +398,7 @@ Item {
     // layouts are shown but cannot be picked there.
     function viewEntries() {
         const mode = folder.viewMode;
-        const fixed = folder.kind === "computer";
+        const fixed = fixedLayout();
         return layouts.map((l, i) => ({
             text: l.text,
             icon: l.icon,
@@ -408,6 +413,7 @@ Item {
     function showEntries() {
         return [
             { text: qsTr("Details pane"), icon: "pane", checked: Settings.detailsPane, run: () => Settings.detailsPane = !Settings.detailsPane },
+            { text: qsTr("Item check boxes"), icon: "checkmark", checked: Settings.itemCheckBoxes, run: () => Settings.itemCheckBoxes = !Settings.itemCheckBoxes },
             { text: qsTr("File name extensions"), icon: "extension", checked: Settings.showExtensions, run: () => Settings.showExtensions = !Settings.showExtensions },
             { text: qsTr("Hidden items"), icon: "hidden", shortcut: "Ctrl+H", checked: Settings.showHidden, run: () => Settings.showHidden = !Settings.showHidden }
         ];
@@ -416,14 +422,44 @@ Item {
     function sortEntries() {
         const titles = folder.columnTitles;
         const entries = [];
-        for (let i = 0; i < 4; ++i) {
+        for (let i = 0; i < titles.length; ++i) {
             const column = i;
             entries.push({ text: titles[i], radio: true, checked: folder.sortColumn === i, run: () => root.folder.sortColumn = column });
         }
         entries.push({ separator: true });
         entries.push({ text: qsTr("Ascending"), radio: true, checked: !folder.sortDescending, run: () => root.folder.sortDescending = false });
         entries.push({ text: qsTr("Descending"), radio: true, checked: folder.sortDescending, run: () => root.folder.sortDescending = true });
+        if (folder.kind === "folder") {
+            entries.push({ separator: true });
+            entries.push({ text: qsTr("Group by"), icon: "group", submenu: groupEntries() });
+        }
         return entries;
+    }
+
+    // Group by, as in File Explorer. Groups show in Details, so picking one
+    // in another layout switches to it.
+    function groupEntries() {
+        const by = folder.groupBy;
+        const choices = [qsTr("(None)"), qsTr("Name"), qsTr("Date modified"), qsTr("Type"), qsTr("Size")];
+        const entries = choices.map((text, i) => ({ text: text, radio: true, checked: by === i, run: () => root.folder.groupBy = i }));
+        entries.push({ separator: true });
+        entries.push({ text: qsTr("Ascending"), radio: true, enabled: by > 0, checked: by > 0 && !folder.groupDescending, run: () => root.folder.groupDescending = false });
+        entries.push({ text: qsTr("Descending"), radio: true, enabled: by > 0, checked: by > 0 && folder.groupDescending, run: () => root.folder.groupDescending = true });
+        return entries;
+    }
+
+    // A right click on the column titles: the columns Details can show.
+    function openColumnMenu(anchorItem, x, y) {
+        if (!folder || folder.kind === "home") {
+            return;
+        }
+        const entries = folder.columnChoices().map(c => ({
+            text: c.title,
+            checked: c.checked,
+            enabled: !c.fixed,
+            run: () => root.folder.toggleColumn(c.id)
+        }));
+        openMenu(entries, anchorItem, false, x, y, 220);
     }
 
     function newEntries() {
@@ -501,9 +537,20 @@ Item {
         entries.push({ separator: true });
         entries.push({ text: qsTr("Reopen closed tab"), icon: "restore", shortcut: "Ctrl+Shift+T", enabled: closedTabs.length > 0, run: () => root.reopenTab() });
         entries.push({ text: qsTr("Reopen tabs next time"), icon: "new-tab", checked: Settings.restoreTabs, run: () => Settings.restoreTabs = !Settings.restoreTabs });
+        // Folder Options' Privacy on Windows.
+        entries.push({ text: qsTr("Privacy"), icon: "shield", submenu: privacyEntries() });
         entries.push({ separator: true });
         entries.push({ text: qsTr("Report a problem"), icon: "warning", run: () => Qt.openUrlExternally("wildos-report:files") });
         openMenu(entries, anchorItem, true, 0, 0, 252);
+    }
+
+    function privacyEntries() {
+        return [
+            { text: qsTr("Show recently used files"), checked: Home.showRecent, run: () => Home.showRecent = !Home.showRecent },
+            { text: qsTr("Show frequently used folders"), checked: Home.showFrequent, run: () => Home.showFrequent = !Home.showFrequent },
+            { separator: true },
+            { text: qsTr("Clear Files history"), icon: "delete", run: () => clearHistoryDialog.open() }
+        ];
     }
 
     function openTabMenu(index, anchorItem, x, y) {
@@ -544,6 +591,11 @@ Item {
             entries.push({ separator: true });
             entries.push({ text: qsTr("Properties"), icon: "info", shortcut: qsTr("Alt+Enter"), run: () => root.properties(urls) });
             openMenu(entries, item, false, x, y, 236);
+            return;
+        }
+
+        if (f.kind === "home") {
+            openHomeItemMenu(item, x, y, urls);
             return;
         }
 
@@ -649,12 +701,94 @@ Item {
                 entries.push({ text: qsTr("Pin to sidebar"), icon: "pin", run: () => PlacesModel.pin(urls[0]) });
             }
         }
+        if (Home.canFavourite(urls)) {
+            if (urls.every(u => Home.isFavourite(u))) {
+                entries.push({ text: qsTr("Remove from Favourites"), icon: "star", run: () => Home.removeFavourites(urls) });
+            } else {
+                entries.push({ text: qsTr("Add to Favourites"), icon: "star", run: () => Home.addFavourites(urls) });
+            }
+        }
         if (isDir && local) {
             entries.push({ text: qsTr("Open in Terminal"), icon: "terminal", run: () => FileOps.openTerminal(urls[0]) });
         }
         entries.push({ separator: true });
         entries.push({ text: qsTr("Properties"), icon: "properties", shortcut: qsTr("Alt+Enter"), run: () => root.properties(urls) });
         openMenu(entries, item, false, x, y, 270, quick);
+    }
+
+    // A file on Home: open it, go to where it is, star it, or take it off
+    // the list, as on File Explorer's Home.
+    function openHomeItemMenu(item, x, y, urls) {
+        const f = folder;
+        if (urls.length === 0) {
+            return;
+        }
+        const one = urls.length === 1;
+        const row = f.rowForUrl(urls[0]);
+        const starred = urls.filter(u => Home.isFavourite(u));
+        const recent = urls.filter(u => !Home.isFavourite(u));
+        const entries = [];
+        entries.push({ text: qsTr("Open"), themeIcon: one ? f.iconAt(row) : undefined, icon: one ? "" : "open", shortcut: qsTr("Enter"), run: () => root.openSelection() });
+        if (one) {
+            const apps = FileOps.appsFor(urls[0]).map(a => ({
+                text: a.name,
+                themeIcon: a.icon + ",application-x-executable",
+                shortcut: a.isDefault ? qsTr("Default") : a.windows ? qsTr("Windows app") : "",
+                run: () => FileOps.openWith(urls, a.id, false)
+            }));
+            if (apps.length > 0) {
+                apps.push({ separator: true });
+            }
+            apps.push({ text: qsTr("Choose another app…"), run: () => root.chooseApp(urls) });
+            entries.push({ text: qsTr("Open with"), icon: "open-with", submenu: apps });
+        }
+        entries.push({ text: qsTr("Open file location"), icon: "open-folder", enabled: one, run: () => root.folder.openUrl(urls[0]) });
+        entries.push({ separator: true });
+        if (recent.length > 0 && Home.canFavourite(recent)) {
+            entries.push({ text: qsTr("Add to Favourites"), icon: "star", run: () => Home.addFavourites(recent) });
+        }
+        if (starred.length > 0) {
+            entries.push({ text: qsTr("Remove from Favourites"), icon: "star", run: () => Home.removeFavourites(starred) });
+        }
+        if (recent.length > 0) {
+            entries.push({ text: qsTr("Remove from list"), icon: "close", run: () => Home.forget(recent) });
+        }
+        entries.push({ text: qsTr("Copy as path"), icon: "link", shortcut: qsTr("Ctrl+Shift+C"), run: () => FileOps.copyPaths(urls) });
+        entries.push({ separator: true });
+        entries.push({ text: qsTr("Properties"), icon: "properties", shortcut: qsTr("Alt+Enter"), run: () => root.properties(urls) });
+        const quick = [
+            { icon: "copy", tip: qsTr("Copy (Ctrl+C)"), run: () => root.copy() },
+            { icon: "share", tip: qsTr("Share"), run: () => root.openShareMenuAt(item, x, y) },
+            { icon: "delete", tip: qsTr("Delete (Delete)"), run: () => root.remove(false) }
+        ];
+        openMenu(entries, item, false, x, y, 270, quick);
+    }
+
+    // A folder in Quick access. Desktop, Downloads and the other standard
+    // folders stay; folders pinned by hand unpin, and the ones there only
+    // because they are opened often can be pinned or taken off.
+    function openQuickAccessMenu(item, x, y, tile) {
+        const url = tile.url;
+        const entries = [
+            { text: qsTr("Open"), icon: "open", bold: true, run: () => root.folder.openUrl(url) },
+            { text: qsTr("Open in new tab"), icon: "new-tab", run: () => root.newTab(url, false) },
+            { text: qsTr("Open in new window"), icon: "new-window", run: () => App.openWindow([url]) },
+            { separator: true }
+        ];
+        if (tile.userPinned) {
+            entries.push({ text: qsTr("Unpin from Quick access"), icon: "unpin", run: () => PlacesModel.unpin(url) });
+        } else if (!tile.pinned) {
+            if (PlacesModel.canPin(url)) {
+                entries.push({ text: qsTr("Pin to Quick access"), icon: "pin", run: () => PlacesModel.pin(url) });
+            }
+            entries.push({ text: qsTr("Remove from Quick access"), icon: "close", run: () => Home.forgetFolder(url) });
+        }
+        if (url.toString().startsWith("file:")) {
+            entries.push({ text: qsTr("Open in Terminal"), icon: "terminal", run: () => FileOps.openTerminal(url) });
+        }
+        entries.push({ separator: true });
+        entries.push({ text: qsTr("Properties"), icon: "properties", run: () => root.properties([url]) });
+        openMenu(entries, item, false, x, y, 260);
     }
 
     function openShareMenuAt(item, x, y) {
@@ -686,12 +820,19 @@ Item {
                 { text: qsTr("New folder"), icon: "new-folder", shortcut: qsTr("Ctrl+Shift+N"), enabled: f.writable, run: () => FileOps.newFolder(root.folder.url) },
                 { text: qsTr("New"), icon: "plus", enabled: f.writable, submenu: types, submenuWidth: 168 },
                 { text: qsTr("Paste"), icon: "menu-paste", shortcut: "Ctrl+V", enabled: FileOps.canPaste && f.writable, run: () => root.paste() },
-                { text: FileOps.undoText, icon: "undo", shortcut: "Ctrl+Z", enabled: FileOps.canUndo, run: () => FileOps.undo() },
+                { text: FileOps.undoText, icon: "undo", shortcut: "Ctrl+Z", enabled: FileOps.canUndo, run: () => FileOps.undo() }
+            ];
+            // Redo shows only once something has been undone, as on Windows.
+            if (FileOps.canRedo) {
+                rows.push({ text: FileOps.redoText, shortcut: "Ctrl+Y", run: () => FileOps.redo() });
+            }
+            rows.push(
                 { separator: true },
                 { text: qsTr("View"), icon: "desktop-view", submenu: viewEntries() },
                 { text: qsTr("Sort by"), icon: "menu-sort", submenu: sortEntries() },
+                { text: qsTr("Group by"), icon: "group", submenu: groupEntries() },
                 { separator: true }
-            ];
+            );
             if (local) {
                 rows.push({ text: qsTr("Open in Terminal"), icon: "terminal", run: () => FileOps.openTerminal(root.folder.url) });
             }
@@ -705,13 +846,16 @@ Item {
             return;
         }
         const entries = [
-            { text: qsTr("View"), icon: "view", enabled: f.kind !== "computer", submenu: viewEntries() },
-            { text: qsTr("Sort by"), icon: "sort", enabled: f.kind !== "computer", submenu: sortEntries() },
+            { text: qsTr("View"), icon: "view", enabled: !fixedLayout(), submenu: viewEntries() },
+            { text: qsTr("Sort by"), icon: "sort", enabled: !fixedLayout(), submenu: sortEntries() },
             { text: qsTr("Refresh"), icon: "refresh", shortcut: "F5", run: () => root.folder.refresh() },
             { separator: true }
         ];
         if (f.kind === "computer") {
             entries.push({ text: qsTr("Map network drive…"), icon: "server", run: () => mapDriveDialog.show() });
+        }
+        if (f.kind === "home") {
+            entries.push({ text: qsTr("Privacy"), icon: "shield", submenu: privacyEntries() });
         }
         if (f.kind === "bin") {
             entries.push({ text: qsTr("Empty Recycle Bin"), icon: "bin", enabled: FileOps.binCount > 0, run: () => FileOps.emptyBin() });
@@ -919,6 +1063,13 @@ Item {
         case Qt.Key_Z:
             if (ctrl) {
                 FileOps.undo();
+            } else {
+                typeAhead(event.text);
+            }
+            break;
+        case Qt.Key_Y:
+            if (ctrl) {
+                FileOps.redo();
             } else {
                 typeAhead(event.text);
             }
@@ -1141,7 +1292,7 @@ Item {
     // never fire while typing in the address bar or a name.
     Shortcut {
         sequences: ["Ctrl+T"]
-        onActivated: root.newTab(root.folder ? root.folder.url : root.home)
+        onActivated: root.newTab(root.home)
     }
     Shortcut {
         sequences: ["Ctrl+W", "Ctrl+F4"]
@@ -1413,6 +1564,29 @@ Item {
         QuickLook {
             view: root
         }
+    }
+
+    // Folder Options' Clear on Windows: the recent files list, here and in
+    // Start, and the folders Home has seen opened.
+    UI.Dialog {
+        id: clearHistoryDialog
+        title: qsTr("Clear Files history?")
+        text: qsTr("Home will forget the files you opened recently and the folders you open most. Start's recommended files are cleared too. Your files and favourites stay as they are.")
+        onClosed: root.focusContent()
+        buttons: [
+            UI.Button {
+                text: qsTr("Cancel")
+                onClicked: clearHistoryDialog.close()
+            },
+            UI.Button {
+                kind: "primary"
+                text: qsTr("Clear")
+                onClicked: {
+                    clearHistoryDialog.close();
+                    Home.clearHistory();
+                }
+            }
+        ]
     }
 
     // Opening a blank drive, as Windows asks "You need to format the disk
