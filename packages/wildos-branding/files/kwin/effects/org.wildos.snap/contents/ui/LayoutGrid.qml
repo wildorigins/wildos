@@ -163,7 +163,7 @@ Item {
                     Accessible.selected: active
 
                     Behavior on color {
-                        ColorAnimation { duration: 120 }
+                        ColorAnimation { duration: UI.Style.quickDuration }
                     }
 
                     MouseArea {

@@ -1,7 +1,6 @@
 #include "catalog.h"
 #include "localpackage.h"
 #include "network.h"
-#include "storeapp.h"
 #include "themeiconprovider.h"
 #include "timing.h"
 
@@ -9,25 +8,13 @@
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
 #include <QDBusMessage>
-#include <QDateTime>
-#include <QDir>
-#include <QFile>
-#include <QFileInfo>
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
-#include <QNetworkInformation>
-#include <QNetworkReply>
 #include <QQuickStyle>
 #include <QQuickWindow>
-#include <QScreen>
-#include <QSettings>
-#include <QStandardPaths>
-#include <QTimer>
 
-#include <algorithm>
 #include <atomic>
-#include <functional>
 #include <memory>
 
 namespace
@@ -74,123 +61,9 @@ private:
     QQmlApplicationEngine *m_engine;
 };
 
-namespace
-{
-// The screen scale the Store last opened at, so pictures are fetched at the
-// size it will ask for.
-const QString scaleKey = QStringLiteral("prefetch/scale");
-
-QString prefetchStamp()
-{
-    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/wildos-store/prefetched");
-}
-
-// wildos-store --prefetch, from wildos-store-prefetch.timer: fetches the
-// screenshots and remote icons of the apps the Store shows first into its
-// picture cache, so pages open with their pictures in place even the first
-// time. Pictures already there are skipped; a changed picture has a new
-// address, so a kept copy never goes stale. Runs at most once a day, never
-// on a metered connection, and exits when done.
-int prefetch(QGuiApplication &app)
-{
-    const QFileInfo stamp(prefetchStamp());
-    if (stamp.exists() && stamp.lastModified().secsTo(QDateTime::currentDateTime()) < 20 * 3600) {
-        return 0;
-    }
-    if (QNetworkInformation::loadDefaultBackend()) {
-        const QNetworkInformation *net = QNetworkInformation::instance();
-        if (net->isMetered() || net->reachability() == QNetworkInformation::Reachability::Disconnected) {
-            return 0;
-        }
-    }
-    // An open Store fetches what it shows itself, and two processes should
-    // not write the same cache.
-    QDBusConnection bus = QDBusConnection::sessionBus();
-    if (bus.isConnected() && bus.interface()->isServiceRegistered(serviceName)) {
-        return 0;
-    }
-
-    const double scale = std::max(1.0, QSettings().value(scaleKey, 1.0).toDouble());
-    Catalog::setCataloguesOnly(true);
-    auto catalog = new Catalog(&app);
-    StoreNetworkAccessManager network;
-    QStringList queue;
-    int running = 0;
-    int fetched = 0;
-
-    const auto finish = [&] {
-        QDir().mkpath(QFileInfo(prefetchStamp()).absolutePath());
-        QFile file(prefetchStamp());
-        if (file.open(QIODevice::WriteOnly)) {
-            file.write(QByteArray::number(fetched));
-        }
-        qCInfo(lcStore) << "prefetch:" << fetched << "pictures checked";
-        app.quit();
-    };
-    std::function<void()> next = [&] {
-        while (running < 4 && !queue.isEmpty()) {
-            QNetworkReply *reply = network.get(QNetworkRequest(QUrl(queue.takeFirst())));
-            ++running;
-            QObject::connect(reply, &QNetworkReply::finished, &app, [&, reply] {
-                reply->readAll();
-                reply->deleteLater();
-                --running;
-                ++fetched;
-                next();
-            });
-        }
-        if (running == 0 && queue.isEmpty()) {
-            finish();
-        }
-    };
-
-    // The catalogues are read in full first: the quick snapshot has no
-    // screenshots.
-    auto poll = new QTimer(&app);
-    const qint64 began = storeClock();
-    QObject::connect(poll, &QTimer::timeout, &app, [&, poll] {
-        if (!catalog->isComplete() && storeClock() - began < 180000) {
-            return;
-        }
-        poll->stop();
-        for (const QString &key : catalog->showcaseApps()) {
-            StoreApp *a = catalog->app(key);
-            if (!a) {
-                continue;
-            }
-            // As the app page sizes them (AppPage.qml): 262 points high.
-            const QVariantList shots = a->screenshots();
-            for (const QVariant &shot : shots) {
-                const QVariantMap m = shot.toMap();
-                const int w = m.value(QStringLiteral("width")).toInt();
-                const int h = m.value(QStringLiteral("height")).toInt();
-                const int natural = w > 0 && h > 0 ? qRound(262.0 * w / h) : 466;
-                const QString url = catalog->pickImage(m.value(QStringLiteral("images")).toList(), qRound(natural * scale), qRound(262 * scale));
-                if (url.startsWith(QLatin1String("http")) && !queue.contains(url)) {
-                    queue << url;
-                }
-            }
-            const QString icon = a->iconSource();
-            if (icon.startsWith(QLatin1String("http")) && !queue.contains(icon)) {
-                queue << icon;
-            }
-        }
-        next();
-    });
-    poll->start(500);
-    return app.exec();
-}
-}
-
 int main(int argc, char *argv[])
 {
     storeClock();
-    // The prefetch draws nothing, and may run before any screen is up.
-    for (int i = 1; i < argc; ++i) {
-        if (qstrcmp(argv[i], "--prefetch") == 0 && qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM")) {
-            qputenv("QT_QPA_PLATFORM", "offscreen");
-        }
-    }
     QGuiApplication app(argc, argv);
     qCInfo(lcStore) << "timing: application up at" << storeClock() << "ms";
     app.setApplicationName(QStringLiteral("wildos-store"));
@@ -208,16 +81,11 @@ int main(int argc, char *argv[])
                                  QStringLiteral("id"));
     QCommandLineOption searchOption(QStringLiteral("search"), QStringLiteral("Search for this text."), QStringLiteral("text"));
     QCommandLineOption pageOption(QStringLiteral("page"), QStringLiteral("Open discover, swap, create, work, play, develop, categories, windowsapps, updates or library."), QStringLiteral("page"));
-    QCommandLineOption prefetchOption(QStringLiteral("prefetch"), QStringLiteral("Fetch the pictures of the apps the Store shows first, then exit."));
     parser.addOption(appOption);
     parser.addOption(searchOption);
     parser.addOption(pageOption);
-    parser.addOption(prefetchOption);
     parser.addPositionalArgument(QStringLiteral("url"), QStringLiteral("An appstream: link, or a .deb, .flatpakref or .flatpak file to install."), QStringLiteral("[url]"));
     parser.process(app);
-    if (parser.isSet(prefetchOption)) {
-        return prefetch(app);
-    }
 
     QString target = parser.value(appOption);
     QString page = parser.value(pageOption);
@@ -266,9 +134,6 @@ int main(int argc, char *argv[])
     // what someone opening the Store waits for. frameSwapped comes from the
     // render thread, hence the atomics.
     if (auto window = engine.rootObjects().isEmpty() ? nullptr : qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst())) {
-        if (window->screen()) {
-            QSettings().setValue(scaleKey, window->screen()->devicePixelRatio());
-        }
         auto firstFrame = std::make_shared<std::atomic_bool>(false);
         auto filledFrame = std::make_shared<std::atomic_bool>(false);
         auto catalogueIn = std::make_shared<std::atomic_bool>(Catalog::instance() && Catalog::instance()->isReady());

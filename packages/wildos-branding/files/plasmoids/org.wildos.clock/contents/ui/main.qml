@@ -38,7 +38,26 @@ PlasmoidItem {
         const until = settings.notificationsInhibitedUntil;
         const timed = !isNaN(until.getTime()) && now.getTime() < until.getTime();
         return timed || settings.notificationsInhibitedByApplication
-            || (settings.inhibitNotificationsWhenScreensMirrored && settings.screensMirrored);
+            || (settings.inhibitNotificationsWhenScreensMirrored && settings.screensMirrored)
+            || (WildOS.DoNotDisturbRules.whenFullScreen && fullScreenApp);
+    }
+
+    // The window in front fills its screen, on any screen, as Windows' "When
+    // using an app in full screen mode" rule sees it. Games get the same from
+    // Wild OS's game mode, which holds notifications back itself.
+    property bool fullScreenApp: false
+
+    function checkFullScreen(): void {
+        const active = appWindows.activeTask;
+        fullScreenApp = active.valid && !!appWindows.data(active, TaskManager.AbstractTasksModel.IsFullScreen);
+    }
+
+    Connections {
+        target: appWindows
+        function onActiveTaskChanged() { clock.checkFullScreen(); }
+        function onDataChanged() { clock.checkFullScreen(); }
+        function onRowsRemoved() { clock.checkFullScreen(); }
+        function onModelReset() { clock.checkFullScreen(); }
     }
 
     readonly property alias history: historyModel
@@ -91,6 +110,20 @@ PlasmoidItem {
         urgencies: NotificationManager.Notifications.CriticalUrgency
             | NotificationManager.Notifications.NormalUrgency
             | (settings.lowPriorityHistory ? NotificationManager.Notifications.LowUrgency : 0)
+    }
+
+    // The right-click menu of a notification, in the list and on a pop-up.
+    function notificationMenu(n: var): var {
+        const desktopEntry = String(n?.desktopEntry || "");
+        const name = String(n?.applicationName || "");
+        const entries = [];
+        // Settings lists apps by their launcher, so only those can be
+        // turned back on there.
+        if (desktopEntry.length > 0 && name.length > 0) {
+            entries.push({ text: qsTr("Turn off notifications from %1").arg(name), icon: "bell", run: () => clock.turnOffApp(desktopEntry) });
+        }
+        entries.push({ text: qsTr("Notification settings"), icon: "menu-settings", run: () => clock.openSettings("notifications") });
+        return entries;
     }
 
     // No pop-ups, list entries or badges from this app: the switch Settings >
@@ -237,6 +270,18 @@ PlasmoidItem {
         return lines.join("\n");
     }
 
+    // Built once, a few seconds after the taskbar loads, instead of on the
+    // first click, which made that first open stutter while it compiled the
+    // flyout and read its icons (Start does the same at load). The delay
+    // keeps it out of the busy moments of signing in; each flyout has its
+    // own so they are built one at a time. Once built it is kept, as Plasma
+    // keeps any flyout after its first open.
+    Timer {
+        interval: 5000
+        running: true
+        onTriggered: clock.preloadFullRepresentation = true
+    }
+
     preferredRepresentation: compactRepresentation
     compactRepresentation: ClockButton {
         clock: clock
@@ -246,6 +291,7 @@ PlasmoidItem {
     }
 
     Component.onCompleted: {
+        checkFullScreen();
         if (Plasmoid.hasOwnProperty("activationTogglesExpanded")) {
             Plasmoid.activationTogglesExpanded = true;
         }

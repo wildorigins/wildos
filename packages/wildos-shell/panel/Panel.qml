@@ -111,15 +111,15 @@ Item {
     }
     SequentialAnimation {
         id: moveFade
-        NumberAnimation { target: root; property: "opacity"; to: 0; duration: 140; easing: UI.Style.easeOut }
+        NumberAnimation { target: root; property: "opacity"; to: 0; duration: UI.Style.motionFast; easing.type: UI.Style.easeExit }
         ScriptAction {
             script: {
                 panel.location = root.wantedLocation;
                 pillTimer.restart();
             }
         }
-        PauseAnimation { duration: 60 }
-        NumberAnimation { target: root; property: "opacity"; to: 1; duration: 140; easing: UI.Style.easeOut }
+        PauseAnimation { duration: Math.round(UI.Style.motionFast / 2) }
+        NumberAnimation { target: root; property: "opacity"; to: 1; duration: UI.Style.motionFast; easing: UI.Style.easeOut }
         onFinished: root.syncLocation()
     }
 
@@ -1024,7 +1024,7 @@ Item {
             color: UI.Style.dark ? "#ffffff" : UI.Style.ink
             opacity: shown ? 0.75 : 0
             Behavior on opacity {
-                NumberAnimation { duration: 150; easing: UI.Style.easeOut }
+                NumberAnimation { duration: UI.Style.motionFast; easing: UI.Style.easeOut }
             }
         }
     }

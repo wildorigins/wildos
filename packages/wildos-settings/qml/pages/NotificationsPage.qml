@@ -62,6 +62,17 @@ PageScroll {
         quietRevision++;
     }
 
+    // The automatic rules, on unless turned off, as on Windows. The clock
+    // watches WhenFullScreen; Wild OS's game mode reads WhenGaming.
+    property int rulesRevision: 0
+    readonly property bool whenGaming: { rulesRevision; return System.config("wildosrc", "DoNotDisturb", "WhenGaming", true); }
+    readonly property bool whenFullScreen: { rulesRevision; return System.config("wildosrc", "DoNotDisturb", "WhenFullScreen", true); }
+
+    function setRule(key, on) {
+        System.setConfig("wildosrc", "DoNotDisturb", key, on);
+        rulesRevision++;
+    }
+
     function hours() {
         const list = [];
         for (let h = 0; h < 24; ++h) {
@@ -148,6 +159,32 @@ PageScroll {
                         settings.inhibitNotificationsWhenScreenSharing = checked;
                         page.save();
                     }
+                }
+            }
+
+            UI.SettingRow {
+                title: qsTr("Turn on do not disturb automatically when playing a game")
+                description: qsTr("Notifications wait in the list until the game closes")
+                status: (page.whenGaming) ? qsTr("On") : qsTr("Off")
+
+                UI.Toggle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    checked: page.whenGaming
+                    Accessible.name: qsTr("Turn on do not disturb automatically when playing a game")
+                    onToggled: page.setRule("WhenGaming", checked)
+                }
+            }
+
+            UI.SettingRow {
+                title: qsTr("Turn on do not disturb automatically when using an app full screen")
+                description: qsTr("Videos, slideshows and anything else filling the screen")
+                status: (page.whenFullScreen) ? qsTr("On") : qsTr("Off")
+
+                UI.Toggle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    checked: page.whenFullScreen
+                    Accessible.name: qsTr("Turn on do not disturb automatically when using an app full screen")
+                    onToggled: page.setRule("WhenFullScreen", checked)
                 }
             }
 

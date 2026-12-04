@@ -21,7 +21,7 @@ FocusScope {
 
     implicitHeight: head.height + (expanded ? detailsColumn.implicitHeight + 12 : 0)
     Behavior on implicitHeight {
-        NumberAnimation { duration: 160; easing: UI.Style.easeOut }
+        NumberAnimation { duration: UI.Style.motionFast; easing: UI.Style.easeOut }
     }
 
     Rectangle {

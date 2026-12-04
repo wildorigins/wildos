@@ -960,14 +960,14 @@ UI.AppWindow {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             visible: window.composing && !window.showSettings
-                            // A new message scales up from 96% as it fades in,
-                            // 180 ms (MailMsMotion.dc), ready to type at once.
+                            // A new message scales up from 96% as it fades in
+                            // (MailMsMotion.dc), ready to type at once.
                             transformOrigin: Item.Center
                             onVisibleChanged: if (visible) composeIn.restart()
                             ParallelAnimation {
                                 id: composeIn
-                                NumberAnimation { target: composePane; property: "opacity"; from: 0; to: 1; duration: 180; easing: UI.Style.easeOut }
-                                NumberAnimation { target: composePane; property: "scale"; from: UI.Style.reducedMotion ? 1 : 0.96; to: 1; duration: 180; easing: UI.Style.easeOut }
+                                NumberAnimation { target: composePane; property: "opacity"; from: 0; to: 1; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
+                                NumberAnimation { target: composePane; property: "scale"; from: UI.Style.scaleEnter; to: 1; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
                             }
                             canPopOut: true
                             onClosed: window.composing = false
@@ -992,16 +992,16 @@ UI.AppWindow {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         visible: window.showSettings
-                        // Fades and rises 8 px into place, 200 ms
-                        // (MailMsMotion.dc); closing is instant.
+                        // Fades and rises 8 px into place (MailMsMotion.dc);
+                        // closing is instant.
                         transform: Translate {
                             id: settingsRise
                         }
                         onVisibleChanged: if (visible) settingsIn.restart()
                         ParallelAnimation {
                             id: settingsIn
-                            NumberAnimation { target: settingsPage; property: "opacity"; from: 0; to: 1; duration: 200; easing: UI.Style.easeOut }
-                            NumberAnimation { target: settingsRise; property: "y"; from: UI.Style.reducedMotion ? 0 : 8; to: 0; duration: 200; easing: UI.Style.easeOut }
+                            NumberAnimation { target: settingsPage; property: "opacity"; from: 0; to: 1; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
+                            NumberAnimation { target: settingsRise; property: "y"; from: UI.Style.travelSmall; to: 0; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
                         }
                         readingPane: prefs.readingPane
                         onReadingPaneChanged: prefs.readingPane = readingPane

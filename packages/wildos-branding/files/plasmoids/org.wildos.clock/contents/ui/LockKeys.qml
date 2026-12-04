@@ -110,7 +110,8 @@ Item {
             target: card
             property: "opacity"
             to: 0
-            duration: 200
+            duration: UI.Style.motionNormal
+            easing.type: UI.Style.easeExit
             onFinished: square.visible = false
         }
     }

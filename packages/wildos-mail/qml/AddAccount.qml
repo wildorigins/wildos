@@ -326,7 +326,7 @@ Item {
                                     // the change in hover first.
                                     Behavior on color {
                                         enabled: tileMouse.containsMouse
-                                        ColorAnimation { duration: 80 }
+                                        ColorAnimation { duration: UI.Style.hoverDuration }
                                     }
                                     color: chosen ? UI.Style.surfaceSelected : tileMouse.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceRaised
                                     border.width: chosen ? 2 : 1

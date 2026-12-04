@@ -139,7 +139,6 @@ CardButton {
     }
 
     TapHandler {
-        enabled: !item.toast
         acceptedButtons: Qt.RightButton
         onTapped: eventPoint => item.menuRequested(eventPoint.position.x, eventPoint.position.y)
     }

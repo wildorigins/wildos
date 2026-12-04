@@ -9,7 +9,12 @@
 
 "use strict";
 
-const duration = animationTime(250);
+// Read again when KDE's animation speed changes; 0 with reduced motion.
+let duration = 0;
+
+function loadConfig() {
+    duration = animationTime(250);
+}
 // Smaller than this in every direction is an app adjusting itself.
 const least = 48;
 // A maximise or full screen change and the geometry change it brings arrive
@@ -75,3 +80,6 @@ effects.windowAdded.connect(w => {
 for (const w of effects.stackingOrder) {
     manage(w);
 }
+
+effect.configChanged.connect(loadConfig);
+loadConfig();

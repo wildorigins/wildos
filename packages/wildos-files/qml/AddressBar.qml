@@ -371,10 +371,10 @@ FocusScope {
         }
 
         enter: Transition {
-            NumberAnimation { property: "opacity"; from: 0; to: 1; duration: UI.Style.motionFast }
+            NumberAnimation { property: "opacity"; from: 0; to: 1; duration: UI.Style.motionFast; easing: UI.Style.easeOut }
         }
         exit: Transition {
-            NumberAnimation { property: "opacity"; from: 1; to: 0; duration: Math.round(UI.Style.motionFast / 2) }
+            NumberAnimation { property: "opacity"; from: 1; to: 0; duration: Math.round(UI.Style.motionFast / 2); easing.type: UI.Style.easeExit }
         }
     }
 

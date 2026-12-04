@@ -14,10 +14,12 @@ call or a game asking for it would take; it is let go when the last game
 closes, or by the daemon itself if this process ever dies.
 
 While a game runs it also holds back notifications (the notification
-server's own inhibit, as a full-screen video does, let go the same way) and
-leaves $XDG_RUNTIME_DIR/wildos-gaming in place, which the shell checks before
-the Sticky Keys prompt (wildos-shell) and the Caps Lock and Num Lock card
-(wildos-overlays) show anything.
+server's own inhibit, as a full-screen video does, let go the same way),
+unless Settings > Notifications has "When playing a game" off (wildosrc
+[DoNotDisturb] WhenGaming, read on every check so the switch counts at
+once), and leaves $XDG_RUNTIME_DIR/wildos-gaming in place, which the shell
+checks before the Sticky Keys prompt (wildos-shell) and the Caps Lock and Num
+Lock card (wildos-overlays) show anything.
 """
 import os
 import signal
@@ -28,6 +30,7 @@ POLL_SECONDS = 3
 PPD = ("org.freedesktop.UPower.PowerProfiles", "/org/freedesktop/UPower/PowerProfiles")
 NOTIFY = ("org.freedesktop.Notifications", "/org/freedesktop/Notifications")
 MARKER = os.path.join(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"), "wildos-gaming")
+CONFIG = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "wildosrc")
 
 
 def running_game():
@@ -47,6 +50,25 @@ def running_game():
                 if arg.startswith(b"AppId="):
                     return arg[6:].decode(errors="replace")
     return None
+
+
+def quiet_while_gaming():
+    """wildosrc [DoNotDisturb] WhenGaming, on unless set to false, as Windows
+    has it."""
+    group = None
+    try:
+        with open(CONFIG, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                line = line.strip()
+                if line.startswith("["):
+                    group = line
+                elif group == "[DoNotDisturb]":
+                    key, _, value = line.partition("=")
+                    if key.strip() == "WhenGaming":
+                        return value.strip().lower() != "false"
+    except OSError:
+        pass
+    return True
 
 
 class GameMode:
@@ -75,12 +97,6 @@ class GameMode:
             # No power-profiles-daemon, or no Performance profile on this PC.
             pass
         try:
-            self.quiet = self.call(self.session, NOTIFY, "Inhibit",
-                                   GLib.Variant("(ssa{sv})", ("steam", reason, {})),
-                                   GLib.VariantType("(u)")).unpack()[0]
-        except GLib.Error:
-            pass
-        try:
             with open(MARKER, "w") as f:
                 f.write(app + "\n")
         except OSError:
@@ -96,16 +112,30 @@ class GameMode:
             except GLib.Error:
                 pass
             self.profile = None
-        if self.quiet is not None:
-            try:
-                self.call(self.session, NOTIFY, "UnInhibit", GLib.Variant("(u)", (self.quiet,)))
-            except GLib.Error:
-                pass
-            self.quiet = None
+        self.unhush()
         try:
             os.unlink(MARKER)
         except OSError:
             pass
+
+    def hush(self):
+        if self.quiet is not None or self.app is None:
+            return
+        try:
+            self.quiet = self.call(self.session, NOTIFY, "Inhibit",
+                                   GLib.Variant("(ssa{sv})", ("steam", f"Steam game {self.app}", {})),
+                                   GLib.VariantType("(u)")).unpack()[0]
+        except GLib.Error:
+            pass
+
+    def unhush(self):
+        if self.quiet is None:
+            return
+        try:
+            self.call(self.session, NOTIFY, "UnInhibit", GLib.Variant("(u)", (self.quiet,)))
+        except GLib.Error:
+            pass
+        self.quiet = None
 
 
 def main():
@@ -121,6 +151,10 @@ def main():
         app = running_game()
         if app:
             hold.take(app)
+            if quiet_while_gaming():
+                hold.hush()
+            else:
+                hold.unhush()
         else:
             hold.drop()
         return True

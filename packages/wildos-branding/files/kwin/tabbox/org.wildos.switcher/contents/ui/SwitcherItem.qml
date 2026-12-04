@@ -5,7 +5,8 @@ import org.kde.kirigami as Kirigami
 import WildOS.UI as UI
 
 // One window in the switcher: icon and title above a live preview.
-// The selected window wears the accent ring and a soft accent fill.
+// The selected window's accent ring and soft accent fill are drawn by the
+// switcher behind the cards, so they can glide between them.
 Item {
     id: item
 
@@ -27,11 +28,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: UI.Style.radiusLg
-        color: item.selected ? UI.Style.accentSoft
-             : item.hovered ? UI.Style.surfaceHover
-             : UI.Style.surfaceHoverClear
-        border.width: 2
-        border.color: item.selected ? UI.Style.accent : "transparent"
+        color: !item.selected && item.hovered ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
 
         Behavior on color {
             enabled: !item.selected

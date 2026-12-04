@@ -79,8 +79,8 @@ function minimised(w) {
         window: w,
         duration: minimiseTime,
         animations: [
-            { type: Effect.Size, from: from.size, to: to.size, curve: QEasingCurve.OutCubic },
-            { type: Effect.Translation, from: from.offset, to: to.offset, curve: QEasingCurve.OutCubic },
+            { type: Effect.Size, from: from.size, to: to.size, curve: QEasingCurve.OutQuint },
+            { type: Effect.Translation, from: from.offset, to: to.offset, curve: QEasingCurve.OutQuint },
             { type: Effect.Opacity, from: 1.0, to: 0.0, curve: QEasingCurve.OutQuad }
         ]
     });

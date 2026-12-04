@@ -105,17 +105,7 @@ ColumnLayout {
     // card: a menu in a window of its own would take the keyboard from the
     // flyout, which closes when it loses it.
     function showMenu(item: var, x: real, y: real): void {
-        const n = item.n;
-        const desktopEntry = String(n?.desktopEntry || "");
-        const name = String(n?.applicationName || "");
-        const entries = [];
-        // Settings lists apps by their launcher, so only those can be
-        // turned back on there.
-        if (desktopEntry.length > 0 && name.length > 0) {
-            entries.push({ text: qsTr("Turn off notifications from %1").arg(name), icon: "bell", run: () => card.clock.turnOffApp(desktopEntry) });
-        }
-        entries.push({ text: qsTr("Notification settings"), icon: "menu-settings", run: () => card.clock.openSettings("notifications") });
-        menu.entries = entries;
+        menu.entries = card.clock.notificationMenu(item.n);
         const point = item.mapToItem(card, x, y);
         menu.x = Math.round(point.x);
         menu.y = Math.round(point.y);

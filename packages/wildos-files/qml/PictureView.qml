@@ -180,7 +180,7 @@ Item {
             onStatusChanged: stage.settle()
 
             Behavior on opacity {
-                NumberAnimation { duration: UI.Style.motionFast }
+                NumberAnimation { duration: UI.Style.motionFast; easing: UI.Style.easeOut }
             }
         }
     }

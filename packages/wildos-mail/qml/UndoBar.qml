@@ -30,8 +30,8 @@ Rectangle {
     visible: opacity > 0
     Behavior on opacity {
         NumberAnimation {
-            duration: bar.shown ? 160 : 120
-            easing: UI.Style.easeOut
+            duration: bar.shown ? UI.Style.motionNormal : UI.Style.motionFast
+            easing: bar.shown ? UI.Style.easeOut : ({ type: UI.Style.easeExit })
         }
     }
     transform: Translate {

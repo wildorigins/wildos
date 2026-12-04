@@ -9,7 +9,8 @@ import "Formats.js" as Formats
 // aligned, in a 44 px tall button with 12 px padding (on a Standard taskbar). A small moon shows when
 // do not disturb is on, so muted notifications are never a surprise. On a
 // rail down the left or right edge the time sits over the day and month,
-// centred, with the moon above them.
+// centred, with the moon above them. Unread notifications show as a count
+// in the moon's place.
 MouseArea {
     id: button
 
@@ -121,6 +122,32 @@ MouseArea {
             Layout.preferredHeight: Math.round(14 * button.s)
             path: "M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"
             color: UI.Style.inkStatus
+        }
+
+        // How many notifications came in unseen, as Windows' badge by the
+        // clock. Do not disturb shows the moon in its place, as Windows
+        // shows its own icon then. It takes the moon's slot, so the clock
+        // only ever grows by one small mark.
+        Rectangle {
+            readonly property int unread: button.clock.history.unreadNotificationsCount
+            visible: unread > 0 && !button.clock.doNotDisturb
+            Layout.alignment: button.vertical ? Qt.AlignHCenter : 0
+            Layout.preferredHeight: Math.round(16 * button.s)
+            // A circle for one digit, a short pill for more.
+            Layout.preferredWidth: Math.max(Layout.preferredHeight, count.implicitWidth + Math.round(8 * button.s))
+            radius: height / 2
+            color: UI.Style.accent
+            Accessible.ignored: true
+
+            UI.Label {
+                id: count
+                anchors.centerIn: parent
+                text: parent.unread > 99 ? "99+" : String(parent.unread)
+                size: 10 * button.textScale
+                font.weight: UI.Style.weightSemiBold
+                font.features: { "tnum": 1 }
+                color: UI.Style.textOnAccent
+            }
         }
 
         ColumnLayout {

@@ -25,11 +25,6 @@ override_dh_auto_install:
 	# Brave keeps its own logo: Fluent redraws it (and its web-app
 	# shortcuts), and Wild OS never shipped that look.
 	find $(ICONS) -name 'brave*' -delete
-	# Steam too: Fluent's flat redraw drops Valve's coloured circle, and its
-	# redraws of Steam games' shortcuts (steam_icon_<game>) replace the
-	# games' own art. App icons only; the tray glyph and the Steam folder
-	# keep Fluent's look, which matches the taskbar.
-	find $(ICONS) -path '*/apps/*' \( -name 'steam*' -o -name 'com.valvesoftware.Steam*' \) -delete
 	# Names that pointed at them (com.brave.Browser and so on) would be
 	# broken links.
 	find $(ICONS) -xtype l -delete

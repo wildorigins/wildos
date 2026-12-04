@@ -125,20 +125,19 @@ MouseArea {
 
     // The press dip the taskbar's app buttons share (LaunchStates artboard):
     // on the press itself the glyph goes down to 0.86 and back to full size,
-    // 100 ms in all. Skipped when KDE's animation speed is set to instant,
-    // Wild OS's reduced motion.
+    // one quick motion in all. Skipped with reduced motion.
     property real logoScale: 1
 
     onPressedChanged: {
-        if (pressed && Kirigami.Units.longDuration > 1) {
+        if (pressed && !UI.Style.reducedMotion) {
             dip.restart();
         }
     }
 
     SequentialAnimation {
         id: dip
-        NumberAnimation { target: button; property: "logoScale"; to: 0.86; duration: 35; easing: UI.Style.easeOut }
-        NumberAnimation { target: button; property: "logoScale"; to: 1; duration: 65; easing: UI.Style.easeOut }
+        NumberAnimation { target: button; property: "logoScale"; to: 0.86; duration: Math.round(UI.Style.motionFast / 3); easing: UI.Style.easeOut }
+        NumberAnimation { target: button; property: "logoScale"; to: 1; duration: UI.Style.motionFast - Math.round(UI.Style.motionFast / 3); easing: UI.Style.easeOut }
     }
 
     // Plasma centres the popup on its visual parent. This invisible strip has

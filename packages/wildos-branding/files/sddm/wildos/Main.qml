@@ -263,7 +263,7 @@ Item {
             transform: Translate { y: handoff.clockShift }
             // Out of the way when the sign-in box has risen over it.
             opacity: signInBlock.y + signInBlock.keyboardShift < y + height + 24 ? 0 : 1
-            Behavior on opacity { NumberAnimation { duration: 220; easing: UI.Style.easeOut } }
+            Behavior on opacity { NumberAnimation { duration: UI.Style.motionNormal; easing: UI.Style.easeOut } }
         }
 
         Column {
@@ -291,7 +291,7 @@ Item {
             opacity: handoff.uiOpacity
             transform: Translate {
                 y: signInBlock.keyboardShift
-                Behavior on y { NumberAnimation { duration: 220; easing: UI.Style.easeOut } }
+                Behavior on y { NumberAnimation { duration: UI.Style.motionNormal; easing: UI.Style.easeOut } }
             }
 
             UI.Avatar {

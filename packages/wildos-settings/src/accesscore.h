@@ -92,10 +92,6 @@ bool windowEffectsInstalled();
 bool windowEffectsSupported();
 bool outlineWindows();
 void setOutlineWindows(bool on);
-// KWin's shake cursor effect: shaking the mouse grows the pointer for a
-// moment. Off by default, as on Windows (wildos-branding's kwinrc).
-bool shakeCursor();
-void setShakeCursor(bool on);
 // Whether maximised windows, and others that fill the screen, are outlined.
 bool outlineFillingScreen();
 void setOutlineFillingScreen(bool on);

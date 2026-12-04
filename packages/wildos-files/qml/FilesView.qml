@@ -1043,6 +1043,15 @@ Item {
                 focus: true
                 sourceComponent: !root.folder ? null : root.folder.kind === "computer" ? computerComponent : root.folder.viewMode === "details" ? detailsComponent : root.folder.viewMode === "content" ? contentComponent : iconsComponent
                 onLoaded: if (root.Window.window && root.Window.window.active) item.forceActiveFocus()
+                // A folder opened rises a few pixels as it fades in, as
+                // Settings pages do. It is quick and only moves what is
+                // already drawn, so the files never wait for it.
+                transform: UI.Reveal {
+                    item: content
+                    key: root.folder ? root.folder.url.toString() : ""
+                    dy: UI.Style.travelSmall
+                    duration: UI.Style.motionFast
+                }
             }
 
             DetailsPane {

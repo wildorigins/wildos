@@ -13,8 +13,6 @@ Window {
     readonly property bool outputOnly: true
     readonly property bool _q_showWithoutActivating: true
     readonly property color accent: UI.Style.systemAccent
-    // The model's motion for the landing area.
-    readonly property var settle: [0.22, 1, 0.3, 1, 1, 1]
 
     flags: Qt.ToolTip | Qt.FramelessWindowHint | Qt.BypassWindowManagerHint | Qt.WindowDoesNotAcceptFocus | Qt.WindowTransparentForInput
     color: "transparent"
@@ -33,13 +31,19 @@ Window {
         color: Qt.alpha(root.accent, 0.1)
         border.width: 1.5
         border.color: root.accent
-        opacity: root.drawn.dragging && root.drawn.preview ? 1 : 0
+        readonly property bool shown: !!root.drawn.dragging && !!root.drawn.preview
+        opacity: shown ? 1 : 0
 
-        Behavior on x { enabled: preview.opacity > 0; NumberAnimation { duration: 140; easing.type: Easing.BezierSpline; easing.bezierCurve: root.settle } }
-        Behavior on y { enabled: preview.opacity > 0; NumberAnimation { duration: 140; easing.type: Easing.BezierSpline; easing.bezierCurve: root.settle } }
-        Behavior on width { enabled: preview.opacity > 0; NumberAnimation { duration: 140; easing.type: Easing.BezierSpline; easing.bezierCurve: root.settle } }
-        Behavior on height { enabled: preview.opacity > 0; NumberAnimation { duration: 140; easing.type: Easing.BezierSpline; easing.bezierCurve: root.settle } }
-        Behavior on opacity { NumberAnimation { duration: 120; easing.type: Easing.InOutQuad } }
+        Behavior on x { enabled: preview.opacity > 0; NumberAnimation { duration: UI.Style.motionFast; easing: UI.Style.easeOut } }
+        Behavior on y { enabled: preview.opacity > 0; NumberAnimation { duration: UI.Style.motionFast; easing: UI.Style.easeOut } }
+        Behavior on width { enabled: preview.opacity > 0; NumberAnimation { duration: UI.Style.motionFast; easing: UI.Style.easeOut } }
+        Behavior on height { enabled: preview.opacity > 0; NumberAnimation { duration: UI.Style.motionFast; easing: UI.Style.easeOut } }
+        Behavior on opacity {
+            NumberAnimation {
+                duration: UI.Style.motionFast
+                easing: preview.shown ? UI.Style.easeOut : ({ type: UI.Style.easeExit })
+            }
+        }
     }
 
     Rectangle {
@@ -102,6 +106,6 @@ Window {
         radius: 2
         color: "#ffffff"
         opacity: root.drawn.grip ? 0.7 : 0
-        Behavior on opacity { NumberAnimation { duration: 150; easing.type: Easing.InOutQuad } }
+        Behavior on opacity { NumberAnimation { duration: UI.Style.motionFast; easing: UI.Style.easeOut } }
     }
 }

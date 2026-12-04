@@ -78,7 +78,6 @@ void Accessibility::refresh()
     m_bounceKeys = AccessCore::bounceKeys();
     m_bounceKeysDelay = AccessCore::bounceKeysDelay();
     m_outlineWindows = AccessCore::outlineWindows();
-    m_shakeCursor = AccessCore::shakeCursor();
     m_outlineFillingScreen = AccessCore::outlineFillingScreen();
     m_blurBackground = AccessCore::blurBackground();
     m_blurStrength = AccessCore::blurStrength();
@@ -309,13 +308,6 @@ void Accessibility::setOutlineWindows(bool on)
 {
     AccessCore::setOutlineWindows(on);
     m_outlineWindows = on;
-    Q_EMIT changed();
-}
-
-void Accessibility::setShakeCursor(bool on)
-{
-    AccessCore::setShakeCursor(on);
-    m_shakeCursor = on;
     Q_EMIT changed();
 }
 

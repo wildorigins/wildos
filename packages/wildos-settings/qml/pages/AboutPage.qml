@@ -3,10 +3,8 @@ import QtQuick.Layouts
 import WildOS.Settings
 import WildOS.UI as UI
 
-// About (SettingsAbout.dc): the Wild OS mark and version, the device and
-// Wild OS specifications as Windows 11 lays them out, related pages,
-// support and credits. Renaming the PC is done for real through systemd's
-// hostnamed.
+// About: the device and Wild OS specifications, as Windows 11 lays them out,
+// with renaming the PC done for real through systemd's hostnamed.
 PageScroll {
     id: page
 
@@ -14,10 +12,7 @@ PageScroll {
         [qsTr("Device name"), System.hostName],
         [qsTr("Processor"), System.processor],
         [qsTr("Installed memory"), System.memory],
-        [qsTr("Graphics card"), System.graphicsCard],
-        [qsTr("Storage"), System.storage],
         [qsTr("System type"), System.architecture],
-        [qsTr("Pen and touch"), System.penAndTouch],
         [qsTr("Secure Boot"), System.secureBoot === "on" ? qsTr("On") : System.secureBoot === "off" ? qsTr("Off") : qsTr("Not supported by this computer")],
         [qsTr("Disk encryption"), Protection.status.encryption === "on" ? qsTr("On")
             : Protection.status.encryption === "off" ? qsTr("Off")
@@ -27,7 +22,6 @@ PageScroll {
     readonly property var osSpecs: [
         [qsTr("Edition"), System.osName],
         [qsTr("Version"), System.osVersion],
-        [qsTr("Installed on"), System.installedOn],
         [qsTr("Kernel"), System.kernel]
     ].filter(row => row[1] && row[1].length > 0)
 
@@ -55,44 +49,6 @@ PageScroll {
             anchors.leftMargin: 24
             anchors.rightMargin: 24
             spacing: 18
-
-            // The mark, name and version, then a divider before this PC.
-            RowLayout {
-                Layout.rightMargin: 6
-                spacing: 16
-
-                WildOSMark {
-                    size: 44
-                }
-
-                ColumnLayout {
-                    spacing: 3
-
-                    UI.Label {
-                        text: System.osName
-                        size: 24
-                        font.weight: Font.Normal
-                        font.letterSpacing: -0.24
-                    }
-
-                    UI.Label {
-                        visible: System.osVersion.length > 0
-                        text: qsTr("Version %1").arg(System.osVersion)
-                        size: 12.5
-                        color: UI.Style.inkMuted
-                    }
-                }
-
-                Item {
-                    Layout.preferredWidth: 8
-                }
-
-                Rectangle {
-                    Layout.preferredWidth: 1
-                    Layout.preferredHeight: 52
-                    color: UI.Style.divider
-                }
-            }
 
             Rectangle {
                 Layout.preferredWidth: 96
@@ -140,8 +96,8 @@ PageScroll {
 
     Repeater {
         model: [
-            { title: qsTr("Device specifications"), rows: page.deviceSpecs, licence: false },
-            { title: qsTr("Wild OS specifications"), rows: page.osSpecs, licence: true }
+            { title: qsTr("Device specifications"), rows: page.deviceSpecs },
+            { title: qsTr("Wild OS specifications"), rows: page.osSpecs }
         ]
 
         ColumnLayout {
@@ -178,7 +134,7 @@ PageScroll {
 
             UI.Card {
                 Layout.fillWidth: true
-                implicitHeight: specs.implicitHeight + 28 + (licence.visible ? licence.implicitHeight : 0)
+                implicitHeight: specs.implicitHeight + 28
 
                 GridLayout {
                     id: specs
@@ -220,69 +176,8 @@ PageScroll {
                         }
                     }
                 }
-
-                // Under Wild OS's rows: what the licence allows, with the
-                // GPL itself and every package's copyright notice.
-                Item {
-                    id: licence
-                    visible: section.modelData.licence
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.bottom: parent.bottom
-                    implicitHeight: licenceText.implicitHeight + 28
-
-                    Rectangle {
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        height: 1
-                        color: UI.Style.divider
-                    }
-
-                    ColumnLayout {
-                        id: licenceText
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        anchors.top: parent.top
-                        anchors.leftMargin: 18
-                        anchors.rightMargin: 18
-                        anchors.topMargin: 13
-                        spacing: 8
-
-                        UI.Label {
-                            Layout.fillWidth: true
-                            text: qsTr("Wild OS is free and open source. You are free to use it, share it and change it under the terms of its licences.")
-                            size: 12.5
-                            color: UI.Style.inkMuted
-                            wrapMode: Text.Wrap
-                            elide: Text.ElideNone
-                            lineHeight: 1.15
-                        }
-
-                        RowLayout {
-                            Layout.leftMargin: -4
-                            spacing: 14
-
-                            UI.LinkButton {
-                                text: qsTr("Licence terms")
-                                onClicked: Qt.openUrlExternally("file:///usr/share/common-licenses/GPL-3")
-                            }
-
-                            // Debian keeps every package's copyright notice
-                            // here, even with package documentation left out.
-                            UI.LinkButton {
-                                text: qsTr("Open source licences")
-                                onClicked: Qt.openUrlExternally("file:///usr/share/doc")
-                            }
-                        }
-                    }
-                }
             }
         }
-    }
-
-    SectionTitle {
-        Layout.fillWidth: true
-        text: qsTr("Related")
     }
 
     UI.Card {
@@ -305,76 +200,6 @@ PageScroll {
                 description: qsTr("Encryption, Secure Boot and app protection")
                 chevron: true
                 onClicked: Navigator.open("privacy")
-            }
-
-            UI.SettingRow {
-                iconName: "chip"
-                title: qsTr("Devices")
-                description: qsTr("Everything inside and plugged into this PC, and its drivers")
-                chevron: true
-                onClicked: Navigator.open("hardware")
-            }
-
-            UI.SettingRow {
-                leading: PathIcon {
-                    name: "history"
-                    size: 20
-                }
-                title: qsTr("Recovery")
-                description: qsTr("Restore points, going back and resetting this PC")
-                chevron: true
-                onClicked: Navigator.open("recovery")
-            }
-        }
-    }
-
-    SectionTitle {
-        Layout.fillWidth: true
-        text: qsTr("Support")
-    }
-
-    UI.Card {
-        Layout.fillWidth: true
-
-        Column {
-            width: parent.width
-
-            UI.SettingRow {
-                leading: PathIcon {
-                    name: "help-circle"
-                    size: 20
-                }
-                title: qsTr("Get help")
-                description: qsTr("Guides for using and fixing Wild OS at help.wildos.io")
-                external: true
-                onClicked: Qt.openUrlExternally("https://help.wildos.io/")
-            }
-
-            UI.SettingRow {
-                leading: PathIcon {
-                    name: "flag"
-                    size: 20
-                }
-                title: qsTr("Report a problem")
-                description: qsTr("Tell us what went wrong so it can be fixed")
-                external: true
-                onClicked: Devices.openReport()
-            }
-
-            UI.SettingRow {
-                iconName: "globe"
-                title: qsTr("Wild OS website")
-                description: "wildos.io"
-                external: true
-                onClicked: Qt.openUrlExternally("https://wildos.io/")
-            }
-
-            UI.SettingRow {
-                iconName: "code"
-                title: qsTr("Source code")
-                description: qsTr("Read it, build it or take part on GitHub")
-                external: true
-                onClicked: Qt.openUrlExternally("https://github.com/wildorigins/wildos")
             }
         }
     }

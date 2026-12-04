@@ -59,14 +59,15 @@ FocusScope {
     readonly property real panelWidth: 4 * panelColumnWidth + 40
     readonly property real panelHeaderHeight: 58
 
-    // Timings from the model; every curve is UI.Style.easeOut.
-    readonly property bool still: UI.Style.reducedMotion
-    readonly property int moveTime: still ? 0 : 280
-    readonly property int scaleTime: still ? 0 : 260
-    readonly property int panelTime: still ? 0 : 300
-    readonly property int nameTime: 160
-    readonly property int dimTime: 240
-    readonly property int plateFadeTime: 200
+    // The model's timings on the shared motion tokens, which follow KDE's
+    // animation speed and are 0 with reduced motion; every curve is
+    // UI.Style.easeOut.
+    readonly property int moveTime: UI.Style.motionSlow
+    readonly property int scaleTime: UI.Style.motionSlow
+    readonly property int panelTime: UI.Style.motionSlow
+    readonly property int nameTime: UI.Style.motionFast
+    readonly property int dimTime: UI.Style.motionNormal
+    readonly property int plateFadeTime: UI.Style.motionNormal
 
     // The tiles as shown: the pins in order, a folder in place of its apps.
     // While a drag is under way this is the scene's own copy, saved to the
@@ -634,18 +635,21 @@ FocusScope {
     }
 
     // The plate that grows behind an app while another is held over it.
+    // Drawn at its full size and scaled, so growing it moves no geometry.
     Rectangle {
         id: ghost
         readonly property var spot: scene.spots.ghost
+        readonly property real full: 42 * 1.24
         property real size: spot ? spot.size : 26
         property point centre: Qt.point(0, 0)
         onSpotChanged: if (spot) centre = Qt.point(spot.x, spot.y)
-        x: centre.x - size / 2
-        y: centre.y - size / 2
-        width: size
-        height: size
+        x: centre.x - full / 2
+        y: centre.y - full / 2
+        width: full
+        height: full
+        scale: size / full
         z: 1
-        radius: 11 * size / 42
+        radius: 11 * full / 42
         color: UI.Style.surfaceHover
         border.width: 1
         border.color: UI.Style.borderContextMenu
@@ -654,7 +658,7 @@ FocusScope {
             NumberAnimation { duration: scene.scaleTime; easing: UI.Style.easeOut }
         }
         Behavior on opacity {
-            NumberAnimation { duration: scene.plateFadeTime }
+            NumberAnimation { duration: scene.plateFadeTime; easing: UI.Style.easeOut }
         }
     }
 
@@ -718,14 +722,14 @@ FocusScope {
             }
             Behavior on width {
                 enabled: plate.moving
-                NumberAnimation { duration: plate.held ? 200 : scene.panelTime; easing: UI.Style.easeOut }
+                NumberAnimation { duration: plate.held ? UI.Style.motionNormal : scene.panelTime; easing: UI.Style.easeOut }
             }
             Behavior on height {
                 enabled: plate.moving
-                NumberAnimation { duration: plate.held ? 200 : scene.panelTime; easing: UI.Style.easeOut }
+                NumberAnimation { duration: plate.held ? UI.Style.motionNormal : scene.panelTime; easing: UI.Style.easeOut }
             }
             Behavior on opacity {
-                NumberAnimation { duration: scene.plateFadeTime }
+                NumberAnimation { duration: scene.plateFadeTime; easing: UI.Style.easeOut }
             }
 
             Rectangle {
@@ -735,10 +739,10 @@ FocusScope {
                 border.width: 1
                 border.color: plate.isOpen ? UI.Style.borderContextMenu : UI.Style.contrastDivider.a > 0 && UI.Style.contrast ? UI.Style.contrastDivider : UI.Style.borderContextMenu
                 Behavior on radius {
-                    NumberAnimation { duration: scene.panelTime }
+                    NumberAnimation { duration: scene.panelTime; easing: UI.Style.easeOut }
                 }
                 Behavior on color {
-                    ColorAnimation { duration: 220 }
+                    ColorAnimation { duration: UI.Style.hoverDuration }
                 }
             }
 
@@ -755,7 +759,7 @@ FocusScope {
                 opacity: plate.spot && !plate.isOpen ? plate.spot.name : 0
                 visible: !plate.isOpen
                 Behavior on opacity {
-                    NumberAnimation { duration: scene.nameTime }
+                    NumberAnimation { duration: scene.nameTime; easing: UI.Style.easeOut }
                 }
             }
         }
@@ -799,7 +803,7 @@ FocusScope {
             scene.forceActiveFocus();
         }
         Behavior on opacity {
-            NumberAnimation { duration: scene.nameTime }
+            NumberAnimation { duration: scene.nameTime; easing: UI.Style.easeOut }
         }
 
         Rectangle {
@@ -863,7 +867,7 @@ FocusScope {
                     NumberAnimation { duration: scene.scaleTime; easing: UI.Style.easeOut }
                 }
                 Behavior on opacity {
-                    NumberAnimation { duration: 180 }
+                    NumberAnimation { duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
                 }
 
                 AppIcon {
@@ -892,7 +896,7 @@ FocusScope {
                 text: node.info ? Helpers.appName(String(node.info.favoriteId), String(node.info.display)) : ""
                 opacity: node.spot ? node.spot.name : 0
                 Behavior on opacity {
-                    NumberAnimation { duration: scene.nameTime }
+                    NumberAnimation { duration: scene.nameTime; easing: UI.Style.easeOut }
                 }
             }
         }

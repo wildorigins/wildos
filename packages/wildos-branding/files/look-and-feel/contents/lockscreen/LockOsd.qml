@@ -86,7 +86,7 @@ Item {
             from: 1
             to: 0
             duration: osd.timeout
-            easing.type: Easing.InQuad
+            easing.type: UI.Style.easeExit
         }
         ScriptAction {
             script: {

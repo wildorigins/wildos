@@ -270,25 +270,25 @@ Rectangle {
 
             // MailMsMotion.dc: a deleted, archived or moved row goes at once
             // and only then do the rows under it close the gap, quickly
-            // (140 ms) and on the y axis alone, so nothing overlaps and a
-            // burst of deletes retargets the same slide instead of
-            // stacking. New mail grows in at the top (160 ms). With Reduce
-            // motion the rows settle without sliding. There is no remove
+            // and on the y axis alone, so nothing overlaps and a burst of
+            // deletes retargets the same slide instead of stacking. New
+            // mail grows in at the top. With Reduce motion the rows settle
+            // without sliding (the tokens are 0). There is no remove
             // transition on purpose: with reused rows, even an instant one
             // left the removed row painted over the list.
             removeDisplaced: Transition {
-                NumberAnimation { property: "y"; duration: UI.Style.reducedMotion ? 0 : 140; easing: UI.Style.easeOut }
+                NumberAnimation { property: "y"; duration: UI.Style.motionFast; easing: UI.Style.easeOut }
             }
             add: Transition {
-                NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 160; easing: UI.Style.easeOut }
+                NumberAnimation { property: "opacity"; from: 0; to: 1; duration: UI.Style.motionFast; easing: UI.Style.easeOut }
             }
             addDisplaced: Transition {
-                NumberAnimation { property: "y"; duration: UI.Style.reducedMotion ? 0 : 160; easing: UI.Style.easeOut }
+                NumberAnimation { property: "y"; duration: UI.Style.motionFast; easing: UI.Style.easeOut }
             }
             // A row that was mid-slide when a reload moved things keeps no
             // half-finished offset.
             displaced: Transition {
-                NumberAnimation { property: "y"; duration: UI.Style.reducedMotion ? 0 : 140; easing: UI.Style.easeOut }
+                NumberAnimation { property: "y"; duration: UI.Style.motionFast; easing: UI.Style.easeOut }
             }
 
             Keys.onUpPressed: pane.moveSelection(-1)

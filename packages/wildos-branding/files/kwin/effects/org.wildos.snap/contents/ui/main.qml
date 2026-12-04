@@ -367,7 +367,7 @@ KWin.SceneEffect {
     function hideFlyout(): void {
         dwellTimer.stop();
         leaveTimer.stop();
-        zonePreview.visible = false;
+        zonePreview.hide();
         flyout.visible = false;
         flyout.grid.clear();
         flyout.target = null;
@@ -421,14 +421,20 @@ KWin.SceneEffect {
             if (dragHit !== null) {
                 dragHit = null;
                 flyout.grid.clear();
-                zonePreview.visible = false;
+                zonePreview.hide();
             }
             return;
         }
         if (dragHit === null || dragHit.layout !== hit.layout || dragHit.zone !== hit.zone) {
             dragHit = hit;
             flyout.grid.select(hit.layout, hit.zone);
-            zonePreview.showAt(previewRect(Layouts.layouts[hit.layout].zones[hit.zone], area));
+            const appearing = !zonePreview.visible;
+            zonePreview.showAt(previewRect(Layouts.layouts[hit.layout].zones[hit.zone], area), area);
+            // The preview spans the work area, so the picker the pointer is
+            // on stays above it.
+            if (appearing) {
+                flyout.raise();
+            }
         }
     }
 

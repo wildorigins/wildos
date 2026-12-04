@@ -69,7 +69,7 @@ install(FILES data/org.wildos.store.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/ico
 # Wild OS theme icon to be here already (Ganger's package used to ship it).
 install(FILES data/icons/wildos-ganger.svg data/icons/wildos-cooler.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/WildOS/scalable/apps)
 install(FILES data/60wildos-store-icons DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/apt/apt.conf.d)
-install(FILES data/wildos-store-update.service data/wildos-store-update.timer data/wildos-store-prefetch.service data/wildos-store-prefetch.timer DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
+install(FILES data/wildos-store-update.service data/wildos-store-update.timer DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
 # WildOS.UI for the language chosen in Settings.

@@ -335,7 +335,13 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             y: Math.round(lockScreenRoot.height * 96 / 900) + mainStack.y + lockScreenRoot.keyboardLift
             opacity: y < 0 ? 0 : 1
-            Behavior on opacity { NumberAnimation { duration: UI.Style.motionNormal } }
+            Behavior on opacity { NumberAnimation { duration: UI.Style.motionNormal; easing: UI.Style.easeOut } }
+            // Moves up with the sign-in block as it rises into view, as the
+            // clock on Windows' lock screen does, and settles back down when
+            // the controls fade away again.
+            transform: Translate {
+                y: -mainStack.opacity * UI.Style.travelMedium
+            }
         }
 
         LockNotices {
@@ -343,6 +349,9 @@ Item {
             y: clock.y + clock.height + 20
             backdrop: lockScreenUi.backdrop
             availableHeight: mainStack.y + mainBlock.contentTop - y - 20
+            transform: Translate {
+                y: -mainStack.opacity * UI.Style.travelMedium
+            }
         }
 
         StackView {

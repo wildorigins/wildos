@@ -49,7 +49,6 @@ class Accessibility : public QObject
     Q_PROPERTY(bool windowEffectsInstalled READ windowEffectsInstalled CONSTANT)
     Q_PROPERTY(bool windowEffectsSupported READ windowEffectsSupported CONSTANT)
     Q_PROPERTY(bool outlineWindows READ outlineWindows NOTIFY changed)
-    Q_PROPERTY(bool shakeCursor READ shakeCursor NOTIFY changed)
     Q_PROPERTY(bool outlineFillingScreen READ outlineFillingScreen NOTIFY changed)
     Q_PROPERTY(bool blurBackground READ blurBackground NOTIFY changed)
     Q_PROPERTY(int blurStrength READ blurStrength NOTIFY changed)
@@ -87,7 +86,6 @@ public:
     bool windowEffectsInstalled() const { return m_windowEffectsInstalled; }
     bool windowEffectsSupported() const { return m_windowEffectsSupported; }
     bool outlineWindows() const { return m_outlineWindows; }
-    bool shakeCursor() const { return m_shakeCursor; }
     bool outlineFillingScreen() const { return m_outlineFillingScreen; }
     bool blurBackground() const { return m_blurBackground; }
     int blurStrength() const { return m_blurStrength; }
@@ -118,7 +116,6 @@ public:
     Q_INVOKABLE void setBounceKeys(bool on);
     Q_INVOKABLE void setBounceKeysDelay(int ms);
     Q_INVOKABLE void setOutlineWindows(bool on);
-    Q_INVOKABLE void setShakeCursor(bool on);
     Q_INVOKABLE void setOutlineFillingScreen(bool on);
     Q_INVOKABLE void setBlurBackground(bool on);
     Q_INVOKABLE void setBlurStrength(int step);
@@ -170,7 +167,6 @@ private:
     bool m_windowEffectsInstalled = false;
     bool m_windowEffectsSupported = true;
     bool m_outlineWindows = false;
-    bool m_shakeCursor = false;
     bool m_outlineFillingScreen = true;
     bool m_blurBackground = false;
     int m_blurStrength = 3;

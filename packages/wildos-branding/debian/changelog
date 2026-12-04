@@ -1,3 +1,30 @@
+wildos-branding (0.1.167) trixie; urgency=medium
+
+  * Quick settings, the clock and the notification area open smoothly the
+    first time, as they are built a few seconds after signing in rather
+    than on the first click.
+  * Taskbar, Start, snap layouts, sign-in, lock and sign-out animations keep
+    pace with the rest of the system and use the same easing, and all of
+    them stay still with reduced motion.
+  * The snap zone preview glides from zone to zone, and Alt+Tab fades in
+    with its selection gliding between windows.
+  * New notifications slide in from the screen edge.
+  * "Welcome" with circling dots shows between signing in and the desktop.
+  * On the lock screen the clock moves up with the sign-in box as it rises.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 18:00:00 +0000
+
+wildos-branding (0.1.166) trixie; urgency=medium
+
+  * Notifications on screen can be swiped away toward the edge, which
+    sends them to the notification list, and a right click on one offers
+    to turn that app's notifications off or open notification settings.
+  * The clock on the taskbar shows how many notifications are unread.
+  * Do not disturb turns on by itself while an app is full screen; it can
+    be turned off in Settings > System > Notifications.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 14:00:00 +0000
+
 wildos-branding (0.1.165) trixie; urgency=medium
 
   * The resize arrows at window edges and corners are white with a thin

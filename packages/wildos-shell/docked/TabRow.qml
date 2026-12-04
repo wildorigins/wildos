@@ -303,8 +303,8 @@ Window {
             opacity: pane.containsMouse ? 1 : 0
             Behavior on opacity {
                 NumberAnimation {
-                    duration: 150
-                    easing.type: Easing.InOutQuad
+                    duration: UI.Style.hoverDuration
+                    easing: UI.Style.easeOut
                 }
             }
         }

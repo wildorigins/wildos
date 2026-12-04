@@ -100,19 +100,10 @@ if [ "$(stat -f -c %T /)" = btrfs ]; then
     fi
 fi
 
-# An ordinary start shows nothing but the firmware's logo and then the boot
-# screen: the kernel's text console stays off the first screen (fbcon on
-# consoles 2 and up only), so no message, cursor or flash of black text can
-# appear before the boot screen starts. The boot screen still draws the
-# disk password prompt, on the graphics driver or the firmware's
-# framebuffer. Safe graphics, the start-up manager and start-up recovery
-# keep the text console, and Ctrl+Alt+F2 still reaches one.
-quiet="fbcon=vc:1-62"
-
 use_kernel "$(echo "$kernels" | sed -n 1p)"
 # The id Debian gives its default entry, so a saved default or grub-reboot
 # from before Wild OS took over the menu still finds it.
-entry "Wild OS" wildos "gnulinux-simple-$device_id" "$args $quiet"
+entry "Wild OS" wildos "gnulinux-simple-$device_id" "$args"
 # The USB stick's "safe graphics" fix: the firmware's framebuffer instead of
 # the graphics driver, for screens that stay black or garbled.
 # Start-up recovery's Safe mode starts this entry with wildos_safe set
@@ -132,7 +123,7 @@ if [ -n "$previous" ]; then
     use_kernel "$previous"
     # The way back when an update leaves Wild OS unable to start. The id
     # leaves the version out, so it stays the same as kernels come and go.
-    entry "Wild OS (previous version)" wildos-previous "wildos-previous-$device_id" "$args $quiet"
+    entry "Wild OS (previous version)" wildos-previous "wildos-previous-$device_id" "$args"
 fi
 
 # The start-up manager (wildos-startup): the same start of Wild OS, which

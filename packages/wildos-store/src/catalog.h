@@ -168,15 +168,6 @@ public:
     void startBackgroundWork();
 
     bool isReady() const { return m_ready; }
-    // Background prefetch (wildos-store --prefetch): read the catalogues but
-    // leave PackageKit alone, so no package refresh runs for it. Set before
-    // the Catalog is made.
-    static void setCataloguesOnly(bool on);
-    // Both catalogues read in full, with screenshots.
-    bool isComplete() const;
-    // Every app the home page, essentials, featured lists, Wild OS apps and
-    // curated pages show: what someone looking round the Store opens first.
-    QStringList showcaseApps() const;
     int catalogRevision() const { return m_catalogRevision; }
     int stateRevision() const { return m_stateRevision; }
     int revision() const { return m_catalogRevision + m_stateRevision; }

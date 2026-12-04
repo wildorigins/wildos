@@ -124,7 +124,7 @@ GridView {
         NumberAnimation { id: landX; target: floating; property: "x"; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
         NumberAnimation { id: landY; target: floating; property: "y"; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
         NumberAnimation { target: floating; property: "scale"; to: 16 / 42; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
-        NumberAnimation { target: floating; property: "opacity"; to: 1; duration: UI.Style.motionNormal }
+        NumberAnimation { target: floating; property: "opacity"; to: 1; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
         onFinished: grid.finishLanding()
     }
 

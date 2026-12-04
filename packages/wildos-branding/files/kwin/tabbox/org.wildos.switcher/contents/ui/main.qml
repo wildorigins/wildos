@@ -29,14 +29,26 @@ KWin.TabBoxSwitcher {
         active: tabBox.visible && tabBox.compositing
 
         delegate: Window {
+            id: dim
+
+            // Rises from clear with the panel's fade.
+            property real strength: 0
+
             flags: Qt.Popup | Qt.X11BypassWindowManagerHint | Qt.FramelessWindowHint
                    | Qt.WindowTransparentForInput | Qt.WindowDoesNotAcceptFocus
-            color: Qt.rgba(UI.Style.scrim.r, UI.Style.scrim.g, UI.Style.scrim.b, UI.Style.dark ? 0.30 : 0.18)
+            color: Qt.rgba(UI.Style.scrim.r, UI.Style.scrim.g, UI.Style.scrim.b, (UI.Style.dark ? 0.30 : 0.18) * strength)
             x: tabBox.screenGeometry.x
             y: tabBox.screenGeometry.y
             width: tabBox.screenGeometry.width
             height: tabBox.screenGeometry.height
             visible: true
+
+            NumberAnimation on strength {
+                from: 0
+                to: 1
+                duration: UI.Style.motionFast
+                easing: UI.Style.easeOut
+            }
         }
     }
 
@@ -50,6 +62,20 @@ KWin.TabBoxSwitcher {
             visible: true
             flags: Qt.Popup | Qt.X11BypassWindowManagerHint
             onVisibleChanged: if (visible) raise()
+
+            // A short fade as it opens, as Windows' switcher does, instead
+            // of appearing in one step. The window's content fades rather
+            // than the window: KWin's own windows take no window opacity
+            // from their platform plugin.
+            readonly property NumberAnimation fadeIn: NumberAnimation {
+                running: true
+                target: dialog.contentItem
+                property: "opacity"
+                from: 0
+                to: 1
+                duration: UI.Style.motionFast
+                easing: UI.Style.easeOut
+            }
             x: tabBox.screenGeometry.x + Math.round((tabBox.screenGeometry.width - width) / 2)
             y: tabBox.screenGeometry.y + Math.round((tabBox.screenGeometry.height - height) / 2)
 
@@ -143,6 +169,31 @@ KWin.TabBoxSwitcher {
                     onSelectedTopChanged: keepSelectionInView()
                     onHeightChanged: keepSelectionInView()
                     onContentHeightChanged: keepSelectionInView()
+
+                    // The selection ring and fill, shared by every card so
+                    // it glides from one to the next instead of jumping.
+                    Rectangle {
+                        id: highlight
+
+                        readonly property Item card: repeater.count > 0 ? repeater.itemAt(tabBox.currentIndex) : null
+                        property bool settled: false
+
+                        x: grid.x + (card ? card.x : 0)
+                        y: grid.y + (card ? card.y : 0)
+                        width: tabBox.itemWidth
+                        height: tabBox.itemHeight
+                        visible: card !== null
+                        radius: UI.Style.radiusLg
+                        color: UI.Style.accentSoft
+                        border.width: 2
+                        border.color: UI.Style.accent
+
+                        // Opening puts it straight on the first card.
+                        onCardChanged: if (card && !settled) Qt.callLater(() => highlight.settled = true)
+
+                        Behavior on x { enabled: highlight.settled; NumberAnimation { duration: UI.Style.motionFast; easing: UI.Style.easeOut } }
+                        Behavior on y { enabled: highlight.settled; NumberAnimation { duration: UI.Style.motionFast; easing: UI.Style.easeOut } }
+                    }
 
                     Grid {
                         id: grid

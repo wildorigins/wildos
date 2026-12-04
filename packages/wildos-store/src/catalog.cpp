@@ -45,16 +45,6 @@
 
 Catalog *Catalog::s_instance = nullptr;
 
-namespace
-{
-bool cataloguesOnly = false;
-}
-
-void Catalog::setCataloguesOnly(bool on)
-{
-    cataloguesOnly = on;
-}
-
 Q_LOGGING_CATEGORY(lcStore, "wildos.store", QtWarningMsg)
 
 namespace
@@ -625,40 +615,8 @@ void Catalog::startBackgroundWork()
     m_started = true;
     qCInfo(lcStore) << "timing: catalogues and package systems started at" << storeClock() << "ms";
     loadOsPool();
-    if (!cataloguesOnly) {
-        m_packagekit->start();
-    }
+    m_packagekit->start();
     m_flatpak->start();
-}
-
-bool Catalog::isComplete() const
-{
-    return m_osLoaded && (m_flatLoaded || m_flatpak->appstreamDir().isEmpty());
-}
-
-QStringList Catalog::showcaseApps() const
-{
-    QStringList out;
-    const auto add = [&out](const QStringList &keys) {
-        for (const QString &key : keys) {
-            if (!key.isEmpty() && !out.contains(key)) {
-                out << key;
-            }
-        }
-    };
-    add(homeSwaps());
-    add(homeInstalled());
-    add(essentials());
-    QStringList lists = m_featured.keys();
-    lists.sort();
-    for (const QString &list : std::as_const(lists)) {
-        add(featured(list));
-    }
-    add(wildosApps());
-    for (const Curated &c : m_curated) {
-        add({keyFor(c.key)});
-    }
-    return out;
 }
 
 Catalog::~Catalog()

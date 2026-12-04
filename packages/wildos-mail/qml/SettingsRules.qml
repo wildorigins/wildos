@@ -144,10 +144,10 @@ ColumnLayout {
         spacing: 6
         model: order
         move: Transition {
-            NumberAnimation { properties: "y"; duration: 180; easing: UI.Style.easeOut }
+            NumberAnimation { properties: "y"; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
         }
         displaced: Transition {
-            NumberAnimation { properties: "y"; duration: 180; easing: UI.Style.easeOut }
+            NumberAnimation { properties: "y"; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
         }
 
         delegate: Rectangle {
@@ -165,7 +165,7 @@ ColumnLayout {
             z: lifted ? 10 : 0
             scale: lifted && !UI.Style.reducedMotion ? 1.01 : 1
             Behavior on scale {
-                NumberAnimation { duration: 120; easing: UI.Style.easeOut }
+                NumberAnimation { duration: UI.Style.motionFast; easing: UI.Style.easeOut }
             }
             activeFocusOnTab: true
             Accessible.role: Accessible.ListItem

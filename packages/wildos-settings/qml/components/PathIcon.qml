@@ -36,9 +36,6 @@ Item {
         "hard-drive": "M22 12H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11zM6 16h.01M10 16h.01",
         "lock-round": "M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM7 11V7a5 5 0 0 1 10 0v4",
         "check": "M20 6 9 17l-5-5",
-        // About's Support card: Get help and Report a problem.
-        "help-circle": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0ZM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17h.01",
-        "flag": "M5 21V4M5 4.5h11l-2 4 2 4H5",
         // System > Recovery (RecoveryPage.dc, RecoveryGoBack.dc,
         // RecoveryReset.dc): restore points, reset, start-up options and
         // what goes back.

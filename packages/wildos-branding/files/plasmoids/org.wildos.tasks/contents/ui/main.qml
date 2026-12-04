@@ -580,7 +580,7 @@ PlasmoidItem {
         move: Transition {
             NumberAnimation {
                 properties: Style.vertical ? "y" : "x"
-                duration: 200
+                duration: UI.Style.motionNormal
                 easing: UI.Style.easeOut
             }
         }
@@ -592,14 +592,14 @@ PlasmoidItem {
                 property: "opacity"
                 from: (ViewTransition.item as Task)?.arriveQuietly ?? true ? 1 : 0
                 to: 1
-                duration: 200
+                duration: UI.Style.motionNormal
                 easing: UI.Style.easeOut
             }
             NumberAnimation {
                 property: "scale"
                 from: (ViewTransition.item as Task)?.arriveQuietly ?? true ? 1 : 0.5
                 to: 1
-                duration: 200
+                duration: UI.Style.motionNormal
                 easing: UI.Style.easeOut
             }
         }
@@ -659,8 +659,8 @@ PlasmoidItem {
 
             ParallelAnimation {
                 running: true
-                NumberAnimation { target: leaving; property: "scale"; to: 0.5; duration: 160; easing.type: Easing.InCubic }
-                NumberAnimation { target: leaving; property: "opacity"; to: 0; duration: 160; easing.type: Easing.InCubic }
+                NumberAnimation { target: leaving; property: "scale"; to: 0.5; duration: UI.Style.motionFast; easing.type: UI.Style.easeExit }
+                NumberAnimation { target: leaving; property: "opacity"; to: 0; duration: UI.Style.motionFast; easing.type: UI.Style.easeExit }
                 onFinished: leaving.destroy()
             }
         }

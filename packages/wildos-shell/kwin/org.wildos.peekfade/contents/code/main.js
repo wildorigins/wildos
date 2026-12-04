@@ -6,7 +6,12 @@
 
 "use strict";
 
-const duration = animationTime(180);
+// Read again when KDE's animation speed changes; 0 with reduced motion.
+let duration = 0;
+
+function loadConfig() {
+    duration = animationTime(180);
+}
 
 function peeked(w) {
     return (w.normalWindow || w.dialog) && !w.desktopWindow && !w.dock;
@@ -44,3 +49,6 @@ effects.showingDesktopChanged.connect(showing => {
         }
     }
 });
+
+effect.configChanged.connect(loadConfig);
+loadConfig();

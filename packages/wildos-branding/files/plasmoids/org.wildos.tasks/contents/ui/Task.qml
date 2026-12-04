@@ -259,8 +259,8 @@ Item {
 
     SequentialAnimation {
         id: dip
-        NumberAnimation { target: icon; property: "scale"; to: Style.dipScale; duration: 35; easing: UI.Style.easeOut }
-        NumberAnimation { target: icon; property: "scale"; to: 1; duration: 65; easing: UI.Style.easeOut }
+        NumberAnimation { target: icon; property: "scale"; to: Style.dipScale; duration: Style.dipDown; easing: UI.Style.easeOut }
+        NumberAnimation { target: icon; property: "scale"; to: 1; duration: Style.dipUp; easing: UI.Style.easeOut }
     }
 
     Rectangle {
@@ -338,7 +338,7 @@ Item {
              : task.isActive ? Style.accent : Style.mark
         Behavior on length {
             enabled: !stretch.running && !task.reducedMotion
-            NumberAnimation { duration: 200; easing: UI.Style.easeOut }
+            NumberAnimation { duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
         }
         Behavior on color {
             enabled: !task.reducedMotion

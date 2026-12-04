@@ -79,7 +79,7 @@ ColumnLayout {
                         // the change in hover first.
                         Behavior on color {
                             enabled: sigMouse.containsMouse
-                            ColorAnimation { duration: 80 }
+                            ColorAnimation { duration: UI.Style.hoverDuration }
                         }
                         color: chosen ? UI.Style.surfaceSelected : sigMouse.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
                         Rectangle {

@@ -217,13 +217,40 @@ Item {
                     Accessible.role: Accessible.ProgressBar
                     Accessible.name: qsTr("Installation progress")
 
-                    Rectangle {
+                    // The fill grows by moving its round end and stretching
+                    // the straight part between the two ends, so each step
+                    // of progress changes transforms only, never a size.
+                    Item {
                         id: fill
-                        width: parent.width * Math.min(1, show.progress)
-                        height: parent.height
-                        radius: 4
-                        color: UI.Style.accent
-                        Behavior on width { NumberAnimation { duration: 400 } }
+                        property real shown: Math.min(1, show.progress)
+                        readonly property real span: Math.max(0, width - height)
+                        anchors.fill: parent
+                        visible: shown > 0
+                        // Flattened while it pulses, so the ends and the
+                        // middle fade as one bar instead of darker overlaps.
+                        layer.enabled: opacity < 1
+                        Behavior on shown { NumberAnimation { duration: UI.Style.motionSlow; easing: UI.Style.easeOut } }
+
+                        Rectangle {
+                            width: fill.height
+                            height: fill.height
+                            radius: fill.height / 2
+                            color: UI.Style.accent
+                        }
+                        Rectangle {
+                            x: fill.height / 2
+                            width: fill.span
+                            height: fill.height
+                            color: UI.Style.accent
+                            transform: Scale { xScale: fill.shown }
+                        }
+                        Rectangle {
+                            x: fill.span * fill.shown
+                            width: fill.height
+                            height: fill.height
+                            radius: fill.height / 2
+                            color: UI.Style.accent
+                        }
 
                         // A step that reports nothing still shows it is at work.
                         SequentialAnimation on opacity {

@@ -25,7 +25,7 @@ Rectangle {
         property: "opacity"
         from: 0.4
         to: 1
-        duration: 120
+        duration: UI.Style.motionFast
         easing: UI.Style.easeOut
     }
 

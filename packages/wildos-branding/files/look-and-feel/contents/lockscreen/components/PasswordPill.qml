@@ -33,19 +33,26 @@ FocusScope {
     implicitHeight: 46
     opacity: enabled || busy ? 1 : 0.5
 
+    // With reduced motion the pill stays still; the notice under it says
+    // what went wrong.
     function shake() {
-        shakeAnimation.restart();
+        if (!UI.Style.reducedMotion) {
+            shakeAnimation.restart();
+        }
     }
 
     transform: Translate { id: nudge }
 
+    // Each swing smaller and quicker than the last, the whole shake one slow
+    // motion long, so it keeps pace with KDE's animation speed.
     SequentialAnimation {
         id: shakeAnimation
-        NumberAnimation { target: nudge; property: "x"; to: -7; duration: 55; easing.type: Easing.OutQuad }
-        NumberAnimation { target: nudge; property: "x"; to: 6; duration: 80; easing.type: Easing.InOutQuad }
-        NumberAnimation { target: nudge; property: "x"; to: -4; duration: 70; easing.type: Easing.InOutQuad }
-        NumberAnimation { target: nudge; property: "x"; to: 2; duration: 60; easing.type: Easing.InOutQuad }
-        NumberAnimation { target: nudge; property: "x"; to: 0; duration: 50; easing.type: Easing.OutQuad }
+        readonly property int whole: UI.Style.motionSlow
+        NumberAnimation { target: nudge; property: "x"; to: -7; duration: Math.round(shakeAnimation.whole * 0.18); easing: UI.Style.easeOut }
+        NumberAnimation { target: nudge; property: "x"; to: 6; duration: Math.round(shakeAnimation.whole * 0.25); easing: UI.Style.easeOut }
+        NumberAnimation { target: nudge; property: "x"; to: -4; duration: Math.round(shakeAnimation.whole * 0.22); easing: UI.Style.easeOut }
+        NumberAnimation { target: nudge; property: "x"; to: 2; duration: Math.round(shakeAnimation.whole * 0.19); easing: UI.Style.easeOut }
+        NumberAnimation { target: nudge; property: "x"; to: 0; duration: Math.round(shakeAnimation.whole * 0.16); easing: UI.Style.easeOut }
     }
 
     Glass {

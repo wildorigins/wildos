@@ -20,7 +20,7 @@ qt_add_qml_module(wildosshell
     CLASS_NAME WildOSShellPlugin
     SOURCES src/pillmask.cpp src/pillmask.h src/plugin.cpp src/launchwatcher.cpp src/launchwatcher.h src/taskbarstyle.cpp src/taskbarstyle.h
             src/underglow.cpp src/underglow.h src/underglowsettings.cpp src/underglowsettings.h
-            src/session.cpp src/session.h src/shellrequests.cpp src/shellrequests.h src/keepawake.cpp src/keepawake.h
+            src/session.cpp src/session.h src/shellrequests.cpp src/shellrequests.h src/keepawake.cpp src/keepawake.h src/donotdisturbrules.cpp src/donotdisturbrules.h
             src/topbarsettings.cpp src/topbarsettings.h src/barshadow.cpp src/barshadow.h
             src/nvidiagpu.cpp src/nvidiagpu.h src/popuprelease.cpp src/popuprelease.h
             src/drmgpu.cpp src/drmgpu.h src/diskstats.cpp src/diskstats.h

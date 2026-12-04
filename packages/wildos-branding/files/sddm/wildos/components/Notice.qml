@@ -16,7 +16,7 @@ Item {
     height: shown ? noticeRow.implicitHeight : 0
     visible: shown
     opacity: shown ? 1 : 0
-    Behavior on opacity { NumberAnimation { duration: 200 } }
+    Behavior on opacity { NumberAnimation { duration: UI.Style.motionNormal; easing: UI.Style.easeOut } }
 
     Accessible.role: Accessible.AlertMessage
     Accessible.name: text
@@ -27,8 +27,8 @@ Item {
 
     SequentialAnimation {
         id: pulseAnimation
-        NumberAnimation { target: noticeRow; property: "opacity"; to: 0.35; duration: 120 }
-        NumberAnimation { target: noticeRow; property: "opacity"; to: 1; duration: 220 }
+        NumberAnimation { target: noticeRow; property: "opacity"; to: 0.35; duration: UI.Style.motionFast; easing.type: UI.Style.easeExit }
+        NumberAnimation { target: noticeRow; property: "opacity"; to: 1; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
     }
 
     Row {

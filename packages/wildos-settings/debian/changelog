@@ -1,19 +1,10 @@
-wildos-settings (0.1.167) trixie; urgency=medium
-
-  * Accessibility has a Shake to find the pointer switch: shaking the mouse
-    makes the pointer bigger for a moment. Off by default, as on Windows.
-
- -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 12:14:08 +0000
-
 wildos-settings (0.1.166) trixie; urgency=medium
 
-  * About shows the Wild OS mark and version beside this PC, adds the
-    graphics card, storage, pen and touch and the date Wild OS was
-    installed, the licence terms, links to Devices and Recovery, and a
-    Support section with help, problem reports, the website and the source
-    code.
+  * Settings > System > Notifications can turn do not disturb on by
+    itself when playing a game or using an app full screen. Both are on to
+    start with, as on Windows.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 11:13:32 +0000
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 14:00:00 +0000
 
 wildos-settings (0.1.165) trixie; urgency=medium
 

@@ -82,6 +82,11 @@ QtObject {
 
     // The press dip: down to 0.86 and back to full size.
     readonly property real dipScale: 0.86
+    // The dip is a third down and two thirds back up, inside one quick
+    // motion, so it keeps pace with KDE's animation speed and stops with
+    // reduced motion.
+    readonly property int dipDown: Math.round(UI.Style.motionFast / 3)
+    readonly property int dipUp: UI.Style.motionFast - dipDown
 
     readonly property int hoverDuration: UI.Style.hoverDuration
     readonly property int menuWidth: 280

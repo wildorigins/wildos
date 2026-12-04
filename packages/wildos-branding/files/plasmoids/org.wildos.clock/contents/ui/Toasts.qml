@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Window
+import QtQuick.Templates as T
 import org.kde.plasma.plasmoid
 import org.kde.notificationmanager as NotificationManager
 import WildOS.UI as UI
@@ -15,6 +16,8 @@ import org.wildos.shell as WildOS
 // newest at the bottom and older ones above it. Each slides in from the right, stays 6 seconds
 // (the pointer on it holds it there), then goes to the notification list in
 // the clock flyout. Buttons sit under the text, the main one on the right.
+// As on Windows, one can be swiped away toward the edge, which sends it to
+// the list early, and a right click gives the list's own menu.
 // With the taskbar a rail down the right edge they move to the left side
 // and slide in from the left, so they never sit under it.
 // They follow Plasma's notification settings for which apps may pop up and
@@ -206,7 +209,6 @@ Item {
                 // alarms and calls do.
                 layer: toast.critical ? OverlayPlacement.Overlay : OverlayPlacement.AboveWindows
                 keyboard: OverlayPlacement.NoKeyboard
-                slideFrom: UI.Style.reducedMotion ? OverlayPlacement.NoEdge : toasts.onLeft ? OverlayPlacement.Left : OverlayPlacement.Right
                 scope: "wildos-toast"
             }
 
@@ -214,56 +216,149 @@ Item {
                 window: toast
                 radius: UI.Style.radius2xl
                 shadowColor: UI.Style.shadowWindow
+                // The compositor's shadow and blur stay where the window
+                // is, so they go while the card is pulled away from it.
+                shadow: toast.swipe === 0
+                blur: toast.swipe === 0
             }
 
-            Rectangle {
-                anchors.fill: parent
-                radius: UI.Style.radius2xl
-                color: UI.Style.glassPanel
-                border.width: 1
-                border.color: UI.Style.borderGlass
+            // Toward the edge it came in from: right, or left beside a rail
+            // on the right.
+            readonly property int outward: toasts.onLeft ? -1 : 1
+            // How far the card has been pulled toward that edge.
+            property real swipe: 0
+            readonly property bool swiping: swipeDrag.active || swipeBack.running || swipeOut.running
+
+            // As on Windows, a swiped toast goes to the notification list
+            // rather than being deleted, the same as when its time is up.
+            function dismissToList(): void {
+                // Resident ones keep their buttons working from the list.
+                if (toast.model.resident) {
+                    toast.model.expired = true;
+                } else {
+                    popups.expire(popups.index(toast.index, 0));
+                }
             }
 
-            HoverHandler {
-                id: hover
-                onHoveredChanged: {
-                    if (hovered) {
-                        toast.model.read = true;
+            NumberAnimation {
+                id: swipeBack
+                target: toast
+                property: "swipe"
+                to: 0
+                duration: UI.Style.motionNormal
+                easing: UI.Style.easeOut
+            }
+
+            SequentialAnimation {
+                id: swipeOut
+                NumberAnimation {
+                    target: toast
+                    property: "swipe"
+                    to: toast.width
+                    duration: UI.Style.motionFast
+                    easing: UI.Style.easeOut
+                }
+                // After the animation has let go of the toast, which expiring
+                // it takes away.
+                ScriptAction {
+                    script: Qt.callLater(toast.dismissToList)
+                }
+            }
+
+            Item {
+                id: card
+                width: toast.width
+                height: toast.height
+                x: toast.outward * toast.swipe
+                // Fully gone by the time it is most of the way out.
+                opacity: Math.max(0, 1 - toast.swipe / (toast.width * 0.8))
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: UI.Style.radius2xl
+                    color: UI.Style.glassPanel
+                    border.width: 1
+                    border.color: UI.Style.borderGlass
+                }
+
+                HoverHandler {
+                    id: hover
+                    onHoveredChanged: {
+                        if (hovered) {
+                            toast.model.read = true;
+                        }
+                    }
+                }
+
+                // Pointer or finger, as Windows' swipe to dismiss: the card
+                // follows sideways and fades; let go past a third of the way,
+                // or with a flick, it slides out, otherwise it springs back.
+                // A press that never moves stays a click for whatever is
+                // under it, and the buttons on the card keep working.
+                DragHandler {
+                    id: swipeDrag
+                    target: null
+                    enabled: !content.runningJob
+                    yAxis.enabled: false
+                    onActiveTranslationChanged: {
+                        if (active) {
+                            toast.swipe = Math.max(0, toast.outward * activeTranslation.x);
+                        }
+                    }
+                    onActiveChanged: {
+                        if (active) {
+                            swipeBack.stop();
+                            return;
+                        }
+                        const flick = toast.outward * centroid.velocity.x > 600 && toast.swipe > 12;
+                        if (flick || toast.swipe > toast.width / 3) {
+                            swipeOut.start();
+                        } else {
+                            swipeBack.start();
+                        }
+                    }
+                }
+
+                NotificationItem {
+                    id: content
+                    x: 16
+                    y: 14
+                    width: toast.width - 32
+                    toast: true
+                    notification: toast.model
+                    onDefaultActionInvoked: toasts.clock.invokeDefault(popups, popups.index(toast.index, 0), !!toast.model.resident)
+                    onActionInvoked: name => toasts.clock.invokeAction(popups, popups.index(toast.index, 0), name, !!toast.model.resident)
+                    onCloseRequested: toasts.clock.closeNotification(popups, popups.index(toast.index, 0))
+                    onKillJobRequested: popups.killJob(popups.index(toast.index, 0))
+                    onLinkActivated: link => {
+                        Qt.openUrlExternally(link);
+                        toasts.clock.closeNotification(popups, popups.index(toast.index, 0));
+                    }
+                    // The list's own menu. The toast is too small to hold
+                    // it, so it opens in a window of its own.
+                    onMenuRequested: (x, y) => {
+                        menu.entries = toasts.clock.notificationMenu(content.n);
+                        menu.popup(content, x, y);
                     }
                 }
             }
 
-            NotificationItem {
-                id: content
-                x: 16
-                y: 14
-                width: toast.width - 32
-                toast: true
-                notification: toast.model
-                onDefaultActionInvoked: toasts.clock.invokeDefault(popups, popups.index(toast.index, 0), !!toast.model.resident)
-                onActionInvoked: name => toasts.clock.invokeAction(popups, popups.index(toast.index, 0), name, !!toast.model.resident)
-                onCloseRequested: toasts.clock.closeNotification(popups, popups.index(toast.index, 0))
-                onKillJobRequested: popups.killJob(popups.index(toast.index, 0))
-                onLinkActivated: link => {
-                    Qt.openUrlExternally(link);
-                    toasts.clock.closeNotification(popups, popups.index(toast.index, 0));
-                }
+            UI.Menu {
+                id: menu
+                popupType: T.Popup.Window
+                minimumWidth: 220
+                maximumWidth: 320
             }
 
             // Waits while the pointer is on the card, so it does not vanish
             // while someone is reading it or reaching for a button; leaving
-            // it starts the full time again, as on Windows.
+            // it starts the full time again, as on Windows. Its menu and a
+            // swipe in progress hold it too.
             Timer {
                 interval: toast.timeout
-                running: toast.timeout > 0 && !hover.hovered && !toasts.clock.expanded && toast.visible
-                onTriggered: {
-                    // Resident ones keep their buttons working from the list.
-                    if (toast.model.resident) {
-                        toast.model.expired = true;
-                    } else {
-                        popups.expire(popups.index(toast.index, 0));
-                    }
-                }
+                running: toast.timeout > 0 && !hover.hovered && !menu.visible && !toast.swiping
+                    && !toasts.clock.expanded && toast.visible
+                onTriggered: toast.dismissToList()
             }
 
             Component.onCompleted: {
@@ -278,9 +373,16 @@ Item {
                 popups.stopTimeout(popups.index(index, 0));
                 toasts.place();
                 // The surface is set up by OverlayPlacement before the
-                // window first shows.
+                // window first shows. A new card slides in from the screen
+                // edge into its place, fading in as it comes, the way a swipe
+                // takes it out. It is the card that moves, inside its
+                // window, so it travels the same way on every compositor.
                 Qt.callLater(() => {
+                    if (!UI.Style.reducedMotion) {
+                        toast.swipe = toast.width;
+                    }
                     toast.visible = Qt.binding(() => !toasts.clock.expanded);
+                    swipeBack.start();
                 });
             }
         }

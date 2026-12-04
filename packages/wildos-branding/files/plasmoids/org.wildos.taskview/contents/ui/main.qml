@@ -149,15 +149,15 @@ PlasmoidItem {
         property real glyphScale: 1
 
         onPressedChanged: {
-            if (pressed && Kirigami.Units.longDuration > 1) {
+            if (pressed && !UI.Style.reducedMotion) {
                 dip.restart();
             }
         }
 
         SequentialAnimation {
             id: dip
-            NumberAnimation { target: button; property: "glyphScale"; to: 0.86; duration: 35; easing: UI.Style.easeOut }
-            NumberAnimation { target: button; property: "glyphScale"; to: 1; duration: 65; easing: UI.Style.easeOut }
+            NumberAnimation { target: button; property: "glyphScale"; to: 0.86; duration: Math.round(UI.Style.motionFast / 3); easing: UI.Style.easeOut }
+            NumberAnimation { target: button; property: "glyphScale"; to: 1; duration: UI.Style.motionFast - Math.round(UI.Style.motionFast / 3); easing: UI.Style.easeOut }
         }
 
         Kirigami.Icon {

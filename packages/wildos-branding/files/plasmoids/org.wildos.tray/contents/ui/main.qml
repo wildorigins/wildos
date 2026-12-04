@@ -237,6 +237,18 @@ PlasmoidItem {
     toolTipMainText: ""
     toolTipSubText: ""
 
+    // Built once, a few seconds after the taskbar loads, instead of on the
+    // first click, which made that first open stutter while it compiled the
+    // flyout and read its icons (Start does the same at load). The delay
+    // keeps it out of the busy moments of signing in; each flyout has its
+    // own so they are built one at a time. Once built it is kept, as Plasma
+    // keeps any flyout after its first open.
+    Timer {
+        interval: 6000
+        running: true
+        onTriggered: tray.preloadFullRepresentation = true
+    }
+
     preferredRepresentation: compactRepresentation
     compactRepresentation: TrayRow {
         tray: tray
