@@ -1,4 +1,5 @@
 #include "fileops.h"
+#include "desktopexec.h"
 
 #include "drives.h"
 #include "format.h"
@@ -8,6 +9,7 @@
 
 #include <KApplicationTrader>
 #include <KConfigGroup>
+#include <KDesktopFile>
 #include <KCoreDirLister>
 #include <KFileItem>
 #include <KFileUtils>
@@ -472,6 +474,9 @@ void FileOps::open(const QList<QUrl> &urls)
         }
         // A script opens in its app rather than running; KIO's own question
         // is a stock widget dialog.
+        if (runLenientShortcut(url)) {
+            continue;
+        }
         auto job = new KIO::OpenUrlJob(url);
         job->setUiDelegate(delegate());
         // App shortcuts (.desktop files) are the exception: KIO only starts
@@ -482,6 +487,48 @@ void FileOps::open(const QList<QUrl> &urls)
         reportLaunch(job);
         job->start();
     }
+}
+
+bool FileOps::runLenientShortcut(const QUrl &url)
+{
+    if (!url.isLocalFile() || QMimeDatabase().mimeTypeForUrl(url).name() != QLatin1String("application/x-desktop")) {
+        return false;
+    }
+    const QString path = url.toLocalFile();
+    const DesktopExec::Command command = DesktopExec::lenient(path);
+    if (command.argv.isEmpty()) {
+        return false;
+    }
+    const auto start = [this, command]() {
+        KIO::CommandLauncherJob *job = command.terminal
+            ? new KIO::CommandLauncherJob(QStringLiteral("wildos-terminal"), QStringList{QStringLiteral("-e")} + command.argv)
+            : new KIO::CommandLauncherJob(command.argv.constFirst(), command.argv.mid(1));
+        job->setWorkingDirectory(command.workdir);
+        reportLaunch(job);
+        job->start();
+    };
+    // Trusted as KIO trusts a shortcut: marked as a program, or installed
+    // with the system. Any other asks once, and is then marked.
+    if (QFileInfo(path).isExecutable() || path.startsWith(QLatin1String("/usr/"))) {
+        start();
+        return true;
+    }
+    const QString name = KDesktopFile(path).readName();
+    QVariantMap prompt;
+    prompt[QStringLiteral("kind")] = QStringLiteral("confirm");
+    prompt[QStringLiteral("title")] = QCoreApplication::translate("FileOps", "Run %1?").arg(name.isEmpty() ? url.fileName() : name);
+    prompt[QStringLiteral("text")] = QCoreApplication::translate("FileOps", "This shortcut starts a program and did not come with Wild OS or the Store. Only run it if you know where it came from.");
+    prompt[QStringLiteral("primary")] = QCoreApplication::translate("FileOps", "Run");
+    prompt[QStringLiteral("cancelDefault")] = true;
+    ask(prompt, [path, start](const QString &choice, bool) {
+        if (choice != QLatin1String("primary")) {
+            return;
+        }
+        QFile file(path);
+        file.setPermissions(file.permissions() | QFileDevice::ExeOwner);
+        start();
+    });
+    return true;
 }
 
 void FileOps::askToRun(const QUrl &url)

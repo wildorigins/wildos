@@ -1,3 +1,11 @@
+wildos-files (0.1.39) trixie; urgency=medium
+
+  * App shortcuts whose command KDE can't read, such as game launchers
+    made for GNOME with a nested bash -c "...", start instead of showing
+    an error. They still ask before running the first time.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 16:33:40 +0000
+
 wildos-files (0.1.38) trixie; urgency=medium
 
   * Opening a folder fades its contents in with a slight rise, as Settings

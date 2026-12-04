@@ -203,6 +203,8 @@ private:
     KJobUiDelegate *delegate();
     void reportLaunch(KJob *job);
     void askToRun(const QUrl &url);
+    // A shortcut whose Exec line only GNOME reads (desktopexec.h).
+    bool runLenientShortcut(const QUrl &url);
     void watchJob(KJob *job, const QString &verb);
     void transfer(const QList<QUrl> &urls, const QUrl &folder, bool move);
     QString uniqueName(const QUrl &folder, const QString &base, const QString &suffix) const;
