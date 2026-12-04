@@ -444,17 +444,28 @@ ColumnLayout {
     ColumnLayout {
         id: emptyState
         visible: card.empty
-        onVisibleChanged: if (visible) emptyIn.restart()
-
-        NumberAnimation {
-            id: emptyIn
-            target: emptyState
-            property: "opacity"
-            from: 0
-            to: 1
-            duration: UI.Style.motionNormal
-            easing: UI.Style.easeOut
+        // The card's window shrinks and moves as the last notification goes;
+        // drawing the empty state during that resize stutters, so it waits
+        // a beat, then fades in with a small rise.
+        opacity: 0
+        transform: Translate { id: emptyRise }
+        onVisibleChanged: {
+            emptyIn.stop();
+            opacity = 0;
+            if (visible) {
+                emptyIn.start();
+            }
         }
+
+        SequentialAnimation {
+            id: emptyIn
+            PauseAnimation { duration: UI.Style.reducedMotion ? 0 : 80 }
+            ParallelAnimation {
+                NumberAnimation { target: emptyState; property: "opacity"; from: 0; to: 1; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
+                NumberAnimation { target: emptyRise; property: "y"; from: UI.Style.reducedMotion ? 0 : 8; to: 0; duration: UI.Style.motionNormal; easing: UI.Style.easeOut }
+            }
+        }
+        Component.onCompleted: if (visible) opacity = 1
         Layout.fillWidth: true
         Layout.topMargin: 14
         Layout.bottomMargin: 2
