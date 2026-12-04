@@ -8,5 +8,10 @@
     "new_tab_page": {
       "show_branded_background_image": false
     }
+  },
+  "extensions": {
+    "theme": {
+      "system_theme": 1
+    }
   }
 }

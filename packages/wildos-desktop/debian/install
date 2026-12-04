@@ -35,3 +35,5 @@ files/wireplumber/60-wildos-microphone.conf usr/share/wireplumber/wireplumber.co
 files/wireplumber/microphone.lua usr/share/wireplumber/scripts/wildos/
 files/sddm-display usr/libexec/wildos/
 files/systemd/sddm.service.d/wildos-display.conf usr/lib/systemd/system/sddm.service.d/
+files/brave/brave-gtk-theme usr/libexec/wildos/
+files/autostart/wildos-brave-gtk-theme.desktop etc/xdg/autostart/

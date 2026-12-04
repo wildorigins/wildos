@@ -1,3 +1,11 @@
+wildos-desktop (0.1.54) trixie; urgency=medium
+
+  * Brave uses its GTK theme, so its title buttons match Wild OS instead of
+    Brave's round ones. New profiles start on it; existing profiles with no
+    theme chosen switch once, the next time Wild OS starts with Brave closed.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 15:00:00 +0000
+
 wildos-desktop (0.1.53) trixie; urgency=medium
 
   * Installs show their progress on the install card, whatever started

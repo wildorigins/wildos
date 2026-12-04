@@ -1,0 +1,39 @@
+#!/bin/sh
+# Puts Brave on its GTK theme once, on accounts made before Wild OS made it
+# the default (new profiles get it from initial_preferences). On its own
+# "Classic" theme Brave draws its own round title buttons and ignores the
+# Wild OS GTK theme. A profile whose owner picked a theme keeps it: only one
+# with no theme saved changes. Brave rewrites Preferences while it runs, so
+# this waits for a sign-in where Brave is closed.
+
+set -u
+
+state=${XDG_STATE_HOME:-$HOME/.local/state}/wildos
+marker=$state/brave-gtk-theme
+[ -e "$marker" ] && exit 0
+
+if pgrep -u "$(id -u)" -x brave >/dev/null 2>&1; then
+    exit 0
+fi
+
+for root in "$HOME/.config/BraveSoftware/Brave-Browser" "$HOME/.var/app/com.brave.Browser/config/BraveSoftware/Brave-Browser"; do
+    for prefs in "$root"/Default/Preferences "$root"/Profile*/Preferences; do
+        [ -f "$prefs" ] || continue
+        python3 - "$prefs" <<'PY' || exit 0
+import json, os, sys
+path = sys.argv[1]
+with open(path, encoding="utf-8") as f:
+    prefs = json.load(f)
+theme = prefs.setdefault("extensions", {}).setdefault("theme", {})
+if "system_theme" in theme:
+    sys.exit(0)
+theme["system_theme"] = 1
+tmp = path + ".wildos"
+with open(tmp, "w", encoding="utf-8") as f:
+    json.dump(prefs, f, separators=(",", ":"))
+os.replace(tmp, path)
+PY
+    done
+done
+
+mkdir -p "$state" && : > "$marker"
