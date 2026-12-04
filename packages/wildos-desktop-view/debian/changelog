@@ -1,3 +1,10 @@
+wildos-desktop-view (0.1.26) trixie; urgency=medium
+
+  * Windows programs (.exe) and AppImages on the desktop show their own icon
+    instead of a plain one, as on Windows.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 08:34:04 +0000
+
 wildos-desktop-view (0.1.25) trixie; urgency=medium
 
   * Renaming with extensions shown selects only the name, not the

@@ -114,7 +114,7 @@ void ItemInfo::reload()
         }
         static const QStringList previewTypes = KIO::PreviewJob::supportedMimeTypes();
         m_preview = !m_isDir && url.isLocalFile() && std::any_of(previewTypes.cbegin(), previewTypes.cend(), [&mime](const QString &t) {
-            return t == mime.name() || (t.endsWith(QStringLiteral("/*")) && mime.name().startsWith(t.left(t.size() - 1)));
+            return mime.inherits(t) || (t.endsWith(QStringLiteral("/*")) && mime.name().startsWith(t.left(t.size() - 1)));
         });
         if (m_isDir) {
             folders.append(url);

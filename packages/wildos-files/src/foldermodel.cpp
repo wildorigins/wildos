@@ -839,7 +839,11 @@ FolderModel::Entry FolderModel::makeEntry(const KFileItem &item, const QString &
     e.modified = modified.isValid() ? modified.toSecsSinceEpoch() : 0;
     e.sizeKey = e.isDir ? -1 : qint64(item.size());
     e.sizeText = e.isDir ? QString() : Format::size(e.sizeKey);
-    e.preview = !e.isDir && item.isLocalFile() && previewable(mime) && e.sizeKey < 100LL * 1024 * 1024;
+    // Programs (a Windows .exe, an AppImage) show their own icon whatever
+    // their size: only the icon is read, not the whole installer.
+    const bool program = mime.inherits(QStringLiteral("application/x-msdownload")) || mime.inherits(QStringLiteral("application/vnd.appimage"))
+        || mime.inherits(QStringLiteral("application/x-iso9660-appimage"));
+    e.preview = !e.isDir && item.isLocalFile() && previewable(mime) && (program || e.sizeKey < 100LL * 1024 * 1024);
 
     if (isBin(m_url)) {
         const KIO::UDSEntry uds = item.entry();

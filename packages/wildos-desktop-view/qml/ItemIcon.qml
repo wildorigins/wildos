@@ -4,7 +4,8 @@ import WildOS.UI as UI
 // An icon on the desktop, from the Wild OS icon theme: This computer, the
 // Home folder and the Recycle Bin by their standard names (the theme takes
 // them from Fluent, This computer with the dawn wallpaper), everything else
-// by its file's icon, with pictures and videos showing what is in them.
+// by its file's icon, with pictures and videos showing what is in them
+// and programs their own icon.
 Item {
     id: icon
 

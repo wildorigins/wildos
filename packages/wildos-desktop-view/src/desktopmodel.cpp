@@ -182,11 +182,16 @@ DesktopModel::Entry DesktopModel::entryFor(const KFileItem &item) const
     e.size = e.isDir ? -1 : qint64(item.size());
     e.modified = item.time(KFileItem::ModificationTime);
     static const QStringList previewTypes = KIO::PreviewJob::supportedMimeTypes();
-    // Pictures and videos show what is in them; documents keep their icon,
-    // as on the Windows desktop.
-    const bool visual = mime.name().startsWith(QLatin1String("image/")) || mime.name().startsWith(QLatin1String("video/"));
+    // Pictures and videos show what is in them and programs show their own
+    // icon (a Windows .exe's, an AppImage's); documents keep their type's
+    // icon, as on the Windows desktop. An .msi has no icon of its own to show.
+    const bool program = mime.inherits(QStringLiteral("application/x-msdownload")) || mime.inherits(QStringLiteral("application/vnd.appimage"))
+        || mime.inherits(QStringLiteral("application/x-iso9660-appimage"));
+    const bool visual = mime.name().startsWith(QLatin1String("image/")) || mime.name().startsWith(QLatin1String("video/")) || program;
     e.preview = !e.isDir && visual && item.isLocalFile() && std::any_of(previewTypes.cbegin(), previewTypes.cend(), [&mime](const QString &t) {
-        return t == mime.name() || (t.endsWith(QStringLiteral("/*")) && mime.name().startsWith(t.left(t.size() - 1)));
+        // inherits: a 64-bit .exe is vnd.microsoft.portable-executable,
+        // which the .exe thumbnailer only lists by its parent type.
+        return mime.inherits(t) || (t.endsWith(QStringLiteral("/*")) && mime.name().startsWith(t.left(t.size() - 1)));
     });
     return e;
 }
