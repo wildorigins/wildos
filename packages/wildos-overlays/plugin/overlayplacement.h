@@ -118,6 +118,9 @@ private:
     Edge m_slide = NoEdge;
     bool m_fromScreenEdge = false;
     bool m_complete = false;
+    // The native window the layer surface was set up on, to notice when Qt
+    // replaces it.
+    const void *m_handle = nullptr;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS(OverlayPlacement::Edges)

@@ -5,6 +5,7 @@
 
 #include <QEvent>
 #include <QGuiApplication>
+#include <QPlatformSurfaceEvent>
 #include <QScreen>
 
 OverlayPlacement::OverlayPlacement(QObject *parent)
@@ -125,6 +126,17 @@ void OverlayPlacement::setFromScreenEdge(bool value)
 
 bool OverlayPlacement::eventFilter(QObject *watched, QEvent *event)
 {
+    // Qt makes the window afresh when its screen goes away (a monitor
+    // switched off or asleep moves it to a stand-in screen), and the new one
+    // is an ordinary window unless it is made a layer surface again before it
+    // is shown: the OSD then sat in the middle of the screen until the next
+    // sign-in.
+    if (watched == m_window && event->type() == QEvent::PlatformSurface
+        && static_cast<QPlatformSurfaceEvent *>(event)->surfaceEventType() == QPlatformSurfaceEvent::SurfaceCreated && wayland()
+        && m_handle && m_window->handle() != m_handle) {
+        delete LayerShellQt::Window::get(m_window);
+        apply();
+    }
     // The slide is a property of the surface, which is made afresh every
     // time the window is shown.
     if (watched == m_window && event->type() == QEvent::Show) {
@@ -166,6 +178,7 @@ void OverlayPlacement::apply()
     if (!surface) {
         return;
     }
+    m_handle = m_window->handle();
     surface->setScope(m_scope);
     surface->setLayer(LayerShellQt::Window::Layer(m_layer));
     surface->setKeyboardInteractivity(LayerShellQt::Window::KeyboardInteractivity(m_keyboard));
