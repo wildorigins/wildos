@@ -1,0 +1,35 @@
+#include "mediakeys.h"
+
+#include <QDBusConnection>
+#include <QFileInfo>
+
+namespace
+{
+bool gaming()
+{
+    return QFileInfo::exists(qEnvironmentVariable("XDG_RUNTIME_DIR") + QStringLiteral("/wildos-gaming"));
+}
+}
+
+MediaKeys::MediaKeys(QObject *parent)
+    : QObject(parent)
+{
+    // Any sender: kglobalaccel can restart and come back under a new
+    // unique name, and only it emits on this path and interface.
+    QDBusConnection::sessionBus().connect(QString(), QStringLiteral("/component/mediacontrol"), QStringLiteral("org.kde.kglobalaccel.Component"),
+                                          QStringLiteral("globalShortcutPressed"), this, SLOT(onShortcut(QString, QString, qlonglong)));
+}
+
+void MediaKeys::onShortcut(const QString &component, const QString &action, qlonglong timestamp)
+{
+    Q_UNUSED(timestamp)
+    // The media volume keys bring up the on-screen display's own level.
+    if (component != QLatin1String("mediacontrol") || action.startsWith(QLatin1String("mediavolume"))) {
+        return;
+    }
+    // A card over a game would take its pointer.
+    if (gaming()) {
+        return;
+    }
+    Q_EMIT pressed(action);
+}

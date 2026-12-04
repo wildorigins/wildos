@@ -33,10 +33,11 @@ qt_add_qml_module(wildosoverlays
     SOURCES
         plugin/overlayplacement.cpp plugin/overlayplacement.h
         plugin/keystate.cpp plugin/keystate.h
+        plugin/mediakeys.cpp plugin/mediakeys.h
 )
 target_include_directories(wildosoverlays PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/plugin)
 target_link_libraries(wildosoverlays PRIVATE
-    Qt6::Gui Qt6::Qml Qt6::Quick
+    Qt6::Gui Qt6::DBus Qt6::Qml Qt6::Quick
     KF6::WindowSystem KF6::GuiAddons LayerShellQt::Interface
 )
 set(OVERLAYS_QML_DIR ${QT6_INSTALL_QML}/org/wildos/overlays)

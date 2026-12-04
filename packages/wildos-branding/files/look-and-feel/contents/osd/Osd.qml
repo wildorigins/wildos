@@ -16,6 +16,10 @@ import org.wildos.shell as WildOS
 // Plasma loads this file for its OSD service (org.kde.osdService, called
 // by the audio shortcuts, power management, KWin and the network and
 // Bluetooth services) and sets the properties below.
+//
+// The media keys bring up what is playing (MediaFlyout) in the pill's
+// place, and the volume keys show it above the pill while something plays,
+// as on Windows.
 Window {
     id: osd
 
@@ -68,6 +72,8 @@ Window {
         const known = {
             "audio-volume-muted": qsTr("Muted"),
             "microphone-sensitivity-muted": qsTr("Microphone muted"),
+            "camera-on": qsTr("Camera on"),
+            "camera-off": qsTr("Camera off"),
             "input-touchpad-on": qsTr("Touchpad on"),
             "input-touchpad-off": qsTr("Touchpad off"),
             "network-wireless-on": qsTr("Wi-Fi on"),
@@ -105,6 +111,9 @@ Window {
             }
             return speaker + "M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11";
         }
+        if (icon === "camera-off") {
+            return "M5 7h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM16 11l5-3v9l-5-3zM3 3l18 18";
+        }
         return "";
     }
 
@@ -114,6 +123,14 @@ Window {
         }
         if (icon.indexOf("microphone") === 0) {
             return "mic";
+        }
+        // The camera privacy key (wildos-shell's camera key plugin); the
+        // crossed out camera is drawn as a glyph.
+        if (icon === "camera-on") {
+            return "camera";
+        }
+        if (icon === "camera-off") {
+            return "";
         }
         if (icon.indexOf("touchpad") >= 0) {
             return "touchpad";
@@ -153,6 +170,11 @@ Window {
         }
         frame.blur = true;
         hold.restart();
+        if (icon.indexOf("audio-volume") === 0 && media.playing) {
+            media.show(true);
+        } else if (media.visible) {
+            media.abovePill = true;
+        }
     }
 
     onVisibleChanged: {
@@ -164,6 +186,26 @@ Window {
     onOsdValueChanged: wake()
     onIconChanged: wake()
     onShowingProgressChanged: wake()
+
+    MediaFlyout {
+        id: media
+    }
+
+    // Built at run time: a shell still running from before an update has
+    // the older org.wildos.overlays without MediaKeys, and a type it cannot
+    // find would stop the whole display from loading.
+    Component.onCompleted: {
+        try {
+            const keys = Qt.createQmlObject("import org.wildos.overlays; MediaKeys {}", osd, "MediaKeys");
+            keys.pressed.connect(() => {
+                // The pill gives way to the media card, as on Windows.
+                osd.visible = false;
+                media.show(false);
+            });
+        } catch (error) {
+            console.warn("wildos-osd: no media keys:", error);
+        }
+    }
 
     Timer {
         id: hold

@@ -391,7 +391,9 @@ Item {
                 notificationMessage: lockRoot.notification
                 canSwitchUser: sessionManagement.canSwitchUser
                 layoutSwitcher: keyboardLayoutSwitcher
-                showMediaControls: lockScreenUi.hasConfig && config.showMediaControls === true
+                // On unless turned off, as Windows shows what is playing on
+                // its lock screen.
+                showMediaControls: !lockScreenUi.hasConfig || config.showMediaControls !== false
 
                 StackView.onStatusChanged: {
                     // Prepare for being shown again after another page.

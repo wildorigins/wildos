@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Description": "Shows Camera on or Camera off when a laptop's camera privacy key is pressed, as on Windows",
+        "EnabledByDefault": true,
+        "License": "GPL",
+        "Name": "Wild OS camera key"
+    }
+}

@@ -1,21 +1,3 @@
-wildos-shell (0.1.70) trixie; urgency=medium
-
-  * The clock's flyout opens and closes at the same pace as every other
-    flyout, and minimising eases into the taskbar like restoring does.
-  * Changing the animation speed or reduced motion applies to flyouts, the
-    desktop peek and snapping straight away.
-  * Docked window outlines and the hot corner hint use the system's timing
-    and easing.
-
- -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 18:00:00 +0000
-
-wildos-shell (0.1.69) trixie; urgency=medium
-
-  * The clock knows whether do not disturb should turn on while an app is
-    full screen.
-
- -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 14:00:00 +0000
-
 wildos-shell (0.1.68) trixie; urgency=medium
 
   * The clock's calendar and notifications slide in on time on slower PCs

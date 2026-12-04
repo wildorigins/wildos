@@ -25,7 +25,7 @@ FocusScope {
     property bool fingerprintReady: false
     property bool canSwitchUser: false
     property Item layoutSwitcher: null
-    property bool showMediaControls: false
+    property bool showMediaControls: true
     property bool optionsOpen: false
 
     readonly property alias mainPasswordBox: pill.field
