@@ -22,10 +22,21 @@
 # (dkms makes one), and that key is queued for enrolment: the firmware asks
 # for the code printed here at the next restart.
 #
-# Settings reads the lines this prints: "step <what is happening>" while it
-# works, and "code <digits>" when the key needs enrolling. Everything apt,
-# dkms and dracut say goes to /var/log/wildos/graphics-driver.log. Which
-# build is installed is kept in /var/lib/wildos/graphics-driver/build
+# Settings reads the lines this prints:
+#   plan install|remove      which list of stages follows (five, or two)
+#   version <series>         the driver series being installed
+#   stage <n> active|done|failed
+#   hint <n> <key>           the line under stage n (keys in hint_text)
+#   progress <percent>       how far the active stage has got, when apt
+#                            can say (bytes downloaded, packages set up)
+#   bytes <n> <done> <total>, files <n> <done> <total>
+#   log <text>               a line of what apt, dkms and dracut say
+#   step <what is happening>, and "code <digits>" when the key needs
+#   enrolling.
+# The same job goes to org.wildos.Installs (the install card) when Settings
+# started it, so it carries on showing with Settings closed. Everything apt,
+# dkms and dracut say also goes to /var/log/wildos/graphics-driver.log.
+# Which build is installed is kept in /var/lib/wildos/graphics-driver/build
 # ("debian", or "nvidia <series>").
 #
 # The next start-up after an install is a trial (graphics-driver-trial): if
@@ -87,11 +98,199 @@ OWN_PACKAGES="nvidia-open
 # progress lines below carry on quietly once nobody is reading them.
 trap '' HUP PIPE
 
-step() { echo "step $*" 2>/dev/null || true; }
+say() { printf '%s\n' "$*" 2>/dev/null || true; }
+
+step() { say "step $*"; }
 
 log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
 
-run() { "$@" >> "$LOG" 2>&1; }
+# The install card (org.wildos.Installs, wildos-installs). Best effort: with
+# no service on the bus every call fails fast and nothing else changes.
+JOB=
+INSTALLS="org.wildos.Installs /org/wildos/Installs org.wildos.Installs1"
+
+installs() {
+    [ -n "$JOB" ] || return 0
+    # shellcheck disable=SC2086
+    timeout 5 busctl --system --timeout=3 call $INSTALLS "$@" </dev/null >/dev/null 2>&1 || true
+}
+
+job_begin() {
+    # Only for a person's own switch from Settings: the start-up trial's
+    # going back happens before anyone has signed in.
+    [ -n "${PKEXEC_UID:-}" ] || return 0
+    command -v busctl >/dev/null 2>&1 || return 0
+    # shellcheck disable=SC2086
+    JOB=$(timeout 8 busctl --system --timeout=5 call $INSTALLS Begin 'a{sv}' 7 \
+        app s "$1" icon s cpu owner u "$PKEXEC_UID" source s helper state s setup retryable b false \
+        note s "Save your work while this runs. Once it finishes, apps may not open until the PC restarts." \
+        </dev/null 2>/dev/null | sed -n 's/^s "\(.*\)"$/\1/p') || JOB=
+}
+
+# The stages, as titled on the install card; Settings shows its own words.
+STAGES=0
+CUR=0
+plan() {
+    if [ "$1" = install ]; then
+        STAGES=5
+        T1="Download the driver" T2="Check the download" T3="Build it for this PC"
+        T4="Sign it for Secure Boot" T5="Set it to start with the PC"
+    else
+        STAGES=2
+        T1="Remove NVIDIA's driver" T2="Set the open driver to start with the PC"
+    fi
+    i=1
+    while [ "$i" -le "$STAGES" ]; do
+        eval "S$i=pending H$i="
+        i=$((i + 1))
+    done
+    say "plan $1"
+}
+
+hint_text() {
+    case $1 in
+    long) echo "The long step. About 5 minutes on most PCs." ;;
+    replace) echo "Taking out the driver installed now first" ;;
+    startup) echo "Updating the start-up files" ;;
+    store) echo "Updating Store apps for the new driver" ;;
+    sb-off) echo "Not needed, Secure Boot is off" ;;
+    sb-trusted) echo "Not needed again, this PC already trusts its key" ;;
+    sb-code) echo "Your PC asks for a code at the next restart" ;;
+    esac
+}
+
+# The card's bar: finished stages, and the active one as far as apt can
+# say. $1 is the active stage's percent, or -1 when it cannot.
+job_update() {
+    [ -n "$JOB" ] && [ "$STAGES" -gt 0 ] && [ "$CUR" -gt 0 ] || return 0
+    finished=0
+    i=1
+    while [ "$i" -le "$STAGES" ]; do
+        eval "state=\$S$i"
+        if [ "$state" = done ]; then finished=$((finished + 1)); fi
+        i=$((i + 1))
+    done
+    pct=${1:--1}
+    [ "$pct" -ge 0 ] 2>/dev/null || pct=0
+    eval "state=\$S$CUR"
+    [ "$state" = active ] || pct=0
+    permille=$(((finished * 100 + pct) * 10 / STAGES))
+    [ "$permille" -le 1000 ] || permille=1000
+    eval "left=\${A$CUR:-\${H$CUR:-\$T$CUR}}"
+    set -- "$STAGES"
+    i=1
+    while [ "$i" -le "$STAGES" ]; do
+        eval "set -- \"\$@\" \"\$T$i\" \"\$S$i\""
+        i=$((i + 1))
+    done
+    eval "stage_hint=\$H$CUR"
+    installs Update 'sa{sv}' "$JOB" 5 \
+        progress d "$(printf '%d.%03d' $((permille / 1000)) $((permille % 1000)))" \
+        left s "$left" right s "$CUR of $STAGES" stageHint s "$stage_hint" \
+        stages 'a(ss)' "$@"
+}
+
+stage() {
+    eval "S$1=$2"
+    if [ "$2" = active ]; then
+        CUR=$1
+        eval "A$1="
+    fi
+    say "stage $1 $2"
+    job_update
+}
+
+hint() {
+    eval "H$1=\$(hint_text \"\$2\")"
+    say "hint $1 $2"
+    job_update
+}
+
+# Plain words for how much is done, for the card ("128 MB of 305 MB").
+amount() {
+    say "$2 $1 $3 $4"
+    if [ "$2" = bytes ]; then
+        eval "A$1=\"$(($3 / 1000000)) MB of $(($4 / 1000000)) MB\""
+    else
+        eval "A$1=\"$3 of $4 files\""
+    fi
+}
+
+# What apt, dkms and dracut say goes to the log, to Settings and to the card
+# line by line. apt's own progress lines (APT::Status-Fd=1 below) become the
+# active stage's progress instead: dlstatus counts bytes downloaded,
+# pmstatus packages unpacked and set up.
+BYTES_TOTAL=0
+relay() {
+    last=
+    while IFS= read -r line; do
+        case $line in
+        dlstatus:* | pmstatus:*)
+            oldifs=$IFS
+            IFS=:
+            set -f
+            # shellcheck disable=SC2086
+            set -- $line
+            set +f
+            IFS=$oldifs
+            # dlstatus:<item>:<percent>:<what>
+            # pmstatus:<package>[:<arch>]:<percent>:<what>
+            pct=${3:-}
+            if [ "$1" = pmstatus ]; then
+                case $pct in '' | *[!0-9.]*) pct=${4:-} ;; esac
+            fi
+            pct=${pct%%.*}
+            case $pct in '' | *[!0-9]*) continue ;; esac
+            [ "$pct" = "$last" ] && continue
+            last=$pct
+            say "progress $pct"
+            if [ "$1" = dlstatus ] && [ "$BYTES_TOTAL" -gt 0 ]; then
+                amount "$CUR" bytes $((BYTES_TOTAL / 100 * pct)) "$BYTES_TOTAL"
+            fi
+            job_update "$pct"
+            continue
+            ;;
+        esac
+        printf '%s\n' "$line" >> "$LOG"
+        say "log $line"
+        installs AppendLog ss "$JOB" "$line
+"
+    done
+}
+
+RC=$(mktemp)
+run() {
+    {
+        if "$@" 2>&1; then rc=0; else rc=$?; fi
+        echo "$rc" > "$RC"
+    } | relay
+    return "$(cat "$RC" 2>/dev/null || echo 1)"
+}
+
+# The card ends with the job, whichever way the script ends.
+job_finish() {
+    rc=$?
+    rm -f "$RC"
+    [ -n "$JOB" ] || return 0
+    if [ "$rc" = 0 ]; then
+        message="Restart the PC to finish."
+        [ -n "${ENROL_CODE:-}" ] && message="Restart the PC to finish. When it starts, it asks for this code to trust the driver: $ENROL_CODE"
+        installs Finish sbs "$JOB" true "$message"
+        return 0
+    fi
+    if [ "$CUR" -gt 0 ]; then
+        eval "S$CUR=failed"
+        job_update
+    fi
+    case $rc in
+    4) message="Debian's NVIDIA driver doesn't support this graphics card, so it keeps the open driver." ;;
+    5) message="NVIDIA's driver could not be installed whole on this PC, so the open driver was kept." ;;
+    7) message="NVIDIA's own build needs a GeForce GTX 16 or RTX 20 series card or newer, so the driver was not changed." ;;
+    *) message="The driver could not be changed. Check the internet connection and try again." ;;
+    esac
+    installs Finish sbs "$JOB" false "$message"
+}
+trap job_finish EXIT
 
 secure_boot() {
     mokutil --sb-state 2>/dev/null | grep -q "SecureBoot enabled"
@@ -266,6 +465,10 @@ nvidia | nvidia-own)
         fi
     fi
     log "install: start, $build, kernel $(uname -r)"
+    plan install
+    job_begin "NVIDIA's driver"
+    [ -n "$branch" ] && say "version $branch"
+    stage 1 active
     rm -f "$STATE/failed"
     before=$(cat "$STATE/build" 2>/dev/null || { [ -e /var/lib/dpkg/info/nvidia-driver.list ] && echo debian; } || true)
 
@@ -302,6 +505,12 @@ nvidia | nvidia-own)
         fi
     fi
 
+    if [ -z "$branch" ]; then
+        candidate=$(apt-cache policy nvidia-driver 2>/dev/null | sed -n 's/^ *Candidate: //p')
+        candidate=${candidate#*:}
+        case $candidate in [0-9]*) say "version ${candidate%%.*}" ;; esac
+    fi
+
     step "Downloading NVIDIA's driver"
     # Headers for every installed kernel, so dkms can build the module for
     # the one running now and the one that starts next.
@@ -309,10 +518,56 @@ nvidia | nvidia-own)
     if apt-cache show "linux-headers-$(uname -r)" >/dev/null 2>&1; then
         headers="$headers linux-headers-$(uname -r)"
     fi
+    # What is still to fetch, with each file's size and checksum: the size
+    # gives the download its "MB of MB", the checksum the next stage.
+    fetch=$(mktemp)
+    # shellcheck disable=SC2086
+    apt-get -qq --print-uris install $headers dkms mokutil $packages > "$fetch" 2>> "$LOG" || true
+    BYTES_TOTAL=$(awk '$3 ~ /^[0-9]+$/ { s += $3 } END { printf "%d", s }' "$fetch")
+    # shellcheck disable=SC2086
+    run $APT -o APT::Status-Fd=1 install --download-only $headers dkms mokutil $packages ||
+        { log "install: download failed"; rm -f "$fetch"; put_back_sources; exit 6; }
+    BYTES_TOTAL=0
+    stage 1 done
+
+    # apt checked each file against the signed index as it came in; this
+    # checks them again as they are about to be used, so a file cut short or
+    # changed on disk since stops here, before anything is taken out.
+    stage 2 active
+    step "Checking the download"
+    total=$(grep -c . "$fetch" || true)
+    n=0
+    bad=
+    while read -r _ file _ sum; do
+        n=$((n + 1))
+        amount 2 files "$n" "$total"
+        say "progress $((n * 100 / total))"
+        job_update $((n * 100 / total))
+        path=/var/cache/apt/archives/$file
+        case $sum in
+        SHA512:*) have=$(sha512sum "$path" 2>/dev/null | cut -d' ' -f1) ;;
+        SHA256:*) have=$(sha256sum "$path" 2>/dev/null | cut -d' ' -f1) ;;
+        MD5Sum:*) have=$(md5sum "$path" 2>/dev/null | cut -d' ' -f1) ;;
+        *) have=${sum#*:} ;;
+        esac
+        if [ "$have" != "${sum#*:}" ]; then
+            log "check: $file does not match its checksum"
+            rm -f "$path"
+            bad=1
+        fi
+    done < "$fetch"
+    rm -f "$fetch"
+    if [ -n "$bad" ]; then
+        put_back_sources
+        exit 6
+    fi
+    stage 2 done
+
+    stage 3 active
+    hint 3 long
+    step "Installing NVIDIA's driver"
     # shellcheck disable=SC2086
     run $APT install $headers dkms mokutil || { log "install: headers or dkms did not install"; put_back_sources; exit 6; }
-    # shellcheck disable=SC2086
-    run $APT install --download-only $packages || { log "install: download failed"; put_back_sources; exit 6; }
     rm -rf "$keep_sources"
 
     # One build at a time: Debian's and NVIDIA's each bring their own kernel
@@ -323,21 +578,27 @@ nvidia | nvidia-own)
     nvidia*)
         if [ -z "$branch" ]; then
             step "Removing the driver installed now"
+            hint 3 replace
             remove_nvidia
+            hint 3 long
         fi
         ;;
     *)
         if [ -n "$branch" ]; then
             step "Removing the driver installed now"
+            hint 3 replace
             remove_nvidia
             own_repo "$branch"
+            hint 3 long
         fi
         ;;
     esac
 
     step "Installing NVIDIA's driver"
+    # Unpacking, then dkms compiling the kernel module as the module's
+    # package is set up: the long part.
     # shellcheck disable=SC2086
-    if ! run $APT install --allow-downgrades $packages; then
+    if ! run $APT -o APT::Status-Fd=1 install --allow-downgrades $packages; then
         log "install: apt failed, putting the open driver back"
         remove_nvidia
         exit 5
@@ -427,6 +688,35 @@ nvidia | nvidia-own)
         exit 5
     fi
 
+    stage 3 done
+
+    # dkms signed the module as it built it, with the key named at the top.
+    # With Secure Boot on the firmware has to be told to trust that key once:
+    # it asks for a code at the next restart.
+    stage 4 active
+    if [ -z "$(modinfo -F signer "$module" 2>/dev/null)" ]; then
+        log "sign: $module carries no signature"
+    fi
+    if ! secure_boot; then
+        hint 4 sb-off
+    elif [ -f "$MOK_PUB" ] && mokutil --test-key "$MOK_PUB" 2>/dev/null | grep -q "already enrolled"; then
+        hint 4 sb-trusted
+    elif [ -f "$MOK_PUB" ]; then
+        step "Preparing Secure Boot"
+        # Eight digits: typed once into the firmware's own screen, which
+        # shows nothing as you type.
+        code=$(od -An -N4 -tu4 /dev/urandom | tr -d ' ' | cut -c1-8)
+        while [ "${#code}" -lt 8 ]; do code="${code}0"; done
+        printf '%s\n%s\n' "$code" "$code" | mokutil --import "$MOK_PUB" >/dev/null 2>&1
+        ENROL_CODE=$code
+        say "code $code"
+        hint 4 sb-code
+    else
+        log "sign: Secure Boot is on but there is no key at $MOK_PUB"
+    fi
+    stage 4 done
+
+    stage 5 active
     # Wild OS lets nothing look inside another program, root included, and
     # the kernel will not relax that once a start-up has set it, which the
     # start-up image does first. For the trial start-up alone root may, so
@@ -438,33 +728,32 @@ nvidia | nvidia-own)
             'kernel.yama.ptrace_scope=2' > "$SYSCTL"
     fi
 
+    hint 5 startup
     rebuild_initramfs || log "install: the start-up files did not rebuild"
 
     if command -v flatpak >/dev/null 2>&1; then
+        hint 5 store
         step "Updating Store apps for the new driver"
         store_apps_driver
     fi
 
-    if secure_boot && [ -f "$MOK_PUB" ] && ! mokutil --test-key "$MOK_PUB" 2>/dev/null | grep -q "already enrolled"; then
-        step "Preparing Secure Boot"
-        # Eight digits: typed once into the firmware's own screen, which
-        # shows nothing as you type.
-        code=$(od -An -N4 -tu4 /dev/urandom | tr -d ' ' | cut -c1-8)
-        while [ "${#code}" -lt 8 ]; do code="${code}0"; done
-        printf '%s\n%s\n' "$code" "$code" | mokutil --import "$MOK_PUB" >/dev/null 2>&1
-        echo "code $code" 2>/dev/null || true
-    fi
-
     # The next start-up is the trial.
     echo 0 > "$STATE/trial"
+    stage 5 done
     log "install: done"
     step "Done"
     ;;
 open)
     log "remove: start"
+    plan remove
+    job_begin "Open graphics driver"
+    stage 1 active
     step "Removing NVIDIA's driver"
     remove_nvidia
+    stage 1 done
+    stage 2 active
     rebuild_initramfs || log "remove: the start-up files did not rebuild"
+    stage 2 done
     log "remove: done"
     step "Done"
     ;;

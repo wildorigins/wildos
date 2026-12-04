@@ -4,6 +4,7 @@
 #include <QQmlEngine>
 #include <QString>
 #include <QStringList>
+#include <QVariantList>
 
 class QProcess;
 
@@ -42,6 +43,19 @@ class Graphics : public QObject
     Q_PROPERTY(bool busy READ busy NOTIFY changed)
     // The step the helper is on while busy.
     Q_PROPERTY(QString step READ step NOTIFY changed)
+    // While busy, the stages the helper goes through, as the install card
+    // shows them: "install" (five) or "remove" (two), each a map of title,
+    // state (pending, active, done, failed) and the line under it.
+    Q_PROPERTY(QString plan READ plan NOTIFY changed)
+    Q_PROPERTY(QVariantList stages READ stages NOTIFY changed)
+    // The stage under way, counted from 1, or 0 before the first starts.
+    Q_PROPERTY(int stageNumber READ stageNumber NOTIFY changed)
+    // Finished stages, and the one under way as far as apt can say, 0 to 1.
+    Q_PROPERTY(qreal progress READ progress NOTIFY changed)
+    // The series being installed ("620"), once known.
+    Q_PROPERTY(QString installingVersion READ installingVersion NOTIFY changed)
+    // What apt, dkms and dracut have said so far, for Show details.
+    Q_PROPERTY(QString log READ log NOTIFY logChanged)
     // The code to type into the firmware's key enrolment screen, once queued.
     Q_PROPERTY(QString enrolCode READ enrolCode NOTIFY changed)
     // Why the last switch failed, in plain words, or empty.
@@ -67,6 +81,12 @@ public:
     bool restartNeeded() const;
     bool busy() const { return m_process != nullptr; }
     QString step() const { return m_step; }
+    QString plan() const { return m_plan; }
+    QVariantList stages() const;
+    int stageNumber() const { return m_stageNumber; }
+    qreal progress() const;
+    QString installingVersion() const { return m_version; }
+    QString log() const { return m_log; }
     QString enrolCode() const { return m_code; }
     QString error() const { return m_error; }
     bool trialFailed() const;
@@ -79,12 +99,26 @@ public:
 
 Q_SIGNALS:
     void changed();
+    void logChanged();
 
 private:
+    struct Stage {
+        QString state;
+        QString hint;
+        QString amount;
+    };
+    void readLine(const QString &line);
+
     QString m_device; // /sys/bus/pci/devices/<address>
     QString m_name;
     QProcess *m_process = nullptr;
     QString m_step;
     QString m_code;
     QString m_error;
+    QString m_plan;
+    QList<Stage> m_stages;
+    int m_stageNumber = 0;
+    int m_stagePercent = -1;
+    QString m_version;
+    QString m_log;
 };

@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Templates as T
 import WildOS.Settings
 import WildOS.UI as UI
 
@@ -166,33 +167,197 @@ PageScroll {
         }
     }
 
-    // While the helper works: its step, under a bar that moves.
+    // While the helper works: the stages it goes through, the same ones the
+    // install card shows with Settings closed. Five for an install, two for
+    // going back to the open driver.
     UI.Card {
+        id: progressCard
         Layout.fillWidth: true
         visible: Graphics.busy
         padding: 18
 
+        property bool details: false
+
         ColumnLayout {
             width: parent.width
-            spacing: 10
+            spacing: 12
 
-            UI.Label {
+            RowLayout {
                 Layout.fillWidth: true
-                text: Graphics.step + "…"
-                wrapMode: Text.WordWrap
+                spacing: 12
+
+                UI.Label {
+                    Layout.fillWidth: true
+                    text: Graphics.plan === "remove" ? qsTr("Going back to the open driver")
+                        : Graphics.installingVersion.length > 0 ? qsTr("Installing NVIDIA's driver, version %1").arg(Graphics.installingVersion)
+                        : qsTr("Installing NVIDIA's driver")
+                    size: 14.5
+                    font.weight: UI.Style.weightSemiBold
+                    wrapMode: Text.WordWrap
+                }
+
+                UI.Label {
+                    // Before the first stage starts the helper is waiting
+                    // for the password.
+                    text: Graphics.stageNumber > 0 ? qsTr("Step %1 of %2").arg(Graphics.stageNumber).arg(Graphics.stages.length) : Graphics.step
+                    size: 12.5
+                    color: UI.Style.inkMuted
+                }
             }
 
             UI.ProgressBar {
                 Layout.fillWidth: true
-                indeterminate: true
+                from: 0
+                to: 1
+                value: Graphics.progress
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.topMargin: 4
+                spacing: 9
+
+                Repeater {
+                    model: Graphics.stages
+
+                    RowLayout {
+                        id: stageRow
+                        required property var modelData
+                        readonly property string state_: modelData.state
+
+                        Layout.fillWidth: true
+                        spacing: 10
+
+                        Item {
+                            Layout.alignment: Qt.AlignTop
+                            implicitWidth: 16
+                            implicitHeight: 16
+
+                            UI.Icon {
+                                anchors.centerIn: parent
+                                visible: stageRow.state_ === "done" || stageRow.state_ === "failed"
+                                name: stageRow.state_ === "failed" ? "close" : "check"
+                                size: 16
+                                strokeWidth: 2.2
+                                color: stageRow.state_ === "failed" ? UI.Style.warning
+                                    : UI.Style.dark ? "#8fd3a8" : "#2f7a4f"
+                            }
+
+                            UI.UpdateOrbit {
+                                anchors.fill: parent
+                                visible: stageRow.state_ === "active"
+                                running: visible && !UI.Style.reducedMotion
+                                stage: "checking"
+                                color: UI.Style.accent
+                            }
+
+                            Rectangle {
+                                anchors.centerIn: parent
+                                visible: stageRow.state_ === "pending"
+                                width: 6
+                                height: 6
+                                radius: 3
+                                color: UI.Style.inkSubtle
+                                opacity: 0.6
+                            }
+                        }
+
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 3
+
+                            UI.Label {
+                                Layout.fillWidth: true
+                                text: stageRow.modelData.title
+                                size: 13
+                                font.weight: stageRow.state_ === "active" ? UI.Style.weightSemiBold : UI.Style.weightRegular
+                                color: stageRow.state_ === "active" ? UI.Style.ink
+                                    : stageRow.state_ === "pending" ? UI.Style.inkSubtle
+                                    : UI.Style.inkMuted
+                                wrapMode: Text.WordWrap
+                            }
+
+                            UI.Label {
+                                Layout.fillWidth: true
+                                visible: text.length > 0
+                                text: stageRow.modelData.hint
+                                size: 12.5
+                                color: UI.Style.inkMuted
+                                wrapMode: Text.WordWrap
+                            }
+                        }
+                    }
+                }
             }
 
             UI.Label {
                 Layout.fillWidth: true
-                text: qsTr("This takes a few minutes. Save your work while it runs: once it finishes, apps may not open until the PC restarts.")
+                Layout.topMargin: 2
+                text: qsTr("Save your work while this runs. Once it finishes, apps may not open until the PC restarts.")
                 size: 13
                 color: UI.Style.inkMuted
                 wrapMode: Text.WordWrap
+            }
+
+            UI.LinkButton {
+                Layout.leftMargin: -4
+                Layout.topMargin: 2
+                text: progressCard.details ? qsTr("Hide details") : qsTr("Show details")
+                onClicked: progressCard.details = !progressCard.details
+            }
+
+            // What apt, dkms and dracut say, newest at the bottom; it stays
+            // at the bottom as lines come in unless scrolled up to read.
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 208
+                visible: progressCard.details
+                radius: 8
+                color: UI.Style.dark ? Qt.rgba(9 / 255, 11 / 255, 15 / 255, 0.45) : UI.Style.tone(0.04)
+                border.width: 1
+                border.color: UI.Style.tone(0.06)
+
+                Flickable {
+                    id: logView
+                    anchors.fill: parent
+                    anchors.leftMargin: 14
+                    anchors.rightMargin: 6
+                    anchors.topMargin: 12
+                    anchors.bottomMargin: 12
+                    clip: true
+                    contentWidth: width
+                    contentHeight: Math.max(height, logText.implicitHeight)
+                    boundsBehavior: Flickable.StopAtBounds
+                    T.ScrollBar.vertical: UI.ScrollBar {}
+
+                    property bool following: true
+                    function toEnd() {
+                        if (following) {
+                            contentY = Math.max(0, contentHeight - height);
+                        }
+                    }
+                    onMovementEnded: following = contentY >= contentHeight - height - 4
+                    onContentHeightChanged: toEnd()
+                    onHeightChanged: toEnd()
+                    onVisibleChanged: if (visible) {
+                        following = true;
+                        toEnd();
+                    }
+
+                    Text {
+                        id: logText
+                        width: logView.width - 8
+                        y: Math.max(0, logView.height - implicitHeight)
+                        text: Graphics.log
+                        wrapMode: Text.Wrap
+                        textFormat: Text.PlainText
+                        lineHeightMode: Text.FixedHeight
+                        lineHeight: 17
+                        font.family: "Cascadia Mono"
+                        font.pixelSize: 12
+                        color: UI.Style.inkMuted
+                    }
+                }
             }
         }
     }
