@@ -91,6 +91,16 @@ Item {
         onTriggered: authenticator.startAuthenticating()
     }
 
+    // The reader listens from the moment the screen locks, as on Windows.
+    // Before, only a key press or the pointer started it, so a finger on the
+    // reader did nothing until Enter was pressed. A short wait lets the lock
+    // screen finish starting first.
+    Timer {
+        interval: 300
+        running: true
+        onTriggered: authenticator.startAuthenticating()
+    }
+
     function showHideKeyboard() {
         if (inputPanel.keyboardActive) {
             mainBlock.mainPasswordBox.forceActiveFocus();
