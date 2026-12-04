@@ -1,3 +1,10 @@
+wildos-mail (0.2.30) trixie; urgency=medium
+
+  * Mail shows the folders and the mail kept on this PC the moment it opens,
+    instead of waiting for the first sync with the server.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 13:23:25 +0000
+
 wildos-mail (0.2.29) trixie; urgency=medium
 
   * List, compose and settings animations keep pace with the rest of the

@@ -821,6 +821,68 @@ void MailEngine::setOnline(bool online)
     }
 }
 
+namespace
+{
+// Each account's folder list as Mail last had it from the server. Camel's
+// own saved list can't be read before the account signs in: the store goes
+// online by itself as soon as the network is there, and then asks the
+// server, which fails until the password arrives. So the Inbox stayed empty
+// until the first sync. With this copy the folders, and the mail kept in
+// them, show the moment Mail opens.
+QString savedFoldersPath(const QString &id)
+{
+    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/wildos-mail/") + id
+        + QStringLiteral("/wildos-folders.json");
+}
+
+QList<FolderEntry> readSavedFolders(const QString &id)
+{
+    QList<FolderEntry> out;
+    QFile file(savedFoldersPath(id));
+    if (!file.open(QIODevice::ReadOnly)) {
+        return out;
+    }
+    const QJsonArray list = QJsonDocument::fromJson(file.readAll()).array();
+    for (const QJsonValue &v : list) {
+        const QJsonObject o = v.toObject();
+        FolderEntry e;
+        e.accountId = id;
+        e.fullName = o.value(QStringLiteral("fullName")).toString();
+        e.displayName = o.value(QStringLiteral("name")).toString();
+        e.role = o.value(QStringLiteral("role")).toString();
+        e.depth = o.value(QStringLiteral("depth")).toInt();
+        e.unread = o.value(QStringLiteral("unread")).toInt();
+        e.total = o.value(QStringLiteral("total")).toInt();
+        if (!e.fullName.isEmpty()) {
+            out.append(e);
+        }
+    }
+    return out;
+}
+
+void saveFolders(const QString &id, const QList<FolderEntry> &entries)
+{
+    QJsonArray list;
+    for (const FolderEntry &e : entries) {
+        list.append(QJsonObject{
+            {QStringLiteral("fullName"), e.fullName},
+            {QStringLiteral("name"), e.displayName},
+            {QStringLiteral("role"), e.role},
+            {QStringLiteral("depth"), e.depth},
+            {QStringLiteral("unread"), e.unread},
+            {QStringLiteral("total"), e.total},
+        });
+    }
+    const QString path = savedFoldersPath(id);
+    QDir().mkpath(QFileInfo(path).absolutePath());
+    QSaveFile file(path);
+    if (file.open(QIODevice::WriteOnly)) {
+        file.write(QJsonDocument(list).toJson(QJsonDocument::Compact));
+        file.commit();
+    }
+}
+}
+
 void MailEngine::listFolders(const QString &id)
 {
     if (!m_live.contains(id)) {
@@ -836,8 +898,16 @@ void MailEngine::listFolders(const QString &id)
     auto entries = std::make_shared<QList<FolderEntry>>();
     // Before the account connects this reads the folder list kept on this
     // PC; afterwards it asks the server.
-    const auto start = m_live[id].connected ? &MailEngine::run : &MailEngine::runLocal;
-    (this->*start)([store, id, provider, entries]() {
+    const bool connected = m_live[id].connected;
+    const auto start = connected ? &MailEngine::run : &MailEngine::runLocal;
+    (this->*start)([store, id, provider, entries, connected]() {
+        if (!connected) {
+            *entries = readSavedFolders(id);
+            if (!entries->isEmpty()) {
+                g_object_unref(store);
+                return;
+            }
+        }
         GError *error = nullptr;
         CamelFolderInfo *root = camel_store_get_folder_info_sync(store, nullptr,
                                                                  CamelStoreGetFolderInfoFlags(CAMEL_STORE_FOLDER_INFO_RECURSIVE | CAMEL_STORE_FOLDER_INFO_SUBSCRIBED),
@@ -904,6 +974,9 @@ void MailEngine::listFolders(const QString &id)
             return roleOrder(a.role) < roleOrder(b.role);
         });
         *entries = special + rest;
+        if (connected && !entries->isEmpty()) {
+            saveFolders(id, *entries);
+        }
         g_object_unref(store);
     }, [this, id, entries]() {
         if (!m_live.contains(id)) {
