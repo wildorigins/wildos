@@ -186,14 +186,15 @@ Item {
                 color: Qt.rgba(15 / 255, 17 / 255, 21 / 255, 0.22)
             }
 
-            // After the sign-in screen, Windows' "Welcome" with its circling
-            // dots until the desktop is there. Not after a boot, where the
-            // start-up animation is the wait. It fades with the photo.
-            Row {
+            // After the sign-in screen, "Welcome" under the Updates icon's
+            // Orbit ring until the desktop is there, so the wait looks like
+            // the rest of Wild OS. Not after a boot, where the start-up
+            // animation is the wait. It fades with the photo.
+            Column {
                 id: welcome
 
                 anchors.centerIn: parent
-                spacing: 18
+                spacing: 20
                 visible: !root.played && !root.booting && bootMarker.status !== Image.Ready
                 opacity: 0
 
@@ -205,60 +206,17 @@ Item {
                     easing: UI.Style.easeOut
                 }
 
-                // Five dots set off one after another from the top, hurry
-                // round the bottom and bunch up again at the top. Animators,
-                // so they keep turning while the session start keeps the
-                // main thread busy.
-                Item {
-                    id: dots
-
-                    readonly property int size: 36
-                    readonly property int count: 5
-                    readonly property int lap: 1600
-                    readonly property int stagger: 120
-
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: size
-                    height: size
-
-                    Repeater {
-                        model: dots.count
-
-                        Item {
-                            id: orbit
-
-                            required property int index
-
-                            anchors.fill: parent
-
-                            Rectangle {
-                                x: (dots.size - width) / 2
-                                width: 5
-                                height: 5
-                                radius: 2.5
-                                color: "#ffffff"
-                                antialiasing: true
-                            }
-
-                            SequentialAnimation {
-                                running: welcome.visible
-                                loops: Animation.Infinite
-                                PauseAnimation { duration: orbit.index * dots.stagger }
-                                RotationAnimator {
-                                    target: orbit
-                                    from: 0
-                                    to: 360
-                                    duration: dots.lap
-                                    easing.type: Easing.InOutCubic
-                                }
-                                PauseAnimation { duration: (dots.count - 1 - orbit.index) * dots.stagger + 200 }
-                            }
-                        }
-                    }
+                UI.UpdateOrbit {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    width: 44
+                    height: 44
+                    color: UI.Style.inkOnWallpaper
+                    stage: "checking"
+                    running: welcome.visible
                 }
 
                 UI.Label {
-                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.horizontalCenter: parent.horizontalCenter
                     text: qsTr("Welcome")
                     size: 28
                     color: UI.Style.inkOnWallpaper

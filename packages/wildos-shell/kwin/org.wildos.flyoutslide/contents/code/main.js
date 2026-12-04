@@ -19,16 +19,15 @@
 "use strict";
 
 const titles = ["Wild OS clock calendar", "Wild OS clock notifications"];
-// The same pace as KWin's sliding pop-ups (kwinrc [Effect-slidingpopups]),
-// which every other flyout uses, so the clock's arrives and leaves like
-// Start and quick settings. Read again when KDE's animation speed changes;
-// 0 with reduced motion.
+// A side slide covers far more ground than the pop-ups that rise from the
+// taskbar, so it takes longer to look like the same speed. Read again when
+// KDE's animation speed changes; 0 with reduced motion.
 let openTime = 0;
 let closeTime = 0;
 
 function loadConfig() {
-    openTime = animationTime(200);
-    closeTime = animationTime(150);
+    openTime = animationTime(320);
+    closeTime = animationTime(180);
 }
 const quietTime = 34;
 const waitTime = 300;
