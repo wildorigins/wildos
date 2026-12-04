@@ -1,3 +1,10 @@
+wildos-report (0.1.14) trixie; urgency=medium
+
+  * A report about the Calendar includes the taskbar's logs too, for the
+    calendar that opens from the clock.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 13:52:51 +0000
+
 wildos-report (0.1.13) trixie; urgency=medium
 
   * Dialog buttons follow Windows 11's order.

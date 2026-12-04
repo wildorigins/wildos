@@ -16,8 +16,12 @@ const QList<Part> &all()
         {QStringLiteral("mail"), QStringLiteral(QT_TRANSLATE_NOOP("Parts", "Mail")),
          {QStringLiteral("wildos-mail"), QStringLiteral("evolution-source-registry"), QStringLiteral("evolution-addressbook-factory")},
          QStringLiteral("wildos-mail")},
+        // Calendar means Mail's Calendar and the calendar that opens from
+        // the taskbar's clock, so the taskbar's logs come with it too.
         {QStringLiteral("calendar"), QStringLiteral(QT_TRANSLATE_NOOP("Parts", "Calendar")),
-         {QStringLiteral("wildos-calendar"), QStringLiteral("wildos-mail"), QStringLiteral("evolution-calendar-factory")}, QStringLiteral("wildos-mail")},
+         {QStringLiteral("wildos-calendar"), QStringLiteral("wildos-mail"), QStringLiteral("evolution-calendar-factory"), QStringLiteral("plasmashell"),
+          QStringLiteral("kwin_wayland")},
+         QStringLiteral("wildos-mail")},
         {QStringLiteral("remote"), QStringLiteral(QT_TRANSLATE_NOOP("Parts", "Remote")), {QStringLiteral("wildos-remote")}, QStringLiteral("wildos-remote")},
         {QStringLiteral("pdf"), QStringLiteral(QT_TRANSLATE_NOOP("Parts", "PDF")), {QStringLiteral("wildos-pdf")}, QStringLiteral("wildos-pdf")},
         {QStringLiteral("notes"), QStringLiteral(QT_TRANSLATE_NOOP("Parts", "Notes")), {QStringLiteral("wildos-notes")}, QStringLiteral("wildos-notes")},
