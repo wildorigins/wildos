@@ -57,6 +57,42 @@ void putOnClipboard(const QImage &image)
     KSystemClipboard::instance()->setMimeData(mime, QClipboard::Clipboard);
 }
 
+// Every screen in one picture, laid out as they are arranged, at the
+// sharpest screen's scale.
+QImage joined(const QHash<QString, QImage> &images)
+{
+    if (images.size() == 1) {
+        return images.cbegin().value();
+    }
+    QRect bounds;
+    qreal scale = 1;
+    for (QScreen *screen : QGuiApplication::screens()) {
+        const QImage image = images.value(screen->name());
+        if (image.isNull() || screen->geometry().isEmpty()) {
+            continue;
+        }
+        bounds |= screen->geometry();
+        scale = qMax(scale, image.width() / qreal(screen->geometry().width()));
+    }
+    if (bounds.isEmpty()) {
+        return {};
+    }
+    QImage whole(bounds.size() * scale, QImage::Format_ARGB32_Premultiplied);
+    // Windows leaves the space between screens of different sizes black.
+    whole.fill(Qt::black);
+    QPainter painter(&whole);
+    painter.setRenderHint(QPainter::SmoothPixmapTransform);
+    for (QScreen *screen : QGuiApplication::screens()) {
+        const QImage image = images.value(screen->name());
+        if (image.isNull()) {
+            continue;
+        }
+        const QRect place = screen->geometry().translated(-bounds.topLeft());
+        painter.drawImage(QRectF(place.x() * scale, place.y() * scale, place.width() * scale, place.height() * scale), image);
+    }
+    return whole;
+}
+
 QImage cropped(const QVariant &value, const QRectF &crop)
 {
     QImage image = value.value<QImage>();
@@ -245,6 +281,14 @@ void CaptureApp::handle(const QStringList &arguments)
         openScan();
         return;
     }
+    if (arguments.contains(QStringLiteral("--full-screen"))) {
+        // Not over the toolbar's frozen screen or a countdown, which would
+        // be in the picture.
+        if (!m_selecting && m_countdown == 0) {
+            saveWholeScreen();
+        }
+        return;
+    }
     if (m_recorder->recording()) {
         // The shortcut again while recording ends the recording, as Stop
         // does.
@@ -280,6 +324,27 @@ void CaptureApp::freeze()
     ++m_serial;
     m_selecting = true;
     Q_EMIT selectingChanged();
+}
+
+// Win+Print Screen, as on Windows: no toolbar and no editor, the picture
+// goes straight to Pictures/Screenshots and the clipboard, and the screen
+// dims for a moment to say so.
+void CaptureApp::saveWholeScreen()
+{
+    const QImage image = joined(m_grabber->grabScreens(m_includePointer));
+    if (image.isNull()) {
+        notifyFailure(tr("Nothing captured"), tr("The screen could not be read. Sign out and back in, then try again."));
+        quitWhenIdle();
+        return;
+    }
+    Q_EMIT flashRequested();
+    putOnClipboard(image);
+    const QString path = nextPath();
+    QDir().mkpath(QFileInfo(path).absolutePath());
+    if (!image.save(path, "PNG")) {
+        notifyFailure(tr("Screenshot not saved"), tr("It could not be saved to Pictures › Screenshots, so paste it somewhere soon."));
+    }
+    quitWhenIdle();
 }
 
 void CaptureApp::clearPick()

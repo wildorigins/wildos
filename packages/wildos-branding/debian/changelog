@@ -1,3 +1,14 @@
+wildos-branding (0.1.166) trixie; urgency=medium
+
+  * Win+X opens the Start button's menu at the Start button, with each
+    item's letter underlined so pressing it runs the item, as on Windows.
+    Win+A opens quick settings and Win+Alt+D the calendar.
+  * Win+Up and Win+Down maximise, restore and minimise the window instead
+    of snapping it to the top or bottom, on existing accounts too, and
+    Win+Print Screen saves a screenshot of the whole screen.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 12:00:00 +0000
+
 wildos-branding (0.1.165) trixie; urgency=medium
 
   * The resize arrows at window edges and corners are white with a thin

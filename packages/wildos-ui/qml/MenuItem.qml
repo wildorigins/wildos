@@ -27,6 +27,14 @@ T.MenuItem {
     // icons, as File Explorer does; Menu.markColumn turns it on.
     property bool markColumn: false
     property bool previewHover: false
+    // The letter that runs this row from the keyboard (an entry's
+    // `accessKey`), as the Start button's menu has them on Windows. It is
+    // underlined where it first comes in the text when the menu asks
+    // (Menu.showAccessKeys); a translation without the letter still runs
+    // on it.
+    property string accessKey
+    readonly property int accessAt: accessKey.length > 0 ? text.toLowerCase().indexOf(accessKey.toLowerCase()) : -1
+    readonly property bool underlined: accessAt >= 0 && menu !== null && menu.showAccessKeys === true
 
     readonly property bool hasSource: iconSource !== undefined && iconSource !== null && iconSource !== ""
     readonly property bool hasIcon: iconName.length > 0 || themeIcon.length > 0 || hasSource
@@ -106,7 +114,8 @@ T.MenuItem {
             width: parent.width - x - (shortcut.visible ? shortcut.implicitWidth + 26 : 12) - (control.subMenu ? 20 : 0)
                 - (control.tickRight ? 24 : 0)
             anchors.verticalCenter: parent.verticalCenter
-            text: control.text
+            text: control.underlined ? control.markedText() : control.text
+            textFormat: control.underlined ? Text.StyledText : Text.PlainText
             font.weight: control.bold ? Style.weightSemiBold : Style.weightRegular
             color: control.danger ? Style.dangerMenu : Style.ink
         }
@@ -134,4 +143,9 @@ T.MenuItem {
     }
 
     indicator: Item {}
+
+    function markedText(): string {
+        const plain = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return plain(text.slice(0, accessAt)) + "<u>" + plain(text.charAt(accessAt)) + "</u>" + plain(text.slice(accessAt + 1));
+    }
 }

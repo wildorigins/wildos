@@ -5,6 +5,7 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasma5support as P5Support
 import WildOS.UI as UI
+import org.wildos.shell as WildOS
 
 // The tray's quick settings: one button showing network, sound and battery,
 // opening the design's quick settings flyout. Every backend is loaded on its
@@ -295,6 +296,22 @@ PlasmoidItem {
             + "else notify-send -a 'Wild OS' -i preferences-system " + shellQuote(qsTr("Settings is missing")) + " "
             + shellQuote(qsTr("Reinstall it from the Store to change this.")) + "; fi");
         quick.expanded = false;
+    }
+
+    // Win+A (KWin's org.wildos.windowkeys) opens it on the taskbar of the
+    // screen in use, or the main screen's when that one has none.
+    readonly property string screenName: Screen.name
+
+    Connections {
+        target: WildOS.ShellRequests
+        function onOpenRequested(what: string, screen: string): void {
+            const containment = Plasmoid.containment;
+            if (what !== "quicksettings" || (screen ? screen !== quick.screenName : !containment || containment.screen !== 0)) {
+                return;
+            }
+            WildOS.ShellRequests.answer();
+            quick.expanded = !quick.expanded;
+        }
     }
 
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground

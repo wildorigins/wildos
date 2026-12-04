@@ -4,6 +4,9 @@
 //   wildos-capture --record      the same, ready to record
 //   wildos-capture --edit FILE   a picture in the editor
 //   wildos-capture --scan        the Scan tab, for paper on a scanner
+//   wildos-capture --full-screen every screen saved to Pictures/Screenshots
+//                                and copied, with only a brief dim to show
+//                                it happened (Win+Print Screen)
 //   wildos-capture --to FILE     a screenshot written to FILE and nothing
 //                                else, for Report a problem; cancelling
 //                                writes FILE.cancelled instead

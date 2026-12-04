@@ -34,6 +34,16 @@ Wild OS show desktop=Meta+D,Meta+D,Show the desktop (minimise every window)
 # this get the change once from /usr/libexec/wildos/close-window-keys.
 Window Close=none,Alt+F4,Close Window
 Wild OS close window=Alt+F4,Alt+F4,Close the window, or shut down from the desktop
+#
+# Win+Up maximises and Win+Down restores or minimises, stepping through the
+# snapped halves and quarters as Windows does (the org.wildos.windowkeys
+# KWin script, with Win+Home, Win+M, Win+X, Win+A and Win+Alt+D). KWin's
+# quick tile top and bottom give up the keys. Accounts made before this get
+# the change once from /usr/libexec/wildos/window-keys.
+Window Quick Tile Top=none,Meta+Up,Quick Tile Window to the Top
+Window Quick Tile Bottom=none,Meta+Down,Quick Tile Window to the Bottom
+Wild OS maximise=Meta+Up,Meta+Up,Maximise the window, or snap it up
+Wild OS restore or minimise=Meta+Down,Meta+Down,Restore or minimise the window, or snap it down
 
 [services][org.kde.krunner.desktop]
 _launch=none
@@ -54,6 +64,7 @@ QuickNote=Meta+N
 _launch=none
 RectangularRegionScreenShot=none
 RecordRegion=none
+ActiveWindowScreenShot=none
 
 # Win+V is clipboard history and Win+full stop the emoji panel, one panel
 # with tabs. KDE's emoji picker gives up Win+full stop.

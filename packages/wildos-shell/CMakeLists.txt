@@ -41,6 +41,7 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org/wildos/shell/qmldir DESTINATION ${
 install(DIRECTORY kwin/org.wildos.underglow DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
 install(DIRECTORY kwin/org.wildos.appwindows DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
 install(DIRECTORY kwin/org.wildos.closewindow DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
+install(DIRECTORY kwin/org.wildos.windowkeys DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
 install(DIRECTORY kwin/org.wildos.taskbarreveal DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
 install(DIRECTORY kwin/org.wildos.peekfade DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)
 install(DIRECTORY kwin/org.wildos.flyoutslide DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)

@@ -91,7 +91,7 @@ public:
     void setIncludePointer(bool on);
 
     // From the command line, or a second launch: --record, --scan,
-    // --mode <name>, --edit <file>.
+    // --full-screen, --mode <name>, --edit <file>.
     void handle(const QStringList &arguments);
 
     // The overlay's choices, in each screen's own logical coordinates.
@@ -140,9 +140,12 @@ Q_SIGNALS:
     void scanRequested();
     // A scanned page in the editor; saving it there sends it back.
     void scanPageEditRequested(const QUrl &source, const QString &path);
+    // Win+Print Screen took the whole screen: every screen dims for a moment.
+    void flashRequested();
 
 private:
     void freeze();
+    void saveWholeScreen();
     void clearPick();
     void after(std::function<void()> action);
     void finish(const QImage &image);

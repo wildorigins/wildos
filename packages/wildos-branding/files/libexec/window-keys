@@ -1,0 +1,64 @@
+#!/bin/sh
+# Gives the Windows key shortcuts their Windows 11 keys on accounts made
+# before them: Win+Up and Win+Down move from KWin's quick tile top and
+# bottom to maximise and restore or minimise (org.wildos.windowkeys), and
+# Win+Print Screen from Spectacle's active window shot to Capture's whole
+# screen shot. New accounts get this from their shortcut file; this runs
+# once, from the session's autostart. The shortcut service holds its
+# settings in memory and writes them back, so the change goes through it
+# rather than into the file.
+
+set -u
+
+state=${XDG_STATE_HOME:-$HOME/.local/state}/wildos
+marker=$state/window-keys
+[ -e "$marker" ] && exit 0
+
+# As Qt writes them: Qt::META | Qt::Key_Up, Key_Down, Key_Print.
+meta_up=285212691
+meta_down=285212693
+meta_print=285212681
+
+accel() {
+    busctl --user call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel "$@"
+}
+# The keys of an action, as busctl prints them.
+keys() {
+    accel shortcutKeys as 4 "$1" "$2" "$1" "$2"
+}
+# Moves one key combination to an action, from whichever of the old owner
+# holds it. Someone who moved the old action to other keys keeps them.
+move() {
+    key=$1 from_component=$2 from_action=$3 to_component=$4 to_action=$5
+    if keys "$from_component" "$from_action" 2>/dev/null | grep -q " $key "; then
+        accel setForeignShortcutKeys 'asa(ai)' 4 "$from_component" "$from_action" "$from_component" "$from_action" 0 || return 1
+    fi
+    if ! keys "$to_component" "$to_action" | grep -q " $key "; then
+        accel setForeignShortcutKeys 'asa(ai)' 4 "$to_component" "$to_action" "$to_component" "$to_action" 1 4 "$key" 0 0 0 || return 1
+    fi
+}
+names() {
+    busctl --user call org.kde.kglobalaccel "/component/$1" org.kde.kglobalaccel.Component shortcutNames 2>/dev/null
+}
+
+# KWin registers the script's shortcuts as it loads the script, so wait for
+# them.
+i=0
+until names kwin | grep -q '"Wild OS maximise"'; do
+    i=$((i + 1))
+    [ "$i" -ge 120 ] && exit 0
+    sleep 1
+done
+
+move "$meta_up" kwin "Window Quick Tile Top" kwin "Wild OS maximise" || exit 0
+move "$meta_down" kwin "Window Quick Tile Bottom" kwin "Wild OS restore or minimise" || exit 0
+
+if names org_wildos_screenshot_desktop | grep -q '"FullScreen"'; then
+    move "$meta_print" org.kde.spectacle.desktop ActiveWindowScreenShot org.wildos.screenshot.desktop FullScreen || exit 0
+elif grep -qs '^\[Desktop Action FullScreen\]' /usr/share/applications/org.wildos.screenshot.desktop; then
+    # Capture's new action is known to the shortcut service from the next
+    # sign-in; try again then.
+    exit 0
+fi
+
+mkdir -p "$state" && : > "$marker"

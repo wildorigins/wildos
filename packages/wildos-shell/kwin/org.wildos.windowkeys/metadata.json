@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "dev@wildos.io",
+                "Name": "Wild OS"
+            }
+        ],
+        "Description": "Windows key shortcuts for windows, the Start button's menu, quick settings and the calendar, as on Windows",
+        "EnabledByDefault": true,
+        "Id": "org.wildos.windowkeys",
+        "License": "GPL-3.0-or-later",
+        "Name": "Windows key shortcuts",
+        "Version": "0.1.0",
+        "Website": "https://wildos.io"
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

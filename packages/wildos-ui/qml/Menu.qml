@@ -13,7 +13,7 @@ import QtQuick.Templates as T
 // Declare MenuItem / MenuSeparator / MenuHeader / Menu children, or hand
 // it `entries`, the array wildos-files already builds:
 //   { text, icon, themeIcon, iconSource, shortcut, run, checked, radio,
-//     enabled, danger, bold, submenu: [entries], submenuWidth }
+//     enabled, danger, bold, accessKey, submenu: [entries], submenuWidth }
 //   or { separator: true } or { header: "Recent" }
 // `themeIcon` may list fallbacks, "x-office-spreadsheet,text-x-generic";
 // `iconSource` takes a QIcon or URL from a model.
@@ -35,6 +35,10 @@ T.Menu {
     // menu draws Cut, Copy, Rename, Share and Delete (DialogFileMenu.dc):
     // [{ icon, tip, run, enabled }].
     property var quickActions: []
+    // Underlines each row's access key (`accessKey`, the letter that runs
+    // it). The letters work either way; Windows shows them when the menu
+    // was opened from the keyboard.
+    property bool showAccessKeys: false
     property var built: []
     // The panel, for the one surface whose artboard draws its menu
     // differently (the desktop, DesktopIcons.dc: r12, rgba(23,25,29,0.82)
@@ -57,7 +61,6 @@ T.Menu {
         }
     }
 
-    onOpened: updateBackdrop()
 
     // A menu drawn inside its window never sees a click on another window
     // or the desktop, so it closes when its window stops being the active
@@ -122,6 +125,7 @@ T.Menu {
                     popupType: control.popupType,
                     markColumn: control.markColumn,
                     minimumWidth: entry.submenuWidth ?? control.minimumWidth,
+                    showAccessKeys: control.showAccessKeys,
                     panelRadius: control.panelRadius,
                     panelColor: control.panelColor,
                     panelBorder: control.panelBorder,
@@ -142,6 +146,9 @@ T.Menu {
                 if (opener && entry.icon) {
                     opener.iconName = entry.icon;
                 }
+                if (opener && entry.accessKey) {
+                    opener.accessKey = entry.accessKey;
+                }
                 made.push({ object: sub, isMenu: true });
             } else {
                 const item = itemComponent.createObject(null, {
@@ -156,7 +163,8 @@ T.Menu {
                     markColumn: control.markColumn,
                     enabled: entry.enabled !== false,
                     danger: entry.danger === true,
-                    bold: entry.bold === true
+                    bold: entry.bold === true,
+                    accessKey: entry.accessKey ?? ""
                 });
                 if (entry.run) {
                     item.triggered.connect(entry.run);
@@ -183,8 +191,50 @@ T.Menu {
         MenuHeader {}
     }
 
+    function hasAccessKeys(): bool {
+        for (let i = 0; i < count; ++i) {
+            const item = itemAt(i);
+            if (item && item.accessKey) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // A row's letter runs it, and opens a row's submenu, without Alt and
+    // without moving to it first. The list takes the keys: the menu's own
+    // arrow and Enter handling sits behind it and still gets the rest.
+    onOpened: {
+        updateBackdrop();
+        if (hasAccessKeys()) {
+            contentItem.forceActiveFocus();
+        }
+    }
+
+    function runAccessKey(event: var): void {
+        if ((event.modifiers & ~Qt.ShiftModifier) !== Qt.NoModifier || event.text.length !== 1) {
+            return;
+        }
+        const letter = event.text.toLowerCase();
+        for (let i = 0; i < count; ++i) {
+            const item = itemAt(i);
+            if (item && item.enabled && item.accessKey && item.accessKey.toLowerCase() === letter) {
+                event.accepted = true;
+                currentIndex = i;
+                // After the key is done with: closing the menu, or a
+                // submenu, inside its own key handling left it unable to
+                // open again.
+                Qt.callLater(() => item.triggered());
+                return;
+            }
+        }
+    }
+
     contentItem: ListView {
         implicitHeight: contentHeight
+        // The menu moves through its rows itself.
+        keyNavigationEnabled: false
+        Keys.onPressed: event => control.runAccessKey(event)
         model: control.contentModel
         interactive: contentHeight + control.topPadding + control.bottomPadding > control.height
         clip: true

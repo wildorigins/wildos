@@ -2,9 +2,9 @@ import QtQuick
 import QtQuick.Window
 import WildOS.UI as UI
 
-// Everything Capture shows: the frozen overlay on every screen, the
-// countdown for a delayed capture, the bar while recording, the editor,
-// the Share window and the Scan tab's window.
+// Everything Capture shows: the frozen overlay on every screen, the dim
+// after Win+Print Screen, the countdown for a delayed capture, the bar
+// while recording, the editor, the Share window and the Scan tab's window.
 QtObject {
     id: root
 
@@ -16,6 +16,13 @@ QtObject {
                 // The screen from the list itself: the model's copy of it is
                 // not taken as a window's screen, which put every overlay on
                 // the first screen.
+                screenInfo: Qt.application.screens[index]
+            }
+        },
+        Instantiator {
+            model: Qt.application.screens
+            delegate: Flash {
+                required property int index
                 screenInfo: Qt.application.screens[index]
             }
         },

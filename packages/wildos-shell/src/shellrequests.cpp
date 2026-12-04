@@ -40,10 +40,25 @@ public Q_SLOTS:
         Q_EMIT taskbarHidden(x, y, hidden);
     }
 
+    // The handlers run as the signal goes out, so by the time it returns
+    // any taskbar on that screen has answered.
+    Q_SCRIPTABLE void Open(const QString &what, const QString &screen)
+    {
+        answered = false;
+        Q_EMIT open(what, screen);
+        if (!answered && !screen.isEmpty()) {
+            Q_EMIT open(what, QString());
+        }
+    }
+
+public:
+    bool answered = false;
+
 Q_SIGNALS:
     void allApps(int x, int y);
     void notifications(int x, int y);
     void taskbarHidden(int x, int y, bool hidden);
+    void open(const QString &what, const QString &screen);
 };
 }
 
@@ -53,6 +68,12 @@ ShellRequests::ShellRequests(QObject *parent)
     connect(Hub::self(), &Hub::allApps, this, &ShellRequests::allAppsRequested);
     connect(Hub::self(), &Hub::notifications, this, &ShellRequests::notificationsRequested);
     connect(Hub::self(), &Hub::taskbarHidden, this, &ShellRequests::taskbarHiddenChanged);
+    connect(Hub::self(), &Hub::open, this, &ShellRequests::openRequested);
+}
+
+void ShellRequests::answer()
+{
+    Hub::self()->answered = true;
 }
 
 #include "shellrequests.moc"

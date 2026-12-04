@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.private.sessions as Sessions
 import org.kde.kirigami as Kirigami
 import WildOS.UI as UI
@@ -36,53 +37,84 @@ MouseArea {
     }
     onClicked: mouse => {
         if (mouse.button === Qt.RightButton) {
-            openShortcutMenu();
+            openShortcutMenu(false);
         } else {
             launcher.expanded = !wasExpanded;
         }
     }
 
+    // Win+X (KWin's org.wildos.windowkeys) opens the menu here, on the
+    // taskbar of the screen in use, or the main screen's when that one has
+    // none.
+    readonly property string screenName: Screen.name
+
+    Connections {
+        target: WildOS.ShellRequests
+        function onOpenRequested(what: string, screen: string): void {
+            if (what !== "startmenu") {
+                return;
+            }
+            const containment = Plasmoid.containment;
+            if (screen ? screen !== button.screenName : !containment || containment.screen !== 0) {
+                return;
+            }
+            WildOS.ShellRequests.answer();
+            if (shortcutMenu.visible) {
+                shortcutMenu.close();
+            } else {
+                button.launcher.expanded = false;
+                button.openShortcutMenu(true);
+            }
+        }
+    }
+
+    // The taskbar is given the keyboard while the menu opened from Win+X is
+    // up, so its letters and arrows reach it.
+    property bool tookKeyboard: false
+
     // A right click gives the power-user list Windows keeps on Win+X
     // (MenusShell.dc "Start button"): every row is reachable elsewhere too,
-    // and an app that is not installed is left out.
-    function openShortcutMenu(): void {
+    // and an app that is not installed is left out. Each row has the letter
+    // Windows gives it there; opened from the keyboard they are underlined.
+    function openShortcutMenu(fromKeyboard: bool): void {
         const start = launcher;
         const session = start.session;
         const has = id => start.appRow(id) >= 0;
         const entries = [];
         if (start.hasWildSettings) {
-            entries.push({ text: qsTr("Apps"), icon: "menu-apps", run: () => start.openSettingsPage("installedapps") });
+            entries.push({ text: qsTr("Apps"), icon: "menu-apps", accessKey: "P", run: () => start.openSettingsPage("installedapps") });
         }
         if (has("org.wildos.taskmanager.desktop")) {
-            entries.push({ text: qsTr("Task Manager"), icon: "menu-task-manager", shortcut: qsTr("Ctrl+Shift+Esc"),
+            entries.push({ text: qsTr("Task Manager"), icon: "menu-task-manager", accessKey: "T", shortcut: qsTr("Ctrl+Shift+Esc"),
                 run: () => start.launchApp("org.wildos.taskmanager.desktop", "") });
         }
         if (start.hasWildSettings) {
-            entries.push({ text: qsTr("Settings"), icon: "menu-settings", shortcut: "Win+I", run: () => start.openSettings() });
+            entries.push({ text: qsTr("Settings"), icon: "menu-settings", accessKey: "N", shortcut: "Win+I", run: () => start.openSettings() });
         }
         if (has("org.wildos.files.desktop")) {
-            entries.push({ text: qsTr("Files"), icon: "folder", shortcut: "Win+E", run: () => start.launchApp("org.wildos.files.desktop", "") });
+            entries.push({ text: qsTr("Files"), icon: "folder", accessKey: "E", shortcut: "Win+E", run: () => start.launchApp("org.wildos.files.desktop", "") });
         }
         if (has("org.wildos.terminal.desktop")) {
-            entries.push({ text: qsTr("Terminal"), icon: "terminal", run: () => start.launchApp("org.wildos.terminal.desktop", "") });
+            entries.push({ text: qsTr("Terminal"), icon: "terminal", accessKey: "I", run: () => start.launchApp("org.wildos.terminal.desktop", "") });
         }
         if (entries.length > 0) {
             entries.push({ separator: true });
         }
         // Win+S and Win+R open Start, where typing searches and runs.
-        entries.push({ text: qsTr("Search"), icon: "search", shortcut: "Win+S", run: () => start.expanded = true });
-        entries.push({ text: qsTr("Run"), icon: "menu-run", shortcut: "Win+R", run: () => start.expanded = true });
+        entries.push({ text: qsTr("Search"), icon: "search", accessKey: "S", shortcut: "Win+S", run: () => start.expanded = true });
+        entries.push({ text: qsTr("Run"), icon: "menu-run", accessKey: "R", shortcut: "Win+R", run: () => start.expanded = true });
         entries.push({ separator: true });
         const power = [
-            { text: qsTr("Sign out"), icon: "sign-out", run: () => session.requestLogout(Sessions.SessionManagement.ConfirmationMode.Skip) }
+            { text: qsTr("Sign out"), icon: "sign-out", accessKey: "I", run: () => session.requestLogout(Sessions.SessionManagement.ConfirmationMode.Skip) }
         ];
         if (session.canSuspend) {
-            power.push({ text: qsTr("Sleep"), icon: "moon", run: () => session.suspend() });
+            power.push({ text: qsTr("Sleep"), icon: "moon", accessKey: "S", run: () => session.suspend() });
         }
-        power.push({ text: qsTr("Shut down"), icon: "power", run: () => session.requestShutdown(Sessions.SessionManagement.ConfirmationMode.Skip) },
-            { text: qsTr("Restart"), icon: "refresh", run: () => session.requestReboot(Sessions.SessionManagement.ConfirmationMode.Skip) });
-        entries.push({ text: qsTr("Shut down or sign out"), icon: "menu-power", submenu: power, submenuWidth: 200 });
+        power.push({ text: qsTr("Shut down"), icon: "power", accessKey: "U", run: () => session.requestShutdown(Sessions.SessionManagement.ConfirmationMode.Skip) },
+            { text: qsTr("Restart"), icon: "refresh", accessKey: "R", run: () => session.requestReboot(Sessions.SessionManagement.ConfirmationMode.Skip) });
+        entries.push({ text: qsTr("Shut down or sign out"), icon: "menu-power", accessKey: "U", submenu: power, submenuWidth: 200 });
 
+        shortcutMenu.showAccessKeys = fromKeyboard;
         shortcutMenu.entries = entries;
         // On a rail at the left or right it opens beside the bar, level
         // with the button, as there is nothing above Start to open into.
@@ -96,6 +128,10 @@ MouseArea {
             shortcutMenu.x = 0;
             shortcutMenu.y = Math.round(-scene.y - 12 - shortcutMenu.implicitHeight);
         }
+        if (fromKeyboard && Plasmoid.containment) {
+            Plasmoid.containment.status = PlasmaCore.Types.AcceptingInputStatus;
+            tookKeyboard = true;
+        }
         shortcutMenu.open();
     }
 
@@ -104,6 +140,12 @@ MouseArea {
         popupType: T.Popup.Window
         minimumWidth: 236
         maximumWidth: 320
+        onClosed: {
+            if (button.tookKeyboard && Plasmoid.containment) {
+                Plasmoid.containment.status = PlasmaCore.Types.PassiveStatus;
+            }
+            button.tookKeyboard = false;
+        }
     }
 
     // The Taskbar artboard tints the button while Start is open (startBg);

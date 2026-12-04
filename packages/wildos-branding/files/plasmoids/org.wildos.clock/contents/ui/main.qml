@@ -246,7 +246,19 @@ PlasmoidItem {
                 clock.expanded = !clock.expanded;
             }
         }
+        // Win+Alt+D (KWin's org.wildos.windowkeys), on the taskbar of the
+        // screen in use, or the main screen's when that one has none.
+        function onOpenRequested(what: string, screen: string): void {
+            const containment = Plasmoid.containment;
+            if (what !== "calendar" || (screen ? screen !== clock.screenName : !containment || containment.screen !== 0)) {
+                return;
+            }
+            WildOS.ShellRequests.answer();
+            clock.expanded = !clock.expanded;
+        }
     }
+
+    readonly property string screenName: Screen.name
 
     onExpandedChanged: {
         if (!clock.expanded) {

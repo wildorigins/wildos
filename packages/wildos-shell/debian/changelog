@@ -1,3 +1,14 @@
+wildos-shell (0.1.69) trixie; urgency=medium
+
+  * Windows key shortcuts work as on Windows 11: Win+Up maximises and
+    Win+Down restores or minimises, stepping through snapped halves and
+    quarters; Win+Home minimises every window but the one in use and
+    brings them back; Win+M minimises everything and Win+Shift+M brings
+    it back; Win+X opens the Start button's menu, Win+A quick settings and
+    Win+Alt+D the calendar.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 12:00:00 +0000
+
 wildos-shell (0.1.68) trixie; urgency=medium
 
   * The clock's calendar and notifications slide in on time on slower PCs
