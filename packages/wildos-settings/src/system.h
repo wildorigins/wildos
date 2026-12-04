@@ -26,6 +26,11 @@ class System : public QObject
     Q_PROPERTY(QString memory READ memory CONSTANT)
     Q_PROPERTY(QString architecture READ architecture CONSTANT)
     Q_PROPERTY(QString secureBoot READ secureBoot CONSTANT)
+    // For About, worked out the first time they are asked for.
+    Q_PROPERTY(QString graphicsCard READ graphicsCard CONSTANT)
+    Q_PROPERTY(QString storage READ storage CONSTANT)
+    Q_PROPERTY(QString penAndTouch READ penAndTouch CONSTANT)
+    Q_PROPERTY(QString installedOn READ installedOn CONSTANT)
     Q_PROPERTY(QString hostName READ hostName NOTIFY hostNameChanged)
 
     Q_PROPERTY(QString userName READ userName CONSTANT)
@@ -127,6 +132,10 @@ public:
     QString memory() const { return m_memory; }
     QString architecture() const;
     QString secureBoot() const;
+    QString graphicsCard() const;
+    QString storage() const;
+    QString penAndTouch() const;
+    QString installedOn() const;
     QString hostName() const;
 
     QString userName() const;

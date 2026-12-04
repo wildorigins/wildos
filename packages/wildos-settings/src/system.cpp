@@ -328,6 +328,133 @@ QString System::architecture() const
     return arch;
 }
 
+namespace
+{
+// The live session runs from the USB stick: its disk and its "installed on"
+// date are the stick's, not this PC's.
+bool liveSession()
+{
+    return QFileInfo::exists(QStringLiteral("/run/initramfs/live"));
+}
+
+// "AMD/ATI" and "Intel Corporation" as people say them.
+QString shortVendor(const QString &vendor)
+{
+    if (vendor.contains(QLatin1String("NVIDIA"), Qt::CaseInsensitive)) {
+        return QStringLiteral("NVIDIA");
+    }
+    if (vendor.contains(QLatin1String("AMD"), Qt::CaseInsensitive) || vendor.contains(QLatin1String("ATI"))) {
+        return QStringLiteral("AMD");
+    }
+    if (vendor.contains(QLatin1String("Intel"), Qt::CaseInsensitive)) {
+        return QStringLiteral("Intel");
+    }
+    return vendor.section(QLatin1Char(' '), 0, 0);
+}
+
+// Sizes the way Windows' About shows them: whole gigabytes, or terabytes
+// with one decimal past 1000 GB.
+QString aboutSize(qint64 bytes)
+{
+    const double gb = bytes / (1024.0 * 1024.0 * 1024.0);
+    if (gb >= 1000) {
+        return System::tr("%1 TB").arg(QLocale::system().toString(gb / 1024.0, 'f', 1));
+    }
+    return System::tr("%1 GB").arg(qRound(gb));
+}
+}
+
+QString System::graphicsCard() const
+{
+    static const QString cards = [] {
+        // Every display controller (PCI class 0x03), by the marketing name
+        // in brackets when lspci knows it: "Intel Iris Xe Graphics",
+        // "NVIDIA GeForce RTX 3090".
+        QStringList names;
+        QProcess lspci;
+        lspci.start(QStringLiteral("lspci"), {QStringLiteral("-mm")});
+        if (!lspci.waitForFinished(3000)) {
+            return QString();
+        }
+        static const QRegularExpression quoted(QStringLiteral("\"([^\"]*)\""));
+        static const QRegularExpression bracket(QStringLiteral("\\[([^\\]]+)\\]"));
+        const QStringList lines = QString::fromUtf8(lspci.readAllStandardOutput()).split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+        for (const QString &line : lines) {
+            QStringList fields;
+            for (auto it = quoted.globalMatch(line); it.hasNext();) {
+                fields << it.next().captured(1);
+            }
+            if (fields.size() < 3 || !(fields.at(0).startsWith(QLatin1String("VGA")) || fields.at(0).startsWith(QLatin1String("3D"))
+                                       || fields.at(0).startsWith(QLatin1String("Display")))) {
+                continue;
+            }
+            const auto match = bracket.match(fields.at(2));
+            const QString model = match.hasMatch() ? match.captured(1) : fields.at(2);
+            const QString vendor = shortVendor(fields.at(1));
+            const QString name = model.startsWith(vendor) ? model : vendor + QLatin1Char(' ') + model;
+            if (!names.contains(name)) {
+                names << name;
+            }
+        }
+        return names.join(QStringLiteral(", "));
+    }();
+    return cards;
+}
+
+QString System::storage() const
+{
+    if (liveSession()) {
+        return {};
+    }
+    const QStorageInfo root = QStorageInfo::root();
+    if (!root.isValid() || root.bytesTotal() <= 0) {
+        return {};
+    }
+    return tr("%1, %2 free").arg(aboutSize(root.bytesTotal()), aboutSize(root.bytesAvailable()));
+}
+
+QString System::penAndTouch() const
+{
+    static const QString words = [] {
+        // udev's own reading of each input device, from its database in
+        // /run/udev/data (c<major>:<minor> per device node).
+        bool touch = false;
+        bool pen = false;
+        const QDir input(QStringLiteral("/sys/class/input"));
+        for (const QString &node : input.entryList({QStringLiteral("event*")}, QDir::Dirs | QDir::System)) {
+            const QString dev = readFile(input.filePath(node) + QStringLiteral("/dev")).trimmed();
+            if (dev.isEmpty()) {
+                continue;
+            }
+            const QString data = readFile(QStringLiteral("/run/udev/data/c") + dev);
+            touch = touch || data.contains(QLatin1String("E:ID_INPUT_TOUCHSCREEN=1"));
+            pen = pen || (data.contains(QLatin1String("E:ID_INPUT_TABLET=1")) && !data.contains(QLatin1String("E:ID_INPUT_MOUSE=1")));
+        }
+        if (touch && pen) {
+            return System::tr("Pen and touch");
+        }
+        if (touch) {
+            return System::tr("Touch");
+        }
+        if (pen) {
+            return System::tr("Pen");
+        }
+        return System::tr("No pen or touch input");
+    }();
+    return words;
+}
+
+QString System::installedOn() const
+{
+    // The day the root was made: the installer creates it, and on Btrfs it
+    // is the @ subvolume, which restoring a restore point keeps.
+    if (liveSession()) {
+        return {};
+    }
+    const QDateTime born = QFileInfo(QStringLiteral("/")).birthTime();
+    return born.isValid() ? QLocale::system().toString(born.date(), QLocale::ShortFormat) : QString();
+}
+
 QString System::secureBoot() const
 {
     if (!QFileInfo::exists(QStringLiteral("/sys/firmware/efi"))) {
