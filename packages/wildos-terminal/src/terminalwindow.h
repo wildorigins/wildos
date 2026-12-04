@@ -82,6 +82,9 @@ public:
     // current font.
     static QSize launchSize();
 
+    // The pane the window opened with, if it is still there.
+    TerminalView *firstView() const;
+
 Q_SIGNALS:
     void tabsChanged();
     void currentChanged();

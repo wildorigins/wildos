@@ -1,4 +1,5 @@
 #include "config.h"
+#include "installrelay.h"
 #include "terminalwindow.h"
 
 #include <QApplication>
@@ -38,6 +39,7 @@ int main(int argc, char *argv[])
     // Konsole), so the arguments are read by hand.
     QString directory;
     QStringList command;
+    QStringList relayed;
     bool settings = false;
     const QStringList args = app.arguments();
     for (int i = 1; i < args.size(); ++i) {
@@ -76,11 +78,20 @@ int main(int argc, char *argv[])
     if (!directory.isEmpty()) {
         directory = QFileInfo(directory).absoluteFilePath();
     }
+    if (InstallRelay::wanted(QString::fromLocal8Bit(argv[0]), command)) {
+        relayed = command;
+        command = InstallRelay::wrap(command);
+    }
 
     QQuickStyle::setStyle(QStringLiteral("Basic"));
     QQuickWindow::setDefaultAlphaBuffer(true);
 
     auto *window = new TerminalWindow(directory, command);
+    if (!relayed.isEmpty()) {
+        if (TerminalView *view = window->firstView()) {
+            new InstallRelay(view, window, relayed);
+        }
+    }
     if (Config::instance()->launchMaximised()) {
         window->showMaximized();
     } else {

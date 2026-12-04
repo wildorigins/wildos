@@ -1,0 +1,64 @@
+#!/bin/sh
+# Hands an apt or dpkg run to wildos-installs and leaves at once.
+#
+# apt (DPkg::Pre-Install-Pkgs) and dpkg (pre-invoke) wait for this script
+# and stop if it fails, so it reads all of its input, always exits 0, and
+# never waits for the service: the call runs in the background, where it
+# waits for the reply (the system bus drops a call that starts the service
+# if its sender has already gone), and gives up after 10 seconds.
+
+mode=${1:-apt}
+dir=/run/wildos-installs
+
+size() {
+    stat -c %s "$1" 2>/dev/null || echo 0
+}
+
+# The program that ran this hook, past the shell apt and dpkg start it with.
+caller() {
+    p=$PPID
+    case "$(cat /proc/$p/comm 2>/dev/null)" in
+    sh|dash|bash)
+        read -r line < /proc/$p/stat 2>/dev/null || { echo "$p"; return; }
+        rest=${line##*) }
+        rest=${rest#* }
+        echo "${rest%% *}"
+        ;;
+    *)
+        echo "$p"
+        ;;
+    esac
+}
+
+send() {
+    command -v busctl >/dev/null 2>&1 || return 0
+    (
+        timeout 10 busctl call --timeout=10 org.wildos.Installs \
+            /org/wildos/Installs/Hooks org.wildos.Installs1.Hooks "$@" &
+    ) </dev/null >/dev/null 2>&1
+}
+
+case "$mode" in
+apt)
+    pid=$(caller)
+    list=$dir/apt-$pid-$$.list
+    # Only the package lines, after apt's settings and the blank line.
+    if [ -S /run/dbus/system_bus_socket ] && mkdir -p "$dir" 2>/dev/null &&
+        sed '1,/^$/d' > "$list" 2>/dev/null; then
+        send AptRun ustt "$pid" "$list" "$(size /var/log/dpkg.log)" "$(size /var/log/apt/term.log)"
+    else
+        cat > /dev/null 2>&1
+    fi
+    ;;
+dpkg)
+    # apt and PackageKit set this when they run dpkg; their runs come
+    # through the apt hook with the package list.
+    [ -n "$DPKG_FRONTEND_LOCKED" ] && exit 0
+    case "$DPKG_HOOK_ACTION" in
+    install|unpack|configure)
+        send DpkgRun ut "$(caller)" "$(size /var/log/dpkg.log)"
+        ;;
+    esac
+    ;;
+esac
+exit 0

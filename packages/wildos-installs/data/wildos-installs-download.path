@@ -1,0 +1,12 @@
+[Unit]
+Description=Wild OS install progress: apt downloads
+
+# apt (in a terminal, a script, Steam's setup) fetches packages here before
+# any of its hooks run, so this starts the service in time to show the
+# download. It does nothing to apt itself.
+[Path]
+PathChanged=/var/cache/apt/archives/partial
+Unit=wildos-installs.service
+
+[Install]
+WantedBy=paths.target

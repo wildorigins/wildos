@@ -1,0 +1,7 @@
+wildos-installs (0.1.0) trixie; urgency=medium
+
+  * New: a service that follows every install on the PC (the Store,
+    Settings, apt in a terminal, Steam's setup and Wild OS's own driver
+    installs) and tells the desktop how far each one has got.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 12:00:00 +0000

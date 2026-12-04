@@ -1,0 +1,19 @@
+[Unit]
+Description=Wild OS install progress
+Documentation=https://help.wildos.io
+
+[Service]
+Type=dbus
+BusName=org.wildos.Installs
+ExecStart=/usr/libexec/wildos/wildos-installs
+Restart=on-failure
+RestartSec=2
+# Follows installs, never takes part in them: it must never be what an
+# install waits for, or what the kernel keeps when memory runs out.
+Nice=5
+OOMScoreAdjust=500
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+LockPersonality=yes

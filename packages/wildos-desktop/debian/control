@@ -39,6 +39,7 @@ Depends:
  wildos-startup,
  wildos-report,
  wildos-overlays (>= 0.1.3),
+ wildos-installs,
  kde-plasma-desktop,
  plasma-workspace,
  kwin-wayland,

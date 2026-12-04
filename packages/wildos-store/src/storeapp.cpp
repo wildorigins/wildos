@@ -434,9 +434,6 @@ QString StoreApp::homepage() const
 
 CURATED_FIELD(insteadOf, insteadOf)
 CURATED_FIELD(cardNote, cardNote)
-CURATED_FIELD(advice, advice)
-CURATED_FIELD(adviceLink, adviceLink)
-CURATED_FIELD(adviceLinkText, adviceLinkText)
 CURATED_FIELD(chip, chip)
 CURATED_FIELD(swapTitle, swapTitle)
 CURATED_FIELD(swapText, swapText)

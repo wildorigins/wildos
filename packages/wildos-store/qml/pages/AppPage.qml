@@ -627,37 +627,6 @@ PageFlick {
         }
     }
 
-    // Advice for an app whose Flathub version has known limits (Steam), with
-    // where to get the one Wild OS recommends.
-    Column {
-        Layout.fillWidth: true
-        visible: page.app !== null && page.sandboxed && page.app.advice.length > 0
-        spacing: 4
-
-        UI.Label {
-            width: parent.width
-            text: qsTr("We recommend a different version")
-            size: 13.5
-            font.weight: UI.Style.weightSemiBold
-        }
-
-        UI.Label {
-            width: parent.width
-            text: page.app ? page.app.advice : ""
-            size: 13
-            lineHeight: 1.45
-            color: Metrics.inkSecondary
-            wrapMode: Text.Wrap
-            elide: Text.ElideNone
-        }
-
-        StoreLink {
-            visible: page.app !== null && page.app.adviceLink.length > 0
-            text: page.app ? page.app.adviceLinkText : ""
-            onClicked: Qt.openUrlExternally(page.app.adviceLink)
-        }
-    }
-
     UI.Dialog {
         id: permissionsDialog
         title: page.app ? qsTr("What %1 can reach").arg(page.app.name) : ""

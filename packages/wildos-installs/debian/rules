@@ -1,0 +1,15 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@ --buildsystem=cmake
+
+# Started on demand (the system bus, apt's downloads, PackageKit), never at
+# boot, and never restarted by an upgrade: an upgrade of this package runs
+# through apt, which the service may be following at that moment.
+override_dh_installsystemd:
+	dh_installsystemd --no-enable --no-start --no-restart-on-upgrade wildos-installs.service
+	dh_installsystemd --no-restart-on-upgrade wildos-installs-download.path
+
+# Windows checkouts lose the executable bit; apt runs this one.
+execute_after_dh_fixperms:
+	chmod 0755 debian/wildos-installs/usr/libexec/wildos/installs-apt-hook

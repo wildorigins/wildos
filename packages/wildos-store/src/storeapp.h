@@ -31,9 +31,6 @@ class StoreApp : public QObject
     Q_PROPERTY(QString homepage READ homepage NOTIFY dataChanged)
     Q_PROPERTY(QString insteadOf READ insteadOf NOTIFY dataChanged)
     Q_PROPERTY(QString cardNote READ cardNote NOTIFY dataChanged)
-    Q_PROPERTY(QString advice READ advice NOTIFY dataChanged)
-    Q_PROPERTY(QString adviceLink READ adviceLink NOTIFY dataChanged)
-    Q_PROPERTY(QString adviceLinkText READ adviceLinkText NOTIFY dataChanged)
     Q_PROPERTY(QString chip READ chip NOTIFY dataChanged)
     Q_PROPERTY(QString swapTitle READ swapTitle NOTIFY dataChanged)
     Q_PROPERTY(QString swapText READ swapText NOTIFY dataChanged)
@@ -115,9 +112,6 @@ public:
     QString homepage() const;
     QString insteadOf() const;
     QString cardNote() const;
-    QString advice() const;
-    QString adviceLink() const;
-    QString adviceLinkText() const;
     QString chip() const;
     QString swapTitle() const;
     QString swapText() const;

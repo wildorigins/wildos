@@ -1,0 +1,2 @@
+usr/share/wildos-installs/apt.conf etc/apt/apt.conf.d/20wildos-installs
+usr/share/wildos-installs/dpkg.cfg etc/dpkg/dpkg.cfg.d/wildos-installs

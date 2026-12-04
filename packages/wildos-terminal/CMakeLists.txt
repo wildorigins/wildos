@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(GNUInstallDirs)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets Qml Quick QuickWidgets QuickControls2)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core DBus Gui Widgets Qml Quick QuickWidgets QuickControls2)
 find_package(KF6Config REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 find_package(qtermwidget6 REQUIRED)
@@ -26,6 +26,7 @@ qt_add_qml_module(wildos-terminal
     QML_FILES ${QML_SOURCES}
     SOURCES
         src/config.cpp src/config.h
+        src/installrelay.cpp src/installrelay.h
         src/schemes.cpp src/schemes.h
         src/terminalview.cpp src/terminalview.h
         src/termlinks.cpp src/termlinks.h
@@ -37,7 +38,7 @@ qt_add_qml_module(wildos-terminal
 target_include_directories(wildos-terminal PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 target_link_libraries(wildos-terminal PRIVATE
-    Qt6::Widgets Qt6::Qml Qt6::Quick Qt6::QuickWidgets Qt6::QuickControls2
+    Qt6::DBus Qt6::Widgets Qt6::Qml Qt6::Quick Qt6::QuickWidgets Qt6::QuickControls2
     KF6::ConfigCore KF6::WindowSystem qtermwidget6
 )
 

@@ -137,6 +137,12 @@ QObject *TerminalWindow::currentTab() const
     return tabAt(m_current);
 }
 
+TerminalView *TerminalWindow::firstView() const
+{
+    Tab *tab = tabAt(0);
+    return tab && !tab->isSettings() && !tab->views().isEmpty() ? tab->views().first() : nullptr;
+}
+
 TerminalView *TerminalWindow::currentView() const
 {
     Tab *tab = tabAt(m_current);

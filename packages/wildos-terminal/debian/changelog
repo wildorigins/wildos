@@ -1,3 +1,11 @@
+wildos-terminal (0.1.13) trixie; urgency=medium
+
+  * When an installer opens Terminal to run its setup, the install card
+    shows its progress and text, says when it is waiting for an answer or
+    a password, and can type the answer in for you.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 12:00:00 +0000
+
 wildos-terminal (0.1.12) trixie; urgency=medium
 
   * Terminal's page in the Store has a description and screenshots.
