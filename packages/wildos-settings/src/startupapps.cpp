@@ -2,9 +2,11 @@
 
 #include <KConfigGroup>
 #include <KDesktopFile>
+#include <KService>
 
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QMap>
 #include <QStandardPaths>
 
@@ -16,6 +18,9 @@ QString userDir()
 {
     return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/autostart");
 }
+
+// Marks an entry this page added, so it can be taken off again.
+const char addedKey[] = "X-WildOS-Added";
 
 QStringList systemDirs()
 {
@@ -73,7 +78,10 @@ void StartupApps::reload()
     for (auto it = files.cbegin(); it != files.cend(); ++it) {
         KDesktopFile desktop(it.value());
         const KConfigGroup entry = desktop.desktopGroup();
-        if (isDesktopPart(it.key(), entry) || entry.readEntry("Exec").isEmpty() || desktop.readName().isEmpty()) {
+        // Added from this page: listed even when it is one of Wild OS's own
+        // apps, which the desktop-part check would otherwise hide.
+        const bool added = entry.readEntry(addedKey, false);
+        if ((!added && isDesktopPart(it.key(), entry)) || entry.readEntry("Exec").isEmpty() || desktop.readName().isEmpty()) {
             continue;
         }
         const bool on = !entry.readEntry("Hidden", false) && entry.readEntry("X-GNOME-Autostart-enabled", true);
@@ -83,6 +91,7 @@ void StartupApps::reload()
             {QStringLiteral("description"), desktop.readComment()},
             {QStringLiteral("icon"), desktop.readIcon()},
             {QStringLiteral("enabled"), on},
+            {QStringLiteral("added"), added},
         });
     }
     std::sort(apps.begin(), apps.end(), [](const QVariant &a, const QVariant &b) {
@@ -131,5 +140,48 @@ void StartupApps::setEnabled(const QString &file, bool on)
         entry.writeEntry("X-GNOME-Autostart-enabled", on);
     }
     desktop.sync();
+    reload();
+}
+
+bool StartupApps::add(const QString &appId)
+{
+    const KService::Ptr service = KService::serviceByDesktopName(appId);
+    if (!service || service->entryPath().isEmpty()) {
+        return false;
+    }
+    QString name = QFileInfo(service->entryPath()).fileName();
+    const QString own = userDir() + QLatin1Char('/') + name;
+    QDir().mkpath(userDir());
+    if (QFile::exists(own)) {
+        // Already listed, perhaps switched off: switching it on is what
+        // adding it means.
+        setEnabled(name, true);
+        return true;
+    }
+    if (!QFile::copy(service->entryPath(), own)) {
+        return false;
+    }
+    QFile(own).setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ReadGroup | QFile::ReadOther);
+    KDesktopFile desktop(own);
+    KConfigGroup entry = desktop.desktopGroup();
+    entry.writeEntry(addedKey, true);
+    entry.deleteEntry("Hidden");
+    entry.deleteEntry("NoDisplay");
+    entry.deleteEntry("OnlyShowIn");
+    entry.deleteEntry("NotShowIn");
+    desktop.sync();
+    reload();
+    return true;
+}
+
+void StartupApps::remove(const QString &file)
+{
+    if (file.contains(QLatin1Char('/'))) {
+        return;
+    }
+    const QString own = userDir() + QLatin1Char('/') + file;
+    if (QFile::exists(own) && KDesktopFile(own).desktopGroup().readEntry(addedKey, false)) {
+        QFile::remove(own);
+    }
     reload();
 }

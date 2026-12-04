@@ -1,3 +1,10 @@
+wildos-settings (0.1.170) trixie; urgency=medium
+
+  * Settings > Apps > Startup can add any installed app to start when you
+    sign in, and take an added app off again.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 14:33:01 +0000
+
 wildos-settings (0.1.169) trixie; urgency=medium
 
   * Installing NVIDIA's driver in Settings shows its five stages as it goes:
