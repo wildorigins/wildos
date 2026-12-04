@@ -1,3 +1,10 @@
+wildos-base (0.1.30) trixie; urgency=medium
+
+  * Compressed memory can hold as much as the PC's RAM, up to 8 GB, instead
+    of half, so PCs with 8 GB or less swap to the disk later.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 09:44:27 +0000
+
 wildos-base (0.1.29) trixie; urgency=medium
 
   * Intel's built-in graphics skip the IOMMU's address translation at the
