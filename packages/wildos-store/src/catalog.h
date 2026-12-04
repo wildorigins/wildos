@@ -42,6 +42,11 @@ struct Curated {
     QString insteadOf;
     QStringList aliases;
     QString cardNote;
+    // A word of advice on the app's page while its Flathub version is the
+    // one shown or installed, with a link to follow it (Steam: Valve's own).
+    QString advice;
+    QString adviceLink;
+    QString adviceLinkText;
     QString chip;
     // One of ours that does not come with Wild OS: offered, never put on
     // a PC by Reinstall all.

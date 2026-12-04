@@ -720,6 +720,9 @@ void Catalog::loadCurated()
         c.insteadOf = o.value(QStringLiteral("insteadOf")).toString();
         c.aliases = strings(o.value(QStringLiteral("aliases")));
         c.cardNote = o.value(QStringLiteral("cardNote")).toString();
+        c.advice = o.value(QStringLiteral("advice")).toString();
+        c.adviceLink = o.value(QStringLiteral("adviceLink")).toString();
+        c.adviceLinkText = o.value(QStringLiteral("adviceLinkText")).toString();
         c.chip = o.value(QStringLiteral("chip")).toString();
         c.optional = o.value(QStringLiteral("optional")).toBool();
         c.swapTitle = o.value(QStringLiteral("swapTitle")).toString();
