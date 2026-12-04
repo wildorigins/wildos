@@ -733,6 +733,16 @@ void setOutlineWindows(bool on)
     setEffectEnabled(outlineEffect, on);
 }
 
+bool shakeCursor()
+{
+    return effectEnabled(QStringLiteral("shakecursor"));
+}
+
+void setShakeCursor(bool on)
+{
+    setEffectEnabled(QStringLiteral("shakecursor"), on);
+}
+
 bool outlineFillingScreen()
 {
     return fresh(QStringLiteral("kwinrc"))->group(outlineGroup).readEntry("Maximised", true);

@@ -192,6 +192,19 @@ PageScroll {
                     }
 
                     UI.SettingRow {
+                        title: qsTr("Shake to find the pointer")
+                        description: qsTr("Shaking the mouse makes the pointer bigger for a moment")
+                        status: page.onOff(Accessibility.shakeCursor)
+
+                        UI.Toggle {
+                            anchors.verticalCenter: parent.verticalCenter
+                            checked: Accessibility.shakeCursor
+                            Accessible.name: qsTr("Shake to find the pointer")
+                            onToggled: Accessibility.setShakeCursor(checked)
+                        }
+                    }
+
+                    UI.SettingRow {
                         title: qsTr("Magnifier")
                         description: qsTr("Zoom into any part of the screen")
                         status: page.onOff(Accessibility.magnifier)
