@@ -1,0 +1,13 @@
+[Unit]
+Description=Fetch Store pictures ahead of time
+
+[Timer]
+# A few minutes after signing in, once the desktop has settled, so even a
+# new PC's first look at the Store has its pictures; then twice a day for
+# PCs left on.
+OnStartupSec=4min
+OnUnitActiveSec=12h
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target
