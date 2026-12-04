@@ -238,6 +238,53 @@ void Formatter::setPointSize(int size)
     merge(f);
 }
 
+// A line break (Shift+Enter, or <br> in a draft, a plain-text body, a
+// quote or pasted text) keeps lines in one paragraph, and a list takes
+// whole paragraphs, so the lines the cursor or selection is on become
+// paragraphs of their own first. Returns them selected.
+static QTextCursor ownParagraphs(const QTextCursor &from)
+{
+    QTextDocument *doc = from.document();
+    const QTextBlock first = doc->findBlock(from.selectionStart());
+    const QTextBlock last = doc->findBlock(from.selectionEnd());
+    // lastIndexOf counts a negative start from the end, so the first
+    // character of a paragraph needs no search.
+    const int offset = from.selectionStart() - first.position();
+    const int before = offset > 0 ? first.text().lastIndexOf(QChar::LineSeparator, offset - 1) : -1;
+    const int after = last.text().indexOf(QChar::LineSeparator, from.selectionEnd() - last.position());
+    const int lineStart = before < 0 ? first.position() : first.position() + before + 1;
+    const int lineEnd = after < 0 ? last.position() + last.length() - 1 : last.position() + after;
+
+    QList<int> breaks;
+    for (QTextBlock b = first; b.isValid(); b = b.next()) {
+        const QString text = b.text();
+        for (int i = 0; i < text.size(); ++i) {
+            const int at = b.position() + i;
+            if (text.at(i) == QChar::LineSeparator && at >= lineStart - 1 && at <= lineEnd) {
+                breaks << at;
+            }
+        }
+        if (b == last) {
+            break;
+        }
+    }
+    QTextCursor edit(doc);
+    edit.beginEditBlock();
+    // A paragraph break is one character, like the line break it replaces,
+    // so the positions after it stay where they were.
+    for (const int at : std::as_const(breaks)) {
+        edit.setPosition(at);
+        edit.deleteChar();
+        edit.insertBlock();
+    }
+    edit.endEditBlock();
+
+    QTextCursor lines(doc);
+    lines.setPosition(lineStart);
+    lines.setPosition(lineEnd, QTextCursor::KeepAnchor);
+    return lines;
+}
+
 void Formatter::list(QTextListFormat::Style style)
 {
     QTextCursor c = cursor();
@@ -245,16 +292,32 @@ void Formatter::list(QTextListFormat::Style style)
         return;
     }
     if (QTextList *existing = c.currentList(); existing && existing->format().style() == style) {
-        // Pressing the same list button again takes the list away.
-        QTextBlockFormat block = c.blockFormat();
-        existing->remove(c.block());
-        block.setIndent(0);
-        c.setBlockFormat(block);
+        // Pressing the same list button again takes the list away from the
+        // lines it is pressed on.
+        QTextDocument *doc = c.document();
+        const QTextBlock last = doc->findBlock(c.selectionEnd());
+        c.beginEditBlock();
+        for (QTextBlock b = doc->findBlock(c.selectionStart()); b.isValid(); b = b.next()) {
+            if (QTextList *list = b.textList()) {
+                list->remove(b);
+                QTextCursor one(b);
+                QTextBlockFormat block = one.blockFormat();
+                block.setIndent(0);
+                one.setBlockFormat(block);
+            }
+            if (b == last) {
+                break;
+            }
+        }
+        c.endEditBlock();
+        Q_EMIT formatChanged();
         return;
     }
+    QTextCursor lines = ownParagraphs(c);
     QTextListFormat format;
     format.setStyle(style);
-    c.createList(format);
+    lines.createList(format);
+    Q_EMIT formatChanged();
 }
 
 void Formatter::bullets()

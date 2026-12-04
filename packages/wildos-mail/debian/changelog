@@ -1,3 +1,10 @@
+wildos-mail (0.2.28) trixie; urgency=medium
+
+  * Bullets and numbering go on the line the cursor is on, or the lines
+    selected, instead of every line of a reply, draft or pasted text.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 10:30:00 +0000
+
 wildos-mail (0.2.27) trixie; urgency=medium
 
   * Reply and message windows no longer vanish a few seconds after they
