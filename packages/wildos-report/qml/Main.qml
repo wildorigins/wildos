@@ -16,7 +16,7 @@ UI.AppWindow {
 
     width: 1204
     height: 760
-    minimumWidth: 980
+    minimumWidth: 500
     minimumHeight: 640
     deep: true
     title: qsTr("Report a problem")
@@ -96,8 +96,11 @@ UI.AppWindow {
             Layout.fillHeight: true
             spacing: 0
 
+            // Under 900px the steps keep only their numbered discs, so the
+            // window fits half a small screen.
             StepNav {
-                Layout.preferredWidth: 236
+                Layout.preferredWidth: compact ? 70 : 236
+                compact: window.width < 900
                 Layout.fillHeight: true
                 current: window.step
                 reached: window.reached

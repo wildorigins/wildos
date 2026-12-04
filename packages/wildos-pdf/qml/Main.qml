@@ -18,6 +18,14 @@ UI.AppWindow {
     property string startTool
     property string tool: "select"
     property alias showThumbnails: settings.showThumbnails
+    // Under 760px (half a small screen) the tools show only their icons,
+    // Print and Share wait in More, and the pages pane and the signing pane
+    // open over the page instead of squeezing it. The pages pane then
+    // starts closed and closes again once a page is picked.
+    readonly property bool narrow: width < 760
+    property bool thumbsOver: false
+    readonly property bool thumbsShown: narrow ? thumbsOver : showThumbnails
+    onNarrowChanged: thumbsOver = false
     // The zoom last chosen, for PDFs not opened before; 0 until one is.
     readonly property real keptZoom: settings.zoom
     // Set while a save opens the saved file again, so the view stays put.
@@ -52,7 +60,7 @@ UI.AppWindow {
 
     width: 1384
     height: 802
-    minimumWidth: 1000
+    minimumWidth: 500
     minimumHeight: 600
     visible: true
     title: PdfDocument.fileName.length > 0 ? PdfDocument.fileName : qsTr("PDF")
@@ -450,11 +458,18 @@ UI.AppWindow {
                 ToolButton {
                     iconName: "pages"
                     iconSize: 17
-                    tip: window.showThumbnails ? qsTr("Hide pages") : qsTr("Show pages")
-                    onClicked: window.showThumbnails = !window.showThumbnails
+                    tip: window.thumbsShown ? qsTr("Hide pages") : qsTr("Show pages")
+                    onClicked: {
+                        if (window.narrow) {
+                            window.thumbsOver = !window.thumbsOver;
+                        } else {
+                            window.showThumbnails = !window.showThumbnails;
+                        }
+                    }
                 }
                 Rectangle { width: 1; height: 22; anchors.verticalCenter: parent.verticalCenter; color: UI.Style.divider }
                 ToolButton {
+                    visible: !window.narrow
                     iconName: "zoom-out"
                     tip: qsTr("Zoom out")
                     enabled: window.ready && pages.zoom > 0.25
@@ -500,6 +515,7 @@ UI.AppWindow {
                     }
                 }
                 ToolButton {
+                    visible: !window.narrow
                     iconName: "zoom-in"
                     tip: qsTr("Zoom in")
                     enabled: window.ready && pages.zoom < 4
@@ -600,7 +616,8 @@ UI.AppWindow {
                     delegate: ToolButton {
                         required property var modelData
                         iconName: modelData.icon
-                        text: modelData.name
+                        text: window.narrow ? "" : modelData.name
+                        tip: modelData.name
                         active: window.tool === modelData.id
                         enabled: window.ready && (modelData.id === "select" || (modelData.id === "fill" ? PdfDocument.canFill : PdfDocument.canAnnotate))
                         onClicked: window.setTool(modelData.id)
@@ -623,6 +640,7 @@ UI.AppWindow {
                     onClicked: findBar.visible ? findBar.stop() : findBar.start()
                 }
                 ToolButton {
+                    visible: !window.narrow
                     iconName: "print"
                     tip: qsTr("Print")
                     enabled: window.ready
@@ -630,6 +648,7 @@ UI.AppWindow {
                 }
                 ToolButton {
                     id: shareButton
+                    visible: !window.narrow
                     iconName: "share"
                     tip: qsTr("Share")
                     enabled: window.ready
@@ -685,15 +704,44 @@ UI.AppWindow {
             Layout.fillHeight: true
             spacing: 0
 
-            Thumbnails {
-                Layout.preferredWidth: contents ? 260 : Math.max(170, tabsWidth)
+            Item {
+                Layout.preferredWidth: window.narrow ? 0 : thumbs.width
                 Layout.fillHeight: true
-                visible: window.showThumbnails && window.ready
-                current: pages.currentPage
-                wantContents: settings.showContents
-                onContentsChosen: shown => settings.showContents = shown
-                onPageChosen: index => pages.goToPage(index)
-                onSpotChosen: (index, top) => pages.showSpot(index, top)
+                visible: window.thumbsShown && window.ready
+                z: 2
+
+                NavSheet {
+                    visible: window.narrow
+                    width: thumbs.width
+                    height: parent.height
+                    maximised: window.maximised
+                }
+
+                // Clicking the page closes the pages pane opened over it.
+                MouseArea {
+                    visible: window.narrow
+                    x: thumbs.width
+                    width: window.width
+                    height: parent.height
+                    onClicked: window.thumbsOver = false
+                }
+
+                Thumbnails {
+                    id: thumbs
+                    width: contents ? 260 : Math.max(170, tabsWidth)
+                    height: parent.height
+                    current: pages.currentPage
+                    wantContents: settings.showContents
+                    onContentsChosen: shown => settings.showContents = shown
+                    onPageChosen: index => {
+                        pages.goToPage(index);
+                        window.thumbsOver = false;
+                    }
+                    onSpotChosen: (index, top) => {
+                        pages.showSpot(index, top);
+                        window.thumbsOver = false;
+                    }
+                }
             }
 
             // The pages, on the darker canvas.
@@ -833,16 +881,33 @@ UI.AppWindow {
                 }
             }
 
-            SignPane {
-                Layout.preferredWidth: 300
+            // Over the right of the page in a narrow window, so the page
+            // keeps its width to place the signature on.
+            Item {
+                Layout.preferredWidth: window.narrow ? 0 : 300
                 Layout.fillHeight: true
                 visible: window.tool === "sign" && window.ready
-                app: window
-                onCloseRequested: window.setTool("select")
-                onDrawRequested: signatureDialog.start("draw")
-                onTypeRequested: signatureDialog.start("type")
-                onImageRequested: pictureDialog.open()
-                onSaveRequested: window.saveSigned()
+                z: 2
+
+                NavSheet {
+                    visible: window.narrow
+                    anchors.fill: sign
+                    onRight: true
+                    maximised: window.maximised
+                }
+
+                SignPane {
+                    id: sign
+                    x: window.narrow ? -width : 0
+                    width: window.narrow ? Math.min(300, window.width - 120) : 300
+                    height: parent.height
+                    app: window
+                    onCloseRequested: window.setTool("select")
+                    onDrawRequested: signatureDialog.start("draw")
+                    onTypeRequested: signatureDialog.start("type")
+                    onImageRequested: pictureDialog.open()
+                    onSaveRequested: window.saveSigned()
+                }
             }
         }
     }

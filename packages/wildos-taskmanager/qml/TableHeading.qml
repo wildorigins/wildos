@@ -9,7 +9,8 @@ import WildOS.UI as UI
 // A column with an `id` sorts the table when its name is clicked, and
 // again to turn the order round, with the Processes table's small chevron
 // on the sorted one. Rows are compared by the field named by the id, or by
-// the column's `value(row)` when it has one, then by name.
+// the column's `value(row)` when it has one, then by name. A column marked
+// `hidden` (a narrow window) is left out of the band but still sorts.
 Item {
     id: heading
 
@@ -40,7 +41,7 @@ Item {
         anchors.fill: parent
 
         Repeater {
-            model: heading.columns
+            model: heading.columns.filter(c => !c.hidden)
 
             T.AbstractButton {
                 id: cell
@@ -106,7 +107,7 @@ Item {
     function fixedWidth() {
         let w = 0;
         for (const c of columns) {
-            w += c.width > 0 ? c.width : 0;
+            w += c.width > 0 && !c.hidden ? c.width : 0;
         }
         return w;
     }

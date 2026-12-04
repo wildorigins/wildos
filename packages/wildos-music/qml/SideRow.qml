@@ -12,6 +12,8 @@ Item {
     property string text
     property int count: -1
     property bool current: false
+    // Only the icon, with the name as a hover label: the folded column.
+    property bool compact: false
 
     signal clicked()
     signal menuRequested(real x, real y)
@@ -73,13 +75,14 @@ Item {
             color: row.current ? UI.Style.iconInk : UI.Style.inkMuted
         }
         UI.Label {
+            visible: !row.compact
             Layout.fillWidth: true
             text: row.text
             size: 13
             font.weight: row.current ? UI.Style.weightSemiBold : UI.Style.weightRegular
         }
         UI.Label {
-            visible: row.count >= 0
+            visible: row.count >= 0 && !row.compact
             text: MusicStyle.count(row.count)
             size: 12
             color: UI.Style.inkSubtle
@@ -99,5 +102,10 @@ Item {
                 row.clicked();
             }
         }
+    }
+
+    UI.Tooltip {
+        visible: row.compact && mouse.containsMouse
+        text: row.text
     }
 }

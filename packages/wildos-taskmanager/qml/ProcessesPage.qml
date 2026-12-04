@@ -20,6 +20,10 @@ Item {
     // Read again whenever the list updates.
     readonly property var selected: Processes.processCount >= 0 && selectedKey.length > 0 ? Processes.entry(selectedKey) : ({})
     readonly property bool canEnd: selected.key !== undefined && selected.canEnd === true
+    // A narrow window (half a small screen) drops Status, then Disk and
+    // Network, before the names get too short to read.
+    readonly property int statusWidth: width - 120 - 4 * 92 >= 200 ? 120 : 0
+    readonly property int numberColumns: width - statusWidth - 4 * 92 >= 180 ? 4 : 2
 
     signal message(string text)
     signal runTask()
@@ -95,12 +99,14 @@ Item {
         title: qsTr("Processes")
 
         HeaderButton {
+            iconOnly: header.compact
             text: qsTr("Run new task")
             iconName: "plus"
             onClicked: page.runTask()
         }
 
         HeaderButton {
+            iconOnly: header.compact
             kind: "primary"
             text: qsTr(page.selected.endLabel || QT_TR_NOOP("End task"))
             iconName: page.selected.endLabel === "Restart" ? "restart" : "close"
@@ -116,7 +122,7 @@ Item {
         height: 53
 
         ColumnHeader {
-            width: parent.width - 120 - 4 * 92
+            width: parent.width - page.statusWidth - page.numberColumns * 92
             height: parent.height - 1
             label: qsTr("Name")
             alignRight: false
@@ -150,7 +156,8 @@ Item {
             height: parent.height
 
             ColumnHeader {
-                width: 120
+                visible: page.statusWidth > 0
+                width: page.statusWidth
                 height: parent.height - 1
                 label: qsTr("Status")
                 alignRight: false
@@ -165,7 +172,7 @@ Item {
                     { id: "memory", label: qsTr("Memory"), total: () => Format.percent(SystemStats.memoryPercent) },
                     { id: "disk", label: qsTr("Disk"), total: () => Format.percent(SystemStats.diskPercent) },
                     { id: "network", label: qsTr("Network"), total: () => Format.percent(SystemStats.networkPercent) }
-                ]
+                ].slice(0, page.numberColumns)
 
                 ColumnHeader {
                     required property var modelData
@@ -215,6 +222,8 @@ Item {
             selected: key === page.selectedKey
             focused: selected && listKeys.shown
             memoryTotal: SystemStats.memoryTotal
+            statusWidth: page.statusWidth
+            numberColumns: page.numberColumns
             onChosen: k => {
                 page.selectedKey = k;
                 listKeys.clicked();

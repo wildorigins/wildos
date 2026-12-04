@@ -12,6 +12,7 @@ Rectangle {
 
     property var entry: ({})
     property bool showPath: false
+    property bool showModified: true
     property string pathText
     property bool current: false
 
@@ -119,6 +120,7 @@ Rectangle {
             horizontalAlignment: Text.AlignRight
         }
         UI.Label {
+            visible: row.showModified
             Layout.preferredWidth: 150
             text: row.entry.mtime ? BackupStyle.when(row.entry.mtime) : ""
             size: 12.5

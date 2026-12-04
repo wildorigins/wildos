@@ -18,6 +18,9 @@ Rectangle {
 
     readonly property var song: Player.current
     readonly property bool hasSong: song.path !== undefined
+    // Half a small screen: shuffle, repeat, the heart and the volume
+    // slider step aside so the rest keeps its room.
+    readonly property bool narrow: width < 760
 
     implicitHeight: 84
     color: MusicStyle.barShade
@@ -34,7 +37,7 @@ Rectangle {
         anchors.left: parent.left
         anchors.leftMargin: 18
         anchors.verticalCenter: parent.verticalCenter
-        width: Math.min(300, (bar.width - 36 - 32) * 0.3)
+        width: bar.narrow ? (bar.width - 170) / 2 - 18 - 12 : Math.min(300, (bar.width - 36 - 32) * 0.3)
         height: 52
 
         RowLayout {
@@ -98,6 +101,7 @@ Rectangle {
                 }
             }
             HeartButton {
+                visible: !bar.narrow
                 side: 30
                 iconSize: 16
                 paths: bar.hasSong ? [bar.song.path] : []
@@ -110,7 +114,7 @@ Rectangle {
         id: centre
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: parent.verticalCenter
-        width: Math.min(560, bar.width - nowPlaying.width * 2 - 36 - 32)
+        width: bar.narrow ? 170 : Math.min(560, bar.width - nowPlaying.width * 2 - 36 - 32)
         spacing: 8
 
         RowLayout {
@@ -118,6 +122,7 @@ Rectangle {
             spacing: 14
 
             ToolButton {
+                visible: !bar.narrow
                 iconName: "shuffle"
                 lit: Player.shuffle
                 tip: Player.shuffle ? qsTr("Shuffle is on") : qsTr("Shuffle")
@@ -143,6 +148,7 @@ Rectangle {
                 onClicked: Player.next()
             }
             ToolButton {
+                visible: !bar.narrow
                 iconName: Player.repeat === "one" ? "repeat-one" : "repeat"
                 lit: Player.repeat !== "off"
                 tip: Player.repeat === "one" ? qsTr("Repeating this song") : Player.repeat === "all" ? qsTr("Repeating all") : qsTr("Repeat")
@@ -155,6 +161,7 @@ Rectangle {
             spacing: 10
 
             UI.Label {
+                visible: !bar.narrow
                 Layout.preferredWidth: 34
                 horizontalAlignment: Text.AlignRight
                 text: MusicStyle.time(seek.pressed ? seek.value : Player.position)
@@ -175,6 +182,7 @@ Rectangle {
                 onCommitted: value => Player.seek(value)
             }
             UI.Label {
+                visible: !bar.narrow
                 Layout.preferredWidth: 34
                 text: bar.hasSong ? MusicStyle.time(Player.duration) : "0:00"
                 size: 11.5
@@ -190,7 +198,7 @@ Rectangle {
         spacing: 6
 
         ToolButton {
-            visible: bar.song.lyrics === true
+            visible: bar.song.lyrics === true && bar.width >= 560
             iconName: "artist"
             lit: bar.panel === "lyrics"
             tip: qsTr("Lyrics")
@@ -208,6 +216,7 @@ Rectangle {
             onClicked: Player.muted = !Player.muted
         }
         SeekBar {
+            visible: !bar.narrow
             Layout.preferredWidth: 90
             from: 0
             to: 1

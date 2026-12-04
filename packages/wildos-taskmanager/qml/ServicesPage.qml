@@ -20,6 +20,11 @@ Item {
     property bool sortDescending: Prefs.sortDescending("services")
     readonly property var rows: heading.sorted(Services.services)
     readonly property var selected: rows.find(s => s.key === selectedKey) || null
+    // In a narrow window the service's file name goes first, then when it
+    // starts, so the names stay readable.
+    readonly property bool showUnit: width - 550 >= 200
+    readonly property bool showStarts: width - (showUnit ? 220 : 0) - 330 >= 200
+    readonly property int fixedWidth: (showUnit ? 220 : 0) + 110 + (showStarts ? 130 : 0) + 90
 
     signal message(string text)
 
@@ -92,6 +97,7 @@ Item {
         }
 
         HeaderButton {
+            iconOnly: header.compact
             text: qsTr("Start")
             iconName: "play"
             enabled: page.selected !== null && !page.selected.running && !page.selected.masked
@@ -99,6 +105,7 @@ Item {
         }
 
         HeaderButton {
+            iconOnly: header.compact
             text: qsTr("Restart")
             iconName: "restart"
             enabled: page.selected !== null && page.selected.running
@@ -106,6 +113,7 @@ Item {
         }
 
         HeaderButton {
+            iconOnly: header.compact
             kind: "primary"
             text: qsTr("Stop")
             iconName: "close"
@@ -120,9 +128,9 @@ Item {
         width: parent.width
         columns: [
             { id: "name", title: qsTr("Name"), width: 0 },
-            { id: "unit", title: qsTr("Service"), width: 220 },
+            { id: "unit", title: qsTr("Service"), width: 220, hidden: !page.showUnit },
             { id: "status", title: qsTr("Status"), width: 110 },
-            { id: "starts", title: qsTr("Starts"), width: 130 },
+            { id: "starts", title: qsTr("Starts"), width: 130, hidden: !page.showStarts },
             { id: "owner", title: qsTr("Runs for"), width: 90 }
         ]
         sortColumn: page.sortColumn
@@ -168,7 +176,7 @@ Item {
             onMenuRequested: at => page.showMenu(row.modelData, row, at)
 
             UI.Label {
-                width: row.width - 220 - 110 - 130 - 90
+                width: row.width - page.fixedWidth
                 height: row.height
                 leftPadding: 16
                 rightPadding: 12
@@ -176,6 +184,7 @@ Item {
             }
 
             UI.Label {
+                visible: page.showUnit
                 width: 220
                 height: row.height
                 leftPadding: 12
@@ -195,6 +204,7 @@ Item {
             }
 
             UI.Label {
+                visible: page.showStarts
                 width: 130
                 height: row.height
                 leftPadding: 12

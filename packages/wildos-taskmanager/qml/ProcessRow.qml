@@ -35,6 +35,8 @@ T.ItemDelegate {
     // The selected row while the keyboard is what moves the selection.
     property bool focused: false
     property real memoryTotal: 1
+    property int statusWidth: 120
+    property int numberColumns: 4
     readonly property bool heading: kind === Processes.Header
 
     signal chosen(string key)
@@ -104,7 +106,7 @@ T.ItemDelegate {
         Item {
             id: nameCell
             visible: !row.heading
-            width: parent.width - 120 - 4 * 92
+            width: parent.width - row.statusWidth - row.numberColumns * 92
             height: parent.height
 
             T.AbstractButton {
@@ -156,9 +158,9 @@ T.ItemDelegate {
         }
 
         UI.Label {
-            visible: !row.heading
+            visible: !row.heading && row.statusWidth > 0
             x: nameCell.width + 12
-            width: 120 - 12
+            width: row.statusWidth - 12
             height: parent.height
             text: qsTr(row.status)
             size: 12
@@ -176,7 +178,7 @@ T.ItemDelegate {
                     { kind: "memory", value: row.memory, text: Format.memory(row.memory) },
                     { kind: "disk", value: row.disk, text: Format.disk(row.disk) },
                     { kind: "network", value: row.network, text: Format.network(row.network) }
-                ]
+                ].slice(0, row.numberColumns)
 
                 Rectangle {
                     required property var modelData

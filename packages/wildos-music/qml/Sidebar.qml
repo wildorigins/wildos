@@ -5,14 +5,19 @@ import WildOS.UI as UI
 
 // The left column (AppMusic.dc): Search and Home, the library by songs,
 // albums, artists and folders with the song count, then Liked songs, the
-// playlists and New playlist.
+// playlists and New playlist. `compact` folds it to its icons under a menu
+// button; `open` is the folded column opened over the page from it.
 Rectangle {
     id: sidebar
 
     property string kind
     property string key
+    property bool compact: false
+    property bool open: false
+    readonly property bool iconsOnly: compact && !open
 
     signal navigate(string kind, string key)
+    signal toggle()
     signal newPlaylist()
     signal playlistMenu(string name, Item row, real x, real y)
 
@@ -41,9 +46,19 @@ Rectangle {
         }
     }
 
+    UI.IconButton {
+        id: menuButton
+        visible: sidebar.compact
+        x: 8
+        y: 4
+        iconName: "list"
+        tip: sidebar.open ? qsTr("Close navigation") : qsTr("Open navigation")
+        onClicked: sidebar.toggle()
+    }
+
     Flickable {
         id: flick
-        anchors.top: parent.top
+        anchors.top: sidebar.compact ? menuButton.bottom : parent.top
         anchors.topMargin: 4
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 8
@@ -59,6 +74,7 @@ Rectangle {
 
             SideRow {
                 width: parent.width
+                compact: sidebar.iconsOnly
                 iconName: "search"
                 text: qsTr("Search")
                 current: sidebar.kind === "search"
@@ -66,6 +82,7 @@ Rectangle {
             }
             SideRow {
                 width: parent.width
+                compact: sidebar.iconsOnly
                 iconName: "home"
                 text: qsTr("Home")
                 current: sidebar.kind === "home"
@@ -74,10 +91,12 @@ Rectangle {
 
             SideHeading {
                 width: parent.width
+                compact: sidebar.iconsOnly
                 text: qsTr("Library")
             }
             SideRow {
                 width: parent.width
+                compact: sidebar.iconsOnly
                 iconName: "song"
                 text: qsTr("Songs")
                 count: Library.songCount
@@ -86,6 +105,7 @@ Rectangle {
             }
             SideRow {
                 width: parent.width
+                compact: sidebar.iconsOnly
                 iconName: "album"
                 text: qsTr("Albums")
                 current: sidebar.kind === "albums" || sidebar.kind === "album"
@@ -93,6 +113,7 @@ Rectangle {
             }
             SideRow {
                 width: parent.width
+                compact: sidebar.iconsOnly
                 iconName: "artist"
                 text: qsTr("Artists")
                 current: sidebar.kind === "artists" || sidebar.kind === "artist"
@@ -100,6 +121,7 @@ Rectangle {
             }
             SideRow {
                 width: parent.width
+                compact: sidebar.iconsOnly
                 iconName: "folder"
                 text: qsTr("Folders")
                 current: sidebar.kind === "folders"
@@ -108,10 +130,12 @@ Rectangle {
 
             SideHeading {
                 width: parent.width
+                compact: sidebar.iconsOnly
                 text: qsTr("Playlists")
             }
             SideRow {
                 width: parent.width
+                compact: sidebar.iconsOnly
                 iconName: "heart"
                 text: qsTr("Liked songs")
                 count: Playlists.likedCount
@@ -124,6 +148,7 @@ Rectangle {
                     id: playlistRow
                     required property var modelData
                     width: column.width
+                    compact: sidebar.iconsOnly
                     iconName: "playlist"
                     text: modelData.name
                     current: sidebar.kind === "playlist" && sidebar.key === modelData.name
@@ -133,6 +158,7 @@ Rectangle {
             }
             SideRow {
                 width: parent.width
+                compact: sidebar.iconsOnly
                 iconName: "plus"
                 text: qsTr("New playlist")
                 onClicked: sidebar.newPlaylist()

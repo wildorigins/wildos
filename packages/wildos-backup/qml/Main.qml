@@ -9,20 +9,33 @@ UI.AppWindow {
     id: window
 
     property string page: "overview"
+    // Under 900px the side column folds to its icons, as Windows apps'
+    // navigation does, so the window fits half a small screen; the menu
+    // button opens it over the page.
+    readonly property bool navCompact: width < 900
+    property bool navOpen: false
+    onNavCompactChanged: navOpen = false
 
     width: 1384
     height: 802
-    minimumWidth: 980
+    minimumWidth: 500
     minimumHeight: 600
     title: qsTr("Backup")
 
     function navigate(name) {
         page = name;
+        navOpen = false;
     }
     function say(message) {
         if (message.length > 0) {
             toast.show(message);
         }
+    }
+
+    Shortcut {
+        enabled: window.navOpen
+        sequence: "Escape"
+        onActivated: window.navOpen = false
     }
 
     Shortcut {
@@ -87,11 +100,36 @@ UI.AppWindow {
             Layout.fillHeight: true
             spacing: 0
 
-            Sidebar {
-                Layout.preferredWidth: 210
+            Item {
+                Layout.preferredWidth: window.navCompact ? 52 : 210
                 Layout.fillHeight: true
-                page: window.page
-                onNavigate: name => window.navigate(name)
+                z: 2
+
+                NavSheet {
+                    visible: window.navOpen
+                    width: 210
+                    height: parent.height
+                    maximised: window.maximised
+                }
+
+                // Clicking the page closes the side column opened over it.
+                MouseArea {
+                    visible: window.navOpen
+                    x: 210
+                    width: window.width
+                    height: parent.height
+                    onClicked: window.navOpen = false
+                }
+
+                Sidebar {
+                    width: window.navOpen ? 210 : parent.width
+                    height: parent.height
+                    page: window.page
+                    compact: window.navCompact
+                    open: window.navOpen
+                    onNavigate: name => window.navigate(name)
+                    onToggle: window.navOpen = !window.navOpen
+                }
             }
 
             Loader {

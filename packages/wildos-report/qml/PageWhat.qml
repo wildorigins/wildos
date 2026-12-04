@@ -28,9 +28,12 @@ Item {
             font.weight: UI.Style.weightBold
         }
 
-        RowLayout {
+        // Side by side, or one under the other in a narrow window.
+        GridLayout {
             Layout.fillWidth: true
-            spacing: 16
+            columns: page.width < 640 ? 1 : 2
+            columnSpacing: 16
+            rowSpacing: 16
 
             ColumnLayout {
                 Layout.fillWidth: true

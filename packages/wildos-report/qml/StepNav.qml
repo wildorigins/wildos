@@ -10,6 +10,8 @@ Rectangle {
     property int current: 0
     // The furthest step reached, so a step can be gone back to.
     property int reached: 0
+    // Only the discs, with each step's name as a hover label.
+    property bool compact: false
     signal stepClicked(int index)
 
     readonly property var steps: [
@@ -85,6 +87,7 @@ Rectangle {
                     }
 
                     Column {
+                        visible: !nav.compact
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 2
 
@@ -109,6 +112,11 @@ Rectangle {
                     enabled: step.index <= nav.reached && !step.active
                     cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
                     onClicked: nav.stepClicked(step.index)
+                }
+
+                UI.Tooltip {
+                    visible: nav.compact && mouse.containsMouse
+                    text: step.modelData.title
                 }
             }
         }

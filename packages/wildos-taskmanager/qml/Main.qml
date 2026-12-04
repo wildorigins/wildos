@@ -31,7 +31,7 @@ UI.AppWindow {
 
     width: 1140
     height: 690
-    minimumWidth: 860
+    minimumWidth: 500
     minimumHeight: 520
     visible: true
     title: qsTr("Task Manager")
@@ -40,6 +40,13 @@ UI.AppWindow {
     // "performance/<resource>" opens Performance on that resource ("cpu",
     // "memory", "gpu"...), as the top bar's readings ask for.
     property string performanceResource: ""
+
+    // Under 900px the page list folds to its icons, as Windows' Task
+    // Manager does, so the window fits half a small screen. The menu
+    // button opens it over the page.
+    readonly property bool navCompact: width < 900
+    property bool navOpen: false
+    onNavCompactChanged: navOpen = false
 
     function showPage(id) {
         const parts = String(id).split("/");
@@ -52,6 +59,7 @@ UI.AppWindow {
             }
         }
         currentPage = known ? parts[0] : "processes";
+        navOpen = false;
         searchField.text = "";
     }
 
@@ -190,39 +198,81 @@ UI.AppWindow {
         width: parent.width
         height: parent.height - y
 
-        Column {
-            id: nav
-            x: 10
-            y: 12
-            width: 210
-            spacing: 2
+        Item {
+            id: pane
+            readonly property bool expanded: !window.navCompact || window.navOpen
+            width: expanded ? 230 : 60
+            height: parent.height
+            z: 2
 
-            Repeater {
-                model: window.pages
+            NavSheet {
+                visible: window.navOpen
+                anchors.fill: parent
+                maximised: window.maximised
+            }
 
-                NavItem {
-                    required property var modelData
-                    width: nav.width
-                    text: modelData.title
-                    iconName: modelData.icon
-                    current: window.currentPage === modelData.id
-                    onClicked: window.showPage(modelData.id)
+            UI.IconButton {
+                id: menuButton
+                visible: window.navCompact
+                x: 10
+                y: 12
+                width: 40
+                height: 38
+                iconName: "list"
+                tip: window.navOpen ? qsTr("Close navigation") : qsTr("Open navigation")
+                onClicked: window.navOpen = !window.navOpen
+            }
+
+            Column {
+                id: nav
+                x: 10
+                y: window.navCompact ? menuButton.y + menuButton.height + 6 : 12
+                width: parent.width - 20
+                spacing: 2
+
+                Repeater {
+                    model: window.pages
+
+                    NavItem {
+                        required property var modelData
+                        width: nav.width
+                        text: modelData.title
+                        iconName: modelData.icon
+                        compact: !pane.expanded
+                        current: window.currentPage === modelData.id
+                        onClicked: window.showPage(modelData.id)
+                    }
                 }
+            }
+
+            NavItem {
+                x: 10
+                y: parent.height - height - 12
+                width: nav.width
+                text: qsTr("Settings")
+                iconName: "options"
+                compact: !pane.expanded
+                current: window.currentPage === "settings"
+                onClicked: window.showPage("settings")
             }
         }
 
-        NavItem {
-            x: 10
-            y: parent.height - height - 12
-            width: nav.width
-            text: qsTr("Settings")
-            iconName: "options"
-            current: window.currentPage === "settings"
-            onClicked: window.showPage("settings")
+        // Clicking the page closes the list opened over it.
+        MouseArea {
+            visible: window.navOpen
+            anchors.fill: parent
+            z: 1
+            onClicked: window.navOpen = false
+        }
+
+        Shortcut {
+            enabled: window.navOpen
+            sequence: "Escape"
+            onActivated: window.navOpen = false
         }
 
         Rectangle {
-            x: 230
+            x: content.x - 1
             width: 1
             height: parent.height
             color: UI.Style.divider
@@ -230,7 +280,7 @@ UI.AppWindow {
 
         Item {
             id: content
-            x: 231
+            x: window.navCompact ? 61 : 231
             width: parent.width - x
             height: parent.height
             clip: true
@@ -303,7 +353,7 @@ UI.AppWindow {
     UI.Toast {
         id: toastItem
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.horizontalCenterOffset: 105
+        anchors.horizontalCenterOffset: content.x / 2
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 24
     }

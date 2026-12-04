@@ -13,6 +13,9 @@ Item {
     property var app
 
     readonly property var drive: Drives.mine[Settings.defaultDrive] || ({ connected: false })
+    // In a narrow window the cards stack and the recent runs column steps
+    // aside; History on the Restore page still has them.
+    readonly property bool narrow: width < 760
 
     Component.onCompleted: Backup.refreshWindows()
 
@@ -55,13 +58,15 @@ Item {
                     app: page.app
                 }
 
-                RowLayout {
+                GridLayout {
                     Layout.fillWidth: true
                     visible: Settings.configured
-                    spacing: 12
+                    columns: page.narrow ? 1 : 3
+                    columnSpacing: 12
+                    rowSpacing: 12
 
                     InfoCard {
-                        Layout.preferredWidth: (column.width - 24) / 3
+                        Layout.preferredWidth: page.narrow ? column.width : (column.width - 24) / 3
                         Layout.fillHeight: true
                         iconName: "drive"
                         title: qsTr("Backup drive")
@@ -76,7 +81,7 @@ Item {
                         fill: hasRoom ? 1 - page.drive.free / page.drive.size : -1
                     }
                     InfoCard {
-                        Layout.preferredWidth: (column.width - 24) / 3
+                        Layout.preferredWidth: page.narrow ? column.width : (column.width - 24) / 3
                         Layout.fillHeight: true
                         iconName: "schedule"
                         title: qsTr("Next backup")
@@ -85,7 +90,7 @@ Item {
                             : qsTr("Only when you back up now")
                     }
                     InfoCard {
-                        Layout.preferredWidth: (column.width - 24) / 3
+                        Layout.preferredWidth: page.narrow ? column.width : (column.width - 24) / 3
                         Layout.fillHeight: true
                         iconName: "lock"
                         title: qsTr("Encrypted")
@@ -93,23 +98,33 @@ Item {
                     }
                 }
 
-                RowLayout {
+                GridLayout {
                     Layout.fillWidth: true
-                    spacing: 14
+                    columns: page.narrow ? 1 : 2
+                    columnSpacing: 14
+                    rowSpacing: 14
 
                     IncludedCard {
-                        Layout.preferredWidth: (column.width - 14) * 1.4 / 2.4
+                        Layout.preferredWidth: page.narrow ? column.width : (column.width - 14) * 1.4 / 2.4
                         Layout.alignment: Qt.AlignTop
                     }
                     KeepCard {
-                        Layout.preferredWidth: (column.width - 14) / 2.4
+                        Layout.preferredWidth: page.narrow ? column.width : (column.width - 14) / 2.4
                         Layout.alignment: Qt.AlignTop
                     }
+                }
+
+                RecentColumn {
+                    visible: page.narrow
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: implicitHeight
+                    stacked: true
                 }
             }
         }
 
         RecentColumn {
+            visible: !page.narrow
             Layout.preferredWidth: 280
             Layout.fillHeight: true
         }

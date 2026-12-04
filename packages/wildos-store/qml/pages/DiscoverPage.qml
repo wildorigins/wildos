@@ -39,14 +39,16 @@ PageFlick {
 
     Item {
         id: heroes
+        // In a narrow window the two smaller cards go under the big one.
+        readonly property bool stacked: width < 700
         Layout.fillWidth: true
-        Layout.preferredHeight: 330
+        Layout.preferredHeight: stacked ? 330 + 22 + 2 * 154 + 22 : 330
         // The board's 640 of 1136, kept in proportion on a narrower window.
-        readonly property real bigWidth: Math.round((width - 22) * 0.5745)
+        readonly property real bigWidth: stacked ? width : Math.round((width - 22) * 0.5745)
 
         HeroCard {
             width: heroes.bigWidth
-            height: parent.height
+            height: 330
             eyebrow: qsTr("The big swap")
             title: qsTr("Leave Windows behind.\nKeep everything you do.")
             body: qsTr("Free apps that open your Office and Photoshop files, picked by us.")
@@ -60,7 +62,8 @@ PageFlick {
         }
 
         Column {
-            x: heroes.bigWidth + 22
+            x: heroes.stacked ? 0 : heroes.bigWidth + 22
+            y: heroes.stacked ? 330 + 22 : 0
             width: parent.width - x
             spacing: 22
 

@@ -9,19 +9,25 @@ Item {
     id: column
 
     readonly property var recent: Backup.history.slice(0, 6)
+    // Under the Overview's cards in a narrow window rather than beside them.
+    property bool stacked: false
+
+    implicitHeight: runs.implicitHeight + 44
 
     Rectangle {
+        visible: !column.stacked
         width: 1
         height: parent.height
         color: BackupStyle.hairline
     }
 
     ColumnLayout {
+        id: runs
         anchors.fill: parent
-        anchors.leftMargin: 13
-        anchors.rightMargin: 12
-        anchors.topMargin: 22
-        anchors.bottomMargin: 22
+        anchors.leftMargin: column.stacked ? -12 : 13
+        anchors.rightMargin: column.stacked ? 0 : 12
+        anchors.topMargin: column.stacked ? 8 : 22
+        anchors.bottomMargin: column.stacked ? 0 : 22
         spacing: 0
 
         UI.Label {

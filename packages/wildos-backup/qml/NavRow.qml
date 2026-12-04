@@ -11,6 +11,8 @@ Item {
     property string iconName
     property string text
     property bool current: false
+    // Only the icon, with the name as a hover label: the folded column.
+    property bool compact: false
 
     signal clicked()
 
@@ -64,6 +66,7 @@ Item {
             color: row.current ? UI.Style.iconInk : UI.Style.inkMuted
         }
         UI.Label {
+            visible: !row.compact
             Layout.fillWidth: true
             text: row.text
             size: 13
@@ -77,5 +80,10 @@ Item {
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: row.clicked()
+    }
+
+    UI.Tooltip {
+        visible: row.compact && mouse.containsMouse
+        text: row.text
     }
 }

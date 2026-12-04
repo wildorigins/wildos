@@ -9,6 +9,12 @@ Item {
     id: side
 
     property string page: "hosts"
+    // Folded to its icons under a menu button; `open` is the folded
+    // column opened over the page from that button.
+    property bool compact: false
+    property bool open: false
+    readonly property bool iconsOnly: compact && !open
+    signal toggle()
     signal pageChosen(string page)
     signal newGroup()
     signal groupMenu(string name, Item item)
@@ -42,8 +48,19 @@ Item {
         color: UI.Style.divider
     }
 
+    UI.IconButton {
+        id: menuButton
+        visible: side.compact
+        x: 10
+        y: 6
+        iconName: "list"
+        tip: side.open ? qsTr("Close navigation") : qsTr("Open navigation")
+        onClicked: side.toggle()
+    }
+
     Flickable {
         anchors.fill: parent
+        anchors.topMargin: side.compact ? menuButton.y + menuButton.height : 0
         anchors.bottomMargin: settingsRow.height + 24
         contentHeight: column.height + 24
         clip: true
@@ -76,7 +93,18 @@ Item {
             UI.Label {
                 text: qsTr("Groups")
                 size: 12
-                color: UI.Style.inkSubtle
+                // A short rule stands in for the heading when folded.
+                color: side.iconsOnly ? "transparent" : UI.Style.inkSubtle
+                width: column.width
+
+                Rectangle {
+                    visible: side.iconsOnly
+                    x: 6
+                    y: parent.topPadding + 4
+                    width: parent.width - 12
+                    height: 1
+                    color: UI.Style.divider
+                }
                 font.weight: UI.Style.weightMedium
                 leftPadding: 10
                 topPadding: 14
@@ -108,7 +136,18 @@ Item {
             UI.Label {
                 text: qsTr("Tools")
                 size: 12
-                color: UI.Style.inkSubtle
+                // A short rule stands in for the heading when folded.
+                color: side.iconsOnly ? "transparent" : UI.Style.inkSubtle
+                width: column.width
+
+                Rectangle {
+                    visible: side.iconsOnly
+                    x: 6
+                    y: parent.topPadding + 4
+                    width: parent.width - 12
+                    height: 1
+                    color: UI.Style.divider
+                }
                 font.weight: UI.Style.weightMedium
                 leftPadding: 10
                 topPadding: 14
@@ -166,6 +205,7 @@ Item {
 
     component NavRow: Rectangle {
         id: row
+        property bool compact: side.iconsOnly
         property string text
         property string iconName
         property string glyph
@@ -211,6 +251,7 @@ Item {
             color: row.current ? UI.Style.iconInk : UI.Style.iconMuted
         }
         UI.Label {
+            visible: !row.compact
             x: 38
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width - 80
@@ -220,7 +261,7 @@ Item {
             color: row.muted ? UI.Style.inkMuted : UI.Style.ink
         }
         UI.Label {
-            visible: row.count >= 0
+            visible: row.count >= 0 && !row.compact
             anchors.right: parent.right
             anchors.rightMargin: 10
             anchors.verticalCenter: parent.verticalCenter
@@ -235,6 +276,10 @@ Item {
             acceptedButtons: Qt.LeftButton | Qt.RightButton
             cursorShape: Qt.PointingHandCursor
             onClicked: m => m.button === Qt.RightButton ? row.menuRequested() : row.clicked()
+        }
+        UI.Tooltip {
+            visible: row.compact && mouse.containsMouse
+            text: row.text
         }
     }
 }

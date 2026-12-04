@@ -13,6 +13,8 @@ Rectangle {
 
     signal contextMenu(string key, real x, real y)
     signal openMessage(string key)
+    // A message clicked in the list, which a narrow window opens in place.
+    signal picked(string key)
     readonly property bool listFocused: list.activeFocus
 
     radius: UI.Style.radiusPanel
@@ -338,6 +340,7 @@ Rectangle {
                 onSelected: function (key) {
                     MailEngine.selected = key;
                     list.forceActiveFocus();
+                    pane.picked(key);
                 }
                 onMenuRequested: function (key, x, y) {
                     pane.contextMenu(key, x, y);

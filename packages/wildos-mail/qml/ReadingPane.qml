@@ -40,6 +40,10 @@ Rectangle {
     // An invitation's Forward: the .ics to attach to a new message.
     signal forwardInvitation(url file, string title)
     signal saved(string path)
+    // The back arrow of a narrow window, where the message takes the list's
+    // place.
+    property bool showBack: false
+    signal back()
 
     radius: UI.Style.radiusPanel
     color: UI.Style.surfaceRest
@@ -146,7 +150,7 @@ Rectangle {
             RowLayout {
                 Layout.fillWidth: true
                 Layout.topMargin: 16
-                Layout.leftMargin: 22
+                Layout.leftMargin: pane.showBack ? 56 : 22
                 Layout.rightMargin: 22
                 Layout.bottomMargin: 10
                 spacing: 10
@@ -572,6 +576,26 @@ Rectangle {
             { separator: true },
             { text: qsTr("Copy the message's text"), icon: "copy", run: () => message.copyText() }
         ]
+    }
+
+    // Stays put while the message scrolls under it, on the pane's own
+    // colour so text never shows through.
+    Rectangle {
+        visible: pane.showBack
+        x: 10
+        y: 10
+        width: 38
+        height: 36
+        radius: UI.Style.radiusSm
+        color: UI.Style.windowOpaque
+        z: 5
+
+        UI.IconButton {
+            anchors.centerIn: parent
+            iconName: "back"
+            tip: qsTr("Back to the list")
+            onClicked: pane.back()
+        }
     }
 
     // Where a link really goes, before it is clicked.

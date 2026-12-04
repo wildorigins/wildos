@@ -16,6 +16,9 @@ Item {
     property string pendingDestination
 
     readonly property bool ready: Restore.state === "ready" && Restore.snapshots.length > 0
+    // A narrow window puts the backup picker and search under the heading
+    // and leaves out the Modified column.
+    readonly property bool narrow: width < 760
     readonly property string home: Core.StandardPaths.writableLocation(Core.StandardPaths.HomeLocation).toString().replace(/^file:\/\//, "")
 
     // The right-click menu of a row, also on the Menu key.
@@ -81,12 +84,15 @@ Item {
         anchors.bottomMargin: 18
         spacing: 14
 
-        RowLayout {
+        GridLayout {
             Layout.fillWidth: true
-            spacing: 12
+            columns: page.narrow ? 2 : 3
+            columnSpacing: 12
+            rowSpacing: 12
 
             PageHeading {
                 Layout.fillWidth: true
+                Layout.columnSpan: page.narrow ? 2 : 1
                 title: qsTr("Restore files")
                 subtitle: Restore.driveName.length > 0 && page.ready ? qsTr("From the backups on %1").arg(Restore.driveName) : ""
             }
@@ -94,6 +100,7 @@ Item {
                 id: dateBox
                 Layout.alignment: Qt.AlignBottom
                 Layout.preferredWidth: 220
+                Layout.fillWidth: page.narrow
                 Layout.preferredHeight: 32
                 visible: page.ready
                 model: Restore.snapshots.map(s => ({ value: s.id, text: BackupStyle.when(s.time) }))
@@ -105,6 +112,7 @@ Item {
                 id: searchField
                 Layout.alignment: Qt.AlignBottom
                 Layout.preferredWidth: 240
+                Layout.fillWidth: page.narrow
                 visible: page.ready
                 placeholderText: qsTr("Search this backup")
                 onAccepted: Restore.search(text)
@@ -270,6 +278,7 @@ Item {
                         horizontalAlignment: Text.AlignRight
                     }
                     UI.Label {
+                        visible: !page.narrow
                         Layout.preferredWidth: 150
                         text: qsTr("Modified")
                         size: 12
@@ -349,6 +358,7 @@ Item {
                         required property int index
                         width: list.width
                         entry: modelData
+                        showModified: !page.narrow
                         showPath: Restore.searchText.length > 0
                         pathText: page.display(modelData.path.slice(0, modelData.path.lastIndexOf("/")))
                         current: list.activeFocus && ListView.isCurrentItem
@@ -383,6 +393,7 @@ Item {
 
                     UI.Label {
                         visible: !Restore.restoring
+                        Layout.fillWidth: true
                         text: Restore.selected.length === 0 ? qsTr("Tick the files and folders to get back.")
                             : Restore.selected.length === 1 ? qsTr("1 picked") : qsTr("%1 picked").arg(Restore.selected.length)
                         size: 13

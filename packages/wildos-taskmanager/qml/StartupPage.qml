@@ -50,6 +50,7 @@ Item {
         title: qsTr("Startup apps")
 
         HeaderButton {
+            iconOnly: header.compact
             text: page.selected && page.selected.enabled ? qsTr("Disable") : qsTr("Enable")
             iconName: page.selected && page.selected.enabled ? "close" : "check"
             enabled: page.selected !== null

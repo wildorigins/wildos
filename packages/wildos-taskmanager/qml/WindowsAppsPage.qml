@@ -21,6 +21,10 @@ Item {
         return heading.sorted(WindowsApps.apps.filter(a => needle.length === 0 || a.name.toLowerCase().includes(needle) || a.publisher.toLowerCase().includes(needle)));
     }
     readonly property var selected: apps.find(a => a.id === selectedId) || null
+    // A narrow window drops Publisher, then Status, to keep names readable.
+    readonly property bool showPublisher: width - 504 >= 200
+    readonly property bool showStatus: width - (showPublisher ? 200 : 0) - 304 >= 200
+    readonly property int fixedWidth: (showPublisher ? 200 : 0) + (showStatus ? 120 : 0) + 2 * 92
 
     function sortBy(column) {
         sortDescending = sortColumn === column ? !sortDescending : false;
@@ -55,12 +59,14 @@ Item {
         title: qsTr("Windows apps")
 
         HeaderButton {
+            iconOnly: header.compact
             text: qsTr("Settings")
             iconName: "options"
             onClicked: WindowsApps.openSettings()
         }
 
         HeaderButton {
+            iconOnly: header.compact
             text: qsTr("Open")
             iconName: "open"
             enabled: page.selected !== null
@@ -76,8 +82,8 @@ Item {
         // one Windows), so there is nothing to sort by.
         columns: [
             { id: "name", title: qsTr("Name"), width: 0 },
-            { title: qsTr("Publisher"), width: 200 },
-            { id: "running", title: qsTr("Status"), width: 120, value: app => app.running ? 0 : 1 },
+            { title: qsTr("Publisher"), width: 200, hidden: !page.showPublisher },
+            { id: "running", title: qsTr("Status"), width: 120, value: app => app.running ? 0 : 1, hidden: !page.showStatus },
             { title: qsTr("CPU"), width: 92, right: true },
             { title: qsTr("Memory"), width: 92, right: true }
         ]
@@ -125,7 +131,7 @@ Item {
             onMenuRequested: at => page.showMenu(row.modelData, row, at)
 
             Item {
-                width: row.width - 200 - 120 - 2 * 92
+                width: row.width - page.fixedWidth
                 height: row.height
 
                 AppIcon {
@@ -145,6 +151,7 @@ Item {
             }
 
             UI.Label {
+                visible: page.showPublisher
                 width: 200
                 height: row.height
                 leftPadding: 12
@@ -155,6 +162,7 @@ Item {
             }
 
             UI.Label {
+                visible: page.showStatus
                 width: 120
                 height: row.height
                 leftPadding: 12

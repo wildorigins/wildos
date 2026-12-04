@@ -10,6 +10,8 @@ T.AbstractButton {
 
     property string iconName
     property bool current: false
+    // Only the icon, with the name as a hover label: the folded list.
+    property bool compact: false
 
     implicitHeight: Math.max(38, label.implicitHeight + 16)
     padding: 0
@@ -47,11 +49,17 @@ T.AbstractButton {
 
         UI.Label {
             id: label
+            visible: !item.compact
             x: 40
             width: parent.width - x - 12
             anchors.verticalCenter: parent.verticalCenter
             text: item.text
             font.weight: item.current ? UI.Style.weightSemiBold : UI.Style.weightRegular
         }
+    }
+
+    UI.Tooltip {
+        visible: item.compact && item.hovered
+        text: item.text
     }
 }

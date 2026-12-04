@@ -34,7 +34,9 @@ Item {
         Settings.days = days;
     }
 
-    component SettingLine: RowLayout {
+    // The control goes under its words when the two don't fit side by
+    // side (the day chips in a narrow window).
+    component SettingLine: GridLayout {
         id: line
 
         property string title
@@ -42,7 +44,9 @@ Item {
         default property alias control: holder.data
 
         Layout.fillWidth: true
-        spacing: 16
+        columns: width < holder.implicitWidth + 240 ? 1 : 2
+        columnSpacing: 16
+        rowSpacing: 10
 
         ColumnLayout {
             Layout.fillWidth: true

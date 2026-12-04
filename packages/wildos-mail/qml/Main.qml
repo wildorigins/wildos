@@ -18,10 +18,23 @@ UI.AppWindow {
     property string section: "mail"
     readonly property string sectionName: section === "calendar" ? qsTr("Calendar") : section === "people" ? qsTr("People")
         : section === "tasks" ? qsTr("Tasks") : qsTr("Mail")
+    // Outlook's narrow layout, so the window fits half a small screen.
+    // Under 900px the folder pane folds away behind the ribbon's menu
+    // button and opens over the list, and the ribbon keeps only its main
+    // commands, the rest under More. When the list and the message no
+    // longer fit side by side, one shows at a time: picking a message opens
+    // it across the window, and its back arrow returns to the list.
+    readonly property bool narrow: width < 900
+    property bool foldersOpen: false
+    // Below 1300px the ribbon's commands show only their icons, with their
+    // names as hover labels, rather than running off its end.
+    readonly property bool ribbonIcons: width < 1300
+    property bool readingOpen: false
+    onNarrowChanged: foldersOpen = false
 
     width: 1384
     height: 802
-    minimumWidth: 960
+    minimumWidth: 500
     // Tall enough for every step of adding an account without scrolling.
     minimumHeight: 640
     visible: true
@@ -275,6 +288,24 @@ UI.AppWindow {
             window.showMessage(key);
             window.raise();
             window.requestActivate();
+        }
+    }
+
+    Shortcut {
+        enabled: window.foldersOpen
+        sequence: "Escape"
+        onActivated: window.foldersOpen = false
+    }
+    Shortcut {
+        enabled: mailArea.single && window.readingOpen && !window.composing && window.section === "mail"
+        sequences: ["Escape", "Alt+Left", StandardKey.Back]
+        onActivated: window.readingOpen = false
+    }
+    Connections {
+        target: MailEngine
+        function onFolderChanged() {
+            window.foldersOpen = false;
+            window.readingOpen = false;
         }
     }
 
@@ -606,6 +637,15 @@ UI.AppWindow {
                         leftPadding: 4
                         spacing: 22
 
+                        CommandButton {
+                            visible: window.narrow
+                            anchors.verticalCenter: parent.verticalCenter
+                            iconOnly: true
+                            iconName: "list"
+                            tip: window.foldersOpen ? qsTr("Hide the folder pane") : qsTr("Show the folder pane")
+                            onClicked: window.foldersOpen = !window.foldersOpen
+                        }
+
                         Repeater {
                             model: window.composing ? [{ id: "message", name: qsTr("Message") }]
                                 : [{ id: "home", name: qsTr("Home") }, { id: "view", name: qsTr("View") }, { id: "help", name: qsTr("Help") }]
@@ -671,18 +711,22 @@ UI.AppWindow {
                                 onClicked: window.compose({})
                             }
                             CommandButton {
+                                iconOnly: window.ribbonIcons
                                 text: qsTr("Delete")
                                 iconName: "trash"
                                 enabled: MailEngine.selection.length > 0
                                 onClicked: MailEngine.removeKeys(MailEngine.selection)
                             }
                             CommandButton {
+                                iconOnly: window.ribbonIcons
                                 text: qsTr("Archive")
                                 iconName: "archive"
                                 enabled: MailEngine.selection.length > 0
                                 onClicked: MailEngine.archiveKeys(MailEngine.selection)
                             }
                             CommandButton {
+                                visible: !window.narrow
+                                iconOnly: window.ribbonIcons
                                 text: MailEngine.folderRole === "junk" ? qsTr("Not junk") : qsTr("Report")
                                 iconName: "report"
                                 enabled: MailEngine.selection.length > 0
@@ -697,6 +741,7 @@ UI.AppWindow {
                             }
                             CommandButton {
                                 id: moveButton
+                                iconOnly: window.ribbonIcons
                                 text: qsTr("Move to")
                                 iconName: "move"
                                 enabled: MailEngine.selection.length > 0
@@ -710,18 +755,23 @@ UI.AppWindow {
                                 color: UI.Style.borderSubtle
                             }
                             CommandButton {
+                                iconOnly: window.ribbonIcons
                                 text: qsTr("Reply")
                                 iconName: "reply"
                                 enabled: MailEngine.selection.length > 0
                                 onClicked: window.reply("reply")
                             }
                             CommandButton {
+                                visible: !window.narrow
+                                iconOnly: window.ribbonIcons
                                 text: qsTr("Reply all")
                                 iconName: "reply-all"
                                 enabled: MailEngine.selection.length > 0
                                 onClicked: window.reply("replyAll")
                             }
                             CommandButton {
+                                visible: !window.narrow
+                                iconOnly: window.ribbonIcons
                                 text: qsTr("Forward")
                                 iconName: "forward"
                                 enabled: MailEngine.selection.length > 0
@@ -735,37 +785,59 @@ UI.AppWindow {
                                 color: UI.Style.borderSubtle
                             }
                             CommandButton {
+                                visible: !window.narrow
+                                iconOnly: window.ribbonIcons
                                 text: qsTr("Read or unread")
                                 iconName: "read-unread"
                                 enabled: MailEngine.selection.length > 0
                                 onClicked: window.toggleReadSelection()
                             }
                             CommandButton {
+                                iconOnly: window.ribbonIcons
                                 text: qsTr("Flag")
                                 iconName: "flag"
                                 enabled: MailEngine.selection.length > 0
                                 onClicked: window.toggleFlagSelection()
                             }
                             CommandButton {
+                                visible: !window.narrow
+                                iconOnly: window.ribbonIcons
                                 text: qsTr("Pin")
                                 iconName: "pin"
                                 enabled: MailEngine.selection.length > 0
                                 onClicked: MailEngine.togglePin(MailEngine.selected)
                             }
                             CommandButton {
+                                visible: !window.narrow
+                                iconOnly: window.ribbonIcons
                                 text: qsTr("Categorise")
                                 iconName: "tag"
                                 enabled: MailEngine.selection.length > 0
                                 menu: categoriseMenu
                             }
                             CommandButton {
+                                visible: !window.narrow
+                                iconOnly: window.ribbonIcons
                                 text: qsTr("Snooze")
                                 iconName: "clock"
                                 enabled: MailEngine.selection.length > 0
                                 menu: snoozeMenu
                             }
+                            // What the narrow ribbon leaves out: the message's
+                            // own menu, as right-clicking it gives.
+                            CommandButton {
+                                id: moreButton
+                                visible: window.narrow
+                                iconOnly: true
+                                iconName: "more"
+                                tip: qsTr("More")
+                                enabled: MailEngine.selection.length > 0
+                                onClicked: messageMenu.popup(moreButton, 0, moreButton.height + 4)
+                            }
                             CommandButton {
                                 id: quickStepsButton
+                                visible: !window.narrow
+                                iconOnly: window.ribbonIcons
                                 text: qsTr("Quick steps")
                                 iconName: "bolt"
                                 menu: quickStepsMenu
@@ -879,50 +951,80 @@ UI.AppWindow {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.rightMargin: 12
-                    spacing: 10
+                    spacing: window.narrow ? 0 : 10
 
-                    FolderPane {
-                        Layout.preferredWidth: 236
+                    Item {
+                        Layout.preferredWidth: window.narrow ? 0 : 236
                         Layout.fillHeight: true
-                        visible: MailEngine.hasAccounts && !window.showSettings
-                        onAddAccount: addAccount.open()
-                        onCreateFolder: function (accountId) {
-                            newFolderDialog.ask(accountId);
+                        visible: MailEngine.hasAccounts && !window.showSettings && (!window.narrow || window.foldersOpen)
+                        z: 2
+
+                        // Not at the window's corner, so square at the foot.
+                        NavSheet {
+                            visible: window.narrow
+                            y: -10
+                            width: 236 + 12
+                            height: parent.height + 22
+                            maximised: true
                         }
-                        onFolderMenu: function (accountId, fullName, name, role, from) {
-                            folderMenu.accountId = accountId;
-                            folderMenu.fullName = fullName;
-                            folderMenu.name = name;
-                            folderMenu.role = role;
-                            if (from) {
-                                folderMenu.popup(from, 16, from.height);
-                            } else {
-                                folderMenu.popup();
+
+                        // Clicking the list closes the folder pane opened over it.
+                        MouseArea {
+                            visible: window.narrow
+                            x: 248
+                            y: -10
+                            width: window.width
+                            height: parent.height + 22
+                            onClicked: window.foldersOpen = false
+                        }
+
+                        FolderPane {
+                            width: 236
+                            height: parent.height
+                            onAddAccount: addAccount.open()
+                            onCreateFolder: function (accountId) {
+                                newFolderDialog.ask(accountId);
                             }
+                            onFolderMenu: function (accountId, fullName, name, role, from) {
+                                folderMenu.accountId = accountId;
+                                folderMenu.fullName = fullName;
+                                folderMenu.name = name;
+                                folderMenu.role = role;
+                                if (from) {
+                                    folderMenu.popup(from, 16, from.height);
+                                } else {
+                                    folderMenu.popup();
+                                }
+                            }
+                            onCrossAccount: toast.show(qsTr("Messages can only be moved within the same account."))
                         }
-                        onCrossAccount: toast.show(qsTr("Messages can only be moved within the same account."))
                     }
 
                     // The list and the message side by side, or the message
                     // under the list (Settings > Layout > Reading pane).
                     GridLayout {
                         id: mailArea
-                        readonly property bool stacked: prefs.readingPane === "bottom"
+                        readonly property bool stacked: prefs.readingPane === "bottom" && !single
+                        // Too narrow for the list and a message side by side.
+                        readonly property bool single: width < 680
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         visible: MailEngine.hasAccounts && !window.showSettings
-                        columns: stacked ? 1 : 3
+                        columns: stacked || single ? 1 : 3
                         rowSpacing: 10
                         columnSpacing: 10
 
                         MessageList {
                             id: messageList
-                            Layout.preferredWidth: mailArea.stacked || (prefs.readingPane === "off" && !window.composing) ? -1 : 392
-                            Layout.fillWidth: mailArea.stacked || (prefs.readingPane === "off" && !window.composing && !MailEngine.selected)
+                            Layout.preferredWidth: mailArea.single || mailArea.stacked || (prefs.readingPane === "off" && !window.composing) ? -1 : 392
+                            Layout.fillWidth: mailArea.single || mailArea.stacked || (prefs.readingPane === "off" && !window.composing && !MailEngine.selected)
                             // At the bottom the list keeps two fifths of the height.
                             Layout.preferredHeight: mailArea.stacked ? mailArea.height * 0.4 : -1
                             Layout.fillHeight: !mailArea.stacked
-                            visible: MailEngine.hasAccounts && !window.showSettings && !(prefs.readingPane === "off" && MailEngine.selected && !window.composing)
+                            visible: MailEngine.hasAccounts && !window.showSettings
+                                && (mailArea.single ? !window.readingOpen && !window.composing
+                                    : !(prefs.readingPane === "off" && MailEngine.selected && !window.composing))
+                            onPicked: if (mailArea.single) window.readingOpen = true
                             onContextMenu: function (key, x, y) {
                                 messageMenu.popup();
                             }
@@ -936,7 +1038,9 @@ UI.AppWindow {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             visible: MailEngine.hasAccounts && !window.composing && !window.showSettings
-                                && (prefs.readingPane !== "off" || MailEngine.selected.length > 0)
+                                && (mailArea.single ? window.readingOpen : prefs.readingPane !== "off" || MailEngine.selected.length > 0)
+                            showBack: mailArea.single
+                            onBack: window.readingOpen = false
                             onReply: function (mode) {
                                 window.reply(mode);
                             }

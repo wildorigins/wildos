@@ -14,6 +14,9 @@ T.AbstractButton {
     property bool working: false
     // The Wild OS mark in place of a line icon.
     property bool mark: false
+    // Only the icon, with the name as a hover label: the folded sidebar. A
+    // count or an install in progress shows as a dot on the icon.
+    property bool compact: false
 
     implicitHeight: Math.max(34, Math.ceil(label.implicitHeight) + 14)
     // Read by the window, which widens the sidebar to fit the longest name.
@@ -61,6 +64,7 @@ T.AbstractButton {
 
         UI.Label {
             id: label
+            visible: !item.compact
             anchors.left: icon.right
             anchors.leftMargin: 11
             anchors.right: badgePill.visible ? badgePill.left : ring.visible ? ring.left : parent.right
@@ -73,7 +77,7 @@ T.AbstractButton {
 
         Rectangle {
             id: badgePill
-            visible: item.badge > 0
+            visible: item.badge > 0 && !item.compact
             anchors.right: parent.right
             anchors.rightMargin: 10
             anchors.verticalCenter: parent.verticalCenter
@@ -94,7 +98,7 @@ T.AbstractButton {
 
         Ring {
             id: ring
-            visible: item.working && !badgePill.visible
+            visible: item.working && item.badge <= 0 && !item.compact
             anchors.right: parent.right
             anchors.rightMargin: 11
             anchors.verticalCenter: parent.verticalCenter
@@ -102,5 +106,20 @@ T.AbstractButton {
             mode: "spin"
             centre: "stop"
         }
+
+        Rectangle {
+            visible: item.compact && (item.badge > 0 || item.working)
+            x: 10 + 17 - 5
+            y: (parent.height - 17) / 2 - 3
+            width: 8
+            height: 8
+            radius: 4
+            color: UI.Style.accent
+        }
+    }
+
+    UI.Tooltip {
+        visible: item.compact && item.hovered
+        text: item.text
     }
 }

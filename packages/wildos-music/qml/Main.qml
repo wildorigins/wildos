@@ -29,12 +29,24 @@ UI.AppWindow {
 
     width: 1384
     height: 802
-    minimumWidth: 960
+    minimumWidth: 500
     minimumHeight: 600
     title: qsTr("Music")
 
+    // Under 900px the left column folds to its icons and the menu button
+    // opens it over the page, as Windows' Media Player does, so the window
+    // fits half a small screen. The queue or lyrics then take the page's
+    // place instead of a column beside it.
+    readonly property bool navCompact: width < 900
+    property bool navOpen: false
+    onNavCompactChanged: navOpen = false
+
     function navigate(newKind, newKey) {
         newKey = newKey ?? "";
+        navOpen = false;
+        if (navCompact) {
+            panel = "";
+        }
         if (newKind === kind && newKey === key) {
             if (newKind === "search" && pageLoader.item) {
                 pageLoader.item.focusField();
@@ -228,6 +240,12 @@ UI.AppWindow {
     }
 
     Shortcut {
+        enabled: window.navOpen
+        sequence: "Escape"
+        onActivated: window.navOpen = false
+    }
+
+    Shortcut {
         sequence: "Ctrl+F"
         onActivated: window.navigate("search", "")
     }
@@ -333,17 +351,46 @@ UI.AppWindow {
             Layout.fillHeight: true
             spacing: 0
 
-            Sidebar {
-                Layout.preferredWidth: 232
+            Item {
+                Layout.preferredWidth: window.navCompact ? 52 : 232
                 Layout.fillHeight: true
-                kind: window.kind
-                key: window.key
-                onNavigate: (k, which) => window.navigate(k, which)
-                onNewPlaylist: nameDialog.ask("", [])
-                onPlaylistMenu: (name, row, x, y) => window.collectionMenu("playlist", name, Playlists.songs(name), row, x, y)
+                z: 2
+
+                NavSheet {
+                    visible: window.navOpen
+                    width: 232
+                    height: parent.height
+                    maximised: window.maximised
+                }
+
+                // Clicking the page closes the left column opened over it.
+                MouseArea {
+                    visible: window.navOpen
+                    x: 232
+                    width: window.width
+                    height: parent.height
+                    onClicked: window.navOpen = false
+                }
+
+                Sidebar {
+                    width: window.navOpen ? 232 : parent.width
+                    height: parent.height
+                    kind: window.kind
+                    key: window.key
+                    compact: window.navCompact
+                    open: window.navOpen
+                    onNavigate: (k, which) => window.navigate(k, which)
+                    onToggle: window.navOpen = !window.navOpen
+                    onNewPlaylist: {
+                        window.navOpen = false;
+                        nameDialog.ask("", []);
+                    }
+                    onPlaylistMenu: (name, row, x, y) => window.collectionMenu("playlist", name, Playlists.songs(name), row, x, y)
+                }
             }
 
             Item {
+                visible: !(window.navCompact && window.panel.length > 0)
                 Layout.fillWidth: true
                 Layout.fillHeight: true
 
@@ -392,6 +439,7 @@ UI.AppWindow {
             SidePanel {
                 visible: window.panel.length > 0
                 Layout.preferredWidth: 320
+                Layout.fillWidth: window.navCompact
                 Layout.fillHeight: true
                 mode: window.panel
                 app: window

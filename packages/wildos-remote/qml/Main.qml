@@ -15,10 +15,17 @@ UI.AppWindow {
     id: window
 
     property string page: "hosts"
+    // Under 900px the side column folds to its icons and the menu button
+    // opens it over the page, as Windows apps' navigation does, so the
+    // window fits half a small screen.
+    readonly property bool navCompact: width < 900
+    property bool navOpen: false
+    onNavCompactChanged: navOpen = false
+    onPageChanged: navOpen = false
 
     width: 1384
     height: 802
-    minimumWidth: 980
+    minimumWidth: 500
     minimumHeight: 620
     visible: !App.desktopOnly
     title: qsTr("Remote")
@@ -139,6 +146,12 @@ UI.AppWindow {
     }
 
     Shortcut {
+        enabled: window.navOpen
+        sequence: "Escape"
+        onActivated: window.navOpen = false
+    }
+
+    Shortcut {
         sequence: "Ctrl+L"
         onActivated: search.forceActiveFocus()
     }
@@ -186,6 +199,7 @@ UI.AppWindow {
                 sourceSize: Qt.size(48, 48)
             }
             UI.Label {
+                visible: !window.navCompact
                 x: 54
                 anchors.verticalCenter: parent.verticalCenter
                 text: qsTr("Remote")
@@ -195,9 +209,9 @@ UI.AppWindow {
 
             UI.TextField {
                 id: search
-                x: 256
+                x: window.navCompact ? 56 : 256
                 anchors.verticalCenter: parent.verticalCenter
-                width: Math.min(480, parent.width - 256 - 340)
+                width: window.navCompact ? newButton.x - x - 12 : Math.min(480, parent.width - 256 - 340)
                 height: 34
                 leftPadding: 36
                 font.family: text.length > 0 ? UI.Style.fontFamily : "JetBrains Mono"
@@ -219,14 +233,22 @@ UI.AppWindow {
                 }
             }
 
+            // Only its plus sign in a narrow window, with the name as a
+            // hover label.
             UI.Button {
+                id: newButton
                 anchors.right: windowButtons.left
-                anchors.rightMargin: 20
+                anchors.rightMargin: window.navCompact ? 12 : 20
                 anchors.verticalCenter: parent.verticalCenter
+                width: window.navCompact ? 34 : implicitWidth
+                leftPadding: window.navCompact ? 0 : 14
+                rightPadding: leftPadding
                 kind: "primary"
                 size: "small"
                 iconName: "plus"
-                text: window.page === "keychain" ? qsTr("New key") : window.page === "snippets" ? qsTr("New snippet") : qsTr("New host")
+                text: window.navCompact ? "" : newLabel
+                Accessible.name: newLabel
+                readonly property string newLabel: window.page === "keychain" ? qsTr("New key") : window.page === "snippets" ? qsTr("New snippet") : qsTr("New host")
                 onClicked: {
                     if (window.page === "keychain") {
                         newKeyDialog.open();
@@ -235,6 +257,11 @@ UI.AppWindow {
                     } else {
                         hostDialog.create("");
                     }
+                }
+
+                UI.Tooltip {
+                    visible: window.navCompact && newButton.hovered
+                    text: newButton.newLabel
                 }
             }
 
@@ -259,28 +286,53 @@ UI.AppWindow {
             Layout.fillHeight: true
             spacing: 0
 
-            Sidebar {
-                Layout.preferredWidth: 236
+            Item {
+                Layout.preferredWidth: window.navCompact ? 56 : 236
                 Layout.fillHeight: true
-                page: window.page
-                onPageChosen: p => {
-                    window.page = p;
-                    if (p === "knownhosts") {
-                        HostKeys.reload();
-                    } else if (p === "keychain") {
-                        Keychain.refresh();
-                    }
+                z: 2
+
+                NavSheet {
+                    visible: window.navOpen
+                    width: 236
+                    height: parent.height
+                    maximised: window.maximised
                 }
-                onNewGroup: groupDialog.ask("")
-                onGroupMenu: (name, item) => {
-                    groupMenu.entries = [
-                        { text: qsTr("Rename"), icon: "rename", run: () => groupDialog.ask(name) },
-                        { text: qsTr("Delete group"), icon: "delete", danger: true, run: () => {
-                            Hosts.removeGroup(name);
-                            if (window.page === "group:" + name) window.page = "hosts";
-                        } }
-                    ];
-                    groupMenu.popup(item, item.width - 20, item.height);
+
+                // Clicking the page closes the side column opened over it.
+                MouseArea {
+                    visible: window.navOpen
+                    x: 236
+                    width: window.width
+                    height: parent.height
+                    onClicked: window.navOpen = false
+                }
+
+                Sidebar {
+                    width: window.navOpen ? 236 : parent.width
+                    height: parent.height
+                    compact: window.navCompact
+                    open: window.navOpen
+                    onToggle: window.navOpen = !window.navOpen
+                    page: window.page
+                    onPageChosen: p => {
+                        window.page = p;
+                        if (p === "knownhosts") {
+                            HostKeys.reload();
+                        } else if (p === "keychain") {
+                            Keychain.refresh();
+                        }
+                    }
+                    onNewGroup: groupDialog.ask("")
+                    onGroupMenu: (name, item) => {
+                        groupMenu.entries = [
+                            { text: qsTr("Rename"), icon: "rename", run: () => groupDialog.ask(name) },
+                            { text: qsTr("Delete group"), icon: "delete", danger: true, run: () => {
+                                Hosts.removeGroup(name);
+                                if (window.page === "group:" + name) window.page = "hosts";
+                            } }
+                        ];
+                        groupMenu.popup(item, item.width - 20, item.height);
+                    }
                 }
             }
 

@@ -24,6 +24,19 @@ Item {
     property date anchor: today()
     property bool editing: false
     property bool showSettings: false
+    // Half a small screen: the small month and the calendars fold away
+    // behind the ribbon's menu button, and the five views become one
+    // button with a menu, as Outlook's narrow calendar has them.
+    readonly property bool narrow: width < 760
+    property bool sideShown: false
+    onNarrowChanged: sideShown = false
+    readonly property var views: [
+        { id: "day", name: qsTr("Day"), icon: "calendar" },
+        { id: "workweek", name: qsTr("Work week"), icon: "calendar" },
+        { id: "week", name: qsTr("Week"), icon: "calendar" },
+        { id: "month", name: qsTr("Month"), icon: "grid" },
+        { id: "agenda", name: qsTr("Agenda"), icon: "bullets" }
+    ]
     property string openKey: ""
     // An event to open once its days have loaded (from a reminder or search).
     property string pendingKey: ""
@@ -350,6 +363,15 @@ Item {
                         property string current: "home"
                         leftPadding: 4
                         spacing: 22
+
+                        CommandButton {
+                            visible: window.narrow
+                            anchors.verticalCenter: parent.verticalCenter
+                            iconOnly: true
+                            iconName: "list"
+                            tip: window.sideShown ? qsTr("Hide the calendars") : qsTr("Show the calendars")
+                            onClicked: window.sideShown = !window.sideShown
+                        }
                         Repeater {
                             model: [{ id: "home", name: qsTr("Home") }, { id: "view", name: qsTr("View") }, { id: "help", name: qsTr("Help") }]
                             delegate: Item {
@@ -411,14 +433,25 @@ Item {
                                 Layout.rightMargin: 6
                                 onClicked: window.newEvent({})
                             }
+                            CommandButton {
+                                visible: window.narrow
+                                readonly property var currentView: window.views.find(v => v.id === window.view) || window.views[2]
+                                text: currentView.name
+                                iconName: currentView.icon
+                                menu: viewMenu
+
+                                UI.Menu {
+                                    id: viewMenu
+                                    entries: window.views.map(v => ({
+                                        text: v.name,
+                                        radio: true,
+                                        checked: window.view === v.id,
+                                        run: () => window.setView(v.id)
+                                    }))
+                                }
+                            }
                             Repeater {
-                                model: [
-                                    { id: "day", name: qsTr("Day"), icon: "calendar" },
-                                    { id: "workweek", name: qsTr("Work week"), icon: "calendar" },
-                                    { id: "week", name: qsTr("Week"), icon: "calendar" },
-                                    { id: "month", name: qsTr("Month"), icon: "grid" },
-                                    { id: "agenda", name: qsTr("Agenda"), icon: "bullets" }
-                                ]
+                                model: window.narrow ? [] : window.views
                                 delegate: CommandButton {
                                     required property var modelData
                                     text: modelData.name
@@ -447,6 +480,7 @@ Item {
                                 color: UI.Style.borderSubtle
                             }
                             CommandButton {
+                                iconOnly: window.narrow
                                 text: qsTr("Today")
                                 iconName: "calendar"
                                 onClicked: {
@@ -529,6 +563,7 @@ Item {
 
                     // The small month and the calendars.
                     ColumnLayout {
+                        visible: !window.narrow || window.sideShown
                         Layout.preferredWidth: 236
                         Layout.maximumWidth: 236
                         Layout.fillWidth: false

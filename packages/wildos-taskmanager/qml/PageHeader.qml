@@ -7,6 +7,8 @@ Item {
     id: header
 
     property string title
+    // Narrow: the buttons show only their icons.
+    readonly property bool compact: width < 560
     default property alias buttons: row.data
 
     implicitHeight: 55

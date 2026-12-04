@@ -14,6 +14,9 @@ T.AbstractButton {
     property real maximum: 100
     property color colour: UI.Style.accent
     property bool current: false
+    // Only the graph, centred, with the name as a hover label: the narrow
+    // window's resource column.
+    property bool compact: false
 
     implicitHeight: 64
     padding: 0
@@ -42,7 +45,7 @@ T.AbstractButton {
 
     contentItem: Item {
         Graph {
-            x: 12
+            x: tile.compact ? (parent.width - width) / 2 : 12
             anchors.verticalCenter: parent.verticalCenter
             width: 70
             height: 32
@@ -56,6 +59,7 @@ T.AbstractButton {
         }
 
         Column {
+            visible: !tile.compact
             x: 12 + 70 + 12
             width: parent.width - x - 12
             anchors.verticalCenter: parent.verticalCenter
@@ -74,5 +78,10 @@ T.AbstractButton {
                 color: UI.Style.inkMuted
             }
         }
+    }
+
+    UI.Tooltip {
+        visible: tile.compact && tile.hovered
+        text: tile.title + ", " + tile.subtitle
     }
 }

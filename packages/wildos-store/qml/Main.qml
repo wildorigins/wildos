@@ -30,11 +30,26 @@ UI.AppWindow {
         }
         return Math.max(Metrics.navWidth, widest + 20);
     }
+    // Under 900px the sidebar folds to a 56px rail of icons, with the menu
+    // button and a search button on top, as Windows' Store does; either
+    // opens it over the page. The page starts after the rail.
+    readonly property bool navCompact: width < 900
+    property bool navOpen: false
+    readonly property real paneWidth: navCompact && !navOpen ? 56 : navWidth
+    readonly property real pageX: navCompact ? 56 : navWidth
+    onNavCompactChanged: navOpen = false
+
+    function openSearch() {
+        if (navCompact) {
+            navOpen = true;
+        }
+        search.forceActiveFocus();
+    }
 
     // The board's 1384 by 802, smaller on a smaller screen.
     width: Screen.desktopAvailableWidth > 0 ? Math.max(minimumWidth, Math.min(1384, Screen.desktopAvailableWidth - 48)) : 1384
     height: Screen.desktopAvailableHeight > 0 ? Math.max(minimumHeight, Math.min(802, Screen.desktopAvailableHeight - 48)) : 802
-    minimumWidth: 880
+    minimumWidth: 500
     minimumHeight: 560
     visible: true
     title: "Store"
@@ -104,6 +119,7 @@ UI.AppWindow {
         // A package file belongs to no section.
         const section = isSection ? page : (page === "apps" || page === "games") ? "categories" : page === "file" ? "" : current.section;
         const entry = { page: page, arg: arg || "", section: section };
+        navOpen = false;
         if (current.page === entry.page && current.arg === entry.arg) {
             return;
         }
@@ -343,7 +359,13 @@ UI.AppWindow {
 
     Shortcut {
         sequences: [StandardKey.Find, "Ctrl+E"]
-        onActivated: search.forceActiveFocus()
+        onActivated: root.openSearch()
+    }
+
+    Shortcut {
+        enabled: root.navOpen
+        sequence: "Escape"
+        onActivated: root.navOpen = false
     }
 
     // The window's 1px edge sits outside the content.
@@ -352,9 +374,30 @@ UI.AppWindow {
         anchors.fill: parent
         anchors.margins: root.maximised ? 0 : 1
 
+        NavSheet {
+            visible: root.navOpen
+            y: Metrics.topBarHeight
+            z: 2
+            width: root.paneWidth
+            height: parent.height - y
+            maximised: root.maximised
+        }
+
+        // Clicking the page closes the sidebar opened over it.
+        MouseArea {
+            visible: root.navOpen
+            x: root.paneWidth
+            y: Metrics.topBarHeight
+            z: 2
+            width: parent.width - x
+            height: parent.height - y
+            onClicked: root.navOpen = false
+        }
+
         Rectangle {
             id: sidebar
-            width: root.navWidth
+            z: 2
+            width: root.paneWidth
             height: parent.height
             topLeftRadius: root.maximised ? 0 : UI.Style.windowRadius - 1
             bottomLeftRadius: topLeftRadius
@@ -386,7 +429,7 @@ UI.AppWindow {
             StoreLink {
                 // The page's 24px in from the sidebar, less the title bar's
                 // own 16px and the link's 4px of padding.
-                x: root.navWidth + 24 - 16 - 4
+                x: root.pageX + 24 - 16 - 4
                 anchors.verticalCenter: parent.verticalCenter
                 visible: root.history.length > 0
                 iconName: "chevron-left"
@@ -396,10 +439,34 @@ UI.AppWindow {
             }
         }
 
+        Column {
+            id: railButtons
+            visible: root.navCompact
+            x: 10
+            y: Metrics.topBarHeight + 2
+            z: 2
+            spacing: 2
+
+            UI.IconButton {
+                iconName: "list"
+                tip: root.navOpen ? qsTr("Close navigation") : qsTr("Open navigation")
+                onClicked: root.navOpen = !root.navOpen
+            }
+
+            UI.IconButton {
+                visible: !root.navOpen
+                iconName: "search"
+                tip: qsTr("Search")
+                onClicked: root.openSearch()
+            }
+        }
+
         UI.SearchField {
             id: search
+            visible: !root.navCompact || root.navOpen
             x: 16
-            y: Metrics.topBarHeight + 2
+            y: root.navCompact ? railButtons.y + 36 + 6 : Metrics.topBarHeight + 2
+            z: 2
             width: root.navWidth - 32
             height: 34
             iconLeading: true
@@ -422,6 +489,7 @@ UI.AppWindow {
             onAccepted: {
                 searchDelay.stop();
                 root.runSearch(text);
+                root.navOpen = false;
             }
         }
 
@@ -436,8 +504,9 @@ UI.AppWindow {
         Flickable {
             id: navScroll
             x: 10
-            y: search.y + search.height + 14
-            width: root.navWidth - 20
+            y: root.navCompact && !root.navOpen ? railButtons.y + railButtons.height + 10 : search.y + search.height + 14
+            z: 2
+            width: root.paneWidth - 20
             height: Math.min(nav.height, parent.height - y - 10)
             contentHeight: nav.height
             interactive: contentHeight > height
@@ -456,6 +525,7 @@ UI.AppWindow {
                 Keys.onPressed: event => root.pageKey(event)
 
                 NavItem {
+                    compact: root.navCompact && !root.navOpen
                     iconName: "discover"
                     text: qsTr("Discover")
                     current: root.current.section === "discover"
@@ -463,6 +533,7 @@ UI.AppWindow {
                 }
 
                 NavItem {
+                    compact: root.navCompact && !root.navOpen
                     mark: true
                     text: "Wild OS"
                     current: root.current.section === "wildos"
@@ -470,6 +541,7 @@ UI.AppWindow {
                 }
 
                 NavItem {
+                    compact: root.navCompact && !root.navOpen
                     iconName: "swap-windows"
                     text: qsTr("Swap from Windows")
                     current: root.current.section === "swap"
@@ -477,6 +549,7 @@ UI.AppWindow {
                 }
 
                 NavItem {
+                    compact: root.navCompact && !root.navOpen
                     iconName: "create"
                     text: qsTr("Create")
                     current: root.current.section === "create"
@@ -484,6 +557,7 @@ UI.AppWindow {
                 }
 
                 NavItem {
+                    compact: root.navCompact && !root.navOpen
                     iconName: "work"
                     text: qsTr("Work")
                     current: root.current.section === "work"
@@ -491,6 +565,7 @@ UI.AppWindow {
                 }
 
                 NavItem {
+                    compact: root.navCompact && !root.navOpen
                     iconName: "play"
                     text: qsTr("Play")
                     current: root.current.section === "play"
@@ -498,6 +573,7 @@ UI.AppWindow {
                 }
 
                 NavItem {
+                    compact: root.navCompact && !root.navOpen
                     iconName: "develop"
                     text: qsTr("Develop")
                     current: root.current.section === "develop"
@@ -505,6 +581,7 @@ UI.AppWindow {
                 }
 
                 NavItem {
+                    compact: root.navCompact && !root.navOpen
                     iconName: "categories"
                     text: qsTr("Categories")
                     current: root.current.section === "categories"
@@ -512,6 +589,7 @@ UI.AppWindow {
                 }
 
                 NavItem {
+                    compact: root.navCompact && !root.navOpen
                     iconName: "windows-apps"
                     text: qsTr("Windows apps")
                     current: root.current.section === "windowsapps"
@@ -532,6 +610,7 @@ UI.AppWindow {
                 }
 
                 NavItem {
+                    compact: root.navCompact && !root.navOpen
                     iconName: "updates"
                     text: qsTr("Updates")
                     badge: Catalog.updateCount
@@ -540,6 +619,7 @@ UI.AppWindow {
                 }
 
                 NavItem {
+                    compact: root.navCompact && !root.navOpen
                     iconName: "library"
                     text: qsTr("Library")
                     working: Catalog.workingCount > 0
@@ -551,9 +631,9 @@ UI.AppWindow {
 
         Loader {
             id: pageLoader
-            x: root.navWidth
+            x: root.pageX
             y: Metrics.topBarHeight
-            width: parent.width - root.navWidth
+            width: parent.width - root.pageX
             height: parent.height - Metrics.topBarHeight
             clip: true
             focus: true

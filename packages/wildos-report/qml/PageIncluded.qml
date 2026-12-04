@@ -20,9 +20,12 @@ Item {
             "<span style=\"color:" + Look.green + "; background-color:" + Look.tokenFill + "; font-weight:500\">[$1]</span>");
     }
 
-    RowLayout {
+    // The preview goes under the list in a narrow window.
+    GridLayout {
         anchors.fill: parent
-        spacing: 0
+        columns: page.width < 640 ? 1 : 2
+        columnSpacing: 0
+        rowSpacing: 0
 
         Flickable {
             id: list

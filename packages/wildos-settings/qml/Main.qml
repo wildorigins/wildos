@@ -39,7 +39,7 @@ UI.AppWindow {
 
     width: 1180
     height: 760
-    minimumWidth: 880
+    minimumWidth: 500
     minimumHeight: 560
     visible: true
     title: qsTr("Settings")
@@ -334,7 +334,7 @@ UI.AppWindow {
 
     Shortcut {
         sequences: [StandardKey.Find, "Ctrl+E"]
-        onActivated: search.forceActiveFocus()
+        onActivated: navPane.find()
     }
 
     // Page Up, Page Down, Home and End scroll the page when the keyboard is
@@ -384,8 +384,20 @@ UI.AppWindow {
         onBackClicked: window.goBack()
     }
 
+    NavPane {
+        id: navPane
+        anchors.fill: parent
+        z: 2
+        nav: nav
+        search: search
+        currentId: window.currentId
+        maximised: window.maximised
+    }
+
     Flickable {
         id: nav
+        visible: !navPane.minimal || navPane.open
+        z: 3
         y: titleBar.height
         width: Metrics.navWidth
         height: parent.height - y
@@ -654,14 +666,14 @@ UI.AppWindow {
 
     Item {
         id: content
-        x: Metrics.navWidth
+        x: navPane.minimal ? 0 : Metrics.navWidth
         y: titleBar.height
-        width: parent.width - Metrics.navWidth
+        width: parent.width - x
         height: parent.height - y
 
         Row {
             id: header
-            x: Metrics.contentLeft
+            x: Metrics.contentLeft + navPane.buttonRoom
             y: 8
             height: Math.max(34, UI.Style.px(28) + 6)
             spacing: 10
@@ -669,7 +681,7 @@ UI.AppWindow {
             // A trail too long for the window loses its first steps, as
             // Windows Settings does; the page itself always stays.
             readonly property int dropped: {
-                const room = content.width - Metrics.contentLeft - Metrics.contentRight;
+                const room = content.width - header.x - Metrics.contentRight;
                 const n = crumbs.count;
                 const widths = [];
                 let total = 0;

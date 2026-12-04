@@ -45,15 +45,17 @@ PageFlick {
         Layout.fillWidth: true
         spacing: 24
 
+        // A smaller icon in a narrow window leaves the name its room.
         Item {
-            Layout.preferredWidth: 128
-            Layout.preferredHeight: 128
+            readonly property int side: page.width < 640 ? 88 : 128
+            Layout.preferredWidth: side
+            Layout.preferredHeight: side
             Layout.alignment: Qt.AlignTop
 
             AppIcon {
                 id: bigIcon
                 anchors.fill: parent
-                size: 128
+                size: parent.side
                 source: page.app ? page.app.iconSource : ""
                 layer.enabled: true
                 layer.effect: MultiEffect {
@@ -122,7 +124,7 @@ PageFlick {
                 Column {
                     id: progress
                     visible: page.working
-                    Layout.preferredWidth: 260
+                    Layout.preferredWidth: Math.min(260, Math.max(120, page.width - 300))
                     Layout.alignment: Qt.AlignVCenter
                     spacing: 6
 

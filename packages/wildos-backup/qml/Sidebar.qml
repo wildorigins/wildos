@@ -1,13 +1,18 @@
 import QtQuick
 import WildOS.UI as UI
 
-// The left column (AppBackup.dc): the five pages.
+// The left column (AppBackup.dc): the five pages. `compact` folds it to
+// its icons under a menu button; `open` is the folded column opened over
+// the page from that button.
 Rectangle {
     id: sidebar
 
     property string page
+    property bool compact: false
+    property bool open: false
 
     signal navigate(string page)
+    signal toggle()
 
     color: BackupStyle.sideShade
 
@@ -18,8 +23,18 @@ Rectangle {
         color: BackupStyle.hairline
     }
 
+    UI.IconButton {
+        id: menuButton
+        visible: sidebar.compact
+        x: 8
+        y: 4
+        iconName: "list"
+        tip: sidebar.open ? qsTr("Close navigation") : qsTr("Open navigation")
+        onClicked: sidebar.toggle()
+    }
+
     Column {
-        anchors.top: parent.top
+        anchors.top: sidebar.compact ? menuButton.bottom : parent.top
         anchors.topMargin: 4
         width: parent.width - 1
 
@@ -36,6 +51,7 @@ Rectangle {
                 width: parent.width
                 iconName: modelData.icon
                 text: modelData.text
+                compact: sidebar.compact && !sidebar.open
                 current: sidebar.page === modelData.page
                 onClicked: sidebar.navigate(modelData.page)
             }

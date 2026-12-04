@@ -15,6 +15,9 @@ Item {
 
     property string current: "cpu"
     property bool eachCore: false
+    // Half a small screen: the resource column keeps only its graphs, and
+    // the stats sit over the specs instead of beside them.
+    readonly property bool narrow: width < 640
 
     // Overall or Each core stays as last chosen, as in Windows' Task Manager.
     Settings {
@@ -36,6 +39,7 @@ Item {
         title: qsTr("Performance")
 
         HeaderButton {
+            iconOnly: header.compact
             text: qsTr("Run new task")
             iconName: "plus"
             onClicked: page.runTask()
@@ -45,7 +49,7 @@ Item {
     Flickable {
         id: side
         y: header.height
-        width: 250
+        width: page.narrow ? 96 : 250
         height: parent.height - y
         contentHeight: tiles.implicitHeight + 20
         boundsBehavior: Flickable.StopAtBounds
@@ -56,7 +60,7 @@ Item {
             id: tiles
             x: 10
             y: 10
-            width: 230
+            width: side.width - 20
             spacing: 4
 
             Repeater {
@@ -69,6 +73,7 @@ Item {
                     required property string modelData
                     readonly property var resource: SystemStats.revision >= 0 ? SystemStats.resource(modelData) : ({})
                     width: tiles.width
+                    compact: page.narrow
                     title: resource.title || ""
                     subtitle: resource.subtitle || ""
                     values: resource.history || []
@@ -82,7 +87,7 @@ Item {
     }
 
     Rectangle {
-        x: 250
+        x: side.width
         y: header.height
         width: 1
         height: parent.height - y
@@ -91,7 +96,7 @@ Item {
 
     Flickable {
         id: detail
-        x: 251
+        x: side.width + 1
         y: header.height
         width: parent.width - x
         height: parent.height - y
@@ -102,9 +107,9 @@ Item {
 
         ColumnLayout {
             id: column
-            x: 22
+            x: page.narrow ? 16 : 22
             y: 16
-            width: detail.width - 44
+            width: detail.width - 2 * x
             spacing: 12
 
             RowLayout {
@@ -252,10 +257,12 @@ Item {
                 colour: page.colour
             }
 
-            RowLayout {
+            GridLayout {
                 Layout.fillWidth: true
                 Layout.topMargin: 4
-                spacing: 28
+                columns: page.narrow ? 1 : 2
+                columnSpacing: 28
+                rowSpacing: 18
 
                 GridLayout {
                     Layout.fillWidth: true
@@ -311,6 +318,7 @@ Item {
                     implicitHeight: specs.implicitHeight
 
                     Rectangle {
+                        visible: !page.narrow
                         width: 1
                         height: parent.height
                         color: UI.Style.tone(0.08)
@@ -318,8 +326,8 @@ Item {
 
                     Column {
                         id: specs
-                        x: 22
-                        width: parent.width - 22
+                        x: page.narrow ? 0 : 22
+                        width: parent.width - x
                         spacing: 7
 
                         Repeater {
