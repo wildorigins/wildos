@@ -201,6 +201,25 @@ void InputDevices::setLeftHanded(bool on)
     reload();
 }
 
+void InputDevices::setPointerSpeed(double speed)
+{
+    KSharedConfigPtr config = freshConfig(QStringLiteral("kcminputrc"));
+    config->group(QStringLiteral("Libinput")).group(QStringLiteral("Defaults")).group(QStringLiteral("Pointer")).writeEntry("PointerAcceleration", QString::number(speed, 'f', 3));
+    config->sync();
+
+    for (const QVariant &entry : std::as_const(m_mice)) {
+        const QVariantMap device = entry.toMap();
+        if (!device.value(QStringLiteral("supportsPointerAcceleration")).toBool()) {
+            continue;
+        }
+        auto message = QDBusMessage::createMethodCall(service, managerPath + QLatin1Char('/') + device.value(QStringLiteral("sysName")).toString(), properties,
+                                                      QStringLiteral("Set"));
+        message << deviceInterface << QStringLiteral("pointerAcceleration") << QVariant::fromValue(QDBusVariant(speed));
+        QDBusConnection::sessionBus().call(message, QDBus::Block, 2000);
+    }
+    reload();
+}
+
 int InputDevices::doubleClickInterval() const
 {
     return freshConfig(QStringLiteral("kdeglobals"))->group(QStringLiteral("KDE")).readEntry("DoubleClickInterval", 400);

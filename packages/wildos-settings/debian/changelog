@@ -1,3 +1,11 @@
+wildos-settings (0.1.165) trixie; urgency=medium
+
+  * Mouse pointer speed shows on laptops with a mouse plugged in, where the
+    first pointer listed was the touchpad's own mouse node, and the speed
+    is kept for mice plugged in later.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 10:00:00 +0000
+
 wildos-settings (0.1.164) trixie; urgency=medium
 
   * The performance overlay's Bar level is only as wide as its readings.

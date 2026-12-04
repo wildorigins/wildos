@@ -45,6 +45,10 @@ public:
     // Saved as KWin's default for every pointer and touchpad, so one plugged
     // in later takes it too, and applied to those there now.
     Q_INVOKABLE void setLeftHanded(bool on);
+    // Pointer speed for every mouse, from -1 (slowest) to 1. Saved as KWin's
+    // default for pointers, so a mouse plugged in later takes it, and set on
+    // every mouse there now that has a speed to set.
+    Q_INVOKABLE void setPointerSpeed(double speed);
     Q_INVOKABLE void setDoubleClickInterval(int milliseconds);
 
 Q_SIGNALS:

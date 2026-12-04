@@ -10,7 +10,13 @@ import WildOS.UI as UI
 PageScroll {
     id: page
 
-    readonly property var mouse: InputDevices.mice.length > 0 ? InputDevices.mice[0] : null
+    // Laptops list pointers that aren't the mouse in hand, such as the
+    // touchpad's own mouse node or a keyboard receiver, often before it, so
+    // the page reads the first one that has a speed to set.
+    readonly property var mouse: {
+        const mice = InputDevices.mice;
+        return mice.find(m => m.supportsPointerAcceleration === true) || (mice.length > 0 ? mice[0] : null);
+    }
 
     function has(key) {
         return mouse !== null && mouse[key] === true;
@@ -50,7 +56,7 @@ PageScroll {
                     to: 1
                     stepSize: 0.1
                     value: speedRow.acceleration
-                    onMoved: InputDevices.set("mouse", "pointerAcceleration", Math.round(value * 10) / 10)
+                    onMoved: InputDevices.setPointerSpeed(Math.round(value * 10) / 10)
                 }
             }
 
