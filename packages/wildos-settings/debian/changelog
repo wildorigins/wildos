@@ -1,3 +1,13 @@
+wildos-settings (0.1.166) trixie; urgency=medium
+
+  * About shows the Wild OS mark and version beside this PC, adds the
+    graphics card, storage, pen and touch and the date Wild OS was
+    installed, the licence terms, links to Devices and Recovery, and a
+    Support section with help, problem reports, the website and the source
+    code.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 11:13:32 +0000
+
 wildos-settings (0.1.165) trixie; urgency=medium
 
   * Mouse pointer speed shows on laptops with a mouse plugged in, where the
