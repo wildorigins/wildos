@@ -64,11 +64,29 @@ function stop(w, name) {
     }
 }
 
+// KWin 6.3 hands scripts 0 for an ended animation's id, so each animation
+// keeps when it is due to finish and animationEnded clears the ones whose
+// time is up.
+function due(w, name, duration) {
+    w[name + "Start"] = Date.now();
+    w[name + "End"] = Date.now() + duration;
+}
+
+// Played backwards from where it had got, it takes as long again as it had
+// run.
+function reversed(w, name) {
+    const now = Date.now();
+    const ran = Math.max(0, now - (w[name + "Start"] || now));
+    w[name + "Start"] = now - Math.max(0, (w[name + "End"] || now) - now);
+    w[name + "End"] = now + ran;
+}
+
 function minimised(w) {
     if (minimiseTime <= 0 || effects.hasActiveFullScreenEffect) {
         return;
     }
     if (w.wildosRestore !== undefined && redirect(w.wildosRestore, Effect.Backward)) {
+        reversed(w, "wildosRestore");
         return;
     }
     stop(w, "wildosRestore");
@@ -84,6 +102,7 @@ function minimised(w) {
             { type: Effect.Opacity, from: 1.0, to: 0.0, curve: QEasingCurve.OutQuad }
         ]
     });
+    due(w, "wildosMinimise", minimiseTime);
 }
 
 function restored(w) {
@@ -91,6 +110,7 @@ function restored(w) {
         return;
     }
     if (w.wildosMinimise !== undefined && redirect(w.wildosMinimise, Effect.Backward)) {
+        reversed(w, "wildosMinimise");
         return;
     }
     stop(w, "wildosMinimise");
@@ -106,6 +126,7 @@ function restored(w) {
             { type: Effect.Opacity, from: 0.0, to: 1.0, curve: QEasingCurve.OutQuad }
         ]
     });
+    due(w, "wildosRestore", restoreTime);
 }
 
 function maximiseAboutToChange(w) {
@@ -121,6 +142,7 @@ function maximiseAboutToChange(w) {
             animations: [{ type: Effect.CrossFadePrevious, from: 0.0, to: 1.0, curve: QEasingCurve.OutQuint }]
         });
     }
+    due(w, "wildosFade", maximiseTime);
 }
 
 function maximiseChanged(w) {
@@ -149,6 +171,7 @@ function maximiseChanged(w) {
             curve: QEasingCurve.OutQuint
         }]
     });
+    due(w, "wildosMaximise", maximiseTime);
 }
 
 // An app that resizes itself again while the glide runs would be drawn at
@@ -182,16 +205,17 @@ function manage(w) {
     w.windowFrameGeometryChanged.connect(geometryChanged);
 }
 
-effect.animationEnded.connect((w, id) => {
-    if (id === w.wildosMaximise) {
+effect.animationEnded.connect(w => {
+    // A little slack: the end can come a frame before the time is up.
+    const now = Date.now() + 20;
+    if (w.wildosMaximise !== undefined && now >= w.wildosMaximiseEnd) {
         delete w.wildosMaximise;
         w.setData(Effect.WindowForceBlurRole, null);
-    } else if (id === w.wildosFade) {
-        delete w.wildosFade;
-    } else if (id === w.wildosMinimise) {
-        delete w.wildosMinimise;
-    } else if (id === w.wildosRestore) {
-        delete w.wildosRestore;
+    }
+    for (const name of ["wildosFade", "wildosMinimise", "wildosRestore"]) {
+        if (w[name] !== undefined && now >= w[name + "End"]) {
+            delete w[name];
+        }
     }
 });
 effect.configChanged.connect(loadConfig);

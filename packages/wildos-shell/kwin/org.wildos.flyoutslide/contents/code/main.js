@@ -137,15 +137,15 @@ effects.windowAdded.connect(w => {
     }
 });
 
-// animate() gives one id per animation in the call, here two.
-effect.animationEnded.connect((w, id) => {
-    if (w.wildosFlyoutHold === undefined || ![].concat(w.wildosFlyoutHold).some(held => held == id)) {
+// KWin 6.3 hands scripts 0 for the animation's id, so the hold can't be
+// told apart by id. While a window waits in pending, the hold is the only
+// animation it has; its two parts end together, and the first one through
+// clears the hold so the second is ignored.
+effect.animationEnded.connect(w => {
+    if (w.wildosFlyoutHold === undefined || pending.indexOf(w) < 0) {
         return;
     }
     delete w.wildosFlyoutHold;
-    if (pending.indexOf(w) < 0) {
-        return;
-    }
     if (pending.length >= titles.length || Date.now() - firstAt >= waitTime) {
         release();
     } else {

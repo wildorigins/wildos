@@ -1,7 +1,8 @@
 #!/bin/sh
 # Gives the Windows key shortcuts their Windows 11 keys on accounts made
 # before them: Win+Up and Win+Down move from KWin's quick tile top and
-# bottom to maximise and restore or minimise (org.wildos.windowkeys), and
+# bottom to maximise and restore or minimise (org.wildos.windowkeys), Win+A
+# from Plasma's walk through activities to quick settings, and
 # Win+Print Screen from Spectacle's active window shot to Capture's whole
 # screen shot. New accounts get this from their shortcut file; this runs
 # once, from the session's autostart. The shortcut service holds its
@@ -11,13 +12,15 @@
 set -u
 
 state=${XDG_STATE_HOME:-$HOME/.local/state}/wildos
-marker=$state/window-keys
+# A second name so accounts that ran the first version also get Win+A.
+marker=$state/window-keys-2
 [ -e "$marker" ] && exit 0
 
-# As Qt writes them: Qt::META | Qt::Key_Up, Key_Down, Key_Print.
+# As Qt writes them: Qt::META | Qt::Key_Up, Key_Down, Key_Print, Key_A.
 meta_up=285212691
 meta_down=285212693
 meta_print=285212681
+meta_a=268435521
 
 accel() {
     busctl --user call org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel "$@"
@@ -52,6 +55,7 @@ done
 
 move "$meta_up" kwin "Window Quick Tile Top" kwin "Wild OS maximise" || exit 0
 move "$meta_down" kwin "Window Quick Tile Bottom" kwin "Wild OS restore or minimise" || exit 0
+move "$meta_a" plasmashell "next activity" kwin "Wild OS quick settings" || exit 0
 
 if names org_wildos_screenshot_desktop | grep -q '"FullScreen"'; then
     move "$meta_print" org.kde.spectacle.desktop ActiveWindowScreenShot org.wildos.screenshot.desktop FullScreen || exit 0
