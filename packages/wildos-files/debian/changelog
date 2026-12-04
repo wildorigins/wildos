@@ -2,8 +2,23 @@ wildos-files (0.1.38) trixie; urgency=medium
 
   * Opening a folder fades its contents in with a slight rise, as Settings
     pages do.
+  * Dialog buttons follow Windows 11's order, with Cancel last,
+    including Properties' OK and Cancel.
+  * Files opens on Home, as File Explorer does: Quick access shows the
+    pinned folders and the ones opened most as large tiles, Favourites the
+    files starred with Add to Favourites, and Recent the files opened
+    lately, newest first. Recent items have Open file location and Remove
+    from list. The home folder itself is in the sidebar under its own name.
+  * More options > Privacy turns recently used files and frequently used
+    folders off, and clears the Files history.
+  * Ctrl+Y redoes what Ctrl+Z undid.
+  * Group by name, date modified, type or size in Details, with headers
+    that fold their group away, remembered for each folder.
+  * A right click on the column titles adds Date created, Dimensions,
+    Length and Authors, filled in without slowing the folder down.
+  * Show > Item check boxes puts a box on each item to tick it.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 16:00:00 +0000
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 18:00:00 +0000
 
 wildos-files (0.1.37) trixie; urgency=medium
 

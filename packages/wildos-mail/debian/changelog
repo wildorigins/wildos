@@ -2,8 +2,10 @@ wildos-mail (0.2.29) trixie; urgency=medium
 
   * List, compose and settings animations keep pace with the rest of the
     system's animation speed.
+  * Dialog buttons follow Windows 11's order, with Cancel last.
+  * Mail fits half a small screen: the folder pane folds behind a menu button, the ribbon shows its icons, and a narrow window shows the list or the open message, with a back arrow to the list. Calendar folds its small month away and picks its view from one button.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 16:00:00 +0000
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 18:00:00 +0000
 
 wildos-mail (0.2.28) trixie; urgency=medium
 

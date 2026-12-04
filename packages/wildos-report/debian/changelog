@@ -1,8 +1,9 @@
 wildos-report (0.1.13) trixie; urgency=medium
 
   * Dialog buttons follow Windows 11's order.
+  * Report a problem fits half a small screen: the steps keep only their numbers and the fields stack.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 12:00:00 +0000
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 18:00:00 +0000
 
 wildos-report (0.1.12) trixie; urgency=medium
 

@@ -35,8 +35,13 @@ wildos-branding (0.1.166) trixie; urgency=medium
   * Settings opens where it was last closed.
   * The Updates icon on the taskbar says when updates are paused, and does
     not check or install until the pause ends.
+  * Quick settings rows open without stuttering and follow Reduce
+    motion, and joining a Wi-Fi network puts Join before Cancel, as
+    Windows does.
+  * Win+A opens quick settings on accounts made before it, instead of walking through activities.
+  * The wait after signing in shows the Updates ring above Welcome.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 16:00:00 +0000
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 18:00:00 +0000
 
 wildos-branding (0.1.165) trixie; urgency=medium
 

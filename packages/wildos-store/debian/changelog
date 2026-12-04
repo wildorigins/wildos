@@ -1,3 +1,9 @@
+wildos-store (0.1.29) trixie; urgency=medium
+
+  * The Store fits half a small screen: the sidebar folds to its icons, with buttons for the menu and search, and Discover stacks its cards.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 18:00:00 +0000
+
 wildos-store (0.1.28) trixie; urgency=medium
 
   * Screenshots and icons of the apps the Store shows first are fetched in

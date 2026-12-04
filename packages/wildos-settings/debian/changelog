@@ -19,8 +19,11 @@ wildos-settings (0.1.166) trixie; urgency=medium
   * Power and battery chooses when battery saver turns on by itself.
   * Choosing a search result scrolls to the matching setting and lights it
     for a moment.
+  * Dialog buttons follow Windows 11's order, with Cancel last,
+    including pairing a phone.
+  * Settings fits half a small screen: under 900 pixels the navigation opens from a menu button over the page.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 16:00:00 +0000
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 18:00:00 +0000
 
 wildos-settings (0.1.165) trixie; urgency=medium
 
