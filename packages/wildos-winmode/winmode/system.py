@@ -244,6 +244,13 @@ def drop_virtiofs(xml):
                   "", xml, flags=re.S)
 
 
+# Windows' own word on activation (check_activation): its licence status
+# (1 is activated) and the last five characters of its key.
+ACTIVATION_SCRIPT = r"""$p = Get-CimInstance SoftwareLicensingProduct -Filter "ApplicationId='55c92734-d682-4d71-983e-d6ec3f16059f' and PartialProductKey is not null" | Select-Object -First 1
+if ($p) { "{0} {1}" -f $p.LicenseStatus, $p.PartialProductKey }
+"""
+NOT_ACTIVATED_CHECK_EVERY = 600
+ACTIVATED_CHECK_EVERY = 6 * 3600
 # Windows mode's own addition to the start-up line (prepare_graphics), sorting
 # after Standard's 40_wildos.cfg.
 GPU_BOOT_FILE = "/etc/default/grub.d/91_wildos_winmode_graphics.cfg"
@@ -258,6 +265,8 @@ OFFICE_HOLD = "office"
 OFFICE_LIMIT = 5400
 # Windows' processor share while it boots ahead of time (the default is 100).
 BACKGROUND_CPU_WEIGHT = 20
+# And at most this much processor in all while doing so.
+BACKGROUND_CORES = 2
 # Windows' share of memory follows what it uses (trim_memory), in KiB. An
 # idle Windows uses 1.2 to 1.5 GB; measured on Debian 13's libvirt, it barely
 # pages at what it uses plus 512 MB, and every MB the balloon takes comes
@@ -994,7 +1003,51 @@ class Service:
             self.link.request({"type": "windows"}, self.guest_event)
             self.resume_activation_cleanup()
             self.guest_upkeep()
+            self.check_activation()
         self.changed()
+
+    def check_activation(self):
+        """Whether Windows is activated, from Windows itself: setup records
+        what it saw then, and someone activating later with a key of their
+        own (or Microsoft's troubleshooter) left Settings saying "not
+        activated" for good. Asked when wild-guest connects, at most every
+        ten minutes while not activated and every six hours once it is."""
+        lic = (self.state.get("setup") or {}).get("licence")
+        if lic is None or self.state.get("setting_up"):
+            return
+        every = ACTIVATED_CHECK_EVERY if lic.get("activated") else NOT_ACTIVATED_CHECK_EVERY
+        if time.time() - self.state.get("activation_checked", 0) < every:
+            return
+        self.state["activation_checked"] = time.time()
+
+        def work():
+            _, out, _ = qga.powershell(self.domain, ACTIVATION_SCRIPT, 60)
+            return (out.strip().splitlines() or [""])[-1].split()
+
+        def finished(result):
+            if isinstance(result, Exception) or len(result) != 2 or not result[0].isdigit():
+                return
+            activated = result[0] == "1"
+            setup_rec = dict(self.state.get("setup") or {})
+            lic = dict(setup_rec.get("licence") or {})
+            if lic.get("activated") == activated and (not activated or lic.get("last5") == result[1]):
+                self.save_state()
+                return
+            lic["activated"] = activated
+            if activated:
+                if lic.get("last5") and lic["last5"] != result[1]:
+                    # Activated with a key other than the one setup used:
+                    # the person's own.
+                    lic["source"] = "key"
+                lic["last5"] = result[1]
+                lic.pop("refused", None)
+            setup_rec["licence"] = lic
+            self.state["setup"] = setup_rec
+            self.save_state()
+            log("Windows is", "activated" if activated else "not activated", f"(key ending {result[1]})")
+            self.changed()
+
+        dbusutil.in_thread(work, done=finished)
 
     def guest_upkeep(self):
         """Guest scripts newer than the ones this Windows has had run in it
@@ -1388,8 +1441,13 @@ class Service:
 
     def set_cpu_weight(self, weight):
         """Windows' share of the processor when it competes with the desktop
-        (cgroup weight; 100 is everyone's default)."""
-        virsh.run("schedinfo", self.domain, "--live", f"cpu_shares={weight}", check=False, timeout=10)
+        (cgroup weight; 100 is everyone's default). Starting ahead of time
+        it is also held to BACKGROUND_CORES of processor in all: a share
+        only matters when the desktop is busy too, so an idle laptop let a
+        background boot run every core flat out and the fans with it."""
+        quota = -1 if weight >= 100 else BACKGROUND_CORES * 100000
+        virsh.run("schedinfo", self.domain, "--live", f"cpu_shares={weight}", "global_period=100000",
+                  f"global_quota={quota}", check=False, timeout=10)
 
     def wake(self, background=False):
         """Gets the guest running and ready for a RemoteApp connection:

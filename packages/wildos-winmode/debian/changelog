@@ -2,6 +2,11 @@ wildos-winmode (0.3.33) trixie; urgency=medium
 
   * "wildos-winmode graphics" says at once what graphics Windows would get
     and why, instead of only after Windows next starts from scratch.
+  * Settings shows Windows as activated once it is, including when it was
+    activated later with a key of your own, instead of keeping what setup
+    saw.
+  * Windows starting ahead of time after sign-in uses at most two cores,
+    so an idle laptop stays quiet; opening an app gives it every core.
 
  -- Wild OS Developers <dev@wildos.io>  Sat, 05 Dec 2026 22:19:48 +0000
 

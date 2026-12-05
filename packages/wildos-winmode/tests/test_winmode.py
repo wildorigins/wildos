@@ -946,6 +946,31 @@ class CredentialsOnce(unittest.TestCase):
         self.assertEqual(k.memory.setdefault("wild", "older"), "newer")
 
 
+class ActivationRecord(unittest.TestCase):
+    def test_activation_found_later_is_recorded(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        from winmode import system
+        state = {"setup": {"licence": {"source": "firmware", "last5": "VQWVD", "activated": False, "refused": True}}}
+        s = SimpleNamespace(state=state, domain="w", save_state=lambda: None, changed=lambda: None)
+        with mock.patch.object(system.qga, "powershell", lambda d, sc, t: (0, "1 3V66T", "")),                 mock.patch.object(system.dbusutil, "in_thread", lambda work, done: done(work())):
+            system.Service.check_activation(s)
+        lic = state["setup"]["licence"]
+        self.assertEqual((lic["activated"], lic["last5"], lic["source"]), (True, "3V66T", "key"))
+        self.assertNotIn("refused", lic)
+
+    def test_not_asked_again_straight_away(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        from winmode import system
+        asked = []
+        s = SimpleNamespace(state={"setup": {"licence": {"activated": True}}, "activation_checked": system.time.time()},
+                            domain="w", save_state=lambda: None, changed=lambda: None)
+        with mock.patch.object(system.dbusutil, "in_thread", lambda work, done: asked.append(1)):
+            system.Service.check_activation(s)
+        self.assertEqual(asked, [])
+
+
 class Upkeep(unittest.TestCase):
     def run_upkeep_with(self, state):
         from types import SimpleNamespace
