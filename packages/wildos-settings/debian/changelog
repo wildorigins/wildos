@@ -1,3 +1,11 @@
+wildos-settings (0.1.176) trixie; urgency=medium
+
+  * Anti-cheat checks that it can look at the game it protects (ptrace),
+    which Easy Anti-Cheat needs, and turns it on in one step. Turning off
+    Steam and 32-bit apps no longer takes it away while anti-cheat needs it.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 05 Dec 2026 15:30:00 +0000
+
 wildos-settings (0.1.175) trixie; urgency=medium
 
   * Anti-cheat checks the first intel_iommu setting on the start-up line,

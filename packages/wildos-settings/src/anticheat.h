@@ -89,6 +89,9 @@ public:
     Q_INVOKABLE void setUpStartup();
     // Easy Anti-Cheat's own service, with Epic's setup.
     Q_INVOKABLE void installService();
+    // Lets a program watch the ones it started (ptrace), which Easy
+    // Anti-Cheat needs; from the next start-up.
+    Q_INVOKABLE void allowWatching();
     // Open Settings on Anti-cheat after the next restart, on that view
     // ("" for the page itself).
     Q_INVOKABLE void resumeAfterRestart(const QString &view);

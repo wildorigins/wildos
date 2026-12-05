@@ -14,6 +14,9 @@ signed in (no root needed), printed as one JSON object.
                own service (easyanticheat_eos), which Epic's setup installs
                for every game and which games refuse to start without
                ("Unexpected error"), and whether this person may use it
+  ptrace       on (below Kicksecure's 3) | restart (set, waiting for a
+               restart) | off: Easy Anti-Cheat has to watch the game and
+               stops with "Unexpected error" without it
   startup      on | restart (set up, waiting for a restart) | off: the
                start-up line settings Epic's Debian setup adds (lockdown,
                IOMMU translation, kexec off), which the anti-cheat reads
@@ -118,6 +121,14 @@ def service():
     if not os.path.exists(f"/var/lib/easyanticheat_eos/authorizedusers/{os.getuid()}"):
         return "not_authorized"
     return "installed"
+
+
+def ptrace():
+    scope = read("/proc/sys/kernel/yama/ptrace_scope").strip()
+    if scope and scope != "3":
+        return "on"
+    conf = read("/etc/sysctl.d/30_security-misc_ptrace-disable.conf")
+    return "restart" if re.search(r"ptrace_scope\s*=\s*[012]\b", conf) else "off"
 
 
 def tpm_old():
@@ -292,6 +303,7 @@ def main():
         "lockdown": lockdown(),
         "startup": startup(vendor),
         "service": service(),
+        "ptrace": ptrace(),
         "cpu": vendor,
         "kernel": kernel,
         "signing": sign,

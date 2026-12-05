@@ -173,14 +173,19 @@ EOF
     ;;
 off)
     [ -e "$CHOICE" ] || [ -e "$DROPIN" ] || [ -e "$SYSCTL" ] || exit 0
-    had_ptrace=no
-    [ -e "$PTRACE" ] && had_ptrace=yes
-    rm -f "$CHOICE" "$DROPIN" "$SYSCTL" "$PTRACE"
-    [ "$had_ptrace" = yes ] && start_up_image
+    rm -f "$CHOICE" "$DROPIN" "$SYSCTL"
     sysctl -q -w abi.vsyscall32=0 2>/dev/null || true
     sysctl -q -w kernel.split_lock_mitigate=1 2>/dev/null || true
-    # Raising this back takes effect at once; only lowering needs a restart.
-    sysctl -q -w kernel.yama.ptrace_scope=3 2>/dev/null || true
+    # Settings > Gaming > Anti-cheat set ptrace up too (Easy Anti-Cheat
+    # stops with "Unexpected error" at 3), so it stays while that wants it.
+    if [ ! -e /etc/wildos/anticheat-ptrace ]; then
+        had_ptrace=no
+        [ -e "$PTRACE" ] && had_ptrace=yes
+        rm -f "$PTRACE"
+        [ "$had_ptrace" = yes ] && start_up_image
+        # Raising this back takes effect at once; only lowering needs a restart.
+        sysctl -q -w kernel.yama.ptrace_scope=3 2>/dev/null || true
+    fi
     devices
     ;;
 devices)

@@ -11,6 +11,11 @@
 #           person who asked use it. Games install it themselves on first
 #           launch, but when that prompt fails they only say "Unexpected
 #           error".
+#   ptrace  let a program watch the programs it started (ptrace scope 1, as
+#           Debian and Ubuntu ship), which Easy Anti-Cheat needs: at
+#           Kicksecure's 3 games stop with "Unexpected error". Kept when
+#           Steam and 32-bit apps, which sets the same, is turned off.
+#           Applies from the next start-up.
 #   startup add what Epic's Debian setup puts on the start-up line
 #           (lockdown, IOMMU translation, kexec off) and update GRUB.
 #           Offered once everything else passes; takes a restart.
@@ -221,6 +226,28 @@ service)
     log "service: installed for $uid"
     step done
     ;;
+ptrace)
+    step ptrace
+    umask 022
+    mkdir -p /etc/wildos
+    : > /etc/wildos/anticheat-ptrace
+    cat > /etc/sysctl.d/30_security-misc_ptrace-disable.conf <<'CONF'
+# Written by Wild OS Settings: anti-cheat (or Steam and 32-bit apps) is set
+# up, so a program may watch the programs it started itself. Kicksecure's
+# own file, which this one stands in for, allows none.
+kernel.yama.ptrace_scope = 1
+CONF
+    # The start-up image applies its own copy of these settings before the
+    # disk opens, so it has to be made again (a minute or two).
+    if [ ! -d /run/initramfs/live ] && command -v dracut >/dev/null 2>&1; then
+        for kernel in /boot/vmlinuz-*; do
+            [ -e "$kernel" ] || continue
+            run dracut --force --kver "${kernel#/boot/vmlinuz-}" || log "ptrace: the start-up image for ${kernel#/boot/vmlinuz-} did not rebuild"
+        done
+    fi
+    log "ptrace: scope 1 from the next start-up"
+    step done
+    ;;
 startup)
     step grub
     # Sorts after 40_wildos.cfg, so Standard's intel_iommu=on,igfx_off
@@ -250,7 +277,7 @@ CFG
     step done
     ;;
 *)
-    echo "usage: $0 sign | enrol | startup | service" >&2
+    echo "usage: $0 sign | enrol | startup | service | ptrace" >&2
     exit 2
     ;;
 esac

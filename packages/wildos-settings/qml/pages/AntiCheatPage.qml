@@ -69,6 +69,7 @@ PageScroll {
     readonly property string startup: found.startup || ""
     readonly property string service: found.service || ""
     readonly property bool serviceNeeded: service.length > 0 && service !== "installed"
+    readonly property string watching: found.ptrace || ""
     readonly property bool nvidia: found.nvidia === true
     readonly property var others: found.unsigned || []
     readonly property bool intel: found.cpu !== "amd"
@@ -130,6 +131,7 @@ PageScroll {
                 notice.show(what === "sign" ? qsTr("The drivers were not signed")
                     : what === "startup" ? qsTr("The start-up settings were not changed")
                     : what === "service" ? qsTr("Easy Anti-Cheat was not installed")
+                    : what === "ptrace" ? qsTr("The setting was not changed")
                     : qsTr("The key was not queued"), AntiCheat.error, true);
                 return;
             }
@@ -216,6 +218,20 @@ PageScroll {
                 pass: !follows && lockdownOn
             };
         }
+        if (id === "ptrace") {
+            return {
+                id: id,
+                title: qsTr("Game checks"),
+                description: watching === "on" ? qsTr("Anti-cheat can look at the game it protects.")
+                    : watching === "restart" ? qsTr("Set up. Restart the PC to finish.")
+                    : qsTr("Wild OS stops programs looking at each other, and anti-cheat has to look at the game. This lets a program look at the ones it started, as Debian and Ubuntu do."),
+                kind: checking ? "checking" : watching === "on" ? "ok" : watching === "restart" ? "waiting" : "fix",
+                status: checking ? qsTr("Checking") : watching === "on" ? qsTr("On") : watching === "restart" ? qsTr("After restart") : qsTr("Off"),
+                accent: watching === "restart",
+                fixable: !checking && watching === "off" && !AntiCheat.busy,
+                pass: watching === "on"
+            };
+        }
         if (id === "service") {
             return {
                 id: id,
@@ -270,7 +286,9 @@ PageScroll {
     }
 
     function fix(id) {
-        if (id === "service") {
+        if (id === "ptrace") {
+            AntiCheat.allowWatching();
+        } else if (id === "service") {
             AntiCheat.installService();
         } else if (id === "startup") {
             AntiCheat.setUpStartup();
@@ -289,11 +307,11 @@ PageScroll {
     // is the order to fix them in), then lockdown, then what passes. The
     // checking and ready states keep the order the checks are listed in.
     readonly property var mainRows: {
-        const all = ["drivers", "secureboot", "tpm", "iommu"].concat(service ? ["service"] : []).map(id => row(id));
+        const all = ["drivers", "secureboot", "tpm", "iommu"].concat(service ? ["service"] : []).concat(watching ? ["ptrace"] : []).map(id => row(id));
         const lockdown = row("lockdown");
         const start = startup ? [row("startup")] : [];
         if (acState === "checking" || acState === "ready") {
-            return [row("secureboot"), row("tpm"), row("iommu"), lockdown, row("drivers")].concat(service ? [row("service")] : []).concat(start);
+            return [row("secureboot"), row("tpm"), row("iommu"), lockdown, row("drivers")].concat(service ? [row("service")] : []).concat(watching ? [row("ptrace")] : []).concat(start);
         }
         if (acState === "legacy") {
             return [row("secureboot"), lockdown].concat(["tpm", "iommu", "drivers"].map(id => row(id)));
@@ -325,6 +343,11 @@ PageScroll {
         const graphics = nvidia && AntiCheat.needsSigning;
         const driver = AntiCheat.needsSigning || others.length > 0;
         const firmware = firmwareFixes + (iommu === "kept_off" ? 1 : 0);
+        const watchNeeded = watching.length > 0 && watching !== "on";
+        if (watchNeeded && !serviceNeeded && !driver && firmware === 0) {
+            return watching === "restart" ? qsTr("Restart the PC to finish setting it up.")
+                : qsTr("Wild OS can change this setting for you. It takes a restart.");
+        }
         if (serviceNeeded && (driver || firmware > 0)) {
             return qsTr("One is Easy Anti-Cheat's own service, which Wild OS can install for you. The others are below.");
         }
@@ -365,7 +388,7 @@ PageScroll {
     // post or a message to whoever helps.
     function summary() {
         const lines = [qsTr("Anti-cheat checks on this PC")];
-        for (const r of [row("secureboot"), row("tpm"), row("iommu"), row("lockdown"), row("drivers"), row("service"), row("startup")]) {
+        for (const r of [row("secureboot"), row("tpm"), row("iommu"), row("lockdown"), row("drivers"), row("service"), row("ptrace"), row("startup")]) {
             lines.push(r.title + ": " + r.status);
         }
         for (const driver of others) {
