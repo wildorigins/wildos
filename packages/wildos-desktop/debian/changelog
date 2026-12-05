@@ -1,3 +1,11 @@
+wildos-desktop (0.1.55) trixie; urgency=medium
+
+  * Headphones plugged into a laptop whose sound card keeps them in a
+    setup of their own (Intel SOF, such as the Galaxy Book3) play straight
+    away, instead of only after a restart with them plugged in.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 05 Dec 2026 20:00:00 +0000
+
 wildos-desktop (0.1.54) trixie; urgency=medium
 
   * Brave uses its GTK theme, so its title buttons match Wild OS instead of

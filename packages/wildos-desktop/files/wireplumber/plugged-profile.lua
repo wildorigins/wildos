@@ -11,7 +11,13 @@
 -- On a card like that this picks the highest ranked profile whose own
 -- outputs (anything but HDMI and DisplayPort) are actually there: the
 -- speakers with the socket empty, the headphones once they are plugged in,
--- as Windows does. WirePlumber asks again each time a socket changes.
+-- as Windows does.
+--
+-- WirePlumber only asks again when the card's profile list changes, and on
+-- some cards (Intel SOF on a Galaxy Book3, #154) plugging in changes only
+-- the outputs: the headphones profile counts as available either way,
+-- because its microphones are always there. So a plug or unplug that
+-- changes whether a socketed output is there asks again too.
 --
 -- It runs before WirePlumber's stored profile (device/find-stored-profile).
 -- Once the speakers profile had been picked in the sound list, WirePlumber
@@ -98,6 +104,47 @@ SimpleEventHook {
     if best then
       log:info (device, string.format ("Wild OS: profile '%s', whose own outputs are there", best.name))
       event:set_data ("selected-profile", best)
+    end
+  end
+}:register ()
+
+-- What each card's socketed outputs said last time, to tell a plug or
+-- unplug from any other change to its outputs (volume, a route picked).
+local sockets = {}
+
+local function socket_state (device)
+  local state = {}
+  for p in device:iterate_params ("EnumRoute") do
+    local route = cutils.parseParam (p, "EnumRoute")
+    if route and route.direction == "Output" and not external (route)
+        and (route.available == "yes" or route.available == "no") then
+      table.insert (state, (route.name or "") .. "=" .. route.available)
+    end
+  end
+  table.sort (state)
+  return table.concat (state, ",")
+end
+
+SimpleEventHook {
+  name = "wildos/replug-select-profile",
+  interests = {
+    EventInterest {
+      Constraint { "event.type", "=", "device-params-changed" },
+      Constraint { "event.subject.param-id", "c", "EnumRoute" },
+    },
+  },
+  execute = function (event)
+    local device = event:get_subject ()
+    if device.properties ["device.api"] ~= "alsa" then
+      return
+    end
+    local id = device ["bound-id"]
+    local state = socket_state (device)
+    local before = sockets [id]
+    sockets [id] = state
+    if before ~= nil and before ~= state then
+      log:info (device, "Wild OS: a socket changed, choosing the profile again")
+      event:get_source ():call ("push-event", "select-profile", device, nil)
     end
   end
 }:register ()
