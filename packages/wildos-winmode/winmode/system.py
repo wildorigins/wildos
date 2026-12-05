@@ -1305,6 +1305,26 @@ class Service:
         drop_old_share takes out at the next cold start."""
         return virsh.state(self.domain) != "" and not self.old_share and not self.gpu_held()
 
+    def gpu_status(self):
+        """Graphics for Windows: what the running Windows has (prepare_graphics
+        at its last cold start) and, as "next", what its next cold start
+        would give it, so a change of setting, or an update, shows its
+        answer at once."""
+        held = self.state.get("gpu") or {}
+        out = {k: v for k, v in held.items() if k in ("route", "devices", "why", "restart", "spare")}
+        out.setdefault("route", "none")
+        out.setdefault("devices", [])
+        try:
+            nxt = gpu.choose(gpu.adapters(), self.state.get("graphics"), hostinfo.meminfo()[1], gpu.iommu_on(),
+                             gpu.igfx_translated(), set(self.state.get("gpu_blocked") or {}))
+            out["next"] = {k: nxt[k] for k in ("route", "device", "why", "restart")}
+            out["spare"] = nxt["spare"]
+        except Exception as e:
+            out["next"] = {"route": "none", "device": None, "why": f"couldn't check ({e})", "restart": False}
+        out["setting"] = self.state.get("graphics") or {"mode": "auto"}
+        out["blocked"] = sorted(self.state.get("gpu_blocked") or {})
+        return out
+
     def gpu_held(self):
         """Whether the Windows that is running holds a graphics device:
         its memory can't be written to disk then (the device's own state
@@ -1497,9 +1517,7 @@ class Service:
             "office_installing": bool(self.state.get("office_install")),
             # {route, devices, why, restart, spare}: graphics for Windows
             # (prepare_graphics), with the setting and devices ruled out.
-            "gpu": dict({k: v for k, v in (self.state.get("gpu") or {}).items() if k in ("route", "devices", "why", "restart", "spare")},
-                        setting=self.state.get("graphics") or {"mode": "auto"},
-                        blocked=sorted(self.state.get("gpu_blocked") or {})),
+            "gpu": self.gpu_status(),
             "error": self.error,
             "computer_name": self.cfg["computer_name"] or self.state.get("computer_name", ""),
             "account": self.cfg["account"],
