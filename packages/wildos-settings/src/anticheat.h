@@ -43,6 +43,8 @@ class AntiCheat : public QObject
     // is missing, so signing can start at the code.
     Q_PROPERTY(bool signedNotApproved READ signedNotApproved NOTIFY changed)
     // Things to fix before the games will start.
+    // The start-up line settings are the thing left to fix.
+    Q_PROPERTY(bool startupDue READ startupDue NOTIFY changed)
     Q_PROPERTY(int fixCount READ fixCount NOTIFY changed)
     // The code queued for the blue screen, while it waits.
     Q_PROPERTY(QString code READ code NOTIFY changed)
@@ -66,6 +68,7 @@ public:
     int unsignedBuilt() const;
     bool signedNotApproved() const;
     int fixCount() const;
+    bool startupDue() const;
     QString code() const { return m_code; }
     bool approved() const { return m_approved; }
     bool skipped() const { return m_skipped; }
@@ -81,6 +84,9 @@ public:
     Q_INVOKABLE void sign();
     // Queue the key with this code. finished("enrol", ok) follows.
     Q_INVOKABLE void enrol(const QString &code);
+    // Epic's start-up line settings (lockdown, IOMMU translation, kexec
+    // off), the last thing to fix; needs a restart.
+    Q_INVOKABLE void setUpStartup();
     // Open Settings on Anti-cheat after the next restart, on that view
     // ("" for the page itself).
     Q_INVOKABLE void resumeAfterRestart(const QString &view);
@@ -96,6 +102,7 @@ Q_SIGNALS:
     void finished(const QString &what, bool ok);
 
 private:
+    int otherFixes() const;
     void readState();
     void writeState(const QVariantMap &state) const;
     void settle();

@@ -6,6 +6,9 @@
 #   sign    make the key if there is none, tell dkms to sign with it, and
 #           build every dkms driver again for the installed kernels so each
 #           carries the new signature. Exit 3 when a driver did not build.
+#   startup add what Epic's Debian setup puts on the start-up line
+#           (lockdown, IOMMU translation, kexec off) and update GRUB.
+#           Offered once everything else passes; takes a restart.
 #   enrol   queue the key for the firmware's MOK Manager (the blue screen at
 #           the next start-up). The one-time code is read from stdin, so it
 #           never shows in the process list. A request for this key that is
@@ -187,8 +190,33 @@ enrol)
     log "enrol: queued for the next start-up"
     step done
     ;;
+startup)
+    step grub
+    # Sorts after 40_wildos.cfg, so Standard's intel_iommu=on,igfx_off
+    # rewrite leaves this one alone. Lockdown only while Secure Boot is on
+    # when GRUB's menu is written (every kernel update writes it again):
+    # without Secure Boot the kernel may not trust this PC's driver key,
+    # and lockdown would then refuse a signed NVIDIA driver.
+    umask 022
+    cat > /etc/default/grub.d/90_wildos_anticheat.cfg <<'CFG'
+# Written by Wild OS Settings (Anti-cheat): what Easy Anti-Cheat looks for on
+# the start-up line, as in Epic's setup for Debian. Delete this file and run
+# update-grub to undo it.
+GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT iommu.passthrough=0 intel_iommu=on sysctl.kernel.kexec_load_disabled=1"
+if [ "$(od -An -tu1 -j4 -N1 /sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c 2>/dev/null | tr -d ' ')" = 1 ]; then
+    GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT lockdown=integrity"
+fi
+CFG
+    if command -v update-grub >/dev/null 2>&1; then
+        run update-grub || { log "startup: update-grub failed"; exit 5; }
+    else
+        run grub-mkconfig -o /boot/grub/grub.cfg || { log "startup: grub-mkconfig failed"; exit 5; }
+    fi
+    log "startup: start-up line set"
+    step done
+    ;;
 *)
-    echo "usage: $0 sign | enrol" >&2
+    echo "usage: $0 sign | enrol | startup" >&2
     exit 2
     ;;
 esac

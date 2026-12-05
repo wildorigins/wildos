@@ -65,6 +65,8 @@ PageScroll {
     readonly property string tpm: found.tpm || ""
     readonly property string iommu: found.iommu || ""
     readonly property bool lockdownOn: found.lockdown === "on"
+    // Older checks (before the start-up line was one) leave it out.
+    readonly property string startup: found.startup || ""
     readonly property bool nvidia: found.nvidia === true
     readonly property var others: found.unsigned || []
     readonly property bool intel: found.cpu !== "amd"
@@ -123,7 +125,9 @@ PageScroll {
         }
         function onFinished(what, ok) {
             if (!ok) {
-                notice.show(what === "sign" ? qsTr("The drivers were not signed") : qsTr("The key was not queued"), AntiCheat.error, true);
+                notice.show(what === "sign" ? qsTr("The drivers were not signed")
+                    : what === "startup" ? qsTr("The start-up settings were not changed")
+                    : qsTr("The key was not queued"), AntiCheat.error, true);
                 return;
             }
             if (what === "sign" && page.view === "sign") {
@@ -170,9 +174,12 @@ PageScroll {
                 title: qsTr("TPM 2.0"),
                 description: tpm === "missing"
                     ? qsTr("No TPM 2.0 chip was found. A few desktop motherboards take one as an add-on module. Laptops do not.")
+                    : tpm === "off" && found.tpm_old === true
+                    ? qsTr("This PC's TPM is the older version 1.2. Some firmware can switch it to 2.0. If yours cannot, these games will not start on this PC.")
                     : qsTr("A security chip that proves how the PC started."),
                 kind: checking ? "checking" : tpm === "on" ? "ok" : tpm === "missing" ? "missing" : "fix",
-                status: checking ? qsTr("Checking") : tpm === "on" ? qsTr("On") : tpm === "missing" ? qsTr("Not in this PC") : qsTr("Off"),
+                status: checking ? qsTr("Checking") : tpm === "on" ? qsTr("On") : tpm === "missing" ? qsTr("Not in this PC")
+                    : found.tpm_old === true ? qsTr("Version 1.2") : qsTr("Off"),
                 fixable: tpm === "off" && page.acState !== "cant" && page.acState !== "waiting",
                 pass: tpm === "on"
             };
@@ -206,6 +213,23 @@ PageScroll {
                 pass: !follows && lockdownOn
             };
         }
+        if (id === "startup") {
+            // Only to fix once everything else passes (AntiCheat::startupDue).
+            const later = startup !== "on" && !AntiCheat.startupDue;
+            return {
+                id: id,
+                title: qsTr("Start-up settings"),
+                description: later ? qsTr("Wild OS sets these up once everything above is done.")
+                    : startup === "restart" ? qsTr("Set up. Restart the PC to finish.")
+                    : qsTr("The settings Easy Anti-Cheat checks when the PC starts, as Epic sets them up for Debian."),
+                kind: checking ? "checking" : startup === "on" ? "ok" : later ? "follows" : startup === "restart" ? "waiting" : "fix",
+                status: checking ? qsTr("Checking") : startup === "on" ? qsTr("On") : later ? qsTr("Last step")
+                    : startup === "restart" ? qsTr("After restart") : qsTr("Off"),
+                accent: !later && startup === "restart",
+                fixable: !checking && !later && startup === "off" && !AntiCheat.busy,
+                pass: startup === "on"
+            };
+        }
         // Signed drivers.
         const waiting = page.acState === "waiting";
         const ok = !AntiCheat.needsSigning && others.length === 0;
@@ -230,7 +254,9 @@ PageScroll {
     }
 
     function fix(id) {
-        if (id === "drivers") {
+        if (id === "startup") {
+            AntiCheat.setUpStartup();
+        } else if (id === "drivers") {
             if (AntiCheat.needsSigning) {
                 startSigning();
             } else {
@@ -247,8 +273,9 @@ PageScroll {
     readonly property var mainRows: {
         const all = ["drivers", "secureboot", "tpm", "iommu"].map(id => row(id));
         const lockdown = row("lockdown");
+        const start = startup ? [row("startup")] : [];
         if (acState === "checking" || acState === "ready") {
-            return [row("secureboot"), row("tpm"), row("iommu"), lockdown, row("drivers")];
+            return [row("secureboot"), row("tpm"), row("iommu"), lockdown, row("drivers")].concat(start);
         }
         if (acState === "legacy") {
             return [row("secureboot"), lockdown].concat(["tpm", "iommu", "drivers"].map(id => row(id)));
@@ -260,10 +287,13 @@ PageScroll {
         // and with the checks that pass or fail once Secure Boot is on.
         const failing = all.filter(r => !r.pass);
         const passing = all.filter(r => r.pass);
+        // The start-up settings lead once they are the one thing left.
+        const startFirst = start.length > 0 && start[0].kind !== "follows";
         if (lockdown.kind === "follows") {
-            return failing.concat([lockdown]).concat(passing);
+            return startFirst ? start.concat(failing).concat([lockdown]).concat(passing) : failing.concat([lockdown]).concat(passing).concat(start);
         }
-        return lockdown.pass ? failing.concat(passing).concat([lockdown]) : failing.concat([lockdown]).concat(passing);
+        const rest = lockdown.pass ? failing.concat(passing).concat([lockdown]) : failing.concat([lockdown]).concat(passing);
+        return startFirst ? start.concat(rest) : rest.concat(start);
     }
     readonly property var missingRows: ["tpm", "iommu"].map(id => row(id)).filter(r => r.kind === "missing")
 
@@ -277,6 +307,12 @@ PageScroll {
         const graphics = nvidia && AntiCheat.needsSigning;
         const driver = AntiCheat.needsSigning || others.length > 0;
         const firmware = firmwareFixes + (iommu === "kept_off" ? 1 : 0);
+        if (!driver && firmware === 0 && startup === "restart") {
+            return qsTr("The start-up settings are set up. Restart the PC to finish.");
+        }
+        if (!driver && firmware === 0 && startup === "off") {
+            return qsTr("Wild OS can change the start-up settings for you. It takes a restart.");
+        }
         if (driver && firmware === 2) {
             return graphics ? qsTr("One is the graphics driver. Two are switches in your PC's firmware.")
                 : qsTr("One is a driver on this PC. Two are switches in your PC's firmware.");
@@ -305,7 +341,7 @@ PageScroll {
     // post or a message to whoever helps.
     function summary() {
         const lines = [qsTr("Anti-cheat checks on this PC")];
-        for (const r of [row("secureboot"), row("tpm"), row("iommu"), row("lockdown"), row("drivers")]) {
+        for (const r of [row("secureboot"), row("tpm"), row("iommu"), row("lockdown"), row("drivers"), row("startup")]) {
             lines.push(r.title + ": " + r.status);
         }
         for (const driver of others) {

@@ -7,7 +7,14 @@ signed in (no root needed), printed as one JSON object.
   tpm          on | off (there, but switched off or 1.2 only) | missing
   iommu        on | off | kept_off (Wild OS or the start-up line turns it
                off) | missing
+  tpm_old      the TPM there is version 1.2 (tpm is then "off": some
+               firmware can switch it to 2.0)
   lockdown     on | off
+  startup      on | restart (set up, waiting for a restart) | off: the
+               start-up line settings Epic's Debian setup adds (lockdown,
+               IOMMU translation, kexec off), which the anti-cheat reads
+               from the TPM's record of how the PC started, so settings
+               made later (Kicksecure's kexec sysctl) don't count
   cpu          intel | amd | other
   signing      the key dkms signs drivers built on this PC with:
                {cert, serial, state: enrolled | pending | not_enrolled |
@@ -80,6 +87,22 @@ def secure_boot():
     if efi_flag("SecureBoot"):
         return "on"
     return "setup" if efi_flag("SetupMode") else "off"
+
+
+STARTUP_FILE = "/etc/default/grub.d/90_wildos_anticheat.cfg"
+STARTUP_ARGS = ("iommu.passthrough=0", "sysctl.kernel.kexec_load_disabled=1")
+
+
+def startup(vendor):
+    args = read("/proc/cmdline").split()
+    wanted = list(STARTUP_ARGS) + (["intel_iommu=on"] if vendor == "intel" else [])
+    if all(arg in args for arg in wanted) and any(arg in args for arg in ("lockdown=integrity", "lockdown=confidentiality")):
+        return "on"
+    return "restart" if os.path.exists(STARTUP_FILE) else "off"
+
+
+def tpm_old():
+    return any(read(dev + "/tpm_version_major").strip() == "1" for dev in glob.glob("/sys/class/tpm/tpm*"))
 
 
 def tpm(flags):
@@ -246,7 +269,9 @@ def main():
         "secure_boot": secure_boot(),
         "tpm": tpm(flags),
         "iommu": iommu(flags),
+        "tpm_old": tpm_old(),
         "lockdown": lockdown(),
+        "startup": startup(vendor),
         "cpu": vendor,
         "kernel": kernel,
         "signing": sign,

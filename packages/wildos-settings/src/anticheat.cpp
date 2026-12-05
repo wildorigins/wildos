@@ -129,6 +129,20 @@ bool AntiCheat::signedNotApproved() const
 
 int AntiCheat::fixCount() const
 {
+    return otherFixes() + (startupDue() ? 1 : 0);
+}
+
+// The start-up line comes last, once everything else passes: its lockdown
+// is only written while Secure Boot is on, and the drivers have to be
+// signed before lockdown is forced.
+bool AntiCheat::startupDue() const
+{
+    return m_loaded && m_found.contains(QStringLiteral("startup"))
+        && m_found.value(QStringLiteral("startup")).toString() != QLatin1String("on") && otherFixes() == 0;
+}
+
+int AntiCheat::otherFixes() const
+{
     if (!m_loaded) {
         return 0;
     }
@@ -225,6 +239,11 @@ void AntiCheat::sign()
     runHelper(QStringLiteral("sign"), {});
 }
 
+void AntiCheat::setUpStartup()
+{
+    runHelper(QStringLiteral("startup"), {});
+}
+
 void AntiCheat::enrol(const QString &code)
 {
     runHelper(QStringLiteral("enrol"), code.toLatin1() + '\n');
@@ -245,6 +264,7 @@ void AntiCheat::runHelper(const QString &what, const QByteArray &input)
             {QStringLiteral("driver"), QT_TR_NOOP("Signing the drivers built on this PC")},
             {QStringLiteral("startup"), QT_TR_NOOP("Updating the start-up files")},
             {QStringLiteral("enrol"), QT_TR_NOOP("Asking the firmware to trust the key")},
+            {QStringLiteral("grub"), QT_TR_NOOP("Updating the start-up settings")},
         };
         while (m_helper->canReadLine()) {
             const QString line = QString::fromUtf8(m_helper->readLine()).trimmed();
@@ -262,6 +282,8 @@ void AntiCheat::runHelper(const QString &what, const QByteArray &input)
             m_error = tr("Nothing was changed because the password was not given.");
         } else if (exitCode == 3) {
             m_error = tr("A driver did not build again with the new key. The ones that did are signed; try again, or see /var/log/wildos/anticheat.log.");
+        } else if (exitCode != 0 && what == QLatin1String("startup")) {
+            m_error = tr("The start-up settings could not be changed. See /var/log/wildos/anticheat.log.");
         } else if (exitCode != 0 && what == QLatin1String("enrol")) {
             m_error = tr("The firmware could not be asked to trust the key. Try again after a restart.");
         } else if (exitCode != 0) {
