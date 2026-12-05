@@ -42,6 +42,8 @@ FocusScope {
     readonly property alias model: desktopModel
     readonly property bool iconsShown: primary && conf("showIcons", true)
     readonly property bool binFull: DeskOps.binCount > 0
+    // Questions, errors and Open with come up once, on the screen in use.
+    readonly property bool ownsDialogs: DeskOps.activeView ? DeskOps.activeView === view : primary
 
     // Medium is the design's 48px icon in a 92px tile on a 100px grid.
     // Large and small follow Windows' 96 and 32.
@@ -76,6 +78,7 @@ FocusScope {
 
     function pointerUsed() {
         keyboardUsed = false;
+        DeskOps.activeView = view;
     }
 
     // A press anywhere on the desktop takes the keyboard back from whatever
@@ -84,6 +87,7 @@ FocusScope {
     // is not enough: this item is a FocusScope, so it hands active focus
     // straight back to the child that had it.
     function takeFocus() {
+        DeskOps.activeView = view;
         const w = view.Window.window;
         const item = w ? w.activeFocusItem : null;
         if (item && item !== view) {
@@ -213,6 +217,7 @@ FocusScope {
     }
 
     function dropOnDesktop(drop) {
+        DeskOps.activeView = view;
         if (isOurs(drop)) {
             desktopModel.moveSelection(dragAnchorRow, drop.x - dragStart.x, drop.y - dragStart.y);
             drop.accept(Qt.MoveAction);
@@ -230,6 +235,7 @@ FocusScope {
     }
 
     function dropOnItem(row, drop) {
+        DeskOps.activeView = view;
         const target = desktopModel.urlAt(row);
         const urls = isOurs(drop) ? desktopModel.selectedUrls().filter(u => u.toString() !== target.toString()) : drop.urls;
         if (!urls || urls.length === 0) {
@@ -450,6 +456,7 @@ FocusScope {
     }
 
     function handleKey(event) {
+        DeskOps.activeView = view;
         const m = desktopModel;
         const ctrl = event.modifiers & Qt.ControlModifier;
         const shift = event.modifiers & Qt.ShiftModifier;
@@ -780,10 +787,14 @@ FocusScope {
     Connections {
         target: DeskOps
         function onFailed(message) {
-            errorDialog.show(message);
+            if (view.ownsDialogs) {
+                errorDialog.show(message);
+            }
         }
         function onChooseAppRequested(urls) {
-            view.chooseApp(urls);
+            if (view.ownsDialogs) {
+                view.chooseApp(urls);
+            }
         }
     }
 
@@ -794,6 +805,7 @@ FocusScope {
         PromptDialog {
             id: promptDialog
             host: promptHost
+            owner: view.ownsDialogs
         }
     }
 

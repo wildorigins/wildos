@@ -448,6 +448,23 @@ void DeskOps::ask(const QVariantMap &prompt, std::function<void(const QString &,
     }
 }
 
+void DeskOps::setActiveView(QObject *view)
+{
+    if (m_activeView == view) {
+        return;
+    }
+    if (m_activeView) {
+        disconnect(m_activeView, &QObject::destroyed, this, nullptr);
+    }
+    m_activeView = view;
+    // A screen unplugged takes its desktop with it; the primary screen's
+    // desktop then shows the questions.
+    if (view) {
+        connect(view, &QObject::destroyed, this, &DeskOps::activeViewChanged);
+    }
+    Q_EMIT activeViewChanged();
+}
+
 void DeskOps::answer(const QString &choice, bool applyToAll)
 {
     if (m_prompts.isEmpty()) {

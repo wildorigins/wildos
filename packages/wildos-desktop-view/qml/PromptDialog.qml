@@ -15,6 +15,8 @@ DeskDialog {
     readonly property string kind: p.kind ?? ""
     property bool all: false
     property bool answered: false
+    // Whether this screen's desktop shows the question (DesktopView.ownsDialogs).
+    property bool owner: true
 
     title: p.title ?? ""
     defaultAction: () => {
@@ -41,6 +43,9 @@ DeskDialog {
             prompt.all = false;
             prompt.answered = false;
             if ((next.kind ?? "").length > 0) {
+                if (!prompt.owner) {
+                    return;
+                }
                 prompt.p = next;
                 prompt.present();
             } else {

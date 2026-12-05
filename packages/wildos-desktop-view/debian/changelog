@@ -1,3 +1,10 @@
+wildos-desktop-view (0.1.29) trixie; urgency=medium
+
+  * With more than one screen, desktop questions such as Empty Recycle
+    Bin come up once, on the screen you used, instead of once per screen.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 05 Dec 2026 10:00:00 +0000
+
 wildos-desktop-view (0.1.28) trixie; urgency=medium
 
   * App shortcuts whose command KDE can't read, such as game launchers

@@ -4,6 +4,7 @@
 #include <KIO/OpenWithHandlerInterface>
 #include <KIO/UntrustedProgramHandlerInterface>
 #include <QObject>
+#include <QPointer>
 #include <QQmlEngine>
 #include <QSet>
 #include <QUrl>
@@ -69,6 +70,10 @@ class DeskOps : public QObject
     Q_PROPERTY(bool canPaste READ canPaste NOTIFY clipboardChanged)
     Q_PROPERTY(int binCount READ binCount NOTIFY binCountChanged)
     Q_PROPERTY(QVariantMap prompt READ prompt NOTIFY promptChanged)
+    // The screen's desktop the user last clicked, typed or dropped on. Every
+    // screen has a desktop of its own, and only this one shows the shared
+    // questions and errors, or each screen would show its own copy (#147).
+    Q_PROPERTY(QObject *activeView READ activeView WRITE setActiveView NOTIFY activeViewChanged)
     Q_PROPERTY(bool showExtensions READ showExtensions NOTIFY viewChanged)
     Q_PROPERTY(bool showHidden READ showHidden NOTIFY viewChanged)
     // What Ctrl+Z would take back: "delete", "move", "rename", or "" when
@@ -88,6 +93,8 @@ public:
     bool isCut(const QUrl &url) const { return m_cut.contains(url); }
     int binCount() const { return m_binCount; }
     QVariantMap prompt() const { return m_prompts.isEmpty() ? QVariantMap() : m_prompts.constFirst(); }
+    QObject *activeView() const { return m_activeView; }
+    void setActiveView(QObject *view);
     // Files' View > Show settings (wildosfilesrc), which the desktop follows
     // as Explorer's do on Windows.
     bool showExtensions() const { return m_showExtensions; }
@@ -145,6 +152,7 @@ Q_SIGNALS:
     void clipboardChanged();
     void binCountChanged();
     void promptChanged();
+    void activeViewChanged();
     void viewChanged();
     void edgeStacksChanged();
     void undoChanged();
@@ -175,6 +183,7 @@ private:
     int m_binCount = 0;
     QSet<QUrl> m_cut;
     QList<QVariantMap> m_prompts;
+    QPointer<QObject> m_activeView;
     QList<std::function<void(const QString &, bool)>> m_replies;
     bool m_showExtensions = false;
     bool m_showHidden = false;
