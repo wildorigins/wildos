@@ -19,7 +19,7 @@ import org.wildos.shell as WildOS
 //
 // The media keys bring up what is playing (MediaFlyout) in the pill's
 // place, and the volume keys show it above the pill while something plays,
-// as on Windows.
+// as on Windows, unless Settings > Sound turns that off.
 Window {
     id: osd
 
@@ -30,6 +30,8 @@ Window {
     property string osdAdditionalText
     property string icon
     property bool showingProgress: false
+    // MediaKeys, once built (see Component.onCompleted).
+    property var keys: null
 
     readonly property int level: showingProgress ? Math.round(Number(osdValue) || 0) : 0
     // Win+Space: Windows shows the keyboards in a small list above the
@@ -170,7 +172,7 @@ Window {
         }
         frame.blur = true;
         hold.restart();
-        if (icon.indexOf("audio-volume") === 0 && media.playing) {
+        if (icon.indexOf("audio-volume") === 0 && media.playing && (!keys || keys.withVolume !== false)) {
             media.show(true);
         } else if (media.visible) {
             media.abovePill = true;
@@ -197,6 +199,7 @@ Window {
     Component.onCompleted: {
         try {
             const keys = Qt.createQmlObject("import org.wildos.overlays; MediaKeys {}", osd, "MediaKeys");
+            osd.keys = keys;
             keys.pressed.connect(() => {
                 // The pill gives way to the media card, as on Windows.
                 osd.visible = false;

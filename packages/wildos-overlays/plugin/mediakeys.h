@@ -1,5 +1,7 @@
 #pragma once
 
+#include <KConfigWatcher>
+
 #include <QObject>
 #include <QQmlEngine>
 
@@ -12,15 +14,27 @@ class MediaKeys : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
+    // Settings > Sound > Show media controls with the volume: wildosrc
+    // [Sound] MediaWithVolume, on unless turned off (#148). Only the volume
+    // keys' card follows it; the media keys still show what is playing.
+    Q_PROPERTY(bool withVolume READ withVolume NOTIFY withVolumeChanged)
 
 public:
     explicit MediaKeys(QObject *parent = nullptr);
+    bool withVolume() const { return m_withVolume; }
 
 Q_SIGNALS:
     // kglobalaccel's name for the key: playpausemedia, nextmedia,
     // previousmedia, stopmedia, playmedia or pausemedia.
     void pressed(const QString &action);
+    void withVolumeChanged();
 
 private Q_SLOTS:
     void onShortcut(const QString &component, const QString &action, qlonglong timestamp);
+
+private:
+    void readSettings();
+
+    KConfigWatcher::Ptr m_watcher;
+    bool m_withVolume = true;
 };

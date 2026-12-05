@@ -450,6 +450,25 @@ PageScroll {
                         }
                     }
                 }
+
+                UI.SettingRow {
+                    id: mediaRow
+                    title: qsTr("Show media controls with the volume")
+                    description: qsTr("When you change the volume while something is playing, show what is playing above the volume bar")
+                    status: shown ? qsTr("On") : qsTr("Off")
+
+                    property bool shown: System.config("wildosrc", "Sound", "MediaWithVolume", true)
+
+                    UI.Toggle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        checked: mediaRow.shown
+                        Accessible.name: mediaRow.title
+                        onToggled: {
+                            mediaRow.shown = checked;
+                            System.setConfig("wildosrc", "Sound", "MediaWithVolume", checked);
+                        }
+                    }
+                }
             }
         }
     }

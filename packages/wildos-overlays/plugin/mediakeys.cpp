@@ -1,5 +1,8 @@
 #include "mediakeys.h"
 
+#include <KConfigGroup>
+#include <KSharedConfig>
+
 #include <QDBusConnection>
 #include <QFileInfo>
 
@@ -18,6 +21,23 @@ MediaKeys::MediaKeys(QObject *parent)
     // unique name, and only it emits on this path and interface.
     QDBusConnection::sessionBus().connect(QString(), QStringLiteral("/component/mediacontrol"), QStringLiteral("org.kde.kglobalaccel.Component"),
                                           QStringLiteral("globalShortcutPressed"), this, SLOT(onShortcut(QString, QString, qlonglong)));
+
+    m_watcher = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("wildosrc")));
+    connect(m_watcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+        if (group.name() == QLatin1String("Sound")) {
+            readSettings();
+        }
+    });
+    readSettings();
+}
+
+void MediaKeys::readSettings()
+{
+    const bool on = KSharedConfig::openConfig(QStringLiteral("wildosrc"))->group(QStringLiteral("Sound")).readEntry("MediaWithVolume", true);
+    if (on != m_withVolume) {
+        m_withVolume = on;
+        Q_EMIT withVolumeChanged();
+    }
 }
 
 void MediaKeys::onShortcut(const QString &component, const QString &action, qlonglong timestamp)

@@ -1,3 +1,10 @@
+wildos-branding (0.1.171) trixie; urgency=medium
+
+  * The volume pop-up leaves out the media card when Show media controls
+    with the volume is off in Settings > Sound.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 05 Dec 2026 10:30:00 +0000
+
 wildos-branding (0.1.170) trixie; urgency=medium
 
   * When the last notification is cleared, the "You're all caught up" message
