@@ -46,6 +46,9 @@ class Keyboard : public QObject
     Q_PROPERTY(bool downloading READ downloading NOTIFY methodChanged)
     Q_PROPERTY(QString downloadStep READ downloadStep NOTIFY methodChanged)
     Q_PROPERTY(QString downloadError READ downloadError NOTIFY methodChanged)
+    // The keyboard has a backlight Plasma can set (wildos-access turns it
+    // off after wildosrc [KeyboardLight] OffAfter seconds without use).
+    Q_PROPERTY(bool hasLight READ hasLight CONSTANT)
 
 public:
     explicit Keyboard(QObject *parent = nullptr);
@@ -68,6 +71,7 @@ public:
     bool downloading() const { return m_process != nullptr; }
     QString downloadStep() const { return m_step; }
     QString downloadError() const { return m_error; }
+    bool hasLight() const;
 
     // Every layout and variant XKB knows, as { layout, variant, method,
     // name }, sorted by name, with the typing methods among them. Read once,

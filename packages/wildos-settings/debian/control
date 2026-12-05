@@ -9,6 +9,7 @@ Build-Depends:
  qt6-declarative-dev,
  libkf6kcmutils-dev,
  libkf6config-dev,
+ libkf6idletime-dev,
  libkf6archive-dev,
  qt6-svg-dev,
  libkf6coreaddons-dev,

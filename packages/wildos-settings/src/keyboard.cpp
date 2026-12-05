@@ -514,6 +514,17 @@ void Keyboard::add(const QString &layout, const QString &variant, const QString 
     }
 }
 
+bool Keyboard::hasLight() const
+{
+    const QDBusMessage reply = QDBusConnection::sessionBus().call(
+        QDBusMessage::createMethodCall(QStringLiteral("org.kde.Solid.PowerManagement"),
+                                       QStringLiteral("/org/kde/Solid/PowerManagement/Actions/KeyboardBrightnessControl"),
+                                       QStringLiteral("org.kde.Solid.PowerManagement.Actions.KeyboardBrightnessControl"),
+                                       QStringLiteral("keyboardBrightnessMax")),
+        QDBus::Block, 2000);
+    return reply.type() == QDBusMessage::ReplyMessage && !reply.arguments().isEmpty() && reply.arguments().constFirst().toInt() > 0;
+}
+
 bool Keyboard::methodMissing() const
 {
     return std::any_of(m_layouts.cbegin(), m_layouts.cend(), [](const Layout &l) {

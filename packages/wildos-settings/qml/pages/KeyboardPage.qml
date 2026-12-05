@@ -162,6 +162,54 @@ PageScroll {
         }
     }
 
+    // Laptops with a keyboard backlight: how long it stays on without use,
+    // as on Windows laptops (wildos-access turns it off and back on). The
+    // Fn keys still set how bright it is.
+    ColumnLayout {
+        Layout.fillWidth: true
+        spacing: 10
+        visible: Keyboard.hasLight
+
+        SectionTitle {
+            text: qsTr("Keyboard light")
+        }
+
+        UI.Card {
+            Layout.fillWidth: true
+
+            Column {
+                width: parent.width
+
+                UI.SettingRow {
+                    id: lightRow
+                    title: qsTr("Turn the keyboard light off")
+                    description: qsTr("When you haven't typed or moved the pointer for a while. It comes back on at the next key press.")
+
+                    // Matches KeyboardLight::defaultSeconds in wildos-access.
+                    property int seconds: System.config("wildosrc", "KeyboardLight", "OffAfter", 30)
+
+                    UI.ComboBox {
+                        anchors.verticalCenter: parent.verticalCenter
+                        Accessible.name: qsTr("Turn the keyboard light off")
+                        model: [
+                            { value: 5, text: qsTr("After 5 seconds") },
+                            { value: 10, text: qsTr("After 10 seconds") },
+                            { value: 30, text: qsTr("After 30 seconds") },
+                            { value: 60, text: qsTr("After 1 minute") },
+                            { value: 300, text: qsTr("After 5 minutes") },
+                            { value: 0, text: qsTr("Never") }
+                        ]
+                        currentIndex: Math.max(0, model.findIndex(o => o.value === lightRow.seconds))
+                        onActivated: index => {
+                            lightRow.seconds = model[index].value;
+                            System.setConfig("wildosrc", "KeyboardLight", "OffAfter", model[index].value);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     ColumnLayout {
         Layout.fillWidth: true
         spacing: 10
