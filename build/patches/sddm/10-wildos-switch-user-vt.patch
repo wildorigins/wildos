@@ -1,0 +1,34 @@
+Description: Wild OS: don't start a second greeter on a VT a session holds
+ Switch user picks a VT by asking logind which sessions use each tty, by
+ name. A Wayland session that signed in automatically has no TTY name in
+ logind, only its VT number, so tty1 looked free, the new greeter could not
+ take it and the screen stayed on the locked session's VT with nothing
+ answering (KDE bug 496959, Wild OS #151). Sessions now count by VT number
+ too.
+Author: Wild OS Developers <dev@wildos.io>
+Bug-KDE: https://bugs.kde.org/show_bug.cgi?id=496959
+Forwarded: no
+
+--- a/src/daemon/Display.cpp
++++ b/src/daemon/Display.cpp
+@@ -59,6 +59,9 @@
+ namespace SDDM {
+     bool isTtyInUse(const QString &desiredTty) {
+         if (Logind::isAvailable()) {
++            bool isNumber = false;
++            const uint desiredVt = QStringView(desiredTty).mid(3).toUInt(&isNumber);
++
+             OrgFreedesktopLogin1ManagerInterface manager(Logind::serviceName(), Logind::managerPath(), QDBusConnection::systemBus());
+             auto reply = manager.ListSessions();
+             reply.waitForFinished();
+@@ -66,7 +69,9 @@
+             const auto info = reply.value();
+             for(const SessionInfo &s : info) {
+                 OrgFreedesktopLogin1SessionInterface session(Logind::serviceName(), s.sessionPath.path(), QDBusConnection::systemBus());
+-                if (desiredTty == session.tTY() && session.state() != QLatin1String("closing")) {
++                const bool sameTty = desiredTty == session.tTY()
++                    || (isNumber && desiredVt > 0 && session.vTNr() == desiredVt);
++                if (sameTty && session.state() != QLatin1String("closing")) {
+                     qDebug() << "tty" << desiredTty << "already in use by" << session.user().path.path() << session.state()
+                                       << session.display() << session.desktop() << session.vTNr();
+                     return true;

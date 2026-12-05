@@ -1073,6 +1073,57 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
+# SDDM with the patch from build/patches/sddm: Switch user on the lock
+# screen picks a VT no session holds, counting sessions by VT number as well
+# as tty name. A Wayland session that signed in automatically has only the
+# number, so the new greeter took its VT and the PC froze (#151).
+(
+    cd "$WORK"
+    version=$(apt-cache policy sddm | sed -n 's/^  Candidate: //p')
+    if [ -z "$version" ] || [ "$version" = "(none)" ]; then
+        apt-get update -qq
+        version=$(apt-cache policy sddm | sed -n 's/^  Candidate: //p')
+    fi
+    stamp=$(cat "$SRC"/build/patches/sddm/*.patch | sha256sum | cut -c1-12)
+    cached="$REBUILDS/sddm/$version$(wildos_suffix sddm)-$stamp"
+    if [ ! -d "$cached" ]; then
+        log "Building patched SDDM $version"
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "sddm=$version" >/dev/null
+        rm -rf sddm-src && mkdir sddm-src && cd sddm-src
+        apt-get source -qq "sddm=$version" >/dev/null
+        cd sddm-*/
+        mkdir -p debian/patches
+        for patch in "$SRC"/build/patches/sddm/*.patch; do
+            cp "$patch" debian/patches/
+            basename "$patch" >> debian/patches/series
+        done
+        {
+            printf 'sddm (%s%s) %s; urgency=medium
+
+' "$version" "$(wildos_suffix sddm)" "$SUITE"
+            printf '  * Wild OS patches: %s
+
+' "$(cd "$SRC/build/patches/sddm" && ls *.patch | tr '
+' ' ')"
+            printf ' -- Wild OS Developers <dev@wildos.io>  %s
+
+' "$(date -R)"
+            cat debian/changelog
+        } > debian/changelog.new
+        mv debian/changelog.new debian/changelog
+        DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
+        fill="$cached.part.$BASHPID"
+        rm -rf "$fill" && mkdir -p "$fill"
+        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        rm -f "$fill"/*dbgsym*
+        cd "$WORK" && rm -rf sddm-src
+        # Another build may have made the same one meanwhile; either copy is good.
+        mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
+    fi
+    cp "$cached"/*.deb "$WORK/repo/"
+)
 # kactivitymanagerd, which keeps the recent files history, with the patch
 # from build/patches/kactivitymanagerd: Forget Recent Files on one app's
 # taskbar menu forgets only that app's files instead of emptying Start's
