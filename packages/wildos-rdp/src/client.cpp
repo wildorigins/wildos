@@ -178,6 +178,13 @@ struct ClientCallbacks {
         (void)freerdp_settings_set_bool(settings, FreeRDP_GfxH264, FALSE);
         (void)freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444, FALSE);
         (void)freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444v2, FALSE);
+        // For trying full-colour video compression (AVC444) where Windows
+        // has a graphics card to do it, without changing anyone else's.
+        if (qEnvironmentVariableIsSet("WILDOS_RDP_AVC444")) {
+            (void)freerdp_settings_set_bool(settings, FreeRDP_GfxH264, TRUE);
+            (void)freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444, TRUE);
+            (void)freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444v2, TRUE);
+        }
         return TRUE;
     }
 
