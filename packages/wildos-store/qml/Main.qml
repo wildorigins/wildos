@@ -141,6 +141,11 @@ UI.AppWindow {
     // Get on a Flathub app whose choices are known asks first
     // (StoreConsent.dc.html). True when the dialog took over.
     function requestInstall(app) {
+        if (app && !app.installed && app.vendorOnly) {
+            root.vendorApp = app;
+            vendorDialog.open();
+            return true;
+        }
         if (app && !app.installed && app.source === "flatpak" && app.consentItems.length > 0) {
             consent.ask(app);
             return true;
@@ -677,6 +682,28 @@ UI.AppWindow {
 
     ConsentDialog {
         id: consent
+    }
+
+    // Get on an app the Store sends to its maker (curated vendorOnly).
+    property var vendorApp: null
+    UI.Dialog {
+        id: vendorDialog
+        title: root.vendorApp ? root.vendorApp.adviceLinkText : ""
+        text: root.vendorApp ? root.vendorApp.advice : ""
+        buttons: [
+            UI.Button {
+                text: qsTr("Cancel")
+                onClicked: vendorDialog.close()
+            },
+            UI.Button {
+                kind: "primary"
+                text: qsTr("Open the download page")
+                onClicked: {
+                    vendorDialog.close();
+                    Qt.openUrlExternally(root.vendorApp.adviceLink);
+                }
+            }
+        ]
     }
 
     UI.Dialog {

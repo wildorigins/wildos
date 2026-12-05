@@ -725,6 +725,7 @@ void Catalog::loadCurated()
         c.adviceLinkText = o.value(QStringLiteral("adviceLinkText")).toString();
         c.chip = o.value(QStringLiteral("chip")).toString();
         c.optional = o.value(QStringLiteral("optional")).toBool();
+        c.vendorOnly = o.value(QStringLiteral("vendorOnly")).toBool();
         c.swapTitle = o.value(QStringLiteral("swapTitle")).toString();
         c.swapText = o.value(QStringLiteral("swapText")).toString();
         c.description = o.value(QStringLiteral("description")).toString();

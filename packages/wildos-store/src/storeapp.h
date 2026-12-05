@@ -34,6 +34,7 @@ class StoreApp : public QObject
     Q_PROPERTY(QString advice READ advice NOTIFY dataChanged)
     Q_PROPERTY(QString adviceLink READ adviceLink NOTIFY dataChanged)
     Q_PROPERTY(QString adviceLinkText READ adviceLinkText NOTIFY dataChanged)
+    Q_PROPERTY(bool vendorOnly READ vendorOnly NOTIFY dataChanged)
     Q_PROPERTY(QString chip READ chip NOTIFY dataChanged)
     Q_PROPERTY(QString swapTitle READ swapTitle NOTIFY dataChanged)
     Q_PROPERTY(QString swapText READ swapText NOTIFY dataChanged)
@@ -118,6 +119,7 @@ public:
     QString advice() const;
     QString adviceLink() const;
     QString adviceLinkText() const;
+    bool vendorOnly() const;
     QString chip() const;
     QString swapTitle() const;
     QString swapText() const;

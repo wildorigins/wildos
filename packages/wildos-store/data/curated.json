@@ -244,7 +244,8 @@
         },
         {
             "key": "steam",
-      "advice": "Wild OS recommends Steam from Valve. This version comes from Flathub and runs your games in a sandbox, which can stop Steam Input reaching your controller and some overlays from working. Valve's own Steam has none of these limits.",
+      "advice": "Wild OS recommends getting Steam straight from Valve. The Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Download it from Valve's site and open the file, and the Store installs it.",
+      "vendorOnly": true,
       "adviceLink": "https://store.steampowered.com/about/",
       "adviceLinkText": "Get Steam from Valve",
             "ids": [

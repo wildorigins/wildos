@@ -438,6 +438,12 @@ CURATED_FIELD(advice, advice)
 CURATED_FIELD(adviceLink, adviceLink)
 CURATED_FIELD(adviceLinkText, adviceLinkText)
 CURATED_FIELD(chip, chip)
+
+bool StoreApp::vendorOnly() const
+{
+    const Record *r = m_catalog->record(m_key);
+    return r && r->curated && r->curated->vendorOnly && !r->curated->adviceLink.isEmpty();
+}
 CURATED_FIELD(swapTitle, swapTitle)
 CURATED_FIELD(swapText, swapText)
 

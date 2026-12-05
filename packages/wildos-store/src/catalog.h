@@ -47,6 +47,10 @@ struct Curated {
     QString advice;
     QString adviceLink;
     QString adviceLinkText;
+    // Only from its maker (Steam from Valve): Get opens adviceLink instead
+    // of installing, as the Flathub version breaks controllers and
+    // anti-cheat games. A copy already installed is left alone.
+    bool vendorOnly = false;
     QString chip;
     // One of ours that does not come with Wild OS: offered, never put on
     // a PC by Reinstall all.

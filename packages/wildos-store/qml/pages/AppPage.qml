@@ -631,7 +631,7 @@ PageFlick {
     // where to get the one Wild OS recommends.
     Column {
         Layout.fillWidth: true
-        visible: page.app !== null && page.sandboxed && page.app.advice.length > 0
+        visible: page.app !== null && page.app.advice.length > 0 && (page.sandboxed || page.app.vendorOnly)
         spacing: 4
 
         UI.Label {
