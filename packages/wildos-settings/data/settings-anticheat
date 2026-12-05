@@ -233,6 +233,9 @@ startup)
 # Written by Wild OS Settings (Anti-cheat): what Easy Anti-Cheat looks for on
 # the start-up line, as in Epic's setup for Debian. Delete this file and run
 # update-grub to undo it.
+# wildos-anticheat 2
+# The anti-cheat reads the first intel_iommu= and wants exactly "on".
+GRUB_CMDLINE_LINUX="$(printf '%s\n' "$GRUB_CMDLINE_LINUX" | sed 's/intel_iommu=on,igfx_off/intel_iommu=on/g')"
 GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT iommu.passthrough=0 intel_iommu=on sysctl.kernel.kexec_load_disabled=1"
 if [ "$(od -An -tu1 -j4 -N1 /sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c 2>/dev/null | tr -d ' ')" = 1 ]; then
     GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT lockdown=integrity"

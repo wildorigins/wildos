@@ -99,10 +99,14 @@ STARTUP_ARGS = ("iommu.passthrough=0", "sysctl.kernel.kexec_load_disabled=1")
 
 def startup(vendor):
     args = read("/proc/cmdline").split()
-    wanted = list(STARTUP_ARGS) + (["intel_iommu=on"] if vendor == "intel" else [])
-    if all(arg in args for arg in wanted) and any(arg in args for arg in ("lockdown=integrity", "lockdown=confidentiality")):
+    # Easy Anti-Cheat takes the first intel_iommu= it finds, on AMD too,
+    # and wants exactly "on" (Standard's "on,igfx_off" failed, #149).
+    first = next((arg for arg in args if arg.startswith("intel_iommu=")), None)
+    if (all(arg in args for arg in STARTUP_ARGS) and first == "intel_iommu=on"
+            and any(arg in args for arg in ("lockdown=integrity", "lockdown=confidentiality"))):
         return "on"
-    return "restart" if os.path.exists(STARTUP_FILE) else "off"
+    # A file from before the igfx_off fix needs writing again.
+    return "restart" if "wildos-anticheat 2" in read(STARTUP_FILE) else "off"
 
 
 def service():

@@ -1,3 +1,10 @@
+wildos-base (0.1.32) trixie; urgency=medium
+
+  * Intel graphics skip IOMMU translation only on Intel processors, and not
+    once anti-cheat is set up, as Easy Anti-Cheat refuses that setting.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 05 Dec 2026 14:45:00 +0000
+
 wildos-base (0.1.31) trixie; urgency=medium
 
   * Starting the PC shows only the maker's logo and then the Wild OS boot
