@@ -510,7 +510,7 @@ void TypingFollower::follow(uint index)
         }
         return;
     }
-    if (setEngineMethod(engine, TypingMethods::methodName(method))) {
+    if (TypingMethods::hasMethodSetting(engine) && setEngineMethod(engine, TypingMethods::methodName(method))) {
         call(QStringLiteral("ReloadAddonConfig"), {engine});
     }
     // Typing off (Fcitx's plain keyboard) after a restart: if the person

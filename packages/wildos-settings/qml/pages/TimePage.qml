@@ -93,6 +93,15 @@ PageScroll {
             }
 
             UI.SettingRow {
+                visible: Pages.exists("typingmethods")
+                iconName: "language"
+                title: qsTr("Typing methods")
+                description: qsTr("Chinese, Japanese, Korean, Bangla, Hindi, Vietnamese and more")
+                chevron: true
+                onClicked: Navigator.open("typingmethods")
+            }
+
+            UI.SettingRow {
                 visible: Pages.exists("keyboard")
                 iconName: "keyboard"
                 title: qsTr("Keyboard layouts")

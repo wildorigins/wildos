@@ -1,0 +1,15 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: OpenBangla Keyboard
+Source: https://github.com/OpenBangla/OpenBangla-Keyboard
+
+Files: *
+Copyright: OpenBangla Team
+License: GPL-3+
+ On Debian systems the full text of the GNU General Public License version 3
+ is in /usr/share/common-licenses/GPL-3.
+
+Files: src/engine/riti/*
+Copyright: OpenBangla Team
+License: MPL-2.0
+ On Debian systems the full text of the Mozilla Public License 2.0 is in
+ /usr/share/common-licenses/MPL-2.0.

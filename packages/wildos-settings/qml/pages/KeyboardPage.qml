@@ -99,6 +99,23 @@ PageScroll {
                 }
             }
         }
+
+        UI.Card {
+            Layout.fillWidth: true
+            visible: Pages.exists("typingmethods")
+
+            Column {
+                width: parent.width
+
+                UI.SettingRow {
+                    iconName: "language"
+                    title: qsTr("Typing methods")
+                    description: qsTr("Chinese, Japanese, Korean, Bangla, Hindi, Vietnamese and more")
+                    chevron: true
+                    onClicked: Navigator.open("typingmethods")
+                }
+            }
+        }
     }
 
     // A typing method such as Vietnamese (Telex) is fetched the first time
@@ -108,7 +125,7 @@ PageScroll {
         iconName: "keyboard"
         warning: !Keyboard.downloading
         spinning: Keyboard.downloading
-        title: Keyboard.downloading ? Keyboard.downloadStep : qsTr("Vietnamese typing needs a download")
+        title: Keyboard.downloading ? Keyboard.downloadStep : qsTr("A typing method needs a download")
         description: Keyboard.downloading ? qsTr("This takes a minute.")
             : Keyboard.downloadError.length > 0 ? Keyboard.downloadError
             : qsTr("Wild OS downloads the typing method once, then Windows key + Space switches to it.")

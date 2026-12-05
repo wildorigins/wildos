@@ -1,14 +1,18 @@
 #!/bin/sh
-# The typing methods some languages need on top of a keyboard layout, such as
-# Telex and VNI for Vietnamese, fetched the first time someone adds one in
-# Settings > Devices > Keyboard, as Windows fetches a language's keyboards.
+# The typing methods some languages need on top of a keyboard layout (Telex
+# and VNI for Vietnamese, Pinyin, Japanese, Korean, Bangla's Avro Phonetic
+# and others), fetched the first time someone adds one in Settings > Time
+# and language > Typing methods, as Windows fetches a language's keyboards.
 # Fcitx 5 does the typing; Wild OS's session service (wildos-access) hands it
 # to KWin and turns it on and off as the layout changes. Runs as root through
 # pkexec (org.wildos.settings.input-method).
 #
-#   install ENGINE   install Fcitx 5 and the engine. ENGINE is lotus
-#                    (Vietnamese; bamboo, what Wild OS used before, still
-#                    works). Exit 6 when the download failed.
+#   install ENGINE   install Fcitx 5 and the engine: lotus (Vietnamese;
+#                    bamboo, what Wild OS used before, still works),
+#                    chinese (Pinyin), chewing (Zhuyin), mozc (Japanese),
+#                    hangul (Korean), openbangla (Bangla, Wild OS's own
+#                    build) or m17n (Indian languages). Exit 6 when the
+#                    download failed.
 #   move             PCs where someone has Telex or VNI get Lotus (they
 #                    had Bamboo before) and its server for each of them.
 #                    Run by wildos-settings' postinst once its update has
@@ -76,6 +80,12 @@ install)
     case "${2:-}" in
     lotus) packages=$LOTUS ;;
     bamboo) packages="fcitx5 fcitx5-bamboo" ;;
+    chinese) packages="fcitx5 fcitx5-chinese-addons fcitx5-frontend-gtk3" ;;
+    chewing) packages="fcitx5 fcitx5-chewing fcitx5-frontend-gtk3" ;;
+    mozc) packages="fcitx5 fcitx5-mozc fcitx5-frontend-gtk3" ;;
+    hangul) packages="fcitx5 fcitx5-hangul fcitx5-frontend-gtk3" ;;
+    openbangla) packages="fcitx5 fcitx5-openbangla fcitx5-frontend-gtk3" ;;
+    m17n) packages="fcitx5 fcitx5-m17n fcitx5-frontend-gtk3" ;;
     *) echo "unknown engine: ${2:-}" >&2; exit 2 ;;
     esac
     export WILDOS_RESTORE_LABEL="Before adding a typing method"
@@ -116,7 +126,7 @@ move)
     log "move: done"
     ;;
 *)
-    echo "usage: $0 install lotus|bamboo, or $0 move" >&2
+    echo "usage: $0 install lotus|bamboo|chinese|chewing|mozc|hangul|openbangla|m17n, or $0 move" >&2
     exit 2
     ;;
 esac

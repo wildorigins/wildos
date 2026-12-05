@@ -1,0 +1,6 @@
+# What Wild OS builds OpenBangla's Fcitx 5 engine from: the develop branch
+# (master has no Fcitx 5 support yet) and its two submodules, each as a
+# tarball checked against its SHA-256. name, version, URL, SHA-256.
+openbangla 3.0.0~git20261017 https://github.com/OpenBangla/OpenBangla-Keyboard/archive/eea66aff18ac14cc43fa1273afd68729be5b5e67.tar.gz 1511f3dbdc09f7220d2d24944b70759bd3b77f6b8c88c157b2ed2f9eec1c2ec1
+riti - https://github.com/OpenBangla/riti/archive/afee54a79e230165d38f6b17161cd8ff971e1c49.tar.gz 37245bb9691c3ca15667f46d3fb06a24cbf04220492e3ea2e34d9b90e6c817d4
+corrosion - https://github.com/corrosion-rs/corrosion/archive/f88df62d022d5a3a51118b0c8871f5d6b38a4771.tar.gz 78bb1b57bcc2187a16fba7fd446d4eaca41c724dfaa9bc30891d543762f2deeb

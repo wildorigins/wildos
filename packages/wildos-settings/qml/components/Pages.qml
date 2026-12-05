@@ -240,6 +240,11 @@ QtObject {
         "formatsadvanced": { title: QT_TR_NOOP("More format options"), parent: "language", icon: "language", component: "FormatsPage",
             description: QT_TR_NOOP("Numbers, time, money and measurements separately"),
             keywords: "number format currency format date format time format date order 12 hour 24 hour clock am pm first day of the week measurement units metric imperial paper size a4 letter file sizes" },
+        // Languages typed through a method on the English keys, apart from
+        // the keyboard layouts so neither list buries the other.
+        "typingmethods": { title: QT_TR_NOOP("Typing methods"), parent: "time", icon: "language", component: "TypingMethodsPage",
+            description: QT_TR_NOOP("Chinese, Japanese, Korean, Bangla, Hindi, Vietnamese and more"),
+            keywords: "typing method input method ime fcitx chinese pinyin simplified traditional zhuyin bopomofo chewing japanese romaji hiragana kanji mozc korean hangul bangla bengali avro phonetic openbangla hindi marathi tamil telugu indian devanagari transliteration itrans vietnamese telex vni tieng viet" },
         "typing": { title: QT_TR_NOOP("Typing"), parent: "time", icon: "pencil", component: "TypingPage",
             description: QT_TR_NOOP("Spell checking and your dictionary"),
             keywords: "typing spelling spell check spellcheck spelling language dictionary misspelt misspelled words" },

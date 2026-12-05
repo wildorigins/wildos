@@ -985,6 +985,62 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
+# OpenBangla Keyboard's Fcitx 5 engine (fcitx5-openbangla), behind Settings'
+# Bangla (Avro Phonetic) typing method. Debian doesn't carry it and
+# OpenBangla only publishes IBus builds, so it is built from the commits in
+# build/patches/fcitx5-openbangla/source (OpenBangla's develop branch and its
+# riti and corrosion submodules, each checked against its SHA-256), with the
+# Debian packaging and Cargo.lock files kept beside it. The lock files pin
+# crate versions Debian's Rust can build. Cached like Lotus.
+(
+    cd "$WORK"
+    package=fcitx5-openbangla
+    dir="$SRC/build/patches/fcitx5-openbangla"
+    version=$(awk '$1 == "openbangla" { print $2 }' "$dir/source")-1
+    stamp=$(find "$dir" -type f | sort | xargs cat | sha256sum | cut -c1-12)
+    cached="$REBUILDS/fcitx5-openbangla/$version$(wildos_suffix fcitx5-openbangla)-$stamp"
+    if [ ! -d "$cached" ]; then
+        log "Building OpenBangla $version"
+        rm -rf openbangla-src && mkdir openbangla-src && cd openbangla-src
+        grep -v '^#' "$dir/source" | while read -r name _ url sum; do
+            python3 -I -c 'import sys, urllib.request, shutil
+with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "wb") as f:
+    shutil.copyfileobj(r, f, 1 << 20)' "$url" "$name.tar.gz"
+            echo "$sum  $name.tar.gz" | sha256sum -c --quiet
+            mkdir "$name" && tar xzf "$name.tar.gz" -C "$name" --strip-components=1
+        done
+        rmdir openbangla/src/engine/riti openbangla/cmake/corrosion-rs 2>/dev/null || true
+        mv riti openbangla/src/engine/riti
+        mv corrosion openbangla/cmake/corrosion-rs
+        cp "$dir/platform-Cargo.lock" openbangla/src/platform/Cargo.lock
+        cp "$dir/riti-Cargo.lock" openbangla/src/engine/riti/Cargo.lock
+        cd openbangla
+        cp -r "$dir/debian" debian
+        chmod 0755 debian/rules
+        DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq ./ >/dev/null
+        {
+            printf '%s (%s%s) %s; urgency=medium
+
+' "$package" "$version" "$(wildos_suffix fcitx5-openbangla)" "$SUITE"
+            printf '  * Wild OS build of OpenBangla Keyboard %s.
+
+' "$version"
+            printf ' -- Wild OS Developers <dev@wildos.io>  %s
+
+' "$(date -R)"
+            cat debian/changelog
+        } > debian/changelog.new
+        mv debian/changelog.new debian/changelog
+        DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
+        fill="$cached.part.$BASHPID"
+        rm -rf "$fill" && mkdir -p "$fill"
+        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        rm -f "$fill"/*dbgsym*
+        cd "$WORK" && rm -rf openbangla-src
+        mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
+    fi
+    cp "$cached"/*.deb "$WORK/repo/"
+)
 # KXmlGui, the main window framework of KDE's apps, with the patch from
 # build/patches/kxmlgui: windows with a hamburger menu start without their
 # menu bar, so every app has a slim header. Republished +wildos1 like KIO.

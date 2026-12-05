@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QFile>
+#include <QList>
 #include <QString>
 #include <QStringList>
 
@@ -15,9 +16,67 @@ inline const char *configKey()
     return "WildOSInputMethods";
 }
 
+// Every typing method Wild OS offers, in the order Settings lists them.
+// The keys are US English for all of them: Fcitx turns what is typed into
+// the language's own script.
+//   id        what kxkbrc keeps (WildOSInputMethods)
+//   engine    the Fcitx 5 input method that types it
+//   download  what settings-input-method installs for it
+//   language  ISO code: the indicator's short name and the shell's label
+struct Method {
+    const char *id;
+    const char *engine;
+    const char *download;
+    const char *language;
+};
+
+inline const QList<Method> &all()
+{
+    static const QList<Method> list = {
+        // Lotus types straight into the app, with no underlined word
+        // waiting to be finished, which is what Vietnamese typists on
+        // Windows know.
+        {"telex", "lotus", "lotus", "vi"},
+        {"vni", "lotus", "lotus", "vi"},
+        // Simplified Chinese with Pinyin, as Microsoft Pinyin does.
+        {"pinyin", "pinyin", "chinese", "zh"},
+        // Traditional Chinese with Zhuyin (Bopomofo), as in Taiwan.
+        {"zhuyin", "chewing", "chewing", "zh"},
+        // Mozc, the open source Google Japanese Input.
+        {"japanese", "mozc", "mozc", "ja"},
+        {"korean", "hangul", "hangul", "ko"},
+        // Avro Phonetic, how most of Bangladesh types Bangla: a word typed
+        // in English letters as it sounds.
+        {"bangla-avro", "openbangla", "openbangla", "bn"},
+        // The same idea for Indian languages, through m17n's ITRANS
+        // transliteration.
+        {"hindi", "m17n_hi_itrans", "m17n", "hi"},
+        {"marathi", "m17n_mr_itrans", "m17n", "mr"},
+        {"tamil", "m17n_ta_itrans", "m17n", "ta"},
+        {"telugu", "m17n_te_itrans", "m17n", "te"},
+    };
+    return list;
+}
+
+inline const Method *find(const QString &method)
+{
+    for (const Method &m : all()) {
+        if (method == QLatin1String(m.id)) {
+            return &m;
+        }
+    }
+    return nullptr;
+}
+
+// The Fcitx addon an engine comes in: m17n carries a whole family.
+inline QString addonOf(const QString &engine)
+{
+    return engine.startsWith(QLatin1String("m17n_")) ? QStringLiteral("m17n") : engine;
+}
+
 inline bool installed(const QString &engine)
 {
-    return !engine.isEmpty() && QFile::exists(QStringLiteral("/usr/share/fcitx5/addon/") + engine + QStringLiteral(".conf"));
+    return !engine.isEmpty() && QFile::exists(QStringLiteral("/usr/share/fcitx5/addon/") + addonOf(engine) + QStringLiteral(".conf"));
 }
 
 // Everything the download brings. Lotus comes with Fcitx's GTK 3 module,
@@ -26,19 +85,27 @@ inline bool installed(const QString &engine)
 // offered again until both are there.
 inline bool complete(const QString &engine)
 {
-    return installed(engine)
-        && (engine != QLatin1String("lotus") || QFile::exists(QStringLiteral("/usr/lib/x86_64-linux-gnu/gtk-3.0/3.0.0/immodules/im-fcitx5.so")));
+    return installed(engine) && QFile::exists(QStringLiteral("/usr/lib/x86_64-linux-gnu/gtk-3.0/3.0.0/immodules/im-fcitx5.so"));
 }
 
-// The Fcitx 5 engine a method is downloaded with. Both Vietnamese methods
-// are Lotus's: it types straight into the app, with no underlined word
-// waiting to be finished, which is what Vietnamese typists on Windows know.
+// The Fcitx 5 engine a method types with.
 inline QString engine(const QString &method)
 {
-    if (method == QLatin1String("telex") || method == QLatin1String("vni")) {
-        return QStringLiteral("lotus");
-    }
-    return {};
+    const Method *m = find(method);
+    return m ? QString::fromLatin1(m->engine) : QString();
+}
+
+// What settings-input-method installs for a method.
+inline QString download(const QString &method)
+{
+    const Method *m = find(method);
+    return m ? QString::fromLatin1(m->download) : QString();
+}
+
+inline QString language(const QString &method)
+{
+    const Method *m = find(method);
+    return m ? QString::fromLatin1(m->language) : QString();
 }
 
 // The engine a method runs on here: Lotus, or Bamboo (what Wild OS used
@@ -50,7 +117,7 @@ inline QString engineInUse(const QString &method)
     if (wanted.isEmpty() || installed(wanted)) {
         return wanted;
     }
-    if (installed(QStringLiteral("bamboo"))) {
+    if (wanted == QLatin1String("lotus") && installed(QStringLiteral("bamboo"))) {
         return QStringLiteral("bamboo");
     }
     return {};
@@ -59,6 +126,21 @@ inline QString engineInUse(const QString &method)
 // Engines Wild OS sets up itself. Fcitx running any other one was set up by
 // the person using it, and is left alone.
 inline bool ours(const QString &engine)
+{
+    if (engine == QLatin1String("bamboo")) {
+        return true;
+    }
+    for (const Method &m : all()) {
+        if (engine == QLatin1String(m.engine)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Lotus and Bamboo type both Vietnamese methods and are told which in
+// their own settings; every other engine types one.
+inline bool hasMethodSetting(const QString &engine)
 {
     return engine == QLatin1String("lotus") || engine == QLatin1String("bamboo");
 }

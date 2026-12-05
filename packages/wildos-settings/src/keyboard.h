@@ -76,6 +76,12 @@ public:
     // Every keyboard model XKB knows, as { model, name }, sorted by name.
     Q_INVOKABLE QVariantList models();
     Q_INVOKABLE void add(const QString &layout, const QString &variant, const QString &method = QString());
+    // Every typing method Wild OS offers (TypingMethods::all), as { method,
+    // name, detail, added, ready }, for Time and language > Typing methods.
+    Q_INVOKABLE QVariantList methods() const;
+    Q_INVOKABLE void addMethod(const QString &method);
+    Q_INVOKABLE void removeMethod(const QString &method);
+    static QString methodName(const QString &method);
     // Fetches what the typing methods in the list need.
     Q_INVOKABLE void download();
     Q_INVOKABLE void remove(int index);
@@ -105,7 +111,7 @@ private:
     struct Layout {
         QString layout;
         QString variant;
-        QString method; // telex or vni, or empty for a plain layout
+        QString method; // an id from TypingMethods::all, or empty for a plain layout
     };
 
     void loadNames();

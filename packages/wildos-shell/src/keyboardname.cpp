@@ -6,6 +6,7 @@
 #include <QDBusArgument>
 #include <QDBusConnection>
 #include <QDBusMessage>
+#include <QHash>
 
 namespace
 {
@@ -61,9 +62,22 @@ void KeyboardName::update()
     const KConfig kxkbrc(QStringLiteral("kxkbrc"), KConfig::NoGlobals);
     const QStringList methods = kxkbrc.group(QStringLiteral("Layout")).readEntry("WildOSInputMethods", QString()).split(QLatin1Char(','));
     const QString method = index < uint(methods.size()) ? methods.at(index) : QString();
-    const QString name = method == QLatin1String("telex") ? tr("Vietnamese (Telex)")
-        : method == QLatin1String("vni")                  ? tr("Vietnamese (VNI)")
-                                                          : longName(index);
+    // The same names as Settings' Typing methods page (keyboard.cpp).
+    static const QHash<QString, const char *> names = {
+        {QStringLiteral("telex"), QT_TR_NOOP("Vietnamese (Telex)")},
+        {QStringLiteral("vni"), QT_TR_NOOP("Vietnamese (VNI)")},
+        {QStringLiteral("pinyin"), QT_TR_NOOP("Chinese (Simplified, Pinyin)")},
+        {QStringLiteral("zhuyin"), QT_TR_NOOP("Chinese (Traditional, Zhuyin)")},
+        {QStringLiteral("japanese"), QT_TR_NOOP("Japanese")},
+        {QStringLiteral("korean"), QT_TR_NOOP("Korean")},
+        {QStringLiteral("bangla-avro"), QT_TR_NOOP("Bangla (Avro Phonetic)")},
+        {QStringLiteral("hindi"), QT_TR_NOOP("Hindi (phonetic)")},
+        {QStringLiteral("marathi"), QT_TR_NOOP("Marathi (phonetic)")},
+        {QStringLiteral("tamil"), QT_TR_NOOP("Tamil (phonetic)")},
+        {QStringLiteral("telugu"), QT_TR_NOOP("Telugu (phonetic)")},
+    };
+    const auto known = names.constFind(method.trimmed());
+    const QString name = known != names.cend() ? tr(known.value()) : longName(index);
     if (name != m_name) {
         m_name = name;
         Q_EMIT nameChanged();

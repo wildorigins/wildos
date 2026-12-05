@@ -239,20 +239,8 @@ void Keyboard::loadNames()
             inVariant = false;
         }
     }
-    // Windows' two Vietnamese keyboards. Both type on the US English keys:
-    // Telex with letters (aa for â, s after a vowel for its acute accent),
-    // VNI with the number keys.
-    const QString vietnamese = QStringLiteral("vietnam vietnamese tieng viet tiếng việt vi");
-    m_available.append(QVariantMap{{QStringLiteral("layout"), QStringLiteral("us")},
-                                   {QStringLiteral("variant"), QString()},
-                                   {QStringLiteral("method"), QStringLiteral("telex")},
-                                   {QStringLiteral("name"), nameOf({QStringLiteral("us"), QString(), QStringLiteral("telex")})},
-                                   {QStringLiteral("keywords"), vietnamese + QStringLiteral(" telex")}});
-    m_available.append(QVariantMap{{QStringLiteral("layout"), QStringLiteral("us")},
-                                   {QStringLiteral("variant"), QString()},
-                                   {QStringLiteral("method"), QStringLiteral("vni")},
-                                   {QStringLiteral("name"), nameOf({QStringLiteral("us"), QString(), QStringLiteral("vni")})},
-                                   {QStringLiteral("keywords"), vietnamese + QStringLiteral(" vni number")}});
+    // Typing methods (Vietnamese, Chinese, Japanese and the rest) are added
+    // on Time and language > Typing methods, not from this list.
 
     QCollator collator;
     collator.setNumericMode(true);
@@ -264,13 +252,119 @@ void Keyboard::loadNames()
     });
 }
 
-QString Keyboard::nameOf(const Layout &l) const
+QString Keyboard::methodName(const QString &method)
 {
-    if (l.method == QLatin1String("telex")) {
+    if (method == QLatin1String("telex")) {
         return tr("Vietnamese (Telex)");
     }
-    if (l.method == QLatin1String("vni")) {
+    if (method == QLatin1String("vni")) {
         return tr("Vietnamese (VNI)");
+    }
+    if (method == QLatin1String("pinyin")) {
+        return tr("Chinese (Simplified, Pinyin)");
+    }
+    if (method == QLatin1String("zhuyin")) {
+        return tr("Chinese (Traditional, Zhuyin)");
+    }
+    if (method == QLatin1String("japanese")) {
+        return tr("Japanese");
+    }
+    if (method == QLatin1String("korean")) {
+        return tr("Korean");
+    }
+    if (method == QLatin1String("bangla-avro")) {
+        return tr("Bangla (Avro Phonetic)");
+    }
+    if (method == QLatin1String("hindi")) {
+        return tr("Hindi (phonetic)");
+    }
+    if (method == QLatin1String("marathi")) {
+        return tr("Marathi (phonetic)");
+    }
+    if (method == QLatin1String("tamil")) {
+        return tr("Tamil (phonetic)");
+    }
+    if (method == QLatin1String("telugu")) {
+        return tr("Telugu (phonetic)");
+    }
+    return method;
+}
+
+// One line on how each method types, for the Typing methods page.
+static QString methodDetail(const QString &method)
+{
+    if (method == QLatin1String("telex")) {
+        return Keyboard::tr("Letters add the accents: aa for â, s after a vowel for an acute accent");
+    }
+    if (method == QLatin1String("vni")) {
+        return Keyboard::tr("Numbers add the accents: a6 for â, 1 after a vowel for an acute accent");
+    }
+    if (method == QLatin1String("pinyin")) {
+        return Keyboard::tr("Type a word's Pinyin, then pick its characters");
+    }
+    if (method == QLatin1String("zhuyin")) {
+        return Keyboard::tr("Type Zhuyin (Bopomofo), then pick its characters");
+    }
+    if (method == QLatin1String("japanese")) {
+        return Keyboard::tr("Type in romaji for hiragana, with kanji to pick from");
+    }
+    if (method == QLatin1String("korean")) {
+        return Keyboard::tr("Hangul on the standard two-set (Dubeolsik) layout");
+    }
+    if (method == QLatin1String("bangla-avro")) {
+        return Keyboard::tr("Type Bangla in English letters as it sounds: ami becomes আমি");
+    }
+    if (method == QLatin1String("hindi")) {
+        return Keyboard::tr("Type Hindi in English letters as it sounds: namaste becomes नमस्ते");
+    }
+    if (method == QLatin1String("marathi")) {
+        return Keyboard::tr("Type Marathi in English letters as it sounds");
+    }
+    if (method == QLatin1String("tamil")) {
+        return Keyboard::tr("Type Tamil in English letters as it sounds");
+    }
+    if (method == QLatin1String("telugu")) {
+        return Keyboard::tr("Type Telugu in English letters as it sounds");
+    }
+    return {};
+}
+
+QVariantList Keyboard::methods() const
+{
+    QVariantList list;
+    for (const TypingMethods::Method &m : TypingMethods::all()) {
+        const QString id = QString::fromLatin1(m.id);
+        const bool added = std::any_of(m_layouts.cbegin(), m_layouts.cend(), [&id](const Layout &l) {
+            return l.method == id;
+        });
+        list.append(QVariantMap{{QStringLiteral("method"), id},
+                                {QStringLiteral("name"), methodName(id)},
+                                {QStringLiteral("detail"), methodDetail(id)},
+                                {QStringLiteral("added"), added},
+                                {QStringLiteral("ready"), TypingMethods::complete(QString::fromLatin1(m.engine))}});
+    }
+    return list;
+}
+
+void Keyboard::addMethod(const QString &method)
+{
+    add(QStringLiteral("us"), QString(), method);
+}
+
+void Keyboard::removeMethod(const QString &method)
+{
+    for (int i = 0; i < m_layouts.size(); ++i) {
+        if (m_layouts.at(i).method == method) {
+            remove(i);
+            return;
+        }
+    }
+}
+
+QString Keyboard::nameOf(const Layout &l) const
+{
+    if (!l.method.isEmpty()) {
+        return methodName(l.method);
     }
     const QString name = m_names.value(l.layout + QLatin1Char('|') + l.variant);
     if (!name.isEmpty()) {
@@ -366,9 +460,9 @@ void Keyboard::saveLayouts()
         layouts << l.layout;
         variants << l.variant;
         methods << l.method;
-        // The indicator's short name: VI for a Vietnamese method, so it
-        // isn't a second US beside English (US).
-        displayNames << (l.method.isEmpty() ? QString() : QStringLiteral("vi"));
+        // The indicator's short name: the method's language (VI, ZH, BN),
+        // so it isn't a second US beside English (US).
+        displayNames << TypingMethods::language(l.method);
     }
     KConfigGroup group(KSharedConfig::openConfig(QStringLiteral("kxkbrc"), KConfig::NoGlobals), QStringLiteral("Layout"));
     group.writeEntry("Use", true);
@@ -443,7 +537,7 @@ void Keyboard::download()
     for (const Layout &l : std::as_const(m_layouts)) {
         const QString e = TypingMethods::engine(l.method);
         if (!e.isEmpty() && !TypingMethods::complete(e)) {
-            engine = e;
+            engine = TypingMethods::download(l.method);
             break;
         }
     }
