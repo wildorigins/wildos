@@ -6,6 +6,11 @@
 #   sign    make the key if there is none, tell dkms to sign with it, and
 #           build every dkms driver again for the installed kernels so each
 #           carries the new signature. Exit 3 when a driver did not build.
+#   service install Easy Anti-Cheat's own service with Epic's setup,
+#           fetched from Epic, for every game ("standalone"), and let the
+#           person who asked use it. Games install it themselves on first
+#           launch, but when that prompt fails they only say "Unexpected
+#           error".
 #   startup add what Epic's Debian setup puts on the start-up line
 #           (lockdown, IOMMU translation, kexec off) and update GRUB.
 #           Offered once everything else passes; takes a restart.
@@ -190,6 +195,32 @@ enrol)
     log "enrol: queued for the next start-up"
     step done
     ;;
+service)
+    step service
+    # Epic's setup writes the service and its unit files; the 077 above
+    # would leave them unreadable to everyone but root.
+    umask 022
+    uid=${PKEXEC_UID:-}
+    case $uid in
+    "" | *[!0-9]*)
+        echo "Run this through pkexec, so it knows whose account to allow." >&2
+        exit 2
+        ;;
+    esac
+    tmp=$(mktemp -d /var/tmp/wildos-eac.XXXXXX)
+    trap 'rm -rf "$tmp"' EXIT
+    if ! curl -fsSL --proto =https --tlsv1.2 --max-time 120 --retry 2         -o "$tmp/easyanticheat_eos_setup"         https://modules-cdn.eac-prod.on.epicgames.com/service/linux_x64/easyanticheat_eos_setup >> "$LOG" 2>&1; then
+        log "service: download failed"
+        exit 6
+    fi
+    chmod 700 "$tmp/easyanticheat_eos_setup"
+    if ! run "$tmp/easyanticheat_eos_setup" install standalone "--uid=$uid"; then
+        log "service: Epic's setup failed"
+        exit 5
+    fi
+    log "service: installed for $uid"
+    step done
+    ;;
 startup)
     step grub
     # Sorts after 40_wildos.cfg, so Standard's intel_iommu=on,igfx_off
@@ -216,7 +247,7 @@ CFG
     step done
     ;;
 *)
-    echo "usage: $0 sign | enrol | startup" >&2
+    echo "usage: $0 sign | enrol | startup | service" >&2
     exit 2
     ;;
 esac

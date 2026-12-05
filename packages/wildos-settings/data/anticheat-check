@@ -10,6 +10,10 @@ signed in (no root needed), printed as one JSON object.
   tpm_old      the TPM there is version 1.2 (tpm is then "off": some
                firmware can switch it to 2.0)
   lockdown     on | off
+  service      installed | not_authorized | missing: Easy Anti-Cheat's
+               own service (easyanticheat_eos), which Epic's setup installs
+               for every game and which games refuse to start without
+               ("Unexpected error"), and whether this person may use it
   startup      on | restart (set up, waiting for a restart) | off: the
                start-up line settings Epic's Debian setup adds (lockdown,
                IOMMU translation, kexec off), which the anti-cheat reads
@@ -99,6 +103,17 @@ def startup(vendor):
     if all(arg in args for arg in wanted) and any(arg in args for arg in ("lockdown=integrity", "lockdown=confidentiality")):
         return "on"
     return "restart" if os.path.exists(STARTUP_FILE) else "off"
+
+
+def service():
+    # Epic's setup makes /var/lib/easyanticheat_eos traversable, so the
+    # file for this account can be checked without reading the folder.
+    if not (os.path.exists("/usr/local/bin/easyanticheat_eos")
+            and os.path.exists("/usr/lib/systemd/system/easyanticheat_eos.socket")):
+        return "missing"
+    if not os.path.exists(f"/var/lib/easyanticheat_eos/authorizedusers/{os.getuid()}"):
+        return "not_authorized"
+    return "installed"
 
 
 def tpm_old():
@@ -272,6 +287,7 @@ def main():
         "tpm_old": tpm_old(),
         "lockdown": lockdown(),
         "startup": startup(vendor),
+        "service": service(),
         "cpu": vendor,
         "kernel": kernel,
         "signing": sign,

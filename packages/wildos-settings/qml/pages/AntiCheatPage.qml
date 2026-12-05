@@ -67,6 +67,8 @@ PageScroll {
     readonly property bool lockdownOn: found.lockdown === "on"
     // Older checks (before the start-up line was one) leave it out.
     readonly property string startup: found.startup || ""
+    readonly property string service: found.service || ""
+    readonly property bool serviceNeeded: service.length > 0 && service !== "installed"
     readonly property bool nvidia: found.nvidia === true
     readonly property var others: found.unsigned || []
     readonly property bool intel: found.cpu !== "amd"
@@ -127,6 +129,7 @@ PageScroll {
             if (!ok) {
                 notice.show(what === "sign" ? qsTr("The drivers were not signed")
                     : what === "startup" ? qsTr("The start-up settings were not changed")
+                    : what === "service" ? qsTr("Easy Anti-Cheat was not installed")
                     : qsTr("The key was not queued"), AntiCheat.error, true);
                 return;
             }
@@ -213,6 +216,19 @@ PageScroll {
                 pass: !follows && lockdownOn
             };
         }
+        if (id === "service") {
+            return {
+                id: id,
+                title: qsTr("Easy Anti-Cheat service"),
+                description: service === "installed" ? qsTr("Installed from Epic, for every game that uses it.")
+                    : service === "not_authorized" ? qsTr("Installed, but your account is not allowed to use it yet. Wild OS can sort that.")
+                    : qsTr("Games install this from Epic the first time they start. Without it they stop with an unexpected error. Wild OS can install it now."),
+                kind: checking ? "checking" : service === "installed" ? "ok" : "fix",
+                status: checking ? qsTr("Checking") : service === "installed" ? qsTr("Installed") : service === "not_authorized" ? qsTr("Not allowed yet") : qsTr("Not installed"),
+                fixable: !checking && serviceNeeded && !AntiCheat.busy,
+                pass: service === "installed"
+            };
+        }
         if (id === "startup") {
             // Only to fix once everything else passes (AntiCheat::startupDue).
             const later = startup !== "on" && !AntiCheat.startupDue;
@@ -254,7 +270,9 @@ PageScroll {
     }
 
     function fix(id) {
-        if (id === "startup") {
+        if (id === "service") {
+            AntiCheat.installService();
+        } else if (id === "startup") {
             AntiCheat.setUpStartup();
         } else if (id === "drivers") {
             if (AntiCheat.needsSigning) {
@@ -271,11 +289,11 @@ PageScroll {
     // is the order to fix them in), then lockdown, then what passes. The
     // checking and ready states keep the order the checks are listed in.
     readonly property var mainRows: {
-        const all = ["drivers", "secureboot", "tpm", "iommu"].map(id => row(id));
+        const all = ["drivers", "secureboot", "tpm", "iommu"].concat(service ? ["service"] : []).map(id => row(id));
         const lockdown = row("lockdown");
         const start = startup ? [row("startup")] : [];
         if (acState === "checking" || acState === "ready") {
-            return [row("secureboot"), row("tpm"), row("iommu"), lockdown, row("drivers")].concat(start);
+            return [row("secureboot"), row("tpm"), row("iommu"), lockdown, row("drivers")].concat(service ? [row("service")] : []).concat(start);
         }
         if (acState === "legacy") {
             return [row("secureboot"), lockdown].concat(["tpm", "iommu", "drivers"].map(id => row(id)));
@@ -307,6 +325,12 @@ PageScroll {
         const graphics = nvidia && AntiCheat.needsSigning;
         const driver = AntiCheat.needsSigning || others.length > 0;
         const firmware = firmwareFixes + (iommu === "kept_off" ? 1 : 0);
+        if (serviceNeeded && (driver || firmware > 0)) {
+            return qsTr("One is Easy Anti-Cheat's own service, which Wild OS can install for you. The others are below.");
+        }
+        if (serviceNeeded) {
+            return qsTr("Easy Anti-Cheat's own service is missing. Wild OS can install it for you from Epic.");
+        }
         if (!driver && firmware === 0 && startup === "restart") {
             return qsTr("The start-up settings are set up. Restart the PC to finish.");
         }
@@ -341,7 +365,7 @@ PageScroll {
     // post or a message to whoever helps.
     function summary() {
         const lines = [qsTr("Anti-cheat checks on this PC")];
-        for (const r of [row("secureboot"), row("tpm"), row("iommu"), row("lockdown"), row("drivers"), row("startup")]) {
+        for (const r of [row("secureboot"), row("tpm"), row("iommu"), row("lockdown"), row("drivers"), row("service"), row("startup")]) {
             lines.push(r.title + ": " + r.status);
         }
         for (const driver of others) {

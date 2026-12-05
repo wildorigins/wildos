@@ -151,6 +151,9 @@ int AntiCheat::otherFixes() const
     count += m_found.value(QStringLiteral("tpm")).toString() != QLatin1String("on");
     count += m_found.value(QStringLiteral("iommu")).toString() != QLatin1String("on");
     count += needsSigning() || !m_found.value(QStringLiteral("unsigned")).toList().isEmpty();
+    // Checks from before the service was one leave it out.
+    count += m_found.contains(QStringLiteral("service"))
+        && m_found.value(QStringLiteral("service")).toString() != QLatin1String("installed");
     // Lockdown follows Secure Boot; on its own it only counts when Secure
     // Boot is on and the start-up line turned it off.
     count += m_found.value(QStringLiteral("secure_boot")).toString() == QLatin1String("on")
@@ -239,6 +242,11 @@ void AntiCheat::sign()
     runHelper(QStringLiteral("sign"), {});
 }
 
+void AntiCheat::installService()
+{
+    runHelper(QStringLiteral("service"), {});
+}
+
 void AntiCheat::setUpStartup()
 {
     runHelper(QStringLiteral("startup"), {});
@@ -265,6 +273,7 @@ void AntiCheat::runHelper(const QString &what, const QByteArray &input)
             {QStringLiteral("startup"), QT_TR_NOOP("Updating the start-up files")},
             {QStringLiteral("enrol"), QT_TR_NOOP("Asking the firmware to trust the key")},
             {QStringLiteral("grub"), QT_TR_NOOP("Updating the start-up settings")},
+            {QStringLiteral("service"), QT_TR_NOOP("Installing Easy Anti-Cheat from Epic")},
         };
         while (m_helper->canReadLine()) {
             const QString line = QString::fromUtf8(m_helper->readLine()).trimmed();
@@ -282,6 +291,10 @@ void AntiCheat::runHelper(const QString &what, const QByteArray &input)
             m_error = tr("Nothing was changed because the password was not given.");
         } else if (exitCode == 3) {
             m_error = tr("A driver did not build again with the new key. The ones that did are signed; try again, or see /var/log/wildos/anticheat.log.");
+        } else if (exitCode == 6 && what == QLatin1String("service")) {
+            m_error = tr("Easy Anti-Cheat could not be downloaded from Epic. Check the internet connection and try again.");
+        } else if (exitCode != 0 && what == QLatin1String("service")) {
+            m_error = tr("Easy Anti-Cheat could not be installed. See /var/log/wildos/anticheat.log.");
         } else if (exitCode != 0 && what == QLatin1String("startup")) {
             m_error = tr("The start-up settings could not be changed. See /var/log/wildos/anticheat.log.");
         } else if (exitCode != 0 && what == QLatin1String("enrol")) {

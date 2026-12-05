@@ -87,6 +87,8 @@ public:
     // Epic's start-up line settings (lockdown, IOMMU translation, kexec
     // off), the last thing to fix; needs a restart.
     Q_INVOKABLE void setUpStartup();
+    // Easy Anti-Cheat's own service, with Epic's setup.
+    Q_INVOKABLE void installService();
     // Open Settings on Anti-cheat after the next restart, on that view
     // ("" for the page itself).
     Q_INVOKABLE void resumeAfterRestart(const QString &view);
