@@ -1,3 +1,10 @@
+wildos-shell (0.1.73) trixie; urgency=medium
+
+  * The keyboard light turns off by itself while a video or music plays in
+    the browser too: it goes by typing and the pointer alone, in KWin.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 05 Dec 2026 21:30:00 +0000
+
 wildos-shell (0.1.72) trixie; urgency=medium
 
   * The keyboard light turns off after the wait set in Settings. It never did:
