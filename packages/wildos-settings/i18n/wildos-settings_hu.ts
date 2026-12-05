@@ -20418,6 +20418,34 @@
             <source>the space they use</source>
             <translation>az általuk használt hely</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Nyomtatók</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>A Windows-alkalmazások nem nyomtathatnak a számítógép nyomtatóira</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>A Windows-alkalmazások nyomtathatnak a számítógép nyomtatóira</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>A számítógéphez csatlakoztatott meghajtók</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>%1 eltávolítása</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Mappa hozzáadása</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Mappa kiválasztása a Windows-alkalmazásoknak</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

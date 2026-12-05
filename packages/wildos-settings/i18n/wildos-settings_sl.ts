@@ -20460,6 +20460,34 @@
             <source>the space they use</source>
             <translation>prostor, ki ga zavzemajo</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Tiskalniki</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Aplikacije za Windows ne morejo tiskati na tiskalnike tega računalnika</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Aplikacije za Windows lahko tiskajo na tiskalnike tega računalnika</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Pogoni, priključeni na ta računalnik</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>Odstrani %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Dodaj mapo</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Izberite mapo za aplikacije za Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

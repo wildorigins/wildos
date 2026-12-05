@@ -20432,6 +20432,34 @@
             <source>the space they use</source>
             <translation>nende kasutatav ruum</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Printerid</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Windowsi rakendused ei saa selle arvuti printeritesse printida</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Windowsi rakendused saavad selle arvuti printeritesse printida</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Selle arvutiga ühendatud kettad</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>Eemalda %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Lisa kaust</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Vali Windowsi rakenduste jaoks kaust</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

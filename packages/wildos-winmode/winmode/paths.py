@@ -5,6 +5,8 @@ Windows sees one drive with each shared folder at <drive>:\\<Name>, so
 """
 
 import os
+import pwd
+import re
 import shutil
 
 XDG_KEYS = {"Documents": "XDG_DOCUMENTS_DIR", "Downloads": "XDG_DOWNLOAD_DIR",
@@ -29,15 +31,50 @@ def user_dirs(home=None, config_home=None):
     return {name: found.get(key, os.path.join(home, name)) for name, key in XDG_KEYS.items()}
 
 
-def folder_map(folders, share_root, home=None, config_home=None):
-    """Each shared folder's place on this PC. A share root inside the home
-    folder (a test rig) holds the folders themselves; otherwise they are
-    the person's own folders, which the system service binds into it."""
+# The shared-folder entry for every drive plugged into this PC: the folder
+# Files mounts them in, so a drive is there in Windows whenever it is
+# plugged in here.
+DRIVES = "Drives"
+
+
+def media_folder(user=None):
+    try:
+        user = user or pwd.getpwuid(os.getuid()).pw_name
+    except KeyError:
+        user = os.environ.get("USER", "")
+    return os.path.join("/media", user)
+
+
+def windows_name(path):
+    """A folder's name as Windows can show it: no characters Windows
+    refuses, no trailing dots or spaces."""
+    name = re.sub(r'[\\/:*?"<>|]', "", os.path.basename(os.path.normpath(path))).rstrip(". ")
+    return name or "Folder"
+
+
+def folder_map(folders, share_root, home=None, config_home=None, media=None):
+    """Each shared folder's place on this PC: the person's own folders by
+    name (Documents...), every plugged-in drive (DRIVES), or any folder by
+    its full path, shown in Windows by its own name. A share root inside
+    the home folder (a test rig) holds the named folders themselves."""
     home = home or os.path.expanduser("~")
-    if share_root and os.path.realpath(share_root).startswith(os.path.realpath(home) + os.sep):
-        return {name: os.path.join(share_root, name) for name in folders}
+    test_rig = share_root and os.path.realpath(share_root).startswith(os.path.realpath(home) + os.sep)
     dirs = user_dirs(home, config_home)
-    return {name: dirs.get(name, os.path.join(home, name)) for name in folders}
+    out = {}
+    for entry in folders:
+        if entry == DRIVES:
+            name, target = DRIVES, media or media_folder()
+        elif entry.startswith("/"):
+            name, target = windows_name(entry), entry
+        else:
+            name, target = entry, (os.path.join(share_root, entry) if test_rig else dirs.get(entry, os.path.join(home, entry)))
+        taken = {k.lower() for k in out}
+        base, n = name, 2
+        while name.lower() in taken:
+            name = f"{base} ({n})"
+            n += 1
+        out[name] = target
+    return out
 
 
 def to_guest(host_path, mapping, drive="Z"):
@@ -88,7 +125,8 @@ def drive_folder(folders, data_dir, home=None, config_home=None):
         if name not in mapping and os.path.islink(os.path.join(root, name)):
             os.unlink(os.path.join(root, name))
     for name, target in mapping.items():
-        hide_windows_clutter(target)
+        if not target.startswith("/media/"):
+            hide_windows_clutter(target)
         link = os.path.join(root, name)
         if os.path.islink(link) and os.readlink(link) == target:
             continue

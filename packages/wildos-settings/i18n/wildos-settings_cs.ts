@@ -20446,6 +20446,34 @@
             <source>the space they use</source>
             <translation>místo, které zabírají</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Tiskárny</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Aplikace pro Windows nemohou tisknout na tiskárny tohoto počítače</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Aplikace pro Windows mohou tisknout na tiskárny tohoto počítače</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Jednotky připojené k tomuto počítači</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>Odebrat %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Přidat složku</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Vyberte složku pro aplikace Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

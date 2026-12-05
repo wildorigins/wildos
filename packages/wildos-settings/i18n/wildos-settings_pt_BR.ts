@@ -20432,6 +20432,34 @@
             <source>the space they use</source>
             <translation>o espaço que usam</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Impressoras</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Os apps do Windows não podem imprimir nas impressoras deste PC</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Os apps do Windows podem imprimir nas impressoras deste PC</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Unidades conectadas a este PC</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>Remover %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Adicionar uma pasta</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Escolha uma pasta para os apps do Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

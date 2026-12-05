@@ -20432,6 +20432,34 @@
             <source>the space they use</source>
             <translation>उनके द्वारा उपयोग की जाने वाली जगह</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>प्रिंटर</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Windows ऐप इस पीसी के प्रिंटर पर प्रिंट नहीं कर सकते</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Windows ऐप इस पीसी के प्रिंटर पर प्रिंट कर सकते हैं</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>इस पीसी में लगी ड्राइव</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>%1 हटाएँ</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>फ़ोल्डर जोड़ें</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Windows ऐप के लिए फ़ोल्डर चुनें</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

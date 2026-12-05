@@ -20432,6 +20432,34 @@
             <source>the space they use</source>
             <translation>అవి ఉపయోగించే స్థలం</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>ప్రింటర్‌లు</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Windows యాప్‌లు ఈ PC ప్రింటర్‌లలో ప్రింట్ చేయలేవు</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Windows యాప్‌లు ఈ PC ప్రింటర్‌లలో ప్రింట్ చేయగలవు</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>ఈ PCకి కనెక్ట్ చేసిన డ్రైవ్‌లు</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>%1ను తీసివేయి</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>ఫోల్డర్‌ను జోడించు</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Windows యాప్‌ల కోసం ఫోల్డర్‌ను ఎంచుకోండి</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

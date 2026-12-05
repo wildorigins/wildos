@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Dialogs
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import WildOS.Settings
@@ -236,7 +237,7 @@ PageScroll {
                 minHeight: 54
                 title: qsTr("Folders Windows apps can see")
                 description: {
-                    const list = (page.options.folders || []).map(f => qsTr(f));
+                    const list = (page.options.folders || []).map(f => page.folderName(f));
                     if (list.length === 0) {
                         return qsTr("None. Windows apps can't open or save your files.");
                     }
@@ -271,6 +272,20 @@ PageScroll {
                     ]
                     currentIndex: model.findIndex(o => o.value === (page.options.devices || "ask"))
                     onActivated: index => page.show(WindowsMode.setOption("devices", model[index].value))
+                }
+            }
+
+            UI.ListRow {
+                minHeight: 54
+                title: qsTr("Printers")
+                description: page.options.printers === false ? qsTr("Windows apps can't print to this PC's printers")
+                                                             : qsTr("Windows apps can print to this PC's printers")
+
+                UI.Toggle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: qsTr("Printers")
+                    checked: page.options.printers !== false
+                    onToggled: page.show(WindowsMode.setOption("printers", checked ? "on" : "off"))
                 }
             }
 
@@ -783,13 +798,34 @@ PageScroll {
         ]
     }
 
+    // A shared folder's name: the person's own folders translated, every
+    // plugged-in drive as one entry, any other folder by its own name.
+    function folderName(entry) {
+        if (entry === "Drives") {
+            return qsTr("Drives plugged into this PC");
+        }
+        if (entry.startsWith("/")) {
+            return entry.replace(/\/+$/, "").split("/").pop() || entry;
+        }
+        return qsTr(entry);
+    }
+
     UI.Dialog {
         id: foldersDialog
         title: qsTr("Folders Windows apps can see")
         text: qsTr("Windows apps can open and save files in these folders. A change applies the next time Windows starts.")
 
         property var chosen: []
+        readonly property var named: ["Documents", "Downloads", "Pictures", "Desktop", "Music", "Videos"]
         onOpened: chosen = (page.options.folders || []).slice()
+
+        function toggle(entry, on) {
+            const list = chosen.filter(f => f !== entry);
+            if (on) {
+                list.push(entry);
+            }
+            chosen = list;
+        }
 
         Repeater {
             model: [QT_TR_NOOP("Documents"), QT_TR_NOOP("Downloads"), QT_TR_NOOP("Pictures"), QT_TR_NOOP("Desktop"), QT_TR_NOOP("Music"), QT_TR_NOOP("Videos")]
@@ -798,14 +834,42 @@ PageScroll {
                 required property string modelData
                 text: qsTr(modelData)
                 checked: foldersDialog.chosen.indexOf(modelData) >= 0
-                onToggled: {
-                    const list = foldersDialog.chosen.filter(f => f !== modelData);
-                    if (checked) {
-                        list.push(modelData);
-                    }
-                    foldersDialog.chosen = list;
+                onToggled: foldersDialog.toggle(modelData, checked)
+            }
+        }
+
+        UI.CheckBox {
+            text: qsTr("Drives plugged into this PC")
+            checked: foldersDialog.chosen.indexOf("Drives") >= 0
+            onToggled: foldersDialog.toggle("Drives", checked)
+        }
+
+        Repeater {
+            model: foldersDialog.chosen.filter(f => f.startsWith("/"))
+
+            RowLayout {
+                id: customRow
+                required property string modelData
+                Layout.fillWidth: true
+                spacing: 12
+
+                UI.Label {
+                    Layout.fillWidth: true
+                    text: customRow.modelData
+                    elide: Text.ElideMiddle
+                }
+
+                UI.Button {
+                    text: qsTr("Remove")
+                    Accessible.name: qsTr("Remove %1").arg(page.folderName(customRow.modelData))
+                    onClicked: foldersDialog.toggle(customRow.modelData, false)
                 }
             }
+        }
+
+        UI.Button {
+            text: qsTr("Add a folder")
+            onClicked: addFolderDialog.open()
         }
 
         buttons: [
@@ -817,12 +881,24 @@ PageScroll {
                 kind: "primary"
                 text: qsTr("Save")
                 onClicked: {
-                    const order = ["Documents", "Downloads", "Pictures", "Desktop", "Music", "Videos"];
-                    page.show(WindowsMode.setOption("folders", order.filter(f => foldersDialog.chosen.indexOf(f) >= 0).join(",")));
+                    const list = foldersDialog.named.filter(f => foldersDialog.chosen.indexOf(f) >= 0)
+                        .concat(foldersDialog.chosen.filter(f => foldersDialog.named.indexOf(f) < 0));
+                    page.show(WindowsMode.setOption("folders", JSON.stringify(list)));
                     foldersDialog.close();
                 }
             }
         ]
+    }
+
+    FolderDialog {
+        id: addFolderDialog
+        title: qsTr("Choose a folder for Windows apps")
+        onAccepted: {
+            const path = decodeURIComponent(selectedFolder.toString().replace(/^file:\/\//, ""));
+            if (path && foldersDialog.chosen.indexOf(path) < 0) {
+                foldersDialog.toggle(path, true);
+            }
+        }
     }
 
     // Read when it opens and dropped when it closes, so the password

@@ -20488,6 +20488,34 @@
             <source>the space they use</source>
             <translation>المساحة التي تستخدمها</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>الطابعات</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>لا تستطيع تطبيقات Windows الطباعة على طابعات هذا الكمبيوتر</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>تستطيع تطبيقات Windows الطباعة على طابعات هذا الكمبيوتر</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>محركات الأقراص الموصولة بهذا الكمبيوتر</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>إزالة %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>إضافة مجلد</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>اختر مجلدًا لتطبيقات Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

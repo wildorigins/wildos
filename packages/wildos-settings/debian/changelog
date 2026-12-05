@@ -1,3 +1,12 @@
+wildos-settings (0.1.181) trixie; urgency=medium
+
+  * Windows mode can share any folder on any drive with Windows apps, and
+    every drive plugged into this PC, from Folders Windows apps can see.
+  * Windows mode's Camera and microphone choice now takes effect, and a
+    Printers switch lets Windows apps print to this PC's printers.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 05 Dec 2026 22:37:47 +0000
+
 wildos-settings (0.1.180) trixie; urgency=medium
 
   * The keyboard light's timer moves to the shell, where it works.

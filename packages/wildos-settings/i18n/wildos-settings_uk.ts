@@ -20446,6 +20446,34 @@
             <source>the space they use</source>
             <translation>місце, яке вони використовують</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Принтери</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Програми Windows не можуть друкувати на принтерах цього комп'ютера</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Програми Windows можуть друкувати на принтерах цього комп'ютера</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Диски, під'єднані до цього комп'ютера</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>Прибрати %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Додати теку</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Виберіть теку для програм Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

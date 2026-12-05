@@ -971,6 +971,43 @@ class ActivationRecord(unittest.TestCase):
         self.assertEqual(asked, [])
 
 
+class AnyFolder(unittest.TestCase):
+    def test_any_folder_and_drives(self):
+        from winmode import paths
+        with tempfile.TemporaryDirectory() as home:
+            m = paths.folder_map(["Documents", "/srv/Projects", "/mnt/data/Projects", paths.DRIVES, "/srv/bad:name?"],
+                                 None, home, media="/media/alex")
+        self.assertEqual(m["Documents"], os.path.join(home, "Documents"))
+        self.assertEqual(m["Projects"], "/srv/Projects")
+        self.assertEqual(m["Projects (2)"], "/mnt/data/Projects")
+        self.assertEqual(m["Drives"], "/media/alex")
+        self.assertEqual(m["badname"], "/srv/bad:name?")
+
+    def test_paths_reach_windows_by_their_names(self):
+        from winmode import paths
+        m = {"Projects": "/srv/Projects"}
+        self.assertEqual(paths.to_guest("/srv/Projects/plan.docx", m), r"Z:\Projects\plan.docx")
+
+    def test_what_can_be_shared(self):
+        from winmode import agent
+        with tempfile.TemporaryDirectory() as d:
+            self.assertTrue(agent.shareable(d))
+            self.assertTrue(agent.shareable("Documents"))
+            self.assertTrue(agent.shareable("Drives"))
+            self.assertFalse(agent.shareable(os.path.join(d, "missing")))
+        for bad in ("/", "/etc", "/proc/1", "/usr/share", "relative/path"):
+            self.assertFalse(agent.shareable(bad), bad)
+
+    def test_device_arguments(self):
+        from winmode import rdp
+        saved = dict(rdp.DEVICES)
+        try:
+            rdp.DEVICES.update(printers=True, microphone=True, camera=False)
+            self.assertEqual(rdp.device_arguments(), ["/printer", "/microphone:sys:pulse"])
+        finally:
+            rdp.DEVICES.update(saved)
+
+
 class Upkeep(unittest.TestCase):
     def run_upkeep_with(self, state):
         from types import SimpleNamespace

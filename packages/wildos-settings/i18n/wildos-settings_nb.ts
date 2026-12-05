@@ -20432,6 +20432,34 @@
             <source>the space they use</source>
             <translation>plassen de bruker</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Skrivere</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Windows-apper kan ikke skrive ut på skriverne til denne PC-en</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Windows-apper kan skrive ut på skriverne til denne PC-en</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Stasjoner koblet til denne PC-en</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>Fjern %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Legg til en mappe</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Velg en mappe for Windows-apper</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

@@ -20446,6 +20446,34 @@
             <source>the space they use</source>
             <translation>to aizņemto vietu</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Printeri</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Windows lietotnes nevar drukāt uz šī datora printeriem</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Windows lietotnes var drukāt uz šī datora printeriem</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Šim datoram pievienotie diski</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>Noņemt %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Pievienot mapi</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Izvēlieties mapi Windows lietotnēm</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

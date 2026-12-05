@@ -36,6 +36,22 @@ AUTH_FAILED = ("LOGON_FAILURE", "AUTHENTICATION_FAILED", "ERRCONNECT_LOGON_FAILU
 # client from 2.5 cores to 1.1 drawing a moving page, against the exact
 # codecs it uses without one.
 AVC444 = False
+# Set by the agent from Settings (agent.devices).
+DEVICES = {"printers": True, "microphone": True, "camera": True}
+
+
+def device_arguments():
+    """This PC's printers, microphone and camera for Windows apps, through
+    Remote Desktop's own channels: Wild OS keeps the device, and a Windows
+    app only reaches it while it is using it."""
+    out = []
+    if DEVICES.get("printers"):
+        out.append("/printer")
+    if DEVICES.get("microphone"):
+        out.append("/microphone:sys:pulse")
+    if DEVICES.get("camera"):
+        out.append("/dvc:rdpecam")
+    return out
 
 def start_argument(path, args, cwd=None):
     msg = {"path": path, "args": list(args)}
@@ -96,6 +112,7 @@ def arguments(host, port, account, domain, name, path, args, cwd=None, drive=Non
         f"/app:{app}",
         "+clipboard",
         "/sound:sys:pulse",
+        *device_arguments(),
         "+auto-reconnect",
         *drive_arguments(drive),
         *scale_arguments(display_scale()),
@@ -156,6 +173,7 @@ def desktop_arguments(host, port, account, domain, drive=None, title="Windows de
         *drive_arguments(drive),
         "+clipboard",
         "/sound:sys:pulse",
+        *device_arguments(),
         *scale_arguments(display_scale()),
         "/log-level:WARN",
     ]

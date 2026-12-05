@@ -20432,6 +20432,34 @@
             <source>Windows apps always get them</source>
             <translation>Windows-apps krijgen ze altijd</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Printers</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Windows-apps kunnen niet afdrukken op de printers van deze pc</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Windows-apps kunnen afdrukken op de printers van deze pc</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Stations die op deze pc zijn aangesloten</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>%1 verwijderen</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Een map toevoegen</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Kies een map voor Windows-apps</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

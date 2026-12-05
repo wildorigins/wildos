@@ -20432,6 +20432,34 @@
             <source>the space they use</source>
             <translation>τον χώρο που χρησιμοποιούν</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Εκτυπωτές</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Οι εφαρμογές Windows δεν μπορούν να εκτυπώσουν στους εκτυπωτές αυτού του υπολογιστή</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Οι εφαρμογές Windows μπορούν να εκτυπώσουν στους εκτυπωτές αυτού του υπολογιστή</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Μονάδες συνδεδεμένες σε αυτόν τον υπολογιστή</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>Αφαίρεση %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Προσθήκη φακέλου</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Επιλέξτε φάκελο για τις εφαρμογές Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

@@ -20418,6 +20418,34 @@
             <source>the space they use</source>
             <translation>พื้นที่ที่ใช้</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>เครื่องพิมพ์</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>แอป Windows พิมพ์ไปยังเครื่องพิมพ์ของพีซีนี้ไม่ได้</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>แอป Windows พิมพ์ไปยังเครื่องพิมพ์ของพีซีนี้ได้</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>ไดรฟ์ที่เสียบกับพีซีนี้</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>เอา %1 ออก</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>เพิ่มโฟลเดอร์</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>เลือกโฟลเดอร์สำหรับแอป Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

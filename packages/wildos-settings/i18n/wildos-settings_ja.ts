@@ -20418,6 +20418,34 @@
             <source>the space they use</source>
             <translation>使用している容量</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>プリンター</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Windows アプリはこの PC のプリンターに印刷できません</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Windows アプリはこの PC のプリンターに印刷できます</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>この PC に接続したドライブ</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>%1 を削除</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>フォルダーを追加</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Windows アプリ用のフォルダーを選ぶ</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

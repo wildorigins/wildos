@@ -20418,6 +20418,34 @@
             <source>the space they use</source>
             <translation>dung lượng chúng dùng</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Máy in</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Ứng dụng Windows không thể in ra máy in của PC này</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Ứng dụng Windows có thể in ra máy in của PC này</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Ổ đĩa cắm vào PC này</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>Gỡ %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Thêm thư mục</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Chọn thư mục cho ứng dụng Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

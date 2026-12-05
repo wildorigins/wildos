@@ -20418,6 +20418,34 @@
             <source>the space they use</source>
             <translation>kullandıkları alan</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Yazıcılar</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Windows uygulamaları bu bilgisayarın yazıcılarından yazdıramaz</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Windows uygulamaları bu bilgisayarın yazıcılarından yazdırabilir</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Bu bilgisayara takılı sürücüler</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>%1 öğesini kaldır</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Klasör ekle</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Windows uygulamaları için bir klasör seçin</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

@@ -20418,6 +20418,34 @@
             <source>the space they use</source>
             <translation>ruang yang digunakannya</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Pencetak</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Apl Windows tidak boleh mencetak ke pencetak PC ini</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Apl Windows boleh mencetak ke pencetak PC ini</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Pemacu yang dipasang pada PC ini</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>Alih keluar %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Tambah folder</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Pilih folder untuk apl Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

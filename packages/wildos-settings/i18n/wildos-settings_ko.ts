@@ -20418,6 +20418,34 @@
             <source>the space they use</source>
             <translation>사용 중인 공간</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>프린터</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Windows 앱이 이 PC의 프린터로 인쇄할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Windows 앱이 이 PC의 프린터로 인쇄할 수 있습니다</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>이 PC에 연결된 드라이브</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>%1 제거</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>폴더 추가</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Windows 앱에서 쓸 폴더 선택</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

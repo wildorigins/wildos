@@ -20432,6 +20432,34 @@
             <source>the space they use</source>
             <translation>அவை பயன்படுத்தும் இடம்</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>அச்சுப்பொறிகள்</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Windows ஆப்களால் இந்த கணினியின் அச்சுப்பொறிகளில் அச்சிட முடியாது</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Windows ஆப்களால் இந்த கணினியின் அச்சுப்பொறிகளில் அச்சிட முடியும்</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>இந்த கணினியில் இணைத்த டிரைவ்கள்</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>%1 ஐ அகற்று</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>கோப்புறையைச் சேர்</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Windows ஆப்களுக்கு ஒரு கோப்புறையைத் தேர்ந்தெடு</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

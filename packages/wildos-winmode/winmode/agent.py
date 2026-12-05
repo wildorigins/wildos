@@ -202,6 +202,29 @@ def launch_state(rec):
     return ("warm" if rec.get("warm") else "cold") + "-" + (came_from or "running")
 
 
+# Settings' "Camera and microphone" for Windows apps: ask (Wild OS asks when
+# a Windows app starts using one, as for any app), always or never. Printers
+# have a switch of their own. A change reaches the next connection.
+CAMERA_MIC = ("ask", "always", "never")
+MAX_FOLDERS = 24
+# Folders that hold the running system rather than anyone's files.
+SYSTEM_FOLDERS = ("/proc", "/sys", "/dev", "/run", "/boot", "/etc", "/usr", "/bin", "/sbin", "/lib", "/var/lib")
+
+
+def shareable(entry):
+    """A folder Settings may share: one of the person's named folders,
+    every plugged-in drive, or a folder of their own choosing that exists
+    and isn't part of the running system."""
+    if entry in config.FOLDER_CHOICES or entry == paths.DRIVES:
+        return True
+    if not isinstance(entry, str) or not entry.startswith("/") or "\n" in entry:
+        return False
+    real = os.path.realpath(entry)
+    if real == "/" or any(real == f or real.startswith(f + "/") for f in SYSTEM_FOLDERS):
+        return real.startswith("/run/media/")
+    return os.path.isdir(real) and os.access(real, os.R_OK)
+
+
 class Keyring:
     """The Windows account's password in the person's keyring (KWallet
     serves the Secret Service on Wild OS), through libsecret's secret-tool.
@@ -263,6 +286,7 @@ class Agent:
         self.options.setdefault("open_files", True)
         self.registry = launchers.load_registry()
         self.keyring = Keyring()
+        rdp.DEVICES.update(self.devices())
         self.credential_waiters = None
         self.host = {}
         self.windows = []
@@ -664,11 +688,22 @@ class Agent:
         self.keyring.memory.pop(account, None)
         dbusutil.in_thread(self.keyring.forget, account)
 
+    def devices(self):
+        """Which of this PC's devices reach Windows apps through the
+        connection, from Settings' camera and microphone choice and the
+        printers switch."""
+        camera_mic = self.options.get("devices") if self.options.get("devices") in CAMERA_MIC else "ask"
+        on = camera_mic != "never"
+        return {"printers": self.options.get("printers", True) is not False, "microphone": on, "camera": on}
+
     def shared_folders(self):
         """The person's own choice from Settings, else setup's defaults."""
         chosen = self.options.get("folders")
         if isinstance(chosen, list):
-            return [f for f in config.FOLDER_CHOICES if f in chosen]
+            named = [f for f in config.FOLDER_CHOICES if f in chosen]
+            # Any other folder or every plugged-in drive, while it can still
+            # be shared (a folder deleted since is left out).
+            return named + [f for f in chosen if f not in named and isinstance(f, str) and shareable(f)]
         return self.host.get("folders") or config.load()["folders"]
 
     def guest_paths(self, files):
@@ -1277,6 +1312,8 @@ class Agent:
         # In Settings' words (board 9.8).
         options["whenIdle"] = {"keep": "memory", "save": "disk"}.get(h.get("when_idle"), h.get("when_idle"))
         options["folders"] = self.shared_folders()
+        options["devices"] = self.options.get("devices") if self.options.get("devices") in CAMERA_MIC else "ask"
+        options["printers"] = self.devices()["printers"]
         return {
             "state": state,
             # Board 9.5's progress while setting up (setup.py).
@@ -1774,10 +1811,16 @@ class Agent:
                       lambda r: defer.done(r if isinstance(r, str) else "That setting couldn't be changed."))
             return defer
         if key == "folders":
-            chosen = [f for f in value.split(",") if f]
-            if any(f not in config.FOLDER_CHOICES for f in chosen):
+            # A JSON list now (paths can hold commas); Settings before this
+            # sent the names joined with commas.
+            try:
+                chosen = json.loads(value) if value.startswith("[") else [f for f in value.split(",") if f]
+            except ValueError:
                 return "That folder can't be shared with Windows."
-            self.options["folders"] = [f for f in config.FOLDER_CHOICES if f in chosen]
+            if not isinstance(chosen, list) or len(chosen) > MAX_FOLDERS or not all(shareable(f) for f in chosen):
+                return "That folder can't be shared with Windows."
+            named = [f for f in config.FOLDER_CHOICES if f in chosen]
+            self.options["folders"] = named + [f for f in chosen if f not in named and f not in config.FOLDER_CHOICES]
             try:
                 config.write_json(config.user_config_file(), self.options)
             except OSError:
@@ -1785,6 +1828,17 @@ class Agent:
             # The drive Windows sees is a folder of links, so a change
             # reaches an open connection straight away.
             self.drive_folder()
+            self.changed()
+            return ""
+        if key in ("devices", "printers"):
+            if key == "devices" and value not in CAMERA_MIC or key == "printers" and value not in ("on", "off"):
+                return "That setting isn't available."
+            self.options[key] = value if key == "devices" else value == "on"
+            rdp.DEVICES.update(self.devices())
+            try:
+                config.write_json(config.user_config_file(), self.options)
+            except OSError:
+                return "Windows mode couldn't save that. Try again."
             self.changed()
             return ""
         if key == "memoryGb":

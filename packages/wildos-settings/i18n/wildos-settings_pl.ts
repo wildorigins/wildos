@@ -20446,6 +20446,34 @@
             <source>Windows apps always get them</source>
             <translation>Aplikacje systemu Windows zawsze je otrzymują</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Drukarki</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Aplikacje Windows nie mogą drukować na drukarkach tego komputera</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Aplikacje Windows mogą drukować na drukarkach tego komputera</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Dyski podłączone do tego komputera</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>Usuń %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Dodaj folder</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Wybierz folder dla aplikacji Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

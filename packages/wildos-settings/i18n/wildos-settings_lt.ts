@@ -20446,6 +20446,34 @@
             <source>the space they use</source>
             <translation>jų užimama vieta</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Spausdintuvai</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>„Windows“ programos negali spausdinti šio kompiuterio spausdintuvais</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>„Windows“ programos gali spausdinti šio kompiuterio spausdintuvais</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Prie šio kompiuterio prijungti diskai</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>Pašalinti %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Pridėti aplanką</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Pasirinkite aplanką „Windows“ programoms</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

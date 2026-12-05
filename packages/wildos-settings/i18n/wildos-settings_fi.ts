@@ -20432,6 +20432,34 @@
             <source>the space they use</source>
             <translation>niiden käyttämän tilan</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Tulostimet</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Windows-sovellukset eivät voi tulostaa tämän tietokoneen tulostimiin</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Windows-sovellukset voivat tulostaa tämän tietokoneen tulostimiin</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Tähän tietokoneeseen liitetyt asemat</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>Poista %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Lisää kansio</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Valitse kansio Windows-sovelluksille</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

@@ -20432,6 +20432,34 @@
             <source>the space they use</source>
             <translation>তারা যে জায়গা নেয়</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>প্রিন্টার</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Windows অ্যাপ এই পিসির প্রিন্টারে প্রিন্ট করতে পারে না</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Windows অ্যাপ এই পিসির প্রিন্টারে প্রিন্ট করতে পারে</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>এই পিসিতে লাগানো ড্রাইভ</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>%1 সরান</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>একটি ফোল্ডার যোগ করুন</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Windows অ্যাপের জন্য একটি ফোল্ডার বেছে নিন</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

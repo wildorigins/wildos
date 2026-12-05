@@ -20432,6 +20432,34 @@
             <source>the space they use</source>
             <translation>l'espai que utilitzen</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Impressores</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Les aplicacions de Windows no poden imprimir a les impressores d'aquest ordinador</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Les aplicacions de Windows poden imprimir a les impressores d'aquest ordinador</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Unitats connectades a aquest ordinador</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>Elimina %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Afegeix una carpeta</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Tria una carpeta per a les aplicacions de Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

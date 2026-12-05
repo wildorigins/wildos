@@ -20418,6 +20418,34 @@
             <source>the space they use</source>
             <translation>它們使用的空間</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>印表機</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Windows 應用程式無法使用此電腦的印表機列印</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Windows 應用程式可以使用此電腦的印表機列印</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>插入此電腦的磁碟機</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>移除 %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>新增資料夾</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>為 Windows 應用程式選擇資料夾</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

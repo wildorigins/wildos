@@ -20446,6 +20446,34 @@
             <source>the space they use</source>
             <translation>spațiul pe care îl ocupă</translation>
         </message>
+        <message>
+            <source>Printers</source>
+            <translation>Imprimante</translation>
+        </message>
+        <message>
+            <source>Windows apps can't print to this PC's printers</source>
+            <translation>Aplicațiile Windows nu pot tipări la imprimantele acestui PC</translation>
+        </message>
+        <message>
+            <source>Windows apps can print to this PC's printers</source>
+            <translation>Aplicațiile Windows pot tipări la imprimantele acestui PC</translation>
+        </message>
+        <message>
+            <source>Drives plugged into this PC</source>
+            <translation>Unități conectate la acest PC</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>Elimină %1</translation>
+        </message>
+        <message>
+            <source>Add a folder</source>
+            <translation>Adaugă un dosar</translation>
+        </message>
+        <message>
+            <source>Choose a folder for Windows apps</source>
+            <translation>Alege un dosar pentru aplicațiile Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
