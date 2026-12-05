@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>A Windows nem aktiválódott. A Microsoft válasza 0x%1 volt; ellenőrizze a kulcsot, vagy próbálja újra később.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>Telepítés folyamatban. A Word és a többi a Start menüben jelenik meg, amint elkészül.</translation>
+        </message>
     </context>
 </TS>

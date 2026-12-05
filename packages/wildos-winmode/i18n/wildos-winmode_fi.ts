@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows ei aktivoitunut. Microsoftin vastaus oli 0x%1; tarkista avain tai yritä myöhemmin uudelleen.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>Asennetaan nyt. Word ja muut näkyvät Käynnistä-valikossa, kun asennus on valmis.</translation>
+        </message>
     </context>
 </TS>

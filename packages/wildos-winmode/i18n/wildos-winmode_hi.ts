@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows सक्रिय नहीं हुआ। Microsoft का उत्तर 0x%1 था; कुंजी जाँचें, या बाद में फिर कोशिश करें।</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>अभी इंस्टॉल हो रहा है। पूरा होने पर Word और बाकी ऐप स्टार्ट में दिखेंगे।</translation>
+        </message>
     </context>
 </TS>

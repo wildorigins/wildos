@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows tidak diaktifkan. Jawapan Microsoft ialah 0x%1; semak kunci, atau cuba lagi kemudian.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>Sedang dipasang. Word dan yang lain akan muncul dalam Mula apabila selesai.</translation>
+        </message>
     </context>
 </TS>

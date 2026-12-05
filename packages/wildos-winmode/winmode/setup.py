@@ -33,7 +33,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from . import config, firewall, isocheck, msdl, qga, virsh
+from . import config, cpus, firewall, isocheck, msdl, qga, virsh
 
 CACHE = os.path.join(config.STATE_DIR, "cache")
 WINDOWS_ISO = os.path.join(CACHE, "windows.iso")
@@ -49,7 +49,7 @@ STAGES = ["media", "install", "activate", "tune", "office"]
 # How much of setup each stage is, for the one progress bar, and about how
 # long each takes on a typical PC, for "About N minutes left".
 WEIGHTS = {"media": 25, "install": 45, "activate": 5, "tune": 10, "office": 15}
-MINUTES = {"media": 15, "install": 25, "activate": 1, "tune": 10, "office": 15}
+MINUTES = {"media": 15, "install": 12, "activate": 1, "tune": 4, "office": 2}
 
 # A Windows 11 disk holds about this much once Setup has copied it.
 INSTALLED_BYTES = 16 * 1000 ** 3
@@ -63,6 +63,8 @@ BOOT_TRIES = 3
 TUNE_LIMIT = 2 * 3600
 # How long Windows has to answer its agent once started for a later stage.
 AGENT_WAIT = 600
+# How long Windows gets to shut down cleanly at the end of setup.
+SAFE_RESTART_WAIT = 300
 # The task a retry of the tune stage runs setup.ps1 from again.
 RERUN_TASK = "Wild OS setup again"
 # setup.ps1's steps, in order (guest/setup.ps1), for the "tune" stage.
@@ -1057,11 +1059,27 @@ class Setup:
         self.runtime()
         self.check()
         self.prepare_licence()
+        # The drivers come from a much slower server than Windows does, and
+        # fetched afterwards they added ten minutes to a 52 minute setup on
+        # a 10 MB/s line. Alongside, they are in before Windows is.
+        drivers = {}
+        thread = None
+        if self.needs()[VIRTIO]:
+            def fetch_drivers():
+                try:
+                    self.virtio_iso(quiet=True)
+                except BaseException as e:
+                    drivers["error"] = e
+            thread = threading.Thread(target=fetch_drivers, name="virtio-download", daemon=True)
+            thread.start()
         self.windows_iso()
         self.check()
-        if self.needs()[VIRTIO]:
-            self.set_stage("media", "active", 92, "Getting the drivers Windows needs")
-            self.virtio_iso()
+        if thread:
+            if thread.is_alive():
+                self.set_stage("media", "active", 96, "Getting the drivers Windows needs")
+            thread.join()
+            if "error" in drivers:
+                raise drivers["error"]
         self.set_stage("media", "done", 100, "")
         self.stage_done("media")
 
@@ -1356,9 +1374,10 @@ class Setup:
             json.dump({"source": "own", "file": own.get("file", ""), "build": found["build"], "fetched": 0}, f)
         self.mark("windows-iso")
 
-    def download(self, url, target, stage, start, end, label, agent=None):
+    def download(self, url, target, stage, start, end, label, agent=None, quiet=False):
         """HTTPS download with resume (Range), pause and progress, into
-        target.part and then target."""
+        target.part and then target. A quiet one, running beside another,
+        leaves the progress to that one."""
         part = target + ".part"
         tries = 0
         while True:
@@ -1383,7 +1402,7 @@ class Setup:
                             f.write(block)
                             got += len(block)
                             now = time.monotonic()
-                            if now - last_t >= 2:
+                            if not quiet and now - last_t >= 2:
                                 self.speed = (got - last_n) / (now - last_t)
                                 last_t, last_n = now, got
                                 pct = start + (end - start) * got / total if total else start
@@ -1396,7 +1415,8 @@ class Setup:
                     if total and os.path.getsize(part) < total:
                         raise OSError("the connection ended early")
                 os.replace(part, target)
-                self.speed = 0.0
+                if not quiet:
+                    self.speed = 0.0
                 return
             except urllib.error.HTTPError as e:
                 if e.code == 416:
@@ -1415,7 +1435,7 @@ class Setup:
                                               "The server may be busy.") from e
                 self.wait(min(60, 5 * tries))
 
-    def virtio_iso(self):
+    def virtio_iso(self, quiet=False):
         iso = os.path.join(CACHE, "virtio-win.iso")
         if is_iso(iso):
             return
@@ -1432,7 +1452,7 @@ class Setup:
             raise Problem("download", "The driver download moved somewhere unexpected.")
         # fedorapeople.org shows browsers a "not a bot" page in place of the
         # file, so this download says what it is rather than posing as one.
-        self.download(url, iso, "media", 92, 96, "Drivers", agent=TOOL_AGENT)
+        self.download(url, iso, "media", 92, 96, "Drivers", agent=TOOL_AGENT, quiet=quiet)
         if not is_iso(iso):
             _remove(iso)
             raise Problem("download", "The drivers download came back as something other than the drivers. Try again in a while.")
@@ -1550,6 +1570,13 @@ class Setup:
         if self.done("install") and not os.path.exists(DISK):
             raise Redo("install", "the virtual PC's disk is missing")
         st = virsh.state(domain)
+        if (st not in ("running", "paused") and self.rec.get("fast_disk")
+                and self.rec["fast_disk"] != boot_id() and self.rec.get("install_started")):
+            # Fast disk writes sit in this PC's memory for a while; a restart
+            # in the middle may have lost some, and a Windows missing writes
+            # fails in ways nobody could explain. Installed again instead.
+            self.save(fast_disk=None)
+            raise Redo("install", "the PC restarted while Windows was installing")
         if st in ("running", "paused"):
             return st
         needs = self.needs()
@@ -1654,10 +1681,13 @@ class Setup:
             # first write (brief 5.5a); the data stays sparse.
             subprocess.run(["qemu-img", "create", "-q", "-f", "qcow2", "-o", "preallocation=metadata", DISK, "64G"],
                            check=True, capture_output=True)
-        # Every core: Windows is paused whenever no Windows app is open, so
-        # its share costs the desktop nothing then, and app starts inside it
-        # are bound by processor (2 of 4 cores made Word slow to open).
-        cpus = max(2, min(8, os.cpu_count() or 4))
+        # Windows is paused whenever no Windows app is open, so its share
+        # costs the desktop nothing then, and app starts inside it are bound
+        # by processor (2 of 4 cores made Word slow to open). cpus.plan
+        # picks which cores and pins them; setup itself gets every thread
+        # and fast disk writes until finish puts both right.
+        installing = self.rec.get("stage") != "done"
+        shape = cpus.everything() if installing else cpus.current_plan()
         with open("/proc/cpuinfo") as f:
             cpu_off = "svm" if re.search(r"\bsvm\b", f.read()) else "vmx"
         vendor = _read("/sys/class/dmi/id/sys_vendor") or "Wild OS"
@@ -1670,10 +1700,14 @@ class Setup:
         memory_mb = 1024 * (self.rec.get("options") or {}).get("memoryGb", 4)
         os.makedirs(self.cfg["share_root"], exist_ok=True)
         xml = render("domain.xml.in", {
-            "NAME": self.cfg["domain"], "MEMORY_MB": memory_mb, "CPUS": cpus, "CPU_OFF": cpu_off, "DISK": DISK,
+            "NAME": self.cfg["domain"], "MEMORY_MB": memory_mb, "CPUS": shape["vcpus"], "CPU_OFF": cpu_off, "DISK": DISK,
             "WINDOWS_ISO": WINDOWS_ISO, "VIRTIO_ISO": VIRTIO, "PAYLOAD_ISO": PAYLOAD, "NET": self.cfg["network"], "GUEST_MAC": GUEST_MAC,
             "SHARE": self.cfg["share_root"], "VIRTIOFSD_BINARY": "", "SMBIOS_MANUFACTURER": xml_escape(vendor),
             "SMBIOS_PRODUCT": xml_escape(product), "ACPI_TABLES": acpi})
+        xml = cpus.shape_xml(xml, shape)
+        if installing:
+            xml = cpus.fast_disk(xml)
+            self.save(fast_disk=boot_id())
         for path, needed in self.needs().items():
             if not needed and not os.path.exists(path):
                 # An empty drive: the disc has gone and isn't needed now.
@@ -1909,43 +1943,43 @@ Start-ScheduledTask -TaskName '{RERUN_TASK}'
 
     # office
     def step_office(self):
+        """Gets Microsoft 365's installer and its settings into Windows. The
+        install itself runs after setup has finished (start_office), so
+        Windows is ready to use about ten minutes sooner; Word and the rest
+        appear in Start when it is done."""
         if self.done("office"):
             return
         self.set_stage("office", "active", 5)
         domain = self.cfg["domain"]
         self.ensure_running(domain)
-        check = f"Test-Path '{WORD}'"
-        _, have, _ = qga.powershell(domain, check, 30)
+        _, have, _ = qga.powershell(domain, f"Test-Path '{WORD}'", 30)
         if have.strip() != "True":
-            script = r"""$ErrorActionPreference = 'Stop'
-$d = 'C:\ProgramData\WildOS\odt'
-New-Item -ItemType Directory -Force $d | Out-Null
-$cd = Get-PSDrive -PSProvider FileSystem | Where-Object { Test-Path "$($_.Root)wildos\office.xml" } | Select-Object -First 1
-Copy-Item "$($cd.Root)wildos\office.xml" "$d\office.xml" -Force
-Invoke-WebRequest -UseBasicParsing 'https://officecdn.microsoft.com/pr/wsus/setup.exe' -OutFile "$d\setup.exe"
-$sig = Get-AuthenticodeSignature "$d\setup.exe"
-if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notlike '*O=Microsoft Corporation*') { throw "setup.exe signature: $($sig.Status)" }
-$p = Start-Process "$d\setup.exe" -ArgumentList '/configure', "$d\office.xml" -WorkingDirectory $d -PassThru
-"pid=$($p.Id)"
-"""
-            code, out, err = qga.powershell(domain, script, 600)
+            code, out, err = qga.powershell(domain, OFFICE_PREPARE, 600)
             if code != 0:
                 raise Problem("failed", "Microsoft 365 couldn't be downloaded. Add it later from Settings.")
-            t0 = time.time()
-            while True:
-                self.check()
-                _, have, _ = qga.powershell(domain, check + "; (Get-Process setup -ErrorAction SilentlyContinue).Count", 30)
-                lines = have.split()
-                if lines and lines[0] == "True" and (len(lines) < 2 or lines[1] == "0"):
-                    break
-                if time.time() - t0 > 5400:
-                    raise Problem("failed", "Microsoft 365 didn't finish installing. Add it later from Settings.")
-                if len(lines) > 1 and lines[1] == "0" and lines[0] != "True":
-                    raise Problem("failed", "Microsoft 365 didn't install. Add it later from Settings.")
-                self.set_stage("office", "active", min(95, 5 + (time.time() - t0) * 90 / (MINUTES["office"] * 60)))
-                time.sleep(15)
-        self.set_stage("office", "done", 100)
+            self.save(office_pending=True)
+        self.set_stage("office", "done", 100, OFFICE_LATER if self.rec.get("office_pending") else "")
         self.stage_done("office")
+
+    def start_office(self, domain):
+        """Starts the Microsoft 365 install prepared by step_office, once
+        Windows is back from its safe restart (which would end it). Windows
+        mode's service watches it from here (Service.watch_office)."""
+        if not self.rec.get("office_pending"):
+            return
+        if not qga.wait(domain, AGENT_WAIT):
+            log("Microsoft 365: Windows didn't answer after its restart; trying when it next starts")
+        try:
+            code, out, err = qga.powershell(domain, OFFICE_START, 120)
+        except (virsh.VirshError, TimeoutError) as e:
+            code, err = 1, str(e)
+        if code != 0:
+            log("Microsoft 365 didn't start installing:", err[-300:])
+            return
+        self.svc.state["office_install"] = {"started": int(time.time())}
+        self.svc.save_state()
+        self.save(office_pending=None)
+        log("Microsoft 365 is installing in the background")
 
     def finish(self):
         domain = self.cfg["domain"]
@@ -1973,9 +2007,57 @@ $p = Start-Process "$d\setup.exe" -ArgumentList '/configure', "$d\office.xml" -W
         if digest:
             self.svc.state["guest_exe"] = digest
             self.svc.save_state()
+        self.restart_safely(domain)
+        self.start_office(domain)
         self.weigh(domain, spare=False)
         self.save(running=False, stage="done", problem=None, finished=int(time.time()))
         log("Windows mode is ready")
+
+    def restart_safely(self, domain):
+        """Setup's fast disk writes and its every-thread processor shape
+        end here: Windows shuts down cleanly, its definition goes back to
+        safe writes on its own pinned cores, and it starts again."""
+        if not self.rec.get("fast_disk"):
+            return
+        self.set_stage("office", "active", 98)
+        virsh.run("shutdown", domain, "--mode", "agent", check=False, timeout=30)
+        deadline = time.time() + SAFE_RESTART_WAIT
+        while virsh.state(domain) not in ("shut off", "") and time.time() < deadline:
+            time.sleep(2)
+        if virsh.state(domain) not in ("shut off", ""):
+            # Writes already reached this PC's cache, so stopping it loses
+            # only what Windows hadn't written yet.
+            log("Windows didn't shut down after setup; stopping it")
+            virsh.run("destroy", domain, check=False)
+        self.svc.match_cpus()
+        self.save(fast_disk=None)
+        firewall.apply(self.cfg, self.svc.state.get("file_sharing", False))
+        virsh.start(domain)
+
+
+# The office stage's line once the install is left to run after setup.
+OFFICE_LATER = "Installing now. Word and the others appear in Start when it's done."
+
+OFFICE_PREPARE = r"""$ErrorActionPreference = 'Stop'
+$d = 'C:\ProgramData\WildOS\odt'
+New-Item -ItemType Directory -Force $d | Out-Null
+$cd = Get-PSDrive -PSProvider FileSystem | Where-Object { Test-Path "$($_.Root)wildos\office.xml" } | Select-Object -First 1
+Copy-Item "$($cd.Root)wildos\office.xml" "$d\office.xml" -Force
+Invoke-WebRequest -UseBasicParsing 'https://officecdn.microsoft.com/pr/wsus/setup.exe' -OutFile "$d\setup.exe"
+$sig = Get-AuthenticodeSignature "$d\setup.exe"
+if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notlike '*O=Microsoft Corporation*') { throw "setup.exe signature: $($sig.Status)" }
+'ready'
+"""
+
+OFFICE_START = r"""$ErrorActionPreference = 'Stop'
+$d = 'C:\ProgramData\WildOS\odt'
+$p = Start-Process "$d\setup.exe" -ArgumentList '/configure', "$d\office.xml" -WorkingDirectory $d -PassThru
+"pid=$($p.Id)"
+"""
+
+
+def boot_id():
+    return _read("/proc/sys/kernel/random/boot_id")
 
 
 def spare_capacity():

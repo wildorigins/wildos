@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>„Windows“ nesuaktyvinta. Microsoft atsakymas buvo 0x%1; patikrinkite raktą arba bandykite vėliau.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>Diegiama. Baigus Word ir kitos programos atsiras meniu Pradžia.</translation>
+        </message>
     </context>
 </TS>

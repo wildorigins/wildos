@@ -23,7 +23,7 @@ import time
 
 from gi.repository import Gio, GLib
 
-from . import activation, config, dbusutil, documents, firewall, guestlink, hostinfo, lifecycle, paths, qga, setup, usb, virsh
+from . import activation, config, cpus, dbusutil, gpu, documents, firewall, guestlink, hostinfo, lifecycle, paths, qga, setup, usb, virsh
 
 XML = """
 <node>
@@ -244,6 +244,18 @@ def drop_virtiofs(xml):
                   "", xml, flags=re.S)
 
 
+# Windows mode's own addition to the start-up line (prepare_graphics), sorting
+# after Standard's 40_wildos.cfg.
+GPU_BOOT_FILE = "/etc/default/grub.d/91_wildos_winmode_graphics.cfg"
+GPU_BOOT_TEXT = """# Written by Wild OS Windows mode: the IOMMU covers the built-in graphics,
+# so Windows can have a share of them. Setting Windows mode's graphics to
+# off ("wildos-winmode graphics off") takes this away again.
+GRUB_CMDLINE_LINUX="$(printf '%s\\n' "$GRUB_CMDLINE_LINUX" | sed 's/intel_iommu=on,igfx_off/intel_iommu=on/g')"
+"""
+# Microsoft 365 installing after setup keeps Windows running (watch_office),
+# for at most this long.
+OFFICE_HOLD = "office"
+OFFICE_LIMIT = 5400
 # Windows' processor share while it boots ahead of time (the default is 100).
 BACKGROUND_CPU_WEIGHT = 20
 # Windows' share of memory follows what it uses (trim_memory), in KiB. An
@@ -252,6 +264,10 @@ BACKGROUND_CPU_WEIGHT = 20
 # back to Wild OS. The old 1.5 GB headroom and 3 GB floor held about 1 GB
 # more than that for nothing.
 TRIM_HEADROOM_KIB = 512 * 1024
+# But "uses" leaves out Windows' file cache, which is where the programs it
+# has opened before live, so trimming to it made every launch read Word back
+# in from disk. Windows keeps everything while the host would still have
+# plenty available afterwards (lifecycle.memory_plenty).
 TRIM_FLOOR_KIB = 1536 * 1024
 TRIM_STEP_KIB = 256 * 1024
 TRIM_AFTER = 60
@@ -260,7 +276,7 @@ TRIM_AFTER = 60
 TRIM_SETTLE = 15
 # Guest scripts brought up to date in an existing Windows when wild-guest
 # connects (guest_upkeep), in this order, each by the $version line inside it.
-UPKEEP_SCRIPTS = ("prompts", "opengl", "tune")
+UPKEEP_SCRIPTS = ("prompts", "speed", "gpu-driver", "opengl", "tune")
 TUNE_DIR = r"C:\Program Files\Wild OS"
 
 
@@ -292,6 +308,7 @@ class Service:
         self.idle_timer = None
         self.window_list_timer = None
         self.upkeep_running = False
+        self.office_checking = False
         self.auth_cache = {}
         # Taken from the main loop (claim) and from wake's worker thread.
         self.bind_lock = threading.Lock()
@@ -594,6 +611,11 @@ class Service:
         drops what it cannot send while the channel reconnects)."""
         self.host_changed()
         st = virsh.state(self.domain)
+        self.watch_office(st)
+        try:
+            self.watch_graphics()
+        except Exception as e:
+            log("graphics for Windows: couldn't check the kernel's log:", repr(e))
         if st != self.life.vm_state and not self.busy_action:
             # A lifecycle event that never came.
             self.refresh()
@@ -623,7 +645,8 @@ class Service:
         16 GB PC with 8 GB tied up and the desktop in swap. So while no
         Windows app is open, every 30 s the balloon is set to what Windows
         uses plus headroom, and Windows goes into its pause holding only
-        that. Never while an app is open: Windows only grows into what the
+        that, unless the host has plenty to spare (memory_plenty), when Windows
+        keeps its file cache and its next app starts from memory. Never while an app is open: Windows only grows into what the
         balloon hands back, a step every 30 s, so whatever the limit, a
         trimmed Windows worked like a 4 GB PC. The first app window and
         every launch (wake) give it everything back."""
@@ -643,7 +666,12 @@ class Service:
         if not actual or usable is None or not ceiling:
             return None
         used = actual - usable
-        target = max(TRIM_FLOOR_KIB, min(ceiling, used + TRIM_HEADROOM_KIB))
+        available, total = hostinfo.meminfo()
+        after = available - (ceiling - actual) * 1024
+        if lifecycle.memory_plenty(after, total) and not hostinfo.under_pressure():
+            target = ceiling
+        else:
+            target = max(TRIM_FLOOR_KIB, min(ceiling, used + TRIM_HEADROOM_KIB))
         # Small moves cost more than they save; growing is never held back.
         if target < actual - TRIM_STEP_KIB or target > actual:
             try:
@@ -668,27 +696,197 @@ class Service:
                 return
             time.sleep(1)
 
+    def watch_office(self, st):
+        """Microsoft 365 installing after setup (setup.start_office): Windows
+        is kept running until it is done, then Start entries are made again
+        (the agent sees "office" go from installing). Checked every 30 s."""
+        job = self.state.get("office_install")
+        held = OFFICE_HOLD in self.life.busy_reasons
+        if not job:
+            if held:
+                self.life.hold(time.monotonic(), OFFICE_HOLD, False)
+                self.schedule_idle()
+            return
+        if not held:
+            self.life.hold(time.monotonic(), OFFICE_HOLD, True)
+        if st != "running" or self.office_checking:
+            return
+        self.office_checking = True
+
+        def work():
+            _, out, _ = qga.powershell(self.domain, f"Test-Path '{setup.WORD}'; "
+                                       "(Get-Process setup -ErrorAction SilentlyContinue).Count", 30)
+            return out.split()
+
+        def finished(result):
+            self.office_checking = False
+            if isinstance(result, Exception) or not result:
+                return
+            installed, running = result[0] == "True", len(result) > 1 and result[1] != "0"
+            late = time.time() - job.get("started", 0) > OFFICE_LIMIT
+            if running and not late:
+                return
+            log("Microsoft 365", "installed" if installed else "didn't install" if not late else "took too long; stopped watching it")
+            self.state.pop("office_install", None)
+            self.state["office"] = "installed" if installed else "failed"
+            self.save_state()
+            self.life.hold(time.monotonic(), OFFICE_HOLD, False)
+            self.schedule_idle()
+            self.changed()
+
+        dbusutil.in_thread(work, done=finished)
+
     def match_cpus(self):
-        """Windows gets every processor thread, up to 8, when setup defines it
-        (setup.define). Turning hyper-threading on or off in Settings changes
-        how many the host has, so a cold start brings the guest in line. A
-        saved Windows keeps its count until it next starts from scratch."""
-        want = max(2, min(8, os.cpu_count() or 4))
+        """Windows' processors, their pinning and its disk thread
+        (cpus.plan), brought in line with the host at every cold start:
+        turning hyper-threading on or off in Settings changes the host, and
+        a Windows set up before pinning existed gets it here. A saved
+        Windows keeps its shape until it next starts from scratch."""
+        p = cpus.current_plan()
         try:
             xml = virsh.dumpxml(self.domain, inactive=True)
         except virsh.VirshError as e:
             log("processor count:", e)
             return
-        m = re.search(r"<vcpu\b[^>]*>(\d+)</vcpu>", xml)
-        if not m or int(m.group(1)) == want:
+        shaped = cpus.safe_disk(cpus.shape_xml(xml, p))
+        if shaped == xml:
+            self.graphics_safely()
             return
-        xml = re.sub(r"(<vcpu\b[^>]*>)\d+(</vcpu>)", rf"\g<1>{want}\g<2>", xml, count=1)
-        xml = re.sub(r"(<topology\b[^>]*\bcores=')\d+(')", rf"\g<1>{want}\g<2>", xml, count=1)
         path = os.path.join(config.STATE_DIR, "domain.xml")
         with open(path, "w") as f:
-            f.write(xml)
-        virsh.run("define", path)
-        log(f"Windows now gets {want} processor threads (was {m.group(1)})")
+            f.write(shaped)
+        try:
+            virsh.run("define", path)
+        except virsh.VirshError as e:
+            log("processor shape:", e)
+            return
+        log(f"Windows now gets {p['vcpus']} processor threads ({p['threads']} per core), "
+            + (f"on host threads {p['pins']}" if p["pins"] else "unpinned"))
+        self.graphics_safely()
+
+    def graphics_safely(self):
+        """prepare_graphics at a cold start, which must never keep Windows
+        from starting: anything unexpected means no graphics device this
+        time, and is logged."""
+        try:
+            self.prepare_graphics()
+        except Exception as e:
+            log("graphics for Windows: left out this time:", repr(e))
+            self.state["gpu"] = {"route": "none", "devices": [], "why": f"something went wrong ({e})"}
+            try:
+                xml = virsh.dumpxml(self.domain, inactive=True)
+                if gpu.held_devices(xml):
+                    path = os.path.join(config.STATE_DIR, "domain.xml")
+                    with open(path, "w") as f:
+                        f.write(gpu.with_devices(xml, []))
+                    virsh.run("define", path)
+            except (OSError, virsh.VirshError) as e2:
+                log("graphics for Windows:", e2)
+
+    def prepare_graphics(self):
+        """At every cold start: which graphics route Windows gets (gpu.choose
+        from the person's setting, Automatic by default), the device made
+        ready for it (a slice made, or the spare card taken from Wild OS's
+        driver) and the definition carrying exactly that device. A device
+        it held before and doesn't now goes back to Wild OS."""
+        found = gpu.adapters()
+        blocked = set(self.state.get("gpu_blocked") or {})
+        route = gpu.choose(found, self.state.get("graphics"), hostinfo.meminfo()[1], gpu.iommu_on(),
+                           gpu.igfx_translated(), blocked)
+        self.boot_line_for(route)
+        hand, watch = [], []
+        if route["route"] != "none" and not route["restart"]:
+            try:
+                if route["route"] == "slice":
+                    gpu.make_slice(route["device"])
+                hand, watch = gpu.handed(route, found)
+                for dev in hand:
+                    gpu.bind_vfio(dev)
+            except (OSError, StopIteration) as e:
+                log("graphics for Windows:", e)
+                hand, watch = [], []
+                route = dict(route, route="none", why=f"the device wouldn't get ready ({e})")
+        before = (self.state.get("gpu") or {})
+        for dev in before.get("devices") or []:
+            if dev in hand:
+                continue
+            try:
+                if before.get("route") == "slice":
+                    gpu.remove_slices(before.get("parent") or dev)
+                else:
+                    gpu.release(dev)
+            except OSError as e:
+                log(f"giving {dev} back to Wild OS:", e)
+        try:
+            xml = virsh.dumpxml(self.domain, inactive=True)
+            changed = gpu.with_devices(xml, hand)
+            if gpu.held_devices(changed) != gpu.held_devices(xml):
+                path = os.path.join(config.STATE_DIR, "domain.xml")
+                with open(path, "w") as f:
+                    f.write(changed)
+                virsh.run("define", path)
+        except virsh.VirshError as e:
+            log("graphics for Windows:", e)
+            hand, watch = [], []
+        self.state["gpu"] = {"route": route["route"] if hand else "none", "devices": hand, "watch": watch,
+                             "parent": route["device"] if route["route"] == "slice" else None,
+                             "why": route["why"], "restart": route["restart"], "spare": route["spare"],
+                             "watched_to": time.time()}
+        self.save_state()
+        log("graphics for Windows:", route["route"] if hand else "none", "-", route["why"]
+            + (" (from the PC's next restart)" if route["restart"] else ""))
+
+    def boot_line_for(self, route):
+        """Intel's built-in graphics can only be sliced or handed over with
+        the IOMMU covering it, which Standard leaves off for speed
+        (igfx_off). A route that needs it puts it back from the PC's next
+        restart; any other route takes that away again."""
+        builtin = route["route"] in ("slice", "spare") and (route["device"] or "").startswith("0000:00:02.")
+        want = builtin
+        have = os.path.exists(GPU_BOOT_FILE)
+        if want == have:
+            return
+        try:
+            if want:
+                with open(GPU_BOOT_FILE, "w") as f:
+                    f.write(GPU_BOOT_TEXT)
+            else:
+                os.remove(GPU_BOOT_FILE)
+            subprocess.run(["update-grub"], capture_output=True, timeout=300)
+            log("graphics for Windows:", "the IOMMU covers the built-in graphics" if want else "built-in graphics back to Standard",
+                "from the PC's next restart")
+        except (OSError, subprocess.SubprocessError) as e:
+            log("graphics for Windows: couldn't change the start-up line:", e)
+
+    def watch_graphics(self):
+        """Every 30 s while Windows holds a graphics device: the kernel's log
+        since the last look, for the faults that froze a Tiger Lake laptop
+        (gpu.FAULTS). One is enough: the device is never used for Windows
+        again on this PC, and Windows restarts without it as soon as no
+        Windows app is open."""
+        held = self.state.get("gpu") or {}
+        if not held.get("devices") or virsh.state(self.domain) not in ("running", "paused"):
+            return
+        since = held.get("watched_to") or time.time()
+        now = time.time()
+        try:
+            out = subprocess.run(["journalctl", "-k", "-o", "cat", "--no-pager", f"--since=@{int(since)}"],
+                                 capture_output=True, text=True, timeout=20).stdout
+        except (OSError, subprocess.SubprocessError):
+            return
+        held["watched_to"] = now
+        hits = gpu.faults(out, held.get("watch") or held["devices"])
+        if not hits:
+            return
+        ids = {a["id"] for a in gpu.adapters() if a["address"] in (held.get("watch") or []) or a["address"] == held.get("parent")}
+        blocked = dict(self.state.get("gpu_blocked") or {})
+        for ident in ids or {"unknown"}:
+            blocked[ident] = {"at": int(now), "why": hits[0][:300]}
+        self.state["gpu_blocked"] = blocked
+        self.state["restart_pending"] = True
+        self.save_state()
+        log("graphics for Windows: the device misbehaved, so Windows stops using it:", hits[0][:300])
+        self.changed()
 
     def full_memory(self):
         """Everything Windows started with, back from the balloon. Not the
@@ -826,6 +1024,9 @@ class Service:
         for name in UPKEEP_SCRIPTS:
             if name == "tune" and not self.state.get("tune"):
                 continue
+            devices = (self.state.get("gpu") or {}).get("devices")
+            if name == "gpu-driver" and not devices:
+                continue
             try:
                 with open(os.path.join(config.DATA, "guest", name + ".ps1"), encoding="utf-8") as f:
                     script = f.read()
@@ -833,8 +1034,10 @@ class Service:
                 log(f"{name}:", e)
                 continue
             m = re.search(r"^\$version = '([^']+)'", script, re.M)
-            if m and self.state.get(name) != m.group(1):
-                self.run_upkeep(name, script, m.group(1))
+            # The graphics driver runs again for a different device.
+            want = m.group(1) + ("@" + ",".join(devices) if name == "gpu-driver" else "") if m else None
+            if want and self.state.get(name) != want:
+                self.run_upkeep(name, script, want)
                 return
 
     def run_upkeep(self, name, script, version):
@@ -867,6 +1070,9 @@ class Service:
             last = result[1].splitlines()[-1] if result[1] else "done"
             log(f"{name}:", last, version)
             self.state[name] = version
+            if name == "gpu-driver" and last.strip() == "installed":
+                # Remote Desktop's hardware drawing reaches new sessions.
+                self.state["restart_pending"] = True
             if name == "opengl" and last.strip() == "installed":
                 self.state["restart_pending"] = True
                 if virsh.state(self.domain) in ("paused", "saved") and not self.busy_action:
@@ -1097,7 +1303,14 @@ class Service:
         """Whether Windows can go to disk now: set up, and not carrying the
         virtiofs share of Windows modes set up before 2026-11-08, which
         drop_old_share takes out at the next cold start."""
-        return virsh.state(self.domain) != "" and not self.old_share
+        return virsh.state(self.domain) != "" and not self.old_share and not self.gpu_held()
+
+    def gpu_held(self):
+        """Whether the Windows that is running holds a graphics device:
+        its memory can't be written to disk then (the device's own state
+        isn't in the save), so it pauses instead, and shuts down with the
+        PC."""
+        return bool((self.state.get("gpu") or {}).get("devices"))
 
     def do_save(self):
         """virsh managedsave. Windows is paused first, so the save writes its
@@ -1189,6 +1402,9 @@ class Service:
                 # and only what was open in it is lost.
                 log("the saved Windows would not load; starting it afresh:", e)
                 virsh.run("managedsave-remove", self.domain, check=False)
+                # Its processors may be why: pinned to threads the host has
+                # since lost (hyper-threading switched off).
+                self.match_cpus()
                 virsh.start(self.domain)
                 st, came_from = "shut off", "stopped"
                 self.state["restore_failed_at"] = int(time.time())
@@ -1278,6 +1494,12 @@ class Service:
             "action": self.busy_action,
             "save_to_disk": self.save_ok(),
             "memory_pending": bool(self.state.get("memory_pending")),
+            "office_installing": bool(self.state.get("office_install")),
+            # {route, devices, why, restart, spare}: graphics for Windows
+            # (prepare_graphics), with the setting and devices ruled out.
+            "gpu": dict({k: v for k, v in (self.state.get("gpu") or {}).items() if k in ("route", "devices", "why", "restart", "spare")},
+                        setting=self.state.get("graphics") or {"mode": "auto"},
+                        blocked=sorted(self.state.get("gpu_blocked") or {})),
             "error": self.error,
             "computer_name": self.cfg["computer_name"] or self.state.get("computer_name", ""),
             "account": self.cfg["account"],
@@ -1353,7 +1575,7 @@ class Service:
         if hostinfo.under_pressure():
             return "memory is under pressure"
         available, total = hostinfo.meminfo()
-        if total and (available - self.memory) / total < lifecycle.MEMORY_FREE_SHARE:
+        if total and available - self.memory < lifecycle.memory_floor(total):
             return "there isn't enough free memory"
         if self.busy_action:
             return "something else is under way"
@@ -1578,6 +1800,10 @@ class Service:
     def m_set_option(self, sender, key, value):
         if key == "memoryGb":
             return self.set_memory(value)
+        if key == "graphics":
+            # It can change the PC's start-up line, so only Windows mode's
+            # owner (or root) may.
+            return self.claim(sender) or self.set_graphics(value)
         if key == "whenIdle":
             key = "when_idle"
         allowed = config.OPTION_KEYS.get(key)
@@ -1585,6 +1811,26 @@ class Service:
             return "That setting isn't available."
         self.state[key] = value
         self.save_state()
+        self.changed()
+        return ""
+
+    def set_graphics(self, value):
+        """auto, off or spare:<device address>. Windows gets it by starting
+        from off, like a new memory limit; a route needing the IOMMU over
+        the built-in graphics also waits for the PC's next restart."""
+        if value in ("auto", "off"):
+            setting = {"mode": value}
+        elif value.startswith("spare:") and re.fullmatch(r"[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-7]", value[6:]):
+            setting = {"mode": "spare", "device": value[6:]}
+        else:
+            return "That setting isn't available."
+        self.state["graphics"] = setting
+        if virsh.state(self.domain) != "":
+            self.state["restart_pending"] = True
+        self.save_state()
+        route = gpu.choose(gpu.adapters(), setting, hostinfo.meminfo()[1], gpu.iommu_on(), gpu.igfx_translated(),
+                           set(self.state.get("gpu_blocked") or {}))
+        self.boot_line_for(route)
         self.changed()
         return ""
 

@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows యాక్టివేట్ కాలేదు. Microsoft సమాధానం 0x%1; కీని తనిఖీ చేయండి, లేదా తర్వాత మళ్లీ ప్రయత్నించండి.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>ఇప్పుడు ఇన్‌స్టాల్ అవుతోంది. పూర్తయ్యాక Word మరియు ఇతరవి స్టార్ట్‌లో కనిపిస్తాయి.</translation>
+        </message>
     </context>
 </TS>

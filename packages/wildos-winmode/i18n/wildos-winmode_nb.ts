@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows ble ikke aktivert. Microsofts svar var 0x%1. Sjekk nøkkelen, eller prøv igjen senere.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>Installerer nå. Word og de andre vises i Start når det er ferdig.</translation>
+        </message>
     </context>
 </TS>

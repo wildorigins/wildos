@@ -2,6 +2,7 @@ winmode/activation.py usr/lib/wildos/winmode/winmode
 winmode/agent.py usr/lib/wildos/winmode/winmode
 winmode/cli.py usr/lib/wildos/winmode/winmode
 winmode/config.py usr/lib/wildos/winmode/winmode
+winmode/cpus.py usr/lib/wildos/winmode/winmode
 winmode/dbusutil.py usr/lib/wildos/winmode/winmode
 winmode/firewall.py usr/lib/wildos/winmode/winmode
 winmode/guestlink.py usr/lib/wildos/winmode/winmode
@@ -18,6 +19,7 @@ winmode/usb.py usr/lib/wildos/winmode/winmode
 winmode/virsh.py usr/lib/wildos/winmode/winmode
 winmode/windows.py usr/lib/wildos/winmode/winmode
 winmode/documents.py usr/lib/wildos/winmode/winmode
+winmode/gpu.py usr/lib/wildos/winmode/winmode
 winmode/xsmp.py usr/lib/wildos/winmode/winmode
 data/logind/50-wildos-winmode.conf usr/lib/systemd/logind.conf.d
 bin/winmoded usr/libexec/wildos
@@ -27,6 +29,8 @@ guest/setup.ps1 usr/share/wildos/winmode/guest
 guest/tune.ps1 usr/share/wildos/winmode/guest
 guest/opengl.ps1 usr/share/wildos/winmode/guest
 guest/prompts.ps1 usr/share/wildos/winmode/guest
+guest/speed.ps1 usr/share/wildos/winmode/guest
+guest/gpu-driver.ps1 usr/share/wildos/winmode/guest
 data/mimeapps.list usr/share/wildos/winmode
 data/org.wildos.WindowsMode1.conf usr/share/dbus-1/system.d
 data/org.wildos.winmode.policy usr/share/polkit-1/actions

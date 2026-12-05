@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows ไม่ได้เปิดใช้งาน คำตอบจาก Microsoft คือ 0x%1 ตรวจสอบคีย์ หรือลองอีกครั้งภายหลัง</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>กำลังติดตั้ง Word และแอปอื่นๆ จะปรากฏใน Start เมื่อเสร็จ</translation>
+        </message>
     </context>
 </TS>

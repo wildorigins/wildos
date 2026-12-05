@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows செயல்படுத்தப்படவில்லை. Microsoft இன் பதில் 0x%1; விசையைச் சரிபார்க்கவும், அல்லது பிறகு மீண்டும் முயலவும்.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>இப்போது நிறுவப்படுகிறது. முடிந்ததும் Word மற்றும் மற்றவை தொடக்கத்தில் தோன்றும்.</translation>
+        </message>
     </context>
 </TS>

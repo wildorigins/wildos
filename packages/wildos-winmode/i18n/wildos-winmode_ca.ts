@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>El Windows no s'ha activat. La resposta de Microsoft ha estat 0x%1; comprova la clau o torna-ho a provar més tard.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>S'està instal·lant. El Word i la resta apareixeran a Inici quan acabi.</translation>
+        </message>
     </context>
 </TS>

@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows nu s-a activat. Răspunsul Microsoft a fost 0x%1; verificați cheia sau încercați din nou mai târziu.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>Se instalează acum. Word și celelalte apar în Start când se termină.</translation>
+        </message>
     </context>
 </TS>

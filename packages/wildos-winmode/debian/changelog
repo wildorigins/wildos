@@ -1,3 +1,36 @@
+wildos-winmode (0.3.32) trixie; urgency=medium
+
+  * Windows apps start and run faster. Windows runs on its own processor
+    cores (performance cores only on Intel's newer processors), its disk
+    work has a thread of its own, and on a PC with memory to spare it keeps
+    the programs it opened before in memory instead of reading them back
+    from disk.
+  * Windows apps draw at up to 60 frames a second instead of 30, from
+    Windows' next restart.
+  * Windows stays ready in memory unless the PC is genuinely short of it,
+    instead of going to disk whenever a quarter of memory wasn't free, and
+    a long break no longer sends it to disk on a PC with memory to spare.
+    On a 16 GB laptop an app took 13 s after such a save, against 1 to 2 s
+    from memory.
+  * Setting up Windows mode is quicker: the drivers download alongside
+    Windows instead of after it, and Windows installs using every
+    processor thread and fast disk writes, switching back to safe writes
+    with a clean restart at the end.
+  * Windows mode is ready to use about ten minutes sooner: Microsoft 365
+    installs in the background after setup, and Word and the others appear
+    in Start when it's done.
+  * The first Windows app after Windows restarts opens instead of failing
+    with a refused password: two parts of Windows mode asking for the
+    password at once no longer set two different ones.
+  * Windows can have real graphics hardware: a slice of Intel's built-in
+    graphics where that is safe (newer chips already on the xe driver), or
+    a spare graphics card the person chooses with "wildos-winmode graphics".
+    Windows then draws on it, gets the maker's driver by itself, and stays
+    in memory rather than going to disk. If the device misbehaves, Windows
+    mode stops using it on that PC.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 05 Dec 2026 17:38:58 +0000
+
 wildos-winmode (0.3.31) trixie; urgency=medium
 
   * Until Windows is set up, Windows mode's two services close two minutes

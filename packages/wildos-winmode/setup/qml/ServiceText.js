@@ -25,6 +25,7 @@ const known = [
     QT_TRANSLATE_NOOP("WinmodeService", "Skipped, as you chose. Add a key any time in Settings."),
     QT_TRANSLATE_NOOP("WinmodeService", "Removes adverts, tracking and apps you won't use"),
     QT_TRANSLATE_NOOP("WinmodeService", "Word, Excel, PowerPoint, Outlook, OneNote"),
+    QT_TRANSLATE_NOOP("WinmodeService", "Installing now. Word and the others appear in Start when it's done."),
     QT_TRANSLATE_NOOP("WinmodeService", "Getting the drivers Windows needs"),
     QT_TRANSLATE_NOOP("WinmodeService", "Getting ready to download the parts Windows mode runs on"),
     QT_TRANSLATE_NOOP("WinmodeService", "Asking Microsoft for Windows 11"),

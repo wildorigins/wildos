@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows se neaktivovaly. Odpověď společnosti Microsoft byla 0x%1. Zkontrolujte klíč nebo to zkuste později.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>Probíhá instalace. Word a ostatní se po dokončení objeví v nabídce Start.</translation>
+        </message>
     </context>
 </TS>

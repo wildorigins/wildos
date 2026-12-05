@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Hindi na-activate ang Windows. Ang sagot ng Microsoft ay 0x%1; suriin ang key, o subukan ulit mamaya.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>Ini-install na ngayon. Lalabas ang Word at ang iba pa sa Start kapag tapos na.</translation>
+        </message>
     </context>
 </TS>

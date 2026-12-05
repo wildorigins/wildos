@@ -70,7 +70,9 @@ class Lifecycle(unittest.TestCase):
         self.assertEqual(lifecycle.idle_action("save", False, 90, 100), lifecycle.SAVE)
         self.assertEqual(lifecycle.idle_action("automatic", False, 8 * gb, 16 * gb), lifecycle.PAUSE)
         self.assertEqual(lifecycle.idle_action("automatic", True, 8 * gb, 16 * gb), lifecycle.SAVE)
-        self.assertEqual(lifecycle.idle_action("automatic", False, 3 * gb, 16 * gb), lifecycle.SAVE)
+        self.assertEqual(lifecycle.idle_action("automatic", False, 1 * gb, 16 * gb), lifecycle.SAVE)
+        # 3 GB of 16 free used to save Windows to disk (the old quarter).
+        self.assertEqual(lifecycle.idle_action("automatic", False, 3 * gb, 16 * gb), lifecycle.PAUSE)
         self.assertEqual(lifecycle.idle_action("automatic", False, 4 * gb, 16 * gb), lifecycle.PAUSE)
         self.assertEqual(lifecycle.idle_action("automatic", False, 8 * gb, 16 * gb, mem_pressure=True), lifecycle.SAVE)
 
@@ -85,8 +87,11 @@ class Lifecycle(unittest.TestCase):
         life = lifecycle.Lifecycle(60)
         life.update(0, vm_state="paused")
         long = lifecycle.SAVE_AFTER_PAUSED
-        self.assertIsNone(life.reconsider_paused("automatic", False, 8, 16, paused_seconds=long - 1))
-        self.assertEqual(life.reconsider_paused("automatic", False, 8, 16, paused_seconds=long), lifecycle.SAVE)
+        gb = 1024 ** 3
+        self.assertIsNone(life.reconsider_paused("automatic", False, 4 * gb, 16 * gb, paused_seconds=long - 1))
+        self.assertEqual(life.reconsider_paused("automatic", False, 4 * gb, 16 * gb, paused_seconds=long), lifecycle.SAVE)
+        # Memory aplenty: a long break still comes back from memory.
+        self.assertIsNone(life.reconsider_paused("automatic", False, 40 * gb, 64 * gb, paused_seconds=long * 10))
         self.assertIsNone(life.reconsider_paused("automatic", False, 8, 16, paused_seconds=None))
         self.assertIsNone(life.reconsider_paused("keep", False, 8, 16, paused_seconds=long * 10))
         life.update(1, vm_state="running")
@@ -856,6 +861,91 @@ class GuestUpdate(unittest.TestCase):
         self.assertEqual(calls, ["update", "pause"])
 
 
+class Trim(unittest.TestCase):
+    def target(self, available_gib, total_gib, pressure=False):
+        from types import SimpleNamespace
+        from unittest import mock
+        from winmode import system
+        gib = 1024 * 1024
+        set_to = []
+        s = SimpleNamespace(domain="w")
+        with mock.patch.object(system.virsh, "memory_stats", lambda d: {"actual": 2 * gib, "usable": gib // 2}),                 mock.patch.object(system.virsh, "defined_memory", lambda d, inactive=False: 8 * gib * 1024),                 mock.patch.object(system.virsh, "set_memory", lambda d, kib: set_to.append(kib)),                 mock.patch.object(system.hostinfo, "meminfo", lambda: (available_gib * gib * 1024, total_gib * gib * 1024)),                 mock.patch.object(system.hostinfo, "under_pressure", lambda: pressure):
+            return system.Service.set_trim(s) // gib
+
+    def test_roomy_host_gives_windows_everything(self):
+        # 40 of 64 GB free: Windows keeps its file cache.
+        self.assertEqual(self.target(40, 64), 8)
+
+    def test_tight_host_trims_to_use(self):
+        # 8 of 16 GB free, 6 GB of it promised to Windows: what it uses
+        # (1.5 GB) plus 512 MB.
+        self.assertEqual(self.target(8, 16), 2)
+
+    def test_pressure_trims_even_with_room(self):
+        self.assertEqual(self.target(40, 64, pressure=True), 2)
+
+
+class OfficeLater(unittest.TestCase):
+    def run_watch(self, state, answer, started_ago=60):
+        from types import SimpleNamespace
+        from unittest import mock
+        from winmode import system
+        life = lifecycle.Lifecycle(60)
+        life.update(0, vm_state="running", windows=0)
+        events = []
+        svc = SimpleNamespace(state=state, life=life, domain="w", office_checking=False,
+                              save_state=lambda: events.append("saved"), schedule_idle=lambda: events.append("idle"),
+                              changed=lambda: events.append("changed"))
+        if "office_install" in state:
+            state["office_install"]["started"] = int(system.time.time()) - started_ago
+        with mock.patch.object(system.qga, "powershell", lambda d, s, t: (0, answer, "")),                 mock.patch.object(system.dbusutil, "in_thread", lambda work, done: done(work())):
+            system.Service.watch_office(svc, "running")
+        return svc, events
+
+    def test_windows_kept_running_while_office_installs(self):
+        svc, events = self.run_watch({"office_install": {}}, "False 1")
+        self.assertIn("office", svc.life.busy_reasons)
+        self.assertIn("office_install", svc.state)
+
+    def test_finished_install_lets_windows_rest(self):
+        svc, events = self.run_watch({"office_install": {}}, "True 0")
+        self.assertNotIn("office", svc.life.busy_reasons)
+        self.assertEqual(svc.state.get("office"), "installed")
+        self.assertIn("changed", events)
+
+    def test_a_stuck_install_is_given_up(self):
+        from winmode import system
+        svc, events = self.run_watch({"office_install": {}}, "False 1", started_ago=system.OFFICE_LIMIT + 1)
+        self.assertNotIn("office_install", svc.state)
+        self.assertEqual(svc.state.get("office"), "failed")
+
+
+class CredentialsOnce(unittest.TestCase):
+    def test_callers_at_once_share_one_new_password(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        from winmode import agent
+        asked, got = [], []
+        keyring = agent.Keyring()
+        keyring.tool = None
+        a = SimpleNamespace(host={"account": "wild"}, keyring=keyring, credential_waiters=None,
+                            trust_current_windows=lambda: None,
+                            call_json=lambda m, done=None, timeout=0: asked.append(done))
+        with mock.patch.object(agent.dbusutil, "in_thread", lambda fn, *args, done=None: (done or (lambda r: r))(fn(*args))):
+            agent.Agent.credentials(a, got.append)
+            agent.Agent.credentials(a, got.append)
+            self.assertEqual(len(asked), 1)
+            asked[0]({"account": "wild", "password": "new"})
+        self.assertEqual([g["password"] for g in got], ["new", "new"])
+        self.assertEqual(keyring.memory["wild"], "new")
+
+    def test_late_keyring_answer_does_not_replace_a_newer_password(self):
+        from winmode import agent
+        k = agent.Keyring()
+        k.memory["wild"] = "newer"
+        self.assertEqual(k.memory.setdefault("wild", "older"), "newer")
+
+
 class Upkeep(unittest.TestCase):
     def run_upkeep_with(self, state):
         from types import SimpleNamespace
@@ -866,7 +956,7 @@ class Upkeep(unittest.TestCase):
                               run_upkeep=lambda name, script, version: ran.append((name, version)))
         with tempfile.TemporaryDirectory() as d:
             os.makedirs(os.path.join(d, "guest"))
-            for name, version in (("prompts", "1"), ("opengl", "3"), ("tune", "2")):
+            for name, version in (("prompts", "1"), ("speed", "1"), ("opengl", "3"), ("tune", "2")):
                 with open(os.path.join(d, "guest", name + ".ps1"), "w", encoding="utf-8") as f:
                     f.write(f"param()\n$version = '{version}'\n")
             with mock.patch.object(system.config, "DATA", d):
@@ -874,15 +964,18 @@ class Upkeep(unittest.TestCase):
         return ran
 
     def test_a_windows_set_up_before_tune_is_left_alone(self):
-        self.assertEqual(self.run_upkeep_with({"prompts": "1", "opengl": "3"}), [])
+        self.assertEqual(self.run_upkeep_with({"prompts": "1", "speed": "1", "opengl": "3"}), [])
 
     def test_a_windows_set_up_with_tune_gets_newer_versions(self):
-        self.assertEqual(self.run_upkeep_with({"prompts": "1", "opengl": "3", "tune": "1"}), [("tune", "2")])
-        self.assertEqual(self.run_upkeep_with({"prompts": "1", "opengl": "3", "tune": "2"}), [])
+        self.assertEqual(self.run_upkeep_with({"prompts": "1", "speed": "1", "opengl": "3", "tune": "1"}), [("tune", "2")])
+        self.assertEqual(self.run_upkeep_with({"prompts": "1", "speed": "1", "opengl": "3", "tune": "2"}), [])
 
     def test_every_windows_gets_prompts_beside_the_app(self):
         self.assertEqual(self.run_upkeep_with({"opengl": "3"}), [("prompts", "1")])
         self.assertEqual(self.run_upkeep_with({}), [("prompts", "1")])
+
+    def test_every_windows_gets_sixty_frames(self):
+        self.assertEqual(self.run_upkeep_with({"prompts": "1", "opengl": "3"}), [("speed", "1")])
 
 
 class Theme(unittest.TestCase):

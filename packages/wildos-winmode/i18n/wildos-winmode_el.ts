@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Τα Windows δεν ενεργοποιήθηκαν. Η απάντηση της Microsoft ήταν 0x%1. Ελέγξτε το κλειδί ή δοκιμάστε ξανά αργότερα.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>Εγκαθίσταται τώρα. Το Word και τα υπόλοιπα θα εμφανιστούν στην Έναρξη μόλις ολοκληρωθεί.</translation>
+        </message>
     </context>
 </TS>

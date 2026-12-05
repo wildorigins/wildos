@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows가 정품 인증되지 않았습니다. Microsoft의 응답은 0x%1이었습니다. 키를 확인하거나 나중에 다시 시도하세요.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>지금 설치 중입니다. 완료되면 Word 등이 시작 메뉴에 나타납니다.</translation>
+        </message>
     </context>
 </TS>

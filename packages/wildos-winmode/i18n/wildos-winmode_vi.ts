@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows chưa kích hoạt. Phản hồi của Microsoft là 0x%1; hãy kiểm tra khóa, hoặc thử lại sau.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>Đang cài đặt. Word và các ứng dụng khác sẽ xuất hiện trong Start khi xong.</translation>
+        </message>
     </context>
 </TS>

@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows 未激活。Microsoft 的应答是 0x%1；请检查密钥，或稍后重试。</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>正在安装。完成后，Word 等应用会出现在“开始”中。</translation>
+        </message>
     </context>
 </TS>

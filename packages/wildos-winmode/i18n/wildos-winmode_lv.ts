@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows neaktivizējās. Microsoft atbilde bija 0x%1; pārbaudiet atslēgu vai mēģiniet vēlāk.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>Notiek instalēšana. Word un pārējās lietotnes parādīsies sadaļā Sākt, kad tā būs pabeigta.</translation>
+        </message>
     </context>
 </TS>

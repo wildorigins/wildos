@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows etkinleştirilemedi. Microsoft'un yanıtı 0x%1 idi; anahtarı denetleyin veya daha sonra yeniden deneyin.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>Şimdi yükleniyor. Bittiğinde Word ve diğerleri Başlat'ta görünecek.</translation>
+        </message>
     </context>
 </TS>

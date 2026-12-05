@@ -230,8 +230,9 @@ class Keyring:
             try:
                 p = subprocess.run([self.tool, "lookup", *SECRET_ATTRS, account], capture_output=True, text=True, timeout=10)
                 if p.returncode == 0 and p.stdout:
-                    self.memory[account] = p.stdout.rstrip("\n")
-                    return self.memory[account]
+                    # A password set while KWallet was slow to answer is
+                    # newer than the one it hands back, and wins.
+                    return self.memory.setdefault(account, p.stdout.rstrip("\n"))
             except (OSError, subprocess.TimeoutExpired):
                 pass
         return None
@@ -262,6 +263,7 @@ class Agent:
         self.options.setdefault("open_files", True)
         self.registry = launchers.load_registry()
         self.keyring = Keyring()
+        self.credential_waiters = None
         self.host = {}
         self.windows = []
         self.queue = []
@@ -485,6 +487,9 @@ class Agent:
         def got(st):
             if isinstance(st, dict) and "state" in st:
                 was = (self.host.get("setup") or {}).get("running")
+                rdp.AVC444 = bool((st.get("gpu") or {}).get("devices"))
+                if self.host.get("office_installing") and not st.get("office_installing"):
+                    GLib.timeout_add_seconds(5, lambda: (self.m_refresh(None), False)[1])
                 self.host = st
                 if was and not (st.get("setup") or {}).get("running") and st.get("state") != "NotInstalled":
                     self.setup_finished()
@@ -655,7 +660,9 @@ class Agent:
 
     def auth_failed(self):
         log("Windows refused the stored password; a new one is set next time")
-        dbusutil.in_thread(self.keyring.forget, self.host.get("account", "wild"))
+        account = self.host.get("account", "wild")
+        self.keyring.memory.pop(account, None)
+        dbusutil.in_thread(self.keyring.forget, account)
 
     def shared_folders(self):
         """The person's own choice from Settings, else setup's defaults."""
@@ -1110,24 +1117,40 @@ class Agent:
     def credentials(self, done):
         """The account and its password: from the keyring (secret-tool, which
         KWallet can keep waiting for seconds, so off the main loop) or else
-        from the service."""
+        from the service.
+
+        One lookup at a time: preparing the session at sign-in, bringing
+        kept apps back and a launch all ask at once, and two of them each
+        asking the service set two passwords in turn, so Wild OS kept one
+        and Windows the other, and the next connection was refused."""
         account = self.host.get("account", "wild")
         self.trust_current_windows()
+        if self.credential_waiters is not None:
+            self.credential_waiters.append(done)
+            return
+        self.credential_waiters = [done]
+
+        def answer(reply):
+            waiters, self.credential_waiters = self.credential_waiters or [], None
+            for w in waiters:
+                w(reply)
 
         def looked_up(pw):
             if isinstance(pw, str) and pw:
-                done({"account": account, "password": pw, "domain": self.host.get("computer_name", "")})
+                answer({"account": account, "password": pw, "domain": self.host.get("computer_name", "")})
                 return
 
             def got(reply):
                 if reply.get("password"):
+                    self.keyring.memory[reply["account"]] = reply["password"]
                     dbusutil.in_thread(self.keyring.put, reply["account"], reply["password"])
-                done(reply)
+                answer(reply)
             self.call_json("Credentials", done=got, timeout=120)
         if account in self.keyring.memory:
             looked_up(self.keyring.memory[account])
         else:
-            dbusutil.in_thread(self.keyring.get, account, done=looked_up)
+            dbusutil.in_thread(self.keyring.get, account,
+                               done=lambda pw: looked_up(None if isinstance(pw, Exception) else pw))
 
     def trust_current_windows(self):
         """Each setup makes a new Windows with a certificate of its own, which

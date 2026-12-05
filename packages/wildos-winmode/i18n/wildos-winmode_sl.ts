@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows se ni aktiviral. Microsoftov odgovor je bil 0x%1; preverite ključ ali poskusite znova pozneje.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>Nameščanje poteka. Word in ostali se prikažejo v meniju Start, ko bo končano.</translation>
+        </message>
     </context>
 </TS>

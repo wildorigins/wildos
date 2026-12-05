@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows のライセンス認証に失敗しました。Microsoft の応答は 0x%1 でした。キーを確認するか、後でもう一度お試しください。</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>インストール中です。完了すると Word などがスタートに表示されます。</translation>
+        </message>
     </context>
 </TS>

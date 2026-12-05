@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>لم يتم تنشيط Windows. كانت إجابة Microsoft هي 0x%1؛ تحقق من المفتاح، أو حاول مرة أخرى لاحقًا.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>جارٍ التثبيت الآن. سيظهر Word والتطبيقات الأخرى في قائمة ابدأ عند الانتهاء.</translation>
+        </message>
     </context>
 </TS>

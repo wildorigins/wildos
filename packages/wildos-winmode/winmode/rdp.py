@@ -31,6 +31,12 @@ AUTH_FAILED = ("LOGON_FAILURE", "AUTHENTICATION_FAILED", "ERRCONNECT_LOGON_FAILU
                "ERRCONNECT_PASSWORD")
 
 
+# Set by the agent while Windows holds a graphics device: Windows then sends
+# app windows as full-colour video (AVC444), which on a 4K laptop took the
+# client from 2.5 cores to 1.1 drawing a moving page, against the exact
+# codecs it uses without one.
+AVC444 = False
+
 def start_argument(path, args, cwd=None):
     msg = {"path": path, "args": list(args)}
     if cwd:
@@ -220,6 +226,8 @@ class Connection:
         return self.running and not self.waiting
 
     def _popen(self, cmd, env):
+        if AVC444:
+            env = dict(env or os.environ, WILDOS_RDP_AVC444="1")
         os.makedirs(os.path.dirname(self.log_path), exist_ok=True)
         # The connection before this one is kept beside it: when a launch
         # fails, the client that ended is usually the one that says why.

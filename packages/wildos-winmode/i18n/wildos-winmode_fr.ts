@@ -1379,5 +1379,9 @@
             <source>Windows 11 Home</source>
             <translation>Windows 11 Famille</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>Installation en cours. Word et les autres apparaîtront dans Démarrer une fois terminé.</translation>
+        </message>
     </context>
 </TS>

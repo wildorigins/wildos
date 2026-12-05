@@ -19,6 +19,9 @@ agent itself.
                                            taskbar panel's buttons); restart and shutdown ask
                                            first when an app may have unsaved work
   wildos-winmode documents                 what is open in Windows and whether it is saved
+  wildos-winmode graphics [auto|off|spare:<device>]  graphics for Windows: what it has and could
+                                           have; auto (a slice of Intel's built-in graphics where
+                                           that is safe), off, or a spare device by its address
   wildos-winmode launch-stats [--check]    launch times by state, 50th and 95th percentile;
                                            --check fails when a 95th percentile misses its target
   wildos-winmode check-iso <file>          whether a Windows 11 ISO can be used instead of the download
@@ -233,6 +236,14 @@ def main(argv):
             return 0
         if cmd == "launch-stats":
             return launch_stats("--check" in rest)
+        if cmd == "graphics" and len(rest) <= 1:
+            if rest:
+                sentence = host("SetOption", ("graphics", rest[0]), "(ss)")
+                if sentence:
+                    tell(sentence)
+                    return 1
+            print(json.dumps(json.loads(host("Status", timeout=10)).get("gpu"), indent=1))
+            return 0
         if cmd == "idle" and rest and rest[0] in ("pause", "save"):
             print(host("Idle", (rest[0],), "(s)"))
             return 0

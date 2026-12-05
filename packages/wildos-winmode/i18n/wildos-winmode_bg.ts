@@ -1379,5 +1379,9 @@
             <source>Windows didn't activate. Microsoft's answer was 0x%1; check the key, or try again later.</source>
             <translation>Windows не се активира. Отговорът на Microsoft беше 0x%1; проверете ключа или опитайте отново по-късно.</translation>
         </message>
+        <message>
+            <source>Installing now. Word and the others appear in Start when it's done.</source>
+            <translation>Инсталира се. Word и останалите ще се появят в „Старт“, когато приключи.</translation>
+        </message>
     </context>
 </TS>
