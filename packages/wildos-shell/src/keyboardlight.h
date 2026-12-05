@@ -3,15 +3,21 @@
 #include <KConfigWatcher>
 
 #include <QObject>
+#include <QQmlEngine>
 
 // Turns the keyboard's backlight off after a while without typing or the
 // pointer moving, and back on at the next key press or movement, as Windows
 // laptops do. Settings > Devices > Keyboard picks how long: wildosrc
 // [KeyboardLight] OffAfter, in seconds, 0 for never. Brightness itself stays
 // Plasma's (PowerDevil, which the Fn keys change); this only borrows it.
+//
+// It lives in the shell, which the tray creates it in: KIdleTime needs the
+// session's Wayland connection to see key presses, and wildos-access runs
+// without one to save memory, so there it never fired (#153).
 class KeyboardLight : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
 
 public:
     explicit KeyboardLight(QObject *parent = nullptr);

@@ -8,7 +8,6 @@ include(GNUInstallDirs)
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets DBus Network Qml Quick QuickControls2 PrintSupport)
 find_package(KF6KCMUtils REQUIRED)
 find_package(KF6Config REQUIRED)
-find_package(KF6IdleTime REQUIRED)
 find_package(KF6Archive REQUIRED)
 find_package(Qt6Svg 6.8 REQUIRED)
 find_package(KF6CoreAddons REQUIRED)
@@ -174,9 +173,9 @@ install(FILES data/org.wildos.auto-theme.desktop DESTINATION ${CMAKE_INSTALL_SYS
 # The accessibility shortcuts: a service in every session and the switches
 # the lock and sign-in screens run. It shares AccessCore with Settings so a
 # shortcut and its switch do the same thing.
-qt_add_executable(wildos-access src/access/main.cpp src/access/osklanguages.cpp src/access/osklanguages.h src/access/typingfollower.cpp src/access/typingfollower.h src/access/keyboardlight.cpp src/access/keyboardlight.h src/typingmethods.h src/osklangs.cpp src/osklangs.h src/accesscore.cpp src/accesscore.h)
+qt_add_executable(wildos-access src/access/main.cpp src/access/osklanguages.cpp src/access/osklanguages.h src/access/typingfollower.cpp src/access/typingfollower.h src/typingmethods.h src/osklangs.cpp src/osklangs.h src/accesscore.cpp src/accesscore.h)
 target_include_directories(wildos-access PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(wildos-access PRIVATE Qt6::Core Qt6::Gui Qt6::DBus KF6::ConfigCore KF6::GlobalAccel KF6::IdleTime)
+target_link_libraries(wildos-access PRIVATE Qt6::Core Qt6::Gui Qt6::DBus KF6::ConfigCore KF6::GlobalAccel)
 install(TARGETS wildos-access RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES data/org.wildos.access.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart)
 # How Fcitx 5 behaves once a Wild OS typing method brings it in: copied into

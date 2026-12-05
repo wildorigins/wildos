@@ -7,6 +7,7 @@ include(GNUInstallDirs)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Qml Quick DBus)
 find_package(KF6Config REQUIRED)
+find_package(KF6IdleTime REQUIRED)
 find_package(KF6Screen REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 qt_standard_project_setup(REQUIRES 6.8)
@@ -20,7 +21,7 @@ qt_add_qml_module(wildosshell
     CLASS_NAME WildOSShellPlugin
     SOURCES src/pillmask.cpp src/pillmask.h src/plugin.cpp src/launchwatcher.cpp src/launchwatcher.h src/launchtimes.cpp src/launchtimes.h src/taskbarstyle.cpp src/taskbarstyle.h
             src/underglow.cpp src/underglow.h src/underglowsettings.cpp src/underglowsettings.h
-            src/session.cpp src/session.h src/shellrequests.cpp src/shellrequests.h src/keepawake.cpp src/keepawake.h src/donotdisturbrules.cpp src/donotdisturbrules.h
+            src/session.cpp src/session.h src/shellrequests.cpp src/shellrequests.h src/keepawake.cpp src/keepawake.h src/keyboardlight.cpp src/keyboardlight.h src/donotdisturbrules.cpp src/donotdisturbrules.h
             src/topbarsettings.cpp src/topbarsettings.h src/barshadow.cpp src/barshadow.h
             src/nvidiagpu.cpp src/nvidiagpu.h src/popuprelease.cpp src/popuprelease.h
             src/drmgpu.cpp src/drmgpu.h src/diskstats.cpp src/diskstats.h
@@ -29,7 +30,7 @@ qt_add_qml_module(wildosshell
             src/dockedtrail.cpp src/dockedtrail.h
 )
 target_include_directories(wildosshell PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(wildosshell PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::DBus KF6::ConfigCore KF6::ScreenDpms KF6::WindowSystem)
+target_link_libraries(wildosshell PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::DBus KF6::ConfigCore KF6::IdleTime KF6::ScreenDpms KF6::WindowSystem)
 
 set(QML_DIR ${QT6_INSTALL_QML}/org/wildos/shell)
 install(TARGETS wildosshell LIBRARY DESTINATION ${QML_DIR})

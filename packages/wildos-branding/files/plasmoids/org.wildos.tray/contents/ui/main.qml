@@ -176,7 +176,18 @@ PlasmoidItem {
         onTriggered: tray.publishIcons()
     }
     onInlineRowsChanged: publishTimer.start()
-    Component.onCompleted: publishTimer.start()
+    Component.onCompleted: {
+        publishTimer.start();
+        // The keyboard light's idle timer runs here, in the shell, which sees
+        // key presses (org.wildos.shell KeyboardLight). Built at run time: a
+        // shell still from before an update has no such type, and a missing
+        // one would stop the whole tray from loading.
+        try {
+            Qt.createQmlObject("import org.wildos.shell; KeyboardLight {}", tray, "KeyboardLight");
+        } catch (error) {
+            console.warn("wildos-tray: no keyboard light:", error);
+        }
+    }
     readonly property int overflowCount: items.count - inlineRows.length
 
     // Removable drives that are mounted, for the "safely remove" icon.

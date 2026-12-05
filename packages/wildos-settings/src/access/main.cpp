@@ -20,7 +20,6 @@
 // which asks before turning sticky keys on, as Windows does.
 
 #include "accesscore.h"
-#include "keyboardlight.h"
 #include "osklanguages.h"
 #include "typingfollower.h"
 
@@ -86,7 +85,6 @@ int runService(int argc, char **argv)
 
     OskLanguages languages(&app);
     TypingFollower typing(&app);
-    KeyboardLight keyboardLight(&app);
 
     return app.exec();
 }
