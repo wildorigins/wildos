@@ -189,12 +189,13 @@ QList<Drive> Drives::scan() const
         auto access = device.as<Solid::StorageAccess>();
         auto volume = device.as<Solid::StorageVolume>();
         auto block = device.as<Solid::Block>();
-        // Solid's StorageAccess::isIgnored() also says yes to every volume
-        // that isn't mounted (its path is empty, so not under /media), which
-        // hid a USB stick allowed through USBGuard until something mounted
-        // it. Hidden volumes are caught by StorageVolume::isIgnored() below,
-        // and mounts outside the user's paths by userMountPath().
-        if (!access || (access->isAccessible() && access->isIgnored())) {
+        // Not Solid's StorageAccess::isIgnored(): it says yes to every
+        // volume that isn't mounted, which hid a USB stick allowed through
+        // USBGuard until something mounted it, and to every mount outside
+        // /media, which hid drives Disks mounts under /mnt (#150). Hidden
+        // volumes are caught by StorageVolume::isIgnored() below, and mounts
+        // outside the user's paths by userMountPath().
+        if (!access) {
             continue;
         }
         const bool removable = removableDevice(device);
