@@ -26,6 +26,12 @@ if [ "$1" = "configure" ]; then
     # Steam's controller rules follow the 32-bit choice, including on PCs
     # that turned it on before the rules came with it.
     /usr/libexec/wildos/settings-32bit devices || true
+    # PCs that turned Steam and 32-bit apps on before it relaxed ptrace
+    # still have Kicksecure's 3, which stops Easy Anti-Cheat games (Fortnite
+    # said "Unexpected error", #149). The helper only acts when the switch is
+    # on and the file is missing; it rebuilds the start-up image, and the
+    # setting applies from the next start-up.
+    /usr/libexec/wildos/settings-32bit ptrace || true
     # PCs that turned Steam and 32-bit apps on before games got the split
     # lock setting with it.
     SYSCTL32=/etc/sysctl.d/991-wildos-32bit.conf
