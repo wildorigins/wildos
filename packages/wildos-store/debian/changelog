@@ -1,3 +1,11 @@
+wildos-store (0.1.32) trixie; urgency=medium
+
+  * Get on the Epic Games Launcher opens Epic's download page instead of
+    installing the Flathub version, which can't start Fortnite and other
+    games with anti-cheat.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 05 Dec 2026 13:30:00 +0000
+
 wildos-store (0.1.31) trixie; urgency=medium
 
   * Get on Steam opens Valve's download page instead of installing the

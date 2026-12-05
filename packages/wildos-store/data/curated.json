@@ -243,6 +243,28 @@
             "category": "internet"
         },
         {
+            "key": "epic-games",
+            "advice": "Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.",
+            "adviceLink": "https://launcher.epicgames.com/",
+            "adviceLinkText": "Get the Epic Games Launcher from Epic",
+            "vendorOnly": true,
+            "ids": [
+                "com.epicgames.launcher",
+                "com.epicgames.launcher.desktop"
+            ],
+            "flatpak": "com.epicgames.launcher",
+            "prefer": "flatpak",
+            "name": "Epic Games Launcher",
+            "tagline": "Fortnite and your Epic library",
+            "aliases": [
+                "epic",
+                "epic games",
+                "fortnite",
+                "unreal"
+            ],
+            "cardNote": "Free, from Epic"
+        },
+        {
             "key": "steam",
       "advice": "Wild OS recommends getting Steam straight from Valve. The Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Download it from Valve's site and open the file, and the Store installs it.",
       "vendorOnly": true,
@@ -265,7 +287,6 @@
                 "steam",
                 "games",
                 "gaming",
-                "epic",
                 "xbox app",
                 "proton"
             ],
