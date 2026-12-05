@@ -1,3 +1,11 @@
+wildos-files (0.1.41) trixie; urgency=medium
+
+  * View > Apply to all folders makes a folder's view the one every folder
+    of its kind opens in (photos and videos, or everything else), and Reset
+    all folders goes back to the built-in views, as in File Explorer.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 05 Dec 2026 19:00:00 +0000
+
 wildos-files (0.1.40) trixie; urgency=medium
 
   * Drives mounted under /mnt, as Disks does when its mount options are

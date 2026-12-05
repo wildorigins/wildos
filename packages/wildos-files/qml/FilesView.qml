@@ -514,6 +514,9 @@ Item {
         const entries = viewEntries();
         entries.push({ separator: true });
         entries.push({ text: qsTr("Show"), icon: "hidden", submenu: showEntries() });
+        entries.push({ separator: true });
+        entries.push({ text: qsTr("Apply to all folders"), icon: "check", enabled: !fixedLayout(), run: () => Settings.applyViewToAll(root.folder.url, root.folder.viewMode) });
+        entries.push({ text: qsTr("Reset all folders"), icon: "undo", run: () => Settings.resetViews() });
         openMenu(entries, anchorItem, true, 0, 0, 296);
     }
 

@@ -53,6 +53,12 @@ public:
     // Windows does, with medium icons for folders never changed.
     Q_INVOKABLE QString viewFor(const QUrl &url) const;
     Q_INVOKABLE void setViewFor(const QUrl &url, const QString &mode);
+    // View > Apply to all folders and Reset all folders, as Windows' Folder
+    // Options has them: the view becomes the default for every folder of the
+    // same kind (photos and videos, or everything else), or every folder
+    // goes back to the built-in views.
+    Q_INVOKABLE void applyViewToAll(const QUrl &url, const QString &mode);
+    Q_INVOKABLE void resetViews();
     // The column a folder is sorted by and which way, remembered for each
     // folder like its layout; by name, A to Z, for folders never changed.
     void sortFor(const QUrl &url, int *column, bool *descending) const;

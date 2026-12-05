@@ -177,27 +177,67 @@ void Settings::setColumnWeights(const QList<qreal> &weights)
     }
 }
 
+// The two kinds of folder Files gives a default view, as Windows' folder
+// templates do: photos and videos, and everything else.
+static bool mediaFolder(const QUrl &url)
+{
+    if (!url.isLocalFile()) {
+        return false;
+    }
+    const QString path = QDir::cleanPath(url.toLocalFile());
+    for (auto location : {QStandardPaths::PicturesLocation, QStandardPaths::MoviesLocation}) {
+        const QString media = QStandardPaths::writableLocation(location);
+        if (!media.isEmpty() && media != QDir::homePath() && (path == media || path.startsWith(media + QLatin1Char('/')))) {
+            return true;
+        }
+    }
+    return false;
+}
+
 QString Settings::viewFor(const QUrl &url) const
 {
-    const KConfigGroup group(m_config, QStringLiteral("FolderViews"));
-    // Photo and video folders open with large icons, as they do on
-    // Windows; everything else starts in the design's medium icons.
-    QString fallback = QStringLiteral("icons");
     // This computer lists its drives as tiles with a space bar, as on
     // Windows.
     if (url.scheme() == QLatin1String("wildos")) {
-        fallback = QStringLiteral("tiles");
+        return QStringLiteral("tiles");
     }
-    if (url.isLocalFile()) {
-        const QString path = QDir::cleanPath(url.toLocalFile());
-        for (auto location : {QStandardPaths::PicturesLocation, QStandardPaths::MoviesLocation}) {
-            const QString media = QStandardPaths::writableLocation(location);
-            if (!media.isEmpty() && media != QDir::homePath() && (path == media || path.startsWith(media + QLatin1Char('/')))) {
-                fallback = QStringLiteral("large");
-            }
+    // Photo and video folders open with large icons, as they do on
+    // Windows; everything else starts in the design's medium icons, until
+    // View > Apply to all folders picks another.
+    const KConfigGroup defaults(m_config, QStringLiteral("FolderViewDefaults"));
+    const QString fallback = mediaFolder(url) ? defaults.readEntry("Media", QStringLiteral("large")) : defaults.readEntry("General", QStringLiteral("icons"));
+    const KConfigGroup group(m_config, QStringLiteral("FolderViews"));
+    return group.readEntry(url.toString(QUrl::StripTrailingSlash), fallback);
+}
+
+void Settings::applyViewToAll(const QUrl &url, const QString &mode)
+{
+    if (url.scheme() == QLatin1String("wildos")) {
+        return;
+    }
+    // Every folder of the same kind takes this view, including those that
+    // remembered one of their own, as Windows' Apply to Folders does.
+    const bool media = mediaFolder(url);
+    KConfigGroup defaults(m_config, QStringLiteral("FolderViewDefaults"));
+    defaults.writeEntry(media ? "Media" : "General", mode);
+    KConfigGroup group(m_config, QStringLiteral("FolderViews"));
+    const QStringList keys = group.keyList();
+    for (const QString &key : keys) {
+        const QUrl folder(key);
+        if (folder.scheme() != QLatin1String("wildos") && mediaFolder(folder) == media) {
+            group.deleteEntry(key);
         }
     }
-    return group.readEntry(url.toString(QUrl::StripTrailingSlash), fallback);
+    m_config->sync();
+    Q_EMIT viewsChanged();
+}
+
+void Settings::resetViews()
+{
+    m_config->deleteGroup(QStringLiteral("FolderViewDefaults"));
+    m_config->deleteGroup(QStringLiteral("FolderViews"));
+    m_config->sync();
+    Q_EMIT viewsChanged();
 }
 
 void Settings::sortFor(const QUrl &url, int *column, bool *descending) const
