@@ -245,7 +245,7 @@ PageScroll {
                     ]
                     readonly property int choice: UI.TimeFormat.hours
                     currentIndex: Math.max(0, model.findIndex(o => o.value === choice))
-                    onActivated: index => System.setConfig("wildosrc", qsTr("Clock"), "Hours", model[index].value)
+                    onActivated: index => System.setConfig("wildosrc", "Clock", "Hours", model[index].value)
                 }
             }
         }
