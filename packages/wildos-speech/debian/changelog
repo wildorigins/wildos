@@ -1,0 +1,6 @@
+wildos-speech (0.1.0) trixie; urgency=medium
+
+  * Kokoro voices for English: Brave's web speech, screen readers and apps
+    speak in natural voices, British by default, instead of eSpeak.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 06 Dec 2026 17:35:02 +0000

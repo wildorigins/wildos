@@ -1,3 +1,11 @@
+wildos-desktop (0.1.57) trixie; urgency=medium
+
+  * Web pages that speak in Brave use the PC's voices, now Kokoro's natural
+    English voices, instead of staying silent.
+  * Kokoro voices (wildos-speech) are part of every install.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 06 Dec 2026 17:35:18 +0000
+
 wildos-desktop (0.1.56) trixie; urgency=medium
 
   * The sound output picked in Settings stays picked after a restart, even

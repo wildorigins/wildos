@@ -19,10 +19,15 @@ fi
 # Chromium has it on Linux too, but off unless asked for.
 autoscroll=--enable-blink-features=MiddleClickAutoscroll
 
+# Web pages that speak use the system's voices (Kokoro, from wildos-speech)
+# through Speech Dispatcher, as Windows browsers use Windows' voices.
+# Chromium has no voices of its own on Linux and leaves this off.
+speech=--enable-speech-dispatcher
+
 if [ "$(/usr/libexec/wildos/brave-gpu)" = off ]; then
     # shellcheck disable=SC2086
-    exec /opt/brave.com/brave/brave-browser --disable-gpu $autoscroll $ime "$@"
+    exec /opt/brave.com/brave/brave-browser --disable-gpu $autoscroll $speech $ime "$@"
 fi
 # shellcheck disable=SC2086
 exec /opt/brave.com/brave/brave-browser \
-    --enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL $autoscroll $ime "$@"
+    --enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL $autoscroll $speech $ime "$@"

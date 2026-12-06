@@ -1,0 +1,12 @@
+[Unit]
+Description=Download the Kokoro voices until they are in place
+Documentation=file:///usr/libexec/wildos/speech-fetch
+
+[Timer]
+# Soon after start-up, then hourly until a download succeeds (the
+# service does nothing once everything is there).
+OnBootSec=2min
+OnUnitActiveSec=1h
+
+[Install]
+WantedBy=timers.target

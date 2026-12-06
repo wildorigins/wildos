@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+#DEBHELPER#
+
+# Start the download now rather than at the next start-up. Skipped while
+# the image is built, where nothing runs.
+if [ "$1" = configure ] && [ -d /run/systemd/system ]; then
+    systemctl start wildos-speech-fetch.timer || true
+    systemctl start --no-block wildos-speech-fetch.service || true
+fi
+
+exit 0

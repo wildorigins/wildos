@@ -1,0 +1,17 @@
+#!/usr/bin/make -f
+
+LIB := debian/wildos-speech/usr/lib/wildos-speech
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	install -d $(LIB) debian/wildos-speech/usr/lib/speech-dispatcher-modules \
+		debian/wildos-speech/usr/libexec/wildos debian/wildos-speech/usr/share/wildos-speech
+	install -m644 files/layout.py files/kokoro.py files/worker.py files/vocab.json $(LIB)/
+	install -m755 files/sd_wildos debian/wildos-speech/usr/lib/speech-dispatcher-modules/sd_wildos
+	install -m755 files/speech-fetch debian/wildos-speech/usr/libexec/wildos/speech-fetch
+	install -m644 files/speechd.conf debian/wildos-speech/usr/share/wildos-speech/speechd.conf
+
+override_dh_installsystemd:
+	dh_installsystemd --name=wildos-speech-fetch --no-start

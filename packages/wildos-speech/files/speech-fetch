@@ -1,0 +1,91 @@
+#!/usr/bin/python3
+"""Download Kokoro and the engine it runs on, once, from fixed addresses.
+
+Each file is checked against its SHA-256 before it is used; nothing that
+fails the check is kept. Run by wildos-speech-fetch.service after an
+install and then from its timer until everything is in place. Exits 0
+straight away when it already is.
+"""
+
+import hashlib
+import os
+import shutil
+import sys
+import tempfile
+import urllib.request
+import zipfile
+
+sys.path.insert(0, os.environ.get('WILDOS_SPEECH_LIB', '/usr/lib/wildos-speech'))
+
+import layout  # noqa: E402
+
+# Only the parts of the wheel the runtime loads; the rest is training and
+# conversion tooling.
+KEEP = ('onnxruntime/__init__.py', 'onnxruntime/capi/')
+KEEP_SKIP = ('onnxruntime/capi/libonnxruntime.so',)
+
+
+def fetch(item, into):
+    target = os.path.join(into, item['name'])
+    digest = hashlib.sha256()
+    request = urllib.request.Request(item['url'], headers={'User-Agent': 'wildos-speech'})
+    with urllib.request.urlopen(request, timeout=60) as response, open(target, 'wb') as f:
+        while chunk := response.read(1 << 20):
+            digest.update(chunk)
+            f.write(chunk)
+    if digest.hexdigest() != item['sha256']:
+        os.unlink(target)
+        raise RuntimeError(f"{item['name']} did not match its SHA-256, discarded")
+    return target
+
+
+def unpack_wheel(wheel, dest):
+    staging = dest + '.new'
+    shutil.rmtree(staging, ignore_errors=True)
+    with zipfile.ZipFile(wheel) as z:
+        for name in z.namelist():
+            if name.startswith(KEEP) and not name.startswith(KEEP_SKIP) and not name.endswith('/'):
+                z.extract(name, staging)
+    shutil.rmtree(dest, ignore_errors=True)
+    os.rename(staging, dest)
+
+
+def done(item):
+    if 'unpack' in item:
+        return os.path.isdir(os.path.join(item['unpack'], 'onnxruntime', 'capi'))
+    return os.path.exists(item['path']) and os.path.getsize(item['path']) == item['size']
+
+
+def main():
+    if layout.ready():
+        return 0
+    os.makedirs(layout.DATA, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=layout.DATA, prefix='.download-') as tmp:
+        for item in layout.DOWNLOADS:
+            if done(item):
+                continue
+            print(f"Downloading {item['name']} ({item['size'] // 1048576} MB)")
+            path = fetch(item, tmp)
+            if 'unpack' in item:
+                unpack_wheel(path, item['unpack'])
+                os.unlink(path)
+            else:
+                os.chmod(path, 0o644)
+                os.replace(path, item['path'])
+    # Older engine folders from before an update
+    for name in os.listdir(layout.DATA):
+        if name.startswith('onnxruntime-') and os.path.join(layout.DATA, name) != layout.ORT_DIR:
+            shutil.rmtree(os.path.join(layout.DATA, name), ignore_errors=True)
+        if name.startswith('ready-') and os.path.join(layout.DATA, name) != layout.READY:
+            os.unlink(os.path.join(layout.DATA, name))
+    open(layout.READY, 'w').close()
+    print('Kokoro voices ready')
+    return 0
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except Exception as error:
+        print(f'speech-fetch: {error}', file=sys.stderr)
+        sys.exit(1)

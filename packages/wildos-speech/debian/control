@@ -1,0 +1,30 @@
+Source: wildos-speech
+Section: sound
+Priority: optional
+Maintainer: Wild OS Developers <dev@wildos.io>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: wildos-speech
+Architecture: amd64
+Depends:
+ ${misc:Depends},
+# Microsoft's ONNX Runtime is fetched as the build for this Python.
+ python3 (>= 3.13~),
+ python3 (<< 3.14),
+ python3-numpy,
+ libespeak-ng1,
+ espeak-ng-data,
+ speech-dispatcher,
+ speech-dispatcher-espeak-ng,
+ pipewire-bin,
+ ca-certificates,
+Description: Kokoro voices for Wild OS's speech
+ Natural-sounding English voices (British and American) for everything
+ that speaks through Speech Dispatcher: Brave's web speech, screen readers
+ and apps. Kokoro runs on the PC. After installing, the model (92 MB), its
+ voices (28 MB) and Microsoft's ONNX Runtime (26 MB) are downloaded once
+ from fixed addresses and checked against their SHA-256; until then, and
+ for other languages, eSpeak NG speaks as before. The model is loaded only
+ while something is speaking and freed after two minutes of quiet.

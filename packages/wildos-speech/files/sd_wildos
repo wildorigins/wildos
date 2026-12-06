@@ -1,0 +1,239 @@
+#!/usr/bin/python3
+"""Speech Dispatcher output module for Kokoro, Wild OS's built-in voices.
+
+Speech Dispatcher finds this file by its sd_ name and talks to it on
+stdin/stdout (the output module protocol in its manual). The module itself
+stays small; the model runs in worker.py, started on the first message and
+gone again when speech has been idle, so nothing heavy sits in memory.
+Without the downloaded model, INIT fails and Speech Dispatcher keeps eSpeak.
+"""
+
+import html
+import json
+import os
+import re
+import struct
+import subprocess
+import sys
+import threading
+
+sys.path.insert(0, os.environ.get('WILDOS_SPEECH_LIB', '/usr/lib/wildos-speech'))
+
+import layout  # noqa: E402
+
+FAILED = 0xFFFFFFFF
+PLAYER = ['pw-play', '--raw', '--format', 's16', '--rate', '24000', '--channels', '1', '-']
+
+out_lock = threading.Lock()
+voices = {name: (kokoro, lang, gender) for name, kokoro, lang, gender in layout.VOICE_TABLE}
+settings = {'rate': 0, 'volume': 100, 'voice': 'female1', 'synthesis_voice': None, 'language': 'en-GB'}
+
+
+def send(*lines):
+    with out_lock:
+        sys.stdout.write(''.join(line + '\n' for line in lines))
+        sys.stdout.flush()
+
+
+def read_block():
+    """Lines up to the closing dot, with the protocol's dot escaping undone."""
+    lines = []
+    for line in sys.stdin:
+        line = line.rstrip('\n')
+        if line == '.':
+            break
+        lines.append(line[1:] if line.startswith('.') else line)
+    return lines
+
+
+class Speaker:
+    def __init__(self):
+        self.worker = None
+        self.player = None
+        self.next_id = 0
+        self.current = None
+        self.stop_event = None
+        self.lock = threading.Lock()
+
+    def _worker(self):
+        if self.worker is None or self.worker.poll() is not None:
+            python = os.environ.get('WILDOS_SPEECH_PYTHON', sys.executable)
+            self.worker = subprocess.Popen(
+                [python, '-I', os.path.join(layout.LIB, 'worker.py')],
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                cwd=layout.LIB)
+        return self.worker
+
+    def pick_voice(self):
+        lang = (settings['language'] or 'en-GB').lower()
+        name = settings['synthesis_voice']
+        if name in voices:
+            kokoro, vlang, _ = voices[name]
+            return kokoro, vlang.lower()
+        dialect = 'en-US' if lang.startswith('en-us') else 'en-GB'
+        gender = 'male' if (settings['voice'] or '').lower().startswith('male') else 'female'
+        kokoro, vlang, _ = voices[layout.DEFAULTS[(dialect, gender)]]
+        return kokoro, vlang.lower()
+
+    def speak(self, text):
+        voice, lang = self.pick_voice()
+        rate = max(-100, min(100, int(settings['rate'] or 0)))
+        volume = max(-100, min(100, int(settings['volume'] if settings['volume'] is not None else 100)))
+        self.next_id += 1
+        rid = self.next_id
+        worker = self._worker()
+        request = {'id': rid, 'text': text, 'voice': voice, 'lang': lang,
+                   'speed': 2 ** (rate / 100), 'volume': 1.0 if volume >= 0 else (100 + volume) / 100}
+        worker.stdin.write((json.dumps(request) + '\n').encode())
+        worker.stdin.flush()
+        stop = threading.Event()
+        with self.lock:
+            self.current, self.stop_event = rid, stop
+        threading.Thread(target=self._play, args=(worker, rid, stop), daemon=True).start()
+
+    def _play(self, worker, rid, stop):
+        send('701 BEGIN')
+        player = subprocess.Popen(PLAYER, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        with self.lock:
+            self.player = player
+        failed = False
+        try:
+            while True:
+                head = worker.stdout.read(8)
+                if len(head) < 8:
+                    failed = True
+                    break
+                got, count = struct.unpack('<II', head)
+                if count == FAILED:
+                    failed = got == rid
+                    if got == rid:
+                        break
+                    continue
+                data = worker.stdout.read(count) if count else b''
+                if got != rid:
+                    continue
+                if not count:
+                    break
+                if not stop.is_set():
+                    try:
+                        player.stdin.write(data)
+                    except BrokenPipeError:
+                        pass
+        finally:
+            try:
+                player.stdin.close()
+            except BrokenPipeError:
+                pass
+            player.wait()
+            with self.lock:
+                self.player = None
+                if self.current == rid:
+                    self.current = None
+            send('703 STOP' if stop.is_set() or failed else '702 END')
+
+    def stop(self):
+        with self.lock:
+            rid, event, player = self.current, self.stop_event, self.player
+        if rid is None:
+            return
+        event.set()
+        if player:
+            player.kill()
+        try:
+            self.worker.stdin.write((json.dumps({'cancel': rid}) + '\n').encode())
+            self.worker.stdin.flush()
+        except (BrokenPipeError, AttributeError):
+            pass
+
+    def quit(self):
+        self.stop()
+        if self.worker and self.worker.poll() is None:
+            self.worker.terminate()
+
+
+def plain(ssml):
+    """Speech Dispatcher sends SSML; Kokoro wants the words."""
+    text = re.sub(r'<[^>]*>', '', ssml)
+    return html.unescape(text).strip()
+
+
+def spoken(kind, text):
+    if kind == 'CHAR':
+        return text.upper() + '.' if text.isalpha() else text
+    if kind == 'KEY':
+        return text.replace('_', ' ')
+    return text
+
+
+def list_voices(args):
+    want_lang = args[0].lower() if args else None
+    lines = []
+    for name, _, lang, _ in layout.VOICE_TABLE:
+        if want_lang and want_lang not in (lang.lower(), lang.split('-')[0].lower()):
+            continue
+        lines.append(f'200-{name}\t{lang}\tnone')
+    if lines:
+        send(*lines, '200 OK VOICE LIST SENT')
+    else:
+        send('304 CANT LIST VOICES')
+
+
+def main():
+    line = sys.stdin.readline()
+    if line != 'INIT\n':
+        print('sd_wildos: server did not start with INIT', file=sys.stderr)
+        return 3
+    if not layout.ready():
+        send('399-The Kokoro voices have not been downloaded yet.', '399 ERR CANT INIT MODULE')
+        return 1
+    send('299-Kokoro voices ready.', '299 OK LOADED SUCCESSFULLY')
+
+    speaker = Speaker()
+    for line in sys.stdin:
+        command = line.rstrip('\n')
+        if command in ('SPEAK', 'CHAR', 'KEY', 'SOUND_ICON'):
+            send('202 OK RECEIVING MESSAGE')
+            text = spoken(command, plain('\n'.join(read_block())))
+            if not text or command == 'SOUND_ICON':
+                send('301 ERROR CANT SPEAK')
+                continue
+            send('200 OK SPEAKING')
+            speaker.speak(text)
+        elif command == 'STOP':
+            speaker.stop()
+        elif command == 'PAUSE':
+            # No index marks are reported, so a pause is a stop; Speech
+            # Dispatcher starts the message again on resume.
+            speaker.stop()
+        elif command.startswith('LIST VOICES'):
+            list_voices(command.split()[2:])
+        elif command == 'SET':
+            send('203 OK RECEIVING SETTINGS')
+            for item in read_block():
+                key, _, value = item.partition('=')
+                if key in settings:
+                    settings[key] = None if value == 'NULL' else value
+            send('203 OK SETTINGS RECEIVED')
+        elif command == 'AUDIO':
+            send('207 OK RECEIVING AUDIO SETTINGS')
+            read_block()
+            send('203 OK AUDIO INITIALIZED')
+        elif command == 'LOGLEVEL':
+            send('207 OK RECEIVING LOGLEVEL SETTINGS')
+            read_block()
+            send('203 OK LOGLEVEL SET')
+        elif command.startswith('DEBUG'):
+            parts = command.split()
+            send(f'200 OK DEBUGGING {parts[1] if len(parts) > 1 else "OFF"}')
+        elif command == 'QUIT':
+            speaker.quit()
+            send('210 OK QUIT')
+            return 0
+        else:
+            send('300 ERR UNKNOWN COMMAND')
+    speaker.quit()
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
