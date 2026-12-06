@@ -31,7 +31,8 @@ struct Drive {
 // The drives a person would recognise, labelled as ThisComputer.dc.html
 // does: the system disk is "Wild OS", the Windows system partition is
 // "Windows (C:)", others go by their label or size.
-// Boot, swap, loop and other plumbing mounts never appear.
+// Boot, swap, loop and other plumbing mounts never appear, except a disc
+// image the person opened.
 class Drives : public QObject
 {
     Q_OBJECT
@@ -44,6 +45,12 @@ public:
     Drive driveFor(const QString &path) const;
     void mount(const QString &udi);
     void eject(const QString &udi);
+    // Disc images (.iso) open as a drive, as on Windows: attached read
+    // only, listed with the drives while attached, and gone when ejected.
+    // mounted() follows with imageUdi(path) once it can be opened.
+    static bool isDiscImage(const QString &path);
+    static QString imageUdi(const QString &path) { return QStringLiteral("image:") + path; }
+    void mountImage(const QString &path);
     // Free space changes without any device event; this reads it again.
     void refresh() { m_dirty = true; }
 
@@ -71,6 +78,7 @@ private:
     explicit Drives(QObject *parent = nullptr);
     void watch(const QString &udi);
     QList<Drive> scan() const;
+    void mountImageBlock(const QString &path, const QString &block, int tries);
 
     mutable QList<Drive> m_cache;
     mutable bool m_dirty = true;

@@ -2,6 +2,8 @@
 #include "desktopexec.h"
 
 #include "drives.h"
+
+#include <memory>
 #include "format.h"
 #include "programs.h"
 #include "settings.h"
@@ -465,6 +467,23 @@ void FileOps::open(const QList<QUrl> &urls)
                 job->start();
                 continue;
             }
+        }
+        // A disc image opened from elsewhere (the desktop) is attached as a
+        // drive and its files open in a window.
+        if (url.isLocalFile() && Drives::isDiscImage(url.toLocalFile())) {
+            const QString token = Drives::imageUdi(url.toLocalFile());
+            auto done = std::make_shared<QMetaObject::Connection>();
+            *done = connect(Drives::instance(), &Drives::mounted, this, [this, token, done](const QString &udi, const QString &path) {
+                if (udi != token) {
+                    return;
+                }
+                disconnect(*done);
+                auto job = new KIO::OpenUrlJob(QUrl::fromLocalFile(path));
+                job->setUiDelegate(delegate());
+                job->start();
+            });
+            Drives::instance()->mountImage(url.toLocalFile());
+            continue;
         }
         // A downloaded program asks first, as Explorer does, instead of
         // KIO refusing it outright.

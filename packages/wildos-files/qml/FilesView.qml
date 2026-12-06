@@ -638,7 +638,9 @@ Item {
             { icon: "share", tip: qsTr("Share"), enabled: !f.selectionHasFolders(), run: () => root.openShareMenuAt(item, x, y) },
             { icon: "delete", tip: qsTr("Delete (Delete)"), enabled: f.writable, run: () => root.remove(false) }
         ];
-        entries.push({ text: qsTr("Open"), icon: one && !isDir ? "" : "open", themeIcon: one && !isDir ? f.iconAt(row) : undefined, shortcut: qsTr("Enter"), run: () => root.openSelection() });
+        // A disc image's first item is Mount, as in File Explorer.
+        const image = one && !isDir && f.isDiscImageAt(row);
+        entries.push({ text: image ? qsTr("Mount") : qsTr("Open"), icon: one && !isDir ? "" : "open", themeIcon: one && !isDir ? f.iconAt(row) : undefined, shortcut: qsTr("Enter"), run: () => root.openSelection() });
         if (isDir) {
             entries.push({ text: qsTr("Open in new tab"), icon: "new-tab", run: () => root.newTab(urls[0], false) });
             entries.push({ text: qsTr("Open in new window"), icon: "new-window", run: () => App.openWindow(urls) });

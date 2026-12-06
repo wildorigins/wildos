@@ -1268,7 +1268,22 @@ void FolderModel::activate(int row)
             }
         }
     }
+    // A disc image opens as a drive, right here, as File Explorer mounts one.
+    if (e.url.isLocalFile() && Drives::isDiscImage(e.url.toLocalFile())) {
+        m_pendingUdi = Drives::imageUdi(e.url.toLocalFile());
+        Drives::instance()->mountImage(e.url.toLocalFile());
+        return;
+    }
     FileOps::instance()->open({e.url});
+}
+
+bool FolderModel::isDiscImageAt(int row) const
+{
+    if (row < 0 || row >= m_rows.size()) {
+        return false;
+    }
+    const Entry &e = m_rows.at(row);
+    return !e.isDir && !e.isDrive && e.url.isLocalFile() && Drives::isDiscImage(e.url.toLocalFile());
 }
 
 void FolderModel::openDrive(const QString &udi)

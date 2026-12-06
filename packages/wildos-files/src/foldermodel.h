@@ -175,6 +175,7 @@ public:
     Q_INVOKABLE QUrl urlAt(int row) const;
     Q_INVOKABLE bool isDirAt(int row) const;
     Q_INVOKABLE bool isDriveAt(int row) const;
+    Q_INVOKABLE bool isDiscImageAt(int row) const;
     Q_INVOKABLE QString fileNameAt(int row) const;
     Q_INVOKABLE QString nameAt(int row) const;
     Q_INVOKABLE QString udiAt(int row) const;

@@ -2,6 +2,18 @@
 #include "driveformat.h"
 
 #include <QCoreApplication>
+#include <QDBusArgument>
+#include <QDBusConnection>
+#include <QDBusObjectPath>
+#include <QDBusMessage>
+#include <QDBusPendingCallWatcher>
+#include <QDBusPendingReply>
+#include <QDBusReply>
+#include <QDBusUnixFileDescriptor>
+#include <QDBusVariant>
+#include <QMimeDatabase>
+#include <QTimer>
+#include <unistd.h>
 #include <QLocale>
 #include <QDir>
 #include <QFile>
@@ -23,6 +35,32 @@
 
 namespace
 {
+const QString udisks = QStringLiteral("org.freedesktop.UDisks2");
+const QString loopIface = QStringLiteral("org.freedesktop.UDisks2.Loop");
+const QString filesystemIface = QStringLiteral("org.freedesktop.UDisks2.Filesystem");
+const QString propertiesIface = QStringLiteral("org.freedesktop.DBus.Properties");
+
+QVariant udisksProperty(const QString &object, const QString &iface, const QString &name)
+{
+    QDBusMessage get = QDBusMessage::createMethodCall(udisks, object, propertiesIface, QStringLiteral("Get"));
+    get << iface << name;
+    const QDBusReply<QDBusVariant> reply = QDBusConnection::systemBus().call(get, QDBus::Block, 2000);
+    return reply.isValid() ? reply.value().variant() : QVariant();
+}
+
+// The file a loop device was set up from, when this person set it up:
+// Files' own disc images, not the system's loop devices.
+QString imageBehind(const QString &object)
+{
+    if (udisksProperty(object, loopIface, QStringLiteral("SetupByUID")).toUInt() != getuid()) {
+        return {};
+    }
+    QByteArray file = udisksProperty(object, loopIface, QStringLiteral("BackingFile")).toByteArray();
+    while (file.endsWith('\0')) {
+        file.chop(1);
+    }
+    return QString::fromLocal8Bit(file);
+}
 bool userMountPath(const QString &path)
 {
     // Places a desktop mounts things for people. Everything else that is
@@ -209,8 +247,12 @@ QList<Drive> Drives::scan() const
         if (volume && !encrypted && removableDevice(volume->encryptedContainer())) {
             continue;
         }
+        QString image;
         if (block && block->device().startsWith(QStringLiteral("/dev/loop"))) {
-            continue;
+            image = imageBehind(device.udi());
+            if (image.isEmpty()) {
+                continue;
+            }
         }
         if (volume && (volume->fsType() == QStringLiteral("swap") || volume->fsType() == QStringLiteral("squashfs"))) {
             continue;
@@ -263,6 +305,8 @@ QList<Drive> Drives::scan() const
             drive.name = label;
         } else if (share) {
             drive.name = shareName(share->url(), path);
+        } else if (!image.isEmpty()) {
+            drive.name = QFileInfo(image).completeBaseName();
         } else if (optical) {
             drive.name = QCoreApplication::translate("Drives", "Disc");
         } else if (drive.removable) {
@@ -270,8 +314,12 @@ QList<Drive> Drives::scan() const
         } else {
             drive.name = sizeName(volume ? qint64(volume->size()) : drive.total);
         }
+        if (!image.isEmpty()) {
+            drive.removable = true;
+            drive.chip = QCoreApplication::translate("Drives", "Disc image");
+        }
         static const bool networkIcon = QIcon::hasThemeIcon(QStringLiteral("network-server"));
-        drive.themeIcon = optical ? QStringLiteral("media-optical")
+        drive.themeIcon = optical || !image.isEmpty() ? QStringLiteral("media-optical")
             : drive.removable ? QStringLiteral("drive-removable-media-usb")
             : share && networkIcon ? QStringLiteral("network-server")
             : QStringLiteral("drive-harddisk");
@@ -467,6 +515,111 @@ void Drives::mount(const QString &udi)
         }
     }, Qt::SingleShotConnection);
     access->setup();
+}
+
+bool Drives::isDiscImage(const QString &path)
+{
+    const QMimeType type = QMimeDatabase().mimeTypeForFile(path);
+    return type.inherits(QStringLiteral("application/x-cd-image")) && !type.inherits(QStringLiteral("application/x-iso9660-appimage"))
+        && !type.inherits(QStringLiteral("application/vnd.appimage"));
+}
+
+// Attached read only through UDisks, which lets the person at the PC do so
+// without a password, then mounted like any drive. Opening an image that is
+// already attached opens its drive.
+void Drives::mountImage(const QString &path)
+{
+    for (const Solid::Device &device : Solid::Device::listFromType(Solid::DeviceInterface::StorageAccess)) {
+        auto block = device.as<Solid::Block>();
+        if (block && block->device().startsWith(QStringLiteral("/dev/loop")) && imageBehind(device.udi()) == path) {
+            mountImageBlock(path, device.udi(), 0);
+            return;
+        }
+    }
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) {
+        Q_EMIT failed(QCoreApplication::translate("Drives", "This disc image could not be opened. Check that you can read it, then try again."));
+        return;
+    }
+    QDBusMessage setup = QDBusMessage::createMethodCall(udisks, QStringLiteral("/org/freedesktop/UDisks2/Manager"), QStringLiteral("org.freedesktop.UDisks2.Manager"),
+                                                        QStringLiteral("LoopSetup"));
+    setup << QVariant::fromValue(QDBusUnixFileDescriptor(file.handle())) << QVariantMap{{QStringLiteral("read-only"), true}};
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(setup, 30000), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, path](QDBusPendingCallWatcher *watcher) {
+        watcher->deleteLater();
+        const QDBusPendingReply<QDBusObjectPath> reply = *watcher;
+        if (!reply.isValid()) {
+            if (reply.error().name() != QLatin1String("org.freedesktop.UDisks2.Error.NotAuthorizedDismissed")) {
+                Q_EMIT failed(QCoreApplication::translate("Drives", "This disc image could not be opened. It may be damaged, or not a kind of disc image Wild OS can read."));
+            }
+            return;
+        }
+        const QString block = reply.value().path();
+        // Gone by itself once it is no longer mounted: ejecting the drive
+        // is all it takes, as on Windows.
+        QDBusMessage clear = QDBusMessage::createMethodCall(udisks, block, loopIface, QStringLiteral("SetAutoclear"));
+        clear << true << QVariantMap();
+        QDBusConnection::systemBus().asyncCall(clear);
+        mountImageBlock(path, block, 0);
+    });
+}
+
+void Drives::mountImageBlock(const QString &path, const QString &block, int tries)
+{
+    const QString token = imageUdi(path);
+    // UDisks looks at what is on the image a moment after attaching it;
+    // until then it has no file system to mount.
+    const QStringList points = [&] {
+        QStringList out;
+        const QVariant value = udisksProperty(block, filesystemIface, QStringLiteral("MountPoints"));
+        const QDBusArgument arg = value.value<QDBusArgument>();
+        if (arg.currentType() == QDBusArgument::ArrayType) {
+            arg.beginArray();
+            while (!arg.atEnd()) {
+                QByteArray point;
+                arg >> point;
+                while (point.endsWith('\0')) {
+                    point.chop(1);
+                }
+                out << QString::fromLocal8Bit(point);
+            }
+            arg.endArray();
+        }
+        return out;
+    }();
+    if (!points.isEmpty()) {
+        m_dirty = true;
+        Q_EMIT changed();
+        Q_EMIT mounted(token, points.constFirst());
+        return;
+    }
+    if (!udisksProperty(block, filesystemIface, QStringLiteral("MountPoints")).isValid()) {
+        if (tries < 20) {
+            QTimer::singleShot(150, this, [this, path, block, tries]() {
+                mountImageBlock(path, block, tries + 1);
+            });
+        } else {
+            QDBusMessage remove = QDBusMessage::createMethodCall(udisks, block, loopIface, QStringLiteral("Delete"));
+            remove << QVariantMap();
+            QDBusConnection::systemBus().asyncCall(remove);
+            Q_EMIT failed(QCoreApplication::translate("Drives", "This disc image could not be opened. It may be damaged, or not a kind of disc image Wild OS can read."));
+        }
+        return;
+    }
+    QDBusMessage mount = QDBusMessage::createMethodCall(udisks, block, filesystemIface, QStringLiteral("Mount"));
+    mount << QVariantMap();
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(mount, 30000), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, token](QDBusPendingCallWatcher *watcher) {
+        watcher->deleteLater();
+        const QDBusPendingReply<QString> reply = *watcher;
+        if (!reply.isValid()) {
+            Q_EMIT failed(QCoreApplication::translate("Drives", "This disc image could not be opened. It may be damaged, or not a kind of disc image Wild OS can read."));
+            return;
+        }
+        m_dirty = true;
+        Q_EMIT changed();
+        Q_EMIT mounted(token, reply.value());
+    });
 }
 
 void Drives::eject(const QString &udi)
