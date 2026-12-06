@@ -1,3 +1,12 @@
+wildos-winmode (0.3.35) trixie; urgency=medium
+
+  * "Shut down Windows" under When no Windows app is open works: Windows
+    shuts down five minutes after the last Windows app closes. With that
+    or Save to disk chosen, Windows is no longer started in the background
+    after signing in.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 06 Dec 2026 14:00:00 +0000
+
 wildos-winmode (0.3.34) trixie; urgency=medium
 
   * Windows apps can open and save files in any folder on any drive, and

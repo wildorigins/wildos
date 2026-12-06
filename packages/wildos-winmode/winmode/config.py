@@ -43,7 +43,7 @@ DEFAULTS = {
 # The folders Settings offers to share, in the order it lists them.
 FOLDER_CHOICES = ("Documents", "Downloads", "Pictures", "Desktop", "Music", "Videos")
 
-OPTION_KEYS = {"when_idle": ("keep", "save", "automatic")}
+OPTION_KEYS = {"when_idle": ("keep", "save", "automatic", "shutdown")}
 
 
 def load():

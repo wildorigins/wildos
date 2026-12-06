@@ -7,7 +7,7 @@ import tempfile
 import time
 import unittest
 
-from winmode import compat, firewall, guestlink, launchers, lifecycle, paths, rdp, theme, windows
+from winmode import compat, config, firewall, guestlink, launchers, lifecycle, paths, rdp, theme, windows
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
@@ -75,6 +75,10 @@ class Lifecycle(unittest.TestCase):
         self.assertEqual(lifecycle.idle_action("automatic", False, 3 * gb, 16 * gb), lifecycle.PAUSE)
         self.assertEqual(lifecycle.idle_action("automatic", False, 4 * gb, 16 * gb), lifecycle.PAUSE)
         self.assertEqual(lifecycle.idle_action("automatic", False, 8 * gb, 16 * gb, mem_pressure=True), lifecycle.SAVE)
+        # "Shut down Windows" in Settings: whatever the memory or power.
+        self.assertEqual(lifecycle.idle_action("shutdown", True, 1, 100), lifecycle.SHUTDOWN)
+        self.assertEqual(lifecycle.idle_action("shutdown", False, 8 * gb, 16 * gb), lifecycle.SHUTDOWN)
+        self.assertIn("shutdown", config.OPTION_KEYS["when_idle"])
 
     def test_paused_guest_is_saved_when_power_goes(self):
         life = lifecycle.Lifecycle(60)

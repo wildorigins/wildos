@@ -1186,7 +1186,7 @@ class Service:
         (opengl), both waiting for a clean shutdown while no app is open."""
         return bool(self.state.get("memory_pending") or self.state.get("restart_pending"))
 
-    def restart_for_memory(self):
+    def restart_for_memory(self, why="for its new memory limit or a fresh sign-in"):
         """Shuts Windows down cleanly so the next app starts it with the new
         memory limit, or a fresh sign-in. Only when no Windows app is open."""
         self.busy_action = "shutdown"
@@ -1215,9 +1215,9 @@ class Service:
             if result is True:
                 self.state["memory_pending"] = False
                 self.state["restart_pending"] = False
-                log("Windows shut down for its new memory limit or a fresh sign-in")
+                log("Windows shut down", why)
             else:
-                log("Windows didn't shut down for its new memory limit or a fresh sign-in:", result)
+                log("Windows didn't shut down", why + ":", result)
             self.save_state()
             self.refresh()
 
@@ -1238,6 +1238,16 @@ class Service:
         if self.life.due(time.monotonic()) and not self.busy_action:
             action = lifecycle.idle_action(self.state["when_idle"], self.power.on_battery, *hostinfo.meminfo(),
                                            hostinfo.under_pressure())
+            if action == lifecycle.SHUTDOWN:
+                if virsh.state(self.domain) not in ("running", "paused"):
+                    return False
+                left = lifecycle.SHUTDOWN_AFTER - (time.monotonic() - self.life.idle_since)
+                if left > 0:
+                    self.idle_timer = GLib.timeout_add(int(left * 1000) + 50, self.idle_fired)
+                    return False
+                log(f"no Windows app open for {lifecycle.SHUTDOWN_AFTER} s: shutting Windows down, as chosen in Settings")
+                self.restart_for_memory("as chosen in Settings")
+                return False
             log(f"no Windows app open for {self.cfg['idle_seconds']} s: {action}")
             self.run_idle(action)
         return False
@@ -1646,6 +1656,8 @@ class Service:
             return "it is being set up"
         if self.state["when_idle"] == "save":
             return "it is set to go to disk when idle"
+        if self.state["when_idle"] == "shutdown":
+            return "it is set to shut down when not in use"
         if self.power.on_battery:
             return "the PC is on battery"
         if hostinfo.under_pressure():
@@ -1888,6 +1900,10 @@ class Service:
         self.state[key] = value
         self.save_state()
         self.changed()
+        # A Windows already paused in memory follows the new choice now
+        # (shut down or saved), rather than at the next app it opens.
+        if key == "when_idle":
+            self.schedule_idle()
         return ""
 
     def set_graphics(self, value):

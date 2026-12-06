@@ -22,6 +22,13 @@ ERROR = "Error"
 
 PAUSE = "pause"
 SAVE = "save"
+# Shut down cleanly, chosen as "Shut down Windows" in Settings: nothing of
+# Windows stays in memory or on disk between uses.
+SHUTDOWN = "shutdown"
+# How long no Windows app is open before Windows shuts down under that
+# choice, so closing the last app and opening another soon after does not
+# wait for a cold start.
+SHUTDOWN_AFTER = 5 * 60
 
 # A paused guest stays in memory while the host has at least this much
 # available (brief 5.6, Automatic): a tenth of it, and never less than
@@ -60,8 +67,10 @@ def state_from_vm(vm_state, setting_up=False, error=None):
 
 
 def idle_action(policy, on_battery, mem_available, mem_total, mem_pressure=False):
-    """What to do with an idle guest: PAUSE (keep in memory) or SAVE (to
-    disk, freeing all its memory)."""
+    """What to do with an idle guest: PAUSE (keep in memory), SAVE (to
+    disk, freeing all its memory) or SHUTDOWN."""
+    if policy == "shutdown":
+        return SHUTDOWN
     if policy == "keep":
         return PAUSE
     if policy == "save":
