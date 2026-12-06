@@ -203,8 +203,7 @@ void enableTrayAddon(const QString &path)
     if (!file.open(QIODevice::ReadOnly)) {
         return;
     }
-    QByteArrayList lines = file.readAll().split('
-');
+    QByteArrayList lines = file.readAll().split('\n');
     file.close();
     bool inGroup = false;
     bool changed = false;
@@ -229,8 +228,7 @@ void enableTrayAddon(const QString &path)
         lines[i] = QByteArray::number(index++) + '=' + addon;
     }
     if (changed) {
-        writeFile(path, lines.join('
-'));
+        writeFile(path, lines.join('\n'));
     }
 }
 
