@@ -2,6 +2,8 @@ wildos-branding (0.1.174) trixie; urgency=medium
 
   * The taskbar hides Fcitx's tray icon; its own keyboard indicator
     already switches typing methods.
+  * Start keeps one height as recent files fill its list, instead of
+    growing with each new row.
 
  -- Wild OS Developers <dev@wildos.io>  Sun, 06 Dec 2026 09:45:00 +0000
 

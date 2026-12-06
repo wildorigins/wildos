@@ -239,7 +239,9 @@ FocusScope {
             NavGrid {
                 id: recentGrid
                 width: parent.width + gap
-                height: implicitHeight
+                // Room for every row from the first file, so Start keeps one
+                // height as files fill the list, as Windows 11's does.
+                height: home.showAllRecents ? implicitHeight : maxRows * cellHeight - gap
                 columns: 2
                 limit: home.showAllRecents ? 0 : 6
                 maxRows: home.showAllRecents ? 6 : 3
