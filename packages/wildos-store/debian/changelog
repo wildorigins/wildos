@@ -1,3 +1,11 @@
+wildos-store (0.1.33) trixie; urgency=medium
+
+  * Opening a .flatpak file and pressing Install installs the app. It
+    showed the progress and said it was installed without installing
+    anything.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 06 Dec 2026 09:30:00 +0000
+
 wildos-store (0.1.32) trixie; urgency=medium
 
   * Get on the Epic Games Launcher opens Epic's download page instead of
