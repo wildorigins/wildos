@@ -1,3 +1,11 @@
+wildos-shell (0.1.75) trixie; urgency=medium
+
+  * Screen savers drawn with shaders (Aurora, Mist, Hive, Warp, Matrix,
+    Wild OS) show on NVIDIA instead of a blank screen: their shaders are
+    built for GLSL 1.30 and 1.40 as well.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 06 Dec 2026 14:31:09 +0000
+
 wildos-shell (0.1.74) trixie; urgency=medium
 
   * Screen savers: Wallpapers, Wild OS, Aurora, Mist, Matrix, Hive, Warp,

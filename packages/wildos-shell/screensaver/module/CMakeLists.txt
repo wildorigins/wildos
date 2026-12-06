@@ -36,12 +36,14 @@ qt_add_qml_module(wildosscreensavers
         BlankSaver.qml
 )
 
-# Integer hashing (warp, matrix) needs GLSL 1.30 or later; KWin's and
-# Settings' OpenGL contexts are 3.x, desktop or ES. Nothing here runs on
-# Direct3D or Metal.
+# Integer hashing (warp, matrix) needs GLSL 1.30 or later. A compatibility
+# profile context, which is what KWin and Settings get on NVIDIA, only asks
+# for 140, 130 or 120 and draws nothing if none is baked, so 130 and 140 are
+# here as well as the core and ES versions. Nothing here runs on Direct3D or
+# Metal.
 qt_add_shaders(wildosscreensavers "wildosscreensavers-shaders"
     PREFIX /qt/qml/WildOS/ScreenSavers
-    GLSL "150,300es,330"
+    GLSL "130,140,150,300es,330"
     NOHLSL
     NOMSL
     FILES
