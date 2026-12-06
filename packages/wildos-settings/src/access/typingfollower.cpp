@@ -194,13 +194,54 @@ QString lastEngine(const QString &group)
     return inGroup && name == group ? engine : QString();
 }
 
-// Wild OS's Fcitx settings (no switching keys of its own, no tray icon, one
-// state for every window), for someone using a Wild OS typing method.
-// Settings they already have are left alone.
+// Configs written before 0.1.182 turned off Fcitx's tray addon, which made
+// it fall back to an old X11 tray icon that showed blurred with a menu that
+// never closed. The addon goes back on; the taskbar hides its icon.
+void enableTrayAddon(const QString &path)
+{
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) {
+        return;
+    }
+    QByteArrayList lines = file.readAll().split('
+');
+    file.close();
+    bool inGroup = false;
+    bool changed = false;
+    int index = 0;
+    for (int i = 0; i < lines.size(); ++i) {
+        const QByteArray line = lines.at(i).trimmed();
+        if (line.startsWith('[')) {
+            inGroup = line == "[Behavior/DisabledAddons]";
+            continue;
+        }
+        const int equals = line.indexOf('=');
+        if (!inGroup || equals <= 0) {
+            continue;
+        }
+        const QByteArray addon = line.mid(equals + 1);
+        if (addon == "notificationitem") {
+            lines.removeAt(i--);
+            changed = true;
+            continue;
+        }
+        // Fcitx reads the list from 0 up and stops at the first gap.
+        lines[i] = QByteArray::number(index++) + '=' + addon;
+    }
+    if (changed) {
+        writeFile(path, lines.join('
+'));
+    }
+}
+
+// Wild OS's Fcitx settings (no switching keys of its own, one state for every
+// window), for someone using a Wild OS typing method. Settings they already
+// have are left alone.
 void ensureConfig()
 {
     const QString path = fcitxDir() + QStringLiteral("/config");
     if (QFile::exists(path)) {
+        enableTrayAddon(path);
         return;
     }
     QFile source(QStringLiteral("/usr/share/wildos/fcitx5/config"));

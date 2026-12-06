@@ -1,3 +1,10 @@
+wildos-settings (0.1.182) trixie; urgency=medium
+
+  * With a typing method added, Fcitx's blurred tray icon with a menu that
+    wouldn't close no longer appears on the taskbar. Sign out once.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 06 Dec 2026 09:45:00 +0000
+
 wildos-settings (0.1.181) trixie; urgency=medium
 
   * Windows mode can share any folder on any drive with Windows apps, and

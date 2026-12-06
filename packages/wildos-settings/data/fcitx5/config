@@ -33,11 +33,11 @@ showInputMethodInformationWhenFocusIn=False
 ShowFirstInputMethodInformation=False
 AllowInputMethodForPassword=False
 
-# Its tray icon would sit beside the taskbar's own layout indicator, and the
-# others add shortcuts of their own (Ctrl+;, Super+`, Ctrl+Alt+Shift+U).
+# These add shortcuts of their own (Ctrl+;, Super+`, Ctrl+Alt+Shift+U). The
+# tray icon addon stays on: without it Fcitx draws an old X11 tray icon that
+# shows up blurred with a menu that won't close. The taskbar hides its icon.
 [Behavior/DisabledAddons]
-0=notificationitem
-1=clipboard
-2=quickphrase
-3=unicode
-4=imselector
+0=clipboard
+1=quickphrase
+2=unicode
+3=imselector
