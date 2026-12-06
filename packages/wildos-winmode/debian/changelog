@@ -1,3 +1,10 @@
+wildos-winmode (0.3.36) trixie; urgency=medium
+
+  * With Shut down Windows chosen, a Windows already paused in memory
+    shuts down too, instead of staying paused.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 06 Dec 2026 14:30:00 +0000
+
 wildos-winmode (0.3.35) trixie; urgency=medium
 
   * "Shut down Windows" under When no Windows app is open works: Windows

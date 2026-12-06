@@ -613,6 +613,14 @@ class Service:
         if action == lifecycle.SAVE and self.save_ok() and not self.busy_action and not self.life.busy_reasons:
             log("paused long enough, or the host needs the memory or is on battery: saving the paused guest to disk")
             self.run_idle(lifecycle.SAVE)
+        # Under "Shut down Windows" a paused Windows (paused before the choice
+        # was made, or by the taskbar's Pause) is shut down too: the idle
+        # timer only counts while Windows runs, so nothing else would.
+        if (self.state["when_idle"] == "shutdown" and self.life.vm_state == "paused" and not self.busy_action
+                and not self.life.busy_reasons and (paused_for is None or paused_for >= lifecycle.SHUTDOWN_AFTER)
+                and time.monotonic() - self.memory_tried > MEMORY_RETRY):
+            log("paused, with Windows set to shut down when not in use: shutting it down")
+            self.restart_for_memory("as chosen in Settings")
 
     def slow_check(self):
         """Every 30 s: the Automatic policy's inputs, the guest channel, and
