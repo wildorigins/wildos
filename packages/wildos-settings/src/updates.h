@@ -129,6 +129,7 @@ private:
     void setState(const QString &state, const QString &error = {}, bool checkFailed = false);
     void readLastChecked();
     void watchProgress(PackageKit::Transaction *transaction);
+    void installFailed(PackageKit::Transaction::Error error, const QString &details);
     static QString errorText(PackageKit::Transaction::Error error, bool installing);
     void startInstall();
     void refreshThenInstall();

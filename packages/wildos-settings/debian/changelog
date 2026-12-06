@@ -1,3 +1,10 @@
+wildos-settings (0.1.184) trixie; urgency=medium
+
+  * When updates cannot install because of something already on the PC,
+    Updates says so and Copy technical details gives apt's own reason.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 06 Dec 2026 12:40:00 +0000
+
 wildos-settings (0.1.183) trixie; urgency=medium
 
   * Personalisation > Screen saver: pick a screen saver from live

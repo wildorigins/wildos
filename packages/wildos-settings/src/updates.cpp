@@ -1145,7 +1145,7 @@ void Updates::startInstall()
     setState(QStringLiteral("installing"));
     Transaction *update = Daemon::updatePackages(m_pending, Transaction::TransactionFlagOnlyTrusted);
     watchProgress(update);
-    connect(update, &Transaction::errorCode, this, [this](Transaction::Error error, const QString &) {
+    connect(update, &Transaction::errorCode, this, [this](Transaction::Error error, const QString &details) {
         if (lockHeld(error)) {
             return;
         }
@@ -1159,7 +1159,7 @@ void Updates::startInstall()
             m_staleRetrying = true;
             return;
         }
-        setState(QStringLiteral("error"), errorText(error, true));
+        installFailed(error, details);
     });
     connect(update, &Transaction::finished, this, [this](Transaction::Exit status, uint) {
         loadHistory();
@@ -1327,6 +1327,19 @@ void Updates::restart()
     QDBusConnection::sessionBus().asyncCall(message);
 }
 
+// The card says why in plain words; PackageKit's error and apt's own lines
+// go behind "Copy technical details", which an install failure used to
+// leave empty (#161: apt refused because of something installed by hand,
+// and nothing on the page said so).
+void Updates::installFailed(Transaction::Error error, const QString &details)
+{
+    const char *name = QMetaEnum::fromType<Transaction::Error>().valueToKey(error);
+    const QString code = QString::fromLatin1(name ? name : "ErrorUnknown");
+    setState(QStringLiteral("error"), errorText(error, true));
+    m_errorDetails = details.trimmed().isEmpty() ? code : code + QLatin1Char('\n') + details.trimmed();
+    Q_EMIT stateChanged();
+}
+
 QString Updates::errorText(Transaction::Error error, bool installing)
 {
     switch (error) {
@@ -1347,6 +1360,11 @@ QString Updates::errorText(Transaction::Error error, bool installing)
         return tr("Another app is installing software. Try again when it has finished.");
     case Transaction::ErrorTransactionCancelled:
         return tr("The update was cancelled.");
+    case Transaction::ErrorDepResolutionFailed:
+    case Transaction::ErrorPackageConflicts:
+    case Transaction::ErrorFileConflicts:
+        return installing ? tr("Something already installed on this PC is in the way of the updates. The technical details below name it.")
+                          : tr("Something went wrong while updating. Try again in a few minutes.");
     default:
         return tr("Something went wrong while updating. Try again in a few minutes.");
     }
