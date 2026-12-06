@@ -286,7 +286,7 @@ PageScroll {
             width: parent.width
 
             Repeater {
-                model: ["themes", "background", "colours", "lockscreen", "taskbar", "topbar", "edgewidgets", "fonts"].filter(id => Pages.exists(id))
+                model: ["themes", "background", "colours", "lockscreen", "screensaver", "taskbar", "topbar", "edgewidgets", "fonts"].filter(id => Pages.exists(id))
 
                 UI.SettingRow {
                     required property string modelData

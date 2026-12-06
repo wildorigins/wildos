@@ -1,3 +1,11 @@
+wildos-settings (0.1.183) trixie; urgency=medium
+
+  * Personalisation > Screen saver: pick a screen saver from live
+    previews, when it starts, whether it asks for your password, and
+    each saver's own choices. Preview shows it full screen.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 06 Dec 2026 12:00:00 +0000
+
 wildos-settings (0.1.182) trixie; urgency=medium
 
   * With a typing method added, Fcitx's blurred tray icon with a menu that

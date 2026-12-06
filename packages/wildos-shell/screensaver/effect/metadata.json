@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Category": "Appearance",
+        "Description": "Shows the screen saver chosen in Settings after a while without use",
+        "EnabledByDefault": true,
+        "License": "GPL",
+        "Name": "Screen saver"
+    },
+    "X-KWin-Internal": true
+}

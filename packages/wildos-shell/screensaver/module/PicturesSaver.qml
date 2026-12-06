@@ -1,0 +1,3 @@
+PhotoSaver {
+    kind: "folder"
+}

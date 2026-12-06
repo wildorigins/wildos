@@ -1,0 +1,3 @@
+BlobsSaver {
+    light: false
+}

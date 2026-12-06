@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/wildos/screensaver">
+        <file>Screen.qml</file>
+    </qresource>
+</RCC>

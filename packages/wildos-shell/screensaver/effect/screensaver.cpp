@@ -1,0 +1,363 @@
+/*
+    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+
+    SPDX-License-Identifier: GPL-2.0-or-later
+*/
+
+#include "screensaver.h"
+
+#include <core/output.h>
+#include <effect/effecthandler.h>
+#include <effect/effectwindow.h>
+#include <idledetector.h>
+#include <input.h>
+#include <input_event.h>
+#include <input_event_spy.h>
+
+#include <KConfigGroup>
+#include <KSharedConfig>
+
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusPendingCallWatcher>
+#include <QDBusPendingReply>
+#include <QDBusVariant>
+
+#include <cmath>
+
+using namespace std::chrono_literals;
+
+namespace WildOS
+{
+
+namespace
+{
+// A mouse on a desk shifts by a pixel or two now and then; this much
+// movement means someone moved it.
+constexpr qreal moveToWake = 12;
+// The click on Preview, and the hand leaving the mouse after it, are not
+// meant to stop the preview straight away.
+constexpr qint64 previewGraceMs = 1200;
+// Locking first, the saver stays until the lock screen is up, or this long.
+constexpr int lockWaitMs = 3000;
+}
+
+// Watches all input while the saver runs. KWin hands it every event before
+// anything else sees it; the saver itself keeps the input from reaching the
+// apps underneath.
+class WakeSpy : public KWin::InputEventSpy
+{
+public:
+    explicit WakeSpy(ScreenSaverEffect *effect)
+        : m_effect(effect)
+    {
+    }
+
+    void pointerMotion(KWin::PointerMotionEvent *event) override
+    {
+        m_moved += event->delta;
+        m_effect->input(m_moved);
+    }
+    void pointerButton(KWin::PointerButtonEvent *event) override
+    {
+        if (event->state == KWin::PointerButtonState::Pressed) {
+            m_effect->input();
+        }
+    }
+    void pointerAxis(KWin::PointerAxisEvent *) override
+    {
+        m_effect->input();
+    }
+    void keyboardKey(KWin::KeyboardKeyEvent *event) override
+    {
+        if (event->state == KWin::KeyboardKeyState::Pressed) {
+            m_effect->input();
+        }
+    }
+    void touchDown(qint32, const QPointF &, std::chrono::microseconds) override
+    {
+        m_effect->input();
+    }
+    void tabletToolTipEvent(KWin::TabletEvent *) override
+    {
+        m_effect->input();
+    }
+
+private:
+    ScreenSaverEffect *m_effect;
+    QPointF m_moved;
+};
+
+ScreenSaverEffect::ScreenSaverEffect()
+    : m_configWatcher(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("wildosrc"))))
+{
+    setSource(QUrl(QStringLiteral("qrc:/wildos/screensaver/Screen.qml")));
+
+    connect(m_configWatcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+        if (group.name() == QLatin1String("ScreenSaver")) {
+            loadConfig();
+        }
+    });
+    loadConfig();
+
+    m_retry.setInterval(30s);
+    connect(&m_retry, &QTimer::timeout, this, &ScreenSaverEffect::tryStart);
+
+    m_lockFallback.setSingleShot(true);
+    m_lockFallback.setInterval(lockWaitMs);
+    connect(&m_lockFallback, &QTimer::timeout, this, &ScreenSaverEffect::finish);
+
+    // The lock screen comes up on its own too (after its own wait, or the
+    // lid closing): it takes over from the saver.
+    connect(KWin::effects, &KWin::EffectsHandler::screenLockingChanged, this, [this](bool locked) {
+        if (locked && isRunning()) {
+            finish();
+        }
+    });
+
+    watchScreens();
+    watchBattery();
+
+    QDBusConnection::sessionBus().registerObject(QStringLiteral("/WildOS/ScreenSaver"), QStringLiteral("org.wildos.ScreenSaver"), this,
+                                                 QDBusConnection::ExportScriptableSlots);
+}
+
+ScreenSaverEffect::~ScreenSaverEffect()
+{
+    QDBusConnection::sessionBus().unregisterObject(QStringLiteral("/WildOS/ScreenSaver"));
+    if (m_idle) {
+        KWin::input()->removeIdleDetector(m_idle.get());
+    }
+    if (m_spy) {
+        KWin::input()->uninstallInputEventSpy(m_spy.get());
+    }
+}
+
+QVariantMap ScreenSaverEffect::initialProperties(KWin::Output *screen)
+{
+    Q_UNUSED(screen)
+    return {{QStringLiteral("effect"), QVariant::fromValue(this)}};
+}
+
+void ScreenSaverEffect::loadConfig()
+{
+    KSharedConfig::Ptr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    config->reparseConfiguration();
+    const KConfigGroup fresh = config->group(QStringLiteral("ScreenSaver"));
+    const bool enabled = fresh.readEntry("Enabled", false);
+    const int minutes = qBound(1, fresh.readEntry("StartAfter", 5), 120);
+    m_askPassword = fresh.readEntry("AskPassword", false);
+
+    if (enabled == m_enabled && minutes == m_minutes && (m_idle != nullptr) == enabled) {
+        return;
+    }
+    m_enabled = enabled;
+    m_minutes = minutes;
+    if (m_idle) {
+        KWin::input()->removeIdleDetector(m_idle.get());
+        m_idle.reset();
+    }
+    m_idleNow = false;
+    m_retry.stop();
+    if (!m_enabled) {
+        if (isRunning() && m_previewSaver.isEmpty()) {
+            finish();
+        }
+        return;
+    }
+    // KWin's idle timer: KWin marks it as held while any app is keeping the
+    // screen awake.
+    m_idle = std::make_unique<KWin::IdleDetector>(std::chrono::minutes(m_minutes));
+    connect(m_idle.get(), &KWin::IdleDetector::idle, this, &ScreenSaverEffect::becameIdle);
+    connect(m_idle.get(), &KWin::IdleDetector::resumed, this, [this]() {
+        m_idleNow = false;
+        m_retry.stop();
+    });
+    KWin::input()->addIdleDetector(m_idle.get());
+}
+
+void ScreenSaverEffect::becameIdle()
+{
+    m_idleNow = true;
+    tryStart();
+}
+
+// Not over the lock screen or a full screen window (a video, a game), and
+// not while another full screen effect such as Overview is open.
+bool ScreenSaverEffect::blocked() const
+{
+    if (KWin::effects->isScreenLocked() || KWin::effects->hasActiveFullScreenEffect()) {
+        return true;
+    }
+    const auto windows = KWin::effects->stackingOrder();
+    for (KWin::EffectWindow *window : windows) {
+        if (window->isFullScreen() && !window->isDeleted() && !window->isMinimized() && window->isOnCurrentDesktop() && window->isVisible()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void ScreenSaverEffect::tryStart()
+{
+    if (!m_idleNow || isRunning() || !m_enabled) {
+        m_retry.stop();
+        return;
+    }
+    if (blocked()) {
+        // Idle still, but kept out: looks again in a while, so it does come
+        // on once the game is closed and nobody has come back.
+        m_retry.start();
+        return;
+    }
+    m_retry.stop();
+    start();
+}
+
+void ScreenSaverEffect::start()
+{
+    m_since.start();
+    m_locking = false;
+    if (!m_spy) {
+        m_spy = std::make_unique<WakeSpy>(this);
+        KWin::input()->installInputEventSpy(m_spy.get());
+    }
+    setRunning(true);
+}
+
+void ScreenSaverEffect::Preview(const QString &saver)
+{
+    if (isRunning() || KWin::effects->isScreenLocked()) {
+        return;
+    }
+    m_previewSaver = saver.isEmpty() ? QStringLiteral("blank") : saver;
+    Q_EMIT previewSaverChanged();
+    start();
+}
+
+void ScreenSaverEffect::Stop()
+{
+    if (isRunning()) {
+        finish();
+    }
+}
+
+void ScreenSaverEffect::input(const QPointF &moved)
+{
+    if (!isRunning() || m_locking) {
+        return;
+    }
+    if (!m_previewSaver.isEmpty() && m_since.elapsed() < previewGraceMs) {
+        return;
+    }
+    if (!moved.isNull() && std::hypot(moved.x(), moved.y()) < moveToWake) {
+        return;
+    }
+    wake();
+}
+
+void ScreenSaverEffect::wake()
+{
+    // The spy goes at once; the rest is finished on the event loop, out of
+    // the input handling it was called from.
+    if (m_spy) {
+        KWin::input()->uninstallInputEventSpy(m_spy.get());
+        QMetaObject::invokeMethod(this, [spy = m_spy.release()]() { delete spy; }, Qt::QueuedConnection);
+    }
+    if (m_askPassword && m_previewSaver.isEmpty()) {
+        // The lock screen comes up over the saver; it goes when the lock
+        // screen is there (screenLockingChanged), so the desktop never shows.
+        m_locking = true;
+        m_lockFallback.start();
+        QDBusMessage lock = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.ScreenSaver"), QStringLiteral("/ScreenSaver"),
+                                                           QStringLiteral("org.freedesktop.ScreenSaver"), QStringLiteral("Lock"));
+        QDBusConnection::sessionBus().asyncCall(lock);
+        return;
+    }
+    QMetaObject::invokeMethod(this, &ScreenSaverEffect::finish, Qt::QueuedConnection);
+}
+
+void ScreenSaverEffect::finish()
+{
+    m_lockFallback.stop();
+    m_locking = false;
+    if (m_spy) {
+        KWin::input()->uninstallInputEventSpy(m_spy.get());
+        m_spy.reset();
+    }
+    setRunning(false);
+    if (!m_previewSaver.isEmpty()) {
+        m_previewSaver.clear();
+        Q_EMIT previewSaverChanged();
+    }
+}
+
+void ScreenSaverEffect::watchScreens()
+{
+    const auto hook = [this](KWin::Output *screen) {
+        connect(screen, &KWin::Output::dpmsModeChanged, this, &ScreenSaverEffect::updateScreensOn);
+    };
+    const auto screens = KWin::effects->screens();
+    for (KWin::Output *screen : screens) {
+        hook(screen);
+    }
+    connect(KWin::effects, &KWin::EffectsHandler::screenAdded, this, [this, hook](KWin::Output *screen) {
+        hook(screen);
+        updateScreensOn();
+    });
+    connect(KWin::effects, &KWin::EffectsHandler::screenRemoved, this, &ScreenSaverEffect::updateScreensOn);
+    updateScreensOn();
+}
+
+void ScreenSaverEffect::updateScreensOn()
+{
+    bool on = false;
+    const auto screens = KWin::effects->screens();
+    for (KWin::Output *screen : screens) {
+        on = on || screen->dpmsMode() == KWin::Output::DpmsMode::On;
+    }
+    if (on != m_screensOn) {
+        m_screensOn = on;
+        Q_EMIT screensOnChanged();
+    }
+}
+
+// UPower's OnBattery, asked once and then followed.
+void ScreenSaverEffect::watchBattery()
+{
+    const QString service = QStringLiteral("org.freedesktop.UPower");
+    const QString path = QStringLiteral("/org/freedesktop/UPower");
+    QDBusConnection::systemBus().connect(service, path, QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("PropertiesChanged"), this,
+                                         SLOT(batteryPropertiesChanged(QString, QVariantMap, QStringList)));
+    QDBusMessage get = QDBusMessage::createMethodCall(service, path, QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Get"));
+    get << QStringLiteral("org.freedesktop.UPower") << QStringLiteral("OnBattery");
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(get), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *watcher) {
+        watcher->deleteLater();
+        const QDBusPendingReply<QDBusVariant> reply = *watcher;
+        if (reply.isValid()) {
+            setOnBattery(reply.value().variant().toBool());
+        }
+    });
+}
+
+void ScreenSaverEffect::batteryPropertiesChanged(const QString &interface, const QVariantMap &changed, const QStringList &)
+{
+    if (interface == QLatin1String("org.freedesktop.UPower") && changed.contains(QStringLiteral("OnBattery"))) {
+        setOnBattery(changed.value(QStringLiteral("OnBattery")).toBool());
+    }
+}
+
+void ScreenSaverEffect::setOnBattery(bool on)
+{
+    if (on != m_onBattery) {
+        m_onBattery = on;
+        Q_EMIT onBatteryChanged();
+    }
+}
+
+}
+
+KWIN_EFFECT_FACTORY(WildOS::ScreenSaverEffect, "metadata.json")
+
+#include "screensaver.moc"
