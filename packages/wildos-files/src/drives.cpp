@@ -554,13 +554,7 @@ void Drives::mountImage(const QString &path)
             }
             return;
         }
-        const QString block = reply.value().path();
-        // Gone by itself once it is no longer mounted: ejecting the drive
-        // is all it takes, as on Windows.
-        QDBusMessage clear = QDBusMessage::createMethodCall(udisks, block, loopIface, QStringLiteral("SetAutoclear"));
-        clear << true << QVariantMap();
-        QDBusConnection::systemBus().asyncCall(clear);
-        mountImageBlock(path, block, 0);
+        mountImageBlock(path, reply.value().path(), 0);
     });
 }
 
@@ -609,9 +603,17 @@ void Drives::mountImageBlock(const QString &path, const QString &block, int trie
     QDBusMessage mount = QDBusMessage::createMethodCall(udisks, block, filesystemIface, QStringLiteral("Mount"));
     mount << QVariantMap();
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(mount, 30000), this);
-    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, token](QDBusPendingCallWatcher *watcher) {
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, token, block](QDBusPendingCallWatcher *watcher) {
         watcher->deleteLater();
         const QDBusPendingReply<QString> reply = *watcher;
+        if (reply.isValid()) {
+            // Gone by itself once it is no longer mounted, so ejecting the
+            // drive is all it takes, as on Windows. Only now: set while
+            // nothing held it open, the kernel let it go at once.
+            QDBusMessage clear = QDBusMessage::createMethodCall(udisks, block, loopIface, QStringLiteral("SetAutoclear"));
+            clear << true << QVariantMap();
+            QDBusConnection::systemBus().asyncCall(clear);
+        }
         if (!reply.isValid()) {
             Q_EMIT failed(QCoreApplication::translate("Drives", "This disc image could not be opened. It may be damaged, or not a kind of disc image Wild OS can read."));
             return;
