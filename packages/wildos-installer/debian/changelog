@@ -1,3 +1,11 @@
+wildos-installer (0.1.16) trixie; urgency=medium
+
+  * The keyboard layout picked in the installer reaches the whole live
+    session, the layout indicator included, instead of the installer
+    window alone.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 07 Dec 2026 12:00:00 +0000
+
 wildos-installer (0.1.15) trixie; urgency=medium
 
   * The install progress bar moves more smoothly.
