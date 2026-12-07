@@ -1,3 +1,10 @@
+wildos-settings (0.1.186) trixie; urgency=medium
+
+  * Display recommends a scale in 25% steps (125% rather than 115%), which
+    draws windows without thin lines through them.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 07 Dec 2026 16:30:00 +0000
+
 wildos-settings (0.1.185) trixie; urgency=medium
 
   * Windows mode: Graphics for Windows, with what Windows has now and

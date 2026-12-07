@@ -106,9 +106,11 @@ ModePtr modeFor(const OutputPtr &output, const QSize &size, float rate)
 }
 
 // KWin's own choice for a screen it has not seen before
-// (OutputConfigurationStore::chooseScale in Plasma 6.3), so "recommended" is
-// the scale the screen started with. A built-in panel is taken to be a
-// laptop's.
+// (OutputConfigurationStore::chooseScale in Plasma 6.3), rounded to a
+// quarter instead of KWin's 5%. Scales like 115% leave windows' edges between
+// pixels, and redraws of part of a window then show thin lines through it
+// (#156, a 3440x1440 ultrawide KWin put at 115%); 125% was close to clean.
+// A built-in panel is taken to be a laptop's.
 double recommendedScale(const OutputPtr &output)
 {
     const ModePtr mode = output->preferredMode() ? output->preferredMode() : output->currentMode();
@@ -128,7 +130,7 @@ double recommendedScale(const OutputPtr &output)
     const double maxY = std::clamp(px.height() / minSize, 1.0, 3.0);
     const double scaleY = std::clamp(dpiY / targetDpi, 1.0, maxY);
 
-    return std::round(100.0 * std::min(scaleX, scaleY) / 5.0) * 5.0 / 100.0;
+    return std::round(4.0 * std::min(scaleX, scaleY)) / 4.0;
 }
 
 QString label(const OutputPtr &output)
