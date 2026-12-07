@@ -1,3 +1,10 @@
+wildos-settings (0.1.185) trixie; urgency=medium
+
+  * Windows mode: Graphics for Windows, with what Windows has now and
+    when a change takes effect.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 07 Dec 2026 14:00:00 +0000
+
 wildos-settings (0.1.184) trixie; urgency=medium
 
   * When updates cannot install because of something already on the PC,

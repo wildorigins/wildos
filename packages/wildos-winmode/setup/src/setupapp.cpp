@@ -491,6 +491,7 @@ QString SetupApp::setupRequest(bool background) const
     }
     QJsonObject options = o.toJson();
     options.insert(QStringLiteral("hyperThreading"), m_hyperThreading && hyperThreadingAvailable());
+    options.insert(QStringLiteral("graphics"), m_graphics);
     QJsonObject request{{QStringLiteral("licence"), lic},
                         {QStringLiteral("options"), options},
                         // Windows' own licence screen is skipped, so the

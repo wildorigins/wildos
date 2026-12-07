@@ -215,6 +215,64 @@ PageScroll {
                 }
             }
 
+            // Graphics for Windows (wildos-winmode's gpu.py): Automatic takes a
+            // slice of Intel's built-in graphics where that is safe; a spare
+            // graphics device is only ever given to Windows by choice here.
+            UI.ListRow {
+                id: graphicsRow
+
+                readonly property var gpu: page.status.gpu || ({})
+                readonly property var next: graphicsRow.gpu.next || ({})
+                readonly property var setting: graphicsRow.gpu.setting || ({ mode: "auto" })
+                readonly property string choice: graphicsRow.setting.mode === "spare" ? "spare:" + graphicsRow.setting.device : (graphicsRow.setting.mode || "auto")
+                readonly property var spare: {
+                    const list = (graphicsRow.gpu.spare || []).slice();
+                    if (graphicsRow.setting.mode === "spare" && list.indexOf(graphicsRow.setting.device) < 0)
+                        list.push(graphicsRow.setting.device);
+                    return list;
+                }
+
+                function deviceName(address) {
+                    const n = (graphicsRow.gpu.names || {})[address] || "";
+                    return n === "Intel built-in graphics" ? qsTr("Intel built-in graphics") : (n || qsTr("graphics card"));
+                }
+                function heldName() {
+                    const names = graphicsRow.gpu.names || {};
+                    return graphicsRow.deviceName((graphicsRow.gpu.devices || []).find(d => names[d]) || "");
+                }
+
+                minHeight: 54
+                visible: !!page.status.gpu
+                title: qsTr("Graphics for Windows")
+                description: {
+                    if (graphicsRow.choice === "off")
+                        return qsTr("Off. Windows draws on the processor.");
+                    if (graphicsRow.next.restart)
+                        return qsTr("Windows gets it after this PC restarts.");
+                    if (graphicsRow.gpu.route === "slice")
+                        return qsTr("Windows has a share of the built-in graphics.");
+                    if (graphicsRow.gpu.route === "spare")
+                        return qsTr("Windows has the %1. Wild OS can't use it meanwhile, and Windows shuts down instead of saving to disk.").arg(graphicsRow.heldName());
+                    if (graphicsRow.next.route === "slice")
+                        return qsTr("Windows gets a share of the built-in graphics when it next starts, once no Windows app is open.");
+                    if (graphicsRow.next.route === "spare")
+                        return qsTr("Windows gets the %1 when it next starts, once no Windows app is open.").arg(graphicsRow.deviceName(graphicsRow.next.device));
+                    return graphicsRow.spare.length > 0
+                        ? qsTr("Nothing is shared automatically on this PC. Choose a graphics device Wild OS isn't using to give it to Windows.")
+                        : qsTr("This PC has no graphics Windows can share, so Windows draws on the processor.");
+                }
+
+                UI.ComboBox {
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: qsTr("Graphics for Windows")
+                    model: [{ value: "auto", text: qsTr("Automatic") }]
+                        .concat(graphicsRow.spare.map(a => ({ value: "spare:" + a, text: qsTr("Give Windows the %1").arg(graphicsRow.deviceName(a)) })))
+                        .concat([{ value: "off", text: qsTr("Off") }])
+                    currentIndex: Math.max(0, model.findIndex(o => o.value === graphicsRow.choice))
+                    onActivated: index => page.show(WindowsMode.setOption("graphics", model[index].value))
+                }
+            }
+
             // A shortcut: the switch lives in System > Power and battery, because
             // it speeds up the whole PC, not only Windows mode.
             UI.ListRow {

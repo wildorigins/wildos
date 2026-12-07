@@ -79,6 +79,8 @@ class SetupApp : public QObject
     Q_PROPERTY(bool openFiles MEMBER m_openFiles NOTIFY optionsChanged)
     Q_PROPERTY(QString whenIdle MEMBER m_whenIdle NOTIFY optionsChanged)
     Q_PROPERTY(int memoryGb MEMBER m_memoryGb NOTIFY optionsChanged)
+    // auto, off or spare:<PCI address>: graphics for Windows (winmode/gpu.py).
+    Q_PROPERTY(QString graphics MEMBER m_graphics NOTIFY optionsChanged)
     Q_PROPERTY(QStringList folders READ folders NOTIFY optionsChanged)
     // Hyper-threading is off in Wild OS; choosing it here turns it on from the
     // next start-up through Settings' helper, which asks for the password.
@@ -222,6 +224,7 @@ private:
     bool m_openFiles = true;
     QString m_whenIdle = QStringLiteral("automatic");
     int m_memoryGb = 4;
+    QString m_graphics = QStringLiteral("auto");
     QStringList m_folders;
     bool m_hyperThreading = false;
     bool m_termsAccepted = false;

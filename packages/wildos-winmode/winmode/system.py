@@ -1386,10 +1386,13 @@ class Service:
         out.setdefault("route", "none")
         out.setdefault("devices", [])
         try:
-            nxt = gpu.choose(gpu.adapters(), self.state.get("graphics"), hostinfo.meminfo()[1], gpu.iommu_on(),
+            found = gpu.adapters()
+            nxt = gpu.choose(found, self.state.get("graphics"), hostinfo.meminfo()[1], gpu.iommu_on(),
                              gpu.igfx_translated(), set(self.state.get("gpu_blocked") or {}))
             out["next"] = {k: nxt[k] for k in ("route", "device", "why", "restart")}
             out["spare"] = nxt["spare"]
+            # Settings and setup show devices by name, not PCI address.
+            out["names"] = {a["address"]: gpu.name(a) for a in found}
         except Exception as e:
             out["next"] = {"route": "none", "device": None, "why": f"couldn't check ({e})", "restart": False}
         out["setting"] = self.state.get("graphics") or {"mode": "auto"}

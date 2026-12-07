@@ -70,6 +70,32 @@ class Choose(unittest.TestCase):
         self.assertEqual(gpu.choose(LUNAR, None, 16 * GB, iommu=False)["route"], "none")
 
 
+class Names(unittest.TestCase):
+    """What Settings and setup call each device instead of its address."""
+
+    def setUp(self):
+        gpu._names.clear()
+
+    def lspci(self, out):
+        from unittest import mock
+        return mock.patch.object(gpu.subprocess, "run", lambda *a, **k: mock.Mock(stdout=out))
+
+    def test_built_in_intel(self):
+        self.assertEqual(gpu.name(TOWER[0]), "Intel built-in graphics")
+
+    def test_card_by_its_model(self):
+        out = "\n".join(["Slot:\t01:00.0", "Vendor:\tNVIDIA Corporation", "Device:\tGA102 [GeForce RTX 3090]", ""])
+        with self.lspci(out):
+            self.assertEqual(gpu.name(TOWER[1]), "NVIDIA GeForce RTX 3090")
+
+    def test_maker_when_lspci_is_missing(self):
+        from unittest import mock
+        def missing(*a, **k):
+            raise FileNotFoundError("lspci")
+        with mock.patch.object(gpu.subprocess, "run", missing):
+            self.assertEqual(gpu.name(card("0000:03:00.0", "1002:73bf")), "AMD graphics card")
+
+
 class Sysfs(unittest.TestCase):
     def test_reads_adapters(self):
         with tempfile.TemporaryDirectory() as d:

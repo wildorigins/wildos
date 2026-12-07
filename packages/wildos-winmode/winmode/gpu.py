@@ -23,6 +23,7 @@ first minutes of each new route and turns it off for good on that device.
 
 import os
 import re
+import subprocess
 
 PCI = "/sys/bus/pci/devices"
 
@@ -106,6 +107,38 @@ def adapters(root=PCI):
             "slices": int(total) if total.isdigit() else 0,
         })
     return out
+
+
+VENDORS = {"10de": "NVIDIA", "1002": "AMD", "8086": "Intel"}
+_names = {}
+
+
+def name(adapter):
+    """What Settings calls a graphics device: Intel's built-in graphics as
+    such, a card by its model where lspci knows it ("NVIDIA GeForce RTX 2070
+    SUPER" from "TU104 [GeForce RTX 2070 SUPER]"), else by its maker."""
+    addr, vendor = adapter["address"], adapter["id"].split(":")[0]
+    if vendor == "8086" and addr.startswith("0000:00:02."):
+        return "Intel built-in graphics"
+    key = (addr, adapter["id"])
+    if key not in _names:
+        _names[key] = _model_name(addr, vendor)
+    return _names[key]
+
+
+def _model_name(addr, vendor):
+    model = ""
+    try:
+        out = subprocess.run(["lspci", "-vmm", "-s", addr], capture_output=True, text=True, timeout=5).stdout
+        line = next((l for l in out.splitlines() if l.startswith("Device:")), "")
+        m = re.search(r"\[([^\]]+)\]", line)
+        model = m.group(1) if m else line.split(":", 1)[-1].strip()
+    except (OSError, subprocess.SubprocessError):
+        pass
+    maker = VENDORS.get(vendor, "")
+    if model:
+        return model if not maker or model.lower().startswith(maker.lower()) else f"{maker} {model}"
+    return f"{maker} graphics card" if maker else "Graphics card"
 
 
 def _same_card(addr, other):

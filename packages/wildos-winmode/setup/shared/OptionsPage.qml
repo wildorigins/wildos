@@ -195,6 +195,43 @@ Page {
                     }
                 }
 
+                // Graphics for Windows (winmode/gpu.py): only on a PC with
+                // something to share, a slice of Intel's built-in graphics
+                // or a graphics card Wild OS isn't showing anything on.
+                OptionRow {
+                    id: graphicsRow
+
+                    readonly property var gpu: (Setup.status && Setup.status.gpu) || ({})
+                    readonly property var spare: graphicsRow.gpu.spare || []
+                    readonly property bool slice: !!graphicsRow.gpu.next && graphicsRow.gpu.next.route === "slice"
+                    readonly property string choice: Setup.graphics
+
+                    function deviceName(address) {
+                        const n = (graphicsRow.gpu.names || {})[address] || "";
+                        return n === "Intel built-in graphics" ? qsTr("Intel built-in graphics") : (n || qsTr("graphics card"));
+                    }
+
+                    width: parent.width
+                    visible: graphicsRow.spare.length > 0 || graphicsRow.slice
+                    title: qsTr("Graphics for Windows")
+                    description: graphicsRow.choice === "off"
+                        ? qsTr("Windows draws on the processor, as without a graphics device.")
+                        : graphicsRow.choice.startsWith("spare:")
+                            ? qsTr("Faster for 3D and design apps. Wild OS can't use that graphics device while Windows has it, and Windows shuts down instead of saving to disk.")
+                            : graphicsRow.slice
+                                ? qsTr("Windows gets a share of the built-in graphics, for smoother apps at almost no cost to Wild OS.")
+                                : qsTr("Nothing is shared automatically on this PC. Choose a graphics device Wild OS isn't using to give it to Windows.")
+
+                    UI.ComboBox {
+                        Accessible.name: qsTr("Graphics for Windows")
+                        model: [{ value: "auto", text: qsTr("Automatic") }]
+                            .concat(graphicsRow.spare.map(a => ({ value: "spare:" + a, text: qsTr("Give Windows the %1").arg(graphicsRow.deviceName(a)) })))
+                            .concat([{ value: "off", text: qsTr("Off") }])
+                        currentIndex: Math.max(0, model.findIndex(o => o.value === graphicsRow.choice))
+                        onActivated: Setup.graphics = currentValue
+                    }
+                }
+
                 OptionRow {
                     width: parent.width
                     visible: Setup.hyperThreadingAvailable

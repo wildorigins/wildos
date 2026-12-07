@@ -717,6 +717,14 @@ class Setup:
                   stages={}, done=[], problem=None, failed=None, paused=False)
         self.svc.state["when_idle"] = {"memory": "keep", "disk": "save"}.get(options["whenIdle"], "automatic")
         self.svc.save_state()
+        # Graphics chosen in setup: Off, or a spare card. Automatic is the
+        # service's own default. Windows gets it from its first start after
+        # setup; a change of the start-up line waits for the PC's restart.
+        graphics = o.get("graphics")
+        if isinstance(graphics, str) and graphics != "auto":
+            why = self.svc.set_graphics(graphics)
+            if why:
+                log("graphics chosen in setup not kept:", why)
         self.launch()
         return ""
 
