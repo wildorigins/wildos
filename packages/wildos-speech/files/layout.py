@@ -42,8 +42,9 @@ DOWNLOADS = [
 READY = os.path.join(DATA, 'ready-' + ORT_VERSION)
 
 # Name shown to apps, Kokoro voice, language, gender. British first: Wild
-# OS's default English is en-GB. Only English for now; Kokoro's other
-# languages need more than eSpeak's phonemes to sound right.
+# OS's default English is en-GB. Italian on trial (D165), as eSpeak's
+# phonemes are what Kokoro was trained on for it; Kokoro's other languages
+# wait until each has been listened to.
 VOICE_TABLE = [
     ('Emma', 'bf_emma', 'en-GB', 'female'),
     ('Isabella', 'bf_isabella', 'en-GB', 'female'),
@@ -63,6 +64,8 @@ VOICE_TABLE = [
     ('Fenrir', 'am_fenrir', 'en-US', 'male'),
     ('Puck', 'am_puck', 'en-US', 'male'),
     ('Adam', 'am_adam', 'en-US', 'male'),
+    ('Sara', 'if_sara', 'it', 'female'),
+    ('Nicola', 'im_nicola', 'it', 'male'),
 ]
 
 DEFAULTS = {
@@ -70,6 +73,8 @@ DEFAULTS = {
     ('en-GB', 'male'): 'George',
     ('en-US', 'female'): 'Heart',
     ('en-US', 'male'): 'Michael',
+    ('it', 'female'): 'Sara',
+    ('it', 'male'): 'Nicola',
 }
 
 

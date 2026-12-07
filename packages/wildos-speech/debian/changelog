@@ -1,3 +1,9 @@
+wildos-speech (0.1.1) trixie; urgency=medium
+
+  * Italian speaks in Kokoro voices too, Sara and Nicola.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 07 Dec 2026 16:45:00 +0000
+
 wildos-speech (0.1.0) trixie; urgency=medium
 
   * Kokoro voices for English: Brave's web speech, screen readers and apps

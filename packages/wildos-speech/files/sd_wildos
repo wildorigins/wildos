@@ -70,7 +70,7 @@ class Speaker:
         if name in voices:
             kokoro, vlang, _ = voices[name]
             return kokoro, vlang.lower()
-        dialect = 'en-US' if lang.startswith('en-us') else 'en-GB'
+        dialect = 'it' if lang.startswith('it') else 'en-US' if lang.startswith('en-us') else 'en-GB'
         gender = 'male' if (settings['voice'] or '').lower().startswith('male') else 'female'
         kokoro, vlang, _ = voices[layout.DEFAULTS[(dialect, gender)]]
         return kokoro, vlang.lower()
