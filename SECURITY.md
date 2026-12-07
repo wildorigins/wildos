@@ -10,9 +10,9 @@ You'll get a reply, and you'll be told when it's fixed. If you'd like credit in 
 
 ## What's covered
 
-The latest Wild OS release, which is currently Alpha 1. That includes the installer, the Wild OS packages, Windows mode and the update channel at deb.wildos.io.
+The latest Wild OS release with its updates installed, on either update channel. That includes the installer, the Wild OS packages, Windows mode and the update channel at deb.wildos.io.
 
-Wild OS installs Debian, KDE and its security hardening packages unmodified from their own repositories. If the problem is in one of those, report it to that project as well. We'll still want to hear about it, because it may affect how Wild OS sets things up.
+Most of Wild OS comes from Debian and KDE, and some of their packages are rebuilt with Wild OS changes (those have +wildos in the version). If the problem is in one of those projects' own code, report it to them as well. We'll still want to hear about it, because it may affect how Wild OS sets things up.
 
 ## What isn't
 
