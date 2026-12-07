@@ -986,24 +986,32 @@ bool Client::withPrimary(const std::function<void(const uchar *, int, QSize)> &p
     return true;
 }
 
+// Pointer positions go to Windows from the top left of its whole desktop,
+// not from the primary monitor's corner: with a monitor left of or above
+// the primary, Windows' own coordinates there are negative, and sent as
+// they were they wrapped round the protocol's unsigned 16 bits, so no click
+// on any screen landed (#160, two screens left of a laptop's).
 void Client::sendMouse(quint16 flags, int x, int y)
 {
     if (m_running) {
-        (void)freerdp_client_send_button_event(reinterpret_cast<rdpClientContext *>(m_context), FALSE, flags, x, y);
+        (void)freerdp_client_send_button_event(reinterpret_cast<rdpClientContext *>(m_context), FALSE, flags,
+                                               x - m_origin.x(), y - m_origin.y());
     }
 }
 
 void Client::sendExtendedMouse(quint16 flags, int x, int y)
 {
     if (m_running) {
-        (void)freerdp_client_send_extended_button_event(reinterpret_cast<rdpClientContext *>(m_context), FALSE, flags, x, y);
+        (void)freerdp_client_send_extended_button_event(reinterpret_cast<rdpClientContext *>(m_context), FALSE, flags,
+                                                        x - m_origin.x(), y - m_origin.y());
     }
 }
 
 void Client::sendWheel(quint16 flags, int x, int y)
 {
     if (m_running) {
-        (void)freerdp_input_send_mouse_event(m_context->input, flags, UINT16(qBound(0, x, 65535)), UINT16(qBound(0, y, 65535)));
+        (void)freerdp_input_send_mouse_event(m_context->input, flags, UINT16(qBound(0, x - m_origin.x(), 65535)),
+                                             UINT16(qBound(0, y - m_origin.y(), 65535)));
     }
 }
 
