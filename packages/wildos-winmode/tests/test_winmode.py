@@ -512,6 +512,16 @@ class Reliability(unittest.TestCase):
         a.app_window_stage = lambda app_id, stage: None
         return a
 
+    def test_graphics_reaches_settings_and_back(self):
+        # Settings reads Status from this agent, not the system service, so
+        # the graphics row was hidden everywhere and its choice refused.
+        a = self.bare_agent()
+        sent = []
+        a.call = lambda method, args, sig, done: sent.append((method, args))
+        defer = type("Defer", (), {"done": lambda self, r: None})()
+        self.assertIs(a.m_set_option(None, "graphics", "off", defer), defer)
+        self.assertEqual(sent, [("SetOption", ("graphics", "off"))])
+
     def test_a_launch_waiting_for_a_session_that_ended_reconnects(self):
         # The last app closed just as this one opened: Windows signed the
         # session out and the connection ended. The launch must open a new

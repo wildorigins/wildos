@@ -1,3 +1,10 @@
+wildos-winmode (0.3.39) trixie; urgency=medium
+
+  * Settings > Windows mode shows Graphics for Windows, and a choice made
+    there is kept.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 07 Dec 2026 14:30:00 +0000
+
 wildos-winmode (0.3.38) trixie; urgency=medium
 
   * Graphics for Windows in setup and Settings: Automatic, Off, or a

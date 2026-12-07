@@ -1330,6 +1330,8 @@ class Agent:
             "lifecycle": h.get("state"),
             "diskBytes": h.get("disk_bytes") or 0,
             "memoryPending": bool(h.get("memory_pending")),
+            # Graphics for Windows, from the system service (gpu_status).
+            "gpu": h.get("gpu") or {},
             "vm": h.get("vm"),
             "connection": self.conn.open,
             "windows": len(self.windows),
@@ -1841,9 +1843,9 @@ class Agent:
                 return "Windows mode couldn't save that. Try again."
             self.changed()
             return ""
-        if key == "memoryGb":
+        if key in ("memoryGb", "graphics"):
             # The system service changes the virtual PC itself.
-            self.call("SetOption", ("memoryGb", value), "(ss)",
+            self.call("SetOption", (key, value), "(ss)",
                       lambda r: defer.done(r if isinstance(r, str) else "That setting couldn't be changed."))
             return defer
         return "That setting isn't available."
