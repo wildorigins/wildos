@@ -90,15 +90,17 @@ Depends:
 # a finger (see files/pam-configs/wildos-fingerprint).
  fprintd,
  libpam-fprintd,
-# KDE Connect opens network ports for phone pairing, which a security-focused
-# system should not do unasked; Konqueror would be a second browser; Kup is a
+# KDE Connect is left out of the default apps (it opens network ports for
+# phone pairing) but can be installed from the Store, so it is not listed
+# here. It shares port 1716 with Phone link, which only listens while
+# Settings > Phone is open or a phone is paired.
+# Konqueror would be a second browser; Kup is a
 # backup tray app that sits in the bar. desktop-base is Debian's artwork
 # (boot splash, user picture, login background) and would compete with Wild
 # OS's. xwaylandvideobridge puts a "Wayland to X11 Video Bridge" window and
 # tray icon on screen whenever an older app shares the screen. People can
 # install any of the apps from the Store.
 Conflicts:
- kdeconnect,
  konqueror,
  kup-backup,
  lxqt-notificationd,
