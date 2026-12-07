@@ -737,7 +737,7 @@ Forwarded: no
              m_core->dumpQueue();
  
              break;
-@@ -1069,30 +1232,20 @@ ChoicePage::updateActionChoicePreview( InstallChoice choice )
+@@ -1069,30 +1232,28 @@ ChoicePage::updateActionChoicePreview( InstallChoice choice )
          m_afterPartitionSplitterWidget->init( selectedDevice(), mode == PartitionBarsView::DrawNestedPartitions );
          layout->addWidget( m_afterPartitionSplitterWidget );
  
@@ -754,6 +754,14 @@ Forwarded: no
 +        caption->addStretch();
 +        caption->addWidget( diskLabel );
 +        layout->addLayout( caption );
++        // A suggestion, not a new minimum: Windows mode needs about 45 GB
++        // more once it is set up, and 40 GB alone runs out (D166).
++        QLabel* hintLabel = new QLabel( tr( "Planning to use Windows mode? Give %1 100 GB or more." )
++                                            .arg( Calamares::Branding::instance()->shortProductName() ),
++                                        m_previewAfterFrame );
++        hintLabel->setObjectName( "alongsideHint" );
++        hintLabel->setWordWrap( true );
++        layout->addWidget( hintLabel );
  
 -        if ( !m_isEfi )
 -        {
