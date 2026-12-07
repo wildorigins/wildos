@@ -17,7 +17,7 @@
 
 param([switch]$Install)
 
-$version = '3'
+$version = '4'
 # The capabilities and features list below, which takes a while to check.
 $featuresVersion = '2'
 $ErrorActionPreference = 'Continue'
@@ -28,6 +28,17 @@ $stateFile = "$stateDir\tune.json"
 $taskName = 'Keep Windows lean'
 New-Item -ItemType Directory -Force -Path $stateDir | Out-Null
 $changes = New-Object System.Collections.Generic.List[string]
+$timings = New-Object System.Collections.Generic.List[string]
+$clock = [Diagnostics.Stopwatch]::StartNew()
+function Lap($part) {
+    $timings.Add("$part $([int]$clock.Elapsed.TotalSeconds)s")
+    $clock.Restart()
+}
+# Removing apps and Windows features takes minutes, which setup was spent
+# watching (the debloat step looked stuck). Setup and the host's -Install
+# runs do only the quick settings; the start-up run two minutes into the
+# next boot, at low priority, does the rest.
+$quick = [bool]$Install
 
 function Log($line) {
     Add-Content -Path "$stateDir\tune.log" -Value "$((Get-Date).ToString('s')) $line"
@@ -163,6 +174,8 @@ foreach ($t in $tasks) {
     }
 }
 
+Lap 'settings'
+
 # Apps nobody asked for, removed for every account and from the image, so
 # new accounts and feature updates do not bring them back. The Store, Edge,
 # Photos, Notepad, Paint, Calculator and the Snipping Tool stay.
@@ -175,18 +188,20 @@ $unwanted = 'Clipchamp.Clipchamp', 'Microsoft.BingNews', 'Microsoft.BingWeather'
             'MicrosoftWindows.CrossDevice', 'MicrosoftWindows.Client.WebExperience', 'Microsoft.WidgetsPlatformRuntime',
             'MicrosoftCorporationII.QuickAssist', 'Microsoft.WindowsSoundRecorder', 'MicrosoftCorporationII.MicrosoftFamily',
             'Microsoft.MicrosoftJournal'
-foreach ($pkg in Get-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue) {
+foreach ($pkg in $(if ($quick) { @() } else { Get-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue })) {
     if ($unwanted -contains $pkg.DisplayName) {
         Remove-AppxProvisionedPackage -Online -PackageName $pkg.PackageName -ErrorAction SilentlyContinue | Out-Null
         $changes.Add("provisioned $($pkg.DisplayName)")
     }
 }
-foreach ($pkg in Get-AppxPackage -AllUsers -ErrorAction SilentlyContinue) {
+foreach ($pkg in $(if ($quick) { @() } else { Get-AppxPackage -AllUsers -ErrorAction SilentlyContinue })) {
     if ($unwanted -contains $pkg.Name -and -not $pkg.NonRemovable) {
         Remove-AppxPackage -Package $pkg.PackageFullName -AllUsers -ErrorAction SilentlyContinue
         $changes.Add("app $($pkg.Name)")
     }
 }
+
+if (-not $quick) { Lap 'apps' }
 
 # Windows holds about 7 GB back for updates; this disk has room to spare.
 if (((dism /Online /Get-ReservedStorageState) -join ' ') -notmatch 'Disabled') {
@@ -207,7 +222,7 @@ $buildId = "$($build.CurrentBuild).$($build.UBR)"
 
 # Listing capabilities and features takes a while, so only for a new
 # list ($featuresVersion) or a new Windows build.
-if ($state.features -ne "$featuresVersion/$buildId") {
+if (-not $quick -and $state.features -ne "$featuresVersion/$buildId") {
     foreach ($c in Get-WindowsCapability -Online -ErrorAction SilentlyContinue | Where-Object State -eq 'Installed') {
         foreach ($want in 'App.StepsRecorder', 'Hello.Face', 'MathRecognizer', 'Media.WindowsMediaPlayer', 'Microsoft.Windows.WordPad',
                           'Microsoft.Wallpapers.Extended', 'OneCoreUAP.OneSync', 'Microsoft.Windows.PowerShell.ISE', 'App.Support.QuickAssist') {
@@ -225,6 +240,7 @@ if ($state.features -ne "$featuresVersion/$buildId") {
         }
     }
     $state.features = "$featuresVersion/$buildId"
+    Lap 'features'
 }
 
 # Each update keeps the components it replaced. Cleared once per build, at
@@ -244,6 +260,8 @@ $state.version = $version
 $state.build = $buildId
 $state.last = (Get-Date).ToString('s')
 $state | ConvertTo-Json -Compress | Set-Content -Encoding UTF8 $stateFile
+Lap 'rest'
 $summary = if ($changes.Count) { $changes -join ', ' } else { 'nothing to change' }
-Log "version $version, build ${buildId}: $summary"
+$mode = if ($quick) { 'quick' } else { 'full' }
+Log "version $version, build ${buildId}, $mode ($($timings -join ', ')): $summary"
 "tuned: $($changes.Count) change(s)"
