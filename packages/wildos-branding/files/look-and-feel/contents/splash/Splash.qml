@@ -60,12 +60,25 @@ Item {
         interval: 2000
         onTriggered: root.desktopLate = true
     }
+    // ksplashqml counts each start-up step Plasma reports. A step reported
+    // before the splash was listening is lost, so the count can stall short
+    // of the last one with the desktop already drawn. Seen after a fresh boot
+    // on fast PCs (#156); the desktop is then uncovered without it.
+    property bool stagesStalled: false
+    Timer {
+        running: root.live && root.stage < root.readyStage
+        interval: 5000
+        onTriggered: {
+            root.stagesStalled = true;
+            root.reveal();
+        }
+    }
     // Same decode as the start-up animation's photo, so the two share it.
     readonly property real dpr: Screen.devicePixelRatio > 0 ? Screen.devicePixelRatio : 1
     readonly property int photoDecodeWidth: Math.ceil(1.18 * Math.max(width * dpr, height * dpr * 16 / 9))
 
     function reveal() {
-        if (stage < readyStage || booting || fadeOut.running || content.opacity <= 0)
+        if ((stage < readyStage && !stagesStalled) || booting || fadeOut.running || content.opacity <= 0)
             return;
         if (played) {
             // The desktop is showing through: nothing left to uncover. Until
@@ -135,6 +148,14 @@ Item {
     Item {
         id: content
         anchors.fill: parent
+
+        // ksplashqml keeps running until the last step or its timeout, and
+        // its window, even fully faded, hides the pointer for as long as it
+        // is on top. With nothing left to show, the window goes.
+        onOpacityChanged: {
+            if (opacity === 0 && root.Window.window)
+                root.Window.window.visible = false;
+        }
 
         // Inside what fades, so the fade uncovers the desktop rather than a
         // dark screen. Gives way to the desktop as soon as it is drawn, in
