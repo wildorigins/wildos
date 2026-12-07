@@ -67,6 +67,14 @@ install() {
     if nvidia_own; then
         inst_multiple modprobe
         nvidia_firmware
+        # With the modules here, udev loaded them on every start-up, not
+        # just when the manager shows. NVIDIA's driver then took the screen
+        # from under the boot animation, so the disk password was asked on
+        # Plymouth's plain text screen (#164). Deny-listed, udev leaves them
+        # alone; the manager's own modprobe by name still loads them.
+        mkdir -p "$initdir/etc/modprobe.d"
+        printf '%s\n' 'blacklist nvidia' 'blacklist nvidia_modeset' 'blacklist nvidia_drm' \
+            > "$initdir/etc/modprobe.d/wildos-startup-nvidia.conf"
     fi
     inst_multiple -o cryptsetup
     local f
