@@ -13,6 +13,9 @@ Rectangle {
     property real total: 1
     property color colour: UI.Style.accent
     readonly property var entries: SystemStats.revision >= 0 && metric.length > 0 ? Processes.top(metric, 3) : []
+    // True when the list is the fd-holder fallback (no engine times): the share
+    // bar is replaced by a "uses this card" note.
+    readonly property bool holderColumn: entries.some(e => e.holder === true)
 
     function amount(value) {
         // "gpu" and a later card's "gpu1", "gpu2", ... all read as a percentage.
@@ -58,12 +61,27 @@ Rectangle {
             color: UI.Style.inkMuted
         }
 
+        // Shown with the holder fallback: the driver gives no per-app engine
+        // times for this card's workload, so the apps holding it are listed
+        // without a share.
+        UI.Label {
+            visible: card.holderColumn
+            width: parent.width
+            text: qsTr("The driver doesn't report how busy each app is, so these are the apps holding the card open.")
+            size: 11
+            wrapMode: Text.WordWrap
+            color: UI.Style.inkMuted
+        }
+
         Repeater {
             model: card.entries.length
 
             Item {
                 required property int index
                 readonly property var modelData: card.entries[index] || ({})
+                // A holder: the driver reports no engine time for it, so it has
+                // no share to show — it is listed as using the card, not a %.
+                readonly property bool holder: modelData.holder === true
                 width: column.width
                 height: Math.max(16, nameLabel.implicitHeight)
 
@@ -77,13 +95,14 @@ Rectangle {
                 UI.Label {
                     id: nameLabel
                     x: 26
-                    width: parent.width - x - 10 - 90 - 10 - valueLabel.width
+                    width: parent.width - x - 10 - (card.holderColumn ? 90 : 0) - 10 - valueLabel.width
                     anchors.verticalCenter: parent.verticalCenter
                     text: modelData.name
                     size: 12
                 }
 
                 Rectangle {
+                    visible: !card.holderColumn
                     x: parent.width - valueLabel.width - 10 - 90
                     anchors.verticalCenter: parent.verticalCenter
                     width: 90
@@ -105,7 +124,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     width: Math.max(40, implicitWidth)
                     horizontalAlignment: Text.AlignRight
-                    text: card.amount(modelData.value)
+                    text: card.holder ? qsTr("uses this card") : card.amount(modelData.value)
                     size: 12
                     font.features: { "tnum": 1 }
                 }

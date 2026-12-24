@@ -751,6 +751,7 @@ void SystemStats::sampleGpu(double seconds)
             QHash<QString, QHash<qint64, double>> byCard;
             byCard[cardKey(0)] = m_nvml->processes();
             Processes::instance()->setGpuUsage(byCard);
+            Processes::instance()->setGpuHolders({}); // NVIDIA reports apps directly; no fd holders needed
         }
     } else if ((m_gpuTick++ % 2) == 0) {
         // slot -> card key, so each client's drm-pdev maps to its card.
@@ -760,6 +761,7 @@ void SystemStats::sampleGpu(double seconds)
         }
         QHash<QString, QHash<QString, quint64>> clients;
         QHash<QString, QHash<qint64, double>> byCard;
+        QHash<QString, QSet<qint64>> holders;
         const auto pids = QDir(QStringLiteral("/proc")).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
         for (const QString &pidText : pids) {
             bool ok = false;
@@ -788,14 +790,17 @@ void SystemStats::sampleGpu(double seconds)
                         engines.insert(QString::fromUtf8(line.mid(11, colon - 11)), line.mid(colon + 1).trimmed().split(' ').value(0).toULongLong());
                     }
                 }
-                if (client.isEmpty() || clients.contains(client)) {
-                    continue;
-                }
-                clients.insert(client, engines);
                 const QString key = slotToKey.value(slot);
                 if (key.isEmpty()) {
                     continue; // a card we don't track (e.g. a boot VGA card)
                 }
+                // The process holds this card open, whether or not the driver
+                // reports engine times for it; recorded for the fallback list.
+                holders[key].insert(pid);
+                if (client.isEmpty() || clients.contains(client)) {
+                    continue;
+                }
+                clients.insert(client, engines);
                 const auto previous = m_gpuClients.value(client);
                 double use = 0;
                 for (auto it = engines.cbegin(); it != engines.cend(); ++it) {
@@ -814,6 +819,7 @@ void SystemStats::sampleGpu(double seconds)
         }
         m_gpuClients = clients;
         Processes::instance()->setGpuUsage(byCard);
+        Processes::instance()->setGpuHolders(holders);
     }
     // Each card's own figures. ksystemstats' sensors come first, but its AMD
     // backend never wires the power and can leave a card's sensors dead, so
@@ -1172,8 +1178,6 @@ QVariantMap SystemStats::details(const QString &id) const
             pair(QCoreApplication::translate("SystemStats", "Temperature"), temperature > 0 ? QCoreApplication::translate("SystemStats", "%1°C").arg(number(temperature, 0)) : na),
             pair(QCoreApplication::translate("SystemStats", "Clock speed"), clock > 0 ? QCoreApplication::translate("SystemStats", "%1 MHz").arg(number(clock, 0)) : na),
             pair(QCoreApplication::translate("SystemStats", "Power"), power > 0 ? QCoreApplication::translate("SystemStats", "%1 W").arg(number(power, 1)) : na),
-            // The per-app figures come from every card's fds, so this list is
-            // the PC's, not only this card's.
             // This card's apps, not the PC's: the same per-card key the top
             // list below uses.
             pair(QCoreApplication::translate("SystemStats", "Apps using it"), QString::number(p->top(cardKey(gpuIndex), 1000).size())),

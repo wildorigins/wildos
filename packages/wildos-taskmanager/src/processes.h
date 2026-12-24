@@ -122,6 +122,12 @@ public:
     // runs on two cards appears under each, with its use on that one.
     void setGpuUsage(const QHash<QString, QHash<qint64, double>> &usage) { m_gpu = usage; }
 
+    // The processes that hold each card's DRM device open, whether or not the
+    // driver reports engine times for them. When a card is busy but no app
+    // reports engine time (the driver gives none for that workload), the card's
+    // list falls back to these holders, marked as holders rather than a share.
+    void setGpuHolders(const QHash<QString, QSet<qint64>> &holders) { m_gpuHolders = holders; }
+
 Q_SIGNALS:
     void searchChanged();
     void sortChanged();
@@ -224,6 +230,8 @@ private:
     // card's key is "gpu" so the deep link and the old single-card view still
     // work; later cards are "gpu1", "gpu2", ...
     QHash<QString, QHash<qint64, double>> m_gpu;
+    // Per-card DRM fd holders: "gpu"/"gpu1"/... -> the pids holding it open.
+    QHash<QString, QSet<qint64>> m_gpuHolders;
     WinMode::Status m_winStatus;
     double m_winCpuSeconds = -1;
     qint64 m_winSampled = 0;

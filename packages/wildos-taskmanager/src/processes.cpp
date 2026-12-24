@@ -1213,5 +1213,51 @@ QVariantList Processes::top(const QString &metric, int count) const
             {QStringLiteral("value"), valueOf(item)},
         };
     }
+    // A card whose driver reports no engine times for any app (the workload
+    // gives the kernel none) would otherwise list nothing while the card is
+    // busy. Fall back to the processes holding the card's DRM device open,
+    // marked as holders rather than a share, so they still appear.
+    if (out.isEmpty() && metric.startsWith(QLatin1String("gpu"))) {
+        const QSet<qint64> holders = m_gpuHolders.value(metric);
+        if (!holders.isEmpty()) {
+            const auto holds = [&holders](const Item &item) {
+                for (qint64 pid : item.pids) {
+                    if (holders.contains(pid)) {
+                        return true;
+                    }
+                }
+                return false;
+            };
+            for (const Item &item : m_items) {
+                if (out.size() >= count) {
+                    break;
+                }
+                if (holds(item)) {
+                    out << QVariantMap{
+                        {QStringLiteral("key"), item.key},
+                        {QStringLiteral("name"), item.name},
+                        {QStringLiteral("icon"), item.icon},
+                        {QStringLiteral("value"), 0},
+                        {QStringLiteral("holder"), true},
+                    };
+                    continue;
+                }
+                for (const Item &child : item.children) {
+                    if (out.size() >= count) {
+                        break;
+                    }
+                    if (holds(child)) {
+                        out << QVariantMap{
+                            {QStringLiteral("key"), child.key},
+                            {QStringLiteral("name"), child.name},
+                            {QStringLiteral("icon"), child.icon},
+                            {QStringLiteral("value"), 0},
+                            {QStringLiteral("holder"), true},
+                        };
+                    }
+                }
+            }
+        }
+    }
     return out;
 }
