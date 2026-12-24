@@ -1139,6 +1139,10 @@
             <translation>ग्राफ़िक्स</translation>
         </message>
         <message>
+            <source>Graphics %1</source>
+            <translation>ग्राफ़िक्स %1</translation>
+        </message>
+        <message>
             <source>Windows mode</source>
             <translation>Windows मोड</translation>
         </message>

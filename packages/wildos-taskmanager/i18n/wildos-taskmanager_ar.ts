@@ -1139,6 +1139,10 @@
             <translation>الرسومات</translation>
         </message>
         <message>
+            <source>Graphics %1</source>
+            <translation>الرسومات %1</translation>
+        </message>
+        <message>
             <source>Windows mode</source>
             <translation>وضع Windows</translation>
         </message>

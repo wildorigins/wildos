@@ -1139,6 +1139,10 @@
             <translation>Графика</translation>
         </message>
         <message>
+            <source>Graphics %1</source>
+            <translation>Графика %1</translation>
+        </message>
+        <message>
             <source>Windows mode</source>
             <translation>Windows режим</translation>
         </message>

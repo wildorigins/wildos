@@ -1139,6 +1139,10 @@
             <translation>Grafikler</translation>
         </message>
         <message>
+            <source>Graphics %1</source>
+            <translation>Grafikler %1</translation>
+        </message>
+        <message>
             <source>Windows mode</source>
             <translation>Windows modu</translation>
         </message>

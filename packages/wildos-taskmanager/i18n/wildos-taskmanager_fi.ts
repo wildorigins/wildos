@@ -1139,6 +1139,10 @@
             <translation>Grafiikka</translation>
         </message>
         <message>
+            <source>Graphics %1</source>
+            <translation>Grafiikka %1</translation>
+        </message>
+        <message>
             <source>Windows mode</source>
             <translation>Windows-tila</translation>
         </message>

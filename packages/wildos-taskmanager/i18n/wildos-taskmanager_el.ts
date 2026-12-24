@@ -1139,6 +1139,10 @@
             <translation>Γραφικά</translation>
         </message>
         <message>
+            <source>Graphics %1</source>
+            <translation>Γραφικά %1</translation>
+        </message>
+        <message>
             <source>Windows mode</source>
             <translation>Λειτουργία Windows</translation>
         </message>

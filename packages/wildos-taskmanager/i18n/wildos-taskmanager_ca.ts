@@ -1139,6 +1139,10 @@
             <translation>Gràfics</translation>
         </message>
         <message>
+            <source>Graphics %1</source>
+            <translation>Gràfics %1</translation>
+        </message>
+        <message>
             <source>Windows mode</source>
             <translation>Mode Windows</translation>
         </message>

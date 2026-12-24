@@ -1139,6 +1139,10 @@
             <translation>Grafică</translation>
         </message>
         <message>
+            <source>Graphics %1</source>
+            <translation>Grafică %1</translation>
+        </message>
+        <message>
             <source>Windows mode</source>
             <translation>Mod Windows</translation>
         </message>

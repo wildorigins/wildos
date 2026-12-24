@@ -1139,6 +1139,10 @@
             <translation>Đồ họa</translation>
         </message>
         <message>
+            <source>Graphics %1</source>
+            <translation>Đồ họa %1</translation>
+        </message>
+        <message>
             <source>Windows mode</source>
             <translation>Chế độ Windows</translation>
         </message>

@@ -1139,6 +1139,10 @@
             <translation>Graafika</translation>
         </message>
         <message>
+            <source>Graphics %1</source>
+            <translation>Graafika %1</translation>
+        </message>
+        <message>
             <source>Windows mode</source>
             <translation>Windowsi režiim</translation>
         </message>

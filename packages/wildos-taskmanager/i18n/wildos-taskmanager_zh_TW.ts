@@ -1139,6 +1139,10 @@
             <translation>圖形</translation>
         </message>
         <message>
+            <source>Graphics %1</source>
+            <translation>圖形 %1</translation>
+        </message>
+        <message>
             <source>Windows mode</source>
             <translation>Windows 模式</translation>
         </message>
