@@ -527,7 +527,7 @@ void Processes::refresh()
     m_winStatus = WinMode::status();
     const qint64 vmPid = m_winStatus.pid;
     QSet<QString> named;
-    const auto add = [](Item &item, const Proc &p, const QHash<QString, double> &gpuByCard) {
+    const auto add = [](Item &item, const Proc &p, const QHash<QString, double> &gpuByCard, const QHash<QString, qint64> &vramByCard) {
         item.pids << p.pid;
         item.cpu += p.cpu;
         item.memory += p.memory;
@@ -541,6 +541,11 @@ void Processes::refresh()
             gpu = qMax(gpu, it.value());
         }
         item.gpu += gpu;
+        // The graphics memory this process holds on each card, summed over
+        // the item's processes for the card's list.
+        for (auto it = vramByCard.cbegin(); it != vramByCard.cend(); ++it) {
+            item.vramByCard[it.key()] += it.value();
+        }
     };
 
     for (int i = 0; i < m_procs.size(); ++i) {
@@ -551,6 +556,14 @@ void Processes::refresh()
             const double use = it.value().value(p.pid);
             if (use > 0) {
                 gpuByCard[it.key()] = use;
+            }
+        }
+        // The graphics memory this process holds on each card, likewise.
+        QHash<QString, qint64> vramByCard;
+        for (auto it = m_gpuVram.cbegin(); it != m_gpuVram.cend(); ++it) {
+            const qint64 bytes = it.value().value(p.pid);
+            if (bytes > 0) {
+                vramByCard[it.key()] = bytes;
             }
         }
         if (vmPid > 0 && p.pid == vmPid) {
@@ -570,7 +583,7 @@ void Processes::refresh()
                     item.group = 0;
                     item.status = info.flatpak ? QStringLiteral("Sandboxed") : QString();
                 }
-                add(item, p, gpuByCard);
+                add(item, p, gpuByCard, vramByCard);
                 continue;
             }
         }
@@ -587,7 +600,7 @@ void Processes::refresh()
                     item.icon = info.icon;
                     item.group = 0;
                 }
-                add(item, p, gpuByCard);
+                add(item, p, gpuByCard, vramByCard);
                 continue;
             }
         }
@@ -619,7 +632,7 @@ void Processes::refresh()
             item.name = info.name.isEmpty() ? p.name : info.name;
             item.icon = info.icon;
         }
-        add(item, p, gpuByCard);
+        add(item, p, gpuByCard, vramByCard);
     }
 
     // Each entry's processes, named by process.
@@ -653,6 +666,13 @@ void Processes::refresh()
                 }
             }
             child.gpu = childGpu;
+            // The child's graphics memory on each card.
+            for (auto it = m_gpuVram.cbegin(); it != m_gpuVram.cend(); ++it) {
+                const qint64 bytes = it.value().value(pid);
+                if (bytes > 0) {
+                    child.vramByCard[it.key()] = bytes;
+                }
+            }
             child.canEnd = !k.critical;
             child.status = proc->status == QLatin1String("stopped") ? QStringLiteral("Suspended") : QString();
             item.children << child;
@@ -1201,17 +1221,25 @@ QVariantList Processes::top(const QString &metric, int count) const
     std::sort(items.begin(), items.end(), [&valueOf](const Item *a, const Item *b) {
         return valueOf(a) > valueOf(b);
     });
+    const bool graphics = metric.startsWith(QLatin1String("gpu"));
     QVariantList out;
     for (const Item *item : std::as_const(items)) {
         if (out.size() >= count || valueOf(item) <= 0) {
             break;
         }
-        out << QVariantMap{
+        QVariantMap row{
             {QStringLiteral("key"), item->key},
             {QStringLiteral("name"), item->name},
             {QStringLiteral("icon"), item->icon},
             {QStringLiteral("value"), valueOf(item)},
         };
+        // A card's list also carries the graphics memory the entry's
+        // processes hold on that card, which the driver reports even for
+        // workloads it gives no engine times for.
+        if (graphics) {
+            row.insert(QStringLiteral("vram"), item->vramByCard.value(metric));
+        }
+        out << row;
     }
     // A card whose driver reports no engine times for any app (the workload
     // gives the kernel none) would otherwise list nothing while the card is
@@ -1239,6 +1267,7 @@ QVariantList Processes::top(const QString &metric, int count) const
                         {QStringLiteral("icon"), item.icon},
                         {QStringLiteral("value"), 0},
                         {QStringLiteral("holder"), true},
+                        {QStringLiteral("vram"), item.vramByCard.value(metric)},
                     };
                     continue;
                 }
@@ -1253,6 +1282,7 @@ QVariantList Processes::top(const QString &metric, int count) const
                             {QStringLiteral("icon"), child.icon},
                             {QStringLiteral("value"), 0},
                             {QStringLiteral("holder"), true},
+                            {QStringLiteral("vram"), child.vramByCard.value(metric)},
                         };
                     }
                 }

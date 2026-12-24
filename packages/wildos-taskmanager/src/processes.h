@@ -128,6 +128,13 @@ public:
     // list falls back to these holders, marked as holders rather than a share.
     void setGpuHolders(const QHash<QString, QSet<qint64>> &holders) { m_gpuHolders = holders; }
 
+    // The graphics memory each process holds on each card, in bytes, read
+    // from the driver's fdinfo (drm-total-vram). Unlike engine times, the
+    // driver reports this for workloads submitted through compute as well,
+    // so every card's list can show what its apps hold. Keyed by card, as
+    // the use and the holders are.
+    void setGpuVram(const QHash<QString, QHash<qint64, qint64>> &vram) { m_gpuVram = vram; }
+
 Q_SIGNALS:
     void searchChanged();
     void sortChanged();
@@ -168,6 +175,9 @@ private:
         // This item's use on each card, keyed "gpu"/"gpu1"/..., for the
         // per-card top lists. A process on two cards has an entry under each.
         QHash<QString, double> gpuByCard;
+        // The graphics memory this item's processes hold on each card, in
+        // bytes, keyed as gpuByCard is, summed over the item's processes.
+        QHash<QString, qint64> vramByCard;
         int group = 0;
         bool canEnd = true;
         bool restart = false;
@@ -232,6 +242,8 @@ private:
     QHash<QString, QHash<qint64, double>> m_gpu;
     // Per-card DRM fd holders: "gpu"/"gpu1"/... -> the pids holding it open.
     QHash<QString, QSet<qint64>> m_gpuHolders;
+    // Per-card graphics memory: "gpu"/"gpu1"/... -> pid -> bytes held.
+    QHash<QString, QHash<qint64, qint64>> m_gpuVram;
     WinMode::Status m_winStatus;
     double m_winCpuSeconds = -1;
     qint64 m_winSampled = 0;

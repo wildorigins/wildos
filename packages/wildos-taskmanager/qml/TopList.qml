@@ -83,7 +83,7 @@ Rectangle {
                 // no share to show — it is listed as using the card, not a %.
                 readonly property bool holder: modelData.holder === true
                 width: column.width
-                height: Math.max(16, nameLabel.implicitHeight)
+                height: Math.max(16, nameColumn.implicitHeight)
 
                 AppIcon {
                     width: 16
@@ -101,14 +101,32 @@ Rectangle {
                 readonly property real barWidth: card.holderColumn ? 0 : 90
                 readonly property real nameWidth: Math.max(0, parent.width - 26 - 10 - barWidth - 10 - valueWidth)
 
-                UI.Label {
-                    id: nameLabel
+                // The name, with the graphics memory the app holds on this
+                // card beneath it. The driver reports that memory even for
+                // workloads it gives no engine times for (a compute workload),
+                // so the line appears on every card where the figure is known.
+                Column {
+                    id: nameColumn
                     x: 26
                     width: nameWidth
                     anchors.verticalCenter: parent.verticalCenter
-                    text: modelData.name
-                    size: 12
-                    elide: Text.ElideRight
+                    spacing: 0
+
+                    UI.Label {
+                        width: parent.width
+                        text: modelData.name
+                        size: 12
+                        elide: Text.ElideRight
+                    }
+
+                    UI.Label {
+                        visible: modelData.vram >= 1048576
+                        width: parent.width
+                        text: qsTr("%1 graphics memory").arg(Format.vram(modelData.vram))
+                        size: 11
+                        elide: Text.ElideRight
+                        color: UI.Style.inkMuted
+                    }
                 }
 
                 Rectangle {

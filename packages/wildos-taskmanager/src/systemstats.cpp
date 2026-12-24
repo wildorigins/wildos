@@ -752,6 +752,7 @@ void SystemStats::sampleGpu(double seconds)
             byCard[cardKey(0)] = m_nvml->processes();
             Processes::instance()->setGpuUsage(byCard);
             Processes::instance()->setGpuHolders({}); // NVIDIA reports apps directly; no fd holders needed
+            Processes::instance()->setGpuVram({}); // its library gives no per-app memory figures here
         }
     } else if ((m_gpuTick++ % 2) == 0) {
         // slot -> card key, so each client's drm-pdev maps to its card.
@@ -762,6 +763,8 @@ void SystemStats::sampleGpu(double seconds)
         QHash<QString, QHash<QString, quint64>> clients;
         QHash<QString, QHash<qint64, double>> byCard;
         QHash<QString, QSet<qint64>> holders;
+        QHash<QString, QHash<qint64, qint64>> vram;
+        QSet<QString> vramCounted; // clients whose memory is counted, once each
         const auto pids = QDir(QStringLiteral("/proc")).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
         for (const QString &pidText : pids) {
             bool ok = false;
@@ -780,11 +783,14 @@ void SystemStats::sampleGpu(double seconds)
                 QString client;
                 QString slot;
                 QHash<QString, quint64> engines;
+                qint64 vramKib = 0;
                 for (const QByteArray &line : readFile(QStringLiteral("/proc/") + pidText + QStringLiteral("/fdinfo/") + fd).split('\n')) {
                     if (line.startsWith("drm-client-id:")) {
                         client = QString::fromUtf8(line.mid(14).trimmed());
                     } else if (line.startsWith("drm-pdev:")) {
                         slot = QString::fromUtf8(line.mid(10).trimmed());
+                    } else if (line.startsWith("drm-total-vram:")) {
+                        vramKib = line.mid(15).trimmed().split(' ').value(0).toULongLong();
                     } else if (line.startsWith("drm-engine-") && !line.startsWith("drm-engine-capacity")) {
                         const int colon = line.indexOf(':');
                         engines.insert(QString::fromUtf8(line.mid(11, colon - 11)), line.mid(colon + 1).trimmed().split(' ').value(0).toULongLong());
@@ -797,6 +803,14 @@ void SystemStats::sampleGpu(double seconds)
                 // The process holds this card open, whether or not the driver
                 // reports engine times for it; recorded for the fallback list.
                 holders[key].insert(pid);
+                // The graphics memory the client holds on this card. The driver
+                // reports it even for workloads submitted through compute,
+                // which give no engine times. Each client counts once, however
+                // many of its file descriptors the process has open.
+                if (vramKib > 0 && !client.isEmpty() && !vramCounted.contains(client)) {
+                    vramCounted.insert(client);
+                    vram[key][pid] += vramKib * 1024;
+                }
                 if (client.isEmpty() || clients.contains(client)) {
                     continue;
                 }
@@ -820,6 +834,7 @@ void SystemStats::sampleGpu(double seconds)
         m_gpuClients = clients;
         Processes::instance()->setGpuUsage(byCard);
         Processes::instance()->setGpuHolders(holders);
+        Processes::instance()->setGpuVram(vram);
     }
     // Each card's own figures. ksystemstats' sensors come first, but its AMD
     // backend never wires the power and can leave a card's sensors dead, so
