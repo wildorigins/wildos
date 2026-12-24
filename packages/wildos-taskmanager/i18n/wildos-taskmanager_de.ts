@@ -4,6 +4,10 @@
     <context>
         <name>Format</name>
         <message>
+            <source>%1 GB</source>
+            <translation>%1 GB</translation>
+        </message>
+        <message>
             <source>%1 MB</source>
             <translation>%1 MB</translation>
         </message>
@@ -1517,6 +1521,11 @@
             <source>The driver doesn&apos;t report how busy each app is, so these are the apps holding the card open.</source>
             <translation>Der Treiber meldet nicht, wie stark jede App ausgelastet ist; diese Apps halten die Karte offen.</translation>
         </message>
+        <message>
+            <source>%1 graphics memory</source>
+            <translation>%1 Grafikspeicher</translation>
+        </message>
+
     </context>
     <context>
         <name>WinMode</name>
