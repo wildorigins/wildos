@@ -92,18 +92,28 @@ Rectangle {
                     icon: modelData.icon
                 }
 
+                // Widths resolve right-to-left: the value label takes what its
+                // text needs (anchored right), the share bar a fixed 90px column
+                // to its left (only when a share is shown), and the name the rest,
+                // eliding if it does not fit. A holder row has no bar, so its
+                // name reaches closer to the value.
+                readonly property real valueWidth: Math.max(40, valueLabel.implicitWidth)
+                readonly property real barWidth: card.holderColumn ? 0 : 90
+                readonly property real nameWidth: Math.max(0, parent.width - 26 - 10 - barWidth - 10 - valueWidth)
+
                 UI.Label {
                     id: nameLabel
                     x: 26
-                    width: parent.width - x - 10 - (card.holderColumn ? 90 : 0) - 10 - valueLabel.width
+                    width: nameWidth
                     anchors.verticalCenter: parent.verticalCenter
                     text: modelData.name
                     size: 12
+                    elide: Text.ElideRight
                 }
 
                 Rectangle {
                     visible: !card.holderColumn
-                    x: parent.width - valueLabel.width - 10 - 90
+                    x: parent.width - valueWidth - 10 - 90
                     anchors.verticalCenter: parent.verticalCenter
                     width: 90
                     height: 4
@@ -122,7 +132,7 @@ Rectangle {
                     id: valueLabel
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
-                    width: Math.max(40, implicitWidth)
+                    width: valueWidth
                     horizontalAlignment: Text.AlignRight
                     text: card.holder ? qsTr("uses this card") : card.amount(modelData.value)
                     size: 12
