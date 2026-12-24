@@ -1509,6 +1509,14 @@
             <source>Nothing is using it right now.</source>
             <translation>Im Moment verwendet sie nichts.</translation>
         </message>
+        <message>
+            <source>uses this card</source>
+            <translation>Verwendet diese Karte</translation>
+        </message>
+        <message>
+            <source>The driver doesn&apos;t report how busy each app is, so these are the apps holding the card open.</source>
+            <translation>Der Treiber meldet nicht, wie stark jede App ausgelastet ist; diese Apps halten die Karte offen.</translation>
+        </message>
     </context>
     <context>
         <name>WinMode</name>

@@ -1509,6 +1509,14 @@
             <source>Nothing is using it right now.</source>
             <translation>В момента нищо не го използва.</translation>
         </message>
+        <message>
+            <source>uses this card</source>
+            <translation type="unfinished"></translation>
+        </message>
+        <message>
+            <source>The driver doesn&apos;t report how busy each app is, so these are the apps holding the card open.</source>
+            <translation type="unfinished"></translation>
+        </message>
     </context>
     <context>
         <name>WinMode</name>
