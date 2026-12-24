@@ -117,8 +117,10 @@ public:
     const WinMode::Status &winModeStatus() const { return m_winStatus; }
 
     // Per-process graphics use, sampled by SystemStats from the kernel's
-    // DRM fdinfo; percent of the busiest engine.
-    void setGpuUsage(const QHash<qint64, double> &usage) { m_gpu = usage; }
+    // DRM fdinfo; percent of the busiest engine. Keyed by card ("gpu", "gpu1",
+    // ...), so each card's tile lists the apps using that card. A process that
+    // runs on two cards appears under each, with its use on that one.
+    void setGpuUsage(const QHash<QString, QHash<qint64, double>> &usage) { m_gpu = usage; }
 
 Q_SIGNALS:
     void searchChanged();
@@ -156,7 +158,10 @@ private:
         qint64 memory = 0;
         qint64 disk = 0;
         qint64 network = 0;
-        double gpu = 0;
+        double gpu = 0; // the PC-wide figure, the sum over every card
+        // This item's use on each card, keyed "gpu"/"gpu1"/..., for the
+        // per-card top lists. A process on two cards has an entry under each.
+        QHash<QString, double> gpuByCard;
         int group = 0;
         bool canEnd = true;
         bool restart = false;
@@ -215,7 +220,10 @@ private:
     // desktop's launcher (from a terminal, or by another program).
     QHash<QString, AppInfo> m_programs;
     qint64 m_programsRead = 0;
-    QHash<qint64, double> m_gpu;
+    // Per-card graphics use: "gpu"/"gpu1"/... -> pid -> percent. The first
+    // card's key is "gpu" so the deep link and the old single-card view still
+    // work; later cards are "gpu1", "gpu2", ...
+    QHash<QString, QHash<qint64, double>> m_gpu;
     WinMode::Status m_winStatus;
     double m_winCpuSeconds = -1;
     qint64 m_winSampled = 0;

@@ -84,6 +84,14 @@ QString percent(double value)
     return number(value, 0) + QLatin1Char('%');
 }
 
+// The id a graphics card is known by: the first keeps "gpu", later cards are
+// "gpu1", "gpu2", ... — the same key the tile uses and the per-app figures are
+// filed under.
+QString cardKey(int index)
+{
+    return index == 0 ? QStringLiteral("gpu") : QStringLiteral("gpu%1").arg(index);
+}
+
 QString upTime()
 {
     const qint64 seconds = qint64(readLine(QStringLiteral("/proc/uptime")).section(QLatin1Char(' '), 0, 0).toDouble());
@@ -171,11 +179,10 @@ SystemStats::SystemStats(QObject *parent)
     m_cores.resize(cpus);
     for (const QString &id : {QStringLiteral("cpu/all/usage"), QStringLiteral("cpu/all/averageFrequency"), QStringLiteral("cpu/all/averageTemperature"),
                               QStringLiteral("cpu/all/name"), QStringLiteral("memory/physical/used"), QStringLiteral("memory/physical/total"),
-                              QStringLiteral("gpu/gpu0/name"), QStringLiteral("gpu/gpu0/usage"), QStringLiteral("gpu/gpu0/usedVram"),
-                              QStringLiteral("gpu/gpu0/totalVram"), QStringLiteral("gpu/gpu0/temperature"), QStringLiteral("gpu/gpu0/coreFrequency"),
-                              QStringLiteral("gpu/gpu0/power"), QStringLiteral("pressure/memory/some10Sec")}) {
+                              QStringLiteral("pressure/memory/some10Sec")}) {
         sensor(id);
     }
+    // The graphics cards' sensors are made per card, in readHardware().
     for (int i = 0; i < cpus; ++i) {
         sensor(QStringLiteral("cpu/cpu%1/usage").arg(i));
     }
@@ -207,10 +214,10 @@ QVariant SystemStats::sensorValue(const QString &id) const
     }
     // An NVIDIA card ksystemstats cannot read (no nvidia-smi) is read
     // from its driver's library instead; an unknown figure stays empty.
-    if (!m_nvmlReading.valid || !id.startsWith(QLatin1String("gpu/gpu0/"))) {
+    if (!m_nvmlReading.valid || m_nvmlSensor.isEmpty() || !id.startsWith(m_nvmlSensor + QLatin1Char('/'))) {
         return {};
     }
-    const QStringView key = QStringView(id).mid(9);
+    const QStringView key = QStringView(id).mid(m_nvmlSensor.length() + 1);
     const auto known = [](auto value) {
         return value > 0 ? QVariant(value) : QVariant();
     };
@@ -344,26 +351,41 @@ void SystemStats::readHardware()
     }
     m_cache = cache.join(QStringLiteral(", "));
 
-    // The first graphics card the kernel's DRM layer has.
+    // Every graphics card the kernel's DRM layer has, in the order it lists
+    // them. ksystemstats numbers the cards gpu0, gpu1, ... in this same
+    // order, so each card's sensors are named after its place here.
     const auto cards = QDir(QStringLiteral("/sys/class/drm")).entryList({QStringLiteral("card?")}, QDir::Dirs | QDir::System);
+    int gpuN = 0;
     for (const QString &card : cards) {
         const QString device = QStringLiteral("/sys/class/drm/") + card + QStringLiteral("/device");
         if (!QFileInfo::exists(device + QStringLiteral("/vendor"))) {
             continue;
         }
-        m_hasGpu = true;
-        m_gpuCard = card;
-        m_gpuDriver = QFileInfo(device + QStringLiteral("/driver")).symLinkTarget().section(QLatin1Char('/'), -1);
-        if (m_gpuDriver == QLatin1String("nvidia")) {
-            m_nvml = std::make_unique<Nvml>();
-        }
+        Gpu g;
+        g.card = card;
+        g.driver = QFileInfo(device + QStringLiteral("/driver")).symLinkTarget().section(QLatin1Char('/'), -1);
+        g.sensor = QStringLiteral("gpu/gpu%1").arg(gpuN);
+        ++gpuN;
         const QString slot = QFileInfo(device).symLinkTarget().section(QLatin1Char('/'), -1);
+        g.slot = slot;
+        g.reader = std::make_shared<GpuReader>(card, slot);
         for (const QByteArray &line : readFile(QStringLiteral("/run/udev/data/+pci:") + slot).split('\n')) {
             if (line.startsWith("E:ID_MODEL_FROM_DATABASE=")) {
-                m_gpuName = QString::fromUtf8(line.mid(25));
+                g.name = QString::fromUtf8(line.mid(25));
             }
         }
-        break;
+        if (g.driver == QLatin1String("nvidia") && !m_nvml) {
+            m_nvml = std::make_unique<Nvml>();
+            m_nvmlSensor = g.sensor;
+        }
+        m_gpus << g;
+        // This card's own sensors, so its tile and page show its figures and
+        // no other card's.
+        for (const QString &what : {QStringLiteral("name"), QStringLiteral("usage"), QStringLiteral("usedVram"),
+                                    QStringLiteral("totalVram"), QStringLiteral("temperature"), QStringLiteral("coreFrequency"),
+                                    QStringLiteral("power")}) {
+            sensor(g.sensor + QLatin1Char('/') + what);
+        }
     }
 }
 
@@ -710,28 +732,34 @@ void SystemStats::sampleNetwork(double seconds)
 
 void SystemStats::sampleGpu(double seconds)
 {
-    if (!m_hasGpu) {
+    if (m_gpus.isEmpty()) {
         return;
     }
     // Per-process use from each DRM client's fdinfo: nanoseconds each
     // engine spent on it. Every other tick, as walking every fd costs more
-    // than the rest of a sample.
+    // than the rest of a sample. Each client's fdinfo names the card it is on
+    // (drm-pdev, the PCI slot), so the figure is attributed to that card: a
+    // process on two cards appears under each, with its use on that one.
     if (m_nvml) {
         m_nvmlReading = m_nvml->read();
     }
     // NVIDIA's driver gives the kernel no per-app figures; its library has
-    // them.
+    // them. It reports one card's worth, so the figures go under the first
+    // card's key.
     if (m_nvmlReading.valid) {
         if ((m_gpuTick++ % 2) == 0) {
-            Processes::instance()->setGpuUsage(m_nvml->processes());
+            QHash<QString, QHash<qint64, double>> byCard;
+            byCard[cardKey(0)] = m_nvml->processes();
+            Processes::instance()->setGpuUsage(byCard);
         }
-        m_gpu = sensorValue(QStringLiteral("gpu/gpu0/usage")).toDouble();
-        m_gpuUsageKnown = true;
     } else if ((m_gpuTick++ % 2) == 0) {
+        // slot -> card key, so each client's drm-pdev maps to its card.
+        QHash<QString, QString> slotToKey;
+        for (int i = 0; i < m_gpus.size(); ++i) {
+            slotToKey[m_gpus.at(i).slot] = cardKey(i);
+        }
         QHash<QString, QHash<QString, quint64>> clients;
-        QHash<qint64, double> perPid;
-        double busiest = 0;
-        QHash<QString, double> engineTotals;
+        QHash<QString, QHash<qint64, double>> byCard;
         const auto pids = QDir(QStringLiteral("/proc")).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
         for (const QString &pidText : pids) {
             bool ok = false;
@@ -741,16 +769,20 @@ void SystemStats::sampleGpu(double seconds)
             }
             const QString fdDir = QStringLiteral("/proc/") + pidText + QStringLiteral("/fd");
             const auto fds = QDir(fdDir).entryList(QDir::Files | QDir::System | QDir::NoDotAndDotDot);
-            double pidUse = 0;
+            // This process's use on each card it is open on.
+            QHash<QString, double> pidUse;
             for (const QString &fd : fds) {
                 if (!QFileInfo(fdDir + QLatin1Char('/') + fd).symLinkTarget().startsWith(QLatin1String("/dev/dri/"))) {
                     continue;
                 }
                 QString client;
+                QString slot;
                 QHash<QString, quint64> engines;
                 for (const QByteArray &line : readFile(QStringLiteral("/proc/") + pidText + QStringLiteral("/fdinfo/") + fd).split('\n')) {
                     if (line.startsWith("drm-client-id:")) {
                         client = QString::fromUtf8(line.mid(14).trimmed());
+                    } else if (line.startsWith("drm-pdev:")) {
+                        slot = QString::fromUtf8(line.mid(10).trimmed());
                     } else if (line.startsWith("drm-engine-") && !line.startsWith("drm-engine-capacity")) {
                         const int colon = line.indexOf(':');
                         engines.insert(QString::fromUtf8(line.mid(11, colon - 11)), line.mid(colon + 1).trimmed().split(' ').value(0).toULongLong());
@@ -760,37 +792,46 @@ void SystemStats::sampleGpu(double seconds)
                     continue;
                 }
                 clients.insert(client, engines);
-                if (!engines.isEmpty()) {
-                    m_gpuUsageKnown = true;
+                const QString key = slotToKey.value(slot);
+                if (key.isEmpty()) {
+                    continue; // a card we don't track (e.g. a boot VGA card)
                 }
                 const auto previous = m_gpuClients.value(client);
+                double use = 0;
                 for (auto it = engines.cbegin(); it != engines.cend(); ++it) {
                     if (!previous.contains(it.key()) || it.value() < previous.value(it.key())) {
                         continue;
                     }
-                    const double use = 100.0 * (it.value() - previous.value(it.key())) / (seconds * 2 * 1e9);
-                    pidUse = qMax(pidUse, use);
-                    engineTotals[it.key()] += use;
+                    use = qMax(use, 100.0 * (it.value() - previous.value(it.key())) / (seconds * 2 * 1e9));
+                }
+                if (use > 0) {
+                    pidUse[key] = qMax(pidUse.value(key), qMin(100.0, use));
                 }
             }
-            if (pidUse > 0) {
-                perPid.insert(pid, qMin(100.0, pidUse));
+            for (auto it = pidUse.cbegin(); it != pidUse.cend(); ++it) {
+                byCard[it.key()].insert(pid, it.value());
             }
         }
-        for (double total : std::as_const(engineTotals)) {
-            busiest = qMax(busiest, total);
-        }
         m_gpuClients = clients;
-        Processes::instance()->setGpuUsage(perPid);
-        const QVariant usage = sensorValue(QStringLiteral("gpu/gpu0/usage"));
-        if (usage.isValid()) {
-            m_gpuUsageKnown = true;
-        }
-        m_gpu = usage.isValid() ? usage.toDouble() : qMin(100.0, busiest);
+        Processes::instance()->setGpuUsage(byCard);
     }
-    push(m_gpuHistory, m_gpu);
-    if (const QString name = sensorValue(QStringLiteral("gpu/gpu0/name")).toString(); !name.isEmpty()) {
-        m_gpuName = name;
+    // Each card's own figures. ksystemstats' sensors come first, but its AMD
+    // backend never wires the power and can leave a card's sensors dead, so
+    // each figure that is not known is read from the card's own sysfs files
+    // instead — the same files ksystemstats reads, so the figures agree where
+    // both work. A sensor reading 0 counts as unknown too (a dead sensor sits
+    // at 0), so the kernel reading is used; a card whose driver says nothing
+    // stays unknown rather than borrowing another card's figure.
+    for (Gpu &g : m_gpus) {
+        const GpuReader::Reading kernel = g.reader ? g.reader->read() : GpuReader::Reading{};
+        const QVariant usage = sensorValue(g.sensor + QStringLiteral("/usage"));
+        const bool sensorUsage = usage.isValid() && usage.toDouble() > 0;
+        g.usageKnown = sensorUsage || kernel.valid;
+        g.usage = sensorUsage ? usage.toDouble() : (kernel.valid ? kernel.usage : 0);
+        push(g.history, g.usage);
+        if (const QString name = sensorValue(g.sensor + QStringLiteral("/name")).toString(); !name.isEmpty()) {
+            g.name = name;
+        }
     }
 }
 
@@ -891,13 +932,17 @@ QVariantList SystemStats::resources() const
     for (int i = 1; i < m_disks.size(); ++i) {
         out << diskTile(m_disks.at(i));
     }
-    if (m_hasGpu) {
+    // One tile per card. The first keeps the id "gpu", so deep links and the
+    // top bar's reading keep working; later cards are "gpu1", "gpu2", ...
+    for (int i = 0; i < m_gpus.size(); ++i) {
+        const Gpu &g = m_gpus.at(i);
         out << QVariantMap{
-            {QStringLiteral("id"), QStringLiteral("gpu")},
-            {QStringLiteral("title"), QCoreApplication::translate("SystemStats", "Graphics")},
-            {QStringLiteral("subtitle"), m_gpuUsageKnown ? (m_gpuName.isEmpty() ? QString() : m_gpuName + QStringLiteral("  ")) + percent(m_gpu) : m_gpuName},
+            {QStringLiteral("id"), cardKey(i)},
+            {QStringLiteral("title"), m_gpus.size() > 1 ? QCoreApplication::translate("SystemStats", "Graphics %1").arg(i + 1)
+                                                        : QCoreApplication::translate("SystemStats", "Graphics")},
+            {QStringLiteral("subtitle"), g.usageKnown ? (g.name.isEmpty() ? QString() : g.name + QStringLiteral("  ")) + percent(g.usage) : g.name},
             {QStringLiteral("colour"), QStringLiteral("gpu")},
-            {QStringLiteral("history"), toList(m_gpuHistory)},
+            {QStringLiteral("history"), toList(g.history)},
             {QStringLiteral("max"), 100},
         };
     }
@@ -1079,37 +1124,69 @@ QVariantMap SystemStats::details(const QString &id) const
         out[QStringLiteral("topTotal")] = qMax(m_rx + m_tx, 1.0);
         return out;
     }
+    // The first card keeps the id "gpu"; later cards are "gpu1", "gpu2", ...
+    int gpuIndex = -1;
     if (id == QLatin1String("gpu")) {
-        const qint64 usedVram = sensorValue(QStringLiteral("gpu/gpu0/usedVram")).toLongLong();
-        const qint64 totalVram = sensorValue(QStringLiteral("gpu/gpu0/totalVram")).toLongLong();
-        const double temperature = sensorValue(QStringLiteral("gpu/gpu0/temperature")).toDouble();
-        const double clock = sensorValue(QStringLiteral("gpu/gpu0/coreFrequency")).toDouble();
-        const double power = sensorValue(QStringLiteral("gpu/gpu0/power")).toDouble();
-        out[QStringLiteral("title")] = QCoreApplication::translate("SystemStats", "Graphics");
-        out[QStringLiteral("subtitle")] = m_gpuName;
-        out[QStringLiteral("caption")] = m_gpuUsageKnown ? QCoreApplication::translate("SystemStats", "% utilisation over 60 seconds")
-                                                         : QCoreApplication::translate("SystemStats", "This card's driver doesn't say how busy it is");
+        gpuIndex = 0;
+    } else if (id.length() > 3 && id.startsWith(QLatin1String("gpu"))) {
+        bool ok = false;
+        const int n = id.mid(3).toInt(&ok);
+        gpuIndex = ok ? n : -1;
+    }
+    if (gpuIndex >= 0 && gpuIndex < m_gpus.size()) {
+        const Gpu &g = m_gpus.at(gpuIndex);
+        // Each figure is the card's sensor's, or — where ksystemstats has
+        // none for it (its AMD backend never wires the power, and a card's
+        // sensors can stay dead) — the card's own sysfs reading, which reads
+        // the same files. So every figure a card can give is shown, and none
+        // is taken from another card. A sensor that reads 0 is treated as
+        // "no value" too: at idle the driver zeroes the clock sensor while
+        // pp_dpm_sclk still carries the real level, and a 0 would otherwise
+        // block the fallback and show "Unknown".
+        const GpuReader::Reading kernel = g.reader ? g.reader->read() : GpuReader::Reading{};
+        const auto figure = [this, &g](const QString &what, double fallback) {
+            const QVariant value = sensorValue(g.sensor + QLatin1Char('/') + what);
+            if (!value.isValid() || value.toDouble() <= 0) {
+                return fallback;
+            }
+            return value.toDouble();
+        };
+        const qint64 usedVram = qMax(sensorValue(g.sensor + QStringLiteral("/usedVram")).toLongLong(), kernel.usedVram);
+        const qint64 totalVram = qMax(sensorValue(g.sensor + QStringLiteral("/totalVram")).toLongLong(), kernel.totalVram);
+        const double temperature = figure(QStringLiteral("temperature"), kernel.temperature);
+        const double clock = figure(QStringLiteral("coreFrequency"), kernel.clock);
+        const double power = figure(QStringLiteral("power"), kernel.power);
+        out[QStringLiteral("title")] = m_gpus.size() > 1 ? QCoreApplication::translate("SystemStats", "Graphics %1").arg(gpuIndex + 1)
+                                                         : QCoreApplication::translate("SystemStats", "Graphics");
+        out[QStringLiteral("subtitle")] = g.name;
+        out[QStringLiteral("caption")] = g.usageKnown ? QCoreApplication::translate("SystemStats", "% utilisation over 60 seconds")
+                                                      : QCoreApplication::translate("SystemStats", "This card's driver doesn't say how busy it is");
         out[QStringLiteral("scale")] = QStringLiteral("100%");
-        out[QStringLiteral("history")] = toList(m_gpuHistory);
+        out[QStringLiteral("history")] = toList(g.history);
         out[QStringLiteral("max")] = 100;
         out[QStringLiteral("colour")] = QStringLiteral("gpu");
         const QString na = QCoreApplication::translate("SystemStats", "Unknown");
         out[QStringLiteral("stats")] = QVariantList{
-            pair(QCoreApplication::translate("SystemStats", "Utilisation"), m_gpuUsageKnown ? percent(m_gpu) : na),
+            pair(QCoreApplication::translate("SystemStats", "Utilisation"), g.usageKnown ? percent(g.usage) : na),
             pair(QCoreApplication::translate("SystemStats", "Graphics memory"), totalVram > 0 ? QCoreApplication::translate("SystemStats", "%1 of %2").arg(bytes(usedVram), bytes(totalVram)) : QCoreApplication::translate("SystemStats", "Shared")),
             pair(QCoreApplication::translate("SystemStats", "Temperature"), temperature > 0 ? QCoreApplication::translate("SystemStats", "%1°C").arg(number(temperature, 0)) : na),
             pair(QCoreApplication::translate("SystemStats", "Clock speed"), clock > 0 ? QCoreApplication::translate("SystemStats", "%1 MHz").arg(number(clock, 0)) : na),
             pair(QCoreApplication::translate("SystemStats", "Power"), power > 0 ? QCoreApplication::translate("SystemStats", "%1 W").arg(number(power, 1)) : na),
-            pair(QCoreApplication::translate("SystemStats", "Apps using it"), QString::number(p->top(QStringLiteral("gpu"), 1000).size())),
+            // The per-app figures come from every card's fds, so this list is
+            // the PC's, not only this card's.
+            // This card's apps, not the PC's: the same per-card key the top
+            // list below uses.
+            pair(QCoreApplication::translate("SystemStats", "Apps using it"), QString::number(p->top(cardKey(gpuIndex), 1000).size())),
         };
         out[QStringLiteral("specs")] = QVariantList{
-            pair(QCoreApplication::translate("SystemStats", "Driver"), m_gpuDriver.isEmpty() ? QCoreApplication::translate("SystemStats", "Unknown") : m_gpuDriver),
+            pair(QCoreApplication::translate("SystemStats", "Driver"), g.driver.isEmpty() ? QCoreApplication::translate("SystemStats", "Unknown") : g.driver),
             pair(QCoreApplication::translate("SystemStats", "Memory"), totalVram > 0 ? QCoreApplication::translate("SystemStats", "%1 dedicated").arg(bytes(totalVram)) : QCoreApplication::translate("SystemStats", "Shared with the system")),
-            pair(QCoreApplication::translate("SystemStats", "Device"), m_gpuCard),
+            pair(QCoreApplication::translate("SystemStats", "Device"), g.card),
         };
         out[QStringLiteral("topTitle")] = QCoreApplication::translate("SystemStats", "Using the most graphics");
-        out[QStringLiteral("topMetric")] = QStringLiteral("gpu");
-        out[QStringLiteral("topTotal")] = qMax(m_gpu, 1.0);
+        // This card's own list of apps using it, not the PC's.
+        out[QStringLiteral("topMetric")] = cardKey(gpuIndex);
+        out[QStringLiteral("topTotal")] = qMax(g.usage, 1.0);
         return out;
     }
     if (id == QLatin1String("winmode")) {

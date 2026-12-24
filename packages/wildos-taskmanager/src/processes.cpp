@@ -527,18 +527,32 @@ void Processes::refresh()
     m_winStatus = WinMode::status();
     const qint64 vmPid = m_winStatus.pid;
     QSet<QString> named;
-    const auto add = [](Item &item, const Proc &p, double gpu) {
+    const auto add = [](Item &item, const Proc &p, const QHash<QString, double> &gpuByCard) {
         item.pids << p.pid;
         item.cpu += p.cpu;
         item.memory += p.memory;
         item.disk += p.disk;
         item.network += p.network;
+        // The PC-wide figure is the busiest card's, as before; the per-card
+        // figures are kept too, for each card's own top list.
+        double gpu = 0;
+        for (auto it = gpuByCard.cbegin(); it != gpuByCard.cend(); ++it) {
+            item.gpuByCard[it.key()] += it.value();
+            gpu = qMax(gpu, it.value());
+        }
         item.gpu += gpu;
     };
 
     for (int i = 0; i < m_procs.size(); ++i) {
         const Proc &p = m_procs.at(i);
-        const double gpu = m_gpu.value(p.pid);
+        // This process's use on each card, gathered from the per-card maps.
+        QHash<QString, double> gpuByCard;
+        for (auto it = m_gpu.cbegin(); it != m_gpu.cend(); ++it) {
+            const double use = it.value().value(p.pid);
+            if (use > 0) {
+                gpuByCard[it.key()] = use;
+            }
+        }
         if (vmPid > 0 && p.pid == vmPid) {
             continue;
         }
@@ -556,7 +570,7 @@ void Processes::refresh()
                     item.group = 0;
                     item.status = info.flatpak ? QStringLiteral("Sandboxed") : QString();
                 }
-                add(item, p, gpu);
+                add(item, p, gpuByCard);
                 continue;
             }
         }
@@ -573,7 +587,7 @@ void Processes::refresh()
                     item.icon = info.icon;
                     item.group = 0;
                 }
-                add(item, p, gpu);
+                add(item, p, gpuByCard);
                 continue;
             }
         }
@@ -605,7 +619,7 @@ void Processes::refresh()
             item.name = info.name.isEmpty() ? p.name : info.name;
             item.icon = info.icon;
         }
-        add(item, p, gpu);
+        add(item, p, gpuByCard);
     }
 
     // Each entry's processes, named by process.
@@ -629,7 +643,16 @@ void Processes::refresh()
             child.memory = proc->memory;
             child.disk = proc->disk;
             child.network = proc->network;
-            child.gpu = m_gpu.value(pid);
+            // The child's use on each card, and the PC-wide figure (busiest).
+            double childGpu = 0;
+            for (auto it = m_gpu.cbegin(); it != m_gpu.cend(); ++it) {
+                const double use = it.value().value(pid);
+                if (use > 0) {
+                    child.gpuByCard[it.key()] = use;
+                    childGpu = qMax(childGpu, use);
+                }
+            }
+            child.gpu = childGpu;
             child.canEnd = !k.critical;
             child.status = proc->status == QLatin1String("stopped") ? QStringLiteral("Suspended") : QString();
             item.children << child;
@@ -1152,8 +1175,12 @@ QVariantList Processes::top(const QString &metric, int count) const
         if (metric == QLatin1String("network")) {
             return double(item->network);
         }
-        if (metric == QLatin1String("gpu")) {
-            return item->gpu;
+        // Any graphics metric — "gpu" for the first card, "gpu1", "gpu2", ...
+        // for the rest — reads that card's own figure, so each card's tile
+        // lists only the apps using it. (item->gpu is the PC-wide busiest
+        // card's, used by the Processes page's GPU column, not here.)
+        if (metric.startsWith(QLatin1String("gpu"))) {
+            return item->gpuByCard.value(metric);
         }
         if (metric == QLatin1String("winmode")) {
             return item->winMode ? double(item->memory) : -1;

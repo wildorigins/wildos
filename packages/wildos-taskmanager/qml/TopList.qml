@@ -15,10 +15,11 @@ Rectangle {
     readonly property var entries: SystemStats.revision >= 0 && metric.length > 0 ? Processes.top(metric, 3) : []
 
     function amount(value) {
-        switch (metric) {
-        case "cpu":
-        case "gpu":
+        // "gpu" and a later card's "gpu1", "gpu2", ... all read as a percentage.
+        if (metric === "cpu" || metric.startsWith("gpu")) {
             return Format.cpu(value);
+        }
+        switch (metric) {
         case "memory":
         case "winmode":
             return Format.memory(value);
