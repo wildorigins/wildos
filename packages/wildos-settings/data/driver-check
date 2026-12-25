@@ -18,6 +18,9 @@
 #                   forced on gets direct memory access after a restart;
 #                 - an Intel laptop whose firmware hands its power limits
 #                   to the system gets Intel's thermal daemon;
+#                 - a PC with IIO accelerometer or ambient light sensors
+#                   gets iio-sensor-proxy for screen rotation and light
+#                   sensing;
 #                 - an NVIDIA card a driver in Settings supports, still on
 #                   the open driver, a Broadcom Wi-Fi chip with no driver,
 #                   an Xbox Wireless Adapter with no driver and a Mac's
@@ -237,6 +240,41 @@ thermal() {
     else
         stop_if_asked
         log "power: installing thermald failed, trying again later"
+    fi
+    stop_if_asked
+    trap - TERM
+}
+
+# 2-in-1 laptops and tablets expose their orientation and ambient light
+# sensors over Linux's IIO subsystem (for example via Intel's Integrated
+# Sensor Hub). Without iio-sensor-proxy, Plasma can't rotate the screen in
+# tablet mode or adjust brightness from the ambient light sensor (#568).
+# Only PCs with an IIO accelerometer or ambient light sensor get it.
+# Installed once, so removing it lasts.
+wants_sensors() {
+    [ -e "$STATE/iio-sensor-proxy" ] && return 1
+    installed iio-sensor-proxy && return 1
+    for dev in "$SYS"/bus/iio/devices/iio:device*; do
+        [ -d "$dev" ] || continue
+        if [ -e "$dev/in_accel_x_raw" ] || [ -e "$dev/in_illuminance_raw" ] || [ -e "$dev/in_illuminance_input" ]; then
+            return 0
+        fi
+    done
+    return 1
+}
+
+sensors() {
+    wants_sensors || return 0
+    log "sensors: this PC has IIO orientation or light sensors, installing iio-sensor-proxy"
+    trap 'stopping=1; [ -z "$child" ] || kill "$child" 2>/dev/null' TERM
+    interruptible apt-get -q -o DPkg::Lock::Timeout=600 update || true
+    # shellcheck disable=SC2086
+    if interruptible $APT --download-only install iio-sensor-proxy && $APT install iio-sensor-proxy >> "$LOG" 2>&1; then
+        : > "$STATE/iio-sensor-proxy"
+        log "sensors: iio-sensor-proxy installed"
+    else
+        stop_if_asked
+        log "sensors: installing iio-sensor-proxy failed, trying again later"
     fi
     stop_if_asked
     trap - TERM
@@ -506,6 +544,7 @@ scan)
     mac_sound
     graphics
     thermal
+    sensors
     offers
     ;;
 offer)
