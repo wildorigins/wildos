@@ -16,7 +16,7 @@ QtObject {
     // from its lower left corner, so it does not read as a plain monitor.
     // A screen on its stand with the network plug and cable beside it, as
     // Windows 11 draws a wired connection; the plug is ethernetPlug, filled.
-    readonly property string ethernetScreen: "M3.5 4.5h10a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 2 13V6a1.5 1.5 0 0 1 1.5-1.5zM8.5 14.5v3.5M5.5 18h6"
+    readonly property string ethernetScreen: "M3.5 5.25h10a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 2 13.75V6.75a1.5 1.5 0 0 1 1.5-1.5zM8.5 15.25v3.5M5.5 18.75h6"
     readonly property string ethernet: ethernetScreen + "M20 8.5V20.5"
     readonly property string ethernetPlug: "M18 3h4v5.5h-4z"
     // The Ethernet port drawn on the desktop quick settings (EmptyStates.dc).

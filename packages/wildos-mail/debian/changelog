@@ -1,3 +1,10 @@
+wildos-mail (0.2.70) trixie; urgency=medium
+
+  * The picture in an empty folder is an inbox tray again, not a black box
+    (D362).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 26 Dec 2026 11:00:00 +0000
+
 wildos-mail (0.2.69) trixie; urgency=medium
 
   * Folders, contacts, contact groups and task lists next to each other have

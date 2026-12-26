@@ -141,12 +141,23 @@ MouseArea {
 
             UI.Label {
                 id: count
-                anchors.centerIn: parent
+                // Centred on the digits as drawn, measured large for the
+                // fractions: a 1 sits to one side of its own width, and anchors
+                // round to whole pixels, which shows in a circle this small.
+                x: parent.width / 2 - (drawn.tightBoundingRect.x + drawn.tightBoundingRect.width / 2) / 16
+                y: parent.height / 2 - baselineOffset - (drawn.tightBoundingRect.y + drawn.tightBoundingRect.height / 2) / 16
                 text: parent.unread > 99 ? "99+" : String(parent.unread)
                 size: 10 * button.textScale
                 font.weight: UI.Style.weightSemiBold
-                font.features: { "tnum": 1 }
                 color: UI.Style.textOnAccent
+
+                TextMetrics {
+                    id: drawn
+                    font.family: count.font.family
+                    font.weight: count.font.weight
+                    font.pixelSize: count.font.pixelSize * 16
+                    text: count.text
+                }
             }
         }
 

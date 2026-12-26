@@ -418,13 +418,25 @@ Item {
 
         Text {
             id: countText
-            anchors.centerIn: parent
+            // Centred on the digits as drawn, measured large for the
+            // fractions: a 1 sits to one side of its own width, and anchors
+            // round to whole pixels, which shows in a circle this small.
+            x: parent.width / 2 - (countDrawn.tightBoundingRect.x + countDrawn.tightBoundingRect.width / 2) / 16
+            y: parent.height / 2 - baselineOffset - (countDrawn.tightBoundingRect.y + countDrawn.tightBoundingRect.height / 2) / 16
             text: !task.smartLauncher ? "" : task.smartLauncher.count > 99 ? "99+" : String(task.smartLauncher.count)
             color: Style.textOnAccent
             font.family: Style.fontFamily
             font.letterSpacing: Style.tracking(Style.px(10 * Style.s))
             font.pixelSize: Style.px(10 * Style.s)
             font.weight: UI.Style.weightSemiBold
+
+            TextMetrics {
+                id: countDrawn
+                font.family: countText.font.family
+                font.weight: countText.font.weight
+                font.pixelSize: countText.font.pixelSize * 16
+                text: countText.text
+            }
         }
     }
 
