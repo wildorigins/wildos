@@ -1,0 +1,51 @@
+Description: Lists can be given roomier rows and a rounded selection
+ A list in a .ui file with wildos-row-spacing gets that much space between
+ its rows, and the selected row is drawn rounded and set in, as in Wild OS's
+ own apps. File > Options uses it (wildos-office lo/ui/cui/optionsdialog.ui).
+Author: Wild OS
+Forwarded: not-needed
+
+--- a/vcl/source/treelist/treelistbox.cxx
++++ b/vcl/source/treelist/treelistbox.cxx
+@@ -2954,6 +2954,7 @@
+     // We need to track, if the area for the image area has selection background; otherwise,
+     // the symbol may be drawn using aHighlightTextColor (usually white) on white background
+     bool bImageHighlighted = false;
++    bool bRoundedRowDrawn = false;
+ 
+     for (size_t nCurIndex = 0; nCurIndex < nTabCount && nCurIndex < nItemCount; ++nCurIndex)
+     {
+@@ -3080,7 +3081,20 @@
+                 // this case may occur for smaller horizontal resizes
+                 if (aRect.Left() < aRect.Right())
+                 {
+-                    rRenderContext.DrawRect(aRect);
++                    if (bEntryHighlighted && bSelTab && m_nEntryHeightOffs > SV_ENTRYHEIGHTOFFS_PIXEL)
++                    {
++                        // Wild OS: the whole row once, rounded and set in.
++                        if (!bRoundedRowDrawn)
++                        {
++                            const tools::Long nScale = GetDPIScaleFactor();
++                            const tools::Rectangle aRow(Point(4 * nScale, nLine + nScale),
++                                                        Point(nMaxRight - 4 * nScale, nLine + nTempEntryHeight - 1 - nScale));
++                            rRenderContext.DrawRect(aRow, 5 * nScale, 5 * nScale);
++                            bRoundedRowDrawn = true;
++                        }
++                    }
++                    else
++                        rRenderContext.DrawRect(aRect);
+                     if (!bImageHighlighted && bNeedsImage && bDefaultImage && bEntryHighlighted)
+                     {
+                         if (!aRect.GetIntersection({ aImagePos, aImageSize }).IsEmpty())
+@@ -3853,6 +3867,11 @@
+     {
+         SetTextColumnEnabled(toBool(rValue));
+     }
++    else if (rKey == "wildos-row-spacing")
++    {
++        // Wild OS: a roomier list, with its selection drawn as a rounded row.
++        SetSpaceBetweenEntries(static_cast<short>(rValue.toInt32() * GetDPIScaleFactor()));
++    }
+     else
+         return Control::set_property(rKey, rValue);
+     return true;

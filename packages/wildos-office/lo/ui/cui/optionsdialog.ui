@@ -181,6 +181,7 @@
                         <property name="headers-visible">False</property>
                         <property name="search-column">0</property>
                         <property name="enable-tree-lines">False</property>
+                        <property name="wildos-row-spacing">12</property>
                         <child internal-child="selection">
                           <object class="GtkTreeSelection"/>
                         </child>

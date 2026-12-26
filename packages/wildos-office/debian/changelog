@@ -1,3 +1,9 @@
+wildos-office (0.1.30) trixie; urgency=medium
+
+  * The list in File > Options has roomier rows and a rounded selection.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 26 Dec 2026 14:30:00 +0000
+
 wildos-office (0.1.29) trixie; urgency=medium
 
   * File > Options has room around it and no lines down its list, and leaves
