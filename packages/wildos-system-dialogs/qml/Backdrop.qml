@@ -17,6 +17,23 @@ Window {
     property var targetScreen: null
     property bool ready: false
 
+    // True on the dialog's own screen and on one that shows the same part of
+    // the desktop, as a TV does when it duplicates a laptop. A cover there
+    // would lie over the dialog and hide it (#576).
+    function shares(host) {
+        const mine = targetScreen;
+        if (!mine || mine.name === host) {
+            return true;
+        }
+        for (const other of Qt.application.screens) {
+            if (other.name === host) {
+                return mine.virtualX < other.virtualX + other.width && other.virtualX < mine.virtualX + mine.width
+                    && mine.virtualY < other.virtualY + other.height && other.virtualY < mine.virtualY + mine.height;
+            }
+        }
+        return false;
+    }
+
     visible: false
     color: "transparent"
 

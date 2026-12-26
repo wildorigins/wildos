@@ -63,7 +63,7 @@ Window {
             required property var modelData
             required property int index
             targetScreen: Qt.application.screens[index]
-            open: surface.host.length > 0 && modelData.name !== surface.host
+            open: surface.host.length > 0 && !shares(surface.host)
         }
     }
 
