@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, siirry kirjaimeen</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Piilotetut</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Sulje piilotetut sovellukset</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Näytä piilotetut sovellukset</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5305,6 +5317,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Tehtäväpalkin asetukset</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Näytä Käynnistä-valikossa</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Piilota Käynnistä-valikosta</translation>
         </message>
     </context>
     <context>

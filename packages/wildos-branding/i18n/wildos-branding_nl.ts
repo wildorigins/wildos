@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, naar een letter springen</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Verborgen</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Verborgen apps sluiten</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Verborgen apps bekijken</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5305,6 +5317,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Taakbalkinstellingen</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Tonen in Start</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Verbergen in Start</translation>
         </message>
     </context>
     <context>

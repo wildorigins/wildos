@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, hop til et bogstav</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Skjulte</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Luk skjulte apps</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Se skjulte apps</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5305,6 +5317,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Proceslinjeindstillinger</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Vis i Start</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Skjul fra Start</translation>
         </message>
     </context>
     <context>

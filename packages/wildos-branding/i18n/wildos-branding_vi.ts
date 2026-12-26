@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, chuyển đến một chữ cái</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Đã ẩn</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Đóng ứng dụng đã ẩn</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Xem ứng dụng đã ẩn</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5303,6 +5315,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Cài đặt thanh tác vụ</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Hiện trong Bắt đầu</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Ẩn khỏi Bắt đầu</translation>
         </message>
     </context>
     <context>

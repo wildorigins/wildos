@@ -144,6 +144,23 @@ PlasmoidItem {
         }
     }
 
+    // Apps chosen with Hide from Start, by launcher name. All apps still has
+    // them, under Hidden at its end, so any can come back.
+    readonly property var hiddenApps: Array.from(Plasmoid.configuration.hiddenApps ?? [])
+
+    function isHidden(favoriteId: string): bool {
+        return hiddenApps.includes(Helpers.storageId(favoriteId));
+    }
+
+    function setHidden(favoriteId: string, hide: bool): void {
+        const id = Helpers.storageId(favoriteId);
+        const others = hiddenApps.filter(app => app !== id);
+        if (hide && rootModel.favoritesModel.isFavorite(favoriteId)) {
+            rootModel.favoritesModel.removeFavorite(favoriteId);
+        }
+        Plasmoid.configuration.hiddenApps = hide ? others.concat(id) : others;
+    }
+
     // Row 0 of the root model is the flat, sorted list of every app because
     // categories and the favourites placeholder are switched off above.
     property var appsModel: null
@@ -435,7 +452,8 @@ PlasmoidItem {
         if (favoriteId.endsWith(".desktop")) {
             commands.push({ text: qsTr("Add to desktop"), icon: "desktop", run: () => UI.System.addToDesktop(favoriteId) });
         }
-        if (favoriteId.length > 0) {
+        const hidden = isHidden(favoriteId);
+        if (favoriteId.length > 0 && !hidden) {
             if (favourites.isFavorite(favoriteId)) {
                 commands.push({ text: qsTr("Unpin from Start"), icon: "menu-unpin", run: () => favourites.removeFavorite(favoriteId) });
                 const place = pinnedIndex >= 0 ? pinnedIndex : favouriteIndex(favoriteId);
@@ -445,6 +463,10 @@ PlasmoidItem {
             } else {
                 commands.push({ text: qsTr("Pin to Start"), icon: "menu-pin", run: () => favourites.addFavorite(favoriteId) });
             }
+        }
+        if (favoriteId.endsWith(".desktop")) {
+            commands.push({ text: hidden ? qsTr("Show in Start") : qsTr("Hide from Start"), icon: hidden ? "eye" : "eye-off",
+                run: () => start.setHidden(favoriteId, !hidden) });
         }
         // On a PC with two graphics cards, as Windows offers per app. A
         // Windows app draws inside Windows mode, which has no card to pick.

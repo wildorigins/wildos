@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, hoppa till en bokstav</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Dolda</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Stäng dolda appar</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Visa dolda appar</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5305,6 +5317,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Inställningar för aktivitetsfältet</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Visa på Start</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Dölj från Start</translation>
         </message>
     </context>
     <context>

@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1، انتقل إلى حرف</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>مخفية</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>إغلاق التطبيقات المخفية</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>عرض التطبيقات المخفية</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5313,6 +5325,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>إعدادات شريط المهام</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>إظهار في ابدأ</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>إخفاء من ابدأ</translation>
         </message>
     </context>
     <context>

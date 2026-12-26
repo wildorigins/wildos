@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, przejdź do litery</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Ukryte</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Zamknij ukryte aplikacje</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Zobacz ukryte aplikacje</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5307,6 +5319,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Ustawienia paska zadań</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Pokaż w Start</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Ukryj w Start</translation>
         </message>
     </context>
     <context>

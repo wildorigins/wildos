@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1、文字へジャンプ</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>非表示</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>非表示のアプリを閉じる</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>非表示のアプリを見る</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5303,6 +5315,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>タスクバーの設定</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>スタートに表示する</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>スタートに表示しない</translation>
         </message>
     </context>
     <context>

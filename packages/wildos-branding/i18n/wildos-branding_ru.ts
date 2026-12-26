@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, перейти к букве</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Скрытые</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Закрыть скрытые приложения</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Посмотреть скрытые приложения</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5307,6 +5319,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Параметры панели задач</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Показывать на начальном экране</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Скрыть с начального экрана</translation>
         </message>
     </context>
     <context>

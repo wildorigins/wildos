@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, pāriet uz burtu</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Paslēptās</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Aizvērt paslēptās lietotnes</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Skatīt paslēptās lietotnes</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5307,6 +5319,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Uzdevumjoslas iestatījumi</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Rādīt izvēlnē Sākums</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Paslēpt no izvēlnes Sākums</translation>
         </message>
     </context>
     <context>

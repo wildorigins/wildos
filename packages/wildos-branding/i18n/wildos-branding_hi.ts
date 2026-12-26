@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, किसी अक्षर पर जाएँ</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>छिपे हुए</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>छिपे हुए ऐप्स बंद करें</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>छिपे हुए ऐप्स देखें</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5305,6 +5317,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>टास्कबार सेटिंग</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>प्रारंभ में दिखाएँ</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>प्रारंभ से छिपाएँ</translation>
         </message>
     </context>
     <context>

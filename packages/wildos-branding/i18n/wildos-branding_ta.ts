@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, ஒரு எழுத்துக்குச் செல்</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>மறைக்கப்பட்டவை</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>மறைக்கப்பட்ட பயன்பாடுகளை மூடு</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>மறைக்கப்பட்ட பயன்பாடுகளைப் பார்</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5305,6 +5317,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>பணிப்பட்டி அமைப்புகள்</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>தொடக்கத்தில் காட்டு</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>தொடக்கத்திலிருந்து மறை</translation>
         </message>
     </context>
     <context>

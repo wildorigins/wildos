@@ -1,3 +1,10 @@
+wildos-branding (0.1.306) trixie; urgency=medium
+
+  * Any app can be hidden from Start: right-click it and choose Hide from
+    Start. It stays installed, and All apps lists it under Hidden at the end.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 26 Dec 2026 16:40:00 +0000
+
 wildos-branding (0.1.305) trixie; urgency=medium
 
   * Tick boxes on the ribbon in Write, Tables and Slides show their whole

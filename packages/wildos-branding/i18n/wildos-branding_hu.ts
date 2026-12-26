@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, ugrás betűre</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Rejtett</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Rejtett alkalmazások bezárása</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Rejtett alkalmazások megtekintése</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5303,6 +5315,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Tálcabeállítások</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Megjelenítés a Start menüben</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Elrejtés a Start menüből</translation>
         </message>
     </context>
     <context>

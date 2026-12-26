@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, skoči na črko</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Skrite</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Zapri skrite aplikacije</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Ogled skritih aplikacij</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5309,6 +5321,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Nastavitve opravilne vrstice</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Pokaži na Začetku</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Skrij z Začetka</translation>
         </message>
     </context>
     <context>

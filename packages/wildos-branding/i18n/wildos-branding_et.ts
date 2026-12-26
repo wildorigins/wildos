@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, hüppa tähe juurde</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Peidetud</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Sulge peidetud rakendused</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Vaata peidetud rakendusi</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5305,6 +5317,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Tegumiriba sätted</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Näita Startis</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Peida Startist</translation>
         </message>
     </context>
     <context>

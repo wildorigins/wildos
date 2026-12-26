@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1，跳转到字母</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>已隐藏</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>关闭隐藏的应用</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>查看隐藏的应用</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5303,6 +5315,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>任务栏设置</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>在“开始”中显示</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>从“开始”隐藏</translation>
         </message>
     </context>
     <context>

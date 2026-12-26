@@ -27,6 +27,18 @@ FocusScope {
     // The letters to jump to: { letter, row }, row -1 with no apps there.
     property var letters: []
     property bool picking: false
+    // Whether the apps hidden from Start are listed at the end. Only until
+    // Start closes or goes back to its first page.
+    property bool showHidden: false
+    onVisibleChanged: {
+        if (!visible && showHidden) {
+            showHidden = false;
+            rebuildTimer.restart();
+        }
+    }
+
+    // The row that opens the hidden apps, and has no app of its own.
+    readonly property int hiddenToggle: -2
 
     function letterOf(name: string): string {
         const base = name.trim().charAt(0).normalize("NFD").toUpperCase().charAt(0);
@@ -69,18 +81,22 @@ FocusScope {
 
     function rebuild(): void {
         const items = [];
+        const hidden = [];
         for (let i = 0; i < apps.count; i++) {
             const entry = apps.objectAt(i);
             if (!entry || entry.model.isSeparator || entry.model.hasChildren) {
                 continue;
             }
             const name = Helpers.appName(entry.model.favoriteId, entry.model.display);
-            items.push({ name: name, row: i, letter: letterOf(name), source: Helpers.appSource(entry.model.favoriteId) });
+            const isHidden = launcher.isHidden(String(entry.model.favoriteId ?? ""));
+            (isHidden ? hidden : items).push({ name: name, row: i, letter: isHidden ? qsTr("Hidden") : letterOf(name), source: Helpers.appSource(entry.model.favoriteId) });
         }
         // By letter first, so each letter's apps stay together however the
         // language orders accents.
         items.sort((a, b) => a.letter === b.letter ? a.name.localeCompare(b.name)
             : a.letter === "#" ? -1 : b.letter === "#" ? 1 : a.letter.localeCompare(b.letter));
+        // Hiding an app leaves the list where it was scrolled to.
+        const scrolled = list.contentY - list.originY;
         sorted.clear();
         const firstRow = {};
         const all = ["#"].concat("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""));
@@ -94,6 +110,15 @@ FocusScope {
                 all.push(letter);
             }
         }
+        if (hidden.length > 0) {
+            hidden.sort((a, b) => a.name.localeCompare(b.name));
+            sorted.append({ name: showHidden ? qsTr("Close hidden apps") : qsTr("See hidden apps"), row: hiddenToggle, letter: qsTr("Hidden"), source: "" });
+            if (showHidden) {
+                sorted.append(hidden);
+            }
+        }
+        list.forceLayout();
+        list.contentY = list.originY + Math.max(0, Math.min(scrolled, list.contentHeight - list.height));
         letters = all.map(letter => ({ letter: letter, row: firstRow[letter] !== undefined ? firstRow[letter] : -1 }));
     }
 
@@ -106,6 +131,13 @@ FocusScope {
         }
         onObjectAdded: rebuildTimer.restart()
         onObjectRemoved: rebuildTimer.restart()
+    }
+
+    Connections {
+        target: page.launcher
+        function onHiddenAppsChanged(): void {
+            rebuildTimer.restart();
+        }
     }
 
     Timer {
@@ -199,12 +231,22 @@ FocusScope {
 
         function activate(index: int): void {
             const row = sorted.get(index).row;
+            if (row === page.hiddenToggle) {
+                page.showHidden = !page.showHidden;
+                page.rebuild();
+                currentIndex = index;
+                positionViewAtIndex(Math.min(count - 1, index + 4), ListView.Contain);
+                return;
+            }
             if (page.launcher.appsModel.trigger(row, "", null)) {
                 page.launcher.close();
             }
         }
 
         function requestMenu(index: int, item: Item, x: real, y: real): void {
+            if (sorted.get(index).row === page.hiddenToggle) {
+                return;
+            }
             page.menuRequested(page.launcher.appsModel, sorted.get(index).row, item, x, y, false);
         }
 
@@ -295,7 +337,15 @@ FocusScope {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 28
                 height: 28
+                visible: appRow.row !== page.hiddenToggle
                 source: appRow.app ? appRow.app.decoration : ""
+            }
+
+            UI.Icon {
+                anchors.centerIn: icon
+                visible: !icon.visible
+                name: page.showHidden ? "eye-off" : "eye"
+                size: 18
             }
 
             Row {

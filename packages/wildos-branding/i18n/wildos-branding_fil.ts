@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, lumundag sa isang letra</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Nakatago</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Isara ang mga nakatagong app</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Tingnan ang mga nakatagong app</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5305,6 +5317,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Mga setting ng taskbar</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Ipakita sa Start</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Itago sa Start</translation>
         </message>
     </context>
     <context>

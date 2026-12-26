@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, pereiti prie raidės</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Paslėptos</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Užverti paslėptas programas</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Žiūrėti paslėptas programas</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5307,6 +5319,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Užduočių juostos nustatymai</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Rodyti Pradžioje</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Slėpti iš Pradžios</translation>
         </message>
     </context>
     <context>

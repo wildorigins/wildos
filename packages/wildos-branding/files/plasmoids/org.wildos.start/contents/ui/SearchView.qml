@@ -88,6 +88,9 @@ FocusScope {
             if (launcher.hasWildSettings && Helpers.storageId(favoriteId) === "systemsettings") {
                 return "hidden";
             }
+            if (launcher.isHidden(favoriteId)) {
+                return "hidden";
+            }
             return "apps";
         }
         if (group === "System Settings" || group === "Settings") {
@@ -371,6 +374,9 @@ FocusScope {
         target: search.launcher
         function onQueryChanged() {
             search.finished = false;
+            rebuildTimer.restart();
+        }
+        function onHiddenAppsChanged() {
             rebuildTimer.restart();
         }
     }

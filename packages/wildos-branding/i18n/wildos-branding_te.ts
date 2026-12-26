@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, అక్షరానికి వెళ్లండి</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>దాచినవి</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>దాచిన యాప్‌లను మూసివేయి</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>దాచిన యాప్‌లను చూడు</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5305,6 +5317,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>టాస్క్‌బార్ సెట్టింగ్‌లు</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>ప్రారంభంలో చూపించు</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>ప్రారంభం నుండి దాచు</translation>
         </message>
     </context>
     <context>

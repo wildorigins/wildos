@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, lompat ke huruf</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Tersembunyi</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Tutup aplikasi tersembunyi</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Lihat aplikasi tersembunyi</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5303,6 +5315,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Pengaturan bilah tugas</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Tampilkan di Mulai</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Sembunyikan dari Mulai</translation>
         </message>
     </context>
     <context>

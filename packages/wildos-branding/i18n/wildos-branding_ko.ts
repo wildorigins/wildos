@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, 문자로 이동</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>숨김</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>숨긴 앱 닫기</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>숨긴 앱 보기</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5303,6 +5315,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>작업 표시줄 설정</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>시작에 표시</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>시작에서 숨기기</translation>
         </message>
     </context>
     <context>

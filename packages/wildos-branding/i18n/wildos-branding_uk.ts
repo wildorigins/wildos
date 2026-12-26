@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, перейти до літери</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Приховані</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Закрити приховані програми</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Переглянути приховані програми</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5307,6 +5319,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Параметри панелі завдань</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Показувати в меню «Пуск»</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Приховати з меню «Пуск»</translation>
         </message>
     </context>
     <context>

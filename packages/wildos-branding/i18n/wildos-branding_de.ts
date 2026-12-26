@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, zu einem Buchstaben springen</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Ausgeblendet</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Ausgeblendete Apps schließen</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Ausgeblendete Apps ansehen</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5305,6 +5317,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Taskleisteneinstellungen</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>In Start anzeigen</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Aus Start ausblenden</translation>
         </message>
     </context>
     <context>

@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, vai a una lettera</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Nascoste</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Chiudi le app nascoste</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Vedi le app nascoste</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5305,6 +5317,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Impostazioni della barra delle applicazioni</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Mostra in Start</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Nascondi da Start</translation>
         </message>
     </context>
     <context>

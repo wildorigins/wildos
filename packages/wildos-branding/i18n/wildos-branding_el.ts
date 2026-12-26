@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, μετάβαση σε γράμμα</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Κρυφές</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Κλείσιμο κρυφών εφαρμογών</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Προβολή κρυφών εφαρμογών</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5305,6 +5317,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Ρυθμίσεις της γραμμής εργασιών</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Εμφάνιση στην Έναρξη</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Απόκρυψη από την Έναρξη</translation>
         </message>
     </context>
     <context>

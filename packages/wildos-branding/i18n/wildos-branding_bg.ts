@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, преминаване към буква</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Скрити</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Затваряне на скритите приложения</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Преглед на скритите приложения</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5305,6 +5317,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Настройки на лентата на задачите</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Показване в Старт</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Скриване от Старт</translation>
         </message>
     </context>
     <context>

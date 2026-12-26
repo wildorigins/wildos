@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, скочи на слово</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Скривено</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Затвори скривене апликације</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Погледај скривене апликације</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5307,6 +5319,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Подешавања траке задатака</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Прикажи на Старту</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Сакриј са Старта</translation>
         </message>
     </context>
     <context>

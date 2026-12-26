@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, একটি অক্ষরে যান</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>লুকানো</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>লুকানো অ্যাপ বন্ধ করুন</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>লুকানো অ্যাপ দেখুন</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5305,6 +5317,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>টাস্কবার সেটিংস</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>শুরুতে দেখান</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>শুরু থেকে লুকান</translation>
         </message>
     </context>
     <context>

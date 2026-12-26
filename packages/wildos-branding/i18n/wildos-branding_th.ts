@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1 ข้ามไปที่ตัวอักษร</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>ซ่อนอยู่</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>ปิดแอปที่ซ่อนอยู่</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>ดูแอปที่ซ่อนอยู่</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5303,6 +5315,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>การตั้งค่าแถบงาน</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>แสดงใน เริ่ม</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>ซ่อนจาก เริ่ม</translation>
         </message>
     </context>
     <context>

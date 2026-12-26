@@ -240,6 +240,18 @@
             <source>%1, jump to a letter</source>
             <translation>%1, prejsť na písmeno</translation>
         </message>
+        <message>
+            <source>Hidden</source>
+            <translation>Skryté</translation>
+        </message>
+        <message>
+            <source>Close hidden apps</source>
+            <translation>Zavrieť skryté aplikácie</translation>
+        </message>
+        <message>
+            <source>See hidden apps</source>
+            <translation>Zobraziť skryté aplikácie</translation>
+        </message>
     </context>
     <context>
         <name>ArrangeButton</name>
@@ -5307,6 +5319,14 @@
         <message>
             <source>Taskbar settings</source>
             <translation>Nastavenia panela úloh</translation>
+        </message>
+        <message>
+            <source>Show in Start</source>
+            <translation>Zobraziť v ponuke Štart</translation>
+        </message>
+        <message>
+            <source>Hide from Start</source>
+            <translation>Skryť z ponuky Štart</translation>
         </message>
     </context>
     <context>
