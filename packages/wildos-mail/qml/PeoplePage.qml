@@ -34,6 +34,14 @@ Item {
     // all, email or phone.
     property string show: "all"
     property string openKey: ""
+    // As Mail's: the lists on the left open over the page in a small
+    // window, and in a smaller one the list and its details take turns.
+    readonly property bool narrow: width < 850
+    readonly property bool single: width < 680
+    property bool paneOpen: false
+    property bool detailOpen: false
+    readonly property bool showsDetail: !single || (detailOpen && current.key !== undefined)
+    onNarrowChanged: paneOpen = false
     property var current: ({})
     property var recent: []
     property var upcoming: []
@@ -67,11 +75,14 @@ Item {
         filterText = "";
     }
     function pick(k, v) {
+        paneOpen = false;
+        detailOpen = false;
         kind = k;
         value = v || "";
     }
     function open(key) {
         openKey = key;
+        detailOpen = true;
         load();
     }
     function load() {
@@ -274,6 +285,9 @@ Item {
                 Layout.fillWidth: true
                 Layout.leftMargin: 16
                 Layout.rightMargin: 12
+                narrow: page.narrow
+                paneOpen: page.paneOpen
+                onPaneToggled: page.paneOpen = !page.paneOpen
 
                 // Home
                 RowLayout {
@@ -286,19 +300,22 @@ Item {
                     MailButton {
                         kind: "primary"
                         size: "small"
-                        text: qsTr("New contact")
+                        text: ribbon.tight ? "" : qsTr("New contact")
+                        Accessible.name: qsTr("New contact")
                         iconName: "user-plus"
                         enabled: PeopleEngine.ready
                         Layout.rightMargin: 6
                         onClicked: page.newContact()
                     }
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Edit")
                         iconName: "new-mail"
                         enabled: page.current.key !== undefined && !page.current.readOnly
                         onClicked: page.editCurrent()
                     }
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Delete")
                         iconName: "trash"
                         enabled: page.current.key !== undefined && !page.current.readOnly
@@ -306,12 +323,14 @@ Item {
                     }
                     RibbonDivider {}
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: page.current.favourite ? qsTr("Unfavourite") : qsTr("Favourite")
                         iconName: "star"
                         enabled: page.current.key !== undefined && !page.current.readOnly
                         onClicked: PeopleEngine.setFavourite(page.current.key, !page.current.favourite)
                     }
                     CommandButton {
+                        iconOnly: ribbon.folded
                         id: groupButton
                         text: qsTr("Add to group")
                         iconName: "tag"
@@ -320,6 +339,7 @@ Item {
                     }
                     RibbonDivider {}
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Share contact")
                         iconName: "share-out"
                         enabled: page.current.key !== undefined
@@ -327,12 +347,14 @@ Item {
                     }
                     RibbonDivider {}
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Import")
                         iconName: "download"
                         enabled: PeopleEngine.ready
                         onClicked: importDialog.open()
                     }
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Export")
                         iconName: "upload"
                         enabled: page.rows.length > 0
@@ -342,6 +364,7 @@ Item {
                         Layout.fillWidth: true
                     }
                     SyncButton {
+                        iconOnly: ribbon.tight
                         canSync: PeopleEngine.canSync
                         syncing: PeopleEngine.syncing
                         onClicked: PeopleEngine.refresh()
@@ -356,6 +379,7 @@ Item {
                     anchors.rightMargin: 8
                     spacing: 2
                     SyncButton {
+                        iconOnly: ribbon.tight
                         canSync: PeopleEngine.canSync
                         syncing: PeopleEngine.syncing
                         onClicked: PeopleEngine.refresh()
@@ -375,17 +399,20 @@ Item {
                     anchors.rightMargin: 8
                     spacing: 2
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: page.sortOrder === "az" ? qsTr("Sort: A to Z") : qsTr("Sort: Z to A")
                         iconName: "sort-down"
                         onClicked: page.sortOrder = page.sortOrder === "az" ? "za" : "az"
                     }
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Show")
                         iconName: "filter"
                         menu: showMenu
                     }
                     RibbonDivider {}
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Accounts")
                         iconName: "people"
                         onClicked: page.manageAccounts()
@@ -403,16 +430,19 @@ Item {
                     anchors.rightMargin: 8
                     spacing: 2
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Help with People")
                         iconName: "question"
                         onClicked: Qt.openUrlExternally("https://help.wildos.io/using/people/")
                     }
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Report a problem")
                         iconName: "warning"
                         onClicked: Qt.openUrlExternally("wildos-report:mail")
                     }
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Send feedback")
                         iconName: "send"
                         onClicked: Qt.openUrlExternally("https://github.com/wildorigins/wildos/discussions")
@@ -427,117 +457,141 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Layout.rightMargin: 12
-                spacing: 10
+                spacing: page.narrow ? 0 : 10
 
                 // Everyone, favourites, groups and accounts.
-                ColumnLayout {
-                    Layout.preferredWidth: 236
-                    Layout.maximumWidth: 236
+                Item {
+                    Layout.preferredWidth: page.narrow ? 0 : 236
                     // As far in from the app bar as the list is from it.
-                    Layout.leftMargin: 10
+                    Layout.leftMargin: page.narrow ? 0 : 10
                     Layout.fillHeight: true
-                    spacing: 0
+                    visible: !page.narrow || page.paneOpen
+                    z: 2
 
-                    QQC.ScrollView {
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        Layout.topMargin: 6
-                        clip: true
-                        contentWidth: availableWidth
-                        QQC.ScrollBar.vertical: UI.ScrollBar {}
+                    // Not at the window's corner, so square at the foot.
+                    NavSheet {
+                        visible: page.narrow
+                        y: -10
+                        width: 236 + 12
+                        height: parent.height + 22
+                        maximised: true
+                    }
+                    // Clicking the page closes the lists opened over it.
+                    MouseArea {
+                        visible: page.narrow
+                        x: 248
+                        y: -10
+                        width: page.width
+                        height: parent.height + 22
+                        onClicked: page.paneOpen = false
+                    }
 
-                        ColumnLayout {
-                            width: parent.width
-                            spacing: 0
+                    ColumnLayout {
+                        width: 236
+                        height: parent.height
+                        spacing: 0
 
-                            NavRow {
-                                Layout.fillWidth: true
-                                iconName: "people"
-                                text: qsTr("All contacts")
-                                count: PeopleEngine.total
-                                current: page.kind === "all"
-                                onClicked: page.pick("all")
-                            }
-                            NavRow {
-                                Layout.fillWidth: true
-                                iconName: "star"
-                                text: qsTr("Favourites")
-                                count: PeopleEngine.favourites
-                                current: page.kind === "favourites"
-                                onClicked: page.pick("favourites")
-                            }
+                        QQC.ScrollView {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            Layout.topMargin: 6
+                            clip: true
+                            contentWidth: availableWidth
+                            QQC.ScrollBar.vertical: UI.ScrollBar {}
 
-                            NavHeading {
-                                id: groupsHeading
-                                Layout.fillWidth: true
-                                text: qsTr("Groups")
-                            }
-                            Repeater {
-                                model: groupsHeading.expanded ? PeopleEngine.groups : []
-                                delegate: NavRow {
-                                    required property var modelData
+                            ColumnLayout {
+                                width: parent.width
+                                spacing: 0
+
+                                NavRow {
                                     Layout.fillWidth: true
-                                    iconName: "group"
-                                    text: modelData.name
-                                    count: modelData.count
-                                    current: page.kind === modelData.kind && page.value === modelData.value
-                                    onClicked: page.pick(modelData.kind, modelData.value)
-                                    onMenuRequested: keyboard => groupActions.openFor(modelData, keyboard ? this : null)
+                                    iconName: "people"
+                                    text: qsTr("All contacts")
+                                    count: PeopleEngine.total
+                                    current: page.kind === "all"
+                                    onClicked: page.pick("all")
                                 }
-                            }
-                            Item {
-                                id: newGroup
-                                visible: groupsHeading.expanded
-                                Layout.fillWidth: true
-                                implicitHeight: 30
-                                activeFocusOnTab: true
-                                Accessible.role: Accessible.Button
-                                Accessible.name: qsTr("New group")
-                                Accessible.onPressAction: groupEditor.start({})
-                                Keys.onReturnPressed: groupEditor.start({})
-                                Keys.onEnterPressed: groupEditor.start({})
-                                Keys.onSpacePressed: groupEditor.start({})
-                                Item {
-                                    anchors.fill: parent
-                                    anchors.leftMargin: 6
-                                    anchors.rightMargin: 6
-                                    visible: newGroup.activeFocus
-                                    UI.FocusRing {
-                                        anchors.margins: 0
-                                        targetRadius: UI.Style.radiusXs - 4
+                                NavRow {
+                                    Layout.fillWidth: true
+                                    iconName: "star"
+                                    text: qsTr("Favourites")
+                                    count: PeopleEngine.favourites
+                                    current: page.kind === "favourites"
+                                    onClicked: page.pick("favourites")
+                                }
+
+                                NavHeading {
+                                    id: groupsHeading
+                                    Layout.fillWidth: true
+                                    text: qsTr("Groups")
+                                }
+                                Repeater {
+                                    model: groupsHeading.expanded ? PeopleEngine.groups : []
+                                    delegate: NavRow {
+                                        required property var modelData
+                                        Layout.fillWidth: true
+                                        iconName: "group"
+                                        text: modelData.name
+                                        count: modelData.count
+                                        current: page.kind === modelData.kind && page.value === modelData.value
+                                        onClicked: page.pick(modelData.kind, modelData.value)
+                                        onMenuRequested: keyboard => groupActions.openFor(modelData, keyboard ? this : null)
                                     }
                                 }
-                                UI.Label {
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    x: 44
-                                    text: qsTr("New group")
-                                    size: 13
-                                    color: newGroupMouse.containsMouse ? UI.Style.ink : UI.Style.inkMuted
-                                }
-                                MouseArea {
-                                    id: newGroupMouse
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    cursorShape: Qt.PointingHandCursor
-                                    onClicked: groupEditor.start({})
-                                }
-                            }
-
-                            NavHeading {
-                                id: accountsHeading
-                                Layout.fillWidth: true
-                                text: qsTr("Accounts")
-                            }
-                            Repeater {
-                                model: accountsHeading.expanded ? PeopleEngine.books : []
-                                delegate: NavRow {
-                                    required property var modelData
+                                Item {
+                                    id: newGroup
+                                    visible: groupsHeading.expanded
                                     Layout.fillWidth: true
-                                    iconName: modelData.account ? "mail" : "computer"
-                                    text: modelData.name
-                                    count: modelData.count
-                                    current: page.kind === "book" && page.value === modelData.uid
-                                    onClicked: page.pick("book", modelData.uid)
+                                    implicitHeight: 30
+                                    activeFocusOnTab: true
+                                    Accessible.role: Accessible.Button
+                                    Accessible.name: qsTr("New group")
+                                    Accessible.onPressAction: groupEditor.start({})
+                                    Keys.onReturnPressed: groupEditor.start({})
+                                    Keys.onEnterPressed: groupEditor.start({})
+                                    Keys.onSpacePressed: groupEditor.start({})
+                                    Item {
+                                        anchors.fill: parent
+                                        anchors.leftMargin: 6
+                                        anchors.rightMargin: 6
+                                        visible: newGroup.activeFocus
+                                        UI.FocusRing {
+                                            anchors.margins: 0
+                                            targetRadius: UI.Style.radiusXs - 4
+                                        }
+                                    }
+                                    UI.Label {
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        x: 44
+                                        text: qsTr("New group")
+                                        size: 13
+                                        color: newGroupMouse.containsMouse ? UI.Style.ink : UI.Style.inkMuted
+                                    }
+                                    MouseArea {
+                                        id: newGroupMouse
+                                        anchors.fill: parent
+                                        hoverEnabled: true
+                                        cursorShape: Qt.PointingHandCursor
+                                        onClicked: groupEditor.start({})
+                                    }
+                                }
+
+                                NavHeading {
+                                    id: accountsHeading
+                                    Layout.fillWidth: true
+                                    text: qsTr("Accounts")
+                                }
+                                Repeater {
+                                    model: accountsHeading.expanded ? PeopleEngine.books : []
+                                    delegate: NavRow {
+                                        required property var modelData
+                                        Layout.fillWidth: true
+                                        iconName: modelData.account ? "mail" : "computer"
+                                        text: modelData.name
+                                        count: modelData.count
+                                        current: page.kind === "book" && page.value === modelData.uid
+                                        onClicked: page.pick("book", modelData.uid)
+                                    }
                                 }
                             }
                         }
@@ -546,7 +600,11 @@ Item {
 
                 // A to Z.
                 Rectangle {
+                    visible: !page.single || !page.showsDetail
                     Layout.preferredWidth: 340
+                    Layout.fillWidth: page.single
+                    Layout.leftMargin: page.narrow ? 16 : 0
+                    Layout.rightMargin: page.narrow && !page.single ? 10 : 0
                     Layout.fillHeight: true
                     radius: UI.Style.radiusPanel
                     color: MailStyle.pane
@@ -759,6 +817,8 @@ Item {
 
                 // The person chosen.
                 Rectangle {
+                    visible: page.showsDetail
+                    Layout.leftMargin: page.single ? 16 : 0
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     radius: UI.Style.radiusPanel
@@ -775,9 +835,21 @@ Item {
                         color: UI.Style.inkMuted
                     }
 
+                    UI.IconButton {
+                        id: backButton
+                        visible: page.single
+                        x: 10
+                        y: 8
+                        z: 1
+                        iconName: "back"
+                        tip: qsTr("Back")
+                        onClicked: page.detailOpen = false
+                    }
+
                     QQC.ScrollView {
                         id: details
                         anchors.fill: parent
+                        anchors.topMargin: page.single ? 34 : 0
                         visible: page.current.key !== undefined
                         clip: true
                         contentWidth: availableWidth

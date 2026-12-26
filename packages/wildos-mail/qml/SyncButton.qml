@@ -13,6 +13,7 @@ Item {
     property bool syncing: false
     property string tip: qsTr("Check for changes")
     property alias iconOnly: button.iconOnly
+    readonly property alias labelledWidth: button.labelledWidth
     signal clicked
 
     implicitWidth: button.implicitWidth

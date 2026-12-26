@@ -22,6 +22,14 @@ Item {
     property string view: "myday"
     property string filterText: ""
     property string openKey: ""
+    // As Mail's: the lists on the left open over the page in a small
+    // window, and in a smaller one the tasks and its details take turns.
+    readonly property bool narrow: width < 850
+    readonly property bool single: width < 680
+    property bool paneOpen: false
+    property bool detailOpen: false
+    readonly property bool showsDetail: !single || (detailOpen && current.key !== undefined)
+    onNarrowChanged: paneOpen = false
     property var current: ({})
     // Flagged messages, as Mail has them: [{key, subject, from, date}].
     property var flagged: []
@@ -72,6 +80,8 @@ Item {
         filterText = "";
     }
     function pick(v) {
+        paneOpen = false;
+        detailOpen = false;
         view = v;
         if (v === "flagged") {
             MailEngine.findFlagged();
@@ -238,6 +248,8 @@ Item {
         page.open(key);
         if (menu) {
             page.popupMenu(taskMenuEntries(), null);
+        } else {
+            page.detailOpen = true;
         }
     }
     function rowTicked(row, fromMail) {
@@ -297,6 +309,9 @@ Item {
                 Layout.fillWidth: true
                 Layout.leftMargin: 16
                 Layout.rightMargin: 12
+                narrow: page.narrow
+                paneOpen: page.paneOpen
+                onPaneToggled: page.paneOpen = !page.paneOpen
 
                 // Home
                 RowLayout {
@@ -309,19 +324,22 @@ Item {
                     UI.Button {
                         kind: "primary"
                         size: "small"
-                        text: qsTr("New task")
+                        text: ribbon.tight ? "" : qsTr("New task")
+                        Accessible.name: qsTr("New task")
                         iconName: "plus"
                         enabled: TasksEngine.ready
                         Layout.rightMargin: 6
                         onClicked: newTask.forceActiveFocus()
                     }
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: page.current.done ? qsTr("Mark as not done") : qsTr("Mark complete")
                         iconName: "check"
                         enabled: page.current.key !== undefined && !page.current.readOnly
                         onClicked: TasksEngine.setDone(page.current.key, !page.current.done)
                     }
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Important")
                         iconName: "star"
                         enabled: page.current.key !== undefined && !page.current.readOnly
@@ -329,6 +347,7 @@ Item {
                     }
                     RibbonDivider {}
                     CommandButton {
+                        iconOnly: ribbon.folded
                         id: dueButton
                         text: qsTr("Due date")
                         iconName: "calendar"
@@ -336,6 +355,7 @@ Item {
                         onClicked: page.popupMenu(page.dueEntries((d, a) => page.setDueFor(page.current.key, d, a), !!page.current.dueText), dueButton)
                     }
                     CommandButton {
+                        iconOnly: ribbon.folded
                         id: remindButton
                         text: qsTr("Remind me")
                         iconName: "bell"
@@ -343,6 +363,7 @@ Item {
                         onClicked: page.popupMenu(page.reminderEntries(d => TasksEngine.setReminder(page.current.key, d), page.current.reminder), remindButton)
                     }
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: page.current.myDay ? qsTr("Remove from My day") : qsTr("Add to My day")
                         iconName: "sun"
                         enabled: page.current.key !== undefined && !page.current.readOnly
@@ -350,6 +371,7 @@ Item {
                     }
                     RibbonDivider {}
                     CommandButton {
+                        iconOnly: ribbon.folded
                         id: moveButton
                         text: qsTr("Move to list")
                         iconName: "folder"
@@ -357,6 +379,7 @@ Item {
                         onClicked: page.popupMenu(page.moveEntries(page.current), moveButton)
                     }
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Delete")
                         iconName: "trash"
                         enabled: page.current.key !== undefined && !page.current.readOnly
@@ -366,6 +389,7 @@ Item {
                         Layout.fillWidth: true
                     }
                     SyncButton {
+                        iconOnly: ribbon.tight
                         canSync: TasksEngine.canSync
                         syncing: TasksEngine.syncing
                         onClicked: {
@@ -383,6 +407,7 @@ Item {
                     anchors.rightMargin: 8
                     spacing: 2
                     SyncButton {
+                        iconOnly: ribbon.tight
                         canSync: TasksEngine.canSync
                         syncing: TasksEngine.syncing
                         onClicked: TasksEngine.refresh()
@@ -402,17 +427,20 @@ Item {
                     anchors.rightMargin: 8
                     spacing: 2
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Sort")
                         iconName: "sort-down"
                         menu: sortMenu
                     }
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: prefs.showCompleted ? qsTr("Completed: shown") : qsTr("Completed: hidden")
                         iconName: "check"
                         onClicked: prefs.showCompleted = !prefs.showCompleted
                     }
                     RibbonDivider {}
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Accounts")
                         iconName: "people"
                         onClicked: page.manageAccounts()
@@ -430,16 +458,19 @@ Item {
                     anchors.rightMargin: 8
                     spacing: 2
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Help with Tasks")
                         iconName: "question"
                         onClicked: Qt.openUrlExternally("https://help.wildos.io/using/tasks/")
                     }
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Report a problem")
                         iconName: "warning"
                         onClicked: Qt.openUrlExternally("wildos-report:mail")
                     }
                     CommandButton {
+                        iconOnly: ribbon.folded
                         text: qsTr("Send feedback")
                         iconName: "send"
                         onClicked: Qt.openUrlExternally("https://github.com/wildorigins/wildos/discussions")
@@ -454,117 +485,144 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Layout.rightMargin: 12
-                spacing: 10
+                spacing: page.narrow ? 0 : 10
 
                 // The views and the lists.
-                ColumnLayout {
-                    Layout.preferredWidth: 236
-                    Layout.maximumWidth: 236
+                Item {
+                    Layout.preferredWidth: page.narrow ? 0 : 236
                     // As far in from the app bar as the list is from it.
-                    Layout.leftMargin: 10
+                    Layout.leftMargin: page.narrow ? 0 : 10
                     Layout.fillHeight: true
-                    spacing: 0
+                    visible: !page.narrow || page.paneOpen
+                    z: 2
 
-                    QQC.ScrollView {
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        Layout.topMargin: 6
-                        clip: true
-                        contentWidth: availableWidth
-                        QQC.ScrollBar.vertical: UI.ScrollBar {}
+                    // Not at the window's corner, so square at the foot.
+                    NavSheet {
+                        visible: page.narrow
+                        y: -10
+                        width: 236 + 12
+                        height: parent.height + 22
+                        maximised: true
+                    }
+                    // Clicking the page closes the lists opened over it.
+                    MouseArea {
+                        visible: page.narrow
+                        x: 248
+                        y: -10
+                        width: page.width
+                        height: parent.height + 22
+                        onClicked: page.paneOpen = false
+                    }
 
-                        ColumnLayout {
-                            width: parent.width
-                            spacing: 0
+                    ColumnLayout {
+                        width: 236
+                        height: parent.height
+                        spacing: 0
 
-                            Repeater {
-                                model: [
-                                    { id: "myday", name: qsTr("My day"), icon: "sun" },
-                                    { id: "important", name: qsTr("Important"), icon: "star" },
-                                    { id: "planned", name: qsTr("Planned"), icon: "calendar" },
-                                    { id: "all", name: qsTr("All tasks"), icon: "tasks" },
-                                    { id: "flagged", name: qsTr("Flagged email"), icon: "flag" }
-                                ]
-                                delegate: NavRow {
-                                    required property var modelData
-                                    Layout.fillWidth: true
-                                    iconName: modelData.icon
-                                    text: modelData.name
-                                    count: modelData.id === "flagged" ? page.flagged.length : TasksEngine.revision >= 0 ? TasksEngine.count(modelData.id) : 0
-                                    current: page.view === modelData.id
-                                    onClicked: page.pick(modelData.id)
-                                }
-                            }
+                        QQC.ScrollView {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            Layout.topMargin: 6
+                            clip: true
+                            contentWidth: availableWidth
+                            QQC.ScrollBar.vertical: UI.ScrollBar {}
 
-                            NavHeading {
-                                id: listsHeading
-                                Layout.fillWidth: true
-                                text: qsTr("Lists")
-                            }
-                            Repeater {
-                                model: listsHeading.expanded ? TasksEngine.lists : []
-                                delegate: NavRow {
-                                    id: listRow
-                                    required property var modelData
-                                    Layout.fillWidth: true
-                                    iconName: "folder"
-                                    text: modelData.name
-                                    count: modelData.count
-                                    current: page.view === modelData.uid
-                                    onClicked: page.pick(modelData.uid)
-                                    onMenuRequested: function (keyboard) {
-                                        page.pick(modelData.uid);
-                                        page.popupMenu(listMenuEntries(), keyboard ? listRow : null);
+                            ColumnLayout {
+                                width: parent.width
+                                spacing: 0
+
+                                Repeater {
+                                    model: [
+                                        { id: "myday", name: qsTr("My day"), icon: "sun" },
+                                        { id: "important", name: qsTr("Important"), icon: "star" },
+                                        { id: "planned", name: qsTr("Planned"), icon: "calendar" },
+                                        { id: "all", name: qsTr("All tasks"), icon: "tasks" },
+                                        { id: "flagged", name: qsTr("Flagged email"), icon: "flag" }
+                                    ]
+                                    delegate: NavRow {
+                                        required property var modelData
+                                        Layout.fillWidth: true
+                                        iconName: modelData.icon
+                                        text: modelData.name
+                                        count: modelData.id === "flagged" ? page.flagged.length : TasksEngine.revision >= 0 ? TasksEngine.count(modelData.id) : 0
+                                        current: page.view === modelData.id
+                                        onClicked: page.pick(modelData.id)
                                     }
                                 }
-                            }
-                            Item {
-                                visible: listsHeading.expanded
-                                Layout.fillWidth: true
-                                Layout.topMargin: 4
-                                implicitHeight: 30
-                                Row {
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    x: 16
-                                    spacing: 8
-                                    MailIcon {
+
+                                NavHeading {
+                                    id: listsHeading
+                                    Layout.fillWidth: true
+                                    text: qsTr("Lists")
+                                }
+                                Repeater {
+                                    model: listsHeading.expanded ? TasksEngine.lists : []
+                                    delegate: NavRow {
+                                        id: listRow
+                                        required property var modelData
+                                        Layout.fillWidth: true
+                                        iconName: "folder"
+                                        text: modelData.name
+                                        count: modelData.count
+                                        current: page.view === modelData.uid
+                                        onClicked: page.pick(modelData.uid)
+                                        onMenuRequested: function (keyboard) {
+                                            page.pick(modelData.uid);
+                                            page.popupMenu(listMenuEntries(), keyboard ? listRow : null);
+                                        }
+                                    }
+                                }
+                                Item {
+                                    visible: listsHeading.expanded
+                                    Layout.fillWidth: true
+                                    Layout.topMargin: 4
+                                    implicitHeight: 30
+                                    Row {
                                         anchors.verticalCenter: parent.verticalCenter
-                                        name: "plus"
-                                        size: 15
-                                        color: newListMouse.containsMouse ? UI.Style.iconInk : UI.Style.iconMuted
+                                        x: 16
+                                        spacing: 8
+                                        MailIcon {
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            name: "plus"
+                                            size: 15
+                                            color: newListMouse.containsMouse ? UI.Style.iconInk : UI.Style.iconMuted
+                                        }
+                                        UI.Label {
+                                            text: qsTr("New list")
+                                            size: 13
+                                            color: newListMouse.containsMouse ? UI.Style.ink : UI.Style.inkMuted
+                                        }
                                     }
-                                    UI.Label {
-                                        text: qsTr("New list")
-                                        size: 13
-                                        color: newListMouse.containsMouse ? UI.Style.ink : UI.Style.inkMuted
+                                    MouseArea {
+                                        id: newListMouse
+                                        anchors.fill: parent
+                                        hoverEnabled: true
+                                        cursorShape: Qt.PointingHandCursor
+                                        onClicked: listDialog.ask("")
                                     }
-                                }
-                                MouseArea {
-                                    id: newListMouse
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    cursorShape: Qt.PointingHandCursor
-                                    onClicked: listDialog.ask("")
                                 }
                             }
                         }
-                    }
 
-                    SyncNote {
-                        Layout.fillWidth: true
-                        Layout.leftMargin: 10
-                        Layout.rightMargin: 10
-                        Layout.topMargin: 8
-                        iconName: "sync"
-                        iconColor: UI.Style.iconInk
-                        title: TasksEngine.lists.some(l => l.account) ? qsTr("Synced with your accounts") : qsTr("Kept on this PC")
-                        detail: TasksEngine.lists.some(l => l.account) ? qsTr("Tasks follow you to your phone") : qsTr("Add an account to see them on your phone")
-                        onClicked: page.manageAccounts()
+                        SyncNote {
+                            Layout.fillWidth: true
+                            Layout.leftMargin: 10
+                            Layout.rightMargin: 10
+                            Layout.topMargin: 8
+                            iconName: "sync"
+                            iconColor: UI.Style.iconInk
+                            title: TasksEngine.lists.some(l => l.account) ? qsTr("Synced with your accounts") : qsTr("Kept on this PC")
+                            detail: TasksEngine.lists.some(l => l.account) ? qsTr("Tasks follow you to your phone") : qsTr("Add an account to see them on your phone")
+                            onClicked: page.manageAccounts()
+                        }
                     }
                 }
 
                 // The tasks.
                 Rectangle {
+                    visible: !page.single || !page.showsDetail
+                    Layout.leftMargin: page.narrow ? 16 : 0
+                    Layout.rightMargin: page.narrow && !page.single ? 10 : 0
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     radius: UI.Style.radiusPanel
@@ -853,7 +911,10 @@ Item {
 
                 // The task chosen.
                 Rectangle {
-                    Layout.preferredWidth: 340
+                    visible: page.showsDetail
+                    Layout.preferredWidth: page.narrow ? 300 : 340
+                    Layout.fillWidth: page.single
+                    Layout.leftMargin: page.single ? 16 : 0
                     Layout.fillHeight: true
                     radius: UI.Style.radiusPanel
                     color: MailStyle.pane
@@ -872,8 +933,20 @@ Item {
                         color: UI.Style.inkMuted
                     }
 
+                    UI.IconButton {
+                        id: backButton
+                        visible: page.single
+                        x: 10
+                        y: 8
+                        z: 1
+                        iconName: "back"
+                        tip: qsTr("Back")
+                        onClicked: page.detailOpen = false
+                    }
+
                     ColumnLayout {
                         anchors.fill: parent
+                        anchors.topMargin: page.single ? 34 : 0
                         visible: page.current.key !== undefined
                         spacing: 0
 

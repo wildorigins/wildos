@@ -578,6 +578,8 @@ Item {
                 RowLayout {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
+                    // In line with the ribbon when nothing is left of the days.
+                    Layout.leftMargin: window.narrow && !window.sideShown ? 16 : 0
                     Layout.rightMargin: 12
                     spacing: 12
                     visible: !window.showSettings
@@ -762,8 +764,8 @@ Item {
                 CalendarSettings {
                     id: settingsPage
                     visible: window.showSettings
-                    Layout.leftMargin: 7
-                    Layout.topMargin: 7
+                    Layout.leftMargin: 12
+                    Layout.topMargin: 12
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.rightMargin: 12

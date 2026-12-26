@@ -1712,8 +1712,8 @@ UI.AppWindow {
                         id: settingsPage
                         // As far from the bar and the search box as from
                         // the window's other two edges.
-                        Layout.leftMargin: 7
-                        Layout.topMargin: 7
+                        Layout.leftMargin: 12
+                        Layout.topMargin: 12
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         visible: window.showSettings

@@ -60,6 +60,7 @@ for part in "$@"; do
     servers) run servers ;;
     hover) run hover ;;
     folders) run folders ;;
+    smallpages) run smallpages ;;
     settingshover) run settingshover ;;
     signatures) run signatures ;;
     sender)

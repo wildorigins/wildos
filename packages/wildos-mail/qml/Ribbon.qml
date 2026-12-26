@@ -12,6 +12,24 @@ ColumnLayout {
 
     property var tabs: [{ id: "home", name: qsTr("Home") }, { id: "sendreceive", name: qsTr("Send / Receive") }, { id: "view", name: qsTr("View") }, { id: "help", name: qsTr("Help") }]
     property string current: "home"
+    // In a small window the lists on the left open over the page from a
+    // button before the tabs, as Mail's folders do.
+    property bool narrow: false
+    property bool paneOpen: false
+    signal paneToggled()
+    // The names go when they no longer all fit, leaving the icons.
+    readonly property bool folded: {
+        const row = Array.from(card.children).find(c => c.visible && c.spacing !== undefined);
+        let needed = 16;
+        for (const item of row ? row.children : []) {
+            if (item.visible) {
+                needed += (item.labelledWidth ?? item.implicitWidth) + (item.Layout.rightMargin || 0) + (item.Layout.leftMargin || 0) + row.spacing;
+            }
+        }
+        return needed > card.width;
+    }
+    // Near the smallest window even the main button and Sync are icons.
+    readonly property bool tight: width < 540
     default property alias content: card.data
 
     spacing: 2
@@ -20,6 +38,14 @@ ColumnLayout {
         leftPadding: 4
         spacing: 22
 
+        CommandButton {
+            visible: ribbon.narrow
+            anchors.verticalCenter: parent.verticalCenter
+            iconOnly: true
+            iconName: "list"
+            tip: ribbon.paneOpen ? qsTr("Hide the lists") : qsTr("Show the lists")
+            onClicked: ribbon.paneToggled()
+        }
         Repeater {
             model: ribbon.tabs
             delegate: Item {

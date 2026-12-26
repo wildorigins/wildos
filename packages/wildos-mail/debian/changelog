@@ -1,3 +1,13 @@
+wildos-mail (0.2.73) trixie; urgency=medium
+
+  * People and Tasks fold in a small window as Mail does: the ribbon keeps its
+    icons, the lists on the left open from a button, and in a smaller window
+    the list and its details take turns (D362).
+  * Calendar keeps its gap on the left in a small window, and Settings has the
+    same gap on every side (D362).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 26 Dec 2026 13:40:00 +0000
+
 wildos-mail (0.2.72) trixie; urgency=medium
 
   * The sections in Settings, the choices for a new account and a folded

@@ -39,7 +39,7 @@ Depends:
  gpg,
  gpg-agent,
  pinentry-qt | pinentry-gnome3 | pinentry-gtk2 | pinentry-x11,
- wildos-ui (>= 0.1.93),
+ wildos-ui (>= 0.1.98),
  evolution-data-server-common,
  dconf-gsettings-backend | gsettings-backend,
  qml6-module-qtcore,
