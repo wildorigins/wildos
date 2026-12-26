@@ -31,10 +31,10 @@ Item {
         // never lights two items. It comes before the colour so it sees
         // the change in hover first.
         Behavior on color {
-            enabled: mouse.containsMouse
+            enabled: rowHover.hovered
             ColorAnimation { duration: UI.Style.hoverDuration }
         }
-        color: mouse.pressed ? UI.Style.surfacePressed : mouse.containsMouse || remove.hovered ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+        color: mouse.pressed ? UI.Style.surfacePressed : rowHover.hovered || remove.hovered ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
 
         UI.FocusRing {
             visible: row.activeFocus
@@ -42,6 +42,11 @@ Item {
         }
     }
 
+    // A label cut short takes the pointer from the area below for its tooltip.
+    HoverHandler {
+        id: rowHover
+        enabled: mouse.enabled
+    }
     MouseArea {
         id: mouse
         anchors.fill: parent
@@ -86,7 +91,7 @@ Item {
             iconName: "x"
             iconSize: 14
             tip: qsTr("Remove from the list")
-            opacity: mouse.containsMouse || hovered || activeFocus || row.activeFocus ? 1 : 0
+            opacity: rowHover.hovered || hovered || activeFocus || row.activeFocus ? 1 : 0
             onClicked: row.removeRequested()
         }
     }

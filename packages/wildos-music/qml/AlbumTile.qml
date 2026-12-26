@@ -43,10 +43,10 @@ Item {
         // never lights two items. It comes before the colour so it sees
         // the change in hover first.
         Behavior on color {
-            enabled: mouse.containsMouse
+            enabled: rowHover.hovered
             ColorAnimation { duration: UI.Style.hoverDuration }
         }
-        color: mouse.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+        color: rowHover.hovered ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
 
         // On the plate itself, which already stands 8px clear of the cover.
         UI.FocusRing {
@@ -66,6 +66,11 @@ Item {
         placeholder: tile.placeholder
     }
 
+    // A label cut short takes the pointer from the area below for its tooltip.
+    HoverHandler {
+        id: rowHover
+        enabled: mouse.enabled
+    }
     MouseArea {
         id: mouse
         anchors.fill: parent
@@ -93,7 +98,7 @@ Item {
         height: 40
         radius: 20
         color: MusicStyle.playDisc
-        opacity: mouse.containsMouse || playMouse.containsMouse ? 1 : 0
+        opacity: rowHover.hovered || playMouse.containsMouse ? 1 : 0
         visible: opacity > 0
         Behavior on opacity {
             NumberAnimation { duration: UI.Style.motionFast }

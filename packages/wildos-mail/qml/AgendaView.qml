@@ -60,14 +60,19 @@ Item {
                             Layout.fillWidth: true
                             implicitHeight: Math.max(48, content.implicitHeight + 16)
                             radius: UI.Style.radiusXs
-                            color: rowMouse.pressed ? UI.Style.surfacePressed : current ? UI.Style.surfaceSelected : rowMouse.containsMouse ? MailStyle.paneHover : MailStyle.paneHoverClear
+                            color: rowMouse.pressed ? UI.Style.surfacePressed : current ? UI.Style.surfaceSelected : rowHover.hovered ? MailStyle.paneHover : MailStyle.paneHoverClear
                             border.width: rowMouse.activeFocus ? 2 : 0
                             border.color: UI.Style.accent
                             Behavior on color {
-                                enabled: rowMouse.containsMouse
+                                enabled: rowHover.hovered
                                 ColorAnimation { duration: UI.Style.hoverDuration }
                             }
 
+                            // A label cut short takes the pointer from the area below for its tooltip.
+                            HoverHandler {
+                                id: rowHover
+                                enabled: rowMouse.enabled
+                            }
                             MouseArea {
                                 id: rowMouse
                                 anchors.fill: parent

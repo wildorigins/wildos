@@ -1,3 +1,10 @@
+wildos-pdf (0.1.31) trixie; urgency=medium
+
+  * A recent file whose name is cut short stays highlighted while the pointer is
+    over the name.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 26 Dec 2026 10:00:00 +0000
+
 wildos-pdf (0.1.30) trixie; urgency=medium
 
   * No longer wakes the processor 60 times a second while it is open and

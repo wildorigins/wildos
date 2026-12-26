@@ -26,10 +26,10 @@ Rectangle {
     // never lights two items. It comes before the colour so it sees
     // the change in hover first.
     Behavior on color {
-        enabled: mouse.containsMouse
+        enabled: over.hovered
         ColorAnimation { duration: UI.Style.hoverDuration }
     }
-    color: picked ? BackupStyle.rowSelected : mouse.containsMouse ? BackupStyle.rowHover : "transparent"
+    color: picked ? BackupStyle.rowSelected : over.hovered ? BackupStyle.rowHover : "transparent"
     Accessible.role: Accessible.ListItem
     Accessible.name: entry.name
     Accessible.selected: picked
@@ -46,6 +46,11 @@ Rectangle {
         border.color: UI.Style.accent
     }
 
+    // A label cut short takes the pointer from the area below for its tooltip.
+    HoverHandler {
+        id: over
+        enabled: mouse.enabled
+    }
     MouseArea {
         id: mouse
         anchors.fill: parent

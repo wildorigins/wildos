@@ -77,10 +77,10 @@ ColumnLayout {
                         // never lights two items. It comes before the colour so it sees
                         // the change in hover first.
                         Behavior on color {
-                            enabled: sigMouse.containsMouse
+                            enabled: sigHover.hovered
                             ColorAnimation { duration: UI.Style.hoverDuration }
                         }
-                        color: chosen ? UI.Style.surfaceSelected : sigMouse.containsMouse ? MailStyle.paneHover : MailStyle.paneHoverClear
+                        color: chosen ? UI.Style.surfaceSelected : sigHover.hovered ? MailStyle.paneHover : MailStyle.paneHoverClear
                         Rectangle {
                             visible: sigRow.chosen
                             width: 3
@@ -88,6 +88,11 @@ ColumnLayout {
                             radius: 1.5
                             anchors.verticalCenter: parent.verticalCenter
                             color: UI.Style.accent
+                        }
+                        // A label cut short takes the pointer from the area below for its tooltip.
+                        HoverHandler {
+                            id: sigHover
+                            enabled: sigMouse.enabled
                         }
                         MouseArea {
                             id: sigMouse

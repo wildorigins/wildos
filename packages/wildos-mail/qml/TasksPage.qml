@@ -982,6 +982,11 @@ Item {
                                                 steps[index].done = !steps[index].done;
                                                 TasksEngine.setSteps(page.current.key, steps);
                                             }
+                                            // A label cut short takes the pointer from the area below for its tooltip.
+                                            HoverHandler {
+                                                id: stepHover
+                                                enabled: stepMouse.enabled
+                                            }
                                             MouseArea {
                                                 id: stepMouse
                                                 anchors.fill: parent
@@ -1019,7 +1024,7 @@ Item {
                                                 }
                                                 UI.IconButton {
                                                     id: removeStep
-                                                    visible: (stepMouse.containsMouse || removeStep.hovered) && !page.current.readOnly
+                                                    visible: (stepHover.hovered || removeStep.hovered) && !page.current.readOnly
                                                     implicitWidth: 26
                                                     implicitHeight: 26
                                                     iconName: "close"

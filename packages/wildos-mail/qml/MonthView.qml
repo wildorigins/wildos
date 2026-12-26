@@ -77,7 +77,7 @@ Item {
                 readonly property int room: Math.max(0, Math.floor((height - 34) / 18))
                 width: view.cellWidth
                 height: view.cellHeight
-                color: today ? UI.Style.accentSoft : cellMouse.containsMouse ? MailStyle.paneHover : "transparent"
+                color: today ? UI.Style.accentSoft : cellHover.hovered ? MailStyle.paneHover : "transparent"
 
                 Rectangle {
                     anchors.top: parent.top
@@ -90,6 +90,11 @@ Item {
                     width: 1
                     height: parent.height
                     color: UI.Style.borderSubtle
+                }
+                // A label cut short takes the pointer from the area below for its tooltip.
+                HoverHandler {
+                    id: cellHover
+                    enabled: cellMouse.enabled
                 }
                 MouseArea {
                     id: cellMouse

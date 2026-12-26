@@ -86,12 +86,17 @@ ListView {
             // never lights two items. It comes before the colour so it sees
             // the change in hover first.
             Behavior on color {
-                enabled: mouse.containsMouse
+                enabled: rowHover.hovered
                 ColorAnimation { duration: UI.Style.hoverDuration }
             }
-            color: row.isCurrent ? UI.Style.surfaceSelected : mouse.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+            color: row.isCurrent ? UI.Style.surfaceSelected : rowHover.hovered ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
         }
 
+        // A label cut short takes the pointer from the area below for its tooltip.
+        HoverHandler {
+            id: rowHover
+            enabled: mouse.enabled
+        }
         MouseArea {
             id: mouse
             anchors.fill: parent

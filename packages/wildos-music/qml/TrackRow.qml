@@ -35,12 +35,17 @@ Item {
         // never lights two items. It comes before the colour so it sees
         // the change in hover first.
         Behavior on color {
-            enabled: mouse.containsMouse
+            enabled: rowHover.hovered
             ColorAnimation { duration: UI.Style.hoverDuration }
         }
-        color: row.isCurrent || row.selected ? UI.Style.surfaceSelected : mouse.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+        color: row.isCurrent || row.selected ? UI.Style.surfaceSelected : rowHover.hovered ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
     }
 
+    // A label cut short takes the pointer from the area below for its tooltip.
+    HoverHandler {
+        id: rowHover
+        enabled: mouse.enabled
+    }
     MouseArea {
         id: mouse
         anchors.fill: parent
@@ -71,20 +76,20 @@ Item {
 
             UI.Label {
                 anchors.centerIn: parent
-                visible: !row.isCurrent && !mouse.containsMouse && !playHere.hovered
+                visible: !row.isCurrent && !rowHover.hovered && !playHere.hovered
                 text: row.number > 0 ? row.number : ""
                 size: 13
                 color: UI.Style.inkSubtle
             }
             Bars {
                 anchors.centerIn: parent
-                visible: row.isCurrent && !mouse.containsMouse && !playHere.hovered
+                visible: row.isCurrent && !rowHover.hovered && !playHere.hovered
                 running: Player.playing
             }
             ToolButton {
                 id: playHere
                 anchors.centerIn: parent
-                visible: mouse.containsMouse || hovered
+                visible: rowHover.hovered || hovered
                 side: 26
                 iconSize: 13
                 iconName: row.isCurrent && Player.playing ? "pause" : "play"

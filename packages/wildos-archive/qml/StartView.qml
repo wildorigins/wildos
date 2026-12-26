@@ -78,7 +78,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 48
                 radius: 6
-                color: rowMouse.pressed ? ArchiveStyle.rowPressed : rowMouse.containsMouse ? ArchiveStyle.rowHover : "transparent"
+                color: rowMouse.pressed ? ArchiveStyle.rowPressed : over.hovered ? ArchiveStyle.rowHover : "transparent"
                 activeFocusOnTab: true
                 Accessible.role: Accessible.Button
                 Accessible.name: modelData.name
@@ -98,6 +98,11 @@ Item {
                     border.color: UI.Style.accent
                 }
 
+                // A label cut short takes the pointer from the area below for its tooltip.
+                HoverHandler {
+                    id: over
+                    enabled: rowMouse.enabled
+                }
                 MouseArea {
                     id: rowMouse
                     anchors.fill: parent
@@ -153,7 +158,7 @@ Item {
                         iconSize: 14
                         iconName: "x"
                         tip: qsTr("Remove from the list")
-                        opacity: rowMouse.containsMouse || hovered || activeFocus || recentRow.activeFocus ? 1 : 0
+                        opacity: over.hovered || hovered || activeFocus || recentRow.activeFocus ? 1 : 0
                         onClicked: ArchiveApp.removeRecent(recentRow.modelData.path)
                     }
                 }

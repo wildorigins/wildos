@@ -68,8 +68,13 @@ Item {
         anchors.leftMargin: 16
         anchors.rightMargin: 16
         radius: 6
-        color: mouse.pressed ? ArchiveStyle.rowPressed : row.checked ? ArchiveStyle.rowSelected : mouse.containsMouse ? ArchiveStyle.rowHover : "transparent"
+        color: mouse.pressed ? ArchiveStyle.rowPressed : row.checked ? ArchiveStyle.rowSelected : over.hovered ? ArchiveStyle.rowHover : "transparent"
 
+        // A label cut short takes the pointer from the area below for its tooltip.
+        HoverHandler {
+            id: over
+            enabled: mouse.enabled
+        }
         MouseArea {
             id: mouse
             anchors.fill: parent

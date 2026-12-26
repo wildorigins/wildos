@@ -129,9 +129,14 @@ Item {
                         Layout.fillWidth: true
                         implicitHeight: 54
                         radius: UI.Style.radiusSm
-                        color: tileMouse.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceRaised
+                        color: tileHover.hovered ? UI.Style.surfaceHover : UI.Style.surfaceRaised
                         border.width: 1
                         border.color: UI.Style.borderSubtle
+                        // A label cut short takes the pointer from the area below for its tooltip.
+                        HoverHandler {
+                            id: tileHover
+                            enabled: tileMouse.enabled
+                        }
                         MouseArea {
                             id: tileMouse
                             anchors.fill: parent

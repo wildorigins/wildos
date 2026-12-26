@@ -32,7 +32,7 @@ Rectangle {
 
     height: 52
     radius: UI.Style.radiusXs
-    color: mouse.containsMouse || activeFocus ? MailStyle.paneHover : "transparent"
+    color: rowHover.hovered || activeFocus ? MailStyle.paneHover : "transparent"
     border.width: 1
     border.color: activeFocus ? UI.Style.accent : UI.Style.borderSubtle
 
@@ -61,6 +61,11 @@ Rectangle {
         return file.length > 0 ? { "text/uri-list": file + "\r\n", "application/x-wildos-mail-attachment": tile.name } : null;
     }
 
+    // A label cut short takes the pointer from the area below for its tooltip.
+    HoverHandler {
+        id: rowHover
+        enabled: mouse.enabled
+    }
     MouseArea {
         id: mouse
         property point from

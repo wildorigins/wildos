@@ -259,7 +259,7 @@ Rectangle {
                     anchors.fill: parent
                     radius: UI.Style.radiusXs
                     color: entry.isCurrent || (queue.activeFocus && panel.cursor === entry.index) ? UI.Style.surfaceSelected
-                         : rowMouse.containsMouse ? UI.Style.surfaceHover : "transparent"
+                         : rowHover.hovered ? UI.Style.surfaceHover : "transparent"
 
                     // Inside the row: the list clips, and the rows touch.
                     UI.FocusRing {
@@ -269,6 +269,11 @@ Rectangle {
                     }
                 }
 
+                // A label cut short takes the pointer from the area below for its tooltip.
+                HoverHandler {
+                    id: rowHover
+                    enabled: rowMouse.enabled
+                }
                 MouseArea {
                     id: rowMouse
                     anchors.fill: parent
@@ -325,7 +330,7 @@ Rectangle {
                         }
                     }
                     Item {
-                        visible: queue.count > 1 && (rowMouse.containsMouse || gripMouse.containsMouse || gripMouse.pressed || takeOut.hovered)
+                        visible: queue.count > 1 && (rowHover.hovered || gripMouse.containsMouse || gripMouse.pressed || takeOut.hovered)
                         Layout.preferredWidth: 24
                         Layout.preferredHeight: 28
                         Accessible.role: Accessible.Grouping
@@ -377,7 +382,7 @@ Rectangle {
                     }
                     ToolButton {
                         id: takeOut
-                        visible: !entry.isCurrent && (rowMouse.containsMouse || hovered || gripMouse.containsMouse || gripMouse.pressed)
+                        visible: !entry.isCurrent && (rowHover.hovered || hovered || gripMouse.containsMouse || gripMouse.pressed)
                         side: 28
                         iconSize: 14
                         iconName: "x"

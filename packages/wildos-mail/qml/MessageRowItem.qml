@@ -60,7 +60,7 @@ Item {
     signal dragEnded()
 
     readonly property bool current: isSelected
-    readonly property bool hovered: mouse.containsMouse || actions.hovered
+    readonly property bool hovered: rowHover.hovered || actions.hovered
     readonly property bool compact: MailPrefs.density === "compact"
     readonly property real gap: MailPrefs.density === "roomy" ? 12 : compact ? 4 : 8
     readonly property real textScale: MailPrefs.textScale
@@ -109,6 +109,8 @@ Item {
         anchors.fill: parent
         anchors.leftMargin: 6
         anchors.rightMargin: 6
+        // Keeps highlighted neighbours apart.
+        anchors.bottomMargin: 1
         radius: UI.Style.radiusXs
         opacity: content.opacity
         // Hover is neutral and always fainter than the selection, which
@@ -118,12 +120,12 @@ Item {
         // lights two rows. It comes before the colour so it sees the change
         // in hover first.
         Behavior on color {
-            enabled: mouse.containsMouse && !row.current
+            enabled: rowHover.hovered && !row.current
             ColorAnimation { duration: UI.Style.rowHoverDuration }
         }
         readonly property color hoverFill: MailStyle.paneHover
         color: row.current ? (row.listActive ? UI.Style.accentAlpha(0.20, 0.12) : UI.Style.surfaceSelected)
-            : mouse.containsMouse ? hoverFill : Qt.alpha(hoverFill, 0)
+            : rowHover.hovered ? hoverFill : Qt.alpha(hoverFill, 0)
 
         Rectangle {
             visible: row.unread && !(row.current && row.listActive)
@@ -165,6 +167,11 @@ Item {
         property var keys: []
     }
 
+    // A label cut short takes the pointer from the area below for its tooltip.
+    HoverHandler {
+        id: rowHover
+        enabled: mouse.enabled
+    }
     MouseArea {
         id: mouse
         anchors.fill: parent

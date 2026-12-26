@@ -33,10 +33,15 @@ Rectangle {
 
     implicitHeight: layout.implicitHeight + 20
     radius: 8
-    color: mouse.containsMouse ? BackupStyle.rowHover : "transparent"
+    color: over.hovered ? BackupStyle.rowHover : "transparent"
     Accessible.role: Accessible.ListItem
     Accessible.name: when.text + ". " + what.text
 
+    // A label cut short takes the pointer from the area below for its tooltip.
+    HoverHandler {
+        id: over
+        enabled: mouse.enabled
+    }
     MouseArea {
         id: mouse
         anchors.fill: parent

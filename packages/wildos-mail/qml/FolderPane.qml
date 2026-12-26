@@ -248,11 +248,11 @@ Item {
                     // along the list never lights two rows. It comes before
                     // the colour so it sees the change in hover first.
                     Behavior on color {
-                        enabled: mouse.containsMouse && !row.current
+                        enabled: rowHover.hovered && !row.current
                         ColorAnimation { duration: UI.Style.rowHoverDuration }
                     }
                     readonly property color hoverFill: UI.Style.contrast ? UI.Style.surfaceHover : UI.Style.layer(0.05, false, 0.04)
-                    color: drop.containsDrag || row.current ? UI.Style.accentAlpha(0.20, 0.12) : mouse.containsMouse ? hoverFill : Qt.alpha(hoverFill, 0)
+                    color: drop.containsDrag || row.current ? UI.Style.accentAlpha(0.20, 0.12) : rowHover.hovered ? hoverFill : Qt.alpha(hoverFill, 0)
                     border.width: drop.containsDrag ? 1 : 0
                     border.color: UI.Style.accent
 
@@ -339,6 +339,11 @@ Item {
                     color: UI.Style.accent
                 }
 
+                // A label cut short takes the pointer from the area below for its tooltip.
+                HoverHandler {
+                    id: rowHover
+                    enabled: mouse.enabled
+                }
                 MouseArea {
                     id: mouse
                     anchors.fill: parent
@@ -487,7 +492,7 @@ Item {
                     x: 44
                     text: row.name
                     size: 13
-                    color: mouse.containsMouse ? UI.Style.accentHover : UI.Style.accent
+                    color: rowHover.hovered ? UI.Style.accentHover : UI.Style.accent
                 }
             }
 

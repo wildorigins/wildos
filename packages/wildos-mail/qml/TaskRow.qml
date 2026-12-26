@@ -56,12 +56,17 @@ Rectangle {
     radius: UI.Style.radiusSm
     // Rows are soft cards on the white list (MailTasksLight.dc); the one open
     // in the details takes the accent, as the open message does in Mail.
-    color: current ? UI.Style.accentAlpha(0.20, 0.12) : rowMouse.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceRest
+    color: current ? UI.Style.accentAlpha(0.20, 0.12) : rowHover.hovered ? UI.Style.surfaceHover : UI.Style.surfaceRest
     border.width: 1
     border.color: UI.Style.borderSubtle
     Accessible.role: Accessible.ListItem
     Accessible.name: fromMail ? qsTr("From email: %1").arg(task.subject || "") : task.title || ""
 
+    // A label cut short takes the pointer from the area below for its tooltip.
+    HoverHandler {
+        id: rowHover
+        enabled: rowMouse.enabled
+    }
     MouseArea {
         id: rowMouse
         anchors.fill: parent
