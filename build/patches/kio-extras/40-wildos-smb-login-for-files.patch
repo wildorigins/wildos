@@ -1,0 +1,77 @@
+Description: Ask for a login when reading or writing a file, too
+ Only listing and stat asked for one. A worker that opened a file without a
+ login being held reported it as gone, as Windows answers EINVAL to a guest.
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: no
+
+--- a/smb/kio_smb_auth.cpp
++++ b/smb/kio_smb_auth.cpp
+@@ -92,6 +92,20 @@
+     return KIO::ERR_USER_CANCELED;
+ }
+ 
++int SMBWorker::statWithLogin(SMBUrl &url, struct stat *st)
++{
++    const int err = cache_stat(url, st);
++    const bool hidden = isShareHiddenFromGuest(url, err);
++    if (!isLoginRefused(err) && !hidden) {
++        return err;
++    }
++    const int passwordError = hidden ? checkPasswordForHiddenShare(url) : checkPassword(url);
++    if (passwordError != KJob::NoError) {
++        return EACCES;
++    }
++    return cache_stat(url, st);
++}
++
+ int SMBWorker::checkPassword(SMBUrl &url)
+ {
+     qCDebug(KIO_SMB_LOG) << "checkPassword for " << url;
+--- a/smb/kio_smb_file.cpp
++++ b/smb/kio_smb_file.cpp
+@@ -37,7 +37,7 @@
+ 
+     // Stat
+     SMBUrl url = kurl;
+-    int errNum = cache_stat(url, &st);
++    int errNum = statWithLogin(url, &st);
+     if (errNum != 0) {
+         if (errNum == EACCES) {
+             return WorkerResult::fail(KIO::ERR_ACCESS_DENIED, url.toDisplayString());
+@@ -141,11 +141,8 @@
+     // or else this assignment fails
+     m_openUrl = kurl;
+ 
+-    // FIXME authentication is missing here. when starting a FileJob without first otherwise accessing the path
+-    // to cache credentials this results in failure to open the file... should do the auth dance from browse here
+-
+     // Stat
+-    errNum = cache_stat(m_openUrl, &st);
++    errNum = statWithLogin(m_openUrl, &st);
+     if (errNum != 0) {
+         if (errNum == EACCES) {
+             return WorkerResult::fail(KIO::ERR_ACCESS_DENIED, m_openUrl.toDisplayString());
+@@ -301,7 +298,7 @@
+ 
+     qCDebug(KIO_SMB_LOG) << kurl << flags;
+ 
+-    errNum = cache_stat(m_current_url, &st);
++    errNum = statWithLogin(m_current_url, &st);
+     exists = (errNum == 0);
+     if (exists && !(flags & KIO::Overwrite) && !(flags & KIO::Resume)) {
+         if (S_ISDIR(st.st_mode)) {
+--- a/smb/kio_smb.h
++++ b/smb/kio_smb.h
+@@ -131,6 +131,12 @@
+      */
+     int checkPasswordForHiddenShare(SMBUrl &url);
+ 
++    /**
++     * cache_stat() that asks for a login when the server wants one, as
++     * listDir() and stat() do, and puts the user in the url.
++     */
++    int statWithLogin(SMBUrl &url, struct stat *st);
++
+     //---------------------------------------------
+     // Cache functions (kio_smb_auth.cpp)
+     //---------------------------------------------
