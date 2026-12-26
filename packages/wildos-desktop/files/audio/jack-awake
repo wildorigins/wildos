@@ -1,0 +1,88 @@
+#!/usr/bin/python3 -I
+"""Keeps a laptop's sound chip awake while something is in its headphone socket.
+
+On the Dell XPS 13 9310 (Tiger Lake SOF sound with a Realtek ALC289) the chip
+sleeps a second or two after the last sound, and powered speakers in the
+socket then hiss and crackle until the next one. snd_hda_intel's power_save
+does not reach SOF, so the devices' own power/control is set. Awake it costs
+about a quarter of a watt, so it sleeps as usual while the socket is empty.
+
+Found, measured and first fixed by 6y6oH (#564).
+"""
+import fcntl
+import glob
+import os
+import select
+import struct
+import sys
+import time
+
+EV_SW = 5
+SW_HEADPHONE_INSERT = 2
+SW_LINEOUT_INSERT = 6
+SW_VIDEOOUT_INSERT = 8
+SOCKETS = 1 << SW_HEADPHONE_INSERT | 1 << SW_LINEOUT_INSERT
+EVENT = struct.Struct("llHHi")
+SYS = os.environ.get("WILDOS_SYS", "/sys")
+DEV = os.environ.get("WILDOS_DEV", "/dev")
+
+
+def eviocgsw(size):
+    return 2 << 30 | size << 16 | ord("E") << 8 | 0x1B
+
+
+def sockets():
+    """The input devices of the sound card's own sockets."""
+    found = []
+    for switches in glob.glob(f"{SYS}/class/sound/card*/input*/capabilities/sw"):
+        with open(switches) as f:
+            able = int(f.read().split()[-1], 16)
+        # HDMI and DisplayPort say line out as well as video out.
+        if able & SOCKETS and not able & 1 << SW_VIDEOOUT_INSERT:
+            folder = os.path.dirname(os.path.dirname(switches))
+            found += [os.path.basename(e) for e in glob.glob(f"{folder}/event*")]
+    return sorted(set(found))
+
+
+def plugged(fd):
+    state = bytearray(8)
+    fcntl.ioctl(fd, eviocgsw(len(state)), state)
+    return bool(int.from_bytes(state, "little") & SOCKETS)
+
+
+def keep_awake(awake):
+    cards = {os.path.realpath(c) for c in glob.glob(f"{SYS}/bus/pci/drivers/sof-audio-pci-intel-*/0000:*")}
+    for device in sorted(cards) + sorted(glob.glob(f"{SYS}/bus/hdaudio/devices/*")):
+        try:
+            with open(f"{device}/power/control", "w") as f:
+                f.write("on" if awake else "auto")
+        except OSError as e:
+            print(f"{device}: {e}", file=sys.stderr)
+
+
+def main():
+    # The card's sockets appear a moment after the chip itself.
+    for _ in range(60):
+        names = sockets()
+        if names:
+            break
+        time.sleep(0.5)
+    else:
+        print("no headphone socket found", file=sys.stderr)
+        return 0
+    fds = [os.open(f"{DEV}/input/{name}", os.O_RDONLY) for name in names]
+    before = None
+    while True:
+        now = any(plugged(fd) for fd in fds)
+        if now != before:
+            print("something is plugged in, keeping the sound chip awake" if now
+                  else "nothing is plugged in, the sound chip may sleep", flush=True)
+            keep_awake(now)
+            before = now
+        for fd in select.select(fds, [], [])[0]:
+            # ENODEV when the card goes away: the service starts again with it.
+            os.read(fd, EVENT.size * 64)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

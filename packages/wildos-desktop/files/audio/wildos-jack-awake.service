@@ -1,0 +1,13 @@
+[Unit]
+Description=Keep the sound chip awake while something is in the headphone socket
+
+[Service]
+ExecStart=/usr/libexec/wildos/jack-awake
+Restart=on-failure
+RestartSec=5
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateNetwork=yes
+PrivateTmp=yes

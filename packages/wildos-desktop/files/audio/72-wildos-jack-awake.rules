@@ -1,0 +1,3 @@
+# Dell XPS 13 9310: powered speakers in the headphone socket hiss while the
+# sound chip sleeps (#564). Only started on that laptop.
+ACTION=="add", SUBSYSTEM=="sound", KERNEL=="card*", ATTR{[dmi/id]product_name}=="XPS 13 9310", TAG+="systemd", ENV{SYSTEMD_WANTS}+="wildos-jack-awake.service"

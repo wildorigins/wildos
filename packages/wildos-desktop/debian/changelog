@@ -1,3 +1,11 @@
+wildos-desktop (0.1.87) trixie; urgency=medium
+
+  * Speakers plugged into a Dell XPS 13 9310 no longer hiss between sounds.
+    The sound chip stays awake while something is in the headphone socket.
+    Found, measured and first fixed by 6y6oH (#564).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 26 Dec 2026 14:10:00 +0000
+
 wildos-desktop (0.1.86) trixie; urgency=medium
 
   * After a finger that wasn't recognised at the sign-in screen, trying

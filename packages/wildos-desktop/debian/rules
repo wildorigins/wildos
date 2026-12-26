@@ -34,6 +34,7 @@ execute_after_dh_fixperms:
 		debian/wildos-desktop/usr/libexec/wildos/sddm-display \
 		debian/wildos-desktop/usr/libexec/wildos/bt-battery \
 		debian/wildos-desktop/usr/libexec/wildos/trackpad-haptics \
+		debian/wildos-desktop/usr/libexec/wildos/jack-awake \
 		debian/wildos-desktop/usr/libexec/wildos/location-agent \
 		debian/wildos-desktop/usr/libexec/wildos/chromium-scale \
 		debian/wildos-desktop/usr/bin/brave-browser-stable 		debian/wildos-desktop/usr/libexec/wildos/brave-gpu 		debian/wildos-desktop/usr/libexec/wildos/brave-gpu-policy \
