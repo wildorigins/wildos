@@ -1,6 +1,7 @@
 #include "chooser.h"
 
 #include "dirmodel.h"
+#include "windowspath.h"
 
 #include <KService>
 #include <QDBusArgument>
@@ -568,8 +569,12 @@ QString Chooser::accept(const QString &typedText)
     if (m_done) {
         return QString();
     }
-    const QString typed = typedText.trimmed();
+    QString typed = typedText.trimmed();
     DirModel *folder = m_folder;
+    // As Windows writes it: Work\Plan.docx, C:\Users\Name\Documents.
+    if (WindowsPath::looksLike(typed) && !typed.contains(QLatin1Char('"')) && folder->rowForFileName(typed) < 0) {
+        typed = WindowsPath::translated(typed);
+    }
 
     // A folder typed or picked is opened rather than chosen, except when a
     // folder is what is being chosen.

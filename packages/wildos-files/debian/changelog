@@ -1,3 +1,10 @@
+wildos-files (0.1.90) trixie; urgency=medium
+
+  * The address bar takes paths as Windows writes them, such as
+    Documents\Work and C:\Users\Name\Documents.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 26 Dec 2026 14:50:00 +0000
+
 wildos-files (0.1.89) trixie; urgency=medium
 
   * Dragging files to another tab no longer closes Files. The item being

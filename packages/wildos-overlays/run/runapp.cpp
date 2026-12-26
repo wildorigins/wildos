@@ -1,4 +1,5 @@
 #include "runapp.h"
+#include "windowspath.h"
 
 #include <KApplicationTrader>
 #include <KConfigGroup>
@@ -448,6 +449,21 @@ QString RunApp::start(const QString &text, const QString &expanded, bool admin)
     if (lower.startsWith(QLatin1String("www.")) && !expanded.contains(QLatin1Char(' '))) {
         openUrl(text, QUrl(QStringLiteral("https://") + expanded));
         return {};
+    }
+
+    // As Windows writes it: C:\Users\Name\Documents, Documents\Work (Run
+    // starts in the user's folder) or \\nas\Media. A command with a
+    // backslash of its own in it goes on to the shell.
+    if (WindowsPath::looksLike(text)) {
+        const QString meant = WindowsPath::translated(text.startsWith(QLatin1Char('%')) && !text.startsWith(QLatin1String("%userprofile%"), Qt::CaseInsensitive) ? expanded : text);
+        if (meant.startsWith(QLatin1String("smb://"))) {
+            openUrl(text, QUrl(meant));
+            return {};
+        }
+        const QString path = meant.startsWith(QLatin1Char('/')) ? meant : WindowsPath::inItsCase(QDir::cleanPath(WindowsPath::inHome(meant)));
+        if (QFileInfo::exists(path)) {
+            return startPath(text, path, {}, admin);
+        }
     }
 
     // A path with spaces typed without quotes, as Windows takes it.

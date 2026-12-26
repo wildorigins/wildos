@@ -44,7 +44,7 @@ qt_add_qml_module(wildos-files
         src/foldertree.cpp src/foldertree.h
         src/home.cpp src/home.h
         src/gallery.cpp src/gallery.h src/foldermodelgallery.cpp
-        src/fileops.cpp src/fileops.h src/desktopexec.h src/weblinks.h src/shortcuts.h src/dropmenu.h
+        src/fileops.cpp src/fileops.h src/desktopexec.h src/weblinks.h src/shortcuts.h src/dropmenu.h src/windowspath.h
         src/safetransfer.cpp src/safetransfer.h
         src/newitems.cpp
         src/iteminfo.cpp src/iteminfo.h
@@ -133,6 +133,10 @@ if(WILDOS_FILES_TESTS)
     target_include_directories(dropmenu-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(dropmenu-test PRIVATE Qt6::Core Qt6::Test KF6::KIOCore)
     add_test(NAME dropmenu COMMAND dropmenu-test)
+    qt_add_executable(windowspath-test tests/windowspath_test.cpp src/windowspath.h)
+    target_include_directories(windowspath-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(windowspath-test PRIVATE Qt6::Core Qt6::Test)
+    add_test(NAME windowspath COMMAND windowspath-test)
 endif()
 
 install(TARGETS wildos-files wildos-safebox RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

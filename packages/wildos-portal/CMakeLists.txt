@@ -28,7 +28,7 @@ qt_add_qml_module(wildos-portal
     SOURCES
         src/dbustypes.cpp src/dbustypes.h
         src/format.cpp src/format.h
-        src/dirmodel.cpp src/dirmodel.h
+        src/dirmodel.cpp src/dirmodel.h src/windowspath.h
         src/chooser.cpp src/chooser.h
         src/filechooser.cpp src/filechooser.h
         src/clash.cpp src/clash.h

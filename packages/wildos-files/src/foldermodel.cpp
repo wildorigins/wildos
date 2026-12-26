@@ -11,6 +11,7 @@
 #include "searchengine.h"
 #include "settings.h"
 #include "usermeta.h"
+#include "windowspath.h"
 
 #include <KCoreDirLister>
 #include <KDesktopFile>
@@ -1259,22 +1260,12 @@ bool FolderModel::openText(const QString &input)
     if (text.startsWith(QLatin1Char('~'))) {
         text = homePath() + text.mid(1);
     }
-    // A Windows network path, \\nas\share\folder, is the same place as
-    // smb://nas/share/folder.
-    if (text.startsWith(QStringLiteral("\\\\")) && text.size() > 2) {
-        QUrl smb;
-        smb.setScheme(QStringLiteral("smb"));
-        const QString rest = text.mid(2).replace(QLatin1Char('\\'), QLatin1Char('/'));
-        const int slash = rest.indexOf(QLatin1Char('/'));
-        smb.setHost(slash < 0 ? rest : rest.left(slash));
-        if (slash >= 0) {
-            smb.setPath(rest.mid(slash));
-        }
-        if (!smb.isValid() || smb.host().isEmpty()) {
+    // As Windows writes it: Documents\Work, C:\Users\Name or \\nas\share.
+    if (WindowsPath::looksLike(text) && !(m_url.isLocalFile() && QFileInfo::exists(QDir(m_url.toLocalFile()).filePath(text)))) {
+        text = WindowsPath::translated(text);
+        if (text.startsWith(QLatin1String("smb:")) && QUrl(text).host().isEmpty()) {
             return false;
         }
-        openUrl(smb);
-        return true;
     }
     QUrl url;
     if (QDir::isAbsolutePath(text)) {

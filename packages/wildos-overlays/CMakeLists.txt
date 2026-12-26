@@ -135,7 +135,7 @@ qt_add_qml_module(wildos-rundialog-core
     NO_PLUGIN
     OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/WildOS/Run
     QML_FILES ${RUN_QML}
-    SOURCES run/runapp.cpp run/runapp.h
+    SOURCES run/runapp.cpp run/runapp.h run/windowspath.h
 )
 target_include_directories(wildos-rundialog-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/run)
 target_link_libraries(wildos-rundialog-core PUBLIC

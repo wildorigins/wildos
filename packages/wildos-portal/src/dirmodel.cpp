@@ -2,6 +2,7 @@
 #include "regionlocale.h"
 
 #include "format.h"
+#include "windowspath.h"
 
 #include <QLocale>
 #include <KConfig>
@@ -511,6 +512,7 @@ bool DirModel::openText(const QString &typed)
     if (text.startsWith(QStringLiteral("~/"))) {
         text = QDir::homePath() + text.mid(1);
     }
+    text = WindowsPath::translated(text);
     QUrl url;
     if (text.startsWith(QLatin1Char('/'))) {
         url = QUrl::fromLocalFile(text);
