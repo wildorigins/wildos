@@ -9,7 +9,7 @@ const source = fs.readFileSync(path.join(__dirname, "../files/plasmoids/org.wild
     .replace(".pragma library", "");
 const german = { "Clipboard history": "Zwischenablageverlauf", paste: "einfügen", Clipboard: "Zwischenablage" };
 const lib = { QT_TR_NOOP: s => s, qsTr: s => german[s] || s };
-vm.runInNewContext(source + "\nthis.tools = wildosToolMatches; this.pages = wildosPageMatches;", lib);
+vm.runInNewContext(source + "\nthis.tools = wildosToolMatches; this.pages = wildosPageMatches; this.capture = captureLeads;", lib);
 
 let failed = 0;
 function check(name, got, want) {
@@ -34,5 +34,12 @@ for (const query of ["", "c", "password", "clipart", "calculator"]) {
 }
 check("the Settings page comes too", lib.pages("clipboard").some(p => p.page === "clipboard" && p.named), true);
 check("other pages are as they were", lib.pages("history").some(p => p.page === "history" && p.named), true);
+
+for (const query of ["scre", "Screen", "screensh", "screenshot", "snip", "snipping tool", "print scr"]) {
+    check(`${query} brings up Capture`, lib.capture(query), true);
+}
+for (const query of ["", "scr", "screen saver", "screen lock", "print", "printer", "scrivener"]) {
+    check(`${query || "(nothing)"} does not`, lib.capture(query), false);
+}
 
 process.exit(failed ? 1 : 0);

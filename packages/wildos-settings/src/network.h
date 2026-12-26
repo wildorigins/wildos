@@ -87,8 +87,9 @@ public:
 
     Q_INVOKABLE void forget(const QString &uuid);
     Q_INVOKABLE void removeVpn(const QString &uuid);
-    // The name an OpenVPN connection signs in with; .ovpn files never hold it.
-    Q_INVOKABLE void setVpnUser(const QString &uuid, const QString &user);
+    // {autoStart} for any VPN, and {user, remember} for one that signs in
+    // with a name and password; .ovpn files never hold those.
+    Q_INVOKABLE void setVpnOptions(const QString &uuid, const QVariantMap &options);
 
     // choice: automatic, quad9, cloudflare or custom (servers
     // separated by commas or spaces, each optionally "address#tls-name").

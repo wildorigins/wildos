@@ -137,6 +137,17 @@ const wildosTools = [
       keywords: QT_TR_NOOP("clipboard history paste paste again copy copied copied earlier clipboard manager") },
 ];
 
+// Capture, found the way Windows' tools are: "scre" for screenshot, "snip"
+// for the Snipping Tool. KRunner lists it too, but under apps and Settings
+// pages with "screen" in their name.
+const captureNames = [QT_TR_NOOP("screenshot"), QT_TR_NOOP("screen capture"), QT_TR_NOOP("snipping tool"), QT_TR_NOOP("print screen")];
+
+function captureLeads(query) {
+    const words = queryWords(query).join(" ");
+    // "print" alone is about printers.
+    return words.length >= 4 && words !== "print" && captureNames.some(n => n.startsWith(words) || qsTr(n).toLowerCase().startsWith(words));
+}
+
 function queryWords(query) {
     const words = String(query ?? "").toLowerCase().trim().split(/\s+/).filter(w => w.length > 0);
     return words.join(" ").length < 2 ? [] : words;

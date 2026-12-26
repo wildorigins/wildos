@@ -1,3 +1,10 @@
+wildos-office (0.1.29) trixie; urgency=medium
+
+  * File > Options has room around it and no lines down its list, and leaves
+    out the pages for web documents, databases and the macro editor.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 26 Dec 2026 13:20:00 +0000
+
 wildos-office (0.1.28) trixie; urgency=medium
 
   * File > Extensions in Write, Tables and Slides adds and removes extensions.

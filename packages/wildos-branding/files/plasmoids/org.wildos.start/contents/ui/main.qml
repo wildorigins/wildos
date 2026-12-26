@@ -324,6 +324,8 @@ PlasmoidItem {
         start.close();
         if (tool === "clipboard") {
             executable.connectSource("wildos-clipboard --from-start");
+        } else if (tool === "capture") {
+            executable.connectSource("wildos-screenshot");
         }
     }
 

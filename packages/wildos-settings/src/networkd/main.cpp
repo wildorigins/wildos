@@ -43,6 +43,17 @@
 // While the Mullvad app's own tunnel is up, its kill switch is in charge
 // and this one stands aside rather than fight it.
 //
+// VPNs that connect on their own. NetworkManager only does that for
+// WireGuard, and ignores "autoconnect" on a VPN that comes from a plugin,
+// such as OpenVPN. So autoconnect there is Settings' "Connect
+// automatically", acted on here each time this computer joins a network,
+// and again a few times when the server drops it. Profiles say yes to it
+// unless told otherwise, so each is set to no the first time it is seen.
+// Its password is kept with the profile, readable only by root, as Wi-Fi's
+// are: an imported file leaves it to the desktop's password store, which
+// never saves what is typed when an OpenVPN connection asks, so it was
+// asked for on every connect.
+//
 // The firewall (settings-firewall) lets in what Settings allows from the
 // networks this computer is on, so its rules are loaded again whenever a
 // network comes or goes, an address changes or an allowed time runs out.
@@ -108,6 +119,8 @@ const QString addressedFile = QStringLiteral("/var/lib/wildos/network-address-de
 const QString addressModeFile = QStringLiteral("/var/lib/wildos/network-address-mode");
 const QString wifiNewFile = QStringLiteral("/etc/wildos/wifi-new-address");
 const QString heldFile = QStringLiteral("/var/lib/wildos/network-dns-held");
+const QString vpnSeenFile = QStringLiteral("/var/lib/wildos/network-vpn-defaulted");
+const QString joinedFile = QStringLiteral("/run/wildos/vpn-joined");
 const QString advancedFile = QStringLiteral("/etc/wildos/advanced-protection");
 const QString table = QStringLiteral("wildos_kill_switch");
 const QString firewallHelper = QStringLiteral("/usr/libexec/wildos/settings-firewall");
@@ -117,9 +130,25 @@ const QString wifiType = QStringLiteral("802-11-wireless");
 const QString wiredType = QStringLiteral("802-3-ethernet");
 
 // NMActiveConnectionState and NMActiveConnectionStateReason
+constexpr uint activating = 1;
+constexpr uint activated = 2;
 constexpr uint deactivated = 4;
 constexpr uint userDisconnected = 2;
 constexpr uint connectionRemoved = 11;
+// The VPN's own doing: its program stopped, or the server did not answer.
+constexpr uint serviceStopped = 4;
+constexpr uint connectTimeout = 6;
+constexpr uint startTimeout = 7;
+
+// NMVpnPluginFailure
+constexpr uint loginFailed = 0;
+constexpr qint64 sameFailureMs = 3000;
+
+// How long after a VPN is added it gets its defaults: by then whatever
+// added it has finished with it.
+constexpr qint64 settleMs = 3000;
+constexpr int retryMs = 15000;
+constexpr int maxRetries = 3;
 
 // NM_SETTINGS_CONNECTION_FLAG_EXTERNAL: a profile NetworkManager made up for
 // an interface something else runs.
@@ -170,16 +199,26 @@ QString nmcli(const QStringList &args, bool *ok = nullptr)
     return run(QStringLiteral("nmcli"), args, ok);
 }
 
-uint connectionFlags(const QString &path)
+QVariant nmProperty(const QString &path, const QString &interface, const QString &name)
 {
     QDBusMessage call = QDBusMessage::createMethodCall(NetShared::nmService, path, QStringLiteral("org.freedesktop.DBus.Properties"),
                                                        QStringLiteral("Get"));
-    call << QStringLiteral("org.freedesktop.NetworkManager.Settings.Connection") << QStringLiteral("Flags");
+    call << interface << name;
     const QDBusMessage reply = QDBusConnection::systemBus().call(call, QDBus::Block, 3000);
     if (reply.type() != QDBusMessage::ReplyMessage || reply.arguments().isEmpty()) {
-        return 0;
+        return {};
     }
-    return reply.arguments().constFirst().value<QDBusVariant>().variant().toUInt();
+    return reply.arguments().constFirst().value<QDBusVariant>().variant();
+}
+
+uint connectionFlags(const QString &path)
+{
+    return nmProperty(path, QStringLiteral("org.freedesktop.NetworkManager.Settings.Connection"), QStringLiteral("Flags")).toUInt();
+}
+
+QString activeUuid(const QString &path)
+{
+    return nmProperty(path, QStringLiteral("org.freedesktop.NetworkManager.Connection.Active"), QStringLiteral("Uuid")).toString();
 }
 
 QStringList readLines(const QString &path)
@@ -217,6 +256,14 @@ bool isVpn(const QString &type)
 {
     return type == QLatin1String("vpn") || type == QLatin1String("wireguard");
 }
+
+// What a VPN runs over. Bridges and the like are this computer's own.
+bool joinsNetwork(const QString &type)
+{
+    static const QStringList types{wifiType, wiredType, QStringLiteral("gsm"), QStringLiteral("cdma"), QStringLiteral("bluetooth"),
+                                   QStringLiteral("pppoe"), QStringLiteral("bond"), QStringLiteral("team"), QStringLiteral("vlan")};
+    return types.contains(type);
+}
 }
 
 const QString historyTool = QStringLiteral("/usr/libexec/wildos/settings-history");
@@ -241,6 +288,11 @@ public:
         for (const QString &uuid : readLines(addressedFile)) {
             m_addressed.insert(uuid.trimmed());
         }
+        for (const QString &uuid : readLines(vpnSeenFile)) {
+            m_vpnSeen.insert(uuid.trimmed());
+        }
+        const QStringList joined = readLines(joinedFile);
+        m_joined = QSet<QString>(joined.cbegin(), joined.cend());
         m_addressMode = readLines(addressModeFile).value(0, m_addressMode).trimmed();
         for (const QString &line : readLines(heldFile)) {
             const QStringList parts = line.split(QLatin1Char(' '), Qt::SkipEmptyParts);
@@ -258,6 +310,8 @@ public:
         QDBusConnection bus = QDBusConnection::systemBus();
         bus.connect(NetShared::nmService, QString(), QStringLiteral("org.freedesktop.NetworkManager.Connection.Active"), QStringLiteral("StateChanged"),
                     this, SLOT(activeStateChanged(uint, uint, QDBusMessage)));
+        bus.connect(QString(), QStringLiteral("/org/freedesktop/NetworkManager/VPN/Plugin"), QStringLiteral("org.freedesktop.NetworkManager.VPN.Plugin"),
+                    QStringLiteral("Failure"), this, SLOT(vpnFailed(uint)));
         bus.connect(NetShared::nmService, QStringLiteral("/org/freedesktop/NetworkManager/Settings"), QStringLiteral("org.freedesktop.NetworkManager.Settings"),
                     QStringLiteral("NewConnection"), this, SLOT(schedule()));
         bus.connect(NetShared::nmService, QStringLiteral("/org/freedesktop/NetworkManager/Settings"), QStringLiteral("org.freedesktop.NetworkManager.Settings"),
@@ -396,12 +450,54 @@ private Q_SLOTS:
         }
     }
 
+    void vpnFailed(uint reason)
+    {
+        if (reason == loginFailed) {
+            m_turnedAway = QDateTime::currentMSecsSinceEpoch();
+        }
+    }
+
     void activeStateChanged(uint state, uint reason, const QDBusMessage &message)
     {
         if (state == deactivated && (reason == userDisconnected || reason == connectionRemoved)) {
             const QString uuid = m_pathToUuid.value(message.path());
             if (!uuid.isEmpty()) {
                 m_userOff.insert(uuid);
+            }
+        }
+        // A VPN can be turned away before reconcile has seen it.
+        if (state == activating && !m_pathToUuid.contains(message.path())) {
+            const QString uuid = activeUuid(message.path());
+            if (!uuid.isEmpty()) {
+                m_pathToUuid.insert(message.path(), uuid);
+            }
+        }
+        if (state == activated) {
+            m_retries.remove(m_pathToUuid.value(message.path()));
+        } else if (state == deactivated && (reason == serviceStopped || reason == connectTimeout || reason == startTimeout)) {
+            const QString uuid = m_pathToUuid.value(message.path());
+            if (m_vpnSeen.contains(uuid) && m_retries.value(uuid) < maxRetries) {
+                ++m_retries[uuid];
+                QTimer::singleShot(retryMs, this, [this, uuid] {
+                    readActive();
+                    if (!m_joined.isEmpty()) {
+                        startVpn(uuid, readAll().value(uuid));
+                    }
+                });
+            }
+        } else if (state == deactivated && reason != userDisconnected && QDateTime::currentMSecsSinceEpoch() - m_turnedAway < sameFailureMs) {
+            // A password the server turned away, mistyped or since changed.
+            // NetworkManager would go on using it, so it is dropped and the
+            // next connect asks. Only the plugin says that this was why:
+            // NetworkManager calls the reason unknown.
+            m_turnedAway = 0;
+            const QString uuid = m_pathToUuid.value(message.path());
+            const QString path = m_vpnSeen.contains(uuid) ? readAll().value(uuid).second : QString();
+            if (!path.isEmpty()) {
+                // Not nmcli, which leaves the copy NetworkManager holds in
+                // memory.
+                QDBusConnection::systemBus().asyncCall(QDBusMessage::createMethodCall(NetShared::nmService, path,
+                    QStringLiteral("org.freedesktop.NetworkManager.Settings.Connection"), QStringLiteral("ClearSecrets")));
             }
         }
         schedule();
@@ -416,6 +512,8 @@ private Q_SLOTS:
         stampDefaults(all);
         advancedDns(all);
         killSwitch(all);
+        stampVpns(all);
+        startVpns(all);
         firewall();
     }
 
@@ -765,6 +863,83 @@ private:
         }
     }
 
+    void stampVpns(const QHash<QString, QPair<QString, QString>> &all)
+    {
+        bool dirty = false;
+        for (auto it = all.cbegin(); it != all.cend(); ++it) {
+            const QString &uuid = it.key();
+            if (it.value().first != QLatin1String("vpn") || m_vpnSeen.contains(uuid)) {
+                continue;
+            }
+            const qint64 now = QDateTime::currentMSecsSinceEpoch();
+            if (!m_vpnFound.contains(uuid)) {
+                m_vpnFound.insert(uuid, now);
+                QTimer::singleShot(settleMs + 200, this, &NetworkService::schedule);
+            }
+            // Not a VPN app's own, which it makes up as it connects.
+            if (now - m_vpnFound.value(uuid) < settleMs || connectionFlags(it.value().second) != 0) {
+                continue;
+            }
+            const NetShared::Profile p = NetShared::profile(it.value().second);
+            if (p.isEmpty()) {
+                continue;
+            }
+            m_vpnSeen.insert(uuid);
+            dirty = true;
+            QStringList change;
+            if (NetShared::startsItself(p)) {
+                change << QStringLiteral("connection.autoconnect") << QStringLiteral("no");
+            }
+            const QStringList keep = NetShared::forgottenPasswords(p);
+            if (!keep.isEmpty()) {
+                change << QStringLiteral("+vpn.data") << keep.join(QLatin1String("=0,")) + QLatin1String("=0");
+            }
+            if (!change.isEmpty()) {
+                nmcli(QStringList{QStringLiteral("connection"), QStringLiteral("modify"), uuid} + change);
+            }
+        }
+        if (dirty) {
+            QStringList lines(m_vpnSeen.cbegin(), m_vpnSeen.cend());
+            lines.sort();
+            writeFile(vpnSeenFile, lines.join(QLatin1Char('\n')) + QLatin1Char('\n'));
+        }
+    }
+
+    // Once for every network joined, so a VPN someone switches off stays
+    // off until this computer goes online again.
+    void startVpns(const QHash<QString, QPair<QString, QString>> &all)
+    {
+        QSet<QString> joined;
+        for (const Active &a : std::as_const(m_active)) {
+            if (a.saved && joinsNetwork(a.type) && a.state == QLatin1String("activated")) {
+                joined.insert(a.uuid + QLatin1Char(' ') + a.path);
+            }
+        }
+        if (joined == m_joined) {
+            return;
+        }
+        const bool more = !(joined - m_joined).isEmpty();
+        m_joined = joined;
+        writeFile(joinedFile, QStringList(joined.cbegin(), joined.cend()).join(QLatin1Char('\n')));
+        if (!more) {
+            return;
+        }
+        m_retries.clear();
+        for (auto it = all.cbegin(); it != all.cend(); ++it) {
+            startVpn(it.key(), it.value());
+        }
+    }
+
+    void startVpn(const QString &uuid, const QPair<QString, QString> &profile)
+    {
+        const bool up = std::any_of(m_active.cbegin(), m_active.cend(), [&](const Active &a) { return a.uuid == uuid; });
+        if (up || profile.first != QLatin1String("vpn") || !m_vpnSeen.contains(uuid)
+            || !NetShared::startsItself(NetShared::profile(profile.second))) {
+            return;
+        }
+        nmcli({QStringLiteral("--wait"), QStringLiteral("0"), QStringLiteral("connection"), QStringLiteral("up"), QStringLiteral("uuid"), uuid});
+    }
+
     void killSwitch(const QHash<QString, QPair<QString, QString>> &all)
     {
         const bool enabled = QFile::exists(killSwitchFile);
@@ -1025,6 +1200,13 @@ private:
     QHash<QString, Armed> m_armed;
     QSet<QString> m_userOff;
     QSet<QString> m_wasUp;
+    QSet<QString> m_vpnSeen;
+    QHash<QString, qint64> m_vpnFound;
+    // The networks this computer is on, "uuid path" for each connect.
+    QSet<QString> m_joined;
+    QHash<QString, int> m_retries;
+    // When a VPN server last refused a password.
+    qint64 m_turnedAway = 0;
     QString m_rules;
     QString m_armedText;
     QString m_report;

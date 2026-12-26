@@ -188,7 +188,15 @@ FocusScope {
             // match object, and a row still holding the old one would fall
             // back to the generic app icon.
             const icon = entry.model.decoration || (kind === "folders" ? "folder" : "unknown");
-            items.push({ header: false, kind: kind, src: i, title: text.title, subtitle: text.subtitle, detail: text.detail, source: text.source ?? "", icon: icon, plain: "" });
+            items.push({ header: false, kind: kind, src: i, title: text.title, subtitle: text.subtitle, detail: text.detail, source: text.source ?? "", icon: icon, plain: "",
+                         capture: kind === "apps" && Helpers.storageId(entry.model.favoriteId) === "org.wildos.screenshot" });
+        }
+        if ((filter === "all" || filter === "apps") && Helpers.captureLeads(launcher.query)) {
+            const at = items.findIndex(i => i.capture);
+            const found = at >= 0 ? items.splice(at, 1)[0]
+                : { header: false, kind: "apps", src: -1, tool: "capture", title: qsTr("Capture"), subtitle: qsTr("App"), detail: qsTr("App"),
+                    source: "", icon: "wildos-capture", plain: "" };
+            items.splice(calc ? 1 : 0, 0, found);
         }
         for (const t of tools.filter(t => !t.leads)) {
             items.push(t);

@@ -85,6 +85,8 @@ endforeach()
 # only from this path, which libreoffice-uiconfig-common owns, so the
 # package diverts LibreOffice's copy (debian/preinst, debian/postrm).
 install(FILES lo/ui/vcl/printdialog.ui DESTINATION ${LO}/share/config/soffice.cfg/vcl/ui)
+# File > Options, roomier and without the dotted tree lines, the same way.
+install(FILES lo/ui/cui/optionsdialog.ui DESTINATION ${LO}/share/config/soffice.cfg/cui/ui)
 
 # The Wild OS icon themes, built from the line icons in lo/icons. LibreOffice
 # finds icon themes as images_*.zip in share/config; wildos.xcd selects one.

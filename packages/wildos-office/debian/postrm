@@ -5,6 +5,7 @@ set -e
 # when Wild OS's go. The same list as debian/preinst.
 CFG=/usr/lib/libreoffice/share/config/soffice.cfg
 DIVERTED="vcl/ui/printdialog.ui
+cui/ui/optionsdialog.ui
 modules/swriter/popupmenu/text.xml
 modules/swriter/popupmenu/table.xml
 modules/swriter/popupmenu/graphic.xml

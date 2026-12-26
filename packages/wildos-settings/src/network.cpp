@@ -279,6 +279,8 @@ void NetworkSettings::refresh()
                 {QStringLiteral("usesUser"),
                  kind == QLatin1String("OpenVPN") && vpnData.value(QStringLiteral("connection-type")).startsWith(QLatin1String("password"))},
                 {QStringLiteral("user"), user},
+                {QStringLiteral("remembers"), vpnData.value(QStringLiteral("password-flags")) != QLatin1String("2")},
+                {QStringLiteral("autoStart"), NetShared::startsItself(p)},
             });
         } else if (type == wifiType) {
             // A hotspot this computer shares is not a network it joins.
@@ -683,26 +685,40 @@ void NetworkSettings::removeVpn(const QString &uuid)
     });
 }
 
-void NetworkSettings::setVpnUser(const QString &uuid, const QString &user)
+void NetworkSettings::setVpnOptions(const QString &uuid, const QVariantMap &options)
 {
     if (!m_busy.isEmpty()) {
         return;
     }
     setBusy(QStringLiteral("vpn:") + uuid);
-    // In both places NetworkManager looks: KDE's editor writes the plugin's
-    // own "username", which wins over user-name. nmcli splits data on commas.
-    QString value = user;
-    value.replace(QLatin1Char('\\'), QLatin1String("\\\\")).replace(QLatin1Char(','), QLatin1String("\\,"));
-    nmcli({QStringLiteral("connection"), QStringLiteral("modify"), QStringLiteral("uuid"), uuid, QStringLiteral("vpn.user-name"), user,
-           user.isEmpty() ? QStringLiteral("-vpn.data") : QStringLiteral("+vpn.data"),
-           user.isEmpty() ? QStringLiteral("username") : QStringLiteral("username=") + value},
-          [this](bool ok, const QString &) {
-              setBusy(QString());
-              if (!ok) {
-                  Q_EMIT failed(tr("The username was not saved"), tr("Wild OS could not change it. Try again."));
-              }
-              scheduleRefresh();
-          });
+    // NetworkManager acts on this for WireGuard and wildos-network for the
+    // rest (networkd/main.cpp).
+    QStringList change{QStringLiteral("connection"), QStringLiteral("modify"), QStringLiteral("uuid"), uuid, QStringLiteral("connection.autoconnect"),
+                       options.value(QStringLiteral("autoStart")).toBool() ? QStringLiteral("yes") : QStringLiteral("no")};
+    if (options.contains(QStringLiteral("user"))) {
+        // In both places NetworkManager looks: KDE's editor writes the
+        // plugin's own "username", which wins over user-name. nmcli splits
+        // data on commas.
+        const QString user = options.value(QStringLiteral("user")).toString();
+        QString value = user;
+        value.replace(QLatin1Char('\\'), QLatin1String("\\\\")).replace(QLatin1Char(','), QLatin1String("\\,"));
+        change << QStringLiteral("vpn.user-name") << user << (user.isEmpty() ? QStringLiteral("-vpn.data") : QStringLiteral("+vpn.data"))
+               << (user.isEmpty() ? QStringLiteral("username") : QStringLiteral("username=") + value);
+        // 0 keeps the password with the connection, where only the system
+        // can read it, and 2 asks every time.
+        const bool remember = options.value(QStringLiteral("remember")).toBool();
+        change << QStringLiteral("+vpn.data") << (remember ? QStringLiteral("password-flags=0") : QStringLiteral("password-flags=2"));
+        if (!remember) {
+            change << QStringLiteral("-vpn.secrets") << QStringLiteral("password");
+        }
+    }
+    nmcli(change, [this](bool ok, const QString &) {
+        setBusy(QString());
+        if (!ok) {
+            Q_EMIT failed(tr("The VPN was not changed"), tr("Wild OS could not change it. Try again."));
+        }
+        scheduleRefresh();
+    });
 }
 
 void NetworkSettings::releaseKillSwitch(const QString &uuid)
@@ -919,17 +935,22 @@ void NetworkSettings::importFile(const QString &path, const QString &type, const
               // A VPN starts only when the person turns it on.
               QStringList change{QStringLiteral("connection"), QStringLiteral("modify"), match.captured(1), QStringLiteral("connection.id"), name,
                                  QStringLiteral("connection.autoconnect"), QStringLiteral("no")};
+              static const QRegularExpression asksUser(QStringLiteral("^\\s*auth-user-pass\\b"), QRegularExpression::MultilineOption);
+              const bool signsIn = type == QLatin1String("openvpn") && text.contains(asksUser);
+              if (signsIn) {
+                  // The password typed on the first connect is kept.
+                  change << QStringLiteral("+vpn.data") << QStringLiteral("password-flags=0");
+              }
               if (type == QLatin1String("openvpn") && NetShared::openKey(text)) {
                   // 4 is "not required". Without it connecting asks for a Key
                   // Password beside the account's own, for a key that has none.
                   change << QStringLiteral("+vpn.data") << QStringLiteral("cert-pass-flags=4");
               }
               nmcli(change,
-                    [this, name, type, text, uuid = match.captured(1)](bool, const QString &) {
+                    [this, name, signsIn, uuid = match.captured(1)](bool, const QString &) {
                         setBusy(QString());
                         scheduleRefresh();
-                        static const QRegularExpression asksUser(QStringLiteral("^\\s*auth-user-pass\\b"), QRegularExpression::MultilineOption);
-                        if (type == QLatin1String("openvpn") && text.contains(asksUser)) {
+                        if (signsIn) {
                             Q_EMIT vpnUserNeeded(uuid, name);
                         }
                         Q_EMIT done(tr("%1 added").arg(name), tr("Turn it on with its switch whenever you want to use it."));

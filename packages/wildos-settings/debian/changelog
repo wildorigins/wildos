@@ -1,3 +1,11 @@
+wildos-settings (0.1.338) trixie; urgency=medium
+
+  * An OpenVPN connection keeps its password, which was asked for again on
+    every connect. "Remember the password" in its new Options turns that off.
+  * VPNs can connect automatically each time the PC goes online.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 26 Dec 2026 12:30:00 +0000
+
 wildos-settings (0.1.337) trixie; urgency=medium
 
   * PCs with a motion or light sensor get iio-sensor-proxy, so the screen

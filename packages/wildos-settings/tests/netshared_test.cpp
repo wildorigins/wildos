@@ -32,6 +32,24 @@ private Q_SLOTS:
         QVERIFY(!NetShared::openKey(file.arg(QStringLiteral("-----BEGIN RSA PRIVATE KEY-----\nProc-Type: 4,ENCRYPTED"))));
         QVERIFY(!NetShared::openKey(QStringLiteral("client\nkey client.key\n")));
     }
+    void vpnPasswords()
+    {
+        const auto profile = [](const QString &service, const QMap<QString, QString> &data) {
+            return NetShared::Profile{{QStringLiteral("vpn"),
+                                       {{QStringLiteral("service-type"), service}, {QStringLiteral("data"), QVariant::fromValue(data)}}}};
+        };
+        const QString openvpn = QStringLiteral("org.freedesktop.NetworkManager.openvpn");
+        const QString flags = QStringLiteral("password-flags");
+        QCOMPARE(NetShared::forgottenPasswords(profile(openvpn, {{flags, QStringLiteral("1")}})), QStringList{flags});
+        QVERIFY(NetShared::forgottenPasswords(profile(openvpn, {{flags, QStringLiteral("2")}})).isEmpty());
+        QVERIFY(NetShared::forgottenPasswords(profile(openvpn, {})).isEmpty());
+        QVERIFY(NetShared::forgottenPasswords(profile(QStringLiteral("org.example.other"), {{flags, QStringLiteral("1")}})).isEmpty());
+    }
+    void startsItself()
+    {
+        QVERIFY(NetShared::startsItself({}));
+        QVERIFY(!NetShared::startsItself({{QStringLiteral("connection"), {{QStringLiteral("autoconnect"), false}}}}));
+    }
     void mullvadIsNoLongerOffered()
     {
         QVERIFY(!NetShared::provider(QStringLiteral("mullvad")));

@@ -244,10 +244,10 @@ PageScroll {
 
                                 UI.LinkButton {
                                     anchors.verticalCenter: parent.verticalCenter
-                                    visible: vpnRow.modelData.usesUser
-                                    text: qsTr("Username")
+                                    text: qsTr("Options")
                                     enabled: page.busy.length === 0
-                                    onClicked: vpnUserDialog.ask(vpnRow.modelData.uuid, vpnRow.modelData.name, vpnRow.modelData.user)
+                                    Accessible.name: qsTr("Options for %1").arg(vpnRow.modelData.name)
+                                    onClicked: vpnOptionsDialog.ask(vpnRow.modelData)
                                 }
 
                                 UI.LinkButton {
@@ -789,50 +789,102 @@ PageScroll {
     Connections {
         target: NetworkSettings
         function onVpnUserNeeded(uuid, name) {
-            vpnUserDialog.ask(uuid, name, "");
+            vpnOptionsDialog.ask({ uuid: uuid, name: name, user: "", usesUser: true, remembers: true, autoStart: false });
         }
     }
 
     UI.Dialog {
-        id: vpnUserDialog
+        id: vpnOptionsDialog
 
         property string uuid: ""
+        property bool usesUser: false
 
-        function ask(uuid: string, name: string, user: string): void {
-            vpnUserDialog.uuid = uuid;
-            title = name;
-            vpnUser.text = user;
+        function ask(vpn: var): void {
+            uuid = vpn.uuid;
+            title = vpn.name;
+            usesUser = vpn.usesUser;
+            vpnUser.text = vpn.user;
+            vpnRemember.checked = vpn.remembers;
+            vpnAuto.checked = vpn.autoStart;
             open();
-            vpnUser.forceActiveFocus();
+            if (usesUser) {
+                vpnUser.forceActiveFocus();
+            }
         }
 
         function save(): void {
             close();
-            NetworkSettings.setVpnUser(uuid, vpnUser.text.trim());
+            const options = { autoStart: vpnAuto.checked && vpnAuto.enabled };
+            if (usesUser) {
+                options.user = vpnUser.text.trim();
+                options.remember = vpnRemember.checked;
+            }
+            NetworkSettings.setVpnOptions(uuid, options);
         }
 
-        text: qsTr("The username your VPN provider or workplace gave you. The password is asked for when you connect.")
+        text: usesUser ? qsTr("The username your VPN provider or workplace gave you. The password is asked for when you connect.") : ""
 
         FieldLabel {
+            visible: vpnOptionsDialog.usesUser
             text: qsTr("Username")
         }
 
         UI.TextField {
             id: vpnUser
+            visible: vpnOptionsDialog.usesUser
             Accessible.name: qsTr("Username")
             Layout.fillWidth: true
-            onAccepted: vpnUserDialog.save()
+            onAccepted: vpnOptionsDialog.save()
+        }
+
+        UI.SettingRow {
+            visible: vpnOptionsDialog.usesUser
+            Layout.fillWidth: true
+            // In line with the field above, which has no side padding.
+            Layout.leftMargin: -18
+            Layout.rightMargin: -18
+            divider: false
+            title: qsTr("Remember the password")
+            description: qsTr("Kept from the next time you type it")
+
+            UI.Toggle {
+                id: vpnRemember
+                anchors.verticalCenter: parent.verticalCenter
+                onCheckedChanged: {
+                    if (!checked) {
+                        vpnAuto.checked = false;
+                    }
+                }
+                Accessible.name: qsTr("Remember the password")
+            }
+        }
+
+        UI.SettingRow {
+            Layout.fillWidth: true
+            // In line with the field above, which has no side padding.
+            Layout.leftMargin: -18
+            Layout.rightMargin: -18
+            divider: false
+            title: qsTr("Connect automatically")
+            description: vpnAuto.enabled ? qsTr("Each time this PC goes online, from when it starts") : qsTr("Needs the password to be remembered")
+
+            UI.Toggle {
+                id: vpnAuto
+                anchors.verticalCenter: parent.verticalCenter
+                enabled: !vpnOptionsDialog.usesUser || vpnRemember.checked
+                Accessible.name: qsTr("Connect automatically")
+            }
         }
 
         buttons: [
             UI.Button {
                 text: qsTr("Save")
                 kind: "primary"
-                onClicked: vpnUserDialog.save()
+                onClicked: vpnOptionsDialog.save()
             },
             UI.Button {
                 text: qsTr("Cancel")
-                onClicked: vpnUserDialog.close()
+                onClicked: vpnOptionsDialog.close()
             }
         ]
     }

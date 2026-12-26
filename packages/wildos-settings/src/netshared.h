@@ -260,6 +260,30 @@ inline QStringList vpnServers(const Profile &p)
     return hosts;
 }
 
+// "Connect automatically". NetworkManager leaves the key out when it is yes.
+inline bool startsItself(const Profile &p)
+{
+    return p.value(QStringLiteral("connection")).value(QStringLiteral("autoconnect"), true).toBool();
+}
+
+// The passwords of an OpenVPN connection left to the desktop's password
+// store (flag 1), which never saves them, so they are asked for every time.
+// One marked "always ask" (2) is somebody's choice.
+inline QStringList forgottenPasswords(const Profile &p)
+{
+    const QVariantMap vpn = p.value(QStringLiteral("vpn"));
+    QStringList keys;
+    if (vpn.value(QStringLiteral("service-type")).toString() == QLatin1String("org.freedesktop.NetworkManager.openvpn")) {
+        const auto data = unpack<QMap<QString, QString>>(vpn.value(QStringLiteral("data")));
+        for (const QString &key : {QStringLiteral("password-flags"), QStringLiteral("cert-pass-flags")}) {
+            if (data.value(key) == QLatin1String("1")) {
+                keys.append(key);
+            }
+        }
+    }
+    return keys;
+}
+
 // A Wi-Fi network joined with a password of its own (WPA or WPA3 Personal,
 // WEP): a home, an office, a friend's flat. Its router lends addresses by
 // hardware address, and a new random one on every connect, wake from sleep
