@@ -549,6 +549,50 @@ Item {
         Qt.callLater(() => openMenu(entries, root, false, at.x, at.y, 220));
     }
 
+    // Dragging items out. The items only say when: they come and go with
+    // the tab and the folder, and a drag has to outlive them.
+    property bool dragWanted: false
+
+    // Made on the press that could start a drag, not kept for every item in
+    // the folder. The image is the icon, or a pile of it with a count when
+    // several items go together.
+    function prepareDrag(mime, imageSize, image) {
+        dragSource.Drag.mimeData = mime;
+        dragSource.Drag.imageSourceSize = imageSize;
+        dragSource.Drag.imageSource = image;
+    }
+
+    // Started from the event loop, so that no signal handler of the item is
+    // still running when the item is destroyed during the drag.
+    function startDrag() {
+        dragWanted = true;
+        Qt.callLater(runDrag);
+    }
+
+    // The button came up before the drag could begin.
+    function cancelDrag() {
+        dragWanted = false;
+    }
+
+    function runDrag() {
+        if (dragWanted) {
+            dragWanted = false;
+            dragSource.Drag.active = true;
+        }
+    }
+
+    Item {
+        id: dragSource
+        width: 1
+        height: 1
+        Drag.dragType: Drag.Automatic
+        Drag.supportedActions: Qt.CopyAction | Qt.MoveAction | Qt.LinkAction
+        Drag.proposedAction: Qt.MoveAction
+        Drag.hotSpot.x: 24
+        Drag.hotSpot.y: 24
+        Drag.onDragFinished: Drag.active = false
+    }
+
     function dropUrls(drop, target) {
         if (drop.formats.indexOf(rightDragFormat) >= 0 && drop.urls.length > 0) {
             drop.accept(Qt.CopyAction);

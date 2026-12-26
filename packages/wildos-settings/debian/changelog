@@ -1,3 +1,10 @@
+wildos-settings (0.1.337) trixie; urgency=medium
+
+  * PCs with a motion or light sensor get iio-sensor-proxy, so the screen
+    turns with a 2-in-1 in tablet mode. By Omidos (#571, #568).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 26 Dec 2026 09:00:00 +0000
+
 wildos-settings (0.1.336) trixie; urgency=medium
 
   * Display scale goes up in steps of 10%, and text size in steps of 5% at

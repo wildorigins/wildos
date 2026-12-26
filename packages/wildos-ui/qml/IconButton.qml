@@ -56,7 +56,7 @@ T.Button {
     background: Rectangle {
         radius: control.radius
         color: control.selected ? (control.down ? Style.accentPressed : control.lit ? Style.accentHover : Style.accent)
-            : control.down ? Style.surfaceControlPressed : control.lit || control.checked ? Style.surfaceHover : Style.surfaceHoverClear
+            : control.down ? Style.surfaceSubtlePressed : control.lit || control.checked ? Style.surfaceSubtleHover : Style.surfaceSubtleHoverClear
         Behavior on color {
             ColorAnimation { duration: Style.hoverDuration }
         }

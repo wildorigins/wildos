@@ -350,6 +350,12 @@ QtObject {
     // What a hover fades back to. Plain "transparent" is clear black, so a
     // white light-mode hover would pass through grey on its way out.
     readonly property color surfaceHoverClear: Qt.alpha(surfaceHover, 0)
+    // Under a button with no fill of its own: command bars, toolbars and the
+    // ribbon. Those are near white in light mode, where the white hover
+    // can't be seen, so it darkens there, as WinUI's SubtleFillColor does.
+    readonly property color surfaceSubtleHover: contrast ? tone(0.09) : layer(0.084, false, 0.06)
+    readonly property color surfaceSubtleHoverClear: Qt.alpha(surfaceSubtleHover, 0)
+    readonly property color surfaceSubtlePressed: contrast ? tone(0.12) : layer(0.0326, false, 0.035)
     readonly property color surfaceSelected: contrast ? tone(0.10) : layer(0.061, false, 0.037)
     readonly property color surfacePressed: tone(0.12)
     // A control or row being pressed goes quieter than its hover, as in

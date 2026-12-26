@@ -55,24 +55,14 @@ Item {
     Accessible.name: name
     Accessible.selected: selected
 
-    // The thing actually dragged; Qt moves it, the drag image is the icon,
-    // or a pile of it with a count when several items go together. The
-    // image is made on the press that could start a drag, not kept for
-    // every item in the folder.
+    // What the pointer moves so that the MouseArea knows a drag has begun.
+    // The drag itself belongs to the view: this item goes away with its tab
+    // when the files are held over another one, and Qt aborts if the item
+    // running the drag is destroyed during it.
     Item {
         id: proxy
         width: 1
         height: 1
-        Drag.dragType: Drag.Automatic
-        Drag.supportedActions: Qt.CopyAction | Qt.MoveAction | Qt.LinkAction
-        Drag.proposedAction: Qt.MoveAction
-        Drag.hotSpot.x: 24
-        Drag.hotSpot.y: 24
-        Drag.active: mouse.drag.active
-        Drag.onDragFinished: {
-            proxy.x = 0;
-            proxy.y = 0;
-        }
     }
 
     MouseArea {
@@ -136,14 +126,13 @@ Item {
             if (rightButton) {
                 mime[entry.view.rightDragFormat] = "1";
             }
-            proxy.Drag.mimeData = mime;
             const moving = entry.view.folder.selectedCount;
-            proxy.Drag.imageSourceSize = moving > 1 ? Qt.size(64, 64) : Qt.size(48, 48);
-            proxy.Drag.imageSource = moving > 1
+            entry.view.prepareDrag(mime, moving > 1 ? Qt.size(64, 64) : Qt.size(48, 48), moving > 1
                 ? "image://dragicon/" + moving + "/" + encodeURIComponent(String(UI.Style.accent)) + "/" + encodeURIComponent(String(UI.Style.textOnAccent)) + "/" + encodeURIComponent(entry.iconName)
-                : "image://icon/" + App.iconRevision + "/" + encodeURIComponent(entry.iconName);
+                : "image://icon/" + App.iconRevision + "/" + encodeURIComponent(entry.iconName));
         }
         onReleased: m => {
+            entry.view.cancelDrag();
             if (pendingSingle && !drag.active && m.button === Qt.LeftButton) {
                 entry.view.folder.select(entry.index, 0);
             }
@@ -174,6 +163,10 @@ Item {
         function onActiveChanged() {
             if (mouse.drag.active) {
                 mouse.dragged = true;
+                entry.view.startDrag();
+            } else {
+                proxy.x = 0;
+                proxy.y = 0;
             }
         }
     }

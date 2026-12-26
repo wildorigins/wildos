@@ -42,7 +42,7 @@ T.AbstractButton {
             enabled: control.hovered
             ColorAnimation { duration: UI.Style.hoverDuration }
         }
-        color: control.down ? UI.Style.surfacePressed : control.hovered ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+        color: control.down ? UI.Style.surfacePressed : control.hovered ? UI.Style.surfaceSubtleHover : UI.Style.surfaceSubtleHoverClear
         UI.FocusRing {
             visible: control.visualFocus
             targetRadius: parent.radius

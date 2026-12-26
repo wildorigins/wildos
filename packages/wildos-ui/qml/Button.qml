@@ -89,9 +89,8 @@ T.Button {
         color: control.primary
             ? (control.down ? Style.accentPressed : control.lit ? Style.accentHover : Style.accent)
             : control.onWallpaper ? (control.down ? Style.controlOnWallpaperPressed : control.lit ? Style.controlOnWallpaperHover : Style.controlOnWallpaper)
-            : control.down ? Style.surfaceControlPressed
-            : control.lit || (control.textKind && control.checked) ? Style.surfaceHover
-            : control.textKind ? Style.surfaceHoverClear : Style.surfaceControl
+            : control.textKind ? (control.down ? Style.surfaceSubtlePressed : control.lit || control.checked ? Style.surfaceSubtleHover : Style.surfaceSubtleHoverClear)
+            : control.down ? Style.surfaceControlPressed : control.lit ? Style.surfaceHover : Style.surfaceControl
         border.width: control.onWallpaper && !control.primary && !control.textKind ? 1 : 0
         border.color: Style.borderControlOnWallpaper
         Behavior on color {

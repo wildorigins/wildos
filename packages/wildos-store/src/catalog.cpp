@@ -2791,6 +2791,32 @@ void Catalog::onProgress(int id, int percent, const QString &phase, const QStrin
     }
 }
 
+// "Add to desktop" makes a link to the app's own entry (wildos-ui's
+// System::addToDesktop), which leads nowhere once the app is gone. Only
+// links into a folder of app entries go: anything else on the desktop that
+// leads nowhere may be on a drive that isn't plugged in.
+static void removeDeadDesktopLinks()
+{
+    const QString desktop = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
+    if (desktop.isEmpty() || QDir::cleanPath(desktop) == QDir::homePath()) {
+        return;
+    }
+    const QStringList folders = QStandardPaths::standardLocations(QStandardPaths::ApplicationsLocation);
+    const QFileInfoList links = QDir(desktop).entryInfoList({QStringLiteral("*.desktop")}, QDir::Files | QDir::System | QDir::Hidden);
+    for (const QFileInfo &link : links) {
+        if (!link.isSymLink() || link.exists()) {
+            continue;
+        }
+        const QString target = QDir::cleanPath(link.symLinkTarget());
+        const bool entry = std::any_of(folders.cbegin(), folders.cend(), [&target](const QString &folder) {
+            return target.startsWith(QDir::cleanPath(folder) + QLatin1Char('/'));
+        });
+        if (entry && !QFile::remove(link.filePath())) {
+            qCWarning(lcStore) << "couldn't remove the desktop link" << link.filePath();
+        }
+    }
+}
+
 void Catalog::onFinished(int id, bool ok, const QString &error)
 {
     Job *found = job(id);
@@ -2862,6 +2888,9 @@ void Catalog::onFinished(int id, bool ok, const QString &error)
         } else if (!ok && !cancelled && !paused) {
             Q_EMIT failed(key, error);
         }
+    }
+    if (ok && j.kind == JobKind::Remove) {
+        removeDeadDesktopLinks();
     }
     // Sizes of apps on the same runtime change once it is installed.
     if (ok && j.source == QLatin1String("flatpak")) {

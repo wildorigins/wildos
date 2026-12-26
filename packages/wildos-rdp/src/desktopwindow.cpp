@@ -269,7 +269,8 @@ static QString barTitle()
 {
     return QCoreApplication::translate("DesktopWindow", "Leave full screen");
 }
-static const QString barKeys = QStringLiteral("Ctrl+Alt+Break");
+// Ctrl+Alt+Break works too, but many laptops have no Break key.
+static const QString barKeys = QStringLiteral("Ctrl+Alt+Enter");
 
 QRectF DesktopWindow::barRect() const
 {
