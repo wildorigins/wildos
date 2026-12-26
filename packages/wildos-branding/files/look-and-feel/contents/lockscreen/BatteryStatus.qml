@@ -1,4 +1,5 @@
 import QtQuick
+import org.kde.kirigami as Kirigami
 import org.kde.plasma.workspace.components as PW
 import org.kde.plasma.private.battery
 import WildOS.UI as UI
@@ -38,6 +39,10 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             width: 20
             height: 20
+            // BatteryIcon draws a symbolic Kirigami.Icon; pin its textColor so
+            // it stays light on the dark glass pill even under Light mode.
+            Kirigami.Theme.inherit: false
+            Kirigami.Theme.textColor: UI.Style.inkOnWallpaper
             pluggedIn: batteryControl.pluggedIn
             hasBattery: batteryControl.hasCumulative
             percent: batteryControl.percent
