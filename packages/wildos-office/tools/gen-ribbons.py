@@ -45,6 +45,10 @@ FIND = "vnd.sun.star.findbar:FocusToFindbar"
 # LibreOffice's own menu bar has this under Tools, which the ribbon replaces.
 EXTENSIONS = "service:com.sun.star.deployment.ui.PackageManagerDialog"
 CLOSE = "vnd.sun.star.script:WildOSOffice.Window.CloseDocument?language=Basic&location=application"
+# LibreOffice's print preview is a switch, and one switch in a menu keeps an
+# empty column for its tick in front of every item. This one just opens it. Named
+# and given its icon in the extension's registry/PrintPreview.xcu.
+PRINT_PREVIEW = "vnd.sun.star.script:WildOSOffice.Window.PrintPreview?language=Basic&location=application"
 # The gettext domain the ribbons' own words are looked up in.
 DOMAIN = "wildosoffice"
 I18N = os.path.join(HERE, "..", "i18n")
@@ -111,6 +115,7 @@ FILE_LABELS = {
     ".uno:ExportTo": "Export…",
     ".uno:SendMailDocAsPDF": "Email as PDF…",
     ".uno:PrintPreview": "Print preview",
+    PRINT_PREVIEW: "Print preview",
     ".uno:Print": "Print…",
     ".uno:PrinterSetup": "Printer settings…",
     ".uno:SetDocumentProperties": "Properties…",
@@ -125,7 +130,7 @@ FILE_MENU = {
         ".uno:AddDirect", ".uno:Open", ".uno:RecentFileList", "-",
         ".uno:Save", ".uno:SaveAs", ".uno:SaveACopy", "-",
         ".uno:ExportToPDF", ".uno:ExportTo", ".uno:SendMailDocAsPDF", "-",
-        ".uno:PrintPreview", ".uno:Print", "-",
+        PRINT_PREVIEW, ".uno:Print", "-",
         ".uno:SetDocumentProperties", ".uno:Signature", "-",
         ".uno:OptionsTreeDialog", EXTENSIONS, ".uno:HelpIndex", ".uno:About", "-",
         CLOSE,
@@ -134,7 +139,7 @@ FILE_MENU = {
         ".uno:AddDirect", ".uno:Open", ".uno:RecentFileList", "-",
         ".uno:Save", ".uno:SaveAs", ".uno:SaveACopy", "-",
         ".uno:ExportToPDF", ".uno:ExportTo", ".uno:SendMailDocAsPDF", "-",
-        ".uno:PrintPreview", ".uno:Print", ".uno:PrinterSetup", "-",
+        PRINT_PREVIEW, ".uno:Print", ".uno:PrinterSetup", "-",
         ".uno:SetDocumentProperties", ".uno:Signature", "-",
         ".uno:OptionsTreeDialog", EXTENSIONS, ".uno:HelpIndex", ".uno:About", "-",
         CLOSE,

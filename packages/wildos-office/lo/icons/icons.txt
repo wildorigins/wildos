@@ -799,6 +799,9 @@ WildOSOffice.ReadAloud.Toggle  lucide/speech
 WildOSOffice.ReadAloud.Start   lucide/speech
 WildOSOffice.ReadAloud.Halt    lucide/square
 
+# File > Print preview, a macro too.
+WildOSOffice.Window.PrintPreview  lucide/file-search
+
 # Slides' and Draw's own names for commands drawn above, as their menus and
 # the ribbon's tabs use them
 Forward                     lucide/layers-arrow-up

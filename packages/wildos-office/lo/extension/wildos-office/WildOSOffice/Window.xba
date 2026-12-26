@@ -29,6 +29,14 @@ Function AppOf(oDoc As Object) As String
 	End If
 End Function
 
+Sub PrintPreview
+	If IsNull(ThisComponent) Then Exit Sub
+	Dim oController As Object
+	oController = ThisComponent.getCurrentController()
+	If IsNull(oController) Then Exit Sub
+	createUnoService(&quot;com.sun.star.frame.DispatchHelper&quot;).executeDispatch(oController.getFrame(), &quot;.uno:PrintPreview&quot;, &quot;&quot;, 0, Array())
+End Sub
+
 Sub CloseDocument
 	Dim oDoc As Object, oController As Object, oFrame As Object
 	oDoc = ThisComponent

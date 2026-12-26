@@ -13,7 +13,7 @@
   <menu:menuitem menu:id=".uno:ExportTo"/>
   <menu:menuitem menu:id=".uno:SendMailDocAsPDF"/>
   <menu:menuseparator/>
-  <menu:menuitem menu:id=".uno:PrintPreview"/>
+  <menu:menuitem menu:id="vnd.sun.star.script:WildOSOffice.Window.PrintPreview?language=Basic&amp;location=application"/>
   <menu:menuitem menu:id=".uno:Print"/>
   <menu:menuseparator/>
   <menu:menuitem menu:id=".uno:SetDocumentProperties"/>
