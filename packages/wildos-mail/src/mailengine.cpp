@@ -1526,6 +1526,17 @@ void MailEngine::openLastFolder()
     }
 }
 
+// Nothing chosen, for a list with other mail in it. What was selected goes
+// too, not only what was open: a row left selected could not be opened with
+// a click, and Delete acted on a message no longer on the screen.
+void MailEngine::clearSelection()
+{
+    m_selected.clear();
+    m_selection.clear();
+    m_anchor.clear();
+    Q_EMIT selectedChanged();
+}
+
 void MailEngine::openFolder(const QString &accountId, const QString &fullName)
 {
     m_restoringFolder = false;
@@ -1553,8 +1564,7 @@ void MailEngine::openFolder(const QString &accountId, const QString &fullName)
     }
     m_messageModel->setFilter(QStringLiteral("all"));
     m_messageModel->reset({});
-    m_selected.clear();
-    Q_EMIT selectedChanged();
+    clearSelection();
     Q_EMIT searchChanged();
     Q_EMIT folderChanged();
     reloadMessages();
@@ -3437,8 +3447,7 @@ void MailEngine::startSearch(const QString &query)
     m_searchText = query;
     if (started) {
         m_messageModel->setFilter(QStringLiteral("all"));
-        m_selected.clear();
-        Q_EMIT selectedChanged();
+        clearSelection();
     }
     Q_EMIT searchChanged();
     Q_EMIT folderChanged();

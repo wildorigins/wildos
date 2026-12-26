@@ -1,3 +1,11 @@
+wildos-mail (0.2.71) trixie; urgency=medium
+
+  * Going to another folder leaves nothing selected behind. The message that
+    was open could not be opened again with a click, and Delete in the new
+    folder moved it to Deleted items (D362).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 26 Dec 2026 11:30:00 +0000
+
 wildos-mail (0.2.70) trixie; urgency=medium
 
   * The picture in an empty folder is an inbox tray again, not a black box

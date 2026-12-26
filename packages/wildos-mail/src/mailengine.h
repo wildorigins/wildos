@@ -736,6 +736,7 @@ private:
     QHash<QString, QList<MessageRow>> m_folderRows;
     // freshFolder and freshKeys were just read from Camel, so they win over
     // what the list shows; any other row keeps its on-screen changes.
+    void clearSelection();
     void showFolderRows(const QString &freshFolder = {}, const QSet<QString> &freshKeys = {});
     // Reads every message of one folder, replacing what was kept of it.
     void readFolder(const QString &accountId, const QString &full, int generation);
