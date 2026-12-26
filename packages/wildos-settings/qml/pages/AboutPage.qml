@@ -395,7 +395,7 @@ PageScroll {
             UI.SettingRow {
                 iconName: "code"
                 title: qsTr("Code and translations")
-                description: "stevedat, falcones2401, scorpion81, suiang, Omidos"
+                description: "stevedat, falcones2401, scorpion81, suiang, Omidos, 6y6oH"
             }
 
             UI.SettingRow {
