@@ -3,7 +3,7 @@
 # container without a network.
 #
 #   run.sh <image> <build folder> <output folder> [servers] [edit] [forward] [reply] [preview]
-#          [warnings] [find] [groups] [writing] [mute] [searches] [crypt-read] [crypt-write] [crypt-keys] [crypt-auto] [hover] [folders]
+#          [warnings] [find] [groups] [writing] [mute] [searches] [crypt-read] [crypt-write] [crypt-keys] [crypt-auto] [hover] [folders] [settingshover] [signatures]
 # sender is run by name, in a home with no account yet. crypt-files and
 # crypt-pinentry are too, on an image with strace,
 # pinentry-qt, xvfb, xdotool, imagemagick, weston and qt6-wayland as well.
@@ -17,4 +17,4 @@ image=$1 build=$2 out=$3
 shift 3
 exec docker run --rm --name "${NAME:-mail-accounts}-$$" --network none --cap-add NET_ADMIN --cpus 3 --memory 4g \
     -v "$package":/src:ro -v "$build":/build:ro -v "$out":/out \
-    "$image" bash /src/tests/accounts/inside.sh ${@:-servers edit forward reply preview warnings find groups writing mute searches crypt-read crypt-write crypt-keys crypt-auto hover folders}
+    "$image" bash /src/tests/accounts/inside.sh ${@:-servers edit forward reply preview warnings find groups writing mute searches crypt-read crypt-write crypt-keys crypt-auto hover folders settingshover signatures}

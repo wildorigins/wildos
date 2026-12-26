@@ -81,7 +81,7 @@ QtObject {
         // task's or an event's repeating, so it isn't used for syncing.
         "sync": "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5",
         "download": "M12 3v12M7 10l5 5 5-5M5 21h14",
-        "layout": "M3 4h18v16H3zM9 4v16M9 12h21",
+        "layout": "M3 4h18v16H3zM9 4v16M9 12h12",
         "signature": "M3 17c3-6 5-9 6-9s-1 8 1 8 3-5 4-5-1 5 1 5 3-2 6-2M3 21h18",
         "palette": "M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-2a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 21zM7.5 11h.01M10 7h.01M15 7.5h.01",
         "check": "M5 12l5 5L20 7",

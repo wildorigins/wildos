@@ -16,6 +16,10 @@ ColumnLayout {
 
     spacing: 14
 
+    // Too narrow for things side by side: the signatures go above the
+    // editor, and an account's name above its two choices.
+    readonly property bool narrow: width < 600
+
     // The open signature is saved as it is typed, a moment after the last
     // change, and when another is chosen.
     function save() {
@@ -26,8 +30,11 @@ ColumnLayout {
     property bool loading: false
     function load() {
         loading = true;
-        nameField.text = signature ? signature.name : "";
-        editor.text = signature ? signature.html : "";
+        // Looked up here: "signature" may not have followed "current" yet,
+        // and the first one made then opened with no name.
+        const open = MailEngine.signatures.find(s => s.id === current);
+        nameField.text = open ? open.name : "";
+        editor.text = open ? open.html : "";
         loading = false;
     }
     onCurrentChanged: load()
@@ -42,12 +49,16 @@ ColumnLayout {
         Layout.fillWidth: true
         padding: 12
 
-        RowLayout {
+        GridLayout {
             width: parent.width
-            spacing: 12
+            columns: page.narrow ? 1 : 2
+            columnSpacing: 12
+            rowSpacing: 14
 
             // The signatures.
             ColumnLayout {
+                Layout.fillWidth: page.narrow
+                Layout.minimumWidth: page.narrow ? 0 : 230
                 Layout.preferredWidth: 230
                 Layout.alignment: Qt.AlignTop
                 spacing: 4
@@ -111,13 +122,15 @@ ColumnLayout {
                             spacing: 2
                             UI.Label {
                                 Layout.fillWidth: true
-                                Layout.topMargin: 6
+                                Layout.topMargin: snippet.visible ? 6 : 0
                                 text: sigRow.modelData.name
                                 size: 13
                                 font.weight: sigRow.chosen ? UI.Style.weightSemiBold : UI.Style.weightRegular
                                 elide: Text.ElideRight
                             }
                             UI.Label {
+                                id: snippet
+                                visible: text.length > 0
                                 Layout.fillWidth: true
                                 text: sigRow.modelData.html.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim()
                                 size: 11.5
@@ -152,7 +165,8 @@ ColumnLayout {
                     }
                     UI.TextField {
                         id: nameField
-                        Layout.preferredWidth: 220
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: 220
                         onTextEdited: saveTimer.restart()
                     }
                     Item {
@@ -175,19 +189,19 @@ ColumnLayout {
                 RowLayout {
                     spacing: 2
                     UI.IconButton {
-                        iconName: "bold"
+                        glyph: MailIcons.paths["bold"]
                         tip: qsTr("Bold")
                         checked: formatter.bold
                         onClicked: formatter.toggleBold()
                     }
                     UI.IconButton {
-                        iconName: "italic"
+                        glyph: MailIcons.paths["italic"]
                         tip: qsTr("Italic")
                         checked: formatter.italic
                         onClicked: formatter.toggleItalic()
                     }
                     UI.IconButton {
-                        iconName: "underline"
+                        glyph: MailIcons.paths["underline"]
                         tip: qsTr("Underline")
                         checked: formatter.underline
                         onClicked: formatter.toggleUnderline()
@@ -268,18 +282,21 @@ ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 12
                 UI.Label {
+                    visible: !page.narrow
                     Layout.fillWidth: true
                     text: qsTr("Account")
                     size: 12
                     color: UI.Style.inkMuted
                 }
                 UI.Label {
+                    Layout.fillWidth: page.narrow
                     Layout.preferredWidth: 200
                     text: qsTr("New messages")
                     size: 12
                     color: UI.Style.inkMuted
                 }
                 UI.Label {
+                    Layout.fillWidth: page.narrow
                     Layout.preferredWidth: 200
                     text: qsTr("Replies and forwards")
                     size: 12
@@ -288,19 +305,23 @@ ColumnLayout {
             }
             Repeater {
                 model: MailEngine.accounts
-                delegate: RowLayout {
+                delegate: GridLayout {
                     id: useRow
                     required property var modelData
                     readonly property var choices: [{ value: "", text: qsTr("None") }].concat(MailEngine.signatures.map(s => ({ value: s.id, text: s.name })))
                     Layout.fillWidth: true
-                    spacing: 12
+                    columns: page.narrow ? 2 : 3
+                    columnSpacing: 12
+                    rowSpacing: 6
                     UI.Label {
                         Layout.fillWidth: true
+                        Layout.columnSpan: page.narrow ? 2 : 1
                         text: useRow.modelData.email
                         size: 13
                         elide: Text.ElideRight
                     }
                     UI.ComboBox {
+                        Layout.fillWidth: page.narrow
                         Layout.preferredWidth: 200
                         accessibleName: qsTr("Signature for new messages from %1").arg(useRow.modelData.email)
                         model: useRow.choices
@@ -312,6 +333,7 @@ ColumnLayout {
                         }
                     }
                     UI.ComboBox {
+                        Layout.fillWidth: page.narrow
                         Layout.preferredWidth: 200
                         accessibleName: qsTr("Signature for replies and forwards from %1").arg(useRow.modelData.email)
                         model: useRow.choices

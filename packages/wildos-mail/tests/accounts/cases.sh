@@ -60,6 +60,8 @@ for part in "$@"; do
     servers) run servers ;;
     hover) run hover ;;
     folders) run folders ;;
+    settingshover) run settingshover ;;
+    signatures) run signatures ;;
     sender)
         for f in Bills Bills/2026 Clients; do doveadm -c "$WORK/dovecot.conf" mailbox create -u me@good.test -s "$f"; done
         run sender

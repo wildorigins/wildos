@@ -334,16 +334,21 @@ Item {
                                     // never lights two items. It comes before the colour so it sees
                                     // the change in hover first.
                                     Behavior on color {
-                                        enabled: tileMouse.containsMouse
+                                        enabled: tileHover.hovered
                                         ColorAnimation { duration: UI.Style.hoverDuration }
                                     }
-                                    color: chosen ? UI.Style.surfaceSelected : tileMouse.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceRaised
+                                    color: chosen ? UI.Style.surfaceSelected : tileHover.hovered ? UI.Style.surfaceHover : UI.Style.surfaceRaised
                                     border.width: chosen ? 2 : 1
                                     border.color: chosen ? UI.Style.accent : UI.Style.borderSubtle
                                     Accessible.role: Accessible.RadioButton
                                     Accessible.name: modelData.name
                                     Accessible.checked: chosen
 
+                                    // A label cut short takes the pointer from the area below for its tooltip.
+                                    HoverHandler {
+                                        id: tileHover
+                                        enabled: tileMouse.enabled
+                                    }
                                     MouseArea {
                                         id: tileMouse
                                         anchors.fill: parent

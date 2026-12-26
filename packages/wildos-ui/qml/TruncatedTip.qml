@@ -8,6 +8,10 @@ Item {
     required property Item label
 
     anchors.fill: parent
+    // Out of the way while the text fits. A label is often too narrow for a
+    // moment as its page is laid out, and this once stayed behind over the
+    // label and took the pointer from the button or row under it.
+    visible: label.wantsTip
 
     HoverHandler {
         id: hover

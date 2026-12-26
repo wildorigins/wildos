@@ -20,12 +20,17 @@ Rectangle {
     Layout.fillWidth: true
     implicitHeight: Math.max(42, column.implicitHeight + 20)
     radius: UI.Style.radiusSm
-    color: mouse.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceRaised
+    color: rowHover.hovered ? UI.Style.surfaceHover : UI.Style.surfaceRaised
     border.width: 1
     border.color: UI.Style.borderSubtle
     Accessible.role: Accessible.Button
     Accessible.name: detail ? title + ", " + detail : title
 
+    // A label cut short takes the pointer from the area below for its tooltip.
+    HoverHandler {
+        id: rowHover
+        enabled: mouse.enabled
+    }
     MouseArea {
         id: mouse
         anchors.fill: parent
@@ -67,7 +72,7 @@ Rectangle {
         }
         UI.IconButton {
             id: clearButton
-            visible: card.clearable && (mouse.containsMouse || clearButton.hovered)
+            visible: card.clearable && (rowHover.hovered || clearButton.hovered)
             implicitWidth: 28
             implicitHeight: 28
             iconName: "close"

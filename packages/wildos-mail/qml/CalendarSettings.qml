@@ -85,7 +85,12 @@ Rectangle {
                     Layout.fillWidth: true
                     implicitHeight: 34
                     radius: UI.Style.radiusXs
-                    color: page.section === modelData.id ? UI.Style.surfaceSelected : navMouse.containsMouse ? MailStyle.paneHover : "transparent"
+                    color: page.section === modelData.id ? UI.Style.surfaceSelected : navHover.hovered ? MailStyle.paneHover : "transparent"
+                    // A label cut short takes the pointer from the area below for its tooltip.
+                    HoverHandler {
+                        id: navHover
+                        enabled: navMouse.enabled
+                    }
                     MouseArea {
                         id: navMouse
                         anchors.fill: parent

@@ -764,8 +764,13 @@ Rectangle {
             width: parent.width - 28
             height: 58
             radius: UI.Style.radiusSm
-            color: foldedMouse.containsMouse ? MailStyle.paneHover : "transparent"
+            color: foldedHover.hovered ? MailStyle.paneHover : "transparent"
 
+            // A label cut short takes the pointer from the area below for its tooltip.
+            HoverHandler {
+                id: foldedHover
+                enabled: foldedMouse.enabled
+            }
             MouseArea {
                 id: foldedMouse
                 anchors.fill: parent

@@ -762,6 +762,8 @@ Item {
                 CalendarSettings {
                     id: settingsPage
                     visible: window.showSettings
+                    Layout.leftMargin: 7
+                    Layout.topMargin: 7
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.rightMargin: 12

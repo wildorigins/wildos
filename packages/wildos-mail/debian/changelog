@@ -1,3 +1,16 @@
+wildos-mail (0.2.72) trixie; urgency=medium
+
+  * The sections in Settings, the choices for a new account and a folded
+    message keep their highlight while the pointer is on their text (D362).
+  * Writing and signatures fits a small window: the signatures go above the
+    editor instead of over it, and account names are shown in full. Bold,
+    Italic and Underline have their icons, and the first signature made
+    opens with its name.
+  * Settings sits as far from the bar and the search box as from the other
+    edges of the window.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 26 Dec 2026 12:00:00 +0000
+
 wildos-mail (0.2.71) trixie; urgency=medium
 
   * Going to another folder leaves nothing selected behind. The message that

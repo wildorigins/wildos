@@ -257,7 +257,7 @@ ColumnLayout {
                     text: qsTr("On this PC")
                 }
                 UI.IconButton {
-                    iconName: "edit"
+                    glyph: MailIcons.paths["edit"]
                     tip: qsTr("Edit rule")
                     onClicked: editor.edit(row.rule)
                 }
