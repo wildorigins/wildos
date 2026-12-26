@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import org.kde.plasma.private.volume as Audio
 import org.kde.bluezqt as BluezQt
 import org.kde.plasma.private.bluetooth as PlasmaBt
 import WildOS.Settings
@@ -18,6 +19,55 @@ PageScroll {
 
     BluetoothSwitch {
         id: power
+    }
+
+    // PipeWire can have an active Bluetooth audio route even when BlueZ's
+    // Device1.Connected is false. Match by address, never by display name.
+    Item {
+        id: bluetoothAudio
+        visible: false
+        property var addresses: []
+        function refresh() {
+            const found = [];
+            for (const group of [outputs, inputs]) {
+                for (let i = 0; i < group.count; ++i) {
+                    const entry = group.objectAt(i);
+                    if (entry && entry.address && !found.includes(entry.address))
+                        found.push(entry.address);
+                }
+            }
+            addresses = found;
+        }
+        function contains(device) {
+            return !!device && !!device.address && addresses.includes(device.address.toUpperCase());
+        }
+        Component {
+            id: audioEntry
+            QtObject {
+                required property var model
+                readonly property var audio: model.PulseObject
+                readonly property var properties: audio && audio.properties ? audio.properties : ({})
+                readonly property string address: properties["device.api"] === "bluez5"
+                    && properties["api.bluez5.connection"] === "connected"
+                    ? String(properties["api.bluez5.address"] || "").toUpperCase() : ""
+                onAddressChanged: audioRefresh.restart()
+            }
+        }
+        Instantiator {
+            id: outputs
+            model: Audio.SinkModel {}
+            delegate: audioEntry
+            onObjectAdded: audioRefresh.restart()
+            onObjectRemoved: audioRefresh.restart()
+        }
+        Instantiator {
+            id: inputs
+            model: Audio.SourceModel {}
+            delegate: audioEntry
+            onObjectAdded: audioRefresh.restart()
+            onObjectRemoved: audioRefresh.restart()
+        }
+        Timer { id: audioRefresh; interval: 0; onTriggered: bluetoothAudio.refresh() }
     }
 
     // BluezQt device types: 2 computer, 3 phone, 4 to 6 audio, 7 keyboard,
@@ -97,13 +147,14 @@ PageScroll {
                     UI.SettingRow {
                         id: deviceRow
                         required property var model
+                        readonly property bool deviceConnected: (model.Device ? model.Device.connected : model.Connected) || bluetoothAudio.contains(model.Device)
                         iconName: page.iconFor(model.Type)
                         title: model.Name
                         description: {
                             if (model.Connecting) {
-                                return model.Connected ? qsTr("Disconnecting") : qsTr("Connecting");
+                                return deviceRow.deviceConnected ? qsTr("Disconnecting") : qsTr("Connecting");
                             }
-                            if (model.Connected) {
+                            if (deviceRow.deviceConnected) {
                                 return model.Battery ? qsTr("Connected, battery %1%").arg(model.Battery.percentage) : qsTr("Connected");
                             }
                             if (model.ConnectionFailed) {
@@ -115,10 +166,10 @@ PageScroll {
                         UI.Button {
                             anchors.verticalCenter: parent.verticalCenter
                             enabled: !deviceRow.model.Connecting
-                            text: deviceRow.model.Connected ? qsTr("Disconnect") : qsTr("Connect")
+                            text: deviceRow.deviceConnected ? qsTr("Disconnect") : qsTr("Connect")
                             onClicked: {
                                 const device = deviceRow.model.Device;
-                                const call = deviceRow.model.Connected ? device.disconnectFromDevice() : device.connectToDevice();
+                                const call = deviceRow.deviceConnected ? device.disconnectFromDevice() : device.connectToDevice();
                                 PlasmaBt.SharedDevicesStateProxyModel.registerPendingCallForDeviceUbi(call, deviceRow.model.Ubi);
                             }
                         }
