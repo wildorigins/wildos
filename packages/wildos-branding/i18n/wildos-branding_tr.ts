@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Yansıt</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Başka bir ekran kurmak için ekran ayarlarını açar</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Erişilebilirlik</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Gece ışığı ayarları</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Ekran ayarları</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2761,6 +2749,10 @@
             <source>Runs in Windows mode</source>
             <translation>Windows modunda çalışır</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Yakala</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4202,6 +4194,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>sorun giderme sorun giderici sorunu çöz düzelt yardım çalışmıyor internet yok wifi yok bağlanamıyor çevrimdışı ses yok ses gelmiyor duyulmuyor güncelleme takıldı güncelleme başarısız troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>ekran görüntüsü</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>ekran yakalama</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>ekran alıntısı aracı</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

@@ -4969,6 +4969,10 @@ was read on %4.</source>
             <source>The people in it stay in your contacts.</source>
             <translation>يبقى الأشخاص الموجودون فيها ضمن جهات الاتصال.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>رجوع</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5766,6 +5770,14 @@ was read on %4.</source>
         <message>
             <source>Send / Receive</source>
             <translation>إرسال / تلقي</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>إخفاء القوائم</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>إظهار القوائم</translation>
         </message>
     </context>
     <context>
@@ -8146,6 +8158,10 @@ was read on %4.</source>
         <message>
             <source>Create</source>
             <translation>إنشاء</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>رجوع</translation>
         </message>
     </context>
     <context>

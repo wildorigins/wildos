@@ -12330,6 +12330,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>Nama pengguna yang diberikan oleh penyedia VPN atau tempat kerja anda. Kata laluan diminta apabila anda menyambung.</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>Pilihan</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Pilihan untuk %1</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>Ingat kata laluan</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>Disimpan mulai kali seterusnya anda menaipnya</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>Sambung secara automatik</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>Setiap kali PC ini dalam talian, sejak ia dihidupkan</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>Kata laluan perlu diingat</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12581,8 +12609,8 @@
             <translation>VPN tidak dialih keluar</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>Nama pengguna tidak disimpan</translation>
+            <source>The VPN was not changed</source>
+            <translation>VPN tidak diubah</translation>
         </message>
     </context>
     <context>

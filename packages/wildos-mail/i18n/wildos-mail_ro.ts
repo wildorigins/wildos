@@ -4951,6 +4951,10 @@ a fost citit la %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>Persoanele din el rămân în contactele dvs.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Înapoi</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5742,6 +5746,14 @@ a fost citit la %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Trimitere/primire</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Ascunde listele</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Afișează listele</translation>
         </message>
     </context>
     <context>
@@ -8122,6 +8134,10 @@ a fost citit la %4.</translation>
         <message>
             <source>Create</source>
             <translation>Creare</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Înapoi</translation>
         </message>
     </context>
     <context>

@@ -4957,6 +4957,10 @@ je bilo prebrano %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>Osebe v njej ostanejo med vašimi stiki.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Nazaj</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5750,6 +5754,14 @@ je bilo prebrano %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Pošlji / prejmi</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Skrij sezname</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Pokaži sezname</translation>
         </message>
     </context>
     <context>
@@ -8130,6 +8142,10 @@ je bilo prebrano %4.</translation>
         <message>
             <source>Create</source>
             <translation>Ustvari</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Nazaj</translation>
         </message>
     </context>
     <context>

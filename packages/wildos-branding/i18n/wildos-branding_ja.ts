@@ -970,14 +970,6 @@
             <translation>VPN、%1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>キャスト</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>ディスプレイの設定を開いて、別の画面をセットアップします</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>アクセシビリティ</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>夜間モードの設定</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>ディスプレイの設定</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2761,6 +2749,10 @@
             <source>Runs in Windows mode</source>
             <translation>Windows モードで実行されます</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>キャプチャ</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4202,6 +4194,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>トラブルシューティング トラブルシューティング ツール 問題を解決 修正 ヘルプ 動かない インターネットにつながらない wifi につながらない 接続できない オフライン 音が出ない 聞こえない 更新が進まない 更新に失敗 troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>スクリーンショット</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>画面キャプチャ</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>切り取りツール</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>プリントスクリーン</translation>
         </message>
     </context>
     <context>

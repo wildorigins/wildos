@@ -12338,6 +12338,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>Ang username na ibinigay ng iyong VPN provider o ng trabaho. Hihingin ang password kapag kumonekta ka.</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>Mga opsyon</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Mga opsyon para sa %1</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>Tandaan ang password</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>Itatago mula sa susunod na pag-type mo nito</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>Awtomatikong kumonekta</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>Tuwing nag-o-online ang PC na ito, mula sa pagbukas nito</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>Kailangang natatandaan ang password</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12589,8 +12617,8 @@
             <translation>Hindi naalis ang VPN</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>Hindi na-save ang username</translation>
+            <source>The VPN was not changed</source>
+            <translation>Hindi nabago ang VPN</translation>
         </message>
     </context>
     <context>

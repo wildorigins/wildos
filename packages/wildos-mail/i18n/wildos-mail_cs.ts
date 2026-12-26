@@ -4951,6 +4951,10 @@ byla přečtena %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>Lidé v ní zůstanou ve vašich kontaktech.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Zpět</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5742,6 +5746,14 @@ byla přečtena %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Odeslat / přijmout</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Skrýt seznamy</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Zobrazit seznamy</translation>
         </message>
     </context>
     <context>
@@ -8122,6 +8134,10 @@ byla přečtena %4.</translation>
         <message>
             <source>Create</source>
             <translation>Vytvořit</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Zpět</translation>
         </message>
     </context>
     <context>

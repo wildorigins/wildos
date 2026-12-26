@@ -12338,6 +12338,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>আপনার VPN প্রদানকারী বা কর্মস্থল যে ইউজারনেম দিয়েছে। সংযোগ করার সময় পাসওয়ার্ড চাওয়া হবে।</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>বিকল্প</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1-এর বিকল্প</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>পাসওয়ার্ড মনে রাখুন</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>পরের বার লেখার পর থেকে রাখা হবে</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>স্বয়ংক্রিয়ভাবে সংযোগ করুন</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>চালু হওয়ার পর থেকে এই পিসি যতবার অনলাইনে আসে</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>পাসওয়ার্ড মনে রাখা দরকার</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12589,8 +12617,8 @@
             <translation>VPN সরানো হয়নি</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>ইউজারনেম সংরক্ষণ করা হয়নি</translation>
+            <source>The VPN was not changed</source>
+            <translation>VPN পরিবর্তন করা হয়নি</translation>
         </message>
     </context>
     <context>

@@ -4945,6 +4945,10 @@ s'ha llegit el %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>Les persones que hi ha continuen als teus contactes.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Enrere</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5734,6 +5738,14 @@ s'ha llegit el %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Envia / Rep</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Amaga les llistes</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Mostra les llistes</translation>
         </message>
     </context>
     <context>
@@ -8114,6 +8126,10 @@ s'ha llegit el %4.</translation>
         <message>
             <source>Create</source>
             <translation>Crea</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Enrere</translation>
         </message>
     </context>
     <context>

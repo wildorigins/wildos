@@ -4945,6 +4945,10 @@ on luettu %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>Ryhmän jäsenet pysyvät yhteystiedoissasi.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Takaisin</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5734,6 +5738,14 @@ on luettu %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Lähetä ja vastaanota</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Piilota luettelot</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Näytä luettelot</translation>
         </message>
     </context>
     <context>
@@ -8114,6 +8126,10 @@ on luettu %4.</translation>
         <message>
             <source>Create</source>
             <translation>Luo</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Takaisin</translation>
         </message>
     </context>
     <context>

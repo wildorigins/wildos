@@ -4945,6 +4945,10 @@ ay nabasa noong %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>Mananatili sa mga contact mo ang mga tao rito.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Bumalik</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5734,6 +5738,14 @@ ay nabasa noong %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Ipadala / Tanggapin</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Itago ang mga listahan</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Ipakita ang mga listahan</translation>
         </message>
     </context>
     <context>
@@ -8114,6 +8126,10 @@ ay nabasa noong %4.</translation>
         <message>
             <source>Create</source>
             <translation>Gumawa</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Bumalik</translation>
         </message>
     </context>
     <context>

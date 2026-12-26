@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Caster</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Ouvre les paramètres d'affichage pour configurer un autre écran</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Accessibilité</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Paramètres de l'éclairage nocturne</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Paramètres d'affichage</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2762,6 +2750,10 @@
             <source>Runs in Windows mode</source>
             <translation>S'exécute en mode Windows</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4204,6 +4196,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>résolution des problèmes dépannage dépanner résoudre un problème réparer obtenir de l'aide ne marche pas ne fonctionne pas pas d'internet pas de wifi connexion impossible hors connexion pas de son aucun son on n'entend rien mises à jour bloquées échec de la mise à jour troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>capture d'écran</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>capturer l'écran</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>outil capture</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>impression écran</translation>
         </message>
     </context>
     <context>

@@ -4939,6 +4939,10 @@ telah dibaca pada %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>Orang-orang di dalamnya tetap ada di kontak Anda.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Kembali</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5726,6 +5730,14 @@ telah dibaca pada %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Kirim / Terima</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Sembunyikan daftar</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Tampilkan daftar</translation>
         </message>
     </context>
     <context>
@@ -8106,6 +8118,10 @@ telah dibaca pada %4.</translation>
         <message>
             <source>Create</source>
             <translation>Buat</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Kembali</translation>
         </message>
     </context>
     <context>

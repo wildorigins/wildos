@@ -12338,6 +12338,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>Το όνομα χρήστη που σας έδωσε ο πάροχος VPN ή η εργασία σας. Ο κωδικός πρόσβασης ζητείται κατά τη σύνδεση.</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>Επιλογές</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Επιλογές για %1</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>Απομνημόνευση κωδικού πρόσβασης</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>Αποθηκεύεται από την επόμενη φορά που θα τον πληκτρολογήσετε</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>Αυτόματη σύνδεση</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>Κάθε φορά που αυτός ο υπολογιστής συνδέεται στο διαδίκτυο, από την εκκίνησή του</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>Πρέπει να απομνημονεύεται ο κωδικός πρόσβασης</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12589,8 +12617,8 @@
             <translation>Το VPN δεν καταργήθηκε</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>Το όνομα χρήστη δεν αποθηκεύτηκε</translation>
+            <source>The VPN was not changed</source>
+            <translation>Το VPN δεν άλλαξε</translation>
         </message>
     </context>
     <context>

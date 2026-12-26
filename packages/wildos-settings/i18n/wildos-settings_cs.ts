@@ -12346,6 +12346,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>Uživatelské jméno, které jste dostali od poskytovatele VPN nebo v práci. Na heslo se systém zeptá při připojení.</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>Možnosti</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Možnosti pro %1</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>Zapamatovat heslo</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>Uloží se, až ho příště zadáte</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>Připojovat automaticky</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>Pokaždé, když se tento počítač připojí k internetu, hned od spuštění</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>Heslo musí být zapamatováno</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12597,8 +12625,8 @@
             <translation>VPN nebyla odebrána</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>Uživatelské jméno nebylo uloženo</translation>
+            <source>The VPN was not changed</source>
+            <translation>VPN nebyla změněna</translation>
         </message>
     </context>
     <context>

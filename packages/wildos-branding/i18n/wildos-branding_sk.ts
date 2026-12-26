@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Prenos obrazovky</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Otvorí nastavenia zobrazenia na nastavenie ďalšej obrazovky</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Zjednodušenie ovládania</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Nastavenia nočného osvetlenia</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Nastavenia zobrazenia</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2763,6 +2751,10 @@
             <source>Runs in Windows mode</source>
             <translation>Beží v režime Windows</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4206,6 +4198,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>riešenie problémov vyriešiť problém opraviť pomoc nefunguje nejde internet nejde wifi nedá sa pripojiť offline žiadny zvuk nejde zvuk nič nepočujem aktualizácie sa zasekli aktualizácia zlyhala troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>snímka obrazovky</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>zachytenie obrazovky</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>nástroj výstrižky</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Truyền</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Mở cài đặt màn hình để thiết lập màn hình khác</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Trợ năng</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Cài đặt ánh sáng ban đêm</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Cài đặt màn hình</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2761,6 +2749,10 @@
             <source>Runs in Windows mode</source>
             <translation>Chạy trong chế độ Windows</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Chụp</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4202,6 +4194,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>khắc phục sự cố giải quyết vấn đề sửa lỗi trợ giúp không hoạt động không có internet mất mạng không có wifi không kết nối được ngoại tuyến không có âm thanh mất tiếng không nghe thấy cập nhật bị kẹt cập nhật thất bại troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>ảnh chụp màn hình</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>chụp màn hình</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>công cụ cắt</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

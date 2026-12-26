@@ -4951,6 +4951,10 @@ perskaitytas %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>Joje esantys žmonės lieka jūsų kontaktuose.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Atgal</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5742,6 +5746,14 @@ perskaitytas %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Siųsti / gauti</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Slėpti sąrašus</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Rodyti sąrašus</translation>
         </message>
     </context>
     <context>
@@ -8122,6 +8134,10 @@ perskaitytas %4.</translation>
         <message>
             <source>Create</source>
             <translation>Sukurti</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Atgal</translation>
         </message>
     </context>
     <context>

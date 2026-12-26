@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Трансляція</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Відкриває параметри дисплея для налаштування іншого екрана</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Спеціальні можливості</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Параметри нічного світла</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Параметри дисплея</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2763,6 +2751,10 @@
             <source>Runs in Windows mode</source>
             <translation>Працює в режимі Windows</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Захоплення</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4206,6 +4198,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>усунення несправностей вирішити проблему виправити допомога не працює немає інтернету немає wifi не під'єднується не в мережі немає звуку нічого не чути оновлення зависли помилка оновлення troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>знімок екрана</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>захоплення екрана</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>ножиці</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

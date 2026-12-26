@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Emet</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Obre la configuració de la pantalla per configurar una altra pantalla</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Accessibilitat</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Configuració de la llum nocturna</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Configuració de la pantalla</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2762,6 +2750,10 @@
             <source>Runs in Windows mode</source>
             <translation>S'executa al mode Windows</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Captura</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4204,6 +4196,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>solucionar problemes solució de problemes resoldre un problema arreglar ajuda no funciona sense internet sense wifi no es pot connectar sense connexió sense so no se sent res actualitzacions encallades error d'actualització troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>captura de pantalla</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>captura la pantalla</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>eina de retalls</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>impr pant</translation>
         </message>
     </context>
     <context>

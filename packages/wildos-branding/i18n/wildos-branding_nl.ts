@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Casten</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Opent beeldscherminstellingen om een ander scherm in te stellen</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Toegankelijkheid</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Instellingen voor Nachtlampje</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Beeldscherminstellingen</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2762,6 +2750,10 @@
             <source>Runs in Windows mode</source>
             <translation>Draait in Windows-modus</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Vastleggen</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4204,6 +4196,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>probleemoplosser problemen oplossen probleem oplossen repareren hulp werkt niet geen internet geen wifi kan geen verbinding maken offline geen geluid niets te horen updates lopen vast update mislukt troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>schermafbeelding</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>schermopname</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>knipprogramma</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

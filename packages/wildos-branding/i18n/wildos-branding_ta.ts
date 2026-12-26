@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>அலைபரப்பு</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>மற்றொரு திரையை அமைக்க காட்சி அமைப்புகளைத் திறக்கும்</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>அணுகல்தன்மை</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>இரவு ஒளி அமைப்புகள்</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>காட்சி அமைப்புகள்</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2762,6 +2750,10 @@
             <source>Runs in Windows mode</source>
             <translation>Windows பயன்முறையில் இயங்குகிறது</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>பிடிப்பு</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4204,6 +4196,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>சிக்கல் தீர்த்தல் சிக்கலைத் தீர் சரிசெய் உதவி வேலை செய்யவில்லை இணையம் இல்லை வைஃபை இல்லை இணைக்க முடியவில்லை ஆஃப்லைன் ஒலி இல்லை கேட்கவில்லை புதுப்பிப்பு சிக்கியது புதுப்பிப்பு தோல்வி troubleshoot fix no internet no sound wifi</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>திரைப்பிடிப்பு</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>திரை பிடிப்பு</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>ஸ்னிப்பிங் கருவி</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>பிரிண்ட் ஸ்கிரீன்</translation>
         </message>
     </context>
     <context>

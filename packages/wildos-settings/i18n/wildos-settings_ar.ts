@@ -12370,6 +12370,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>اسم المستخدم الذي أعطاك إياه مزود VPN أو جهة عملك. ستُطلب كلمة المرور عند الاتصال.</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>خيارات</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>خيارات %1</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>تذكّر كلمة المرور</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>تُحفظ من المرة التالية التي تكتبها فيها</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>الاتصال تلقائيًا</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>في كل مرة يتصل فيها هذا الكمبيوتر بالإنترنت، منذ بدء تشغيله</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>يتطلب تذكّر كلمة المرور</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12621,8 +12649,8 @@
             <translation>لم تتم إزالة VPN</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>لم يتم حفظ اسم المستخدم</translation>
+            <source>The VPN was not changed</source>
+            <translation>لم يتم تغيير VPN</translation>
         </message>
     </context>
     <context>

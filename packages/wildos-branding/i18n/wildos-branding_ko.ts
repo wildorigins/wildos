@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>캐스트</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>디스플레이 설정을 열어 다른 화면을 설정합니다</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>접근성</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>야간 모드 설정</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>디스플레이 설정</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2761,6 +2749,10 @@
             <source>Runs in Windows mode</source>
             <translation>Windows 모드에서 실행됩니다</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>캡처</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4202,6 +4194,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>문제 해결 문제 해결사 수정 도움말 작동하지 않음 안 됨 인터넷 안 됨 와이파이 안 됨 연결할 수 없음 오프라인 소리 안 남 소리가 안 들림 업데이트 멈춤 업데이트 실패 troubleshoot wifi</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>스크린샷</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>화면 캡처</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>캡처 도구</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>프린트 스크린</translation>
         </message>
     </context>
     <context>

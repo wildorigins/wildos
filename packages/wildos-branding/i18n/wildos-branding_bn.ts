@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>কাস্ট</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>আরেকটি স্ক্রিন সেট আপ করতে ডিসপ্লে সেটিংস খোলে</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>অ্যাক্সেসিবিলিটি</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>নাইট লাইট সেটিংস</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>ডিসপ্লে সেটিংস</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2762,6 +2750,10 @@
             <source>Runs in Windows mode</source>
             <translation>Windows মোডে চলে</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>ক্যাপচার</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4204,6 +4196,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>সমস্যা সমাধান ঠিক করুন সাহায্য কাজ করছে না ইন্টারনেট নেই ওয়াইফাই নেই সংযোগ হচ্ছে না অফলাইন শব্দ নেই শোনা যাচ্ছে না আপডেট আটকে গেছে আপডেট ব্যর্থ troubleshoot fix no internet no sound wifi</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>স্ক্রিনশট</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>স্ক্রিন ক্যাপচার</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>স্নিপিং টুল</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>প্রিন্ট স্ক্রিন</translation>
         </message>
     </context>
     <context>

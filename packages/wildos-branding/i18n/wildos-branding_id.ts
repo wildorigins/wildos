@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Transmisikan</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Membuka pengaturan layar untuk menyiapkan layar lain</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Aksesibilitas</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Pengaturan cahaya malam</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Pengaturan layar</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2761,6 +2749,10 @@
             <source>Runs in Windows mode</source>
             <translation>Berjalan di Mode Windows</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Tangkap</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4202,6 +4194,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>pemecahan masalah atasi masalah perbaiki bantuan tidak berfungsi tidak ada internet tidak ada wifi tidak bisa tersambung offline tidak ada suara tidak terdengar pembaruan macet pembaruan gagal troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>tangkapan layar</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>tangkap layar</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>alat potong</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

@@ -12346,6 +12346,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>Numele de utilizator primit de la furnizorul VPN sau de la locul de muncă. Parola este cerută la conectare.</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>Opțiuni</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Opțiuni pentru %1</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>Memorează parola</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>Se păstrează de data viitoare când o tastezi</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>Conectare automată</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>De fiecare dată când acest PC intră online, de la pornire</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>Parola trebuie memorată</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12597,8 +12625,8 @@
             <translation>VPN-ul nu a fost eliminat</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>Numele de utilizator nu a fost salvat</translation>
+            <source>The VPN was not changed</source>
+            <translation>VPN-ul nu a fost modificat</translation>
         </message>
     </context>
     <context>

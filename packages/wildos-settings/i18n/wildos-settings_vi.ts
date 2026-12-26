@@ -12330,6 +12330,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>Tên người dùng do nhà cung cấp VPN hoặc nơi làm việc cấp cho bạn. Mật khẩu sẽ được hỏi khi bạn kết nối.</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>Tùy chọn</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Tùy chọn cho %1</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>Nhớ mật khẩu</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>Được lưu từ lần tiếp theo bạn nhập</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>Tự động kết nối</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>Mỗi khi máy tính này trực tuyến, từ lúc khởi động</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>Cần nhớ mật khẩu</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12581,8 +12609,8 @@
             <translation>VPN chưa được xóa</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>Tên người dùng chưa được lưu</translation>
+            <source>The VPN was not changed</source>
+            <translation>VPN chưa được thay đổi</translation>
         </message>
     </context>
     <context>

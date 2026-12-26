@@ -4945,6 +4945,10 @@ was read on %4.</source>
             <source>The people in it stay in your contacts.</source>
             <translation>అందులోని వ్యక్తులు మీ కాంటాక్ట్‌లలోనే ఉంటారు.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>వెనుకకు</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5734,6 +5738,14 @@ was read on %4.</source>
         <message>
             <source>Send / Receive</source>
             <translation>పంపు / స్వీకరించు</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>జాబితాలను దాచు</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>జాబితాలను చూపించు</translation>
         </message>
     </context>
     <context>
@@ -8114,6 +8126,10 @@ was read on %4.</source>
         <message>
             <source>Create</source>
             <translation>సృష్టించు</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>వెనుకకు</translation>
         </message>
     </context>
     <context>

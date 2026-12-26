@@ -4939,6 +4939,10 @@ was read on %4.</source>
             <source>The people in it stay in your contacts.</source>
             <translation>그룹에 있는 사람은 연락처에 그대로 남습니다.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>뒤로</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5726,6 +5730,14 @@ was read on %4.</source>
         <message>
             <source>Send / Receive</source>
             <translation>보내기/받기</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>목록 숨기기</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>목록 표시</translation>
         </message>
     </context>
     <context>
@@ -8106,6 +8118,10 @@ was read on %4.</source>
         <message>
             <source>Create</source>
             <translation>만들기</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>뒤로</translation>
         </message>
     </context>
     <context>

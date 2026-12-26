@@ -12338,6 +12338,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>Användarnamnet du fått av din VPN-leverantör eller arbetsplats. Du blir tillfrågad om lösenordet när du ansluter.</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>Alternativ</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Alternativ för %1</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>Kom ihåg lösenordet</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>Sparas från nästa gång du skriver det</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>Anslut automatiskt</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>Varje gång datorn går online, från att den startar</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>Lösenordet måste sparas</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12589,8 +12617,8 @@
             <translation>VPN-anslutningen togs inte bort</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>Användarnamnet sparades inte</translation>
+            <source>The VPN was not changed</source>
+            <translation>VPN-anslutningen ändrades inte</translation>
         </message>
     </context>
     <context>

@@ -12346,6 +12346,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>Корисничко име које сте добили од VPN провајдера или на послу. Лозинка се тражи при повезивању.</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>Опције</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Опције за %1</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>Запамти лозинку</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>Чува се када је следећи пут унесете</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>Повежи се аутоматски</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>Сваки пут када се овај рачунар повеже на интернет, од покретања</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>Лозинка мора бити запамћена</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12597,8 +12625,8 @@
             <translation>VPN није уклоњен</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>Корисничко име није сачувано</translation>
+            <source>The VPN was not changed</source>
+            <translation>VPN није промењен</translation>
         </message>
     </context>
     <context>

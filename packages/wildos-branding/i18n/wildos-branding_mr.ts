@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>कास्ट</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>दुसरी स्क्रीन सेट करण्यासाठी डिस्प्ले सेटिंग्ज उघडते</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>प्रवेशयोग्यता</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>नाईट लाइट सेटिंग्ज</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>डिस्प्ले सेटिंग्ज</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2762,6 +2750,10 @@
             <source>Runs in Windows mode</source>
             <translation>Windows मोडमध्ये चालते</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>कॅप्चर</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4204,6 +4196,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>समस्या निवारण समस्या सोडवा दुरुस्त करा मदत काम करत नाही इंटरनेट नाही वायफाय नाही कनेक्ट होत नाही ऑफलाइन आवाज येत नाही ध्वनी नाही ऐकू येत नाही अपडेट अडकले अपडेट अयशस्वी troubleshoot fix no internet no sound wifi</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>स्क्रीनशॉट</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>स्क्रीन कॅप्चर</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>स्निपिंग टूल</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>प्रिंट स्क्रीन</translation>
         </message>
     </context>
     <context>

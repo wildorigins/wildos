@@ -970,14 +970,6 @@
             <translation>VPN، %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>إرسال</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>يفتح إعدادات العرض لإعداد شاشة أخرى</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>إمكانية الوصول</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>إعدادات الإضاءة الليلية</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>إعدادات العرض</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2766,6 +2754,10 @@
             <source>Runs in Windows mode</source>
             <translation>يعمل في وضع Windows</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>التقاط</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4212,6 +4204,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>استكشاف الأخطاء وإصلاحها حل مشكلة إصلاح مساعدة لا يعمل لا يوجد إنترنت لا يوجد واي فاي تعذر الاتصال غير متصل لا يوجد صوت لا أسمع شيئًا التحديثات عالقة فشل التحديث troubleshoot fix no internet no sound wifi</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>لقطة شاشة</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>التقاط الشاشة</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>أداة القطع</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>طباعة الشاشة</translation>
         </message>
     </context>
     <context>

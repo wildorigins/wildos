@@ -4951,6 +4951,10 @@ bola prečítaná %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>Osoby v nej zostanú vo vašich kontaktoch.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Späť</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5742,6 +5746,14 @@ bola prečítaná %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Odoslať / prijať</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Skryť zoznamy</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Zobraziť zoznamy</translation>
         </message>
     </context>
     <context>
@@ -8122,6 +8134,10 @@ bola prečítaná %4.</translation>
         <message>
             <source>Create</source>
             <translation>Vytvoriť</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Späť</translation>
         </message>
     </context>
     <context>

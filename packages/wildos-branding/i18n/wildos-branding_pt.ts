@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Transmitir</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Abre as definições do ecrã para configurar outro ecrã</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Acessibilidade</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Definições da luz noturna</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Definições do ecrã</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2762,6 +2750,10 @@
             <source>Runs in Windows mode</source>
             <translation>Executa no Modo Windows</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Captura</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4204,6 +4196,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>resolução de problemas resolver um problema reparar ajuda não funciona sem internet sem wifi não consegue ligar offline sem som não se ouve atualizações bloqueadas falha na atualização troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>captura de ecrã</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>capturar ecrã</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>ferramenta de recorte</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

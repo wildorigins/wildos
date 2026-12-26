@@ -970,14 +970,6 @@
             <translation>VPN，%1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>投放</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>開啟顯示器設定以設定另一個螢幕</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>協助工具</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>夜間光線設定</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>顯示器設定</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2761,6 +2749,10 @@
             <source>Runs in Windows mode</source>
             <translation>在 Windows 模式中執行</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>擷取</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4202,6 +4194,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>疑難排解 解決問題 修正 取得協助 無法運作 不能用 沒有網路 無法上網 沒有 wifi 無法連線 離線 沒有聲音 沒聲音 聽不到 更新卡住 更新失敗 troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>螢幕截圖</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>螢幕擷取</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>剪取工具</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>列印螢幕</translation>
         </message>
     </context>
     <context>

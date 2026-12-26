@@ -12346,6 +12346,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>Naudotojo vardas, kurį gavote iš VPN teikėjo arba darbovietės. Slaptažodžio bus paprašyta jungiantis.</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>Parinktys</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 parinktys</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>Įsiminti slaptažodį</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>Išsaugomas, kai kitą kartą jį įvesite</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>Prisijungti automatiškai</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>Kaskart, kai šis kompiuteris prisijungia prie interneto, nuo pat įjungimo</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>Slaptažodis turi būti įsimintas</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12597,8 +12625,8 @@
             <translation>VPN nepašalintas</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>Naudotojo vardas neįrašytas</translation>
+            <source>The VPN was not changed</source>
+            <translation>VPN nebuvo pakeistas</translation>
         </message>
     </context>
     <context>

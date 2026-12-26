@@ -4939,6 +4939,10 @@ was read on %4.</source>
             <source>The people in it stay in your contacts.</source>
             <translation>グループのメンバーは連絡先に残ります。</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>戻る</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5726,6 +5730,14 @@ was read on %4.</source>
         <message>
             <source>Send / Receive</source>
             <translation>送受信</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>リストを隠す</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>リストを表示</translation>
         </message>
     </context>
     <context>
@@ -8106,6 +8118,10 @@ was read on %4.</source>
         <message>
             <source>Create</source>
             <translation>作成</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>戻る</translation>
         </message>
     </context>
     <context>

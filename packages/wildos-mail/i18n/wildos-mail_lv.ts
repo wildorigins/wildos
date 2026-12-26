@@ -4951,6 +4951,10 @@ tika izlasīts %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>Tajā esošās personas paliek jūsu kontaktpersonās.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Atpakaļ</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5742,6 +5746,14 @@ tika izlasīts %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Sūtīt/saņemt</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Paslēpt sarakstus</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Rādīt sarakstus</translation>
         </message>
     </context>
     <context>
@@ -8122,6 +8134,10 @@ tika izlasīts %4.</translation>
         <message>
             <source>Create</source>
             <translation>Izveidot</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Atpakaļ</translation>
         </message>
     </context>
     <context>

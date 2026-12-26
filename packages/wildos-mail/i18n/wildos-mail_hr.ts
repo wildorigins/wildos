@@ -4951,6 +4951,10 @@ je pročitana %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>Osobe iz grupe ostaju u vašim kontaktima.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Natrag</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5742,6 +5746,14 @@ je pročitana %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Slanje / primanje</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Sakrij popise</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Prikaži popise</translation>
         </message>
     </context>
     <context>
@@ -8122,6 +8134,10 @@ je pročitana %4.</translation>
         <message>
             <source>Create</source>
             <translation>Izradi</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Natrag</translation>
         </message>
     </context>
     <context>

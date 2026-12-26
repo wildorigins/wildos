@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Pārraidīt</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Atver displeja iestatījumus, lai iestatītu citu ekrānu</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Pieejamība</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Nakts gaismas iestatījumi</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Displeja iestatījumi</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2763,6 +2751,10 @@
             <source>Runs in Windows mode</source>
             <translation>Darbojas Windows režīmā</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Tveršana</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4206,6 +4198,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>problēmu novēršana novērst problēmu labot palīdzība nedarbojas nav interneta nav wifi nevar izveidot savienojumu bezsaistē nav skaņas neko nevar dzirdēt atjauninājumi iestrēguši atjaunināšana neizdevās troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>ekrānuzņēmums</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>ekrāna tveršana</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>izgriešanas rīks</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

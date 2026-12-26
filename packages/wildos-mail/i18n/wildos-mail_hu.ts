@@ -4939,6 +4939,10 @@ elolvasva: %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>A tagjai megmaradnak a névjegyek között.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Vissza</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5726,6 +5730,14 @@ elolvasva: %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Küldés és fogadás</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Listák elrejtése</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Listák megjelenítése</translation>
         </message>
     </context>
     <context>
@@ -8106,6 +8118,10 @@ elolvasva: %4.</translation>
         <message>
             <source>Create</source>
             <translation>Létrehozás</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Vissza</translation>
         </message>
     </context>
     <context>

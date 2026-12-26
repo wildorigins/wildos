@@ -4939,6 +4939,10 @@ was read on %4.</source>
             <source>The people in it stay in your contacts.</source>
             <translation>群組中的人仍會保留在您的連絡人中。</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>返回</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5726,6 +5730,14 @@ was read on %4.</source>
         <message>
             <source>Send / Receive</source>
             <translation>傳送/接收</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>隱藏清單</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>顯示清單</translation>
         </message>
     </context>
     <context>
@@ -8106,6 +8118,10 @@ was read on %4.</source>
         <message>
             <source>Create</source>
             <translation>建立</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>返回</translation>
         </message>
     </context>
     <context>

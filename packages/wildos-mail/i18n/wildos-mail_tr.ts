@@ -4939,6 +4939,10 @@ Gönderilme: %3
             <source>The people in it stay in your contacts.</source>
             <translation>İçindeki kişiler kişilerinizde kalır.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Geri</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5726,6 +5730,14 @@ Gönderilme: %3
         <message>
             <source>Send / Receive</source>
             <translation>Gönder / Al</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Listeleri gizle</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Listeleri göster</translation>
         </message>
     </context>
     <context>
@@ -8106,6 +8118,10 @@ Gönderilme: %3
         <message>
             <source>Create</source>
             <translation>Oluştur</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Geri</translation>
         </message>
     </context>
     <context>

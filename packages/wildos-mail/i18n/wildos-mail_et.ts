@@ -4945,6 +4945,10 @@ on loetud %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>Selles olevad inimesed jäävad sinu kontaktidesse.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Tagasi</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5734,6 +5738,14 @@ on loetud %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Saatmine/vastuvõtt</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Peida loendid</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Näita loendeid</translation>
         </message>
     </context>
     <context>
@@ -8114,6 +8126,10 @@ on loetud %4.</translation>
         <message>
             <source>Create</source>
             <translation>Loo</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Tagasi</translation>
         </message>
     </context>
     <context>

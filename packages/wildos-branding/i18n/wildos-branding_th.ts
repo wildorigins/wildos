@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>แคสต์</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>เปิดการตั้งค่าจอแสดงผลเพื่อตั้งค่าหน้าจออื่น</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>การช่วยการเข้าถึง</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>การตั้งค่าแสงตอนกลางคืน</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>การตั้งค่าจอแสดงผล</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2761,6 +2749,10 @@
             <source>Runs in Windows mode</source>
             <translation>ทำงานในโหมด Windows</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>จับภาพ</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4202,6 +4194,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>แก้ไขปัญหา แก้ปัญหา ซ่อม ขอความช่วยเหลือ ใช้งานไม่ได้ ไม่มีอินเทอร์เน็ต เน็ตไม่ได้ ไม่มี wifi เชื่อมต่อไม่ได้ ออฟไลน์ ไม่มีเสียง ไม่ได้ยิน อัปเดตค้าง อัปเดตล้มเหลว troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>ภาพหน้าจอ</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>จับภาพหน้าจอ</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>เครื่องมือสนิป</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>พิมพ์หน้าจอ</translation>
         </message>
     </context>
     <context>

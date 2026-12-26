@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Proiectare</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Deschide setările de afișaj pentru a configura un alt ecran</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Accesibilitate</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Setări lumină de noapte</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Setări afișaj</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2763,6 +2751,10 @@
             <source>Runs in Windows mode</source>
             <translation>Rulează în modul Windows</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Captură</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4206,6 +4198,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>depanare rezolvă o problemă repară ajutor nu funcționează nu merge fără internet fără wifi nu se conectează offline fără sunet nu se aude actualizări blocate actualizare eșuată troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>captură de ecran</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>capturare ecran</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>instrument de decupare</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

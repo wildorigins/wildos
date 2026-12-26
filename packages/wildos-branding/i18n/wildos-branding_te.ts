@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>ప్రసారం చేయి</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>మరొక స్క్రీన్‌ను సెటప్ చేయడానికి డిస్‌ప్లే సెట్టింగ్‌లను తెరుస్తుంది</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>యాక్సెసిబిలిటీ</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>రాత్రి కాంతి సెట్టింగ్‌లు</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>డిస్‌ప్లే సెట్టింగ్‌లు</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2762,6 +2750,10 @@
             <source>Runs in Windows mode</source>
             <translation>Windows మోడ్‌లో నడుస్తుంది</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>క్యాప్చర్</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4204,6 +4196,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>సమస్య పరిష్కారం సమస్యను పరిష్కరించండి సరిచేయండి సహాయం పని చేయడం లేదు ఇంటర్నెట్ లేదు వైఫై లేదు కనెక్ట్ కావడం లేదు ఆఫ్‌లైన్ ధ్వని లేదు వినిపించడం లేదు నవీకరణ ఆగిపోయింది నవీకరణ విఫలమైంది troubleshoot fix no internet no sound wifi</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>స్క్రీన్‌షాట్</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>స్క్రీన్ క్యాప్చర్</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>స్నిప్పింగ్ టూల్</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>ప్రింట్ స్క్రీన్</translation>
         </message>
     </context>
     <context>

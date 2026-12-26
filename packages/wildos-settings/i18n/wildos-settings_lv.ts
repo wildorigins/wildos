@@ -12346,6 +12346,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>Lietotājvārds, ko iedeva VPN nodrošinātājs vai darbavieta. Parole tiek prasīta, kad veidojat savienojumu.</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>Opcijas</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 opcijas</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>Atcerēties paroli</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>Tiek saglabāta, kad to ievadīsiet nākamreiz</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>Savienot automātiski</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>Katru reizi, kad šis dators pieslēdzas internetam, sākot no ieslēgšanas</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>Parolei jābūt saglabātai</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12597,8 +12625,8 @@
             <translation>VPN netika noņemts</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>Lietotājvārds netika saglabāts</translation>
+            <source>The VPN was not changed</source>
+            <translation>VPN netika mainīts</translation>
         </message>
     </context>
     <context>

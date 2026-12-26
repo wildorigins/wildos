@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Трансляция</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Открывает параметры дисплея для настройки другого экрана</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Специальные возможности</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Параметры ночного света</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Параметры дисплея</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2763,6 +2751,10 @@
             <source>Runs in Windows mode</source>
             <translation>Работает в режиме Windows</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4206,6 +4198,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>устранение неполадок решить проблему исправить помощь не работает нет интернета нет wifi не подключается не в сети нет звука ничего не слышно обновления зависли ошибка обновления troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>снимок экрана</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>захват экрана</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>ножницы</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

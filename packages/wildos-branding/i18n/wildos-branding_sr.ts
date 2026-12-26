@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Пренеси</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Отвара подешавања екрана за подешавање другог екрана</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Приступачност</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Подешавања ноћног светла</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Подешавања екрана</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2763,6 +2751,10 @@
             <source>Runs in Windows mode</source>
             <translation>Ради у Windows режиму</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4206,6 +4198,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>решавање проблема реши проблем поправи помоћ не ради нема интернета нема wifi не може да се повеже ван мреже нема звука ништа се не чује ажурирања су се заглавила ажурирање није успело troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>снимак екрана</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>снимање екрана</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>алатка за исецање</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

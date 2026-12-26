@@ -4939,6 +4939,10 @@ Chủ đề: %2
             <source>The people in it stay in your contacts.</source>
             <translation>Những người trong nhóm vẫn còn trong danh bạ của bạn.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Quay lại</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5726,6 +5730,14 @@ Chủ đề: %2
         <message>
             <source>Send / Receive</source>
             <translation>Gửi/Nhận</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Ẩn danh sách</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Hiện danh sách</translation>
         </message>
     </context>
     <context>
@@ -8106,6 +8118,10 @@ Chủ đề: %2
         <message>
             <source>Create</source>
             <translation>Tạo</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Quay lại</translation>
         </message>
     </context>
     <context>

@@ -4945,6 +4945,10 @@ was read on %4.</source>
             <source>The people in it stay in your contacts.</source>
             <translation>Τα άτομα που περιέχει παραμένουν στις επαφές σας.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Πίσω</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5734,6 +5738,14 @@ was read on %4.</source>
         <message>
             <source>Send / Receive</source>
             <translation>Αποστολή/Λήψη</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Απόκρυψη λιστών</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Εμφάνιση λιστών</translation>
         </message>
     </context>
     <context>
@@ -8114,6 +8126,10 @@ was read on %4.</source>
         <message>
             <source>Create</source>
             <translation>Δημιουργία</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Πίσω</translation>
         </message>
     </context>
     <context>

@@ -4945,6 +4945,10 @@ blev læst %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>Personerne i den bliver i dine kontakter.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Tilbage</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5734,6 +5738,14 @@ blev læst %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Send/modtag</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Skjul listerne</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Vis listerne</translation>
         </message>
     </context>
     <context>
@@ -8114,6 +8126,10 @@ blev læst %4.</translation>
         <message>
             <source>Create</source>
             <translation>Opret</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Tilbage</translation>
         </message>
     </context>
     <context>

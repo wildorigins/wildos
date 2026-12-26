@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Predvajaj</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Odpre nastavitve zaslona za nastavitev drugega zaslona</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Dostopnost</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Nastavitve nočne svetlobe</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Nastavitve zaslona</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2764,6 +2752,10 @@
             <source>Runs in Windows mode</source>
             <translation>Izvaja se v načinu Windows</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4208,6 +4200,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>odpravljanje težav odpravi težavo popravi pomoč ne deluje ni interneta ni wifi povezava ni mogoča brez povezave ni zvoka nič se ne sliši posodobitve so obtičale posodobitev ni uspela troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>posnetek zaslona</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>zajem zaslona</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>orodje za izrezovanje</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

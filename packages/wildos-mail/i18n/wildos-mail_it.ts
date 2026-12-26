@@ -4945,6 +4945,10 @@ Inviato: %3
             <source>The people in it stay in your contacts.</source>
             <translation>Le persone che ne fanno parte restano nei tuoi contatti.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Indietro</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5734,6 +5738,14 @@ Inviato: %3
         <message>
             <source>Send / Receive</source>
             <translation>Invia/Ricevi</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Nascondi gli elenchi</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Mostra gli elenchi</translation>
         </message>
     </context>
     <context>
@@ -8114,6 +8126,10 @@ Inviato: %3
         <message>
             <source>Create</source>
             <translation>Crea</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Indietro</translation>
         </message>
     </context>
     <context>

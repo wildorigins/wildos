@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Cast</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Åbner skærmindstillinger for at konfigurere en anden skærm</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Tilgængelighed</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Indstillinger for nattelys</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Skærmindstillinger</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2762,6 +2750,10 @@
             <source>Runs in Windows mode</source>
             <translation>Kører i Windows-tilstand</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4204,6 +4196,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>fejlfinding løs et problem ret få hjælp virker ikke intet internet ingen wifi kan ikke oprette forbindelse offline ingen lyd kan ikke høre noget opdateringer sidder fast opdatering mislykkedes troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>skærmbillede</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>skærmoptagelse</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>klippeværktøj</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

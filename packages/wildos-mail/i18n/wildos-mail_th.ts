@@ -4939,6 +4939,10 @@ was read on %4.</source>
             <source>The people in it stay in your contacts.</source>
             <translation>บุคคลในกลุ่มยังคงอยู่ในรายชื่อติดต่อของคุณ</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>ย้อนกลับ</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5726,6 +5730,14 @@ was read on %4.</source>
         <message>
             <source>Send / Receive</source>
             <translation>ส่ง/รับ</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>ซ่อนรายการ</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>แสดงรายการ</translation>
         </message>
     </context>
     <context>
@@ -8106,6 +8118,10 @@ was read on %4.</source>
         <message>
             <source>Create</source>
             <translation>สร้าง</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>ย้อนกลับ</translation>
         </message>
     </context>
     <context>

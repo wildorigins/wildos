@@ -4951,6 +4951,10 @@ was read on %4.</source>
             <source>The people in it stay in your contacts.</source>
             <translation>Особе из ње остају у вашим контактима.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Назад</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5742,6 +5746,14 @@ was read on %4.</source>
         <message>
             <source>Send / Receive</source>
             <translation>Слање / примање</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Сакриј листе</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Прикажи листе</translation>
         </message>
     </context>
     <context>
@@ -8122,6 +8134,10 @@ was read on %4.</source>
         <message>
             <source>Create</source>
             <translation>Направи</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Назад</translation>
         </message>
     </context>
     <context>

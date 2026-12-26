@@ -4945,6 +4945,10 @@ lästes %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>Personerna i den finns kvar bland dina kontakter.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Bakåt</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5734,6 +5738,14 @@ lästes %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Skicka/ta emot</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Dölj listorna</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Visa listorna</translation>
         </message>
     </context>
     <context>
@@ -8114,6 +8126,10 @@ lästes %4.</translation>
         <message>
             <source>Create</source>
             <translation>Skapa</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Bakåt</translation>
         </message>
     </context>
     <context>

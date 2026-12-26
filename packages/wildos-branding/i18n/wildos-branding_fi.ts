@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Suoratoisto</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Avaa näyttöasetukset toisen näytön käyttöönottoa varten</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Esteettömyys</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Yövalon asetukset</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Näyttöasetukset</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2762,6 +2750,10 @@
             <source>Runs in Windows mode</source>
             <translation>Toimii Windows-tilassa</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Kaappaus</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4204,6 +4196,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>vianmääritys ratkaise ongelma korjaa apua ei toimi ei internetiä ei wifiä ei saa yhteyttä offline ei ääntä ei kuulu mitään päivitykset jumissa päivitys epäonnistui troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>näyttökuva</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>kuvakaappaus</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>kuvankaappaustyökalu</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

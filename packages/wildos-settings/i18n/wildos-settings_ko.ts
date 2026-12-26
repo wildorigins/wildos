@@ -12330,6 +12330,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>VPN 제공업체나 직장에서 받은 사용자 이름입니다. 비밀번호는 연결할 때 묻습니다.</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>옵션</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 옵션</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>암호 기억</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>다음에 입력할 때부터 저장됩니다</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>자동으로 연결</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>PC를 켤 때부터 온라인이 될 때마다</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>암호를 기억해야 합니다</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12581,8 +12609,8 @@
             <translation>VPN을 제거하지 못했습니다</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>사용자 이름이 저장되지 않았습니다</translation>
+            <source>The VPN was not changed</source>
+            <translation>VPN이 변경되지 않았습니다</translation>
         </message>
     </context>
     <context>

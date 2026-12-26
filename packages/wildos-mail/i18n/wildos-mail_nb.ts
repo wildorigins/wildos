@@ -4945,6 +4945,10 @@ ble lest %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>Personene i den blir værende i kontaktene dine.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Tilbake</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5734,6 +5738,14 @@ ble lest %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Send/motta</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Skjul listene</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Vis listene</translation>
         </message>
     </context>
     <context>
@@ -8114,6 +8126,10 @@ ble lest %4.</translation>
         <message>
             <source>Create</source>
             <translation>Opprett</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Tilbake</translation>
         </message>
     </context>
     <context>

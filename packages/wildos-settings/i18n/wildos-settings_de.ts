@@ -12338,6 +12338,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>Der Benutzername, den Sie von Ihrem VPN-Anbieter oder Arbeitgeber erhalten haben. Das Kennwort wird beim Verbinden abgefragt.</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>Optionen</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>Optionen für %1</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>Kennwort merken</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>Wird ab der nächsten Eingabe gespeichert</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>Automatisch verbinden</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>Jedes Mal, wenn dieser PC online geht, schon ab dem Start</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>Dafür muss das Kennwort gemerkt werden</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12589,8 +12617,8 @@
             <translation>Das VPN wurde nicht entfernt</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>Der Benutzername wurde nicht gespeichert</translation>
+            <source>The VPN was not changed</source>
+            <translation>Das VPN wurde nicht geändert</translation>
         </message>
     </context>
     <context>

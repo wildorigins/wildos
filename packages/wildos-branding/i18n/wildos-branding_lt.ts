@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Transliuoti</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Atidaro ekrano nustatymus, kad galėtumėte nustatyti kitą ekraną</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Pritaikymas neįgaliesiems</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Naktinio apšvietimo nustatymai</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Ekrano nustatymai</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2763,6 +2751,10 @@
             <source>Runs in Windows mode</source>
             <translation>Veikia „Windows“ režimu</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Užfiksuoti</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4206,6 +4198,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>trikčių šalinimas išspręsti problemą taisyti pagalba neveikia nėra interneto nėra wifi nepavyksta prisijungti neprisijungta nėra garso nieko negirdėti naujinimai įstrigo naujinti nepavyko troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>ekrano nuotrauka</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>ekrano kopija</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>iškirpimo įrankis</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

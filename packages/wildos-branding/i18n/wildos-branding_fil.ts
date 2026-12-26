@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>I-cast</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Binubuksan ang mga setting ng display para mag-set up ng isa pang screen</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Accessibility</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Mga setting ng Night light</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Mga setting ng display</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2762,6 +2750,10 @@
             <source>Runs in Windows mode</source>
             <translation>Tumatakbo sa Windows mode</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4204,6 +4196,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>troubleshoot troubleshooter ayusin ang problema tulong hindi gumagana walang internet walang wifi hindi makakonekta offline walang tunog walang audio walang marinig na-stuck ang update pumalya ang update</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>screenshot</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>kuha ng screen</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>snipping tool</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

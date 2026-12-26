@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Edasta</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Avab ekraanisätted teise ekraani seadistamiseks</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Juurdepääsetavus</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Öövalguse sätted</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Ekraani sätted</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2762,6 +2750,10 @@
             <source>Runs in Windows mode</source>
             <translation>Töötab Windowsi režiimis</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Hõive</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4204,6 +4196,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>tõrkeotsing probleemi lahendamine paranda abi ei tööta internetti pole wifi puudub ei saa ühendust võrguühenduseta heli pole ei kuule uuendused jäid kinni uuendamine nurjus troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>kuvatõmmis</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>ekraanipilt</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>lõikamistööriist</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

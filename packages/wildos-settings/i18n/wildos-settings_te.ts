@@ -12338,6 +12338,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>మీ VPN ప్రొవైడర్ లేదా కార్యాలయం ఇచ్చిన వినియోగదారు పేరు. కనెక్ట్ అయ్యేటప్పుడు పాస్‌వర్డ్ అడుగుతుంది.</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>ఎంపికలు</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 కోసం ఎంపికలు</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>పాస్‌వర్డ్‌ను గుర్తుంచుకో</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>తదుపరిసారి మీరు టైప్ చేసినప్పటి నుండి సేవ్ అవుతుంది</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>ఆటోమేటిక్‌గా కనెక్ట్ చేయి</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>ప్రారంభమైనప్పటి నుండి ఈ PC ఆన్‌లైన్‌లోకి వచ్చిన ప్రతిసారీ</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>పాస్‌వర్డ్‌ను గుర్తుంచుకోవాలి</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12589,8 +12617,8 @@
             <translation>VPN తీసివేయబడలేదు</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>వినియోగదారు పేరు సేవ్ కాలేదు</translation>
+            <source>The VPN was not changed</source>
+            <translation>VPN మార్చబడలేదు</translation>
         </message>
     </context>
     <context>

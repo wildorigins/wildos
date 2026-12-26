@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Προβολή</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Ανοίγει τις ρυθμίσεις οθόνης για να ρυθμίσετε άλλη οθόνη</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Προσβασιμότητα</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Ρυθμίσεις νυχτερινού φωτισμού</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Ρυθμίσεις οθόνης</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2762,6 +2750,10 @@
             <source>Runs in Windows mode</source>
             <translation>Εκτελείται στη λειτουργία Windows</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Καταγραφή</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4204,6 +4196,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>αντιμετώπιση προβλημάτων επίλυση προβλήματος διόρθωση βοήθεια δεν λειτουργεί δεν έχω internet δεν έχω wifi δεν συνδέεται εκτός σύνδεσης δεν έχει ήχο δεν ακούγεται οι ενημερώσεις κόλλησαν αποτυχία ενημέρωσης troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>στιγμιότυπο οθόνης</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>καταγραφή οθόνης</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>εργαλείο αποκομμάτων</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

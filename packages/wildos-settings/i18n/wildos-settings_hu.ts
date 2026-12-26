@@ -12330,6 +12330,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>A VPN-szolgáltatótól vagy a munkahelyedtől kapott felhasználónév. A jelszót a csatlakozáskor kéri.</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>Beállítások</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 beállításai</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>Jelszó megjegyzése</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>A következő beírástól kezdve megmarad</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>Automatikus csatlakozás</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>Minden alkalommal, amikor a gép az internetre csatlakozik, az indulástól kezdve</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>Ehhez meg kell jegyezni a jelszót</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12581,8 +12609,8 @@
             <translation>A VPN nem lett eltávolítva</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>A felhasználónév nem lett mentve</translation>
+            <source>The VPN was not changed</source>
+            <translation>A VPN nem módosult</translation>
         </message>
     </context>
     <context>

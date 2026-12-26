@@ -970,14 +970,6 @@
             <translation>VPN, %1</translation>
         </message>
         <message>
-            <source>Cast</source>
-            <translation>Предаване</translation>
-        </message>
-        <message>
-            <source>Opens display settings to set up another screen</source>
-            <translation>Отваря настройките на дисплея, за да настроите друг екран</translation>
-        </message>
-        <message>
             <source>Accessibility</source>
             <translation>Достъпност</translation>
         </message>
@@ -1024,10 +1016,6 @@
         <message>
             <source>Night light settings</source>
             <translation>Настройки на нощното осветление</translation>
-        </message>
-        <message>
-            <source>Display settings</source>
-            <translation>Настройки на дисплея</translation>
         </message>
         <message>
             <source>Turn off</source>
@@ -2762,6 +2750,10 @@
             <source>Runs in Windows mode</source>
             <translation>Работи в режим Windows</translation>
         </message>
+        <message>
+            <source>Capture</source>
+            <translation>Заснемане</translation>
+        </message>
     </context>
     <context>
         <name>SetupPanel</name>
@@ -4204,6 +4196,22 @@
         <message>
             <source>troubleshoot troubleshooter troubleshooting fix a problem get help not working no internet no wifi can't connect offline no sound no audio can't hear updates stuck update failed</source>
             <translation>отстраняване на неизправности решаване на проблем поправка помощ не работи няма интернет няма wifi не се свързва офлайн няма звук не се чува актуализациите са блокирали неуспешна актуализация troubleshoot</translation>
+        </message>
+        <message>
+            <source>screenshot</source>
+            <translation>екранна снимка</translation>
+        </message>
+        <message>
+            <source>screen capture</source>
+            <translation>заснемане на екрана</translation>
+        </message>
+        <message>
+            <source>snipping tool</source>
+            <translation>инструмент за изрязване</translation>
+        </message>
+        <message>
+            <source>print screen</source>
+            <translation>print screen</translation>
         </message>
     </context>
     <context>

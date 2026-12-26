@@ -12330,6 +12330,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>VPN 提供商或工作单位给您的用户名。连接时会询问密码。</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>选项</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 的选项</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>记住密码</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>从下次输入时开始保存</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>自动连接</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>从开机起，这台电脑每次联网时</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>需要记住密码</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12581,8 +12609,8 @@
             <translation>VPN 未移除</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>用户名未保存</translation>
+            <source>The VPN was not changed</source>
+            <translation>VPN 未更改</translation>
         </message>
     </context>
     <context>

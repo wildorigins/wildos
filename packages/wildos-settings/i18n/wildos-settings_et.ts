@@ -12338,6 +12338,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>Kasutajanimi, mille andis sulle VPN-i pakkuja või töökoht. Parooli küsitakse ühendamisel.</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>Valikud</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>%1 valikud</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>Jäta parool meelde</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>Salvestatakse järgmisest sisestamisest alates</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>Ühendu automaatselt</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>Iga kord, kui see arvuti võrku läheb, alates käivitumisest</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>Parool peab olema meelde jäetud</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12589,8 +12617,8 @@
             <translation>VPN-i ei eemaldatud</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>Kasutajanime ei salvestatud</translation>
+            <source>The VPN was not changed</source>
+            <translation>VPN-i ei muudetud</translation>
         </message>
     </context>
     <context>

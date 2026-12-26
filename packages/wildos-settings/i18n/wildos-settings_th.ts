@@ -12330,6 +12330,34 @@
             <source>The username your VPN provider or workplace gave you. The password is asked for when you connect.</source>
             <translation>ชื่อผู้ใช้ที่ผู้ให้บริการ VPN หรือที่ทำงานของคุณให้มา ระบบจะถามรหัสผ่านเมื่อเชื่อมต่อ</translation>
         </message>
+        <message>
+            <source>Options</source>
+            <translation>ตัวเลือก</translation>
+        </message>
+        <message>
+            <source>Options for %1</source>
+            <translation>ตัวเลือกสำหรับ %1</translation>
+        </message>
+        <message>
+            <source>Remember the password</source>
+            <translation>จำรหัสผ่าน</translation>
+        </message>
+        <message>
+            <source>Kept from the next time you type it</source>
+            <translation>เก็บไว้ตั้งแต่ครั้งถัดไปที่คุณพิมพ์</translation>
+        </message>
+        <message>
+            <source>Connect automatically</source>
+            <translation>เชื่อมต่ออัตโนมัติ</translation>
+        </message>
+        <message>
+            <source>Each time this PC goes online, from when it starts</source>
+            <translation>ทุกครั้งที่พีซีนี้ออนไลน์ ตั้งแต่เริ่มเปิดเครื่อง</translation>
+        </message>
+        <message>
+            <source>Needs the password to be remembered</source>
+            <translation>ต้องจำรหัสผ่านไว้</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -12581,8 +12609,8 @@
             <translation>ไม่ได้เอา VPN ออก</translation>
         </message>
         <message>
-            <source>The username was not saved</source>
-            <translation>ไม่ได้บันทึกชื่อผู้ใช้</translation>
+            <source>The VPN was not changed</source>
+            <translation>ไม่ได้เปลี่ยน VPN</translation>
         </message>
     </context>
     <context>

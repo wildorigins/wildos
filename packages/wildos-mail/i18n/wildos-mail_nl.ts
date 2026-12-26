@@ -4945,6 +4945,10 @@ is gelezen op %4.</translation>
             <source>The people in it stay in your contacts.</source>
             <translation>De personen erin blijven in je contactpersonen.</translation>
         </message>
+        <message>
+            <source>Back</source>
+            <translation>Terug</translation>
+        </message>
     </context>
     <context>
         <name>PrintDialog</name>
@@ -5734,6 +5738,14 @@ is gelezen op %4.</translation>
         <message>
             <source>Send / Receive</source>
             <translation>Verzenden/ontvangen</translation>
+        </message>
+        <message>
+            <source>Hide the lists</source>
+            <translation>Lijsten verbergen</translation>
+        </message>
+        <message>
+            <source>Show the lists</source>
+            <translation>Lijsten tonen</translation>
         </message>
     </context>
     <context>
@@ -8114,6 +8126,10 @@ is gelezen op %4.</translation>
         <message>
             <source>Create</source>
             <translation>Maken</translation>
+        </message>
+        <message>
+            <source>Back</source>
+            <translation>Terug</translation>
         </message>
     </context>
     <context>
