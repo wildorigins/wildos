@@ -675,6 +675,8 @@ Item {
                                         anchors.topMargin: person.firstOfLetter ? 28 : 0
                                         anchors.leftMargin: 6
                                         anchors.rightMargin: 6
+                                        // Keeps highlighted neighbours apart.
+                                        anchors.bottomMargin: 1
                                         radius: UI.Style.radiusXs
                                         color: person.current ? UI.Style.surfaceSelected : personMouse.containsMouse ? MailStyle.paneHover : "transparent"
                                     }

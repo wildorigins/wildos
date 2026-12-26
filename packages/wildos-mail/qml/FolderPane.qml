@@ -240,6 +240,8 @@ Item {
                     anchors.leftMargin: 6
                     anchors.rightMargin: 6
                     anchors.topMargin: row.kind === "header" ? 4 : 0
+                    // Keeps highlighted neighbours apart.
+                    anchors.bottomMargin: 1
                     radius: UI.Style.radiusXs
                     visible: row.opens
                     // The folder open carries the accent with a pill, as

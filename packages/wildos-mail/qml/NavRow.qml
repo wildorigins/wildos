@@ -41,6 +41,8 @@ Item {
         anchors.fill: parent
         anchors.leftMargin: 6
         anchors.rightMargin: 6
+        // Keeps highlighted neighbours apart.
+        anchors.bottomMargin: 1
         radius: UI.Style.radiusXs
         // The one open carries the accent with a pill, as Mail's folders
         // do; hover stays neutral and fainter. It fades in and clears at
