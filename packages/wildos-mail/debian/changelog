@@ -1,3 +1,9 @@
+wildos-mail (0.2.74) trixie; urgency=medium
+
+  * The message list keeps its gap on the left in a small window (D362).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 26 Dec 2026 15:10:00 +0000
+
 wildos-mail (0.2.73) trixie; urgency=medium
 
   * People and Tasks fold in a small window as Mail does: the ribbon keeps its

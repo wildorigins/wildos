@@ -1533,6 +1533,8 @@ UI.AppWindow {
                         readonly property bool stacked: prefs.readingPane === "bottom" && !single
                         // Too narrow for the list and a message side by side.
                         readonly property bool single: width < 680
+                        // In line with the ribbon when the folders are away.
+                        Layout.leftMargin: window.narrow ? 16 : 0
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         visible: MailEngine.hasAccounts && !window.showSettings
