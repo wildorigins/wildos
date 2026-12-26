@@ -1,0 +1,89 @@
+Description: Ask for a login when copying, too
+ A copy between a share and this PC goes through copy(), not get() or put(),
+ so it still reported a file as gone when no login was held. The source is
+ looked at before the output file is made: a failed copy left an empty
+ .part file behind.
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: no
+
+--- a/smb/kio_smb_dir.cpp
++++ b/smb/kio_smb_dir.cpp
+@@ -43,7 +43,7 @@
+     SMBUrl dst = kdst;
+ 
+     // Obtain information about source
+-    int errNum = cache_stat(src, &st);
++    int errNum = statWithLogin(src, &st);
+     if (errNum != 0) {
+         if (errNum == EACCES) {
+             return WorkerResult::fail(KIO::ERR_ACCESS_DENIED, src.toDisplayString());
+@@ -57,7 +57,7 @@
+     totalSize(srcSize);
+ 
+     // Check to se if the destination exists
+-    errNum = cache_stat(dst, &st);
++    errNum = statWithLogin(dst, &st);
+     if (errNum == 0) {
+         if (S_ISDIR(st.st_mode)) {
+             return WorkerResult::fail(KIO::ERR_DIR_ALREADY_EXIST, dst.toDisplayString());
+@@ -160,6 +160,23 @@
+         }
+     }
+ 
++    // Before the output file is made, so a source that can't be read leaves none behind.
++    SMBUrl src(ksrc);
++
++    // Obtain information about source
++    int errNum = statWithLogin(src, &st);
++    if (errNum != 0) {
++        if (errNum == EACCES) {
++            return WorkerResult::fail(KIO::ERR_ACCESS_DENIED, src.toDisplayString());
++        }
++        return WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, src.toDisplayString());
++    }
++
++    if (S_ISDIR(st.st_mode)) {
++        return WorkerResult::fail(KIO::ERR_IS_DIRECTORY, src.toDisplayString());
++    }
++    totalSize(st.st_size);
++
+     auto resumeVariant = Transfer::shouldResume<QFileResumeIO>(kdst, flags, this);
+     if (std::holds_alternative<WorkerResult>(resumeVariant)) {
+         return std::get<WorkerResult>(resumeVariant);
+@@ -196,23 +213,6 @@
+         return WorkerResult::fail(ERR_CANNOT_OPEN_FOR_WRITING, kdst.toDisplayString());
+     }
+ 
+-    // setup the source urls
+-    const SMBUrl src(ksrc);
+-
+-    // Obtain information about source
+-    int errNum = cache_stat(src, &st);
+-    if (errNum != 0) {
+-        if (errNum == EACCES) {
+-            return WorkerResult::fail(KIO::ERR_ACCESS_DENIED, src.toDisplayString());
+-        }
+-        return WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, src.toDisplayString());
+-    }
+-
+-    if (S_ISDIR(st.st_mode)) {
+-        return WorkerResult::fail(KIO::ERR_IS_DIRECTORY, src.toDisplayString());
+-    }
+-    totalSize(st.st_size);
+-
+     // Open the source file
+     KIO::filesize_t processed_size = 0;
+     const int srcfd = smbc_open(src.toSmbcUrl(), O_RDONLY, 0);
+@@ -325,7 +325,11 @@
+ 
+     totalSize(static_cast<filesize_t>(srcInfo.size()));
+ 
+-    const SMBUrl dstOrigUrl(kdst);
++    SMBUrl dstOrigUrl(kdst);
++    // Only for the login: what is there already is looked at below.
++    if (statWithLogin(dstOrigUrl, &st) == EACCES) {
++        return WorkerResult::fail(KIO::ERR_ACCESS_DENIED, kdst.toDisplayString());
++    }
+ 
+     auto resumeVariant = Transfer::shouldResume<SMBResumeIO>(dstOrigUrl, flags, this);
+     if (std::holds_alternative<WorkerResult>(resumeVariant)) { // had an error
