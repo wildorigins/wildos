@@ -862,12 +862,21 @@ PlasmoidItem {
 
     // Start's Pin to taskbar once wrote "applications:applications:<app>"
     // for apps picked from search or the pinned grid, which Plasma cannot
-    // resolve: a blank button that only plays the error sound. Such pins are
-    // mended where they are read, and the mended list is saved back.
+    // resolve: a blank button that only plays the error sound. Pins of
+    // desktop shortcuts also used to keep the shortcut's file: URL, which
+    // broke when the shortcut was deleted. They are turned into stable
+    // applications: pins (or dropped when the shortcut is gone) where they
+    // are read, and the mended list is saved back.
     function mendLaunchers(launchers: var): var {
         const mended = [];
         Array.from(launchers ?? []).forEach(launcher => {
-            const url = String(launcher).replace(/^(applications:)+/, "applications:");
+            let url = String(launcher).replace(/^(applications:)+/, "applications:");
+            if (url.startsWith("file:") || url.startsWith("/")) {
+                url = UI.System.taskbarLauncher(url);
+                if (!url) {
+                    return;
+                }
+            }
             if (!mended.includes(url)) {
                 mended.push(url);
             }
@@ -881,7 +890,10 @@ PlasmoidItem {
 
     function addLauncher(url: url): void {
         if (Plasmoid.immutability !== PlasmaCore.Types.SystemImmutable) {
-            tasksModel.requestAddLauncher(url);
+            const launcher = UI.System.taskbarLauncher(String(url));
+            if (launcher.length > 0) {
+                tasksModel.requestAddLauncher(launcher);
+            }
         }
     }
 

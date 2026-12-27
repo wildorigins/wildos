@@ -82,4 +82,12 @@ public:
     Q_INVOKABLE QString programFile(const QString &target) const;
     // Opens a Files window on the folder holding the file, with it selected.
     Q_INVOKABLE bool showInFolder(const QString &path) const;
+    // The URL the taskbar should keep when an app is pinned: a .desktop
+    // file (path or file: URL) becomes an applications: URL for the app
+    // itself, with a shortcut kept only on the desktop copied into the
+    // user's applications folder so deleting it there does not break the
+    // pin. An old file: URL whose shortcut is already gone still resolves
+    // by name to the installed app; empty when nothing can be pinned this
+    // way. Other URLs are returned unchanged.
+    Q_INVOKABLE QString taskbarLauncher(const QString &target) const;
 };

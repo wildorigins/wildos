@@ -9,6 +9,7 @@ option(WILDOS_UI_GALLERY "Build the gallery that shows every control in every st
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 DBus ShaderTools)
 find_package(KF6Config REQUIRED)
+find_package(KF6Service REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 
 qt_standard_project_setup(REQUIRES 6.8)
@@ -71,7 +72,7 @@ qt_add_shaders(wildosui "wildosui-shaders"
 target_include_directories(wildosui PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(wildosui PRIVATE
     Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::DBus
-    KF6::ConfigCore KF6::WindowSystem
+    KF6::ConfigCore KF6::Service KF6::WindowSystem
 )
 
 set(WILDOS_UI_QML_DIR ${QT6_INSTALL_QML}/WildOS/UI)
@@ -162,6 +163,14 @@ if(WILDOS_UI_TESTS)
     target_compile_definitions(wiredports-test PRIVATE MOCK_NM="${CMAKE_CURRENT_SOURCE_DIR}/tests/mock_networkmanager.py")
     target_link_libraries(wiredports-test PRIVATE Qt6::Qml Qt6::DBus Qt6::Test)
     add_test(NAME wiredports COMMAND wiredports-test)
+
+    add_executable(taskbarlauncher-test tests/taskbarlauncher_test.cpp src/system.cpp src/system.h)
+    set_target_properties(taskbarlauncher-test PROPERTIES AUTOMOC ON)
+    target_include_directories(taskbarlauncher-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(taskbarlauncher-test PRIVATE
+        Qt6::Gui Qt6::Qml Qt6::Quick Qt6::DBus Qt6::Test
+        KF6::ConfigCore KF6::Service KF6::WindowSystem)
+    add_test(NAME taskbarlauncher COMMAND taskbarlauncher-test)
 endif()
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by

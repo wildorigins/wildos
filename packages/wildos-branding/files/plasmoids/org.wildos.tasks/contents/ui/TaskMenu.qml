@@ -199,7 +199,7 @@ UI.Menu {
             if (tasksRoot.hasLauncher(launcherUrl)) {
                 list.push({ text: qsTr("Unpin from taskbar"), icon: "menu-unpin", run: () => tasksModel.requestRemoveLauncher(launcherUrl) });
             } else {
-                list.push({ text: qsTr("Pin to taskbar"), icon: "menu-pin", run: () => tasksModel.requestAddLauncher(get(atm.LauncherUrl)) });
+                list.push({ text: qsTr("Pin to taskbar"), icon: "menu-pin", run: () => tasksRoot.addLauncher(get(atm.LauncherUrl)) });
             }
         }
 

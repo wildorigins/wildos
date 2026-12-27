@@ -17,6 +17,7 @@
 #include <KConfigGroup>
 #include <KDesktopFile>
 #include <KSharedConfig>
+#include <KSycoca>
 
 #include <cstring>
 #include <pwd.h>
@@ -65,6 +66,132 @@ QString programOf(const QString &target)
     const bool program = type.name() == QLatin1String("application/x-executable") || type.name() == QLatin1String("application/x-pie-executable")
         || type.inherits(QStringLiteral("application/vnd.appimage")) || type.inherits(QStringLiteral("application/x-iso9660-appimage"));
     return program ? path : QString();
+}
+
+// The desktop file id when the file itself is in an applications folder
+// (XDG's ApplicationsLocation), else empty.
+QString desktopFileIdOf(const QString &path)
+{
+    if (!path.endsWith(desktopSuffix)) {
+        return {};
+    }
+    const QFileInfo info(path);
+    const QString parent = info.absolutePath();
+    for (const QString &dir : QStandardPaths::standardLocations(QStandardPaths::ApplicationsLocation)) {
+        const QString clean = QDir(dir).canonicalPath();
+        if (clean.isEmpty() || (parent != clean && !parent.startsWith(clean + QLatin1Char('/')))) {
+            continue;
+        }
+        const QString relative = parent == clean ? info.fileName()
+                                                 : parent.mid(clean.size() + 1) + QLatin1Char('/') + info.fileName();
+        if (relative.isEmpty()) {
+            continue;
+        }
+        QString id = relative;
+        id.replace(QLatin1Char('/'), QLatin1Char('-'));
+        return id;
+    }
+    return {};
+}
+
+// The desktop file id of a .desktop file in an applications folder, or of a
+// link elsewhere that points to one. The link's own name is used when it is
+// already in an applications folder, as KService does; only a link outside
+// them is followed.
+QString desktopFileId(const QString &path)
+{
+    const QFileInfo info(path);
+    if (!info.isAbsolute() || !path.endsWith(desktopSuffix)) {
+        return {};
+    }
+    const QString parent = QDir(info.absolutePath()).canonicalPath();
+    if (!parent.isEmpty()) {
+        const QString id = desktopFileIdOf(parent + QLatin1Char('/') + info.fileName());
+        if (!id.isEmpty()) {
+            return id;
+        }
+    }
+    const QString resolved = info.canonicalFilePath();
+    return resolved.isEmpty() ? QString() : desktopFileIdOf(resolved);
+}
+
+// An installed .desktop file with the same name and contents as path, so a
+// plain copy of an app shortcut on the desktop still becomes the app.
+QString sameInstalledDesktop(const QString &path)
+{
+    const QString name = QFileInfo(path).fileName();
+    if (name.isEmpty()) {
+        return {};
+    }
+    for (const QString &dir : QStandardPaths::standardLocations(QStandardPaths::ApplicationsLocation)) {
+        const QString candidate = dir + QLatin1Char('/') + name;
+        if (!QFileInfo::exists(candidate)) {
+            continue;
+        }
+        QFile a(path);
+        QFile b(candidate);
+        if (!a.open(QIODevice::ReadOnly) || !b.open(QIODevice::ReadOnly) || a.size() != b.size()) {
+            continue;
+        }
+        if (a.readAll() != b.readAll()) {
+            continue;
+        }
+        const QString id = desktopFileId(candidate);
+        if (!id.isEmpty()) {
+            return id;
+        }
+    }
+    return {};
+}
+
+// Keeps a shortcut that exists only outside the applications folders, such
+// as one on the desktop, in the user's applications folder so the taskbar
+// does not depend on the original file staying there. A copy already made
+// from an unchanged shortcut is used again instead of adding another.
+QString keepDesktopShortcut(const QString &path)
+{
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::ApplicationsLocation);
+    if (dir.isEmpty() || !QDir().mkpath(dir)) {
+        return {};
+    }
+    QFile source(path);
+    if (!source.open(QIODevice::ReadOnly)) {
+        return {};
+    }
+    const QByteArray contents = source.readAll();
+    source.close();
+    QString base;
+    for (const QChar c : QFileInfo(path).completeBaseName()) {
+        if (c.isLetterOrNumber() || c == QLatin1Char('.') || c == QLatin1Char('-') || c == QLatin1Char('_')) {
+            base.append(c);
+        }
+    }
+    if (base.isEmpty()) {
+        base = QStringLiteral("app");
+    }
+    for (int n = 1;; ++n) {
+        const QString name = n == 1 ? base + QStringLiteral("-pinned") + desktopSuffix
+                                    : base + QStringLiteral("-pinned-%1").arg(n) + desktopSuffix;
+        const QString destination = dir + QLatin1Char('/') + name;
+        const QFileInfo existing(destination);
+        if (existing.exists() || existing.isSymLink()) {
+            if (existing.isFile() && !existing.isSymLink()) {
+                QFile file(destination);
+                if (file.open(QIODevice::ReadOnly) && file.readAll() == contents) {
+                    KSycoca::self()->ensureCacheValid();
+                    return name;
+                }
+            }
+            continue;
+        }
+        if (!QFile::copy(path, destination)) {
+            return {};
+        }
+        QFile::setPermissions(destination, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ReadGroup | QFileDevice::ReadOther);
+        // KService and Plasma read the new entry straight after this.
+        KSycoca::self()->ensureCacheValid();
+        return name;
+    }
 }
 
 // What the list holds for the target: an installed app goes by its file
@@ -388,4 +515,48 @@ bool System::showInFolder(const QString &path) const
                                                        QStringLiteral("org.freedesktop.FileManager1"), QStringLiteral("ShowItems"));
     call << QStringList{QUrl::fromLocalFile(path).toString()} << QString();
     return QDBusConnection::sessionBus().send(call);
+}
+
+QString System::taskbarLauncher(const QString &target) const
+{
+    // applications: ids are resolved through KService by Plasma itself; only
+    // files outside the applications folders need to be made independent.
+    if (!target.startsWith(QLatin1String("file:")) && !target.startsWith(QLatin1Char('/'))) {
+        return target;
+    }
+    const QString path = localPath(target);
+    if (!path.endsWith(desktopSuffix)) {
+        // A program file such as an AppImage: its own path is the launcher.
+        return target;
+    }
+    const QFileInfo info(path);
+    if (info.exists() || info.isSymLink()) {
+        const QString id = desktopFileId(path);
+        if (!id.isEmpty()) {
+            return QStringLiteral("applications:") + id;
+        }
+        const QString installed = sameInstalledDesktop(path);
+        if (!installed.isEmpty()) {
+            return QStringLiteral("applications:") + installed;
+        }
+        const QString kept = keepDesktopShortcut(path);
+        if (!kept.isEmpty()) {
+            return QStringLiteral("applications:") + kept;
+        }
+        return {};
+    }
+    // A pin from before this kept file: URLs may point at a shortcut that
+    // has since been deleted, while the app itself is installed under the
+    // same file name.
+    const QString name = QFileInfo(path).fileName();
+    if (!name.isEmpty()) {
+        const QStringList installed = QStandardPaths::locateAll(QStandardPaths::ApplicationsLocation, name);
+        if (!installed.isEmpty()) {
+            const QString id = desktopFileId(installed.constFirst());
+            if (!id.isEmpty()) {
+                return QStringLiteral("applications:") + id;
+            }
+        }
+    }
+    return {};
 }

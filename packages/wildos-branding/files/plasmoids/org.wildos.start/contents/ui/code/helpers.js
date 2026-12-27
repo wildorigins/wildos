@@ -225,7 +225,8 @@ function storageId(favoriteId) {
 // bare in All apps ("org.wildos.report.desktop") but already prefixed in
 // search results and the pinned grid ("applications:org.wildos.report.desktop"),
 // so the prefix is put back on the bare id rather than added to whatever
-// came. An app known only by its file keeps a file URL.
+// came. An app known only by its file keeps a file URL; the taskbar makes
+// that independent of the file when it pins it.
 function taskbarUrl(favoriteId) {
     const id = String(favoriteId ?? "");
     if (id.startsWith("file:")) {

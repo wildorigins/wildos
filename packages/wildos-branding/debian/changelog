@@ -1,3 +1,12 @@
+wildos-branding (0.1.317) trixie; urgency=medium
+
+  * A taskbar pin made from a desktop shortcut keeps working after the
+    shortcut is deleted, instead of turning into a question mark. Broken
+    pins already there are repaired on load when the app is installed, or
+    removed.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 27 Dec 2026 16:00:00 +0000
+
 wildos-branding (0.1.316) trixie; urgency=medium
 
   * The Updates icon no longer asks for the list of updates over and over on

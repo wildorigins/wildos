@@ -510,11 +510,11 @@ PlasmoidItem {
         }
         const taskbar = favoriteId.endsWith(".desktop") ? taskbarApplet() : null;
         if (taskbar) {
-            const url = Helpers.taskbarUrl(favoriteId);
+            const url = UI.System.taskbarLauncher(Helpers.taskbarUrl(favoriteId));
             const launchers = Array.from(taskbar.configuration.launchers);
-            if (launchers.indexOf(url) >= 0) {
+            if (url.length > 0 && launchers.indexOf(url) >= 0) {
                 commands.push({ text: qsTr("Unpin from taskbar"), icon: "menu-unpin", run: () => taskbar.configuration.launchers = launchers.filter(l => l !== url) });
-            } else {
+            } else if (url.length > 0) {
                 commands.push({ text: qsTr("Pin to taskbar"), icon: "menu-pin", run: () => taskbar.configuration.launchers = launchers.concat(url) });
             }
         }
