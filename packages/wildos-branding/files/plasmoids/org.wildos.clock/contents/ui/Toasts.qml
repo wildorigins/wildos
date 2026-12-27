@@ -270,8 +270,13 @@ Item {
             // As on Windows, a swiped toast goes to the notification list
             // rather than being deleted, the same as when its time is up.
             function dismissToList(): void {
-                // Resident ones keep their buttons working from the list.
-                if (toast.model.resident) {
+                // Keep actionable notifications alive in the history. Calling
+                // expire() closes them on D-Bus and removes their actions.
+                // Transient notifications must still expire normally.
+                const actionable = toast.model.hasDefaultAction
+                    || (toast.model.actionNames && toast.model.actionNames.length > 0)
+                    || toast.model.hasReplyAction;
+                if (toast.model.resident || (actionable && !toast.model.transient)) {
                     toast.model.expired = true;
                 } else {
                     popups.expire(popups.index(toast.index, 0));
