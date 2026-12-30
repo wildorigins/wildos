@@ -442,8 +442,11 @@ store_apps_driver() {
         if [ -d "$home/.local/share/flatpak/runtime/org.freedesktop.Platform.GL32.default" ]; then
             refs="$refs org.freedesktop.Platform.GL32.$name//1.4"
         fi
+        # libpam-tmpdir gives root a temporary folder only root can open
+        # (/tmp/user/0), and runuser hands its name on: checking the runtime's
+        # signature there failed with "GPG: Permission denied".
         # shellcheck disable=SC2086
-        run runuser -u "$user" -- flatpak install --user -y --noninteractive flathub $refs ||
+        run runuser -u "$user" -- env -u TMPDIR -u TMP -u TEMP -u TEMPDIR flatpak install --user -y --noninteractive flathub $refs ||
             log "install: the Store apps' driver for $user did not install"
     done
     if [ -d /var/lib/flatpak/runtime/org.freedesktop.Platform.GL.default ]; then

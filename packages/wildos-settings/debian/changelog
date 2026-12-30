@@ -1,3 +1,11 @@
+wildos-settings (0.1.378) trixie; urgency=medium
+
+  * Installing NVIDIA's driver also installs its part for Store apps again.
+    It stopped with "GPG: Permission denied", because it was given root's own
+    temporary folder.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 30 Dec 2026 01:45:00 +0000
+
 wildos-settings (0.1.377) trixie; urgency=medium
 
   * Firefox, Vivaldi, Opera and Chrome chosen in the installer come from their
