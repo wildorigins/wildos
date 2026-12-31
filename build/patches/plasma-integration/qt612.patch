@@ -1,0 +1,27 @@
+Description: Build with Qt 6.12, which renamed a private header and dropped an argument
+Author: Wild OS Developers <dev@wildos.io>
+
+diff -ruN a/qt6/src/platformtheme/kdeplatformtheme.h b/qt6/src/platformtheme/kdeplatformtheme.h
+--- a/qt6/src/platformtheme/kdeplatformtheme.h	2026-12-31 18:24:49.135369983 +0000
++++ b/qt6/src/platformtheme/kdeplatformtheme.h	2026-12-31 18:24:49.142463789 +0000
+@@ -10,7 +10,7 @@
+ #include <QHash>
+ #include <QKeySequence>
+ 
+-#include <private/qgenericunixthemes_p.h>
++#include <private/qgenericunixtheme_p.h>
+ 
+ class KHintsSettings;
+ class KFontSettingsData;
+diff -ruN a/qt6/src/platformtheme/kfontsettingsdata.cpp b/qt6/src/platformtheme/kfontsettingsdata.cpp
+--- a/qt6/src/platformtheme/kfontsettingsdata.cpp	2026-12-31 18:24:49.135369983 +0000
++++ b/qt6/src/platformtheme/kfontsettingsdata.cpp	2026-12-31 18:24:49.144035385 +0000
+@@ -85,7 +85,7 @@
+         mFonts[i] = nullptr;
+     }
+ 
+-    QWindowSystemInterface::handleThemeChange(nullptr);
++    QWindowSystemInterface::handleThemeChange();
+ 
+     if (qobject_cast<QApplication *>(QCoreApplication::instance())) {
+         QApplication::setFont(*font(KFontSettingsData::GeneralFont));
