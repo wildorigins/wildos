@@ -6,6 +6,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(GNUInstallDirs)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets DBus Network Qml Quick QuickWidgets QuickControls2)
+# From Qt 6.10 the private targets are asked for by name.
+if(Qt6_VERSION VERSION_GREATER_EQUAL 6.10)
+    find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)
+endif()
 # Qt6::GuiPrivate only for QPlatformNativeInterface: the wl_surface behind a
 # window, which Qt 6.8 offers no public way to reach.
 find_package(Qt6Keychain REQUIRED)

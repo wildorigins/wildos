@@ -18,7 +18,7 @@ Forwarded: not-needed
 +#include <QPointer>
  #include <QWindow>
  
-+#include <private/qgenericunixservices_p.h>
++#include <private/qdesktopunixservices_p.h>
 +#include <private/qguiapplication_p.h>
 +#include <qpa/qplatformintegration.h>
 +
@@ -44,7 +44,7 @@ Forwarded: not-needed
 +    // the session needs: "wayland:" and an xdg-foreign handle, or "x11:".
 +    QString parentWindowId;
 +    if (d->parent) {
-+        if (auto services = dynamic_cast<QGenericUnixServices *>(QGuiApplicationPrivate::platformIntegration()->services())) {
++        if (auto services = dynamic_cast<QDesktopUnixServices *>(QGuiApplicationPrivate::platformIntegration()->services())) {
 +            parentWindowId = services->portalWindowIdentifier(d->parent);
 +        }
 +    }
