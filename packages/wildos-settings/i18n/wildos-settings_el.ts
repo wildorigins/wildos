@@ -1302,22 +1302,6 @@
             <source>Type it again</source>
             <translation>Πληκτρολογήστε τον ξανά</translation>
         </message>
-        <message>
-            <source>Disk encryption</source>
-            <translation>Κρυπτογράφηση δίσκου</translation>
-        </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Κρυπτογραφημένο, και οι περισσότερες διαφημίσεις και ιχνηλάτες αποκλείονται σε όλες τις εφαρμογές</translation>
-        </message>
-        <message>
-            <source>Block ads in web browsers</source>
-            <translation>Αποκλεισμός διαφημίσεων στα προγράμματα περιήγησης</translation>
-        </message>
-        <message>
-            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
-            <translation>Προσθέτει το uBlock Origin στα Firefox, Chrome και Chromium την επόμενη φορά που θα ανοίξουν. Το Brave αποκλείει ήδη τις διαφημίσεις.</translation>
-        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -3526,10 +3510,6 @@
             <source>Videos</source>
             <translation>Βίντεο</translation>
         </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Μονόχρωμα</translation>
-        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -5257,14 +5237,6 @@
             <translation>Με περισσότερες από μία οθόνες</translation>
         </message>
         <message>
-            <source>Hold the pointer between displays</source>
-            <translation>Συγκράτηση του δείκτη ανάμεσα στις οθόνες</translation>
-        </message>
-        <message>
-            <source>Stops it slipping onto the next display by accident</source>
-            <translation>Δεν τον αφήνει να περάσει κατά λάθος στη διπλανή οθόνη</translation>
-        </message>
-        <message>
             <source>Multiple displays</source>
             <translation>Πολλαπλές οθόνες</translation>
         </message>
@@ -5576,161 +5548,6 @@
         <message>
             <source>Theme colour only</source>
             <translation>Μόνο το χρώμα του θέματος</translation>
-        </message>
-    </context>
-    <context>
-        <name>EncryptDiskCard</name>
-        <message>
-            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
-            <translation>Εδώ το Wild OS είναι μοιρασμένο σε πάνω από έναν δίσκο, και αυτό μπορεί να κρυπτογραφηθεί μόνο με νέα εγκατάσταση.</translation>
-        </message>
-        <message>
-            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
-            <translation>Το διαμέρισμα εκκίνησης είναι υπερβολικά γεμάτο. Καταργήστε μια παλιά έκδοση στο «Σύστημα», «Δίσκος εκκίνησης» και κοιτάξτε ξανά εδώ.</translation>
-        </message>
-        <message>
-            <source>The disk is almost full. Free some space and look here again.</source>
-            <translation>Ο δίσκος είναι σχεδόν γεμάτος. Ελευθερώστε λίγο χώρο και κοιτάξτε ξανά εδώ.</translation>
-        </message>
-        <message>
-            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
-            <translation>Με τον τρόπο που είναι χωρισμένος αυτός ο δίσκος, μπορεί να κρυπτογραφηθεί μόνο με νέα εγκατάσταση του Wild OS.</translation>
-        </message>
-        <message>
-            <source>Encrypting this disk, %1% done</source>
-            <translation>Κρυπτογράφηση αυτού του δίσκου, ολοκληρώθηκε το %1%</translation>
-        </message>
-        <message>
-            <source>Ready to start encrypting</source>
-            <translation>Έτοιμο για έναρξη της κρυπτογράφησης</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk</source>
-            <translation>Κρυπτογράφηση αυτού του δίσκου</translation>
-        </message>
-        <message>
-            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
-            <translation>Συνεχίστε να χρησιμοποιείτε τον υπολογιστή και κάντε επανεκκίνηση ή τερματισμό όποτε θέλετε. Η κρυπτογράφηση συνεχίζει από εκεί που σταμάτησε.</translation>
-        </message>
-        <message>
-            <source>It begins at the next start, once you've typed your new disk password.</source>
-            <translation>Ξεκινά στην επόμενη εκκίνηση, αφού πληκτρολογήσετε τον νέο κωδικό πρόσβασης του δίσκου.</translation>
-        </message>
-        <message>
-            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
-            <translation>Χωρίς κρυπτογράφηση, όποιος πάρει αυτόν τον υπολογιστή ή τη μονάδα δίσκου του μπορεί να διαβάσει τα αρχεία σας. Μπορείτε να χρησιμοποιείτε τον υπολογιστή όσο γίνεται η κρυπτογράφηση.</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Ενεργοποίηση</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Άκυρο</translation>
-        </message>
-        <message>
-            <source>Restart now</source>
-            <translation>Επανεκκίνηση τώρα</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk?</source>
-            <translation>Να κρυπτογραφηθεί αυτός ο δίσκος;</translation>
-        </message>
-        <message>
-            <source>Choose a disk password</source>
-            <translation>Επιλέξτε κωδικό πρόσβασης για τον δίσκο</translation>
-        </message>
-        <message>
-            <source>Save your recovery key</source>
-            <translation>Αποθηκεύστε το κλειδί ανάκτησης</translation>
-        </message>
-        <message>
-            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
-            <translation>Δημιουργήστε πρώτα αντίγραφο ασφαλείας των αρχείων σας. Η κρυπτογράφηση ξαναγράφει τα πάντα στον δίσκο και, αν ο δίσκος χαλάσει στο μεταξύ, μπορεί να χαθεί ό,τι υπάρχει σε αυτόν.</translation>
-        </message>
-        <message>
-            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
-            <translation>Θα πληκτρολογείτε έναν κωδικό πρόσβασης κάθε φορά που ξεκινά ο υπολογιστής. Αν χάσετε και τον κωδικό πρόσβασης και το κλειδί ανάκτησης, κανείς δεν μπορεί να ανακτήσει τα αρχεία σας, ούτε εμείς.</translation>
-        </message>
-        <message>
-            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
-            <translation>Θα τον πληκτρολογείτε όταν ξεκινά ο υπολογιστής, πριν συνδεθείτε. Χρησιμοποιήστε τουλάχιστον 8 χαρακτήρες.</translation>
-        </message>
-        <message>
-            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
-            <translation>Ανοίγει τον δίσκο αν ξεχάσετε τον κωδικό πρόσβασης. Εμφανίζεται μόνο τώρα, γι' αυτό σημειώστε το σε χαρτί ή εκτυπώστε το και φυλάξτε το μακριά από τον υπολογιστή.</translation>
-        </message>
-        <message>
-            <source>Restart when it suits you. The next start asks for your new disk password.</source>
-            <translation>Κάντε επανεκκίνηση όποτε σας βολεύει. Η επόμενη εκκίνηση θα ζητήσει τον νέο κωδικό πρόσβασης του δίσκου.</translation>
-        </message>
-        <message>
-            <source>Encryption is off</source>
-            <translation>Η κρυπτογράφηση είναι απενεργοποιημένη</translation>
-        </message>
-        <message>
-            <source>Nothing on the disk was changed.</source>
-            <translation>Δεν άλλαξε τίποτα στον δίσκο.</translation>
-        </message>
-        <message>
-            <source>Nothing was changed</source>
-            <translation>Δεν άλλαξε τίποτα</translation>
-        </message>
-        <message>
-            <source>My files are backed up</source>
-            <translation>Έχω αντίγραφο ασφαλείας των αρχείων μου</translation>
-        </message>
-        <message>
-            <source>Plug the charger in first.</source>
-            <translation>Συνδέστε πρώτα τον φορτιστή.</translation>
-        </message>
-        <message>
-            <source>New disk password</source>
-            <translation>Νέος κωδικός πρόσβασης του δίσκου</translation>
-        </message>
-        <message>
-            <source>Type it again</source>
-            <translation>Πληκτρολογήστε τον ξανά</translation>
-        </message>
-        <message>
-            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
-            <translation>Πληκτρολογήστε τις ομάδες 3 και 6 από το αντίγραφό σας, όχι από την οθόνη.</translation>
-        </message>
-        <message>
-            <source>Group 3</source>
-            <translation>Ομάδα 3</translation>
-        </message>
-        <message>
-            <source>Group 6</source>
-            <translation>Ομάδα 6</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>Εκτύπωση</translation>
-        </message>
-        <message>
-            <source>Wild OS recovery key</source>
-            <translation>Κλειδί ανάκτησης Wild OS</translation>
-        </message>
-        <message>
-            <source>Made on %1.</source>
-            <translation>Δημιουργήθηκε στις %1.</translation>
-        </message>
-        <message>
-            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
-            <translation>Αυτό το κλειδί ανοίγει από μόνο του τον κρυπτογραφημένο δίσκο. Κρατήστε το μακριά από τον υπολογιστή, ιδανικά σε δύο μέρη, και μην το φωτογραφίσετε.</translation>
-        </message>
-        <message>
-            <source>Getting ready. This takes about a minute.</source>
-            <translation>Γίνεται προετοιμασία. Διαρκεί περίπου ένα λεπτό.</translation>
-        </message>
-        <message>
-            <source>Finish</source>
-            <translation>Ολοκλήρωση</translation>
-        </message>
-        <message>
-            <source>Next</source>
-            <translation>Επόμενο</translation>
         </message>
     </context>
     <context>
@@ -13469,14 +13286,6 @@
             <source>Show the saved keys</source>
             <translation>Εμφάνιση των αποθηκευμένων κλειδιών</translation>
         </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Κρυπτογραφημένο, και οι περισσότερες διαφημίσεις και ιχνηλάτες αποκλείονται σε όλες τις εφαρμογές</translation>
-        </message>
-        <message>
-            <source>AdGuard encrypted</source>
-            <translation>Κρυπτογραφημένο AdGuard</translation>
-        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -15472,14 +15281,6 @@
             <source>App windows</source>
             <translation>Παράθυρα εφαρμογών</translation>
         </message>
-        <message>
-            <source>Show an app's icon while it opens</source>
-            <translation>Εμφάνιση εικονιδίου εφαρμογής όσο ανοίγει</translation>
-        </message>
-        <message>
-            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
-            <translation>Στη μέση της οθόνης, για κάθε εφαρμογή που αργεί λίγο. Ορισμένες εφαρμογές του Wild OS το δείχνουν πάντα.</translation>
-        </message>
     </context>
     <context>
         <name>PhoneLink</name>
@@ -15754,30 +15555,6 @@
             <source>Get the Android app</source>
             <translation>Λήψη της εφαρμογής Android</translation>
         </message>
-        <message>
-            <source>Connected over your VPN, battery %1%</source>
-            <translation>Συνδεδεμένο μέσω του VPN σας, μπαταρία %1%</translation>
-        </message>
-        <message>
-            <source>Connected over your VPN</source>
-            <translation>Συνδεδεμένο μέσω του VPN σας</translation>
-        </message>
-        <message>
-            <source>See and use the agents on one PC from the other</source>
-            <translation>Δείτε και χρησιμοποιήστε τους πράκτορες του ενός υπολογιστή από τον άλλον</translation>
-        </message>
-        <message>
-            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
-            <translation>Δείτε τους πράκτορες αυτού του υπολογιστή και απαντήστε τους από το τηλέφωνό σας. Ενεργοποιήστε το και στην εφαρμογή του τηλεφώνου</translation>
-        </message>
-        <message>
-            <source>Texts on %1 too</source>
-            <translation>Μηνύματα και στον %1</translation>
-        </message>
-        <message>
-            <source>Read and answer them there. What you read on one is read on the other</source>
-            <translation>Διαβάστε και απαντήστε εκεί. Ό,τι διαβάζετε στον έναν είναι διαβασμένο και στον άλλον</translation>
-        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -15819,57 +15596,6 @@
         <message>
             <source>Wild OS could not remove the PIN. Try again in a moment.</source>
             <translation>Το Wild OS δεν μπόρεσε να αφαιρέσει το PIN. Δοκιμάστε ξανά σε λίγο.</translation>
-        </message>
-    </context>
-    <context>
-        <name>PlainColours</name>
-        <message>
-            <source>Black</source>
-            <translation>Μαύρο</translation>
-        </message>
-        <message>
-            <source>Grey</source>
-            <translation>Γκρι</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Μπλε</translation>
-        </message>
-        <message>
-            <source>Teal</source>
-            <translation>Γαλαζοπράσινο</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Πράσινο</translation>
-        </message>
-        <message>
-            <source>Purple</source>
-            <translation>Μωβ</translation>
-        </message>
-        <message>
-            <source>Pink</source>
-            <translation>Ροζ</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Κόκκινο</translation>
-        </message>
-        <message>
-            <source>Orange</source>
-            <translation>Πορτοκαλί</translation>
-        </message>
-        <message>
-            <source>White</source>
-            <translation>Λευκό</translation>
-        </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Μονόχρωμα</translation>
-        </message>
-        <message>
-            <source>Your own colour</source>
-            <translation>Δικό σας χρώμα</translation>
         </message>
     </context>
     <context>
@@ -18075,6 +17801,14 @@
             <translation>Δεν χρειάζεται να γίνει τίποτα εδώ</translation>
         </message>
         <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation>Η κρυπτογράφηση ενός δίσκου επιτόπου δεν είναι ακόμη διαθέσιμη</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation>Όποιος πάρει αυτόν τον υπολογιστή μπορεί να διαβάσει τι υπάρχει σε αυτόν. Τα επόμενα βήματα βοηθούν όσο είναι ενεργός, και η επανεγκατάσταση του Wild OS με ενεργή κρυπτογράφηση τον προστατεύει πλήρως.</translation>
+        </message>
+        <message>
             <source>Status</source>
             <translation>Κατάσταση</translation>
         </message>
@@ -18129,14 +17863,6 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Η κρυπτογράφηση προστατεύει έναν υπολογιστή σε ψυχρή κατάσταση. Σε αναστολή λειτουργίας ή κλειδωμένο, το κλειδί βρίσκεται ακόμη στη μνήμη, κάτι που διορθώνουν αργότερα το Πλήρες κλείδωμα και η ψυχρή αναστολή λειτουργίας.</translation>
-        </message>
-        <message>
-            <source>You can turn it on under Advanced protection</source>
-            <translation>Μπορείτε να την ενεργοποιήσετε στη «Σύνθετη προστασία»</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
-            <translation>Όποιος πάρει αυτόν τον υπολογιστή μπορεί να διαβάσει ό,τι υπάρχει σε αυτόν. Τα επόμενα βήματα βοηθούν παρ' όλα αυτά όσο ο υπολογιστής είναι ανοιχτός. Για πλήρη προστασία, κλείστε αυτό το παράθυρο και επιλέξτε «Κρυπτογράφηση αυτού του δίσκου».</translation>
         </message>
     </context>
     <context>
@@ -19712,6 +19438,10 @@
             <translation>Η Αυστηρή και η Μέγιστη προστασία διατηρούν ενεργές όλες τις προστασίες επεξεργαστή.</translation>
         </message>
         <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
+            <translation>Τα αρχεία σας δεν είναι κρυπτογραφημένα, επομένως οποιοσδήποτε έχει τη μονάδα δίσκου αυτού του υπολογιστή μπορεί να τα διαβάσει. Η κρυπτογράφηση μπορεί να ρυθμιστεί μόνο κατά την εγκατάσταση του Wild OS: για να την ενεργοποιήσετε, δημιουργήστε αντίγραφο ασφαλείας των αρχείων σας και εγκαταστήστε ξανά το Wild OS με επιλεγμένο το «Κρυπτογράφηση του Wild OS».</translation>
+        </message>
+        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Έχουν εγκατασταθεί όλες οι διαθέσιμες ενημερώσεις ασφαλείας για αυτόν τον υπολογιστή.</translation>
         </message>
@@ -19846,10 +19576,6 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Όλα όσα ελέγχει το Wild OS είναι εντάξει.</translation>
-        </message>
-        <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
-            <translation>Τα αρχεία σας δεν είναι κρυπτογραφημένα, οπότε όποιος έχει τη μονάδα δίσκου αυτού του υπολογιστή θα μπορούσε να τα διαβάσει. Μπορείτε να ενεργοποιήσετε την κρυπτογράφηση στο «Απόρρητο και ασφάλεια», «Σύνθετη προστασία» και να χρησιμοποιείτε τον υπολογιστή όσο γίνεται.</translation>
         </message>
     </context>
     <context>
@@ -20616,10 +20342,6 @@
     <context>
         <name>Scripts</name>
         <message>
-            <source>Let %1 change your background?</source>
-            <translation>Να επιτρέπεται στην εφαρμογή %1 να αλλάξει το φόντο σας;</translation>
-        </message>
-        <message>
             <source>Drivers installed</source>
             <translation>Τα προγράμματα οδήγησης εγκαταστάθηκαν</translation>
         </message>
@@ -20870,14 +20592,6 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Η κάρτα γραφικών σας σταμάτησε να αποκρίνεται την τελευταία φορά που ήταν ανοιχτός αυτός ο υπολογιστής. Το Wild OS άλλαξε μια ρύθμιση που μπορεί να το προκαλεί. Κάντε επανεκκίνηση για να χρησιμοποιηθεί η νέα ρύθμιση.</translation>
-        </message>
-        <message>
-            <source>Allow</source>
-            <translation>Να επιτρέπεται</translation>
-        </message>
-        <message>
-            <source>Don't allow</source>
-            <translation>Να μην επιτραπεί</translation>
         </message>
     </context>
     <context>
@@ -23495,10 +23209,6 @@
             <source>No pen or touch input</source>
             <translation>Δεν υπάρχει είσοδος γραφίδας ή αφής</translation>
         </message>
-        <message>
-            <source>Plain colour</source>
-            <translation>Μονόχρωμο</translation>
-        </message>
     </context>
     <context>
         <name>TaskbarPage</name>
@@ -23835,6 +23545,10 @@
             <translation>Πόσο από την επιφάνεια εργασίας φαίνεται μέσα από τη γραμμή εργασιών</translation>
         </message>
         <message>
+            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
+            <translation>Ενεργοποιήστε τα εφέ διαφάνειας στις Ρυθμίσεις, Εξατομίκευση για να το χρησιμοποιήσετε.</translation>
+        </message>
+        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23861,38 +23575,6 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>Σε τόσο μικρή γραμμή εργασιών χωράει μόνο η ώρα</translation>
-        </message>
-        <message>
-            <source>Taskbar background</source>
-            <translation>Φόντο γραμμής εργασιών</translation>
-        </message>
-        <message>
-            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
-            <translation>Απενεργοποιήστε το για να βλέπετε μόνο τα εικονίδια και το ρολόι, απευθείας στην επιφάνεια εργασίας</translation>
-        </message>
-        <message>
-            <source>Show each window separately</source>
-            <translation>Εμφάνιση κάθε παραθύρου ξεχωριστά</translation>
-        </message>
-        <message>
-            <source>Every open window gets its own button. When off, an app's windows share one</source>
-            <translation>Κάθε ανοιχτό παράθυρο έχει δικό του κουμπί. Όταν είναι ανενεργό, τα παράθυρα μιας εφαρμογής μοιράζονται ένα</translation>
-        </message>
-        <message>
-            <source>Show window names</source>
-            <translation>Εμφάνιση ονομάτων παραθύρων</translation>
-        </message>
-        <message>
-            <source>A taskbar on the left or right only has room for icons</source>
-            <translation>Μια γραμμή εργασιών αριστερά ή δεξιά χωρά μόνο εικονίδια</translation>
-        </message>
-        <message>
-            <source>Needs each window shown separately</source>
-            <translation>Απαιτεί την εμφάνιση κάθε παραθύρου ξεχωριστά</translation>
-        </message>
-        <message>
-            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
-            <translation>Δίπλα στο εικονίδιο κάθε παραθύρου. Συντομεύονται όταν γεμίζει η γραμμή εργασιών</translation>
         </message>
     </context>
     <context>

@@ -56,16 +56,8 @@ T.ItemDelegate {
     // A single process has nothing to open, as in Windows.
     onDoubleClicked: if (!heading && expandable) expandToggled(key)
 
-    // Holding a finger on it opens its menu too.
-    onPressAndHold: {
-        if (!row.heading) {
-            row.chosen(row.key);
-            row.menuRequested(row.key, Qt.point(pressX, pressY));
-        }
-    }
     TapHandler {
         acceptedButtons: Qt.RightButton
-        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
         enabled: !row.heading
         onTapped: eventPoint => {
             row.chosen(row.key);

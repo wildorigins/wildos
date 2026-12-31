@@ -4596,10 +4596,6 @@ Chủ đề: %2
             <source>Your reply wasn't sent</source>
             <translation>Thư trả lời của bạn chưa được gửi</translation>
         </message>
-        <message>
-            <source>Copy code</source>
-            <translation>Sao chép mã</translation>
-        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5726,14 +5722,6 @@ Chủ đề: %2
         <message>
             <source>Add to contacts</source>
             <translation>Thêm vào danh bạ</translation>
-        </message>
-        <message>
-            <source>Verification code</source>
-            <translation>Mã xác minh</translation>
-        </message>
-        <message>
-            <source>Copy code</source>
-            <translation>Sao chép mã</translation>
         </message>
     </context>
     <context>

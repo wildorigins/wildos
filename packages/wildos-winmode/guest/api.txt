@@ -28,7 +28,6 @@ member [System.Xml]System.Xml.XmlReader.Create :: class [System.Xml]System.Xml.X
 member [System.Xml]System.Xml.XmlReaderSettings..ctor :: instance void()
 member [System.Xml]System.Xml.XmlReaderSettings.set_DtdProcessing :: instance void(valuetype [System.Xml]System.Xml.DtdProcessing)
 member [System.Xml]System.Xml.XmlReaderSettings.set_XmlResolver :: instance void(class [System.Xml]System.Xml.XmlResolver)
-member [System]System.ComponentModel.Component.Dispose :: instance void()
 member [System]System.ComponentModel.Win32Exception.get_NativeErrorCode :: instance int32()
 member [System]System.Diagnostics.Process.GetCurrentProcess :: class [System]System.Diagnostics.Process()
 member [System]System.Diagnostics.Process.GetProcesses :: class [System]System.Diagnostics.Process[]()
@@ -45,18 +44,6 @@ member [System]System.Diagnostics.ProcessStartInfo.set_CreateNoWindow :: instanc
 member [System]System.Diagnostics.ProcessStartInfo.set_UseShellExecute :: instance void(bool)
 member [System]System.Diagnostics.ProcessStartInfo.set_Verb :: instance void(string)
 member [System]System.Diagnostics.ProcessStartInfo.set_WorkingDirectory :: instance void(string)
-member [System]System.IO.ErrorEventHandler..ctor :: instance void(object, native int)
-member [System]System.IO.FileSystemEventHandler..ctor :: instance void(object, native int)
-member [System]System.IO.FileSystemWatcher..ctor :: instance void(string, string)
-member [System]System.IO.FileSystemWatcher.add_Changed :: instance void(class [System]System.IO.FileSystemEventHandler)
-member [System]System.IO.FileSystemWatcher.add_Created :: instance void(class [System]System.IO.FileSystemEventHandler)
-member [System]System.IO.FileSystemWatcher.add_Deleted :: instance void(class [System]System.IO.FileSystemEventHandler)
-member [System]System.IO.FileSystemWatcher.add_Error :: instance void(class [System]System.IO.ErrorEventHandler)
-member [System]System.IO.FileSystemWatcher.add_Renamed :: instance void(class [System]System.IO.RenamedEventHandler)
-member [System]System.IO.FileSystemWatcher.set_EnableRaisingEvents :: instance void(bool)
-member [System]System.IO.FileSystemWatcher.set_IncludeSubdirectories :: instance void(bool)
-member [System]System.IO.FileSystemWatcher.set_NotifyFilter :: instance void(valuetype [System]System.IO.NotifyFilters)
-member [System]System.IO.RenamedEventHandler..ctor :: instance void(object, native int)
 member [System]System.Text.RegularExpressions.Capture.get_Value :: instance string()
 member [System]System.Text.RegularExpressions.Group.get_Success :: instance bool()
 member [System]System.Text.RegularExpressions.GroupCollection.get_Item :: instance class [System]System.Text.RegularExpressions.Group(int32)
@@ -71,7 +58,6 @@ member [mscorlib]Microsoft.Win32.RegistryKey.CreateSubKey :: instance class [msc
 member [mscorlib]Microsoft.Win32.RegistryKey.Dispose :: instance void()
 member [mscorlib]Microsoft.Win32.RegistryKey.GetSubKeyNames :: instance string[]()
 member [mscorlib]Microsoft.Win32.RegistryKey.GetValue :: instance object(string)
-member [mscorlib]Microsoft.Win32.RegistryKey.GetValueNames :: instance string[]()
 member [mscorlib]Microsoft.Win32.RegistryKey.OpenSubKey :: instance class [mscorlib]Microsoft.Win32.RegistryKey(string)
 member [mscorlib]Microsoft.Win32.RegistryKey.SetValue :: instance void(string, object, valuetype [mscorlib]Microsoft.Win32.RegistryValueKind)
 member [mscorlib]System.Action..ctor :: instance void(object, native int)
@@ -131,8 +117,6 @@ member [mscorlib]System.Exception.get_Message :: instance string()
 member [mscorlib]System.FormatException..ctor :: instance void(string)
 member [mscorlib]System.Globalization.CultureInfo.get_InvariantCulture :: class [mscorlib]System.Globalization.CultureInfo()
 member [mscorlib]System.Guid..ctor :: instance void(string)
-member [mscorlib]System.Guid..ctor :: instance void(unsigned int8[])
-member [mscorlib]System.Guid.ToString :: instance string(string)
 member [mscorlib]System.IDisposable.Dispose :: instance void()
 member [mscorlib]System.IO.BinaryWriter..ctor :: instance void(class [mscorlib]System.IO.Stream)
 member [mscorlib]System.IO.BinaryWriter.Flush :: instance void()
@@ -148,7 +132,6 @@ member [mscorlib]System.IO.File.AppendAllText :: void(string, string)
 member [mscorlib]System.IO.File.Copy :: void(string, string, bool)
 member [mscorlib]System.IO.File.Delete :: void(string)
 member [mscorlib]System.IO.File.Exists :: bool(string)
-member [mscorlib]System.IO.File.GetAttributes :: valuetype [mscorlib]System.IO.FileAttributes(string)
 member [mscorlib]System.IO.File.OpenRead :: class [mscorlib]System.IO.FileStream(string)
 member [mscorlib]System.IO.File.ReadAllBytes :: unsigned int8[](string)
 member [mscorlib]System.IO.File.ReadAllText :: string(string)
@@ -180,7 +163,6 @@ member [mscorlib]System.Int32.ToString :: instance string(string, class [mscorli
 member [mscorlib]System.Int32.TryParse :: bool(string, valuetype [mscorlib]System.Globalization.NumberStyles, class [mscorlib]System.IFormatProvider, [out] int32&)
 member [mscorlib]System.Int64.Parse :: int64(string)
 member [mscorlib]System.Int64.ToString :: instance string(class [mscorlib]System.IFormatProvider)
-member [mscorlib]System.Int64.ToString :: instance string(string)
 member [mscorlib]System.IntPtr..ctor :: instance void(int32)
 member [mscorlib]System.IntPtr..ctor :: instance void(int64)
 member [mscorlib]System.IntPtr.ToInt64 :: instance int64()
@@ -188,7 +170,6 @@ member [mscorlib]System.IntPtr.Zero :: native int
 member [mscorlib]System.IntPtr.get_Size :: int32()
 member [mscorlib]System.IntPtr.op_Equality :: bool(native int, native int)
 member [mscorlib]System.IntPtr.op_Inequality :: bool(native int, native int)
-member [mscorlib]System.InvalidOperationException..ctor :: instance void(string, class [mscorlib]System.Exception)
 member [mscorlib]System.Math.Max :: int32(int32, int32)
 member [mscorlib]System.Math.Max :: int64(int64, int64)
 member [mscorlib]System.Math.Min :: int32(int32, int32)
@@ -257,7 +238,6 @@ member [mscorlib]System.String.StartsWith :: instance bool(string, valuetype [ms
 member [mscorlib]System.String.Substring :: instance string(int32)
 member [mscorlib]System.String.Substring :: instance string(int32, int32)
 member [mscorlib]System.String.ToLowerInvariant :: instance string()
-member [mscorlib]System.String.ToUpperInvariant :: instance string()
 member [mscorlib]System.String.Trim :: instance string()
 member [mscorlib]System.String.Trim :: instance string(char[])
 member [mscorlib]System.String.TrimEnd :: instance string(char[])
@@ -288,7 +268,6 @@ member [mscorlib]System.Threading.Monitor.Exit :: void(object)
 member [mscorlib]System.Threading.Monitor.PulseAll :: void(object)
 member [mscorlib]System.Threading.Monitor.Wait :: bool(object, int32)
 member [mscorlib]System.Threading.Thread..ctor :: instance void(class [mscorlib]System.Threading.ThreadStart)
-member [mscorlib]System.Threading.Thread.Join :: instance void()
 member [mscorlib]System.Threading.Thread.SetApartmentState :: instance void(valuetype [mscorlib]System.Threading.ApartmentState)
 member [mscorlib]System.Threading.Thread.Sleep :: void(int32)
 member [mscorlib]System.Threading.Thread.Start :: instance void()
@@ -297,7 +276,6 @@ member [mscorlib]System.Threading.Thread.set_Name :: instance void(string)
 member [mscorlib]System.Threading.ThreadPool.QueueUserWorkItem :: bool(class [mscorlib]System.Threading.WaitCallback)
 member [mscorlib]System.Threading.ThreadStart..ctor :: instance void(object, native int)
 member [mscorlib]System.Threading.Timer..ctor :: instance void(class [mscorlib]System.Threading.TimerCallback, object, int32, int32)
-member [mscorlib]System.Threading.Timer.Change :: instance bool(int32, int32)
 member [mscorlib]System.Threading.Timer.Dispose :: instance void()
 member [mscorlib]System.Threading.TimerCallback..ctor :: instance void(object, native int)
 member [mscorlib]System.Threading.WaitCallback..ctor :: instance void(object, native int)
@@ -325,8 +303,6 @@ member class WildOS.Guest.WarmPool/'<Call>c__AnonStorey0`1'<!0>.done :: class [m
 member class WildOS.Guest.WarmPool/'<Call>c__AnonStorey0`1'<!0>.error :: class [mscorlib]System.Exception
 member class WildOS.Guest.WarmPool/'<Call>c__AnonStorey0`1'<!0>.fn :: class [mscorlib]System.Func`1<!0>
 member class WildOS.Guest.WarmPool/'<Call>c__AnonStorey0`1'<!0>.result :: !0
-member class [mscorlib]System.Action`1<string>..ctor :: instance void(object, native int)
-member class [mscorlib]System.Action`1<string>.Invoke :: instance void(!0)
 member class [mscorlib]System.Collections.Generic.Dictionary`2/KeyCollection<unsigned int32,class WildOS.Guest.SessionClient>.GetEnumerator :: instance valuetype [mscorlib]System.Collections.Generic.Dictionary`2/KeyCollection/Enumerator<!0,!1>()
 member class [mscorlib]System.Collections.Generic.Dictionary`2/ValueCollection<string,object>.GetEnumerator :: instance valuetype [mscorlib]System.Collections.Generic.Dictionary`2/ValueCollection/Enumerator<!0,!1>()
 member class [mscorlib]System.Collections.Generic.Dictionary`2/ValueCollection<unsigned int32,class WildOS.Guest.SessionClient>.GetEnumerator :: instance valuetype [mscorlib]System.Collections.Generic.Dictionary`2/ValueCollection/Enumerator<!0,!1>()
@@ -343,11 +319,6 @@ member class [mscorlib]System.Collections.Generic.Dictionary`2<string,class Wild
 member class [mscorlib]System.Collections.Generic.Dictionary`2<string,class WildOS.Guest.GuestService/Asked>.Remove :: instance bool(!0)
 member class [mscorlib]System.Collections.Generic.Dictionary`2<string,class WildOS.Guest.GuestService/Asked>.TryGetValue :: instance bool(!0, [out] !1&)
 member class [mscorlib]System.Collections.Generic.Dictionary`2<string,class WildOS.Guest.GuestService/Asked>.set_Item :: instance void(!0, !1)
-member class [mscorlib]System.Collections.Generic.Dictionary`2<string,class [System]System.IO.FileSystemWatcher>..ctor :: instance void(class [mscorlib]System.Collections.Generic.IEqualityComparer`1<!0>)
-member class [mscorlib]System.Collections.Generic.Dictionary`2<string,class [System]System.IO.FileSystemWatcher>.ContainsKey :: instance bool(!0)
-member class [mscorlib]System.Collections.Generic.Dictionary`2<string,class [System]System.IO.FileSystemWatcher>.Remove :: instance bool(!0)
-member class [mscorlib]System.Collections.Generic.Dictionary`2<string,class [System]System.IO.FileSystemWatcher>.TryGetValue :: instance bool(!0, [out] !1&)
-member class [mscorlib]System.Collections.Generic.Dictionary`2<string,class [System]System.IO.FileSystemWatcher>.set_Item :: instance void(!0, !1)
 member class [mscorlib]System.Collections.Generic.Dictionary`2<string,class [mscorlib]System.Collections.Generic.Dictionary`2<int64,int64>>..ctor :: instance void()
 member class [mscorlib]System.Collections.Generic.Dictionary`2<string,class [mscorlib]System.Collections.Generic.Dictionary`2<int64,int64>>.TryGetValue :: instance bool(!0, [out] !1&)
 member class [mscorlib]System.Collections.Generic.Dictionary`2<string,class [mscorlib]System.Collections.Generic.Dictionary`2<int64,int64>>.set_Item :: instance void(!0, !1)
@@ -510,19 +481,10 @@ type [System.Xml]System.Xml.XmlNodeList
 type [System.Xml]System.Xml.XmlReader
 type [System.Xml]System.Xml.XmlReaderSettings
 type [System.Xml]System.Xml.XmlResolver
-type [System]System.ComponentModel.Component
 type [System]System.ComponentModel.Win32Exception
 type [System]System.Diagnostics.Process
 type [System]System.Diagnostics.ProcessPriorityClass
 type [System]System.Diagnostics.ProcessStartInfo
-type [System]System.IO.ErrorEventArgs
-type [System]System.IO.ErrorEventHandler
-type [System]System.IO.FileSystemEventArgs
-type [System]System.IO.FileSystemEventHandler
-type [System]System.IO.FileSystemWatcher
-type [System]System.IO.NotifyFilters
-type [System]System.IO.RenamedEventArgs
-type [System]System.IO.RenamedEventHandler
 type [System]System.Text.RegularExpressions.Capture
 type [System]System.Text.RegularExpressions.Group
 type [System]System.Text.RegularExpressions.GroupCollection
@@ -535,7 +497,6 @@ type [mscorlib]Microsoft.Win32.RegistryValueKind
 type [mscorlib]Microsoft.Win32.SafeHandles.SafeFileHandle
 type [mscorlib]Microsoft.Win32.SafeHandles.SafeWaitHandle
 type [mscorlib]System.Action
-type [mscorlib]System.Action`1
 type [mscorlib]System.Activator
 type [mscorlib]System.AppDomain
 type [mscorlib]System.ArgumentException
@@ -598,7 +559,6 @@ type [mscorlib]System.Int16
 type [mscorlib]System.Int32
 type [mscorlib]System.Int64
 type [mscorlib]System.IntPtr
-type [mscorlib]System.InvalidOperationException
 type [mscorlib]System.Math
 type [mscorlib]System.MulticastDelegate
 type [mscorlib]System.NotSupportedException

@@ -125,13 +125,11 @@ T.TabButton {
 
     TapHandler {
         acceptedButtons: Qt.MiddleButton
-        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
         onTapped: if (control.closable) control.closeRequested()
     }
 
     TapHandler {
         acceptedButtons: Qt.RightButton
-        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
         onTapped: point => control.requestContextMenu(point.position.x, point.position.y)
     }
 

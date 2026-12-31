@@ -124,7 +124,6 @@ private:
     void popUp(const QString &conversation, const QJsonObject &message, bool reveal = false, uint replaces = 0);
     void popUpFailed(const QString &conversation, const QJsonObject &message);
     void closePopUps(const QString &conversation);
-    void fillIn(const QString &conversation, const QString &code);
     void openApp(const QString &conversation, const QString &token) const;
 
     QString m_settingsFile;
@@ -139,5 +138,4 @@ private:
     // The person's choices for pop-ups, which are wildos-link's to keep.
     QString m_show = QStringLiteral("all");
     bool m_hideCodes = true;
-    bool m_fill = false;
 };

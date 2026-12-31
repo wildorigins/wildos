@@ -4,7 +4,7 @@
 #include <QObject>
 
 class QProcess;
-class TlsSocket;
+class QSslSocket;
 struct OpusEncoder;
 struct OpusDecoder;
 
@@ -23,7 +23,7 @@ class CallAudio : public QObject
 
 public:
     // opener: this side dialled the stream. The object takes the socket.
-    CallAudio(TlsSocket *socket, bool opener, QObject *parent = nullptr);
+    CallAudio(QSslSocket *socket, bool opener, QObject *parent = nullptr);
     ~CallAudio() override;
 
     void start();
@@ -41,7 +41,7 @@ private:
     void onRecorded();
     void sendFrame(const QByteArray &opus);
 
-    TlsSocket *m_socket;
+    QSslSocket *m_socket;
     bool m_opener;
     bool m_started = false;
     bool m_echo = false;

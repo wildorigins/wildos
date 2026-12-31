@@ -604,7 +604,7 @@ FocusScope {
         "wifi": [qsTr("Wi-Fi settings"), "network"],
         "ethernet": [qsTr("Network settings"), "network"],
         "flight": [qsTr("Network settings"), "network"],
-        "vpn": [qsTr("Network settings"), "networkadvanced"],
+        "vpn": [qsTr("Network settings"), "network"],
         "bluetooth": [qsTr("Bluetooth settings"), "bluetooth"],
         "dnd": [qsTr("Notification settings"), "notifications"],
         "nightlight": [qsTr("Night light settings"), "nightlight"],

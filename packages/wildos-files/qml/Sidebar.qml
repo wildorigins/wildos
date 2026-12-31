@@ -436,7 +436,6 @@ Item {
 
                 TapHandler {
                     acceptedButtons: Qt.MiddleButton | Qt.RightButton
-                    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                     onTapped: (point, pressed) => {
                         if (pressed === Qt.MiddleButton) {
                             if (place.kind !== "cloud") {

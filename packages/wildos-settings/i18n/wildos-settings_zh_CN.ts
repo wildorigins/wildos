@@ -1302,22 +1302,6 @@
             <source>Type it again</source>
             <translation>再次输入</translation>
         </message>
-        <message>
-            <source>Disk encryption</source>
-            <translation>磁盘加密</translation>
-        </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>已加密，并在所有应用中拦截大多数广告和跟踪器</translation>
-        </message>
-        <message>
-            <source>Block ads in web browsers</source>
-            <translation>在网页浏览器中拦截广告</translation>
-        </message>
-        <message>
-            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
-            <translation>在 Firefox、Chrome 和 Chromium 下次打开时为其添加 uBlock Origin。Brave 本身已拦截广告。</translation>
-        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -3524,10 +3508,6 @@
             <source>Videos</source>
             <translation>视频</translation>
         </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>纯色</translation>
-        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -5254,14 +5234,6 @@
             <translation>有多台显示器时</translation>
         </message>
         <message>
-            <source>Hold the pointer between displays</source>
-            <translation>在显示器之间拦住鼠标指针</translation>
-        </message>
-        <message>
-            <source>Stops it slipping onto the next display by accident</source>
-            <translation>防止指针不小心滑到旁边的显示器</translation>
-        </message>
-        <message>
             <source>Multiple displays</source>
             <translation>多显示器</translation>
         </message>
@@ -5573,161 +5545,6 @@
         <message>
             <source>Theme colour only</source>
             <translation>仅主题颜色</translation>
-        </message>
-    </context>
-    <context>
-        <name>EncryptDiskCard</name>
-        <message>
-            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
-            <translation>这台电脑上的 Wild OS 分布在多个磁盘上，只有重新安装才能加密。</translation>
-        </message>
-        <message>
-            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
-            <translation>启动分区空间不足。请在“系统”、“启动磁盘”中移除一个旧版本，然后再回到这里查看。</translation>
-        </message>
-        <message>
-            <source>The disk is almost full. Free some space and look here again.</source>
-            <translation>磁盘快满了。请释放一些空间，然后再回到这里查看。</translation>
-        </message>
-        <message>
-            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
-            <translation>按照此磁盘目前的分区方式，只有重新安装 Wild OS 才能加密。</translation>
-        </message>
-        <message>
-            <source>Encrypting this disk, %1% done</source>
-            <translation>正在加密此磁盘，已完成 %1%</translation>
-        </message>
-        <message>
-            <source>Ready to start encrypting</source>
-            <translation>已准备好开始加密</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk</source>
-            <translation>加密此磁盘</translation>
-        </message>
-        <message>
-            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
-            <translation>你可以继续使用电脑，也可以随时重启或关机。加密会从中断的地方继续。</translation>
-        </message>
-        <message>
-            <source>It begins at the next start, once you've typed your new disk password.</source>
-            <translation>下次启动时，输入新的磁盘密码后就会开始加密。</translation>
-        </message>
-        <message>
-            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
-            <translation>如果不加密，任何拿走这台电脑或其驱动器的人都能读取你的文件。加密期间，你可以继续使用电脑。</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>打开</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>取消</translation>
-        </message>
-        <message>
-            <source>Restart now</source>
-            <translation>立即重启</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk?</source>
-            <translation>要加密此磁盘吗？</translation>
-        </message>
-        <message>
-            <source>Choose a disk password</source>
-            <translation>设置磁盘密码</translation>
-        </message>
-        <message>
-            <source>Save your recovery key</source>
-            <translation>保存恢复密钥</translation>
-        </message>
-        <message>
-            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
-            <translation>请先备份你的文件。加密会重写磁盘上的所有内容，如果驱动器在此期间发生故障，上面的内容可能会丢失。</translation>
-        </message>
-        <message>
-            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
-            <translation>每次电脑启动时，你都需要输入密码。如果密码和恢复密钥都丢失了，任何人都无法找回你的文件，我们也不例外。</translation>
-        </message>
-        <message>
-            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
-            <translation>电脑启动时，你需要在登录之前输入此密码。请至少使用 8 个字符。</translation>
-        </message>
-        <message>
-            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
-            <translation>如果忘记密码，可以用它打开磁盘。它只在此时显示，请把它写下来或打印出来，并与电脑分开存放。</translation>
-        </message>
-        <message>
-            <source>Restart when it suits you. The next start asks for your new disk password.</source>
-            <translation>请在方便时重启。下次启动时会要求输入新的磁盘密码。</translation>
-        </message>
-        <message>
-            <source>Encryption is off</source>
-            <translation>加密已关闭</translation>
-        </message>
-        <message>
-            <source>Nothing on the disk was changed.</source>
-            <translation>磁盘上的内容没有任何更改。</translation>
-        </message>
-        <message>
-            <source>Nothing was changed</source>
-            <translation>未做任何更改</translation>
-        </message>
-        <message>
-            <source>My files are backed up</source>
-            <translation>我的文件已备份</translation>
-        </message>
-        <message>
-            <source>Plug the charger in first.</source>
-            <translation>请先接上充电器。</translation>
-        </message>
-        <message>
-            <source>New disk password</source>
-            <translation>新的磁盘密码</translation>
-        </message>
-        <message>
-            <source>Type it again</source>
-            <translation>再次输入</translation>
-        </message>
-        <message>
-            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
-            <translation>从你的副本（而不是屏幕）中输入第 3 组和第 6 组。</translation>
-        </message>
-        <message>
-            <source>Group 3</source>
-            <translation>第 3 组</translation>
-        </message>
-        <message>
-            <source>Group 6</source>
-            <translation>第 6 组</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>打印</translation>
-        </message>
-        <message>
-            <source>Wild OS recovery key</source>
-            <translation>Wild OS 恢复密钥</translation>
-        </message>
-        <message>
-            <source>Made on %1.</source>
-            <translation>创建于 %1。</translation>
-        </message>
-        <message>
-            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
-            <translation>此密钥可以单独打开加密磁盘。请远离电脑存放，最好放在两个地方，并且不要拍照。</translation>
-        </message>
-        <message>
-            <source>Getting ready. This takes about a minute.</source>
-            <translation>正在准备。大约需要一分钟。</translation>
-        </message>
-        <message>
-            <source>Finish</source>
-            <translation>完成</translation>
-        </message>
-        <message>
-            <source>Next</source>
-            <translation>下一步</translation>
         </message>
     </context>
     <context>
@@ -13461,14 +13278,6 @@
             <source>Show the saved keys</source>
             <translation>显示已保存的密钥</translation>
         </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>已加密，并在所有应用中拦截大多数广告和跟踪器</translation>
-        </message>
-        <message>
-            <source>AdGuard encrypted</source>
-            <translation>AdGuard 加密</translation>
-        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -15464,14 +15273,6 @@
             <source>App windows</source>
             <translation>应用窗口</translation>
         </message>
-        <message>
-            <source>Show an app's icon while it opens</source>
-            <translation>应用打开时显示其图标</translation>
-        </message>
-        <message>
-            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
-            <translation>对于打开需要片刻的应用，显示在屏幕中央。Wild OS 的部分应用始终显示。</translation>
-        </message>
     </context>
     <context>
         <name>PhoneLink</name>
@@ -15746,30 +15547,6 @@
             <source>Get the Android app</source>
             <translation>获取 Android 应用</translation>
         </message>
-        <message>
-            <source>Connected over your VPN, battery %1%</source>
-            <translation>已通过你的 VPN 连接，电量 %1%</translation>
-        </message>
-        <message>
-            <source>Connected over your VPN</source>
-            <translation>已通过你的 VPN 连接</translation>
-        </message>
-        <message>
-            <source>See and use the agents on one PC from the other</source>
-            <translation>从一台电脑查看和使用另一台电脑上的智能体</translation>
-        </message>
-        <message>
-            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
-            <translation>在手机上查看并回复这台电脑的智能体。还需在手机应用中打开此功能</translation>
-        </message>
-        <message>
-            <source>Texts on %1 too</source>
-            <translation>在 %1 上也显示信息</translation>
-        </message>
-        <message>
-            <source>Read and answer them there. What you read on one is read on the other</source>
-            <translation>可在那里阅读和回复。在一台上读过，另一台也会标为已读</translation>
-        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -15811,57 +15588,6 @@
         <message>
             <source>Wild OS could not remove the PIN. Try again in a moment.</source>
             <translation>Wild OS 无法移除 PIN。请稍后再试。</translation>
-        </message>
-    </context>
-    <context>
-        <name>PlainColours</name>
-        <message>
-            <source>Black</source>
-            <translation>黑色</translation>
-        </message>
-        <message>
-            <source>Grey</source>
-            <translation>灰色</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>蓝色</translation>
-        </message>
-        <message>
-            <source>Teal</source>
-            <translation>青色</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>绿色</translation>
-        </message>
-        <message>
-            <source>Purple</source>
-            <translation>紫色</translation>
-        </message>
-        <message>
-            <source>Pink</source>
-            <translation>粉色</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>红色</translation>
-        </message>
-        <message>
-            <source>Orange</source>
-            <translation>橙色</translation>
-        </message>
-        <message>
-            <source>White</source>
-            <translation>白色</translation>
-        </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>纯色</translation>
-        </message>
-        <message>
-            <source>Your own colour</source>
-            <translation>你自己的颜色</translation>
         </message>
     </context>
     <context>
@@ -18060,6 +17786,14 @@
             <translation>这里无需任何操作</translation>
         </message>
         <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation>暂不支持原地加密磁盘</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation>任何拿走这台电脑的人都能读取其中的内容。后续步骤在开机时仍有帮助，而开启加密重新安装 Wild OS 可以提供完整保护。</translation>
+        </message>
+        <message>
             <source>Status</source>
             <translation>状态</translation>
         </message>
@@ -18114,14 +17848,6 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>加密保护的是处于冷状态的电脑。睡眠或锁定时，密钥仍在内存中，这正是后面的紧急锁定和冷睡眠要解决的问题。</translation>
-        </message>
-        <message>
-            <source>You can turn it on under Advanced protection</source>
-            <translation>你可以在“高级保护”中打开</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
-            <translation>任何拿走这台电脑的人都能读取其中的内容。在电脑开机时，接下来的步骤仍然有用。要全面保护电脑，请关闭此页面，然后选择“加密此磁盘”。</translation>
         </message>
     </context>
     <context>
@@ -19697,6 +19423,10 @@
             <translation>你正在从安装介质运行 Wild OS，因此此电脑上尚未存储任何内容。安装时会提供加密选项。</translation>
         </message>
         <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
+            <translation>你的文件未加密，因此任何拿到此电脑驱动器的人都可以读取。只有在安装 Wild OS 时才能设置加密：若要开启，请先备份文件，然后勾选“加密 Wild OS”后重新安装 Wild OS。</translation>
+        </message>
+        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>此电脑可用的所有安全更新均已安装。</translation>
         </message>
@@ -19831,10 +19561,6 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Wild OS 检查的所有项目均正常。</translation>
-        </message>
-        <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
-            <translation>你的文件未加密，任何拿到这台电脑驱动器的人都能读取这些文件。你可以在“隐私和安全性”、“高级保护”中打开加密，加密期间可以继续使用电脑。</translation>
         </message>
     </context>
     <context>
@@ -20214,7 +19940,7 @@
         </message>
         <message>
             <source>Next</source>
-            <translation>下一步</translation>
+            <translation>下一首</translation>
         </message>
         <message>
             <source>Reset</source>
@@ -20601,10 +20327,6 @@
     <context>
         <name>Scripts</name>
         <message>
-            <source>Let %1 change your background?</source>
-            <translation>允许 %1 更改你的背景吗？</translation>
-        </message>
-        <message>
             <source>Drivers installed</source>
             <translation>驱动程序已安装</translation>
         </message>
@@ -20855,14 +20577,6 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>这台电脑上次开机期间，你的显卡停止了响应。Wild OS 已更改一项可能导致此问题的设置。重启即可使用新设置。</translation>
-        </message>
-        <message>
-            <source>Allow</source>
-            <translation>允许</translation>
-        </message>
-        <message>
-            <source>Don't allow</source>
-            <translation>不允许</translation>
         </message>
     </context>
     <context>
@@ -23480,10 +23194,6 @@
             <source>No pen or touch input</source>
             <translation>没有笔或触控输入</translation>
         </message>
-        <message>
-            <source>Plain colour</source>
-            <translation>纯色</translation>
-        </message>
     </context>
     <context>
         <name>TaskbarPage</name>
@@ -23820,6 +23530,10 @@
             <translation>任务栏中可以透出多少桌面画面</translation>
         </message>
         <message>
+            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
+            <translation>请在“设置 &gt; 个性化”中开启“透明效果”以使用此功能。</translation>
+        </message>
+        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23846,38 +23560,6 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>任务栏这么小时只能显示时间</translation>
-        </message>
-        <message>
-            <source>Taskbar background</source>
-            <translation>任务栏背景</translation>
-        </message>
-        <message>
-            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
-            <translation>关闭后，只会在桌面上直接显示图标和时钟</translation>
-        </message>
-        <message>
-            <source>Show each window separately</source>
-            <translation>分别显示每个窗口</translation>
-        </message>
-        <message>
-            <source>Every open window gets its own button. When off, an app's windows share one</source>
-            <translation>每个打开的窗口都有自己的按钮。关闭后，同一应用的窗口共用一个按钮</translation>
-        </message>
-        <message>
-            <source>Show window names</source>
-            <translation>显示窗口名称</translation>
-        </message>
-        <message>
-            <source>A taskbar on the left or right only has room for icons</source>
-            <translation>位于左侧或右侧的任务栏只放得下图标</translation>
-        </message>
-        <message>
-            <source>Needs each window shown separately</source>
-            <translation>需要先分别显示每个窗口</translation>
-        </message>
-        <message>
-            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
-            <translation>显示在每个窗口的图标旁边。任务栏变满时会缩短</translation>
         </message>
     </context>
     <context>

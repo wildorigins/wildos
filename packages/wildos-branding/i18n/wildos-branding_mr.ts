@@ -1420,98 +1420,6 @@
             <comment>a protection</comment>
             <translation>बंद</translation>
         </message>
-        <message>
-            <source>Your phone locked</source>
-            <translation>तुमचा फोन लॉक झाला</translation>
-        </message>
-        <message>
-            <source>Unlock it to carry on</source>
-            <translation>पुढे सुरू ठेवण्यासाठी तो अनलॉक करा</translation>
-        </message>
-        <message>
-            <source>Show again</source>
-            <translation>पुन्हा दाखवा</translation>
-        </message>
-        <message>
-            <source>Your phone said not now</source>
-            <translation>तुमच्या फोनवर “आत्ता नको” निवडले गेले</translation>
-        </message>
-        <message>
-            <source>Ask again</source>
-            <translation>पुन्हा विचारा</translation>
-        </message>
-        <message>
-            <source>No answer on your phone</source>
-            <translation>तुमच्या फोनवर उत्तर मिळाले नाही</translation>
-        </message>
-        <message>
-            <source>Stopped after 5 minutes</source>
-            <translation>5 मिनिटांनंतर थांबवले</translation>
-        </message>
-        <message>
-            <source>Nobody was using it</source>
-            <translation>कोणीही तो वापरत नव्हते</translation>
-        </message>
-        <message>
-            <source>Already showing on another PC</source>
-            <translation>आधीच दुसऱ्या पीसीवर दाखवत आहे</translation>
-        </message>
-        <message>
-            <source>Your phone can't ask you</source>
-            <translation>तुमचा फोन तुम्हाला विचारू शकत नाही</translation>
-        </message>
-        <message>
-            <source>Allow notifications for Wild OS Link on it</source>
-            <translation>फोनवर Wild OS Link साठी सूचनांना परवानगी द्या</translation>
-        </message>
-        <message>
-            <source>That didn't work</source>
-            <translation>ते झाले नाही</translation>
-        </message>
-        <message>
-            <source>In its own window</source>
-            <translation>स्वतंत्र विंडोमध्ये</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>तुमचा फोन इथून वापरा</translation>
-        </message>
-        <message>
-            <source>Show screen</source>
-            <translation>स्क्रीन दाखवा</translation>
-        </message>
-        <message>
-            <source>Tap Show on your phone</source>
-            <translation>तुमच्या फोनवर Show वर टॅप करा</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>रद्द करा</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>चित्रे</translation>
-        </message>
-        <message>
-            <source>Files</source>
-            <translation>फाइल्स</translation>
-        </message>
-        <message>
-            <source>Own window</source>
-            <translation>स्वतंत्र विंडो</translation>
-        </message>
-        <message>
-            <source>Saved</source>
-            <translation>जतन केला</translation>
-        </message>
-        <message>
-            <source>Screenshot</source>
-            <translation>स्क्रीनशॉट</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>थांबवा</translation>
-        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1852,17 +1760,6 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>कॅमेरा आणि मायक्रोफोन इतिहास</translation>
-        </message>
-    </context>
-    <context>
-        <name>LiveScreen</name>
-        <message>
-            <source>This app hides its screen</source>
-            <translation>हे ॲप त्याची स्क्रीन लपवते</translation>
-        </message>
-        <message>
-            <source>It's still open on your phone. Carry on there, or go back home.</source>
-            <translation>ते तुमच्या फोनवर अजूनही उघडे आहे. तिथे पुढे सुरू ठेवा किंवा होमवर परत जा.</translation>
         </message>
     </context>
     <context>
@@ -2370,21 +2267,6 @@
         </message>
     </context>
     <context>
-        <name>NavRow</name>
-        <message>
-            <source>Back</source>
-            <translation>मागे</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>होम</translation>
-        </message>
-        <message>
-            <source>Recent apps</source>
-            <translation>अलीकडील ॲप्स</translation>
-        </message>
-    </context>
-    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2850,17 +2732,6 @@
         </message>
     </context>
     <context>
-        <name>ScreenWindow</name>
-        <message>
-            <source>Keep on top</source>
-            <translation>नेहमी वर ठेवा</translation>
-        </message>
-        <message>
-            <source>Put back in the drawer</source>
-            <translation>ड्रॉवरमध्ये परत ठेवा</translation>
-        </message>
-    </context>
-    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -3086,77 +2957,6 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>वेगळ्या प्रकारे किंवा कमी शब्दांत विचारून पहा.</translation>
-        </message>
-    </context>
-    <context>
-        <name>SetupCard</name>
-        <message>
-            <source>Your phone didn't pair</source>
-            <translation>तुमचा फोन पेअर झाला नाही</translation>
-        </message>
-        <message>
-            <source>Type this code on your phone</source>
-            <translation>हा कोड तुमच्या फोनवर टाइप करा</translation>
-        </message>
-        <message>
-            <source>Is this code on your phone?</source>
-            <translation>हा कोड तुमच्या फोनवर दिसत आहे का?</translation>
-        </message>
-        <message>
-            <source>Connecting</source>
-            <translation>कनेक्ट करत आहे</translation>
-        </message>
-        <message>
-            <source>Now on your phone</source>
-            <translation>आता तुमच्या फोनवर</translation>
-        </message>
-        <message>
-            <source>Getting Bluetooth ready</source>
-            <translation>ब्लूटूथ तयार करत आहे</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>तुमचा फोन इथून वापरा</translation>
-        </message>
-        <message>
-            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
-            <translation>हा पीसी तुमच्या फोनच्या ब्लूटूथ सेटिंग्जमध्ये आधीच असल्यास, तो तिथे विसरा आणि पुन्हा प्रयत्न करा.</translation>
-        </message>
-        <message>
-            <source>Your phone is asking to pair over Bluetooth.</source>
-            <translation>तुमचा फोन ब्लूटूथवरून पेअर करण्यास विचारत आहे.</translation>
-        </message>
-        <message>
-            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
-            <translation>फोनवर नुकत्याच आलेल्या मेसेजवर टॅप करा, “नवीन डिव्हाइससोबत पेअर करा” निवडा, मग हा पीसी निवडा. मेसेज नाही? तिथे ब्लूटूथ सेटिंग्ज स्वतः उघडा.</translation>
-        </message>
-        <message>
-            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
-            <translation>तुमच्या फोनची स्क्रीन या ड्रॉवरमध्ये पहा आणि ती माउस व कीबोर्डने वापरा. दोन्हीवर ब्लूटूथ आवश्यक आहे आणि फक्त एकदाच पेअर करावे लागते.</translation>
-        </message>
-        <message>
-            <source>Not now</source>
-            <translation>आत्ता नको</translation>
-        </message>
-        <message>
-            <source>No</source>
-            <translation>नाही</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>रद्द करा</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>सेट अप करा</translation>
-        </message>
-        <message>
-            <source>Try again</source>
-            <translation>पुन्हा प्रयत्न करा</translation>
-        </message>
-        <message>
-            <source>Yes, pair</source>
-            <translation>हो, पेअर करा</translation>
         </message>
     </context>
     <context>
@@ -3844,45 +3644,6 @@
         </message>
     </context>
     <context>
-        <name>WatchNote</name>
-        <message>
-            <source>Bluetooth is off, so you can only watch.</source>
-            <translation>ब्लूटूथ बंद आहे, त्यामुळे तुम्ही फक्त पाहू शकता.</translation>
-        </message>
-        <message>
-            <source>This PC has no Bluetooth, so you can only watch.</source>
-            <translation>या पीसीमध्ये ब्लूटूथ नाही, त्यामुळे तुम्ही फक्त पाहू शकता.</translation>
-        </message>
-        <message>
-            <source>Pair over Bluetooth to use it from here.</source>
-            <translation>इथून वापरण्यासाठी ब्लूटूथवरून पेअर करा.</translation>
-        </message>
-        <message>
-            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
-            <translation>तुमचा फोन ब्लूटूथवरून प्रतिसाद देत नाही, त्यामुळे तुम्ही फक्त पाहू शकता.</translation>
-        </message>
-        <message>
-            <source>Bluetooth didn't start, so you can only watch.</source>
-            <translation>ब्लूटूथ सुरू झाले नाही, त्यामुळे तुम्ही फक्त पाहू शकता.</translation>
-        </message>
-        <message>
-            <source>Connecting your mouse and keyboard</source>
-            <translation>तुमचा माउस आणि कीबोर्ड कनेक्ट करत आहे</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>चालू करा</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>सेट अप करा</translation>
-        </message>
-        <message>
-            <source>Pair again</source>
-            <translation>पुन्हा पेअर करा</translation>
-        </message>
-    </context>
-    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -4231,6 +3992,14 @@
         <message>
             <source>Text editor</source>
             <translation>टेक्स्ट एडिटर</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>दस्तऐवज</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>चित्रे</translation>
         </message>
         <message>
             <source>Password manager</source>

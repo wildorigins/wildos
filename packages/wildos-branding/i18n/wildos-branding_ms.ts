@@ -1420,98 +1420,6 @@
             <comment>a protection</comment>
             <translation>Mati</translation>
         </message>
-        <message>
-            <source>Your phone locked</source>
-            <translation>Telefon anda telah dikunci</translation>
-        </message>
-        <message>
-            <source>Unlock it to carry on</source>
-            <translation>Buka kuncinya untuk meneruskan</translation>
-        </message>
-        <message>
-            <source>Show again</source>
-            <translation>Tunjukkan lagi</translation>
-        </message>
-        <message>
-            <source>Your phone said not now</source>
-            <translation>Telefon anda menjawab bukan sekarang</translation>
-        </message>
-        <message>
-            <source>Ask again</source>
-            <translation>Tanya lagi</translation>
-        </message>
-        <message>
-            <source>No answer on your phone</source>
-            <translation>Tiada jawapan pada telefon anda</translation>
-        </message>
-        <message>
-            <source>Stopped after 5 minutes</source>
-            <translation>Dihentikan selepas 5 minit</translation>
-        </message>
-        <message>
-            <source>Nobody was using it</source>
-            <translation>Tiada sesiapa menggunakannya</translation>
-        </message>
-        <message>
-            <source>Already showing on another PC</source>
-            <translation>Sudah ditunjukkan pada PC lain</translation>
-        </message>
-        <message>
-            <source>Your phone can't ask you</source>
-            <translation>Telefon tidak dapat bertanya kepada anda</translation>
-        </message>
-        <message>
-            <source>Allow notifications for Wild OS Link on it</source>
-            <translation>Benarkan pemberitahuan untuk Wild OS Link pada telefon</translation>
-        </message>
-        <message>
-            <source>That didn't work</source>
-            <translation>Tidak berjaya</translation>
-        </message>
-        <message>
-            <source>In its own window</source>
-            <translation>Dalam tetingkap sendiri</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Gunakan telefon anda dari sini</translation>
-        </message>
-        <message>
-            <source>Show screen</source>
-            <translation>Tunjukkan skrin</translation>
-        </message>
-        <message>
-            <source>Tap Show on your phone</source>
-            <translation>Ketik Show pada telefon anda</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Batal</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Gambar</translation>
-        </message>
-        <message>
-            <source>Files</source>
-            <translation>Fail</translation>
-        </message>
-        <message>
-            <source>Own window</source>
-            <translation>Tetingkap sendiri</translation>
-        </message>
-        <message>
-            <source>Saved</source>
-            <translation>Disimpan</translation>
-        </message>
-        <message>
-            <source>Screenshot</source>
-            <translation>Tangkapan skrin</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>Henti</translation>
-        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1850,17 +1758,6 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>Sejarah kamera dan mikrofon</translation>
-        </message>
-    </context>
-    <context>
-        <name>LiveScreen</name>
-        <message>
-            <source>This app hides its screen</source>
-            <translation>Apl ini menyembunyikan skrinnya</translation>
-        </message>
-        <message>
-            <source>It's still open on your phone. Carry on there, or go back home.</source>
-            <translation>Apl masih terbuka pada telefon anda. Teruskan di sana, atau kembali ke skrin utama.</translation>
         </message>
     </context>
     <context>
@@ -2368,21 +2265,6 @@
         </message>
     </context>
     <context>
-        <name>NavRow</name>
-        <message>
-            <source>Back</source>
-            <translation>Kembali</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Skrin utama</translation>
-        </message>
-        <message>
-            <source>Recent apps</source>
-            <translation>Apl terbaharu</translation>
-        </message>
-    </context>
-    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2848,17 +2730,6 @@
         </message>
     </context>
     <context>
-        <name>ScreenWindow</name>
-        <message>
-            <source>Keep on top</source>
-            <translation>Kekalkan di atas</translation>
-        </message>
-        <message>
-            <source>Put back in the drawer</source>
-            <translation>Letak semula dalam panel</translation>
-        </message>
-    </context>
-    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -3084,77 +2955,6 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Cuba nyatakan dengan cara lain, atau gunakan lebih sedikit perkataan.</translation>
-        </message>
-    </context>
-    <context>
-        <name>SetupCard</name>
-        <message>
-            <source>Your phone didn't pair</source>
-            <translation>Telefon anda tidak dapat dipasangkan</translation>
-        </message>
-        <message>
-            <source>Type this code on your phone</source>
-            <translation>Taip kod ini pada telefon anda</translation>
-        </message>
-        <message>
-            <source>Is this code on your phone?</source>
-            <translation>Adakah kod ini ada pada telefon anda?</translation>
-        </message>
-        <message>
-            <source>Connecting</source>
-            <translation>Menyambung</translation>
-        </message>
-        <message>
-            <source>Now on your phone</source>
-            <translation>Sekarang pada telefon anda</translation>
-        </message>
-        <message>
-            <source>Getting Bluetooth ready</source>
-            <translation>Menyediakan Bluetooth</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Gunakan telefon anda dari sini</translation>
-        </message>
-        <message>
-            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
-            <translation>Jika PC ini sudah ada dalam tetapan Bluetooth telefon anda, lupakannya di sana dan cuba lagi.</translation>
-        </message>
-        <message>
-            <source>Your phone is asking to pair over Bluetooth.</source>
-            <translation>Telefon anda meminta untuk dipasangkan melalui Bluetooth.</translation>
-        </message>
-        <message>
-            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
-            <translation>Ketik mesej yang baru muncul pada telefon, pilih Gandingkan peranti baharu, kemudian PC ini. Tiada mesej? Buka sendiri tetapan Bluetooth di sana.</translation>
-        </message>
-        <message>
-            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
-            <translation>Lihat skrin telefon anda dalam panel ini, dan gunakannya dengan tetikus dan papan kekunci. Bluetooth diperlukan pada kedua-duanya, dan anda hanya perlu memasangkan sekali.</translation>
-        </message>
-        <message>
-            <source>Not now</source>
-            <translation>Bukan sekarang</translation>
-        </message>
-        <message>
-            <source>No</source>
-            <translation>Tidak</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Batal</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>Sediakan</translation>
-        </message>
-        <message>
-            <source>Try again</source>
-            <translation>Cuba lagi</translation>
-        </message>
-        <message>
-            <source>Yes, pair</source>
-            <translation>Ya, pasangkan</translation>
         </message>
     </context>
     <context>
@@ -3841,45 +3641,6 @@
         </message>
     </context>
     <context>
-        <name>WatchNote</name>
-        <message>
-            <source>Bluetooth is off, so you can only watch.</source>
-            <translation>Bluetooth dimatikan, jadi anda hanya boleh melihat.</translation>
-        </message>
-        <message>
-            <source>This PC has no Bluetooth, so you can only watch.</source>
-            <translation>PC ini tiada Bluetooth, jadi anda hanya boleh melihat.</translation>
-        </message>
-        <message>
-            <source>Pair over Bluetooth to use it from here.</source>
-            <translation>Pasangkan melalui Bluetooth untuk menggunakannya dari sini.</translation>
-        </message>
-        <message>
-            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
-            <translation>Telefon anda tidak menjawab melalui Bluetooth, jadi anda hanya boleh melihat.</translation>
-        </message>
-        <message>
-            <source>Bluetooth didn't start, so you can only watch.</source>
-            <translation>Bluetooth tidak dapat dimulakan, jadi anda hanya boleh melihat.</translation>
-        </message>
-        <message>
-            <source>Connecting your mouse and keyboard</source>
-            <translation>Menyambungkan tetikus dan papan kekunci anda</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Hidupkan</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>Sediakan</translation>
-        </message>
-        <message>
-            <source>Pair again</source>
-            <translation>Pasangkan lagi</translation>
-        </message>
-    </context>
-    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -4228,6 +3989,14 @@
         <message>
             <source>Text editor</source>
             <translation>Editor teks</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Dokumen</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Gambar</translation>
         </message>
         <message>
             <source>Password manager</source>

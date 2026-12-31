@@ -4,6 +4,7 @@ import QtQuick.Templates as T
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.private.sessions as Sessions
+import org.kde.kirigami as Kirigami
 import WildOS.UI as UI
 import org.wildos.shell as WildOS
 
@@ -156,7 +157,7 @@ MouseArea {
             { text: qsTr("Sign out"), icon: "sign-out", accessKey: "I", run: () => session.requestLogout(Sessions.SessionManagement.ConfirmationMode.Skip) }
         ];
         if (session.canSuspend) {
-            power.push({ text: qsTr("Sleep"), icon: "moon", accessKey: "S", run: () => start.sleep() });
+            power.push({ text: qsTr("Sleep"), icon: "moon", accessKey: "S", run: () => session.suspend() });
         }
         power.push({ text: start.updateWaiting ? qsTr("Update and shut down") : qsTr("Shut down"), icon: "power", accessKey: "U", run: () => start.shutDown() },
             { text: start.updateWaiting ? qsTr("Update and restart") : qsTr("Restart"), icon: "refresh", accessKey: "R", run: () => start.restart() });
@@ -215,10 +216,10 @@ MouseArea {
             dockedAlong: Math.round(40 * button.s)
             dockedAcross: dockedAlong
             dockedRadius: 8 * button.s
-            color: button.pressed ? UI.BarStyle.surfacePressed
-                 : button.launcher.expanded ? UI.BarStyle.accentAlpha(0.26, 0.20)
-                 : button.containsMouse ? UI.BarStyle.surfaceHover
-                 : UI.BarStyle.surfaceHoverClear
+            color: button.pressed ? Style.pressed
+                 : button.launcher.expanded ? Style.accentTint
+                 : button.containsMouse ? Style.hover
+                 : UI.Style.surfaceHoverClear
             Behavior on color {
                 ColorAnimation { duration: Style.hoverDuration }
             }
@@ -272,10 +273,12 @@ MouseArea {
     // the widget's settings is shown as it is.
     readonly property var lightVariants: ["wildos-start", "wildos-start-logo"]
 
-    UI.BarIcon {
-        parent: cell
-        iconSize: Math.round(30 * button.s)
-        source: button.lightVariants.includes(Plasmoid.icon) && !UI.BarStyle.dark ? Plasmoid.icon + "-light" : Plasmoid.icon
+    Kirigami.Icon {
+        anchors.centerIn: cell
+        width: Math.round(30 * button.s)
+        height: Math.round(30 * button.s)
+        roundToIconSize: false
+        source: button.lightVariants.includes(Plasmoid.icon) && !UI.Style.dark ? Plasmoid.icon + "-light" : Plasmoid.icon
         scale: button.logoScale
     }
 }

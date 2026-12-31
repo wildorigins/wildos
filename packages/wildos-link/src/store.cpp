@@ -36,7 +36,7 @@ const QStringList &Store::features()
         QStringLiteral("mpris"),         QStringLiteral("battery"),  QStringLiteral("approve"),   QStringLiteral("lock"),
         QStringLiteral("presence"),      QStringLiteral("live"),     QStringLiteral("handoff"),   QStringLiteral("appstream"),
         QStringLiteral("sync"),          QStringLiteral("backup"),   QStringLiteral("manage"),    QStringLiteral("automations"),
-        QStringLiteral("screen"),        QStringLiteral("ganger"),   QStringLiteral("messages"),
+        QStringLiteral("screen"),
     };
     return all;
 }
@@ -45,17 +45,10 @@ bool Store::defaultEnabled(const QString &feature, const QString &peerType)
 {
     if (peerType == QLatin1String("desktop")) {
         static const QStringList shared = {QStringLiteral("clipboard"), QStringLiteral("share"), QStringLiteral("presence"),
-                                           QStringLiteral("sync"), QStringLiteral("ganger")};
+                                           QStringLiteral("sync")};
         return shared.contains(feature);
     }
-    return feature != QLatin1String("camera") && feature != QLatin1String("messages");
-}
-
-// Ganger on a phone is the phone's to switch on, so a PC never shows its
-// agents on one that did not ask.
-bool Store::startsOn(const QString &feature, const QString &peerType) const
-{
-    return !(m_phone && feature == QLatin1String("ganger")) && defaultEnabled(feature, peerType);
+    return feature != QLatin1String("camera");
 }
 
 bool Store::load()
@@ -101,15 +94,11 @@ bool Store::load()
             record.name = object.value(QStringLiteral("name")).toString();
             record.type = object.value(QStringLiteral("type")).toString();
             record.address = object.value(QStringLiteral("address")).toString();
-            for (const QJsonValue &address : object.value(QStringLiteral("addresses")).toArray()) {
-                record.addresses.append(address.toString());
-            }
-            record.ganger = object.value(QStringLiteral("ganger")).toBool();
             record.lastSeen = object.value(QStringLiteral("lastSeen")).toInteger();
             record.formFactor = object.value(QStringLiteral("formFactor")).toString();
             const QJsonObject enabled = object.value(QStringLiteral("enabled")).toObject();
             for (const QString &feature : features()) {
-                record.enabled.insert(feature, enabled.contains(feature) ? enabled.value(feature).toBool() : startsOn(feature, record.type));
+                record.enabled.insert(feature, enabled.contains(feature) ? enabled.value(feature).toBool() : defaultEnabled(feature, record.type));
             }
             record.pairSecret = QByteArray::fromBase64(readSecret(secretName(record.id)));
             if (record.pairSecret.size() != 32) {
@@ -148,7 +137,7 @@ void Store::add(const DeviceRecord &record)
     DeviceRecord copy = record;
     for (const QString &feature : features()) {
         if (!copy.enabled.contains(feature)) {
-            copy.enabled.insert(feature, startsOn(feature, copy.type));
+            copy.enabled.insert(feature, defaultEnabled(feature, copy.type));
         }
     }
     writeSecret(secretName(copy.id), copy.pairSecret.toBase64());
@@ -178,24 +167,6 @@ void Store::setAddress(const QString &id, const QString &address)
     auto it = m_devices.find(id);
     if (it != m_devices.end() && it->address != address) {
         it->address = address;
-        saveDevices();
-    }
-}
-
-void Store::setAddresses(const QString &id, const QStringList &addresses)
-{
-    auto it = m_devices.find(id);
-    if (it != m_devices.end() && it->addresses != addresses) {
-        it->addresses = addresses;
-        saveDevices();
-    }
-}
-
-void Store::setGanger(const QString &id, bool ganger)
-{
-    auto it = m_devices.find(id);
-    if (it != m_devices.end() && it->ganger != ganger) {
-        it->ganger = ganger;
         saveDevices();
     }
 }
@@ -232,8 +203,6 @@ void Store::saveDevices() const
             {QStringLiteral("type"), record.type},
             {QStringLiteral("identityKey"), QString::fromLatin1(record.identityKey.toBase64())},
             {QStringLiteral("address"), record.address},
-            {QStringLiteral("addresses"), QJsonArray::fromStringList(record.addresses)},
-            {QStringLiteral("ganger"), record.ganger},
             {QStringLiteral("lastSeen"), record.lastSeen},
             {QStringLiteral("formFactor"), record.formFactor},
             {QStringLiteral("enabled"), enabled},

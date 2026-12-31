@@ -1162,9 +1162,6 @@ can i use a video as my wallpaper
 one wallpaper for light mode and another for dark
 looping video on the desktop
 set a day and a night background
-solid colour background
-black desktop with no picture
-just one colour instead of a wallpaper
 
 [page:colours]
 change accent colour
@@ -1256,8 +1253,6 @@ windows mode status icon
 dock that hides itself
 taskbar won't go away in full screen
 can i make the taskbar see through
-turn off the taskbar background
-separate taskbar transparency
 move the taskbar to my main monitor
 show the taskbar on both screens
 remove the task view button
@@ -4203,9 +4198,6 @@ video output settings
 everything to do with monitors
 
 [using/displays#arranging-your-screens]
-mouse gets stuck between monitors
-remove the cursor lock going from monitor to monitor
-pointer sticks at the edge of the screen
 plugged in a monitor and nothing happens
 mouse goes the wrong way between screens
 duplicate my screen
@@ -5283,71 +5275,6 @@ send a link to my phone
 who is calling me
 messages from my phone
 
-[apps/games#settings-for-one-game]
-change proton version for one game
-use a different proton for a game
-set launch options for a game
-where do i put launch options
-choose which graphics card a game uses
-game uses the wrong gpu
-run a game on my nvidia card
-use the integrated graphics for a game
-steam game won't start try another proton
-proton experimental for one game
-
-[using/files#ask-before-deleting]
-ask me before deleting a file
-confirm before delete
-i keep deleting files by accident
-turn on the delete confirmation
-warn me before something goes to the recycle bin
-are you sure you want to delete
-stop files deleting without asking
-
-[using/appearance#an-apps-icon-while-it-opens]
-app icon no longer shows when opening a program
-splash screen for every app
-turn on splash screens
-show an icon while an app is loading
-nothing shows when i click an app
-bring back the opening icon
-loading screen for apps
-
-[using/linked-devices#use-your-phone-from-your-pc]
-see my phone's screen on my pc
-mirror my phone to the computer
-control my phone with my mouse
-use android apps on my pc from my phone
-type on my phone with my pc keyboard
-screen mirroring android
-cast my phone to the pc
-show my phone on the desktop
-phone screen in the taskbar
-like scrcpy
-open my phone on the computer
-pair my phone over bluetooth to control it
-phone screen is black on the pc
-this app hides its screen
-my banking app doesn't show on the pc
-phone screen stopped showing
-can only watch my phone not click
-take a screenshot of my phone from the pc
-keep my phone window on top
-mouse doesn't work on my phone screen
-
-[using/linked-devices#use-ganger-from-your-phone]
-see my agents on my phone
-ganger on my phone
-check on my coding agents from the sofa
-answer an agent from my phone
-what are my agents doing while i'm out
-control claude code from my phone
-ganger doesn't show on my phone
-stop my phone seeing my agents
-follow my agents from another room
-start a job from my phone
-merge from my phone
-
 [using/linked-devices#link-another-pc]
 link two computers
 share clipboard between two pcs
@@ -5384,24 +5311,6 @@ have my files on both machines
 same files on my laptop and desktop
 sync a folder between two pcs
 copy my documents to the other pc automatically
-
-[using/linked-devices#away-from-home]
-use my linked pc when i'm not at home
-linked devices over tailscale
-link my pcs over wireguard
-connect my phone to my pc from anywhere
-reach my home pc from work
-phone link on mobile data
-connected over your vpn
-linked devices outside the house
-does it work on another network
-tailscale
-my laptop can't find my desktop when i'm out
-send a file to my home pc while travelling
-linked devices stop working when i leave the house
-get to my desktop from a cafe
-linked phone away from wifi
-use linked devices through my own vpn
 
 [using/linked-devices#copy-photos-with-a-cable]
 phone shows in files but it is empty
@@ -5504,9 +5413,6 @@ show images from this sender
 copy text of a message
 view an email full size
 links in emails
-newsletter layout is all wrong
-emails don't look like they do in outlook
-video in an email won't play
 blank boxes where photos should be
 preview pane
 do emails run scripts
@@ -5708,28 +5614,6 @@ notify me of new messages
 disable new mail sounds and popups
 open the message from the alert
 mail running secretly
-
-[using/mail#sign-in-codes]
-copy the code from an email
-2fa code from email
-copy 2fa code
-two factor code in my email
-verification code from my email
-get the login code out of an email
-one time code emailed to me
-otp in email
-button to copy the code
-copy code button in the notification
-paste a code that was emailed to me
-confirmation code came by email
-security code in my inbox
-sign in code email shortcut
-copy the six digit code
-does mail pick out codes like my phone does
-copy code from notification
-code i copied has gone from the clipboard
-why did my copied code disappear
-no reply button on a code email
 
 [using/mail#mail-on-the-taskbar]
 envelope icon by the clock
@@ -6440,28 +6324,6 @@ islands style panel
 make it flush with the screen edge
 can the taskbar icons go on the left
 put the start button in the corner
-
-[using/taskbar#transparency-and-background]
-remove the taskbar background
-invisible taskbar
-taskbar with no background
-hide the bar but keep the icons
-make the taskbar fully transparent
-only show icons on the taskbar
-taskbar see through without transparency effects
-separate taskbar transparency from windows
-clear taskbar
-see my wallpaper behind the taskbar
-get rid of the black bar at the bottom
-taskbar icons floating on the wallpaper
-turn off the taskbar background
-transparent taskbar like translucenttb
-how clear is the taskbar
-taskbar transparency slider
-make the bar at the bottom disappear but not the icons
-taskbar glass strength
-why did my taskbar icons turn black
-taskbar background came back in high contrast
 
 [using/taskbar#hiding-the-taskbar]
 auto hide taskbar
@@ -8452,37 +8314,6 @@ essentials after installing
 get zoom for a meeting
 favourite apps people add
 
-[apps/messages#fill-in-sign-in-codes-by-themselves]
-fill in sign-in codes automatically
-type the code from my texts for me
-autofill 2fa codes
-enter the verification code by itself
-put the code from my phone into the website
-stop copying codes from messages
-one time code autofill
-the sign-in code doesn't fill in
-turn off filling in codes
-
-[apps/messages#your-texts-on-another-pc]
-messages on my laptop and my pc
-sync messages between my computers
-see my texts on both pcs
-text from my laptop when the phone is linked to the pc
-same messages on two computers
-share my texts with another pc
-link my phone to two pcs
-stop my texts showing on the other pc
-
-[apps/messages#answer-a-message]
-reply to a message from the pop-up
-quote a message when I answer
-new line in a message without sending
-jump to the latest message
-go back to the newest message in a chat
-answer a text from my pc
-type a reply in the notification
-scroll down to the last message
-
 [apps/messages]
 messages app
 chat app on this pc
@@ -8568,18 +8399,10 @@ does it autosave notes
 print a note
 write a shopping list
 add a picture or table to a note
-make a picture smaller in a note
-resize an image in notes
-picture in my note is too big
 organise ideas and study notes
 notepad with headings
 
 [apps/notes-music-videos-and-archive#music]
-repeat a song
-loop one song
-repeat all songs
-shuffle my music
-play songs in random order
 play my mp3s
 music player
 where do i put songs so they show up
@@ -8602,15 +8425,6 @@ windows media player for songs
 favourite tracks
 
 [apps/notes-music-videos-and-archive#videos]
-loop a video
-repeat a video
-play a video again and again
-repeat all videos in a folder
-shuffle videos
-play the next video by itself
-go one frame at a time in a video
-step through a video frame by frame
-next frame key
 play a film
 video player
 open an mkv file
@@ -8653,21 +8467,6 @@ look inside a zip without extracting
 drag files out of a zip
 gz file
 extract all
-
-[apps/notes-music-videos-and-archive#trim-and-crop-a-video]
-trim to the exact frame
-trim a video
-cut a video shorter
-crop a video
-cut the start off a clip
-cut the end off a recording
-make a video square
-shorten a screen recording
-video editor
-how do i edit a video
-save part of a video
-remove black bars from a video
-change a video to vertical
 
 [apps/pdf]
 open a pdf
@@ -11992,35 +11791,6 @@ find my mac address is it real
 captive portal asks me to sign in again each time
 physical address changes
 
-[security/network-privacy#block-ads-in-every-app]
-block ads everywhere
-ad blocker for the whole pc
-system wide adblock
-adguard dns
-use adguard
-block trackers in every app
-stop adverts in apps
-block ads with a hosts file
-pihole without a pihole
-is there a built in ad blocker
-turn on ad blocking in settings
-a website broke after turning on adguard
-some ads still show with adguard
-
-[security/network-privacy#block-ads-in-web-browsers]
-block ads in firefox
-block ads in chrome
-block ads in chromium
-ublock origin
-install ublock origin
-add an ad blocker to my browser
-stop youtube ads
-firefox says managed by your organisation
-chrome says managed by your organisation
-turn off the ad blocker in firefox
-remove ublock origin that wild os added
-does brave block ads
-
 [security/network-privacy#encrypted-dns]
 encrypted dns
 websites wont load but wifi is connected on this network
@@ -15144,8 +14914,6 @@ slow office in windows mode
 windows takes ages to respond
 fps terrible in a windows program
 laptop crawls with windows mode on
-hard drive at 100% with windows mode
-hdd constantly busy when windows is running
 speed up windows apps
 
 [troubleshooting/windows-mode-problems#graphics-for-windows]
@@ -15550,28 +15318,6 @@ less secure install choice
 remove the boot password option at setup
 encryption optional
 why is encryption recommended
-
-[install/encryption-and-recovery-key#turn-it-on-after-installing]
-encrypt my disk after installing
-turn on encryption later
-i forgot to turn on encryption when i installed
-add disk encryption to an existing install
-can i encrypt without reinstalling
-enable full disk encryption
-turn on bitlocker
-is there something like bitlocker here
-encrypt my laptop
-encrypt the whole drive now
-my disk isn't encrypted how do i fix that
-how long does encrypting the disk take
-can i use the pc while it's encrypting
-what happens if the power goes while encrypting
-cancel encrypting my disk
-encryption stuck at a percentage
-it says the start-up partition is too full to encrypt
-why can't i turn on encryption
-protect my files if the laptop is stolen
-set a password for the disk
 
 [install/first-start]
 first time setup after installing

@@ -9,7 +9,7 @@ import WildOS.UI as UI
 Rectangle {
     id: bar
 
-    // A function giving the messages on show, [{ view: MessageBody, top }].
+    // A function giving the messages on show, [{ view: HtmlView, top }].
     property var places: () => []
     // How far down the pane is scrolled.
     property real scrolled: 0

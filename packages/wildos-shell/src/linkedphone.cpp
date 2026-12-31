@@ -7,7 +7,6 @@
 #include <QDBusPendingCallWatcher>
 #include <QDir>
 #include <QFile>
-#include <QFileInfo>
 #include <QFileSystemWatcher>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -27,13 +26,6 @@ QVariantMap unwrap(const QVariant &value)
         return map;
     }
     return value.toMap();
-}
-
-bool isPicture(const QString &path)
-{
-    static const QStringList kinds = {QStringLiteral("jpg"), QStringLiteral("jpeg"), QStringLiteral("png"), QStringLiteral("webp"),
-                                      QStringLiteral("gif"), QStringLiteral("heic"), QStringLiteral("heif"), QStringLiteral("avif")};
-    return kinds.contains(QFileInfo(path).suffix().toLower());
 }
 }
 
@@ -89,7 +81,6 @@ void LinkedPhone::readPaired()
     m_charging = false;
     m_canRing = false;
     m_canHotspot = false;
-    m_canShow = false;
     Q_EMIT changed();
     if (!m_id.isEmpty()) {
         connectService();
@@ -130,9 +121,6 @@ void LinkedPhone::apply(const QVariantMap &device)
     const QStringList features = device.value(QStringLiteral("features")).toStringList();
     m_canRing = m_reachable && features.contains(QStringLiteral("findmyphone"));
     m_canHotspot = m_reachable && features.contains(QStringLiteral("hotspot"));
-    // Wild OS Mobile has long had a feature of that name, and can't do this yet.
-    m_canShow = m_reachable && features.contains(QStringLiteral("live"))
-        && device.value(QStringLiteral("formFactor")).toString() == QLatin1String("android");
     Q_EMIT changed();
 }
 
@@ -180,11 +168,10 @@ void LinkedPhone::refreshRecent()
         for (const QJsonValue &value : QJsonDocument::fromJson(file.readAll()).array()) {
             const QJsonObject item = value.toObject();
             const QString path = item.value(QStringLiteral("path")).toString();
-            if (QFile::exists(path) && recent.size() < 4) {
+            if (QFile::exists(path) && recent.size() < 3) {
                 recent.append(QVariantMap{{QStringLiteral("name"), item.value(QStringLiteral("name")).toString()},
                                           {QStringLiteral("path"), path},
-                                          {QStringLiteral("when"), item.value(QStringLiteral("when")).toInteger()},
-                                          {QStringLiteral("picture"), isPicture(path)}});
+                                          {QStringLiteral("when"), item.value(QStringLiteral("when")).toInteger()}});
             }
         }
     }

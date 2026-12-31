@@ -91,56 +91,6 @@ QString pluginFor(const QString &path)
     return plugin;
 }
 
-QString showScript(const QString &path)
-{
-    const QString plugin = pluginFor(path);
-    const QString url = scriptString(QUrl::fromLocalFile(path).toString());
-    if (plugin.isEmpty()) {
-        // Written here rather than through plasma-apply-wallpaperimage,
-        // which takes only a plain path, so a photo picked in the file
-        // dialog (a file:// address) or named with an apostrophe never
-        // reached the desktop.
-        return QStringLiteral("desktops().forEach(function (d) {"
-                              "d.wallpaperPlugin = 'org.kde.image';"
-                              "d.currentConfigGroup = ['Wallpaper', 'org.kde.image', 'General'];"
-                              "d.writeConfig('Image', '%1');"
-                              "d.reloadConfig(); });")
-            .arg(url);
-    }
-    // The image plugin's Image is written too: Settings, Welcome and the
-    // plain image plugin's fallback all read the wallpaper from there.
-    return QStringLiteral("desktops().forEach(function (d) {"
-                          "d.currentConfigGroup = ['Wallpaper', 'org.kde.image', 'General'];"
-                          "d.writeConfig('Image', '%1');"
-                          "d.wallpaperPlugin = '%2';"
-                          "d.currentConfigGroup = ['Wallpaper', '%2', 'General'];"
-                          "d.writeConfig('Image', '%1');"
-                          "d.reloadConfig(); });")
-        .arg(url, scriptString(plugin));
-}
-
-void adopt(const QString &path)
-{
-    Pair pair = read();
-    if (!pair.on) {
-        return;
-    }
-    const bool light = lightMode();
-    (light ? pair.light : pair.dark) = plainPath(path);
-    pair.lightShown = light;
-    write(pair);
-}
-
-void showOnLockScreen(const QString &file)
-{
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kscreenlockerrc"));
-    KConfigGroup greeter = config->group(QStringLiteral("Greeter"));
-    greeter.writeEntry("WallpaperPlugin", QStringLiteral("org.kde.image"));
-    greeter.group(QStringLiteral("Wallpaper")).group(QStringLiteral("org.kde.image")).group(QStringLiteral("General"))
-        .writeEntry("Image", QUrl::fromLocalFile(file).toString(), KConfig::Notify);
-    config->sync();
-}
-
 QString scriptString(QString text)
 {
     return text.replace(QLatin1Char('\\'), QStringLiteral("\\\\")).replace(QLatin1Char('\''), QStringLiteral("\\'"));

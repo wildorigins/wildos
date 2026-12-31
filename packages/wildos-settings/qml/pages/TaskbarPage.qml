@@ -334,32 +334,20 @@ PageScroll {
                     }
                 }
 
-                UI.SettingRow {
-                    title: qsTr("Taskbar background")
-                    description: UI.Style.contrast ? qsTr("High contrast keeps the taskbar solid")
-                        : qsTr("Turn it off to see only the icons and the clock, straight on the desktop")
-                    status: System.taskbarBackground || UI.Style.contrast ? qsTr("On") : qsTr("Off")
-
-                    UI.Toggle {
-                        anchors.verticalCenter: parent.verticalCenter
-                        checked: System.taskbarBackground || UI.Style.contrast
-                        enabled: !UI.Style.contrast
-                        Accessible.name: qsTr("Taskbar background")
-                        onToggled: System.taskbarBackground = checked
-                    }
-                }
-
+                // Without the blur a clearer taskbar would show every shape
+                // behind it, so the theme's glass is as clear as it gets.
                 UI.SettingRow {
                     title: qsTr("Transparency")
                     description: UI.Style.contrast ? qsTr("High contrast keeps the taskbar solid")
-                        : qsTr("How much of the desktop shows through the taskbar")
+                        : System.transparency ? qsTr("How much of the desktop shows through the taskbar")
+                        : qsTr("Turn on Transparency effects in Settings, Personalisation to use this.")
                     status: qsTr("%1%").arg(System.taskbarTransparency)
 
                     UI.Slider {
                         anchors.verticalCenter: parent.verticalCenter
                         width: 170
                         accessibleName: qsTr("Transparency")
-                        enabled: System.taskbarBackground && !UI.Style.contrast
+                        enabled: System.transparency && !UI.Style.contrast
                         from: 0
                         to: 100
                         stepSize: 5
@@ -515,46 +503,6 @@ PageScroll {
                         checked: System.taskbarPeek
                         Accessible.name: qsTr("Peek at the desktop")
                         onToggled: System.taskbarPeek = checked
-                    }
-                }
-            }
-        }
-
-        UI.Card {
-            Layout.fillWidth: true
-
-            Column {
-                width: parent.width
-
-                UI.SettingRow {
-                    title: qsTr("Show each window separately")
-                    description: qsTr("Every open window gets its own button. When off, an app's windows share one")
-                    status: page.taskbarOption("SeparateWindows") ? qsTr("On") : qsTr("Off")
-
-                    UI.Toggle {
-                        anchors.verticalCenter: parent.verticalCenter
-                        checked: page.taskbarOption("SeparateWindows")
-                        Accessible.name: qsTr("Show each window separately")
-                        onToggled: page.setTaskbarOption("SeparateWindows", checked)
-                    }
-                }
-
-                UI.SettingRow {
-                    id: namesRow
-                    readonly property bool usable: page.taskbarOption("SeparateWindows") && !page.upright
-                    readonly property bool on: usable && page.taskbarOption("WindowNames")
-                    title: qsTr("Show window names")
-                    description: page.upright ? qsTr("A taskbar on the left or right only has room for icons")
-                        : !usable ? qsTr("Needs each window shown separately")
-                        : qsTr("Beside each window's icon. They shorten when the taskbar fills up")
-                    status: on ? qsTr("On") : qsTr("Off")
-
-                    UI.Toggle {
-                        anchors.verticalCenter: parent.verticalCenter
-                        enabled: namesRow.usable
-                        checked: namesRow.on
-                        Accessible.name: qsTr("Show window names")
-                        onToggled: page.setTaskbarOption("WindowNames", checked)
                     }
                 }
             }
@@ -907,7 +855,7 @@ PageScroll {
                     x: side && System.taskbarPosition === "left" ? bar.width + 10 : 18
                     y: side ? 10 : 14
                     width: side ? parent.width - bar.width - 28 : parent.width - 36
-                    height: side ? parent.height - 10 + 8 : parent.height - 14 - bar.height + (bar.bare ? -4 : 8)
+                    height: side ? parent.height - 10 + 8 : parent.height - 14 - bar.height + 8
                     radius: 6
                     color: UI.Style.glassWindow
                     border.width: 1
@@ -917,17 +865,15 @@ PageScroll {
                 Rectangle {
                     id: bar
                     readonly property bool side: page.upright
-                    readonly property bool bare: !System.taskbarBackground && !UI.Style.contrast
                     readonly property int thickness: Math.round(card.barHeight)
                     x: side && System.taskbarPosition === "right" ? parent.width - width : 0
                     y: side ? 0 : parent.height - height
                     width: side ? thickness : parent.width
                     height: side ? parent.height : thickness
-                    color: bare ? "transparent" : UI.Style.taskbarDocked
+                    color: UI.Style.taskbarDocked
 
                     // The hairline on the side facing the desktop.
                     Rectangle {
-                        visible: !bar.bare
                         x: bar.side && System.taskbarPosition === "left" ? parent.width - 1 : 0
                         width: bar.side ? 1 : parent.width
                         height: bar.side ? parent.height : 1
@@ -949,10 +895,7 @@ PageScroll {
                                 width: side
                                 height: side
                                 radius: Math.max(2, side * 0.25)
-                                color: bar.bare ? "white" : UI.Style.dark ? Qt.rgba(1, 1, 1, 0.75) : Qt.rgba(46 / 255, 48 / 255, 52 / 255, 0.55)
-                                // White with a dark edge shows on any wallpaper.
-                                border.width: bar.bare ? 1 : 0
-                                border.color: Qt.rgba(0, 0, 0, 0.45)
+                                color: UI.Style.dark ? Qt.rgba(1, 1, 1, 0.75) : Qt.rgba(46 / 255, 48 / 255, 52 / 255, 0.55)
                             }
                         }
                     }

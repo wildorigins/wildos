@@ -4614,10 +4614,6 @@ je bilo prebrano %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>Vaš odgovor ni bil poslan</translation>
         </message>
-        <message>
-            <source>Copy code</source>
-            <translation>Kopiraj kodo</translation>
-        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5750,14 +5746,6 @@ je bilo prebrano %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Dodaj med stike</translation>
-        </message>
-        <message>
-            <source>Verification code</source>
-            <translation>Koda za preverjanje</translation>
-        </message>
-        <message>
-            <source>Copy code</source>
-            <translation>Kopiraj kodo</translation>
         </message>
     </context>
     <context>

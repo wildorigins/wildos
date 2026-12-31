@@ -1302,22 +1302,6 @@
             <source>Type it again</source>
             <translation>Kirjoita se uudelleen</translation>
         </message>
-        <message>
-            <source>Disk encryption</source>
-            <translation>Levyn salaus</translation>
-        </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Salattu, ja useimmat mainokset ja seuraimet estetään kaikissa sovelluksissa</translation>
-        </message>
-        <message>
-            <source>Block ads in web browsers</source>
-            <translation>Estä mainokset verkkoselaimissa</translation>
-        </message>
-        <message>
-            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
-            <translation>Lisää uBlock Originin Firefoxiin, Chromeen ja Chromiumiin, kun ne avataan seuraavan kerran. Brave estää mainokset jo valmiiksi.</translation>
-        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -3526,10 +3510,6 @@
             <source>Videos</source>
             <translation>Videot</translation>
         </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Yksiväriset taustat</translation>
-        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -5257,14 +5237,6 @@
             <translation>Kun näyttöjä on useita</translation>
         </message>
         <message>
-            <source>Hold the pointer between displays</source>
-            <translation>Pidätä osoitinta näyttöjen välissä</translation>
-        </message>
-        <message>
-            <source>Stops it slipping onto the next display by accident</source>
-            <translation>Estää sitä lipsahtamasta vahingossa viereiselle näytölle</translation>
-        </message>
-        <message>
             <source>Multiple displays</source>
             <translation>Useita näyttöjä</translation>
         </message>
@@ -5576,161 +5548,6 @@
         <message>
             <source>Theme colour only</source>
             <translation>Vain teeman väri</translation>
-        </message>
-    </context>
-    <context>
-        <name>EncryptDiskCard</name>
-        <message>
-            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
-            <translation>Wild OS on tässä jaettu useammalle kuin yhdelle levylle, ja sen voi salata vain asentamalla uudelleen.</translation>
-        </message>
-        <message>
-            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
-            <translation>Käynnistysosio on liian täynnä. Poista vanha versio kohdassa ”Järjestelmä”, ”Käynnistyslevy” ja katso tänne uudelleen.</translation>
-        </message>
-        <message>
-            <source>The disk is almost full. Free some space and look here again.</source>
-            <translation>Levy on lähes täynnä. Vapauta tilaa ja katso tänne uudelleen.</translation>
-        </message>
-        <message>
-            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
-            <translation>Tämä levy on jaettu niin, että sen voi salata vain asentamalla Wild OS:n uudelleen.</translation>
-        </message>
-        <message>
-            <source>Encrypting this disk, %1% done</source>
-            <translation>Tätä levyä salataan, %1 % valmiina</translation>
-        </message>
-        <message>
-            <source>Ready to start encrypting</source>
-            <translation>Valmis aloittamaan salauksen</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk</source>
-            <translation>Salaa tämä levy</translation>
-        </message>
-        <message>
-            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
-            <translation>Jatka tietokoneen käyttöä ja käynnistä se uudelleen tai sammuta se milloin haluat. Salaus jatkuu siitä, mihin se jäi.</translation>
-        </message>
-        <message>
-            <source>It begins at the next start, once you've typed your new disk password.</source>
-            <translation>Se alkaa seuraavassa käynnistyksessä, kun olet kirjoittanut levyn uuden salasanan.</translation>
-        </message>
-        <message>
-            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
-            <translation>Ilman salausta kuka tahansa, joka vie tämän tietokoneen tai sen aseman, voi lukea tiedostosi. Voit käyttää tietokonetta salauksen aikana.</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Ota käyttöön</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Peruuta</translation>
-        </message>
-        <message>
-            <source>Restart now</source>
-            <translation>Käynnistä uudelleen nyt</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk?</source>
-            <translation>Salataanko tämä levy?</translation>
-        </message>
-        <message>
-            <source>Choose a disk password</source>
-            <translation>Valitse levyn salasana</translation>
-        </message>
-        <message>
-            <source>Save your recovery key</source>
-            <translation>Tallenna palautusavaimesi</translation>
-        </message>
-        <message>
-            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
-            <translation>Varmuuskopioi ensin tiedostosi. Salaus kirjoittaa kaiken levyllä olevan uudelleen, ja jos asema hajoaa sen aikana, sen sisältö voi kadota.</translation>
-        </message>
-        <message>
-            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
-            <translation>Kirjoitat salasanan aina, kun tietokone käynnistyy. Jos menetät sekä salasanan että palautusavaimen, kukaan ei voi palauttaa tiedostojasi, emme mekään.</translation>
-        </message>
-        <message>
-            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
-            <translation>Kirjoitat sen, kun tietokone käynnistyy, ennen kuin kirjaudut sisään. Käytä vähintään 8 merkkiä.</translation>
-        </message>
-        <message>
-            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
-            <translation>Se avaa levyn, jos unohdat salasanan. Se näytetään vain nyt, joten kirjoita se muistiin tai tulosta se ja säilytä se erillään tietokoneesta.</translation>
-        </message>
-        <message>
-            <source>Restart when it suits you. The next start asks for your new disk password.</source>
-            <translation>Käynnistä uudelleen, kun se sopii sinulle. Seuraava käynnistys kysyy levyn uutta salasanaa.</translation>
-        </message>
-        <message>
-            <source>Encryption is off</source>
-            <translation>Salaus ei ole käytössä</translation>
-        </message>
-        <message>
-            <source>Nothing on the disk was changed.</source>
-            <translation>Levyllä ei muutettu mitään.</translation>
-        </message>
-        <message>
-            <source>Nothing was changed</source>
-            <translation>Mitään ei muutettu</translation>
-        </message>
-        <message>
-            <source>My files are backed up</source>
-            <translation>Tiedostoni on varmuuskopioitu</translation>
-        </message>
-        <message>
-            <source>Plug the charger in first.</source>
-            <translation>Kytke ensin laturi.</translation>
-        </message>
-        <message>
-            <source>New disk password</source>
-            <translation>Levyn uusi salasana</translation>
-        </message>
-        <message>
-            <source>Type it again</source>
-            <translation>Kirjoita se uudelleen</translation>
-        </message>
-        <message>
-            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
-            <translation>Kirjoita ryhmät 3 ja 6 kopiostasi, älä näytöltä.</translation>
-        </message>
-        <message>
-            <source>Group 3</source>
-            <translation>Ryhmä 3</translation>
-        </message>
-        <message>
-            <source>Group 6</source>
-            <translation>Ryhmä 6</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>Tulosta</translation>
-        </message>
-        <message>
-            <source>Wild OS recovery key</source>
-            <translation>Wild OS -palautusavain</translation>
-        </message>
-        <message>
-            <source>Made on %1.</source>
-            <translation>Luotu %1.</translation>
-        </message>
-        <message>
-            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
-            <translation>Tämä avain avaa salatun levyn yksinään. Säilytä se erillään tietokoneesta, mieluiten kahdessa paikassa, äläkä valokuvaa sitä.</translation>
-        </message>
-        <message>
-            <source>Getting ready. This takes about a minute.</source>
-            <translation>Valmistellaan. Tämä kestää noin minuutin.</translation>
-        </message>
-        <message>
-            <source>Finish</source>
-            <translation>Viimeistely</translation>
-        </message>
-        <message>
-            <source>Next</source>
-            <translation>Seuraava</translation>
         </message>
     </context>
     <context>
@@ -13469,14 +13286,6 @@
             <source>Show the saved keys</source>
             <translation>Näytä tallennetut avaimet</translation>
         </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Salattu, ja useimmat mainokset ja seuraimet estetään kaikissa sovelluksissa</translation>
-        </message>
-        <message>
-            <source>AdGuard encrypted</source>
-            <translation>AdGuard, salattu</translation>
-        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -15472,14 +15281,6 @@
             <source>App windows</source>
             <translation>Sovellusikkunat</translation>
         </message>
-        <message>
-            <source>Show an app's icon while it opens</source>
-            <translation>Näytä sovelluksen kuvake avaamisen aikana</translation>
-        </message>
-        <message>
-            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
-            <translation>Näytön keskellä kaikille sovelluksille, joilla kestää hetki. Jotkin Wild OS:n omat sovellukset näyttävät sen aina.</translation>
-        </message>
     </context>
     <context>
         <name>PhoneLink</name>
@@ -15754,30 +15555,6 @@
             <source>Get the Android app</source>
             <translation>Hanki Android-sovellus</translation>
         </message>
-        <message>
-            <source>Connected over your VPN, battery %1%</source>
-            <translation>Yhdistetty VPN:si kautta, akku %1 %</translation>
-        </message>
-        <message>
-            <source>Connected over your VPN</source>
-            <translation>Yhdistetty VPN:si kautta</translation>
-        </message>
-        <message>
-            <source>See and use the agents on one PC from the other</source>
-            <translation>Näe toisen tietokoneen agentit ja käytä niitä toiselta</translation>
-        </message>
-        <message>
-            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
-            <translation>Näe tämän tietokoneen agentit ja vastaa niille puhelimestasi. Ota tämä käyttöön myös puhelimen sovelluksessa</translation>
-        </message>
-        <message>
-            <source>Texts on %1 too</source>
-            <translation>Viestit myös koneella %1</translation>
-        </message>
-        <message>
-            <source>Read and answer them there. What you read on one is read on the other</source>
-            <translation>Lue ja vastaa siellä. Yhdellä luettu on luettu toisellakin</translation>
-        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -15819,57 +15596,6 @@
         <message>
             <source>Wild OS could not remove the PIN. Try again in a moment.</source>
             <translation>Wild OS ei voinut poistaa PIN-koodia. Yritä hetken kuluttua uudelleen.</translation>
-        </message>
-    </context>
-    <context>
-        <name>PlainColours</name>
-        <message>
-            <source>Black</source>
-            <translation>Musta</translation>
-        </message>
-        <message>
-            <source>Grey</source>
-            <translation>Harmaa</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Sininen</translation>
-        </message>
-        <message>
-            <source>Teal</source>
-            <translation>Sinivihreä</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Vihreä</translation>
-        </message>
-        <message>
-            <source>Purple</source>
-            <translation>Violetti</translation>
-        </message>
-        <message>
-            <source>Pink</source>
-            <translation>Vaaleanpunainen</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Punainen</translation>
-        </message>
-        <message>
-            <source>Orange</source>
-            <translation>Oranssi</translation>
-        </message>
-        <message>
-            <source>White</source>
-            <translation>Valkoinen</translation>
-        </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Yksiväriset taustat</translation>
-        </message>
-        <message>
-            <source>Your own colour</source>
-            <translation>Oma väri</translation>
         </message>
     </context>
     <context>
@@ -18075,6 +17801,14 @@
             <translation>Täällä ei ole tehtävää</translation>
         </message>
         <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation>Levyn salaaminen paikallaan ei ole vielä saatavilla</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation>Kuka tahansa, joka vie tämän tietokoneen, voi lukea sen sisällön. Seuraavat vaiheet auttavat silti sen ollessa päällä, ja Wild OS:n uudelleenasennus salaus käytössä suojaa sen täysin.</translation>
+        </message>
+        <message>
             <source>Status</source>
             <translation>Tila</translation>
         </message>
@@ -18129,14 +17863,6 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Salaus suojaa kylmää tietokonetta. Lepotilassa tai lukittuna avain on yhä muistissa, ja sen lukitustila ja kylmä lepotila korjaavat myöhemmin.</translation>
-        </message>
-        <message>
-            <source>You can turn it on under Advanced protection</source>
-            <translation>Voit ottaa sen käyttöön kohdassa ”Lisäsuojaus”</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
-            <translation>Kuka tahansa, joka vie tämän tietokoneen, voi lukea sen sisällön. Seuraavista vaiheista on silti apua, kun tietokone on päällä. Jos haluat suojata sen kokonaan, sulje tämä ja valitse ”Salaa tämä levy”.</translation>
         </message>
     </context>
     <context>
@@ -19712,6 +19438,10 @@
             <translation>Wild OS toimii asennusmediasta, joten tähän tietokoneeseen ei ole vielä tallennettu mitään. Salaus tarjotaan asennuksen yhteydessä.</translation>
         </message>
         <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
+            <translation>Tiedostojasi ei ole salattu, joten kuka tahansa, jolla on tämän tietokoneen asema, voi lukea ne. Salauksen voi ottaa käyttöön vain Wild OS:ää asennettaessa: varmuuskopioi tiedostosi ja asenna Wild OS uudelleen valinta ”Salaa Wild OS” valittuna.</translation>
+        </message>
+        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Kaikki tähän tietokoneeseen saatavilla olevat tietoturvapäivitykset on asennettu.</translation>
         </message>
@@ -19846,10 +19576,6 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Kaikki, minkä Wild OS tarkistaa, on kunnossa.</translation>
-        </message>
-        <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
-            <translation>Tiedostojasi ei ole salattu, joten kuka tahansa, jolla on tämän tietokoneen asema, voisi lukea ne. Voit ottaa salauksen käyttöön kohdassa ”Tietosuoja ja suojaus”, ”Lisäsuojaus” ja käyttää tietokonetta salauksen aikana.</translation>
         </message>
     </context>
     <context>
@@ -20616,10 +20342,6 @@
     <context>
         <name>Scripts</name>
         <message>
-            <source>Let %1 change your background?</source>
-            <translation>Saako %1 vaihtaa taustasi?</translation>
-        </message>
-        <message>
             <source>Drivers installed</source>
             <translation>Ajurit asennettu</translation>
         </message>
@@ -20870,14 +20592,6 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Näytönohjaimesi lakkasi vastaamasta, kun tämä tietokone oli viimeksi päällä. Wild OS muutti asetusta, joka voi aiheuttaa tämän. Ota uusi asetus käyttöön käynnistämällä uudelleen.</translation>
-        </message>
-        <message>
-            <source>Allow</source>
-            <translation>Salli</translation>
-        </message>
-        <message>
-            <source>Don't allow</source>
-            <translation>Älä salli</translation>
         </message>
     </context>
     <context>
@@ -23495,10 +23209,6 @@
             <source>No pen or touch input</source>
             <translation>Ei kynä- tai kosketussyötettä</translation>
         </message>
-        <message>
-            <source>Plain colour</source>
-            <translation>Yksivärinen</translation>
-        </message>
     </context>
     <context>
         <name>TaskbarPage</name>
@@ -23835,6 +23545,10 @@
             <translation>Kuinka paljon työpöydästä näkyy tehtäväpalkin läpi</translation>
         </message>
         <message>
+            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
+            <translation>Ota käyttöön Läpinäkyvyystehosteet kohdassa Asetukset, Mukauttaminen, jotta voit käyttää tätä.</translation>
+        </message>
+        <message>
             <source>%1%</source>
             <translation>%1 %</translation>
         </message>
@@ -23861,38 +23575,6 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>Näin pieneen tehtäväpalkkiin mahtuu vain kellonaika</translation>
-        </message>
-        <message>
-            <source>Taskbar background</source>
-            <translation>Tehtäväpalkin tausta</translation>
-        </message>
-        <message>
-            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
-            <translation>Poista käytöstä, niin näet vain kuvakkeet ja kellon suoraan työpöydällä</translation>
-        </message>
-        <message>
-            <source>Show each window separately</source>
-            <translation>Näytä jokainen ikkuna erikseen</translation>
-        </message>
-        <message>
-            <source>Every open window gets its own button. When off, an app's windows share one</source>
-            <translation>Jokainen avoin ikkuna saa oman painikkeen. Kun tämä on pois, sovelluksen ikkunat jakavat yhden</translation>
-        </message>
-        <message>
-            <source>Show window names</source>
-            <translation>Näytä ikkunoiden nimet</translation>
-        </message>
-        <message>
-            <source>A taskbar on the left or right only has room for icons</source>
-            <translation>Vasemmalla tai oikealla olevaan tehtäväpalkkiin mahtuvat vain kuvakkeet</translation>
-        </message>
-        <message>
-            <source>Needs each window shown separately</source>
-            <translation>Vaatii, että jokainen ikkuna näytetään erikseen</translation>
-        </message>
-        <message>
-            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
-            <translation>Jokaisen ikkunan kuvakkeen vieressä. Ne lyhenevät, kun tehtäväpalkki täyttyy</translation>
         </message>
     </context>
     <context>

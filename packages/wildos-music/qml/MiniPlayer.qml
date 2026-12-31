@@ -148,15 +148,7 @@ Window {
                     tip: qsTr("Next")
                     onClicked: Player.next()
                 }
-                ToolButton {
-                    side: 32
-                    iconName: Player.repeat === "one" ? "repeat-one" : "repeat"
-                    lit: Player.repeat !== "off"
-                    tip: Player.repeat === "one" ? qsTr("Repeating this song") : Player.repeat === "all" ? qsTr("Repeating all") : qsTr("Repeat")
-                    onClicked: Player.cycleRepeat()
-                }
                 HeartButton {
-                    visible: mini.width >= 374
                     side: 32
                     iconSize: 16
                     paths: mini.hasSong ? [mini.song.path] : []

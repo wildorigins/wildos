@@ -1420,98 +1420,6 @@
             <comment>a protection</comment>
             <translation>Isključeno</translation>
         </message>
-        <message>
-            <source>Your phone locked</source>
-            <translation>Telefon se zaključao</translation>
-        </message>
-        <message>
-            <source>Unlock it to carry on</source>
-            <translation>Otključajte ga za nastavak</translation>
-        </message>
-        <message>
-            <source>Show again</source>
-            <translation>Prikaži ponovno</translation>
-        </message>
-        <message>
-            <source>Your phone said not now</source>
-            <translation>Na telefonu je odabrano Ne sada</translation>
-        </message>
-        <message>
-            <source>Ask again</source>
-            <translation>Pitaj ponovno</translation>
-        </message>
-        <message>
-            <source>No answer on your phone</source>
-            <translation>Nema odgovora na telefonu</translation>
-        </message>
-        <message>
-            <source>Stopped after 5 minutes</source>
-            <translation>Zaustavljeno nakon 5 minuta</translation>
-        </message>
-        <message>
-            <source>Nobody was using it</source>
-            <translation>Nitko ga nije koristio</translation>
-        </message>
-        <message>
-            <source>Already showing on another PC</source>
-            <translation>Već se prikazuje na drugom računalu</translation>
-        </message>
-        <message>
-            <source>Your phone can't ask you</source>
-            <translation>Telefon vas ne može pitati</translation>
-        </message>
-        <message>
-            <source>Allow notifications for Wild OS Link on it</source>
-            <translation>Na njemu dopustite obavijesti za Wild OS Link</translation>
-        </message>
-        <message>
-            <source>That didn't work</source>
-            <translation>To nije uspjelo</translation>
-        </message>
-        <message>
-            <source>In its own window</source>
-            <translation>U zasebnom prozoru</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Koristite telefon odavde</translation>
-        </message>
-        <message>
-            <source>Show screen</source>
-            <translation>Prikaži zaslon</translation>
-        </message>
-        <message>
-            <source>Tap Show on your phone</source>
-            <translation>Dodirnite Show na telefonu</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Odustani</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Slike</translation>
-        </message>
-        <message>
-            <source>Files</source>
-            <translation>Datoteke</translation>
-        </message>
-        <message>
-            <source>Own window</source>
-            <translation>Zaseban prozor</translation>
-        </message>
-        <message>
-            <source>Saved</source>
-            <translation>Spremljeno</translation>
-        </message>
-        <message>
-            <source>Screenshot</source>
-            <translation>Snimka zaslona</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>Zaustavi</translation>
-        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1854,17 +1762,6 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>Povijest kamere i mikrofona</translation>
-        </message>
-    </context>
-    <context>
-        <name>LiveScreen</name>
-        <message>
-            <source>This app hides its screen</source>
-            <translation>Ova aplikacija skriva svoj zaslon</translation>
-        </message>
-        <message>
-            <source>It's still open on your phone. Carry on there, or go back home.</source>
-            <translation>Još je otvorena na telefonu. Nastavite ondje ili se vratite na početni zaslon.</translation>
         </message>
     </context>
     <context>
@@ -2372,21 +2269,6 @@
         </message>
     </context>
     <context>
-        <name>NavRow</name>
-        <message>
-            <source>Back</source>
-            <translation>Natrag</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Početna</translation>
-        </message>
-        <message>
-            <source>Recent apps</source>
-            <translation>Nedavne aplikacije</translation>
-        </message>
-    </context>
-    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2852,17 +2734,6 @@
         </message>
     </context>
     <context>
-        <name>ScreenWindow</name>
-        <message>
-            <source>Keep on top</source>
-            <translation>Zadrži na vrhu</translation>
-        </message>
-        <message>
-            <source>Put back in the drawer</source>
-            <translation>Vrati u ladicu</translation>
-        </message>
-    </context>
-    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -3088,77 +2959,6 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Pokušajte to reći drukčije ili s manje riječi.</translation>
-        </message>
-    </context>
-    <context>
-        <name>SetupCard</name>
-        <message>
-            <source>Your phone didn't pair</source>
-            <translation>Telefon se nije upario</translation>
-        </message>
-        <message>
-            <source>Type this code on your phone</source>
-            <translation>Upišite ovaj kod na telefonu</translation>
-        </message>
-        <message>
-            <source>Is this code on your phone?</source>
-            <translation>Je li ovaj kod na telefonu?</translation>
-        </message>
-        <message>
-            <source>Connecting</source>
-            <translation>Povezivanje</translation>
-        </message>
-        <message>
-            <source>Now on your phone</source>
-            <translation>Sada na telefonu</translation>
-        </message>
-        <message>
-            <source>Getting Bluetooth ready</source>
-            <translation>Priprema Bluetootha</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Koristite telefon odavde</translation>
-        </message>
-        <message>
-            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
-            <translation>Ako je ovo računalo već u Bluetooth postavkama telefona, ondje ga zaboravite i pokušajte ponovno.</translation>
-        </message>
-        <message>
-            <source>Your phone is asking to pair over Bluetooth.</source>
-            <translation>Telefon traži uparivanje putem Bluetootha.</translation>
-        </message>
-        <message>
-            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
-            <translation>Dodirnite poruku koja se upravo pojavila na njemu, odaberite Uparite novi uređaj, a zatim ovo računalo. Nema poruke? Sami ondje otvorite Bluetooth postavke.</translation>
-        </message>
-        <message>
-            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
-            <translation>Gledajte zaslon telefona u ovoj ladici i koristite ga mišem i tipkovnicom. Potreban je Bluetooth na oba uređaja, a uparujete ih samo jednom.</translation>
-        </message>
-        <message>
-            <source>Not now</source>
-            <translation>Ne sada</translation>
-        </message>
-        <message>
-            <source>No</source>
-            <translation>Ne</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Odustani</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>Postavi</translation>
-        </message>
-        <message>
-            <source>Try again</source>
-            <translation>Pokušaj ponovno</translation>
-        </message>
-        <message>
-            <source>Yes, pair</source>
-            <translation>Da, upari</translation>
         </message>
     </context>
     <context>
@@ -3847,45 +3647,6 @@
         </message>
     </context>
     <context>
-        <name>WatchNote</name>
-        <message>
-            <source>Bluetooth is off, so you can only watch.</source>
-            <translation>Bluetooth je isključen pa možete samo gledati.</translation>
-        </message>
-        <message>
-            <source>This PC has no Bluetooth, so you can only watch.</source>
-            <translation>Ovo računalo nema Bluetooth pa možete samo gledati.</translation>
-        </message>
-        <message>
-            <source>Pair over Bluetooth to use it from here.</source>
-            <translation>Uparite putem Bluetootha da biste ga koristili odavde.</translation>
-        </message>
-        <message>
-            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
-            <translation>Telefon ne odgovara putem Bluetootha pa možete samo gledati.</translation>
-        </message>
-        <message>
-            <source>Bluetooth didn't start, so you can only watch.</source>
-            <translation>Bluetooth se nije pokrenuo pa možete samo gledati.</translation>
-        </message>
-        <message>
-            <source>Connecting your mouse and keyboard</source>
-            <translation>Povezivanje miša i tipkovnice</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Uključi</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>Postavi</translation>
-        </message>
-        <message>
-            <source>Pair again</source>
-            <translation>Upari ponovno</translation>
-        </message>
-    </context>
-    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -4234,6 +3995,14 @@
         <message>
             <source>Text editor</source>
             <translation>Uređivač teksta</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Dokumenti</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Slike</translation>
         </message>
         <message>
             <source>Password manager</source>

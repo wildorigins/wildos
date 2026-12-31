@@ -8,7 +8,6 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QLocale>
-#include <QRandomGenerator>
 #include <QSettings>
 #include <QUrl>
 
@@ -130,12 +129,6 @@ Player::Player(QObject *parent)
         m_aspect.clear();
     }
 
-    const QString repeat = settings.value(QStringLiteral("Player/repeat")).toString();
-    if (repeat == QLatin1String("all") || repeat == QLatin1String("one")) {
-        m_repeat = repeat;
-    }
-    m_shuffle = settings.value(QStringLiteral("Player/shuffle"), false).toBool();
-
     m_mpv = mpv_create();
     if (!m_mpv) {
         qFatal("Videos could not start its player (libmpv).");
@@ -197,7 +190,6 @@ Player::Player(QObject *parent)
     mpv_observe_property(m_mpv, ChapterProperty, "chapter", MPV_FORMAT_INT64);
     mpv_observe_property(m_mpv, VideoParamsProperty, "video-params", MPV_FORMAT_NODE);
     mpv_set_wakeup_callback(m_mpv, &Player::wakeup, this);
-    applyLoop();
 
     m_positionClock.start();
     // The place in a video is noted now and then as it plays, so a crash
@@ -293,8 +285,7 @@ void Player::handleEvent(const mpv_event *event)
             break;
         }
         case TimeProperty:
-            // While paused every one counts: steps of a frame come close together.
-            setPositionValue(has ? *static_cast<double *>(property->data) : 0, m_paused);
+            setPositionValue(has ? *static_cast<double *>(property->data) : 0, false);
             break;
         case DurationProperty: {
             const double duration = has ? *static_cast<double *>(property->data) : 0;
@@ -328,11 +319,11 @@ void Player::handleEvent(const mpv_event *event)
             const bool ended = has && *static_cast<int *>(property->data) != 0;
             if (ended != m_ended) {
                 m_ended = ended;
-                if (ended && m_duration > 0 && !m_editing) {
+                if (ended && m_duration > 0) {
                     Positions::instance()->markWatched(m_path, m_duration);
                 }
                 Q_EMIT playingChanged();
-                if (ended && !m_editing && (m_queued || m_shuffle || m_repeat == QLatin1String("all")) && canNext()) {
+                if (ended && m_queued && canNext()) {
                     next();
                 }
             }
@@ -354,13 +345,9 @@ void Player::handleEvent(const mpv_event *event)
         }
         case VideoParamsProperty: {
             const QVariantMap params = has ? toVariant(static_cast<mpv_node *>(property->data)).toMap() : QVariantMap();
-            // The size it is shown at: mpv applies the pixel shape here, but
-            // not a phone video's rotation.
-            int width = params.value(QStringLiteral("dw")).toInt();
-            int height = params.value(QStringLiteral("dh")).toInt();
-            if (params.value(QStringLiteral("rotate")).toInt() % 180 == 90) {
-                std::swap(width, height);
-            }
+            // The size it is shown at: rotation and the pixel shape applied.
+            const int width = params.value(QStringLiteral("dw")).toInt();
+            const int height = params.value(QStringLiteral("dh")).toInt();
             if (width != m_videoWidth || height != m_videoHeight) {
                 m_videoWidth = width;
                 m_videoHeight = height;
@@ -508,74 +495,8 @@ void Player::readFolder()
     const QStringList videos = m_queued ? m_queue : Library::instance()->videosIn(folder());
     if (videos != m_folderVideos || wasQueued != m_queued) {
         m_folderVideos = videos;
-        readOrder();
         Q_EMIT folderVideosChanged();
     }
-}
-
-void Player::readOrder()
-{
-    if (!m_shuffle) {
-        m_order = m_folderVideos;
-    } else {
-        // The one playing when a list starts comes first, so all the others
-        // are still to come.
-        if (m_order.isEmpty() && m_folderVideos.contains(m_path)) {
-            m_order.append(m_path);
-        }
-        // A video added or removed while the list plays leaves the rest of
-        // the mixed order alone.
-        QStringList fresh;
-        for (const QString &video : std::as_const(m_folderVideos)) {
-            if (!m_order.contains(video)) {
-                fresh.append(video);
-            }
-        }
-        m_order.removeIf([this](const QString &video) {
-            return !m_folderVideos.contains(video);
-        });
-        std::shuffle(fresh.begin(), fresh.end(), *QRandomGenerator::global());
-        m_order.append(fresh);
-    }
-    applyLoop();
-}
-
-void Player::applyLoop()
-{
-    // mpv goes from the last picture to the first without a gap.
-    const bool loop = !m_editing && (m_repeat == QLatin1String("one") || (m_repeat == QLatin1String("all") && m_folderVideos.size() < 2));
-    setMpv("loop-file", loop ? QStringLiteral("inf") : QStringLiteral("no"));
-}
-
-void Player::setRepeat(const QString &mode)
-{
-    const QString clean = mode == QLatin1String("all") || mode == QLatin1String("one") ? mode : QStringLiteral("off");
-    if (clean == m_repeat) {
-        return;
-    }
-    m_repeat = clean;
-    applyLoop();
-    Q_EMIT repeatChanged();
-    Q_EMIT folderVideosChanged();
-    m_settings.start();
-}
-
-void Player::cycleRepeat()
-{
-    setRepeat(m_repeat == QLatin1String("off") ? QStringLiteral("all") : m_repeat == QLatin1String("all") ? QStringLiteral("one") : QStringLiteral("off"));
-}
-
-void Player::setShuffle(bool shuffle)
-{
-    if (shuffle == m_shuffle) {
-        return;
-    }
-    m_shuffle = shuffle;
-    m_order.clear();
-    readOrder();
-    Q_EMIT shuffleChanged();
-    Q_EMIT folderVideosChanged();
-    m_settings.start();
 }
 
 QString Player::title() const
@@ -615,14 +536,13 @@ QString Player::quality() const
 
 bool Player::canNext() const
 {
-    const qsizetype index = m_order.indexOf(m_path);
-    return index >= 0 && (index + 1 < m_order.size() || (m_repeat == QLatin1String("all") && m_order.size() > 1));
+    const qsizetype index = m_folderVideos.indexOf(m_path);
+    return index >= 0 && index + 1 < m_folderVideos.size();
 }
 
 bool Player::canPrevious() const
 {
-    const qsizetype index = m_order.indexOf(m_path);
-    return index > 0 || (index == 0 && m_repeat == QLatin1String("all") && m_order.size() > 1);
+    return m_folderVideos.indexOf(m_path) > 0;
 }
 
 void Player::open(const QString &pathOrUrl)
@@ -643,12 +563,6 @@ void Player::open(const QString &pathOrUrl)
         return;
     }
     rememberPosition();
-    // A video picked out of a mixed list plays next in it, and the ones
-    // not played yet still follow.
-    if (m_shuffle && !m_stepping && m_order.contains(path)) {
-        m_order.removeAll(path);
-        m_order.insert(m_order.indexOf(m_path) + 1, path);
-    }
 
     m_resumeAt = Positions::instance()->resumeAt(path);
     mpv_set_property_string(m_mpv, "start", m_resumeAt > 0 ? QByteArray("+" + QByteArray::number(m_resumeAt, 'f', 3)).constData() : "none");
@@ -769,7 +683,6 @@ void Player::close()
     m_chapters.clear();
     m_chapter = -1;
     m_folderVideos.clear();
-    m_order.clear();
     m_queue.clear();
     m_queued = false;
     Q_EMIT fileChanged();
@@ -797,42 +710,12 @@ void Player::skip(double seconds)
     seek(m_position + seconds);
 }
 
-void Player::stepFrame(int direction)
-{
-    if (!m_loaded || (direction > 0 && m_ended)) {
-        return;
-    }
-    pause();
-    command({direction < 0 ? QStringLiteral("frame-back-step") : QStringLiteral("frame-step")});
-}
-
-void Player::step(const QString &path)
-{
-    m_stepping = true;
-    open(path);
-    m_stepping = false;
-    // CanGoNext depends on the place in the list.
-    Q_EMIT folderVideosChanged();
-}
-
 void Player::next()
 {
-    if (!canNext()) {
-        return;
+    const qsizetype index = m_folderVideos.indexOf(m_path);
+    if (index >= 0 && index + 1 < m_folderVideos.size()) {
+        open(m_folderVideos.at(index + 1));
     }
-    const qsizetype index = m_order.indexOf(m_path);
-    if (index + 1 < m_order.size()) {
-        step(m_order.at(index + 1));
-        return;
-    }
-    // Round again. A mixed list is mixed anew, and the video that just
-    // played goes last so it doesn't come twice in a row.
-    if (m_shuffle) {
-        m_order.removeAt(index);
-        std::shuffle(m_order.begin(), m_order.end(), *QRandomGenerator::global());
-        m_order.append(m_path);
-    }
-    step(m_order.first());
 }
 
 void Player::previous()
@@ -842,9 +725,9 @@ void Player::previous()
         seek(0);
         return;
     }
-    if (canPrevious()) {
-        const qsizetype index = m_order.indexOf(m_path);
-        step(m_order.at(index > 0 ? index - 1 : m_order.size() - 1));
+    const qsizetype index = m_folderVideos.indexOf(m_path);
+    if (index > 0) {
+        open(m_folderVideos.at(index - 1));
     }
 }
 
@@ -926,22 +809,7 @@ void Player::setAspect(const QString &aspect)
     m_aspect = aspect;
     Q_EMIT aspectChanged();
     m_settings.start();
-    setMpv("video-aspect-override", aspect.isEmpty() || m_editing ? QStringLiteral("no") : aspect);
-}
-
-void Player::setEditing(bool editing)
-{
-    if (editing == m_editing) {
-        return;
-    }
-    if (editing) {
-        rememberPosition();
-    }
-    m_editing = editing;
-    setMpv("video-aspect-override", m_aspect.isEmpty() || editing ? QStringLiteral("no") : m_aspect);
-    setMpv("sub-visibility", !editing);
-    applyLoop();
-    Q_EMIT editingChanged();
+    setMpv("video-aspect-override", aspect.isEmpty() ? QStringLiteral("no") : aspect);
 }
 
 QString Player::chapterAt(double seconds) const
@@ -965,7 +833,7 @@ void Player::rememberPosition()
 {
     // Until the first frame plays the position still reads 0, and noting
     // that would wipe the place a reopened video was picked up from.
-    if (!m_path.isEmpty() && !m_editing && m_loaded && m_positionKnown && m_duration > 0) {
+    if (!m_path.isEmpty() && m_loaded && m_positionKnown && m_duration > 0) {
         Positions::instance()->remember(m_path, m_ended ? m_duration : m_position, m_duration);
     }
 }
@@ -978,8 +846,6 @@ void Player::saveSettings()
     settings.setValue(QStringLiteral("Player/muted"), m_muted);
     settings.setValue(QStringLiteral("Player/speed"), m_speed);
     settings.setValue(QStringLiteral("Player/aspect"), m_aspect);
-    settings.setValue(QStringLiteral("Player/repeat"), m_repeat);
-    settings.setValue(QStringLiteral("Player/shuffle"), m_shuffle);
 }
 
 void Player::setMpv(const char *name, const QVariant &value)

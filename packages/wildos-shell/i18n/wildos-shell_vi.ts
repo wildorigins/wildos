@@ -168,13 +168,6 @@
         </message>
     </context>
     <context>
-        <name>PhoneScreen</name>
-        <message>
-            <source>Phone %1</source>
-            <translation>Điện thoại %1</translation>
-        </message>
-    </context>
-    <context>
         <name>Savers</name>
         <message>
             <source>Wallpapers</source>

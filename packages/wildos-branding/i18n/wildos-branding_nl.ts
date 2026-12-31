@@ -1420,98 +1420,6 @@
             <comment>a protection</comment>
             <translation>Uit</translation>
         </message>
-        <message>
-            <source>Your phone locked</source>
-            <translation>Je telefoon is vergrendeld</translation>
-        </message>
-        <message>
-            <source>Unlock it to carry on</source>
-            <translation>Ontgrendel hem om verder te gaan</translation>
-        </message>
-        <message>
-            <source>Show again</source>
-            <translation>Opnieuw tonen</translation>
-        </message>
-        <message>
-            <source>Your phone said not now</source>
-            <translation>Op je telefoon is Niet nu gekozen</translation>
-        </message>
-        <message>
-            <source>Ask again</source>
-            <translation>Opnieuw vragen</translation>
-        </message>
-        <message>
-            <source>No answer on your phone</source>
-            <translation>Geen antwoord op je telefoon</translation>
-        </message>
-        <message>
-            <source>Stopped after 5 minutes</source>
-            <translation>Gestopt na 5 minuten</translation>
-        </message>
-        <message>
-            <source>Nobody was using it</source>
-            <translation>Niemand gebruikte hem</translation>
-        </message>
-        <message>
-            <source>Already showing on another PC</source>
-            <translation>Wordt al op een andere pc getoond</translation>
-        </message>
-        <message>
-            <source>Your phone can't ask you</source>
-            <translation>Je telefoon kan je niets vragen</translation>
-        </message>
-        <message>
-            <source>Allow notifications for Wild OS Link on it</source>
-            <translation>Sta er meldingen van Wild OS Link op toe</translation>
-        </message>
-        <message>
-            <source>That didn't work</source>
-            <translation>Dat is niet gelukt</translation>
-        </message>
-        <message>
-            <source>In its own window</source>
-            <translation>In een eigen venster</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Gebruik je telefoon vanaf hier</translation>
-        </message>
-        <message>
-            <source>Show screen</source>
-            <translation>Scherm tonen</translation>
-        </message>
-        <message>
-            <source>Tap Show on your phone</source>
-            <translation>Tik op Show op je telefoon</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Annuleren</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Afbeeldingen</translation>
-        </message>
-        <message>
-            <source>Files</source>
-            <translation>Bestanden</translation>
-        </message>
-        <message>
-            <source>Own window</source>
-            <translation>Eigen venster</translation>
-        </message>
-        <message>
-            <source>Saved</source>
-            <translation>Opgeslagen</translation>
-        </message>
-        <message>
-            <source>Screenshot</source>
-            <translation>Schermafbeelding</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>Stoppen</translation>
-        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1852,17 +1760,6 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>Geschiedenis van camera en microfoon</translation>
-        </message>
-    </context>
-    <context>
-        <name>LiveScreen</name>
-        <message>
-            <source>This app hides its screen</source>
-            <translation>Deze app verbergt zijn scherm</translation>
-        </message>
-        <message>
-            <source>It's still open on your phone. Carry on there, or go back home.</source>
-            <translation>De app is nog open op je telefoon. Ga daar verder of ga terug naar het startscherm.</translation>
         </message>
     </context>
     <context>
@@ -2370,21 +2267,6 @@
         </message>
     </context>
     <context>
-        <name>NavRow</name>
-        <message>
-            <source>Back</source>
-            <translation>Terug</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Startscherm</translation>
-        </message>
-        <message>
-            <source>Recent apps</source>
-            <translation>Recente apps</translation>
-        </message>
-    </context>
-    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2850,17 +2732,6 @@
         </message>
     </context>
     <context>
-        <name>ScreenWindow</name>
-        <message>
-            <source>Keep on top</source>
-            <translation>Bovenop houden</translation>
-        </message>
-        <message>
-            <source>Put back in the drawer</source>
-            <translation>Terug in het paneel</translation>
-        </message>
-    </context>
-    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -3086,77 +2957,6 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Probeer het anders te zeggen, of met minder woorden.</translation>
-        </message>
-    </context>
-    <context>
-        <name>SetupCard</name>
-        <message>
-            <source>Your phone didn't pair</source>
-            <translation>Je telefoon is niet gekoppeld</translation>
-        </message>
-        <message>
-            <source>Type this code on your phone</source>
-            <translation>Typ deze code op je telefoon</translation>
-        </message>
-        <message>
-            <source>Is this code on your phone?</source>
-            <translation>Staat deze code op je telefoon?</translation>
-        </message>
-        <message>
-            <source>Connecting</source>
-            <translation>Verbinden</translation>
-        </message>
-        <message>
-            <source>Now on your phone</source>
-            <translation>Nu op je telefoon</translation>
-        </message>
-        <message>
-            <source>Getting Bluetooth ready</source>
-            <translation>Bluetooth voorbereiden</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Gebruik je telefoon vanaf hier</translation>
-        </message>
-        <message>
-            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
-            <translation>Als deze pc al in de Bluetooth-instellingen van je telefoon staat, vergeet hem daar dan en probeer het opnieuw.</translation>
-        </message>
-        <message>
-            <source>Your phone is asking to pair over Bluetooth.</source>
-            <translation>Je telefoon vraagt om te koppelen via Bluetooth.</translation>
-        </message>
-        <message>
-            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
-            <translation>Tik op het bericht dat net op je telefoon is verschenen, kies Nieuw apparaat koppelen en daarna deze pc. Geen bericht? Open daar zelf de Bluetooth-instellingen.</translation>
-        </message>
-        <message>
-            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
-            <translation>Bekijk het scherm van je telefoon in dit paneel en gebruik het met je muis en toetsenbord. Beide hebben Bluetooth nodig en je hoeft maar één keer te koppelen.</translation>
-        </message>
-        <message>
-            <source>Not now</source>
-            <translation>Niet nu</translation>
-        </message>
-        <message>
-            <source>No</source>
-            <translation>Nee</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Annuleren</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>Instellen</translation>
-        </message>
-        <message>
-            <source>Try again</source>
-            <translation>Opnieuw proberen</translation>
-        </message>
-        <message>
-            <source>Yes, pair</source>
-            <translation>Ja, koppelen</translation>
         </message>
     </context>
     <context>
@@ -3844,45 +3644,6 @@
         </message>
     </context>
     <context>
-        <name>WatchNote</name>
-        <message>
-            <source>Bluetooth is off, so you can only watch.</source>
-            <translation>Bluetooth is uitgeschakeld, dus je kunt alleen kijken.</translation>
-        </message>
-        <message>
-            <source>This PC has no Bluetooth, so you can only watch.</source>
-            <translation>Deze pc heeft geen Bluetooth, dus je kunt alleen kijken.</translation>
-        </message>
-        <message>
-            <source>Pair over Bluetooth to use it from here.</source>
-            <translation>Koppel via Bluetooth om hem vanaf hier te gebruiken.</translation>
-        </message>
-        <message>
-            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
-            <translation>Je telefoon reageert niet via Bluetooth, dus je kunt alleen kijken.</translation>
-        </message>
-        <message>
-            <source>Bluetooth didn't start, so you can only watch.</source>
-            <translation>Bluetooth is niet gestart, dus je kunt alleen kijken.</translation>
-        </message>
-        <message>
-            <source>Connecting your mouse and keyboard</source>
-            <translation>Je muis en toetsenbord verbinden</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Inschakelen</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>Instellen</translation>
-        </message>
-        <message>
-            <source>Pair again</source>
-            <translation>Opnieuw koppelen</translation>
-        </message>
-    </context>
-    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -4231,6 +3992,14 @@
         <message>
             <source>Text editor</source>
             <translation>Teksteditor</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Documenten</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Afbeeldingen</translation>
         </message>
         <message>
             <source>Password manager</source>

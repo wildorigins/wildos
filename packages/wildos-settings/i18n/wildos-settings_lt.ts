@@ -1302,22 +1302,6 @@
             <source>Type it again</source>
             <translation>Įveskite dar kartą</translation>
         </message>
-        <message>
-            <source>Disk encryption</source>
-            <translation>Disko šifravimas</translation>
-        </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Šifruojama, o dauguma reklamų ir sekimo priemonių blokuojama visose programose</translation>
-        </message>
-        <message>
-            <source>Block ads in web browsers</source>
-            <translation>Blokuoti reklamas naršyklėse</translation>
-        </message>
-        <message>
-            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
-            <translation>Prideda „uBlock Origin“ į „Firefox“, „Chrome“ ir „Chromium“, kai jos bus atidarytos kitą kartą. „Brave“ reklamas jau blokuoja.</translation>
-        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -3528,10 +3512,6 @@
             <source>Videos</source>
             <translation>Vaizdo įrašai</translation>
         </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Vientisos spalvos</translation>
-        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -5260,14 +5240,6 @@
             <translation>Naudojant daugiau nei vieną ekraną</translation>
         </message>
         <message>
-            <source>Hold the pointer between displays</source>
-            <translation>Sulaikyti žymiklį tarp ekranų</translation>
-        </message>
-        <message>
-            <source>Stops it slipping onto the next display by accident</source>
-            <translation>Neleidžia jam netyčia nuslysti į gretimą ekraną</translation>
-        </message>
-        <message>
             <source>Multiple displays</source>
             <translation>Keli ekranai</translation>
         </message>
@@ -5579,161 +5551,6 @@
         <message>
             <source>Theme colour only</source>
             <translation>Tik temos spalva</translation>
-        </message>
-    </context>
-    <context>
-        <name>EncryptDiskCard</name>
-        <message>
-            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
-            <translation>Čia Wild OS išdėstyta keliuose diskuose, o tai galima užšifruoti tik įdiegus iš naujo.</translation>
-        </message>
-        <message>
-            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
-            <translation>Paleisties skaidinys per pilnas. Pašalinkite seną versiją skiltyje Sistema, Paleisties diskas ir vėl pažiūrėkite čia.</translation>
-        </message>
-        <message>
-            <source>The disk is almost full. Free some space and look here again.</source>
-            <translation>Diskas beveik pilnas. Atlaisvinkite vietos ir vėl pažiūrėkite čia.</translation>
-        </message>
-        <message>
-            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
-            <translation>Dėl šio disko išdėstymo jį galima užšifruoti tik iš naujo įdiegus Wild OS.</translation>
-        </message>
-        <message>
-            <source>Encrypting this disk, %1% done</source>
-            <translation>Šis diskas šifruojamas, atlikta %1 %</translation>
-        </message>
-        <message>
-            <source>Ready to start encrypting</source>
-            <translation>Paruošta pradėti šifravimą</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk</source>
-            <translation>Šifruoti šį diską</translation>
-        </message>
-        <message>
-            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
-            <translation>Toliau naudokitės kompiuteriu ir bet kada paleiskite jį iš naujo arba išjunkite. Šifravimas bus tęsiamas nuo ten, kur sustojo.</translation>
-        </message>
-        <message>
-            <source>It begins at the next start, once you've typed your new disk password.</source>
-            <translation>Šifravimas prasidės kitą kartą paleidus kompiuterį, kai įvesite naują disko slaptažodį.</translation>
-        </message>
-        <message>
-            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
-            <translation>Be šifravimo kiekvienas, paėmęs šį kompiuterį ar jo diską, gali skaityti jūsų failus. Kol diskas šifruojamas, galite toliau naudotis kompiuteriu.</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Įjungti</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Atšaukti</translation>
-        </message>
-        <message>
-            <source>Restart now</source>
-            <translation>Paleisti iš naujo dabar</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk?</source>
-            <translation>Šifruoti šį diską?</translation>
-        </message>
-        <message>
-            <source>Choose a disk password</source>
-            <translation>Pasirinkite disko slaptažodį</translation>
-        </message>
-        <message>
-            <source>Save your recovery key</source>
-            <translation>Išsaugokite atkūrimo raktą</translation>
-        </message>
-        <message>
-            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
-            <translation>Pirmiausia sukurkite atsarginę failų kopiją. Viskas, kas yra diske, bus perrašyta iš naujo, o jei diskas tuo metu sugestų, jo turinys gali būti prarastas.</translation>
-        </message>
-        <message>
-            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
-            <translation>Slaptažodį įvesite kaskart paleisdami kompiuterį. Jei prarasite ir slaptažodį, ir atkūrimo raktą, niekas negalės atgauti jūsų failų, net ir mes.</translation>
-        </message>
-        <message>
-            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
-            <translation>Jį įvesite paleisdami kompiuterį, prieš prisijungdami. Naudokite bent 8 simbolius.</translation>
-        </message>
-        <message>
-            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
-            <translation>Juo atrakinsite diską, jei pamiršite slaptažodį. Jis rodomas tik dabar, todėl užsirašykite jį arba atsispausdinkite ir laikykite atokiau nuo kompiuterio.</translation>
-        </message>
-        <message>
-            <source>Restart when it suits you. The next start asks for your new disk password.</source>
-            <translation>Paleiskite iš naujo, kai jums patogu. Kitą kartą paleidžiant bus prašoma naujo disko slaptažodžio.</translation>
-        </message>
-        <message>
-            <source>Encryption is off</source>
-            <translation>Šifravimas išjungtas</translation>
-        </message>
-        <message>
-            <source>Nothing on the disk was changed.</source>
-            <translation>Diske niekas nepakeista.</translation>
-        </message>
-        <message>
-            <source>Nothing was changed</source>
-            <translation>Niekas nepakeista</translation>
-        </message>
-        <message>
-            <source>My files are backed up</source>
-            <translation>Mano failų atsarginė kopija sukurta</translation>
-        </message>
-        <message>
-            <source>Plug the charger in first.</source>
-            <translation>Pirmiausia prijunkite įkroviklį.</translation>
-        </message>
-        <message>
-            <source>New disk password</source>
-            <translation>Naujas disko slaptažodis</translation>
-        </message>
-        <message>
-            <source>Type it again</source>
-            <translation>Įveskite dar kartą</translation>
-        </message>
-        <message>
-            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
-            <translation>Įveskite 3 ir 6 grupes iš savo kopijos, ne iš ekrano.</translation>
-        </message>
-        <message>
-            <source>Group 3</source>
-            <translation>3 grupė</translation>
-        </message>
-        <message>
-            <source>Group 6</source>
-            <translation>6 grupė</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>Spausdinti</translation>
-        </message>
-        <message>
-            <source>Wild OS recovery key</source>
-            <translation>Wild OS atkūrimo raktas</translation>
-        </message>
-        <message>
-            <source>Made on %1.</source>
-            <translation>Sukurta %1.</translation>
-        </message>
-        <message>
-            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
-            <translation>Šis raktas pats vienas atidaro užšifruotą diską. Laikykite jį atokiau nuo kompiuterio, geriausia dviejose vietose, ir jo nefotografuokite.</translation>
-        </message>
-        <message>
-            <source>Getting ready. This takes about a minute.</source>
-            <translation>Ruošiamasi. Tai trunka apie minutę.</translation>
-        </message>
-        <message>
-            <source>Finish</source>
-            <translation>Baigti</translation>
-        </message>
-        <message>
-            <source>Next</source>
-            <translation>Toliau</translation>
         </message>
     </context>
     <context>
@@ -13477,14 +13294,6 @@
             <source>Show the saved keys</source>
             <translation>Rodyti įrašytus raktus</translation>
         </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Šifruojama, o dauguma reklamų ir sekimo priemonių blokuojama visose programose</translation>
-        </message>
-        <message>
-            <source>AdGuard encrypted</source>
-            <translation>AdGuard šifruotas</translation>
-        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -15480,14 +15289,6 @@
             <source>App windows</source>
             <translation>Programų langai</translation>
         </message>
-        <message>
-            <source>Show an app's icon while it opens</source>
-            <translation>Rodyti atidaromos programos piktogramą</translation>
-        </message>
-        <message>
-            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
-            <translation>Ekrano viduryje, kiekvienai programai, kuriai reikia akimirkos. Kai kurios „Wild OS“ programos ją rodo visada.</translation>
-        </message>
     </context>
     <context>
         <name>PhoneLink</name>
@@ -15762,30 +15563,6 @@
             <source>Get the Android app</source>
             <translation>Gauti „Android“ programą</translation>
         </message>
-        <message>
-            <source>Connected over your VPN, battery %1%</source>
-            <translation>Prisijungęs per jūsų VPN, akumuliatorius %1%</translation>
-        </message>
-        <message>
-            <source>Connected over your VPN</source>
-            <translation>Prisijungęs per jūsų VPN</translation>
-        </message>
-        <message>
-            <source>See and use the agents on one PC from the other</source>
-            <translation>Matykite ir naudokite vieno kompiuterio agentus iš kito</translation>
-        </message>
-        <message>
-            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
-            <translation>Matykite šio kompiuterio agentus ir atsakykite jiems iš telefono. Įjunkite tai ir telefono programėlėje</translation>
-        </message>
-        <message>
-            <source>Texts on %1 too</source>
-            <translation>Žinutės ir %1</translation>
-        </message>
-        <message>
-            <source>Read and answer them there. What you read on one is read on the other</source>
-            <translation>Skaitykite ir atsakykite ten. Ką perskaitote viename, bus perskaityta ir kitame</translation>
-        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -15827,57 +15604,6 @@
         <message>
             <source>Wild OS could not remove the PIN. Try again in a moment.</source>
             <translation>Wild OS nepavyko pašalinti PIN kodo. Po akimirkos bandykite dar kartą.</translation>
-        </message>
-    </context>
-    <context>
-        <name>PlainColours</name>
-        <message>
-            <source>Black</source>
-            <translation>Juoda</translation>
-        </message>
-        <message>
-            <source>Grey</source>
-            <translation>Pilka</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Mėlyna</translation>
-        </message>
-        <message>
-            <source>Teal</source>
-            <translation>Žalsvai mėlyna</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Žalia</translation>
-        </message>
-        <message>
-            <source>Purple</source>
-            <translation>Violetinė</translation>
-        </message>
-        <message>
-            <source>Pink</source>
-            <translation>Rožinė</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Raudona</translation>
-        </message>
-        <message>
-            <source>Orange</source>
-            <translation>Oranžinė</translation>
-        </message>
-        <message>
-            <source>White</source>
-            <translation>Balta</translation>
-        </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Vientisos spalvos</translation>
-        </message>
-        <message>
-            <source>Your own colour</source>
-            <translation>Jūsų pačių spalva</translation>
         </message>
     </context>
     <context>
@@ -18090,6 +17816,14 @@
             <translation>Čia nieko daryti nereikia</translation>
         </message>
         <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation>Disko šifravimas vietoje kol kas negalimas</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation>Bet kas, paėmęs šį kompiuterį, gali perskaityti, kas jame yra. Tolesni veiksmai vis tiek padeda, kol jis įjungtas, o iš naujo įdiegus Wild OS su įjungtu šifravimu jis bus visiškai apsaugotas.</translation>
+        </message>
+        <message>
             <source>Status</source>
             <translation>Būsena</translation>
         </message>
@@ -18144,14 +17878,6 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Šifravimas apsaugo atvėsusį kompiuterį. Miegančio ar užrakinto kompiuterio raktas vis dar yra atmintyje, ir tai vėliau sutvarko Visiškas užrakinimas ir šaltasis miegas.</translation>
-        </message>
-        <message>
-            <source>You can turn it on under Advanced protection</source>
-            <translation>Galite jį įjungti skiltyje Išplėstinė apsauga</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
-            <translation>Kiekvienas, paėmęs šį kompiuterį, gali skaityti, kas jame yra. Tolesni veiksmai vis tiek padeda, kol kompiuteris įjungtas. Kad visiškai jį apsaugotumėte, užverkite šį langą ir pasirinkite Šifruoti šį diską.</translation>
         </message>
     </context>
     <context>
@@ -19727,6 +19453,10 @@
             <translation>Wild OS paleista iš diegimo laikmenos, todėl šiame kompiuteryje dar niekas nesaugoma. Šifravimas siūlomas diegiant.</translation>
         </message>
         <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
+            <translation>Jūsų failai neužšifruoti, todėl juos gali perskaityti kiekvienas, turintis šio kompiuterio diską. Šifravimą galima nustatyti tik diegiant Wild OS: kad jį įjungtumėte, sukurkite failų atsarginę kopiją ir įdiekite Wild OS iš naujo pažymėję „Šifruoti Wild OS“.</translation>
+        </message>
+        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Įdiegti visi šiam kompiuteriui prieinami saugos naujinimai.</translation>
         </message>
@@ -19861,10 +19591,6 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Viskas, ką tikrina Wild OS, tvarkoje.</translation>
-        </message>
-        <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
-            <translation>Jūsų failai neužšifruoti, todėl juos galėtų skaityti kiekvienas, turintis šio kompiuterio diską. Šifravimą galite įjungti skiltyje Privatumas ir sauga, Išplėstinė apsauga ir, kol diskas šifruojamas, toliau naudotis kompiuteriu.</translation>
         </message>
     </context>
     <context>
@@ -20631,10 +20357,6 @@
     <context>
         <name>Scripts</name>
         <message>
-            <source>Let %1 change your background?</source>
-            <translation>Leisti programai %1 pakeisti jūsų foną?</translation>
-        </message>
-        <message>
             <source>Drivers installed</source>
             <translation>Tvarkyklės įdiegtos</translation>
         </message>
@@ -20885,14 +20607,6 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Kai šis kompiuteris paskutinį kartą buvo įjungtas, jūsų vaizdo plokštė nustojo reaguoti. Wild OS pakeitė nustatymą, kuris gali būti to priežastis. Paleiskite iš naujo, kad naudotumėte naują nustatymą.</translation>
-        </message>
-        <message>
-            <source>Allow</source>
-            <translation>Leisti</translation>
-        </message>
-        <message>
-            <source>Don't allow</source>
-            <translation>Neleisti</translation>
         </message>
     </context>
     <context>
@@ -23510,10 +23224,6 @@
             <source>No pen or touch input</source>
             <translation>Nėra rašiklio ar lietimo įvesties</translation>
         </message>
-        <message>
-            <source>Plain colour</source>
-            <translation>Vientisa spalva</translation>
-        </message>
     </context>
     <context>
         <name>TaskbarPage</name>
@@ -23850,6 +23560,10 @@
             <translation>Kiek darbalaukio matosi pro užduočių juostą</translation>
         </message>
         <message>
+            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
+            <translation>Kad tai naudotumėte, skiltyje Parametrai, Suasmeninimas įjunkite Skaidrumo efektus.</translation>
+        </message>
+        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23876,38 +23590,6 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>Tokioje mažoje užduočių juostoje telpa tik laikas</translation>
-        </message>
-        <message>
-            <source>Taskbar background</source>
-            <translation>Užduočių juostos fonas</translation>
-        </message>
-        <message>
-            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
-            <translation>Išjunkite, kad matytumėte tik piktogramas ir laikrodį tiesiai ant darbalaukio</translation>
-        </message>
-        <message>
-            <source>Show each window separately</source>
-            <translation>Rodyti kiekvieną langą atskirai</translation>
-        </message>
-        <message>
-            <source>Every open window gets its own button. When off, an app's windows share one</source>
-            <translation>Kiekvienas atidarytas langas turi savo mygtuką. Išjungus vienos programos langai dalijasi vienu</translation>
-        </message>
-        <message>
-            <source>Show window names</source>
-            <translation>Rodyti langų pavadinimus</translation>
-        </message>
-        <message>
-            <source>A taskbar on the left or right only has room for icons</source>
-            <translation>Kairėje ar dešinėje esančioje užduočių juostoje telpa tik piktogramos</translation>
-        </message>
-        <message>
-            <source>Needs each window shown separately</source>
-            <translation>Reikia, kad kiekvienas langas būtų rodomas atskirai</translation>
-        </message>
-        <message>
-            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
-            <translation>Šalia kiekvieno lango piktogramos. Jie trumpėja, kai užduočių juosta prisipildo</translation>
         </message>
     </context>
     <context>

@@ -1420,98 +1420,6 @@
             <comment>a protection</comment>
             <translation>Ei käytössä</translation>
         </message>
-        <message>
-            <source>Your phone locked</source>
-            <translation>Puhelimesi lukittui</translation>
-        </message>
-        <message>
-            <source>Unlock it to carry on</source>
-            <translation>Jatka avaamalla sen lukitus</translation>
-        </message>
-        <message>
-            <source>Show again</source>
-            <translation>Näytä uudelleen</translation>
-        </message>
-        <message>
-            <source>Your phone said not now</source>
-            <translation>Puhelimesi vastasi, että ei nyt</translation>
-        </message>
-        <message>
-            <source>Ask again</source>
-            <translation>Pyydä uudelleen</translation>
-        </message>
-        <message>
-            <source>No answer on your phone</source>
-            <translation>Puhelimessasi ei vastattu</translation>
-        </message>
-        <message>
-            <source>Stopped after 5 minutes</source>
-            <translation>Pysäytetty 5 minuutin jälkeen</translation>
-        </message>
-        <message>
-            <source>Nobody was using it</source>
-            <translation>Kukaan ei käyttänyt sitä</translation>
-        </message>
-        <message>
-            <source>Already showing on another PC</source>
-            <translation>Näkyy jo toisessa tietokoneessa</translation>
-        </message>
-        <message>
-            <source>Your phone can't ask you</source>
-            <translation>Puhelimesi ei voi kysyä sinulta</translation>
-        </message>
-        <message>
-            <source>Allow notifications for Wild OS Link on it</source>
-            <translation>Salli siinä Wild OS Linkin ilmoitukset</translation>
-        </message>
-        <message>
-            <source>That didn't work</source>
-            <translation>Se ei onnistunut</translation>
-        </message>
-        <message>
-            <source>In its own window</source>
-            <translation>Omassa ikkunassaan</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Käytä puhelintasi täältä</translation>
-        </message>
-        <message>
-            <source>Show screen</source>
-            <translation>Näytä näyttö</translation>
-        </message>
-        <message>
-            <source>Tap Show on your phone</source>
-            <translation>Napauta puhelimessasi Show</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Peruuta</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Kuvat</translation>
-        </message>
-        <message>
-            <source>Files</source>
-            <translation>Tiedostot</translation>
-        </message>
-        <message>
-            <source>Own window</source>
-            <translation>Oma ikkuna</translation>
-        </message>
-        <message>
-            <source>Saved</source>
-            <translation>Tallennettu</translation>
-        </message>
-        <message>
-            <source>Screenshot</source>
-            <translation>Näyttökuva</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>Pysäytä</translation>
-        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1852,17 +1760,6 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>Kameran ja mikrofonin historia</translation>
-        </message>
-    </context>
-    <context>
-        <name>LiveScreen</name>
-        <message>
-            <source>This app hides its screen</source>
-            <translation>Tämä sovellus piilottaa näyttönsä</translation>
-        </message>
-        <message>
-            <source>It's still open on your phone. Carry on there, or go back home.</source>
-            <translation>Se on yhä auki puhelimessasi. Jatka siellä tai palaa aloitusnäytölle.</translation>
         </message>
     </context>
     <context>
@@ -2370,21 +2267,6 @@
         </message>
     </context>
     <context>
-        <name>NavRow</name>
-        <message>
-            <source>Back</source>
-            <translation>Takaisin</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Aloitusnäyttö</translation>
-        </message>
-        <message>
-            <source>Recent apps</source>
-            <translation>Viimeisimmät sovellukset</translation>
-        </message>
-    </context>
-    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2850,17 +2732,6 @@
         </message>
     </context>
     <context>
-        <name>ScreenWindow</name>
-        <message>
-            <source>Keep on top</source>
-            <translation>Pidä päällimmäisenä</translation>
-        </message>
-        <message>
-            <source>Put back in the drawer</source>
-            <translation>Palauta paneeliin</translation>
-        </message>
-    </context>
-    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -3086,77 +2957,6 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Kokeile sanoa se toisin tai lyhyemmin.</translation>
-        </message>
-    </context>
-    <context>
-        <name>SetupCard</name>
-        <message>
-            <source>Your phone didn't pair</source>
-            <translation>Puhelimesi pariliitos epäonnistui</translation>
-        </message>
-        <message>
-            <source>Type this code on your phone</source>
-            <translation>Kirjoita tämä koodi puhelimeesi</translation>
-        </message>
-        <message>
-            <source>Is this code on your phone?</source>
-            <translation>Näkyykö tämä koodi puhelimessasi?</translation>
-        </message>
-        <message>
-            <source>Connecting</source>
-            <translation>Yhdistetään</translation>
-        </message>
-        <message>
-            <source>Now on your phone</source>
-            <translation>Nyt puhelimessasi</translation>
-        </message>
-        <message>
-            <source>Getting Bluetooth ready</source>
-            <translation>Valmistellaan Bluetoothia</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Käytä puhelintasi täältä</translation>
-        </message>
-        <message>
-            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
-            <translation>Jos tämä tietokone on jo puhelimesi Bluetooth-asetuksissa, unohda se siellä ja yritä uudelleen.</translation>
-        </message>
-        <message>
-            <source>Your phone is asking to pair over Bluetooth.</source>
-            <translation>Puhelimesi pyytää pariliitosta Bluetoothin kautta.</translation>
-        </message>
-        <message>
-            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
-            <translation>Napauta siihen juuri tullutta viestiä, valitse ”Muodosta uusi laitepari” ja sitten tämä tietokone. Eikö viestiä näy? Avaa siellä Bluetooth-asetukset itse.</translation>
-        </message>
-        <message>
-            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
-            <translation>Katso puhelimesi näyttöä tässä paneelissa ja käytä sitä hiirellä ja näppäimistöllä. Bluetoothin on oltava käytössä molemmissa, ja pariliitos tehdään vain kerran.</translation>
-        </message>
-        <message>
-            <source>Not now</source>
-            <translation>Ei nyt</translation>
-        </message>
-        <message>
-            <source>No</source>
-            <translation>Ei</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Peruuta</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>Määritä</translation>
-        </message>
-        <message>
-            <source>Try again</source>
-            <translation>Yritä uudelleen</translation>
-        </message>
-        <message>
-            <source>Yes, pair</source>
-            <translation>Kyllä, muodosta pari</translation>
         </message>
     </context>
     <context>
@@ -3844,45 +3644,6 @@
         </message>
     </context>
     <context>
-        <name>WatchNote</name>
-        <message>
-            <source>Bluetooth is off, so you can only watch.</source>
-            <translation>Bluetooth on pois käytöstä, joten voit vain katsella.</translation>
-        </message>
-        <message>
-            <source>This PC has no Bluetooth, so you can only watch.</source>
-            <translation>Tässä tietokoneessa ei ole Bluetoothia, joten voit vain katsella.</translation>
-        </message>
-        <message>
-            <source>Pair over Bluetooth to use it from here.</source>
-            <translation>Muodosta Bluetooth-pariliitos, niin voit käyttää sitä täältä.</translation>
-        </message>
-        <message>
-            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
-            <translation>Puhelimesi ei vastaa Bluetoothin kautta, joten voit vain katsella.</translation>
-        </message>
-        <message>
-            <source>Bluetooth didn't start, so you can only watch.</source>
-            <translation>Bluetooth ei käynnistynyt, joten voit vain katsella.</translation>
-        </message>
-        <message>
-            <source>Connecting your mouse and keyboard</source>
-            <translation>Yhdistetään hiirtä ja näppäimistöä</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Ota käyttöön</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>Määritä</translation>
-        </message>
-        <message>
-            <source>Pair again</source>
-            <translation>Muodosta pari uudelleen</translation>
-        </message>
-    </context>
-    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -4231,6 +3992,14 @@
         <message>
             <source>Text editor</source>
             <translation>Tekstieditori</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Asiakirjat</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Kuvat</translation>
         </message>
         <message>
             <source>Password manager</source>

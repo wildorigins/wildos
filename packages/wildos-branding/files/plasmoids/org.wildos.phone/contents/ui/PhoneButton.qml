@@ -51,7 +51,7 @@ MouseArea {
             enabled: button.containsMouse
             ColorAnimation { duration: UI.Style.hoverDuration }
         }
-        color: button.pressed ? UI.BarStyle.surfacePressed : button.phone.expanded ? UI.BarStyle.surfaceSelected : button.containsMouse ? UI.BarStyle.surfaceHover : UI.BarStyle.surfaceHoverClear
+        color: button.pressed ? UI.Style.surfacePressed : button.phone.expanded ? UI.Style.surfaceSelected : button.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
     }
 
     UI.Icon {
@@ -59,7 +59,7 @@ MouseArea {
         name: "phone"
         size: 17 * button.s
         strokeWidth: 1.9
-        color: UI.BarStyle.dark ? "#ffffff" : UI.BarStyle.iconInk
+        color: UI.Style.dark ? "#ffffff" : UI.Style.iconInk
         opacity: button.phone.link.reachable ? 1 : 0.55
     }
 }

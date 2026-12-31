@@ -1302,22 +1302,6 @@
             <source>Type it again</source>
             <translation>Vnesite ga znova</translation>
         </message>
-        <message>
-            <source>Disk encryption</source>
-            <translation>Šifriranje diska</translation>
-        </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Šifrirano, večina oglasov in sledilnikov pa je blokirana v vseh aplikacijah</translation>
-        </message>
-        <message>
-            <source>Block ads in web browsers</source>
-            <translation>Blokiraj oglase v spletnih brskalnikih</translation>
-        </message>
-        <message>
-            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
-            <translation>Doda uBlock Origin v Firefox, Chrome in Chromium, ko se naslednjič odprejo. Brave oglase že blokira.</translation>
-        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -3530,10 +3514,6 @@
             <source>Videos</source>
             <translation>Videoposnetki</translation>
         </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Enobarvna ozadja</translation>
-        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -5263,14 +5243,6 @@
             <translation>Z več zasloni</translation>
         </message>
         <message>
-            <source>Hold the pointer between displays</source>
-            <translation>Zadrži kazalec med zasloni</translation>
-        </message>
-        <message>
-            <source>Stops it slipping onto the next display by accident</source>
-            <translation>Prepreči, da bi pomotoma zdrsnil na sosednji zaslon</translation>
-        </message>
-        <message>
             <source>Multiple displays</source>
             <translation>Več zaslonov</translation>
         </message>
@@ -5582,161 +5554,6 @@
         <message>
             <source>Theme colour only</source>
             <translation>Samo barva teme</translation>
-        </message>
-    </context>
-    <context>
-        <name>EncryptDiskCard</name>
-        <message>
-            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
-            <translation>Wild OS je tu razporejen na več diskov, takšno postavitev pa je mogoče šifrirati samo z vnovično namestitvijo.</translation>
-        </message>
-        <message>
-            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
-            <translation>Zagonski razdelek je preveč poln. Odstranite staro različico v Sistem &gt; Zagonski disk in znova poglejte sem.</translation>
-        </message>
-        <message>
-            <source>The disk is almost full. Free some space and look here again.</source>
-            <translation>Disk je skoraj poln. Sprostite nekaj prostora in znova poglejte sem.</translation>
-        </message>
-        <message>
-            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
-            <translation>Ta disk je razdeljen tako, da ga je mogoče šifrirati samo z vnovično namestitvijo sistema Wild OS.</translation>
-        </message>
-        <message>
-            <source>Encrypting this disk, %1% done</source>
-            <translation>Šifriranje tega diska, dokončano %1 %</translation>
-        </message>
-        <message>
-            <source>Ready to start encrypting</source>
-            <translation>Vse je pripravljeno na začetek šifriranja</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk</source>
-            <translation>Šifriraj ta disk</translation>
-        </message>
-        <message>
-            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
-            <translation>Računalnik uporabljajte naprej in ga znova zaženite ali izklopite, kadar želite. Šifriranje se nadaljuje tam, kjer se je ustavilo.</translation>
-        </message>
-        <message>
-            <source>It begins at the next start, once you've typed your new disk password.</source>
-            <translation>Šifriranje se začne ob naslednjem zagonu, ko vnesete novo geslo diska.</translation>
-        </message>
-        <message>
-            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
-            <translation>Brez šifriranja lahko vsak, ki vzame ta računalnik ali njegov pogon, prebere vaše datoteke. Med šifriranjem lahko računalnik uporabljate naprej.</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Vklopi</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Prekliči</translation>
-        </message>
-        <message>
-            <source>Restart now</source>
-            <translation>Znova zaženi zdaj</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk?</source>
-            <translation>Želite šifrirati ta disk?</translation>
-        </message>
-        <message>
-            <source>Choose a disk password</source>
-            <translation>Izberite geslo diska</translation>
-        </message>
-        <message>
-            <source>Save your recovery key</source>
-            <translation>Shranite obnovitveni ključ</translation>
-        </message>
-        <message>
-            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
-            <translation>Najprej varnostno kopirajte svoje datoteke. Vse na disku se zapiše na novo. Če pogon med tem odpove, lahko izgubite, kar je na njem.</translation>
-        </message>
-        <message>
-            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
-            <translation>Geslo boste vnašali ob vsakem zagonu računalnika. Če izgubite tako geslo kot obnovitveni ključ, vaših datotek ne more povrniti nihče, niti mi.</translation>
-        </message>
-        <message>
-            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
-            <translation>Vnašali ga boste ob zagonu računalnika, pred prijavo. Uporabite vsaj 8 znakov.</translation>
-        </message>
-        <message>
-            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
-            <translation>Ključ odpre disk, če pozabite geslo. Prikazan je samo zdaj, zato si ga zapišite ali natisnite in ga hranite stran od računalnika.</translation>
-        </message>
-        <message>
-            <source>Restart when it suits you. The next start asks for your new disk password.</source>
-            <translation>Znova zaženite, ko vam ustreza. Ob naslednjem zagonu bo zahtevano novo geslo diska.</translation>
-        </message>
-        <message>
-            <source>Encryption is off</source>
-            <translation>Šifriranje je izklopljeno</translation>
-        </message>
-        <message>
-            <source>Nothing on the disk was changed.</source>
-            <translation>Na disku se ni nič spremenilo.</translation>
-        </message>
-        <message>
-            <source>Nothing was changed</source>
-            <translation>Nič ni bilo spremenjeno</translation>
-        </message>
-        <message>
-            <source>My files are backed up</source>
-            <translation>Moje datoteke so varnostno kopirane</translation>
-        </message>
-        <message>
-            <source>Plug the charger in first.</source>
-            <translation>Najprej priključite polnilnik.</translation>
-        </message>
-        <message>
-            <source>New disk password</source>
-            <translation>Novo geslo diska</translation>
-        </message>
-        <message>
-            <source>Type it again</source>
-            <translation>Vnesite ga znova</translation>
-        </message>
-        <message>
-            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
-            <translation>Vnesite skupini 3 in 6 iz svoje kopije, ne z zaslona.</translation>
-        </message>
-        <message>
-            <source>Group 3</source>
-            <translation>Skupina 3</translation>
-        </message>
-        <message>
-            <source>Group 6</source>
-            <translation>Skupina 6</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>Natisni</translation>
-        </message>
-        <message>
-            <source>Wild OS recovery key</source>
-            <translation>Obnovitveni ključ za Wild OS</translation>
-        </message>
-        <message>
-            <source>Made on %1.</source>
-            <translation>Ustvarjeno %1.</translation>
-        </message>
-        <message>
-            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
-            <translation>Ta ključ sam odpre šifrirani disk. Hranite ga stran od računalnika, najbolje na dveh mestih, in ga ne fotografirajte.</translation>
-        </message>
-        <message>
-            <source>Getting ready. This takes about a minute.</source>
-            <translation>Pripravljanje. To traja približno minuto.</translation>
-        </message>
-        <message>
-            <source>Finish</source>
-            <translation>Dokončaj</translation>
-        </message>
-        <message>
-            <source>Next</source>
-            <translation>Naprej</translation>
         </message>
     </context>
     <context>
@@ -13485,14 +13302,6 @@
             <source>Show the saved keys</source>
             <translation>Pokaži shranjene ključe</translation>
         </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Šifrirano, večina oglasov in sledilnikov pa je blokirana v vseh aplikacijah</translation>
-        </message>
-        <message>
-            <source>AdGuard encrypted</source>
-            <translation>Šifriran AdGuard</translation>
-        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -15488,14 +15297,6 @@
             <source>App windows</source>
             <translation>Okna aplikacij</translation>
         </message>
-        <message>
-            <source>Show an app's icon while it opens</source>
-            <translation>Pokaži ikono aplikacije med odpiranjem</translation>
-        </message>
-        <message>
-            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
-            <translation>Na sredini zaslona, za vsako aplikacijo, ki potrebuje trenutek. Nekatere aplikacije Wild OS jo pokažejo vedno.</translation>
-        </message>
     </context>
     <context>
         <name>PhoneLink</name>
@@ -15770,30 +15571,6 @@
             <source>Get the Android app</source>
             <translation>Prenesi aplikacijo za Android</translation>
         </message>
-        <message>
-            <source>Connected over your VPN, battery %1%</source>
-            <translation>Povezan prek vašega omrežja VPN, baterija %1 %</translation>
-        </message>
-        <message>
-            <source>Connected over your VPN</source>
-            <translation>Povezan prek vašega omrežja VPN</translation>
-        </message>
-        <message>
-            <source>See and use the agents on one PC from the other</source>
-            <translation>Oglejte si in uporabljajte agente enega računalnika z drugega</translation>
-        </message>
-        <message>
-            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
-            <translation>Oglejte si agente tega računalnika in jim odgovorite s telefona. Vklopite to tudi v aplikaciji v telefonu</translation>
-        </message>
-        <message>
-            <source>Texts on %1 too</source>
-            <translation>Sporočila tudi v %1</translation>
-        </message>
-        <message>
-            <source>Read and answer them there. What you read on one is read on the other</source>
-            <translation>Berite jih in odgovarjajte tam. Kar preberete v enem, je prebrano tudi v drugem</translation>
-        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -15835,57 +15612,6 @@
         <message>
             <source>Wild OS could not remove the PIN. Try again in a moment.</source>
             <translation>Wild OS ni mogel odstraniti PIN-a. Čez trenutek poskusite znova.</translation>
-        </message>
-    </context>
-    <context>
-        <name>PlainColours</name>
-        <message>
-            <source>Black</source>
-            <translation>Črna</translation>
-        </message>
-        <message>
-            <source>Grey</source>
-            <translation>Siva</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Modra</translation>
-        </message>
-        <message>
-            <source>Teal</source>
-            <translation>Modrozelena</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Zelena</translation>
-        </message>
-        <message>
-            <source>Purple</source>
-            <translation>Vijolična</translation>
-        </message>
-        <message>
-            <source>Pink</source>
-            <translation>Rožnata</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Rdeča</translation>
-        </message>
-        <message>
-            <source>Orange</source>
-            <translation>Oranžna</translation>
-        </message>
-        <message>
-            <source>White</source>
-            <translation>Bela</translation>
-        </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Enobarvna ozadja</translation>
-        </message>
-        <message>
-            <source>Your own colour</source>
-            <translation>Vaša lastna barva</translation>
         </message>
     </context>
     <context>
@@ -18105,6 +17831,14 @@
             <translation>Tu ni ničesar za narediti</translation>
         </message>
         <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation>Šifriranje obstoječega diska še ni na voljo</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation>Vsakdo, ki vzame ta računalnik, lahko prebere, kar je na njem. Naslednji koraki še vedno pomagajo, ko je vklopljen, ponovna namestitev sistema Wild OS z vklopljenim šifriranjem pa ga v celoti zaščiti.</translation>
+        </message>
+        <message>
             <source>Status</source>
             <translation>Stanje</translation>
         </message>
@@ -18159,14 +17893,6 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Šifriranje ščiti hladen računalnik. Ko spi ali je zaklenjen, je ključ še vedno v pomnilniku, kar pozneje odpravita Zaklep in hladno spanje.</translation>
-        </message>
-        <message>
-            <source>You can turn it on under Advanced protection</source>
-            <translation>Šifriranje lahko vklopite v razdelku Napredna zaščita</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
-            <translation>Vsak, ki vzame ta računalnik, lahko prebere, kar je v njem. Naslednji koraki vseeno pomagajo, dokler je računalnik vklopljen. Če ga želite popolnoma zaščititi, zaprite to okno in izberite „Šifriraj ta disk“.</translation>
         </message>
     </context>
     <context>
@@ -19742,6 +19468,10 @@
             <translation>Wild OS izvajate z namestitvenega medija, zato se v tem računalniku še nič ne shranjuje. Šifriranje je ponujeno ob namestitvi.</translation>
         </message>
         <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
+            <translation>Vaše datoteke niso šifrirane, zato jih lahko prebere vsak, ki ima pogon tega računalnika. Šifriranje je mogoče nastaviti samo med nameščanjem sistema Wild OS: če ga želite vklopiti, varnostno kopirajte datoteke in znova namestite Wild OS z označeno možnostjo „Šifriraj Wild OS“.</translation>
+        </message>
+        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Vse varnostne posodobitve, ki so na voljo za ta računalnik, so nameščene.</translation>
         </message>
@@ -19876,10 +19606,6 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Vse, kar Wild OS preveri, je v redu.</translation>
-        </message>
-        <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
-            <translation>Vaše datoteke niso šifrirane, zato jih lahko prebere vsak, ki ima pogon tega računalnika. Šifriranje lahko vklopite v Zasebnost in varnost &gt; Napredna zaščita, računalnik pa lahko med šifriranjem uporabljate naprej.</translation>
         </message>
     </context>
     <context>
@@ -20646,10 +20372,6 @@
     <context>
         <name>Scripts</name>
         <message>
-            <source>Let %1 change your background?</source>
-            <translation>Ali želite aplikaciji %1 dovoliti, da spremeni vaše ozadje?</translation>
-        </message>
-        <message>
             <source>Drivers installed</source>
             <translation>Gonilniki so nameščeni</translation>
         </message>
@@ -20900,14 +20622,6 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Grafična kartica se je prenehala odzivati, ko je bil ta računalnik nazadnje vklopljen. Wild OS je spremenil nastavitev, ki lahko to povzroča. Znova zaženite za uporabo nove nastavitve.</translation>
-        </message>
-        <message>
-            <source>Allow</source>
-            <translation>Dovoli</translation>
-        </message>
-        <message>
-            <source>Don't allow</source>
-            <translation>Ne dovoli</translation>
         </message>
     </context>
     <context>
@@ -23525,10 +23239,6 @@
             <source>No pen or touch input</source>
             <translation>Ni vnosa s peresom ali dotikom</translation>
         </message>
-        <message>
-            <source>Plain colour</source>
-            <translation>Enobarvno</translation>
-        </message>
     </context>
     <context>
         <name>TaskbarPage</name>
@@ -23865,6 +23575,10 @@
             <translation>Koliko namizja se vidi skozi opravilno vrstico</translation>
         </message>
         <message>
+            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
+            <translation>Za uporabo vklopite učinke prosojnosti v Nastavitve, Prilagajanje.</translation>
+        </message>
+        <message>
             <source>%1%</source>
             <translation>%1 %</translation>
         </message>
@@ -23891,38 +23605,6 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>V tako majhni opravilni vrstici je prostor samo za uro</translation>
-        </message>
-        <message>
-            <source>Taskbar background</source>
-            <translation>Ozadje opravilne vrstice</translation>
-        </message>
-        <message>
-            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
-            <translation>Izklopite ga, da vidite samo ikone in uro neposredno na namizju</translation>
-        </message>
-        <message>
-            <source>Show each window separately</source>
-            <translation>Pokaži vsako okno posebej</translation>
-        </message>
-        <message>
-            <source>Every open window gets its own button. When off, an app's windows share one</source>
-            <translation>Vsako odprto okno dobi svoj gumb. Ko je izklopljeno, si okna ene aplikacije delijo enega</translation>
-        </message>
-        <message>
-            <source>Show window names</source>
-            <translation>Pokaži imena oken</translation>
-        </message>
-        <message>
-            <source>A taskbar on the left or right only has room for icons</source>
-            <translation>Opravilna vrstica na levi ali desni ima prostor le za ikone</translation>
-        </message>
-        <message>
-            <source>Needs each window shown separately</source>
-            <translation>Vsako okno mora biti prikazano posebej</translation>
-        </message>
-        <message>
-            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
-            <translation>Ob ikoni vsakega okna. Skrajšajo se, ko se opravilna vrstica napolni</translation>
         </message>
     </context>
     <context>

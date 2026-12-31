@@ -524,7 +524,6 @@ class Service:
         # Graphics devices change hands one at a time (hand_over_early beside
         # a cold start).
         self.graphics_lock = threading.Lock()
-        self.apps_mark = None
         self.link = guestlink.GuestLink(self.guest_event, self.guest_state)
         self.usb = usb.UsbManager(self)
         self.internet = reach.InternetAccess(self, log)
@@ -1088,9 +1087,6 @@ class Service:
 
         dbusutil.in_thread(work, done=finished)
 
-    def on_hard_disk(self):
-        return setup.slow_disk(existing.DISK if self.state.get("existing") else setup.DISK)
-
     def match_cpus(self):
         """Windows' processors, their pinning and its disk thread
         (cpus.plan), brought in line with the host at every cold start:
@@ -1103,7 +1099,7 @@ class Service:
         except virsh.VirshError as e:
             log("processor count:", e)
             return
-        shaped = cpus.safe_disk(cpus.shape_xml(xml, p), slow=self.on_hard_disk())
+        shaped = cpus.safe_disk(cpus.shape_xml(xml, p))
         if shaped == xml:
             self.graphics_safely()
             return
@@ -1420,7 +1416,6 @@ class Service:
             if isinstance(edition, str) and edition != self.state.get("edition"):
                 self.state["edition"] = edition[:40]
                 self.save_state()
-            self.note_apps((self.link.hello or {}).get("apps"))
             theme = self.state.get("theme")
             if theme:
                 self.link.send(dict(theme, type="theme"))
@@ -1504,8 +1499,6 @@ class Service:
         time no Windows app is open, as for a new memory limit."""
         if self.state.get("setting_up") or self.upkeep_running:
             return
-        if self.tell_disk():
-            return
         for name in UPKEEP_SCRIPTS:
             if name == "tune" and not self.state.get("tune"):
                 continue
@@ -1531,33 +1524,6 @@ class Service:
             if want and self.state.get(name) != want:
                 self.run_upkeep(name, script, want)
                 return
-
-    def tell_disk(self):
-        """Leaves word in Windows when it is on a hard disk, or no longer is,
-        for tune.ps1: Windows sees a virtual disk and can't tell. True while
-        that is being done; the rest of the upkeep follows it."""
-        slow = self.on_hard_disk()
-        if not self.state.get("tune") or self.state.get("slow_disk", False) == slow:
-            return False
-        self.upkeep_running = True
-
-        def work():
-            path = r"C:\ProgramData\WildOS\slow-disk"
-            return qga.powershell(self.domain, f"New-Item -ItemType File -Force '{path}' | Out-Null" if slow else
-                                  f"Remove-Item '{path}' -ErrorAction SilentlyContinue; exit 0", 120)
-
-        def finished(result):
-            self.upkeep_running = False
-            if isinstance(result, Exception) or result[0] != 0:
-                # Tried again when wild-guest next connects.
-                log("telling Windows about its disk:", result)
-                return
-            self.state["slow_disk"] = slow
-            self.save_state()
-            self.guest_upkeep()
-
-        dbusutil.in_thread(work, done=finished)
-        return True
 
     def run_upkeep(self, name, script, version):
         """One upkeep script, in the background. tune.ps1 has to stay inside
@@ -1619,20 +1585,10 @@ class Service:
                 self.set_windows(windows)
                 if WINDOW_LIST_HOLD in self.life.busy_reasons:
                     self.await_window_list(False)
-        elif t == "apps-changed":
-            self.note_apps(msg.get("apps"))
         elif t == "session" and msg.get("state") == "down":
             windows = dict(self.windows)
             windows.pop(msg.get("session"), None)
             self.set_windows(windows)
-
-    def note_apps(self, mark):
-        """What Windows' Start menu is at (StartWatch.cs). Kept in the status,
-        so an agent that wasn't listening still sees it moved on."""
-        mark = mark[:60] if isinstance(mark, str) else None
-        if mark and mark != self.apps_mark:
-            self.apps_mark = mark
-            self.changed()
 
     def all_windows(self):
         return [w for ws in self.windows.values() for w in app_windows(ws)]
@@ -2324,7 +2280,6 @@ class Service:
             "on_battery": self.power.on_battery,
             "guest": {"connected": self.link.connected, "version": (self.link.hello or {}).get("version"),
                       "sessions": (self.link.hello or {}).get("sessions")},
-            "apps_mark": self.apps_mark,
             "edition": self.state.get("edition"),
             "last": self.state.get("last"),
             # {state, at}: since when Windows has been as it is (note_since).

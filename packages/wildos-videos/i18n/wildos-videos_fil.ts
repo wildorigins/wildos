@@ -2,87 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fil">
     <context>
-        <name>CopyEditor</name>
-        <message>
-            <source>Pause</source>
-            <translation>I-pause</translation>
-        </message>
-        <message>
-            <source>Play</source>
-            <translation>I-play</translation>
-        </message>
-        <message>
-            <source>Length %1</source>
-            <translation>Haba %1</translation>
-        </message>
-        <message>
-            <source>Shape</source>
-            <translation>Hugis</translation>
-        </message>
-        <message>
-            <source>Any shape</source>
-            <translation>Malayang hugis</translation>
-        </message>
-        <message>
-            <source>Original</source>
-            <translation>Orihinal</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Kanselahin</translation>
-        </message>
-        <message>
-            <source>Save a copy</source>
-            <translation>Mag-save ng kopya</translation>
-        </message>
-    </context>
-    <context>
-        <name>CropFrame</name>
-        <message>
-            <source>Crop frame</source>
-            <translation>Frame ng pag-crop</translation>
-        </message>
-        <message>
-            <source>The arrow keys move it. With Shift they change its size.</source>
-            <translation>Inililipat ito ng mga arrow key. Kapag may Shift, binabago nila ang laki nito.</translation>
-        </message>
-    </context>
-    <context>
-        <name>Cutter</name>
-        <message>
-            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
-            <translation>Hindi mabasa ang %1, kaya walang na-save na kopya. Maaaring sira ang file.</translation>
-        </message>
-        <message>
-            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
-            <translation>Walang mapag-save-an ng kopya. Hindi masulatan ang folder ng video na ito o ang iyong folder na Mga Video.</translation>
-        </message>
-        <message>
-            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
-            <translation>Kulang ang libreng espasyo sa %1 para sa kopya, kaya walang na-save.</translation>
-        </message>
-        <message>
-            <source>The copy couldn't be saved. The original hasn't changed.</source>
-            <translation>Hindi na-save ang kopya. Hindi nagbago ang orihinal.</translation>
-        </message>
-        <message>
-            <source>%1 (cropped)</source>
-            <translation>%1 (na-crop)</translation>
-        </message>
-        <message>
-            <source>%1 (cropped %2)</source>
-            <translation>%1 (na-crop %2)</translation>
-        </message>
-        <message>
-            <source>%1 (trimmed)</source>
-            <translation>%1 (pinaikli)</translation>
-        </message>
-        <message>
-            <source>%1 (trimmed %2)</source>
-            <translation>%1 (pinaikli %2)</translation>
-        </message>
-    </context>
-    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -213,6 +132,10 @@
             <translation>I-pause</translation>
         </message>
         <message>
+            <source>Play</source>
+            <translation>I-play</translation>
+        </message>
+        <message>
             <source>Leave full screen</source>
             <translation>Umalis sa full screen</translation>
         </message>
@@ -300,62 +223,6 @@
             <source>Back to %1</source>
             <translation>Bumalik sa %1</translation>
         </message>
-        <message>
-            <source>Saved as %1</source>
-            <translation>Na-save bilang %1</translation>
-        </message>
-        <message>
-            <source>Trim and crop</source>
-            <translation>Paikliin at i-crop</translation>
-        </message>
-        <message>
-            <source>The copy wasn't saved</source>
-            <translation>Hindi na-save ang kopya</translation>
-        </message>
-        <message>
-            <source>OK</source>
-            <translation>OK</translation>
-        </message>
-        <message>
-            <source>Stop saving the copy?</source>
-            <translation>Ihinto ang pag-save ng kopya?</translation>
-        </message>
-        <message>
-            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
-            <translation>Hindi pa ito tapos, at hihinto ito kapag isinara ang app. Hindi nagbabago ang orihinal.</translation>
-        </message>
-        <message>
-            <source>Stop and close</source>
-            <translation>Ihinto at isara</translation>
-        </message>
-        <message>
-            <source>Keep saving</source>
-            <translation>Ituloy ang pag-save</translation>
-        </message>
-        <message>
-            <source>Repeat is off</source>
-            <translation>Naka-off ang pag-uulit</translation>
-        </message>
-        <message>
-            <source>Shuffle is off</source>
-            <translation>Naka-off ang shuffle</translation>
-        </message>
-        <message>
-            <source>Repeat</source>
-            <translation>Ulitin</translation>
-        </message>
-        <message>
-            <source>Shuffle</source>
-            <translation>I-shuffle</translation>
-        </message>
-        <message>
-            <source>All videos in the list</source>
-            <translation>Lahat ng video sa listahan</translation>
-        </message>
-        <message>
-            <source>This video</source>
-            <translation>Ang video na ito</translation>
-        </message>
     </context>
     <context>
         <name>Player</name>
@@ -386,17 +253,6 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>Wala na ang %1. Maaaring inilipat o dinelete ito.</translation>
-        </message>
-    </context>
-    <context>
-        <name>SaveNote</name>
-        <message>
-            <source>Saving a copy, %1%</source>
-            <translation>Sine-save ang kopya, %1%</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Kanselahin</translation>
         </message>
     </context>
     <context>
@@ -471,41 +327,6 @@
         <message>
             <source>Full screen</source>
             <translation>Buong screen</translation>
-        </message>
-        <message>
-            <source>Trim and crop</source>
-            <translation>Paikliin at i-crop</translation>
-        </message>
-        <message>
-            <source>Repeating this video</source>
-            <translation>Inuulit ang video na ito</translation>
-        </message>
-        <message>
-            <source>Repeating all</source>
-            <translation>Inuulit lahat</translation>
-        </message>
-        <message>
-            <source>Repeat</source>
-            <translation>Ulitin</translation>
-        </message>
-        <message>
-            <source>Shuffle is on</source>
-            <translation>Naka-on ang shuffle</translation>
-        </message>
-        <message>
-            <source>Shuffle</source>
-            <translation>I-shuffle</translation>
-        </message>
-    </context>
-    <context>
-        <name>TrimBar</name>
-        <message>
-            <source>Start, %1</source>
-            <translation>Simula, %1</translation>
-        </message>
-        <message>
-            <source>End, %1</source>
-            <translation>Dulo, %1</translation>
         </message>
     </context>
     <context>

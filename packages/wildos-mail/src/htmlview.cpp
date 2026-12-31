@@ -1166,7 +1166,7 @@ void HtmlView::updateFind()
         QString line;
         collectWords(m_document->root(), QRectF(-100000, 0, 200000, m_contentHeight + 1), line);
         for (qsizetype at = line.indexOf(wanted); at >= 0; at = line.indexOf(wanted, at + wanted.size())) {
-            m_finds.append({int(at), int(at + wanted.size()), {}});
+            m_finds.append(Find{int(at), int(at + wanted.size()), {}});
         }
     }
     if (m_finds.size() != before) {
@@ -1560,8 +1560,12 @@ void HtmlView::load_image(const litehtml::tchar_t *src, const litehtml::tchar_t 
     }
 }
 
-QNetworkReply *HtmlView::ask(const QString &url)
+void HtmlView::fetch(const QString &url)
 {
+    if (m_fetching.contains(url)) {
+        return;
+    }
+    m_fetching.insert(url);
     QNetworkRequest request{QUrl(url)};
     // Nothing that tells the sender more than the picture's address already
     // does: no cookies, no referrer, a browser-like agent.
@@ -1572,16 +1576,7 @@ QNetworkReply *HtmlView::ask(const QString &url)
     request.setAttribute(QNetworkRequest::CacheLoadControlAttribute,
                          WorkOffline::instance()->active() ? QNetworkRequest::AlwaysCache : QNetworkRequest::PreferCache);
     request.setTransferTimeout(20000);
-    return network()->get(request);
-}
-
-void HtmlView::fetch(const QString &url)
-{
-    if (m_fetching.contains(url)) {
-        return;
-    }
-    m_fetching.insert(url);
-    QNetworkReply *reply = ask(url);
+    QNetworkReply *reply = network()->get(request);
     const int generation = m_htmlGeneration;
     connect(reply, &QNetworkReply::finished, this, [this, reply, url, generation]() {
         reply->deleteLater();

@@ -28,11 +28,10 @@ Item {
     signal saved(bool ok)
     signal linkWanted(url address)
 
-    // The last pop-up of each chat, to open that chat on a click.
-    property var shown: ({})
-    function answered(title: string): void {
-        shown[title]?.click();
-        delete shown[title];
+    property var last: null
+    function answered(): void {
+        last?.click();
+        last = null;
     }
     // WhatsApp Web closes what is open on Escape by itself.
     function back(): void {
@@ -63,13 +62,11 @@ Item {
         Component.onCompleted: {
             httpUserAgent = httpUserAgent.replace(/QtWebEngine\/\S+ /, "");
             if (!page.old) {
-                // Its own banner asks for this, and is easy to miss.
-                profile.queryPermission(page.address, WebEnginePermission.PermissionType.Notifications).grant();
                 web.url = page.address;
             }
         }
         onPresentNotification: notification => {
-            page.shown[notification.title] = notification;
+            page.last = notification;
             notification.show();
             page.popUp(notification.title, notification.message, "");
         }

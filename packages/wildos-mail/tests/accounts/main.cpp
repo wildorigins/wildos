@@ -83,11 +83,6 @@ public:
         QFile file(path);
         return file.open(QIODevice::WriteOnly) && file.write(words.toUtf8()) >= 0;
     }
-    Q_INVOKABLE bool keep(const QString &path, const QByteArray &bytes)
-    {
-        QFile file(path);
-        return file.open(QIODevice::WriteOnly) && file.write(bytes) == bytes.size();
-    }
 };
 
 // Stands in for the desktop's notifications, on a connection of its own as
@@ -176,8 +171,6 @@ public Q_SLOTS:
 // Runs the tst_*.qml files named by -input with everything Mail registers.
 int main(int argc, char *argv[])
 {
-    // As Mail itself does, for the page engine.
-    QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
     QApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("wildos-mail"));
     app.setOrganizationDomain(QStringLiteral("wildos.io"));

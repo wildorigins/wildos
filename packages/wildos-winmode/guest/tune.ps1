@@ -8,10 +8,7 @@
 # every boot, because Windows and its apps switch things back: Office turns
 # Windows Search on for Outlook, and services setup had disabled were found
 # back on Automatic. After every Windows update the boot run also clears the
-# superseded components the update leaves behind (about 5 GB each month),
-# except on a hard disk, where that took hours of reading and writing: the
-# host leaves the file slow-disk there, and Windows' own task clears them
-# a little at a time when nothing else is going on.
+# superseded components the update leaves behind (about 5 GB each month).
 #
 # Only supported switches: Group Policy values, service start types,
 # provisioned app removal, DISM capabilities and features. Measured on
@@ -20,7 +17,7 @@
 
 param([switch]$Install)
 
-$version = '7'
+$version = '6'
 # The capabilities and features list below, which takes a while to check.
 $featuresVersion = '2'
 $ErrorActionPreference = 'Continue'
@@ -75,20 +72,6 @@ function Set-StartType($name, $type) {
 $state = @{}
 if (Test-Path $stateFile) {
     try { (Get-Content $stateFile -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $state[$_.Name] = $_.Value } } catch { }
-}
-
-$build = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
-$buildId = "$($build.CurrentBuild).$($build.UBR)"
-
-# The host leaves this file when Windows is on a hard disk.
-$slowDisk = Test-Path "$stateDir\slow-disk"
-
-# Written as each long part ends, not only after the last: the run is ended
-# after an hour, and whatever it hadn't written down began again at every
-# start of Windows.
-function Save-State {
-    $state.last = (Get-Date).ToString('s')
-    $state | ConvertTo-Json -Compress | Set-Content -Encoding UTF8 $stateFile
 }
 
 if ($Install) {
@@ -217,26 +200,20 @@ $unwanted = 'Clipchamp.Clipchamp', 'Microsoft.BingNews', 'Microsoft.BingWeather'
             'MicrosoftWindows.CrossDevice', 'MicrosoftWindows.Client.WebExperience', 'Microsoft.WidgetsPlatformRuntime',
             'MicrosoftCorporationII.QuickAssist', 'Microsoft.WindowsSoundRecorder', 'MicrosoftCorporationII.MicrosoftFamily',
             'Microsoft.MicrosoftJournal'
-# Looking takes a hard disk minutes, so there only for each new build.
-$skipApps = $quick -or ($slowDisk -and $state.apps -eq $buildId)
-foreach ($pkg in $(if ($skipApps) { @() } else { Get-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue })) {
+foreach ($pkg in $(if ($quick) { @() } else { Get-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue })) {
     if ($unwanted -contains $pkg.DisplayName) {
         Remove-AppxProvisionedPackage -Online -PackageName $pkg.PackageName -ErrorAction SilentlyContinue | Out-Null
         $changes.Add("provisioned $($pkg.DisplayName)")
     }
 }
-foreach ($pkg in $(if ($skipApps) { @() } else { Get-AppxPackage -AllUsers -ErrorAction SilentlyContinue })) {
+foreach ($pkg in $(if ($quick) { @() } else { Get-AppxPackage -AllUsers -ErrorAction SilentlyContinue })) {
     if ($unwanted -contains $pkg.Name -and -not $pkg.NonRemovable) {
         Remove-AppxPackage -Package $pkg.PackageFullName -AllUsers -ErrorAction SilentlyContinue
         $changes.Add("app $($pkg.Name)")
     }
 }
 
-if (-not $skipApps) {
-    $state.apps = $buildId
-    Save-State
-    Lap 'apps'
-}
+if (-not $quick) { Lap 'apps' }
 
 # Windows holds about 7 GB back for updates; this disk has room to spare.
 # DISM waits for Windows' own servicing, which is busiest just after Setup,
@@ -253,6 +230,9 @@ if (-not $quick -and $restore -and $restore.RPSessionInterval -ne 0) {
     vssadmin delete shadows /for=C: /all /quiet | Out-Null
     $changes.Add('restore points off')
 }
+
+$build = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+$buildId = "$($build.CurrentBuild).$($build.UBR)"
 
 # Listing capabilities and features takes a while, so only for a new
 # list ($featuresVersion) or a new Windows build.
@@ -274,7 +254,6 @@ if (-not $quick -and $state.features -ne "$featuresVersion/$buildId") {
         }
     }
     $state.features = "$featuresVersion/$buildId"
-    Save-State
     Lap 'features'
 }
 
@@ -284,10 +263,7 @@ if (-not $quick -and $state.features -ne "$featuresVersion/$buildId") {
 # /ResetBase means an update can no longer be uninstalled from inside
 # Windows; Wild OS has no way to reach that in Windows mode anyway.
 $pending = Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending'
-if (-not $Install -and -not $slowDisk -and -not $pending -and $state.cleaned -ne $buildId -and $state.cleaning -ne $buildId) {
-    # One try for each build, finished or not.
-    $state.cleaning = $buildId
-    Save-State
+if (-not $Install -and -not $pending -and $state.cleaned -ne $buildId) {
     $sw = [Diagnostics.Stopwatch]::StartNew()
     dism /Online /Cleanup-Image /StartComponentCleanup /ResetBase /Quiet | Out-Null
     if ($LASTEXITCODE -eq 0) { $state.cleaned = $buildId }
@@ -296,7 +272,8 @@ if (-not $Install -and -not $slowDisk -and -not $pending -and $state.cleaned -ne
 
 $state.version = $version
 $state.build = $buildId
-Save-State
+$state.last = (Get-Date).ToString('s')
+$state | ConvertTo-Json -Compress | Set-Content -Encoding UTF8 $stateFile
 Lap 'rest'
 $summary = if ($changes.Count) { $changes -join ', ' } else { 'nothing to change' }
 $mode = if ($quick) { 'quick' } else { 'full' }

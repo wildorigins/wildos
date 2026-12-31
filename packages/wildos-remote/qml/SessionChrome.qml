@@ -26,7 +26,7 @@ Item {
     Binding {
         target: host
         property: "chromeFull"
-        value: tabMenu.opened || terminalMenu.opened || plusMenu.opened || runAllDialog.opened || forwardMenu.opened || signInDialog.opened || questionDialog.opened || pasteDialog.opened || snippetsPanel.editing
+        value: tabMenu.opened || terminalMenu.opened || plusMenu.opened || runAllDialog.opened || forwardMenu.opened || signInDialog.opened || questionDialog.opened || pasteDialog.opened
     }
 
     // The terminal's ssh asking for a password, a code or a passphrase:
@@ -267,7 +267,6 @@ Item {
             color: UI.Style.tone(0.06)
         }
         SnippetsPanel {
-            id: snippetsPanel
             anchors.fill: parent
             anchors.leftMargin: 17
             anchors.rightMargin: 16

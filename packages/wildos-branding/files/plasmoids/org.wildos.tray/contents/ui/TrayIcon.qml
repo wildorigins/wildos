@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Window
 import WildOS.UI as UI
+import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
 import org.wildos.shell as WildOS
 
@@ -21,7 +22,6 @@ MouseArea {
     // In the overflow popup rather than on the bar, which changes where its
     // hover label goes.
     property bool inOverflow: false
-    readonly property QtObject tokens: inOverflow ? UI.Style : UI.BarStyle
     readonly property bool showFocus: activeFocus && Nav.keyboard
     readonly property string title: model.Title || model.ToolTipTitle || ""
     // Where an app is told its icon is when it opens something without a
@@ -143,7 +143,7 @@ MouseArea {
             enabled: icon.containsMouse
             ColorAnimation { duration: UI.Style.hoverDuration }
         }
-        color: icon.pressed ? icon.tokens.surfacePressed : icon.containsMouse ? icon.tokens.surfaceHover : icon.tokens.surfaceHoverClear
+        color: icon.pressed ? UI.Style.surfacePressed : icon.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
 
         UI.FocusRing {
             visible: icon.showFocus
@@ -151,12 +151,12 @@ MouseArea {
         }
     }
 
-    // Drawn on whole screen pixels: resampled, every edge in so small a
-    // picture goes soft (#901).
-    UI.BarIcon {
+    Kirigami.Icon {
         id: appIcon
-        iconSize: icon.iconSize
-        fallback: ""
+        anchors.centerIn: parent
+        width: icon.iconSize
+        height: icon.iconSize
+        roundToIconSize: false
         source: {
             if (icon.model.status === PlasmaCore.Types.NeedsAttentionStatus) {
                 if (icon.model.AttentionIcon) {
@@ -172,8 +172,11 @@ MouseArea {
 
     // Some apps send an empty picture alongside an icon name; try the name,
     // then a plain app icon, rather than leave a blank space.
-    UI.BarIcon {
-        iconSize: icon.iconSize
+    Kirigami.Icon {
+        anchors.centerIn: parent
+        width: icon.iconSize
+        height: icon.iconSize
+        roundToIconSize: false
         visible: !appIcon.valid
         source: icon.model.IconName || ""
         fallback: "application-x-executable"

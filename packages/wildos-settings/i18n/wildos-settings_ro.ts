@@ -1302,22 +1302,6 @@
             <source>Type it again</source>
             <translation>Tastați-o din nou</translation>
         </message>
-        <message>
-            <source>Disk encryption</source>
-            <translation>Criptare disc</translation>
-        </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Criptat, iar majoritatea reclamelor și a elementelor de urmărire sunt blocate în toate aplicațiile</translation>
-        </message>
-        <message>
-            <source>Block ads in web browsers</source>
-            <translation>Blochează reclamele în browserele web</translation>
-        </message>
-        <message>
-            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
-            <translation>Adaugă uBlock Origin în Firefox, Chrome și Chromium la următoarea deschidere. Brave blochează deja reclamele.</translation>
-        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -3528,10 +3512,6 @@
             <source>Videos</source>
             <translation>Videoclipuri</translation>
         </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Culori uni</translation>
-        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -5260,14 +5240,6 @@
             <translation>Cu mai multe ecrane</translation>
         </message>
         <message>
-            <source>Hold the pointer between displays</source>
-            <translation>Reține indicatorul între ecrane</translation>
-        </message>
-        <message>
-            <source>Stops it slipping onto the next display by accident</source>
-            <translation>Îl împiedică să treacă din greșeală pe ecranul alăturat</translation>
-        </message>
-        <message>
             <source>Multiple displays</source>
             <translation>Mai multe ecrane</translation>
         </message>
@@ -5579,161 +5551,6 @@
         <message>
             <source>Theme colour only</source>
             <translation>Doar culoarea temei</translation>
-        </message>
-    </context>
-    <context>
-        <name>EncryptDiskCard</name>
-        <message>
-            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
-            <translation>Aici, Wild OS este repartit pe mai multe discuri, iar o astfel de configurație poate fi criptată doar prin reinstalare.</translation>
-        </message>
-        <message>
-            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
-            <translation>Partiția de pornire este prea plină. Eliminați o versiune veche în Sistem &gt; Disc de pornire și reveniți aici.</translation>
-        </message>
-        <message>
-            <source>The disk is almost full. Free some space and look here again.</source>
-            <translation>Discul este aproape plin. Eliberați spațiu și reveniți aici.</translation>
-        </message>
-        <message>
-            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
-            <translation>Așa cum este împărțit, acest disc poate fi criptat doar prin reinstalarea Wild OS.</translation>
-        </message>
-        <message>
-            <source>Encrypting this disk, %1% done</source>
-            <translation>Se criptează acest disc, %1% finalizat</translation>
-        </message>
-        <message>
-            <source>Ready to start encrypting</source>
-            <translation>Totul este gata pentru începerea criptării</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk</source>
-            <translation>Criptați acest disc</translation>
-        </message>
-        <message>
-            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
-            <translation>Folosiți PC-ul în continuare și reporniți-l sau opriți-l oricând doriți. Criptarea continuă de unde a rămas.</translation>
-        </message>
-        <message>
-            <source>It begins at the next start, once you've typed your new disk password.</source>
-            <translation>Criptarea începe la următoarea pornire, după ce tastați noua parolă a discului.</translation>
-        </message>
-        <message>
-            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
-            <translation>Fără criptare, oricine ia acest PC sau unitatea din el vă poate citi fișierele. Puteți folosi PC-ul în continuare în timpul criptării.</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Activare</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Anulare</translation>
-        </message>
-        <message>
-            <source>Restart now</source>
-            <translation>Repornire acum</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk?</source>
-            <translation>Criptați acest disc?</translation>
-        </message>
-        <message>
-            <source>Choose a disk password</source>
-            <translation>Alegeți o parolă pentru disc</translation>
-        </message>
-        <message>
-            <source>Save your recovery key</source>
-            <translation>Păstrați cheia de recuperare</translation>
-        </message>
-        <message>
-            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
-            <translation>Mai întâi faceți o copie de rezervă a fișierelor. Tot ce se află pe disc este rescris, iar dacă unitatea se defectează în acest timp, puteți pierde ce este pe ea.</translation>
-        </message>
-        <message>
-            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
-            <translation>Veți tasta o parolă la fiecare pornire a PC-ului. Dacă pierdeți și parola, și cheia de recuperare, nimeni nu vă mai poate recupera fișierele, nici măcar noi.</translation>
-        </message>
-        <message>
-            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
-            <translation>O veți tasta la pornirea PC-ului, înainte de conectare. Folosiți cel puțin 8 caractere.</translation>
-        </message>
-        <message>
-            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
-            <translation>Cheia deschide discul dacă uitați parola. Este afișată doar acum, așa că notați-o sau tipăriți-o și păstrați-o departe de PC.</translation>
-        </message>
-        <message>
-            <source>Restart when it suits you. The next start asks for your new disk password.</source>
-            <translation>Reporniți când vă convine. La următoarea pornire se va cere noua parolă a discului.</translation>
-        </message>
-        <message>
-            <source>Encryption is off</source>
-            <translation>Criptarea este dezactivată</translation>
-        </message>
-        <message>
-            <source>Nothing on the disk was changed.</source>
-            <translation>Nu s-a modificat nimic pe disc.</translation>
-        </message>
-        <message>
-            <source>Nothing was changed</source>
-            <translation>Nu s-a modificat nimic</translation>
-        </message>
-        <message>
-            <source>My files are backed up</source>
-            <translation>Am o copie de rezervă a fișierelor mele</translation>
-        </message>
-        <message>
-            <source>Plug the charger in first.</source>
-            <translation>Conectați mai întâi încărcătorul.</translation>
-        </message>
-        <message>
-            <source>New disk password</source>
-            <translation>Parolă nouă pentru disc</translation>
-        </message>
-        <message>
-            <source>Type it again</source>
-            <translation>Tastați-o din nou</translation>
-        </message>
-        <message>
-            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
-            <translation>Tastați grupurile 3 și 6 din copia dvs., nu de pe ecran.</translation>
-        </message>
-        <message>
-            <source>Group 3</source>
-            <translation>Grupul 3</translation>
-        </message>
-        <message>
-            <source>Group 6</source>
-            <translation>Grupul 6</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>Imprimare</translation>
-        </message>
-        <message>
-            <source>Wild OS recovery key</source>
-            <translation>Cheie de recuperare Wild OS</translation>
-        </message>
-        <message>
-            <source>Made on %1.</source>
-            <translation>Creată pe %1.</translation>
-        </message>
-        <message>
-            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
-            <translation>Această cheie deschide singură discul criptat. Păstrați-o departe de PC, ideal în două locuri, și nu o fotografiați.</translation>
-        </message>
-        <message>
-            <source>Getting ready. This takes about a minute.</source>
-            <translation>Se pregătește. Durează aproximativ un minut.</translation>
-        </message>
-        <message>
-            <source>Finish</source>
-            <translation>Finalizare</translation>
-        </message>
-        <message>
-            <source>Next</source>
-            <translation>Înainte</translation>
         </message>
     </context>
     <context>
@@ -13477,14 +13294,6 @@
             <source>Show the saved keys</source>
             <translation>Afișare chei salvate</translation>
         </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Criptat, iar majoritatea reclamelor și a elementelor de urmărire sunt blocate în toate aplicațiile</translation>
-        </message>
-        <message>
-            <source>AdGuard encrypted</source>
-            <translation>AdGuard criptat</translation>
-        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -15480,14 +15289,6 @@
             <source>App windows</source>
             <translation>Ferestrele aplicațiilor</translation>
         </message>
-        <message>
-            <source>Show an app's icon while it opens</source>
-            <translation>Arată pictograma unei aplicații cât timp se deschide</translation>
-        </message>
-        <message>
-            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
-            <translation>În mijlocul ecranului, pentru orice aplicație care durează puțin. Unele aplicații Wild OS o arată mereu.</translation>
-        </message>
     </context>
     <context>
         <name>PhoneLink</name>
@@ -15762,30 +15563,6 @@
             <source>Get the Android app</source>
             <translation>Obține aplicația Android</translation>
         </message>
-        <message>
-            <source>Connected over your VPN, battery %1%</source>
-            <translation>Conectat prin VPN-ul dvs., baterie %1%</translation>
-        </message>
-        <message>
-            <source>Connected over your VPN</source>
-            <translation>Conectat prin VPN-ul dvs.</translation>
-        </message>
-        <message>
-            <source>See and use the agents on one PC from the other</source>
-            <translation>Vedeți și folosiți agenții de pe un PC de pe celălalt</translation>
-        </message>
-        <message>
-            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
-            <translation>Vedeți agenții acestui PC și răspundeți-le de pe telefon. Activați opțiunea și în aplicația de pe telefon</translation>
-        </message>
-        <message>
-            <source>Texts on %1 too</source>
-            <translation>Mesaje și pe %1</translation>
-        </message>
-        <message>
-            <source>Read and answer them there. What you read on one is read on the other</source>
-            <translation>Citiți-le și răspundeți acolo. Ce citiți pe unul este citit și pe celălalt</translation>
-        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -15827,57 +15604,6 @@
         <message>
             <source>Wild OS could not remove the PIN. Try again in a moment.</source>
             <translation>Wild OS nu a putut elimina PIN-ul. Încercați din nou peste puțin timp.</translation>
-        </message>
-    </context>
-    <context>
-        <name>PlainColours</name>
-        <message>
-            <source>Black</source>
-            <translation>Negru</translation>
-        </message>
-        <message>
-            <source>Grey</source>
-            <translation>Gri</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Albastru</translation>
-        </message>
-        <message>
-            <source>Teal</source>
-            <translation>Turcoaz</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Verde</translation>
-        </message>
-        <message>
-            <source>Purple</source>
-            <translation>Mov</translation>
-        </message>
-        <message>
-            <source>Pink</source>
-            <translation>Roz</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Roșu</translation>
-        </message>
-        <message>
-            <source>Orange</source>
-            <translation>Portocaliu</translation>
-        </message>
-        <message>
-            <source>White</source>
-            <translation>Alb</translation>
-        </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Culori uni</translation>
-        </message>
-        <message>
-            <source>Your own colour</source>
-            <translation>Culoarea dvs.</translation>
         </message>
     </context>
     <context>
@@ -18090,6 +17816,14 @@
             <translation>Nimic de făcut aici</translation>
         </message>
         <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation>Criptarea unui disc pe loc nu este încă disponibilă</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation>Oricine ia acest PC poate citi ce se află pe el. Pașii următori ajută în continuare cât timp este pornit, iar reinstalarea Wild OS cu criptarea activată îl protejează complet.</translation>
+        </message>
+        <message>
             <source>Status</source>
             <translation>Stare</translation>
         </message>
@@ -18144,14 +17878,6 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Criptarea protejează un PC rece. În repaus sau blocat, cheia este încă în memorie, iar asta rezolvă mai târziu Blocare totală și somnul rece.</translation>
-        </message>
-        <message>
-            <source>You can turn it on under Advanced protection</source>
-            <translation>Puteți activa criptarea în Protecție avansată</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
-            <translation>Oricine ia acest PC poate citi ce se află pe el. Pașii care urmează ajută totuși cât timp PC-ul este pornit. Pentru a-l proteja complet, închideți această fereastră și alegeți „Criptați acest disc”.</translation>
         </message>
     </context>
     <context>
@@ -19727,6 +19453,10 @@
             <translation>Rulați Wild OS de pe mediul de instalare, deci nimic nu este stocat încă pe acest computer. Criptarea este oferită la instalare.</translation>
         </message>
         <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
+            <translation>Fișierele dvs. nu sunt criptate, deci oricine are unitatea acestui computer le poate citi. Criptarea poate fi configurată doar când Wild OS este instalat: pentru a o activa, faceți o copie de rezervă a fișierelor și instalați din nou Wild OS cu opțiunea „Encrypt Wild OS” bifată.</translation>
+        </message>
+        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Toate actualizările de securitate disponibile pentru acest computer sunt instalate.</translation>
         </message>
@@ -19861,10 +19591,6 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Tot ce verifică Wild OS este în ordine.</translation>
-        </message>
-        <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
-            <translation>Fișierele dvs. nu sunt criptate, așa că oricine are unitatea acestui computer le poate citi. Puteți activa criptarea în Confidențialitate și securitate &gt; Protecție avansată și puteți folosi PC-ul în continuare în timpul criptării.</translation>
         </message>
     </context>
     <context>
@@ -20631,10 +20357,6 @@
     <context>
         <name>Scripts</name>
         <message>
-            <source>Let %1 change your background?</source>
-            <translation>Permiteți aplicației %1 să vă schimbe fundalul?</translation>
-        </message>
-        <message>
             <source>Drivers installed</source>
             <translation>Drivere instalate</translation>
         </message>
@@ -20885,14 +20607,6 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Placa dvs. grafică nu a mai răspuns ultima dată când acest PC a fost pornit. Wild OS a modificat o setare care poate cauza acest lucru. Reporniți pentru a folosi noua setare.</translation>
-        </message>
-        <message>
-            <source>Allow</source>
-            <translation>Permitere</translation>
-        </message>
-        <message>
-            <source>Don't allow</source>
-            <translation>Nu permite</translation>
         </message>
     </context>
     <context>
@@ -23510,10 +23224,6 @@
             <source>No pen or touch input</source>
             <translation>Fără intrare de la stilou sau atingere</translation>
         </message>
-        <message>
-            <source>Plain colour</source>
-            <translation>Culoare uni</translation>
-        </message>
     </context>
     <context>
         <name>TaskbarPage</name>
@@ -23850,6 +23560,10 @@
             <translation>Cât din desktop se vede prin bara de activități</translation>
         </message>
         <message>
+            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
+            <translation>Activați Efectele de transparență în Setări, Personalizare pentru a folosi aceasta.</translation>
+        </message>
+        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23876,38 +23590,6 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>Pe o bară de activități atât de mică încape doar ora</translation>
-        </message>
-        <message>
-            <source>Taskbar background</source>
-            <translation>Fundalul barei de activități</translation>
-        </message>
-        <message>
-            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
-            <translation>Dezactivați-l pentru a vedea doar pictogramele și ceasul, direct pe desktop</translation>
-        </message>
-        <message>
-            <source>Show each window separately</source>
-            <translation>Afișează fiecare fereastră separat</translation>
-        </message>
-        <message>
-            <source>Every open window gets its own button. When off, an app's windows share one</source>
-            <translation>Fiecare fereastră deschisă are propriul buton. Când este oprit, ferestrele unei aplicații împart unul</translation>
-        </message>
-        <message>
-            <source>Show window names</source>
-            <translation>Afișează numele ferestrelor</translation>
-        </message>
-        <message>
-            <source>A taskbar on the left or right only has room for icons</source>
-            <translation>O bară de activități la stânga sau la dreapta are loc doar pentru pictograme</translation>
-        </message>
-        <message>
-            <source>Needs each window shown separately</source>
-            <translation>Necesită afișarea separată a fiecărei ferestre</translation>
-        </message>
-        <message>
-            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
-            <translation>Lângă pictograma fiecărei ferestre. Se scurtează când bara se umple</translation>
         </message>
     </context>
     <context>

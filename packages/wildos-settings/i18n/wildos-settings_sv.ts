@@ -1302,22 +1302,6 @@
             <source>Type it again</source>
             <translation>Skriv det igen</translation>
         </message>
-        <message>
-            <source>Disk encryption</source>
-            <translation>Diskkryptering</translation>
-        </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Krypterat, och de flesta annonser och spårare blockeras i alla appar</translation>
-        </message>
-        <message>
-            <source>Block ads in web browsers</source>
-            <translation>Blockera annonser i webbläsare</translation>
-        </message>
-        <message>
-            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
-            <translation>Lägger till uBlock Origin i Firefox, Chrome och Chromium nästa gång de öppnas. Brave blockerar redan annonser.</translation>
-        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -3526,10 +3510,6 @@
             <source>Videos</source>
             <translation>Videoklipp</translation>
         </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Enfärgade bakgrunder</translation>
-        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -5257,14 +5237,6 @@
             <translation>Med fler än en skärm</translation>
         </message>
         <message>
-            <source>Hold the pointer between displays</source>
-            <translation>Håll kvar pekaren mellan skärmar</translation>
-        </message>
-        <message>
-            <source>Stops it slipping onto the next display by accident</source>
-            <translation>Hindrar den från att glida över till nästa skärm av misstag</translation>
-        </message>
-        <message>
             <source>Multiple displays</source>
             <translation>Flera skärmar</translation>
         </message>
@@ -5576,161 +5548,6 @@
         <message>
             <source>Theme colour only</source>
             <translation>Bara temafärgen</translation>
-        </message>
-    </context>
-    <context>
-        <name>EncryptDiskCard</name>
-        <message>
-            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
-            <translation>Wild OS är utspritt på mer än en disk på den här datorn, och det kan bara krypteras genom en ny installation.</translation>
-        </message>
-        <message>
-            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
-            <translation>Startpartitionen är för full. Ta bort en gammal version under System, Startdisk, och titta här igen.</translation>
-        </message>
-        <message>
-            <source>The disk is almost full. Free some space and look here again.</source>
-            <translation>Disken är nästan full. Frigör lite utrymme och titta här igen.</translation>
-        </message>
-        <message>
-            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
-            <translation>Så som den här disken är indelad kan den bara krypteras genom att Wild OS installeras på nytt.</translation>
-        </message>
-        <message>
-            <source>Encrypting this disk, %1% done</source>
-            <translation>Krypterar den här disken, %1 % klart</translation>
-        </message>
-        <message>
-            <source>Ready to start encrypting</source>
-            <translation>Redo att börja kryptera</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk</source>
-            <translation>Kryptera den här disken</translation>
-        </message>
-        <message>
-            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
-            <translation>Fortsätt använda datorn, och starta om eller stäng av när du vill. Krypteringen fortsätter där den slutade.</translation>
-        </message>
-        <message>
-            <source>It begins at the next start, once you've typed your new disk password.</source>
-            <translation>Krypteringen börjar vid nästa start, när du har skrivit ditt nya disklösenord.</translation>
-        </message>
-        <message>
-            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
-            <translation>Utan kryptering kan vem som helst som tar den här datorn eller dess disk läsa dina filer. Du kan fortsätta använda datorn medan krypteringen pågår.</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Aktivera</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Avbryt</translation>
-        </message>
-        <message>
-            <source>Restart now</source>
-            <translation>Starta om nu</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk?</source>
-            <translation>Vill du kryptera den här disken?</translation>
-        </message>
-        <message>
-            <source>Choose a disk password</source>
-            <translation>Välj ett disklösenord</translation>
-        </message>
-        <message>
-            <source>Save your recovery key</source>
-            <translation>Spara din återställningsnyckel</translation>
-        </message>
-        <message>
-            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
-            <translation>Säkerhetskopiera dina filer först. Allt på disken skrivs om, och om disken går sönder under tiden kan det som finns på den gå förlorat.</translation>
-        </message>
-        <message>
-            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
-            <translation>Du skriver ett lösenord varje gång datorn startar. Om du förlorar både lösenordet och återställningsnyckeln kan ingen få tillbaka dina filer, inte heller vi.</translation>
-        </message>
-        <message>
-            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
-            <translation>Du skriver det när datorn startar, innan du loggar in. Använd minst 8 tecken.</translation>
-        </message>
-        <message>
-            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
-            <translation>Den öppnar disken om du glömmer lösenordet. Den visas bara nu, så skriv ner den eller skriv ut den, och förvara den inte tillsammans med datorn.</translation>
-        </message>
-        <message>
-            <source>Restart when it suits you. The next start asks for your new disk password.</source>
-            <translation>Starta om när det passar dig. Nästa start frågar efter ditt nya disklösenord.</translation>
-        </message>
-        <message>
-            <source>Encryption is off</source>
-            <translation>Kryptering är av</translation>
-        </message>
-        <message>
-            <source>Nothing on the disk was changed.</source>
-            <translation>Inget på disken har ändrats.</translation>
-        </message>
-        <message>
-            <source>Nothing was changed</source>
-            <translation>Inget har ändrats</translation>
-        </message>
-        <message>
-            <source>My files are backed up</source>
-            <translation>Mina filer är säkerhetskopierade</translation>
-        </message>
-        <message>
-            <source>Plug the charger in first.</source>
-            <translation>Anslut laddaren först.</translation>
-        </message>
-        <message>
-            <source>New disk password</source>
-            <translation>Nytt disklösenord</translation>
-        </message>
-        <message>
-            <source>Type it again</source>
-            <translation>Skriv det igen</translation>
-        </message>
-        <message>
-            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
-            <translation>Skriv grupp 3 och 6 från din kopia, inte från skärmen.</translation>
-        </message>
-        <message>
-            <source>Group 3</source>
-            <translation>Grupp 3</translation>
-        </message>
-        <message>
-            <source>Group 6</source>
-            <translation>Grupp 6</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>Skriv ut</translation>
-        </message>
-        <message>
-            <source>Wild OS recovery key</source>
-            <translation>Återställningsnyckel för Wild OS</translation>
-        </message>
-        <message>
-            <source>Made on %1.</source>
-            <translation>Skapad %1.</translation>
-        </message>
-        <message>
-            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
-            <translation>Den här nyckeln öppnar den krypterade disken på egen hand. Förvara den borta från datorn, helst på två ställen, och fotografera den inte.</translation>
-        </message>
-        <message>
-            <source>Getting ready. This takes about a minute.</source>
-            <translation>Förbereder. Det tar ungefär en minut.</translation>
-        </message>
-        <message>
-            <source>Finish</source>
-            <translation>Slutför</translation>
-        </message>
-        <message>
-            <source>Next</source>
-            <translation>Nästa</translation>
         </message>
     </context>
     <context>
@@ -13469,14 +13286,6 @@
             <source>Show the saved keys</source>
             <translation>Visa de sparade nycklarna</translation>
         </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Krypterat, och de flesta annonser och spårare blockeras i alla appar</translation>
-        </message>
-        <message>
-            <source>AdGuard encrypted</source>
-            <translation>AdGuard krypterad</translation>
-        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -15472,14 +15281,6 @@
             <source>App windows</source>
             <translation>Appfönster</translation>
         </message>
-        <message>
-            <source>Show an app's icon while it opens</source>
-            <translation>Visa en apps ikon medan den öppnas</translation>
-        </message>
-        <message>
-            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
-            <translation>Mitt på skärmen, för alla appar som tar en stund. Några av Wild OS egna appar visar den alltid.</translation>
-        </message>
     </context>
     <context>
         <name>PhoneLink</name>
@@ -15754,30 +15555,6 @@
             <source>Get the Android app</source>
             <translation>Hämta Android-appen</translation>
         </message>
-        <message>
-            <source>Connected over your VPN, battery %1%</source>
-            <translation>Ansluten via ditt VPN, batteri %1%</translation>
-        </message>
-        <message>
-            <source>Connected over your VPN</source>
-            <translation>Ansluten via ditt VPN</translation>
-        </message>
-        <message>
-            <source>See and use the agents on one PC from the other</source>
-            <translation>Se och använd agenterna på den ena datorn från den andra</translation>
-        </message>
-        <message>
-            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
-            <translation>Se och svara den här datorns agenter från din telefon. Slå på det i telefonens app också</translation>
-        </message>
-        <message>
-            <source>Texts on %1 too</source>
-            <translation>Meddelanden även på %1</translation>
-        </message>
-        <message>
-            <source>Read and answer them there. What you read on one is read on the other</source>
-            <translation>Läs och svara på dem där. Det du läser på den ena är läst på den andra</translation>
-        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -15819,57 +15596,6 @@
         <message>
             <source>Wild OS could not remove the PIN. Try again in a moment.</source>
             <translation>Wild OS kunde inte ta bort PIN-koden. Försök igen om en stund.</translation>
-        </message>
-    </context>
-    <context>
-        <name>PlainColours</name>
-        <message>
-            <source>Black</source>
-            <translation>Svart</translation>
-        </message>
-        <message>
-            <source>Grey</source>
-            <translation>Grå</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Blå</translation>
-        </message>
-        <message>
-            <source>Teal</source>
-            <translation>Blågrön</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Grön</translation>
-        </message>
-        <message>
-            <source>Purple</source>
-            <translation>Lila</translation>
-        </message>
-        <message>
-            <source>Pink</source>
-            <translation>Rosa</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Röd</translation>
-        </message>
-        <message>
-            <source>Orange</source>
-            <translation>Orange</translation>
-        </message>
-        <message>
-            <source>White</source>
-            <translation>Vit</translation>
-        </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Enfärgade bakgrunder</translation>
-        </message>
-        <message>
-            <source>Your own colour</source>
-            <translation>Din egen färg</translation>
         </message>
     </context>
     <context>
@@ -18075,6 +17801,14 @@
             <translation>Inget att göra här</translation>
         </message>
         <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation>Att kryptera en disk på plats är inte tillgängligt än</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation>Den som tar den här datorn kan läsa vad som finns på den. Stegen som följer hjälper ändå medan den är på, och att installera om Wild OS med kryptering påslagen skyddar den helt.</translation>
+        </message>
+        <message>
             <source>Status</source>
             <translation>Status</translation>
         </message>
@@ -18129,14 +17863,6 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Kryptering skyddar en dator som är kall. I viloläge eller låst finns nyckeln fortfarande i minnet, och det är vad Låsning och kallt viloläge åtgärdar senare.</translation>
-        </message>
-        <message>
-            <source>You can turn it on under Advanced protection</source>
-            <translation>Du kan aktivera den under Avancerat skydd</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
-            <translation>Vem som helst som tar den här datorn kan läsa det som finns på den. Stegen som följer hjälper ändå medan datorn är på. För att skydda den helt stänger du det här och väljer Kryptera den här disken.</translation>
         </message>
     </context>
     <context>
@@ -19712,6 +19438,10 @@
             <translation>Du kör Wild OS från installationsmediet, så ingenting lagras på den här datorn ännu. Kryptering erbjuds när du installerar.</translation>
         </message>
         <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
+            <translation>Dina filer är inte krypterade, så den som har den här datorns enhet kan läsa dem. Kryptering kan bara ställas in medan Wild OS installeras: för att aktivera den, säkerhetskopiera dina filer och installera Wild OS igen med ”Kryptera Wild OS” ibockat.</translation>
+        </message>
+        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Alla tillgängliga säkerhetsuppdateringar för den här datorn är installerade.</translation>
         </message>
@@ -19846,10 +19576,6 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Allt som Wild OS kontrollerar är i ordning.</translation>
-        </message>
-        <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
-            <translation>Dina filer är inte krypterade, så vem som helst som har den här datorns disk kan läsa dem. Du kan aktivera kryptering under Sekretess och säkerhet, Avancerat skydd, och fortsätta använda datorn medan den pågår.</translation>
         </message>
     </context>
     <context>
@@ -20616,10 +20342,6 @@
     <context>
         <name>Scripts</name>
         <message>
-            <source>Let %1 change your background?</source>
-            <translation>Vill du låta %1 ändra din bakgrund?</translation>
-        </message>
-        <message>
             <source>Drivers installed</source>
             <translation>Drivrutiner har installerats</translation>
         </message>
@@ -20870,14 +20592,6 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Grafikkortet slutade svara senast den här datorn var på. Wild OS har ändrat en inställning som kan vara orsaken. Starta om för att använda den nya inställningen.</translation>
-        </message>
-        <message>
-            <source>Allow</source>
-            <translation>Tillåt</translation>
-        </message>
-        <message>
-            <source>Don't allow</source>
-            <translation>Tillåt inte</translation>
         </message>
     </context>
     <context>
@@ -23495,10 +23209,6 @@
             <source>No pen or touch input</source>
             <translation>Ingen inmatning med penna eller pekskärm</translation>
         </message>
-        <message>
-            <source>Plain colour</source>
-            <translation>Enfärgad</translation>
-        </message>
     </context>
     <context>
         <name>TaskbarPage</name>
@@ -23835,6 +23545,10 @@
             <translation>Hur mycket av skrivbordet som syns genom aktivitetsfältet</translation>
         </message>
         <message>
+            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
+            <translation>Aktivera Transparenseffekter i Inställningar, Anpassning för att använda detta.</translation>
+        </message>
+        <message>
             <source>%1%</source>
             <translation>%1 %</translation>
         </message>
@@ -23861,38 +23575,6 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>I ett så litet aktivitetsfält får bara klockslaget plats</translation>
-        </message>
-        <message>
-            <source>Taskbar background</source>
-            <translation>Aktivitetsfältets bakgrund</translation>
-        </message>
-        <message>
-            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
-            <translation>Stäng av den för att bara se ikonerna och klockan, direkt på skrivbordet</translation>
-        </message>
-        <message>
-            <source>Show each window separately</source>
-            <translation>Visa varje fönster för sig</translation>
-        </message>
-        <message>
-            <source>Every open window gets its own button. When off, an app's windows share one</source>
-            <translation>Varje öppet fönster får en egen knapp. När det är av delar en apps fönster på en</translation>
-        </message>
-        <message>
-            <source>Show window names</source>
-            <translation>Visa fönsternamn</translation>
-        </message>
-        <message>
-            <source>A taskbar on the left or right only has room for icons</source>
-            <translation>Ett aktivitetsfält till vänster eller höger har bara plats för ikoner</translation>
-        </message>
-        <message>
-            <source>Needs each window shown separately</source>
-            <translation>Kräver att varje fönster visas för sig</translation>
-        </message>
-        <message>
-            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
-            <translation>Bredvid varje fönsters ikon. De förkortas när aktivitetsfältet fylls</translation>
         </message>
     </context>
     <context>

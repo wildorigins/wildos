@@ -199,7 +199,6 @@ private:
     void applyShared();
     static QVariantList recordedHistory();
     void mergeHistory();
-    void freshenRecord();
 
     QString m_state = QStringLiteral("idle");
     QVariantList m_updates;

@@ -32,9 +32,6 @@ inline const QString Unpair = QStringLiteral("wildos.unpair");
 inline const QString ApproveRequest = QStringLiteral("wildos.approve.request");
 inline const QString ApproveResponse = QStringLiteral("wildos.approve.response");
 inline const QString Battery = QStringLiteral("kdeconnect.battery");
-inline const QString CallAudio = QStringLiteral("wildos.call.audio");
-inline const QString GangerStream = QStringLiteral("wildos.ganger.stream");
-inline const QString LiveStream = QStringLiteral("wildos.live.stream");
 inline const QString Connectivity = QStringLiteral("kdeconnect.connectivity_report");
 }
 

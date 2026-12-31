@@ -47,11 +47,8 @@ T.AbstractButton {
         }
     }
 
-    // Holding a finger on it opens its menu too.
-    onPressAndHold: row.menuWanted(pressX, pressY)
     TapHandler {
         acceptedButtons: Qt.RightButton
-        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
         onTapped: point => row.menuWanted(point.position.x, point.position.y)
     }
 

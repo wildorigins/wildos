@@ -2,87 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lv">
     <context>
-        <name>CopyEditor</name>
-        <message>
-            <source>Pause</source>
-            <translation>Pauze</translation>
-        </message>
-        <message>
-            <source>Play</source>
-            <translation>Atskaņot</translation>
-        </message>
-        <message>
-            <source>Length %1</source>
-            <translation>Garums %1</translation>
-        </message>
-        <message>
-            <source>Shape</source>
-            <translation>Forma</translation>
-        </message>
-        <message>
-            <source>Any shape</source>
-            <translation>Brīva forma</translation>
-        </message>
-        <message>
-            <source>Original</source>
-            <translation>Oriģinālā</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Atcelt</translation>
-        </message>
-        <message>
-            <source>Save a copy</source>
-            <translation>Saglabāt kopiju</translation>
-        </message>
-    </context>
-    <context>
-        <name>CropFrame</name>
-        <message>
-            <source>Crop frame</source>
-            <translation>Apgriešanas rāmis</translation>
-        </message>
-        <message>
-            <source>The arrow keys move it. With Shift they change its size.</source>
-            <translation>Bulttaustiņi to pārvieto. Ar Shift tie maina izmēru.</translation>
-        </message>
-    </context>
-    <context>
-        <name>Cutter</name>
-        <message>
-            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
-            <translation>Neizdevās nolasīt %1, tāpēc kopija netika saglabāta. Fails var būt bojāts.</translation>
-        </message>
-        <message>
-            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
-            <translation>Kopiju nav kur saglabāt. Nevar rakstīt ne šī video mapē, ne jūsu video mapē.</translation>
-        </message>
-        <message>
-            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
-            <translation>Vietā %1 nepietiek brīvas vietas kopijai, tāpēc nekas netika saglabāts.</translation>
-        </message>
-        <message>
-            <source>The copy couldn't be saved. The original hasn't changed.</source>
-            <translation>Kopiju neizdevās saglabāt. Oriģināls nav mainīts.</translation>
-        </message>
-        <message>
-            <source>%1 (cropped)</source>
-            <translation>%1 (apgriezts)</translation>
-        </message>
-        <message>
-            <source>%1 (cropped %2)</source>
-            <translation>%1 (apgriezts %2)</translation>
-        </message>
-        <message>
-            <source>%1 (trimmed)</source>
-            <translation>%1 (saīsināts)</translation>
-        </message>
-        <message>
-            <source>%1 (trimmed %2)</source>
-            <translation>%1 (saīsināts %2)</translation>
-        </message>
-    </context>
-    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -213,6 +132,10 @@
             <translation>Pauze</translation>
         </message>
         <message>
+            <source>Play</source>
+            <translation>Atskaņot</translation>
+        </message>
+        <message>
             <source>Leave full screen</source>
             <translation>Iziet no pilnekrāna</translation>
         </message>
@@ -300,62 +223,6 @@
             <source>Back to %1</source>
             <translation>Atpakaļ uz %1</translation>
         </message>
-        <message>
-            <source>Saved as %1</source>
-            <translation>Saglabāts kā %1</translation>
-        </message>
-        <message>
-            <source>Trim and crop</source>
-            <translation>Saīsināt un apgriezt</translation>
-        </message>
-        <message>
-            <source>The copy wasn't saved</source>
-            <translation>Kopija netika saglabāta</translation>
-        </message>
-        <message>
-            <source>OK</source>
-            <translation>Labi</translation>
-        </message>
-        <message>
-            <source>Stop saving the copy?</source>
-            <translation>Vai pārtraukt kopijas saglabāšanu?</translation>
-        </message>
-        <message>
-            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
-            <translation>Tā nav pabeigta, un, aizverot video lietotni, tā tiks pārtraukta. Oriģināls netiek mainīts.</translation>
-        </message>
-        <message>
-            <source>Stop and close</source>
-            <translation>Pārtraukt un aizvērt</translation>
-        </message>
-        <message>
-            <source>Keep saving</source>
-            <translation>Turpināt saglabāt</translation>
-        </message>
-        <message>
-            <source>Repeat is off</source>
-            <translation>Atkārtošana ir izslēgta</translation>
-        </message>
-        <message>
-            <source>Shuffle is off</source>
-            <translation>Jaukšana ir izslēgta</translation>
-        </message>
-        <message>
-            <source>Repeat</source>
-            <translation>Atkārtot</translation>
-        </message>
-        <message>
-            <source>Shuffle</source>
-            <translation>Jaukt</translation>
-        </message>
-        <message>
-            <source>All videos in the list</source>
-            <translation>Visi saraksta video</translation>
-        </message>
-        <message>
-            <source>This video</source>
-            <translation>Šis video</translation>
-        </message>
     </context>
     <context>
         <name>Player</name>
@@ -386,17 +253,6 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 vairs nav. Tas varētu būt pārvietots vai izdzēsts.</translation>
-        </message>
-    </context>
-    <context>
-        <name>SaveNote</name>
-        <message>
-            <source>Saving a copy, %1%</source>
-            <translation>Saglabā kopiju, %1%</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Atcelt</translation>
         </message>
     </context>
     <context>
@@ -471,41 +327,6 @@
         <message>
             <source>Full screen</source>
             <translation>Pilnekrāna režīms</translation>
-        </message>
-        <message>
-            <source>Trim and crop</source>
-            <translation>Saīsināt un apgriezt</translation>
-        </message>
-        <message>
-            <source>Repeating this video</source>
-            <translation>Atkārto šo video</translation>
-        </message>
-        <message>
-            <source>Repeating all</source>
-            <translation>Atkārto visu</translation>
-        </message>
-        <message>
-            <source>Repeat</source>
-            <translation>Atkārtot</translation>
-        </message>
-        <message>
-            <source>Shuffle is on</source>
-            <translation>Jaukšana ieslēgta</translation>
-        </message>
-        <message>
-            <source>Shuffle</source>
-            <translation>Jaukt</translation>
-        </message>
-    </context>
-    <context>
-        <name>TrimBar</name>
-        <message>
-            <source>Start, %1</source>
-            <translation>Sākums, %1</translation>
-        </message>
-        <message>
-            <source>End, %1</source>
-            <translation>Beigas, %1</translation>
         </message>
     </context>
     <context>

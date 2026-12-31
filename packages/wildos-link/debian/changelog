@@ -1,31 +1,3 @@
-wildos-link (0.1.14) trixie; urgency=medium
-
-  * The texts of a phone linked to one PC can be on another linked PC too.
-  * A sign-in code can go straight into the box that asks for it.
-
- -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 20:01:41 +0000
-
-wildos-link (0.1.13) trixie; urgency=medium
-
-  * A linked phone's screen can be shown on this PC, asked for on the phone
-    every time.
-  * The phone can be used from here with the mouse and keyboard, over
-    Bluetooth, paired once with the same code on both.
-
- -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 15:00:00 +0000
-
-wildos-link (0.1.12) trixie; urgency=medium
-
-  * Linked devices also find each other away from home, over your own
-    Tailscale or WireGuard VPN.
-  * Ganger on one PC can be used from a linked PC, and from a linked phone
-    once it is switched on there.
-  * A PC checks who it has reached before it shows its own key.
-  * A linked device's address is always kept the plain way, also when the
-    device was the one that called.
-
- -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 21:30:00 +0000
-
 wildos-link (0.1.11) trixie; urgency=medium
 
   * The phone's notifications from a messenger that is connected in Messages

@@ -105,7 +105,7 @@ UI.AppWindow {
                     text: qsTr("Print")
                     iconName: "printer"
                     enabled: pane.hasMessage
-                    onClicked: pane.printMessage()
+                    onClicked: pane.printDocument()
                 }
                 Item {
                     Layout.fillWidth: true
@@ -167,7 +167,7 @@ UI.AppWindow {
         id: moreMenu
         entries: [
             { text: qsTr("Find in this message"), shortcut: "F4", run: () => pane.openFind() },
-            { text: qsTr("Print"), icon: "printer", shortcut: "Ctrl+P", run: () => pane.printMessage() }
+            { text: qsTr("Print"), icon: "printer", shortcut: "Ctrl+P", run: () => pane.printDocument() }
         ]
     }
 
@@ -182,7 +182,7 @@ UI.AppWindow {
     Shortcut {
         sequence: StandardKey.Print
         enabled: pane.hasMessage
-        onActivated: pane.printMessage()
+        onActivated: pane.printDocument()
     }
 
     Component.onCompleted: {

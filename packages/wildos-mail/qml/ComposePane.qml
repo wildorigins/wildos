@@ -150,7 +150,7 @@ Rectangle {
     // The message answered becomes part of the words, to be edited or cut
     // down like any other text.
     function mergeOriginal() {
-        const at = formatter.appendOriginal(composer.originalHtml.replace(";font-size:11pt", ""), originalLoader.item ? originalLoader.item.view.pictureSource : null);
+        const at = formatter.appendOriginal(composer.originalHtml.replace(";font-size:11pt", ""), originalLoader.item ? originalLoader.item.view : null);
         dropOriginal();
         spelling.setOriginalAt(at);
     }
@@ -1466,7 +1466,6 @@ Rectangle {
                     }
                     TapHandler {
                         acceptedButtons: Qt.RightButton
-                        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                         // The press also moves the caret; Cut and Paste
                         // act on the selection it had, as in Outlook.
                         onPressedChanged: if (pressed) editorMenu.keepSelection()
@@ -1527,7 +1526,7 @@ Rectangle {
                             color: "#ffffff"
                         }
                         // Draws only the part on screen, as the reading pane does.
-                        MessageBody {
+                        HtmlView {
                             id: originalHtml
                             readonly property real bodyTop: 34
                             readonly property Flickable flick: scroller.contentItem

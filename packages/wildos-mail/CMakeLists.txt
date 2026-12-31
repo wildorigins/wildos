@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(GNUInstallDirs)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets DBus Network Pdf PrintSupport Qml Quick QuickControls2 ShaderTools Svg WebEngineCore WebEngineQuick)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets DBus Network PrintSupport Qml Quick QuickControls2 ShaderTools Svg)
 find_package(Qt6Keychain REQUIRED)
 find_package(KF6Sonnet REQUIRED)
 find_package(KF6StatusNotifierItem REQUIRED)
@@ -61,10 +61,7 @@ qt_add_qml_module(wildos-mail
         src/attachmentpreview.cpp src/attachmentpreview.h
         src/officepreview.cpp src/officepreview.h
         src/htmlview.cpp src/htmlview.h
-        src/mailpage.cpp src/mailpage.h
-        src/pagesource.h
         src/links.cpp src/links.h
-        src/logincode.cpp src/logincode.h
         src/sendercheck.cpp src/sendercheck.h
         src/printdialog.cpp src/printdialog.h
         src/composer.cpp src/composer.h
@@ -115,11 +112,6 @@ if(WILDOS_MAIL_TESTS)
     target_include_directories(mailmarkup-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(mailmarkup-test PRIVATE Qt6::Core Qt6::Test)
     add_test(NAME mailmarkup COMMAND mailmarkup-test)
-    add_executable(logincode-test tests/logincode/logincode_test.cpp src/logincode.cpp)
-    set_target_properties(logincode-test PROPERTIES AUTOMOC ON)
-    target_include_directories(logincode-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-    target_link_libraries(logincode-test PRIVATE Qt6::Core Qt6::DBus Qt6::Gui Qt6::Test)
-    add_test(NAME logincode COMMAND logincode-test)
 endif()
 
 target_include_directories(wildos-mail PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
@@ -139,27 +131,6 @@ target_link_libraries(wildos-mail PRIVATE Qt6::Widgets
     PkgConfig::SQLITE
     PkgConfig::GPGME
 )
-
-set(WEB_QML web/PageView.qml web/WebBody.qml)
-set_source_files_properties(web/WebBody.qml PROPERTIES QT_RESOURCE_ALIAS WebBody.qml)
-set_source_files_properties(web/PageView.qml PROPERTIES QT_RESOURCE_ALIAS PageView.qml)
-set_source_files_properties(web/page.js PROPERTIES QT_RESOURCE_ALIAS page.js)
-# Formatted mail is drawn by the browser engine, which is large: it is in a
-# plug-in of its own, so it is only loaded for the first such message.
-qt_add_qml_module(wildos-mail-web
-    URI WildOS.MailWeb
-    PLUGIN_TARGET wildos-mail-web
-    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/qmlmodules/WildOS/MailWeb
-    QML_FILES ${WEB_QML}
-    RESOURCES web/page.js
-    SOURCES web/mailweb.cpp web/mailweb.h src/pagesource.h
-    NO_CACHEGEN
-)
-target_include_directories(wildos-mail-web PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/web)
-target_compile_definitions(wildos-mail-web PRIVATE QT_NO_KEYWORDS)
-target_link_libraries(wildos-mail-web PRIVATE Qt6::Pdf Qt6::Qml Qt6::Quick Qt6::WebEngineCore Qt6::WebEngineQuick)
-install(TARGETS wildos-mail-web LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}/qt6/qml/WildOS/MailWeb)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/qmlmodules/WildOS/MailWeb/qmldir DESTINATION ${CMAKE_INSTALL_LIBDIR}/qt6/qml/WildOS/MailWeb)
 
 install(TARGETS wildos-mail RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 

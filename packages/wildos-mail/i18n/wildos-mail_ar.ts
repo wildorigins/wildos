@@ -4626,10 +4626,6 @@ was read on %4.</source>
             <source>Your reply wasn't sent</source>
             <translation>لم يتم إرسال ردك</translation>
         </message>
-        <message>
-            <source>Copy code</source>
-            <translation>نسخ الرمز</translation>
-        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5766,14 +5762,6 @@ was read on %4.</source>
         <message>
             <source>Add to contacts</source>
             <translation>إضافة إلى جهات الاتصال</translation>
-        </message>
-        <message>
-            <source>Verification code</source>
-            <translation>رمز التحقق</translation>
-        </message>
-        <message>
-            <source>Copy code</source>
-            <translation>نسخ الرمز</translation>
         </message>
     </context>
     <context>

@@ -1302,22 +1302,6 @@
             <source>Type it again</source>
             <translation>Ievadiet to vēlreiz</translation>
         </message>
-        <message>
-            <source>Disk encryption</source>
-            <translation>Diska šifrēšana</translation>
-        </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Šifrēts, un lielākā daļa reklāmu un izsekotāju tiek bloķēta visās lietotnēs</translation>
-        </message>
-        <message>
-            <source>Block ads in web browsers</source>
-            <translation>Bloķēt reklāmas tīmekļa pārlūkos</translation>
-        </message>
-        <message>
-            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
-            <translation>Pievieno uBlock Origin pārlūkiem Firefox, Chrome un Chromium, kad tos nākamreiz atvērs. Brave jau bloķē reklāmas.</translation>
-        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -3528,10 +3512,6 @@
             <source>Videos</source>
             <translation>Video</translation>
         </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Vienkrāsaini foni</translation>
-        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -5260,14 +5240,6 @@
             <translation>Ar vairāk nekā vienu displeju</translation>
         </message>
         <message>
-            <source>Hold the pointer between displays</source>
-            <translation>Aizturēt rādītāju starp displejiem</translation>
-        </message>
-        <message>
-            <source>Stops it slipping onto the next display by accident</source>
-            <translation>Neļauj tam nejauši pārslīdēt uz blakus displeju</translation>
-        </message>
-        <message>
             <source>Multiple displays</source>
             <translation>Vairāki displeji</translation>
         </message>
@@ -5579,161 +5551,6 @@
         <message>
             <source>Theme colour only</source>
             <translation>Tikai motīva krāsa</translation>
-        </message>
-    </context>
-    <context>
-        <name>EncryptDiskCard</name>
-        <message>
-            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
-            <translation>Šeit Wild OS ir izvietota vairākos diskos, un to var šifrēt, tikai instalējot no jauna.</translation>
-        </message>
-        <message>
-            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
-            <translation>Startēšanas nodalījums ir pārāk pilns. Noņemiet kādu vecu versiju sadaļā Sistēma, Startēšanas disks un vēlreiz ieskatieties šeit.</translation>
-        </message>
-        <message>
-            <source>The disk is almost full. Free some space and look here again.</source>
-            <translation>Disks ir gandrīz pilns. Atbrīvojiet vietu un vēlreiz ieskatieties šeit.</translation>
-        </message>
-        <message>
-            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
-            <translation>Šī diska izkārtojuma dēļ to var šifrēt, tikai instalējot Wild OS no jauna.</translation>
-        </message>
-        <message>
-            <source>Encrypting this disk, %1% done</source>
-            <translation>Notiek šī diska šifrēšana, pabeigti %1%</translation>
-        </message>
-        <message>
-            <source>Ready to start encrypting</source>
-            <translation>Viss gatavs šifrēšanas sākšanai</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk</source>
-            <translation>Šifrēt šo disku</translation>
-        </message>
-        <message>
-            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
-            <translation>Turpiniet lietot datoru un restartējiet vai izslēdziet to, kad vien vēlaties. Šifrēšana turpināsies no vietas, kur tā apstājās.</translation>
-        </message>
-        <message>
-            <source>It begins at the next start, once you've typed your new disk password.</source>
-            <translation>Tā sāksies nākamajā startēšanas reizē, kad ievadīsiet diska jauno paroli.</translation>
-        </message>
-        <message>
-            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
-            <translation>Bez šifrēšanas ikviens, kas paņem šo datoru vai tā disku, var lasīt jūsu failus. Kamēr notiek šifrēšana, varat turpināt lietot datoru.</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Ieslēgt</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Atcelt</translation>
-        </message>
-        <message>
-            <source>Restart now</source>
-            <translation>Restartēt tagad</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk?</source>
-            <translation>Vai šifrēt šo disku?</translation>
-        </message>
-        <message>
-            <source>Choose a disk password</source>
-            <translation>Izvēlieties diska paroli</translation>
-        </message>
-        <message>
-            <source>Save your recovery key</source>
-            <translation>Saglabājiet atkopšanas atslēgu</translation>
-        </message>
-        <message>
-            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
-            <translation>Vispirms dublējiet savus failus. Šī darbība pārraksta visu diska saturu, un, ja disks tās laikā sabojājas, tā saturs var tikt zaudēts.</translation>
-        </message>
-        <message>
-            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
-            <translation>Parole būs jāievada katru reizi, kad dators tiek startēts. Ja pazaudēsiet gan paroli, gan atkopšanas atslēgu, neviens nevarēs atgūt jūsu failus, arī mēs ne.</translation>
-        </message>
-        <message>
-            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
-            <translation>Tā būs jāievada, kad dators tiek startēts, pirms pierakstāties. Izmantojiet vismaz 8 rakstzīmes.</translation>
-        </message>
-        <message>
-            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
-            <translation>Tā atver disku, ja aizmirstat paroli. Tā tiek parādīta tikai tagad, tāpēc pierakstiet vai izdrukājiet to un glabājiet atsevišķi no datora.</translation>
-        </message>
-        <message>
-            <source>Restart when it suits you. The next start asks for your new disk password.</source>
-            <translation>Restartējiet, kad jums ir ērti. Nākamajā startēšanas reizē tiks prasīta diska jaunā parole.</translation>
-        </message>
-        <message>
-            <source>Encryption is off</source>
-            <translation>Šifrēšana ir izslēgta</translation>
-        </message>
-        <message>
-            <source>Nothing on the disk was changed.</source>
-            <translation>Diskā nekas netika mainīts.</translation>
-        </message>
-        <message>
-            <source>Nothing was changed</source>
-            <translation>Nekas netika mainīts</translation>
-        </message>
-        <message>
-            <source>My files are backed up</source>
-            <translation>Mani faili ir dublēti</translation>
-        </message>
-        <message>
-            <source>Plug the charger in first.</source>
-            <translation>Vispirms pievienojiet lādētāju.</translation>
-        </message>
-        <message>
-            <source>New disk password</source>
-            <translation>Diska jaunā parole</translation>
-        </message>
-        <message>
-            <source>Type it again</source>
-            <translation>Ievadiet to vēlreiz</translation>
-        </message>
-        <message>
-            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
-            <translation>Ievadiet 3. un 6. grupu no savas kopijas, nevis no ekrāna.</translation>
-        </message>
-        <message>
-            <source>Group 3</source>
-            <translation>3. grupa</translation>
-        </message>
-        <message>
-            <source>Group 6</source>
-            <translation>6. grupa</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>Drukāt</translation>
-        </message>
-        <message>
-            <source>Wild OS recovery key</source>
-            <translation>Wild OS atkopšanas atslēga</translation>
-        </message>
-        <message>
-            <source>Made on %1.</source>
-            <translation>Izveidota %1.</translation>
-        </message>
-        <message>
-            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
-            <translation>Šī atslēga viena pati atver šifrēto disku. Glabājiet to prom no datora, ideālā gadījumā divās vietās, un nefotografējiet to.</translation>
-        </message>
-        <message>
-            <source>Getting ready. This takes about a minute.</source>
-            <translation>Notiek sagatavošana. Tas aizņem apmēram minūti.</translation>
-        </message>
-        <message>
-            <source>Finish</source>
-            <translation>Pabeigt</translation>
-        </message>
-        <message>
-            <source>Next</source>
-            <translation>Tālāk</translation>
         </message>
     </context>
     <context>
@@ -13477,14 +13294,6 @@
             <source>Show the saved keys</source>
             <translation>Rādīt saglabātās atslēgas</translation>
         </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Šifrēts, un lielākā daļa reklāmu un izsekotāju tiek bloķēta visās lietotnēs</translation>
-        </message>
-        <message>
-            <source>AdGuard encrypted</source>
-            <translation>AdGuard šifrēts</translation>
-        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -15480,14 +15289,6 @@
             <source>App windows</source>
             <translation>Lietotņu logi</translation>
         </message>
-        <message>
-            <source>Show an app's icon while it opens</source>
-            <translation>Rādīt lietotnes ikonu, kamēr tā atveras</translation>
-        </message>
-        <message>
-            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
-            <translation>Ekrāna vidū ikvienai lietotnei, kurai vajag brīdi. Dažas Wild OS lietotnes to rāda vienmēr.</translation>
-        </message>
     </context>
     <context>
         <name>PhoneLink</name>
@@ -15762,30 +15563,6 @@
             <source>Get the Android app</source>
             <translation>Iegūt Android lietotni</translation>
         </message>
-        <message>
-            <source>Connected over your VPN, battery %1%</source>
-            <translation>Savienots caur jūsu VPN, akumulators %1%</translation>
-        </message>
-        <message>
-            <source>Connected over your VPN</source>
-            <translation>Savienots caur jūsu VPN</translation>
-        </message>
-        <message>
-            <source>See and use the agents on one PC from the other</source>
-            <translation>Skatiet un izmantojiet viena datora aģentus no otra</translation>
-        </message>
-        <message>
-            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
-            <translation>Skatiet šī datora aģentus un atbildiet tiem no tālruņa. Ieslēdziet to arī tālruņa lietotnē</translation>
-        </message>
-        <message>
-            <source>Texts on %1 too</source>
-            <translation>Ziņas arī datorā %1</translation>
-        </message>
-        <message>
-            <source>Read and answer them there. What you read on one is read on the other</source>
-            <translation>Lasiet un atbildiet tur. Vienā izlasītais ir izlasīts arī otrā</translation>
-        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -15827,57 +15604,6 @@
         <message>
             <source>Wild OS could not remove the PIN. Try again in a moment.</source>
             <translation>Wild OS nevarēja noņemt PIN. Pēc brīža mēģiniet vēlreiz.</translation>
-        </message>
-    </context>
-    <context>
-        <name>PlainColours</name>
-        <message>
-            <source>Black</source>
-            <translation>Melna</translation>
-        </message>
-        <message>
-            <source>Grey</source>
-            <translation>Pelēka</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Zila</translation>
-        </message>
-        <message>
-            <source>Teal</source>
-            <translation>Zilganzaļa</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Zaļa</translation>
-        </message>
-        <message>
-            <source>Purple</source>
-            <translation>Violeta</translation>
-        </message>
-        <message>
-            <source>Pink</source>
-            <translation>Rozā</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Sarkana</translation>
-        </message>
-        <message>
-            <source>Orange</source>
-            <translation>Oranža</translation>
-        </message>
-        <message>
-            <source>White</source>
-            <translation>Balts</translation>
-        </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Vienkrāsaini foni</translation>
-        </message>
-        <message>
-            <source>Your own colour</source>
-            <translation>Jūsu paša krāsa</translation>
         </message>
     </context>
     <context>
@@ -18090,6 +17816,14 @@
             <translation>Šeit nekas nav jādara</translation>
         </message>
         <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation>Diska šifrēšana uz vietas vēl nav pieejama</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation>Ikviens, kas paņem šo datoru, var izlasīt tā saturu. Nākamās darbības joprojām palīdz, kamēr tas ir ieslēgts, un Wild OS pārinstalēšana ar ieslēgtu šifrēšanu to pilnībā aizsargā.</translation>
+        </message>
+        <message>
             <source>Status</source>
             <translation>Statuss</translation>
         </message>
@@ -18144,14 +17878,6 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Šifrēšana aizsargā datoru, kas ir auksts. Miega režīmā vai bloķētā stāvoklī atslēga joprojām ir atmiņā, un to vēlāk novērš Ārkārtas bloķēšana un aukstais miegs.</translation>
-        </message>
-        <message>
-            <source>You can turn it on under Advanced protection</source>
-            <translation>Varat to ieslēgt sadaļā Papildu aizsardzība</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
-            <translation>Ikviens, kas paņem šo datoru, var lasīt tā saturu. Turpmākās darbības tomēr palīdz, kamēr dators ir ieslēgts. Lai to pilnībā aizsargātu, aizveriet šo logu un izvēlieties Šifrēt šo disku.</translation>
         </message>
     </context>
     <context>
@@ -19727,6 +19453,10 @@
             <translation>Jūs izmantojat Wild OS no instalācijas datu nesēja, tāpēc šajā datorā vēl nekas nav saglabāts. Šifrēšana tiek piedāvāta instalēšanas laikā.</translation>
         </message>
         <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
+            <translation>Jūsu faili nav šifrēti, tāpēc ikviens ar šī datora disku varētu tos nolasīt. Šifrēšanu var iestatīt tikai Wild OS instalēšanas laikā: lai to ieslēgtu, dublējiet failus un instalējiet Wild OS vēlreiz ar atzīmētu opciju „Šifrēt Wild OS“.</translation>
+        </message>
+        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Visi šim datoram pieejamie drošības atjauninājumi ir instalēti.</translation>
         </message>
@@ -19861,10 +19591,6 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Viss, ko pārbauda Wild OS, ir kārtībā.</translation>
-        </message>
-        <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
-            <translation>Jūsu faili nav šifrēti, tāpēc tos varētu lasīt ikviens, kam ir šī datora disks. Šifrēšanu varat ieslēgt sadaļā Konfidencialitāte un drošība, Papildu aizsardzība un turpināt lietot datoru, kamēr tā notiek.</translation>
         </message>
     </context>
     <context>
@@ -20631,10 +20357,6 @@
     <context>
         <name>Scripts</name>
         <message>
-            <source>Let %1 change your background?</source>
-            <translation>Vai atļaut lietotnei %1 mainīt jūsu fonu?</translation>
-        </message>
-        <message>
             <source>Drivers installed</source>
             <translation>Draiveri instalēti</translation>
         </message>
@@ -20885,14 +20607,6 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Jūsu grafikas karte pārstāja reaģēt, kad šis dators pēdējo reizi bija ieslēgts. Wild OS mainīja iestatījumu, kas to var izraisīt. Restartējiet, lai lietotu jauno iestatījumu.</translation>
-        </message>
-        <message>
-            <source>Allow</source>
-            <translation>Atļaut</translation>
-        </message>
-        <message>
-            <source>Don't allow</source>
-            <translation>Neatļaut</translation>
         </message>
     </context>
     <context>
@@ -23510,10 +23224,6 @@
             <source>No pen or touch input</source>
             <translation>Nav pildspalvas vai skārienievades</translation>
         </message>
-        <message>
-            <source>Plain colour</source>
-            <translation>Vienkrāsains</translation>
-        </message>
     </context>
     <context>
         <name>TaskbarPage</name>
@@ -23850,6 +23560,10 @@
             <translation>Cik daudz darbvirsmas redzams caur uzdevumjoslu</translation>
         </message>
         <message>
+            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
+            <translation>Lai to izmantotu, ieslēdziet Caurspīdīguma efektus sadaļā Iestatījumi, Personalizēšana.</translation>
+        </message>
+        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23876,38 +23590,6 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>Tik mazā uzdevumjoslā pietiek vietas tikai laikam</translation>
-        </message>
-        <message>
-            <source>Taskbar background</source>
-            <translation>Uzdevumjoslas fons</translation>
-        </message>
-        <message>
-            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
-            <translation>Izslēdziet to, lai redzētu tikai ikonas un pulksteni tieši uz darbvirsmas</translation>
-        </message>
-        <message>
-            <source>Show each window separately</source>
-            <translation>Rādīt katru logu atsevišķi</translation>
-        </message>
-        <message>
-            <source>Every open window gets its own button. When off, an app's windows share one</source>
-            <translation>Katram atvērtajam logam ir sava poga. Ja izslēgts, vienas lietotnes logiem ir kopīga poga</translation>
-        </message>
-        <message>
-            <source>Show window names</source>
-            <translation>Rādīt logu nosaukumus</translation>
-        </message>
-        <message>
-            <source>A taskbar on the left or right only has room for icons</source>
-            <translation>Uzdevumjoslā pa kreisi vai pa labi ir vieta tikai ikonām</translation>
-        </message>
-        <message>
-            <source>Needs each window shown separately</source>
-            <translation>Nepieciešams, lai katrs logs tiktu rādīts atsevišķi</translation>
-        </message>
-        <message>
-            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
-            <translation>Blakus katra loga ikonai. Tie saīsinās, kad uzdevumjosla piepildās</translation>
         </message>
     </context>
     <context>

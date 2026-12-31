@@ -68,8 +68,6 @@ private:
         // Runs in Windows mode (X-WildOS-Engine=windows-mode), which can
         // take a while when Windows has to start first.
         bool windowsMode = false;
-        // Its icon was asked for, so it has to be told how it ended.
-        bool opening = false;
         QString unit;
         QElapsedTimer clock;
         QTimer *giveUpTimer = nullptr;
@@ -79,7 +77,7 @@ private:
     // `opened`: its window is there. If not, its icon goes back where it came
     // from.
     void finish(const QString &id, bool opened);
-    void showOpening(const Launch &launch, const QString &title, const QString &icon, bool soon);
+    void showOpening(const Launch &launch, const QString &title, const QString &icon);
     void sampleLater(const QString &desktopId, int pid);
     bool anyOpen(const QStringList &keys) const;
 

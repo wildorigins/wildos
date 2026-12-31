@@ -24,9 +24,7 @@ To the guest:
   {"type":"icon","path":"C:\\..."}          one program's icon (local disks only)
   {"type":"sessions"}
 From the guest:
-  {"type":"hello","version":"1","account":"wild","sessions":[n],"boot":"...","apps":"..."}
-  {"type":"apps-changed","apps":"..."}      the Start menu changed; the mark is a new
-                                            one each time, and after each start
+  {"type":"hello","version":"1","account":"wild","sessions":[n],"boot":"..."}
   {"type":"windows","session":n,"windows":[{hwnd,pid,image,app,title,class,owner,tool,visible,width,height}]}
   {"type":"session","session":n,"state":"up|down"}
   {"type":"session-change","session":n,"event":"SessionLogon|..."}

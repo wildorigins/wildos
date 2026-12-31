@@ -1420,98 +1420,6 @@
             <comment>a protection</comment>
             <translation>Aus</translation>
         </message>
-        <message>
-            <source>Your phone locked</source>
-            <translation>Ihr Telefon wurde gesperrt</translation>
-        </message>
-        <message>
-            <source>Unlock it to carry on</source>
-            <translation>Entsperren Sie es, um fortzufahren</translation>
-        </message>
-        <message>
-            <source>Show again</source>
-            <translation>Erneut anzeigen</translation>
-        </message>
-        <message>
-            <source>Your phone said not now</source>
-            <translation>Ihr Telefon hat vorerst abgelehnt</translation>
-        </message>
-        <message>
-            <source>Ask again</source>
-            <translation>Erneut fragen</translation>
-        </message>
-        <message>
-            <source>No answer on your phone</source>
-            <translation>Keine Antwort auf Ihrem Telefon</translation>
-        </message>
-        <message>
-            <source>Stopped after 5 minutes</source>
-            <translation>Nach 5 Minuten beendet</translation>
-        </message>
-        <message>
-            <source>Nobody was using it</source>
-            <translation>Niemand hat es benutzt</translation>
-        </message>
-        <message>
-            <source>Already showing on another PC</source>
-            <translation>Wird bereits auf einem anderen PC angezeigt</translation>
-        </message>
-        <message>
-            <source>Your phone can't ask you</source>
-            <translation>Ihr Telefon kann Sie nicht fragen</translation>
-        </message>
-        <message>
-            <source>Allow notifications for Wild OS Link on it</source>
-            <translation>Erlauben Sie dort Benachrichtigungen für Wild OS Link</translation>
-        </message>
-        <message>
-            <source>That didn't work</source>
-            <translation>Das hat nicht geklappt</translation>
-        </message>
-        <message>
-            <source>In its own window</source>
-            <translation>In eigenem Fenster</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Telefon von hier aus nutzen</translation>
-        </message>
-        <message>
-            <source>Show screen</source>
-            <translation>Bildschirm anzeigen</translation>
-        </message>
-        <message>
-            <source>Tap Show on your phone</source>
-            <translation>Tippen Sie auf Ihrem Telefon auf Show</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Abbrechen</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Bilder</translation>
-        </message>
-        <message>
-            <source>Files</source>
-            <translation>Dateien</translation>
-        </message>
-        <message>
-            <source>Own window</source>
-            <translation>Eigenes Fenster</translation>
-        </message>
-        <message>
-            <source>Saved</source>
-            <translation>Gespeichert</translation>
-        </message>
-        <message>
-            <source>Screenshot</source>
-            <translation>Screenshot</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>Beenden</translation>
-        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1852,17 +1760,6 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>Kamera- und Mikrofonverlauf</translation>
-        </message>
-    </context>
-    <context>
-        <name>LiveScreen</name>
-        <message>
-            <source>This app hides its screen</source>
-            <translation>Diese App verbirgt ihren Bildschirm</translation>
-        </message>
-        <message>
-            <source>It's still open on your phone. Carry on there, or go back home.</source>
-            <translation>Sie ist auf Ihrem Telefon noch geöffnet. Machen Sie dort weiter oder kehren Sie zum Startbildschirm zurück.</translation>
         </message>
     </context>
     <context>
@@ -2370,21 +2267,6 @@
         </message>
     </context>
     <context>
-        <name>NavRow</name>
-        <message>
-            <source>Back</source>
-            <translation>Zurück</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Startbildschirm</translation>
-        </message>
-        <message>
-            <source>Recent apps</source>
-            <translation>Letzte Apps</translation>
-        </message>
-    </context>
-    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2850,17 +2732,6 @@
         </message>
     </context>
     <context>
-        <name>ScreenWindow</name>
-        <message>
-            <source>Keep on top</source>
-            <translation>Im Vordergrund halten</translation>
-        </message>
-        <message>
-            <source>Put back in the drawer</source>
-            <translation>Zurück ins Panel</translation>
-        </message>
-    </context>
-    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -3086,77 +2957,6 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Formulieren Sie es anders oder mit weniger Wörtern.</translation>
-        </message>
-    </context>
-    <context>
-        <name>SetupCard</name>
-        <message>
-            <source>Your phone didn't pair</source>
-            <translation>Ihr Telefon wurde nicht gekoppelt</translation>
-        </message>
-        <message>
-            <source>Type this code on your phone</source>
-            <translation>Geben Sie diesen Code auf Ihrem Telefon ein</translation>
-        </message>
-        <message>
-            <source>Is this code on your phone?</source>
-            <translation>Steht dieser Code auf Ihrem Telefon?</translation>
-        </message>
-        <message>
-            <source>Connecting</source>
-            <translation>Verbindung wird hergestellt</translation>
-        </message>
-        <message>
-            <source>Now on your phone</source>
-            <translation>Jetzt auf Ihrem Telefon</translation>
-        </message>
-        <message>
-            <source>Getting Bluetooth ready</source>
-            <translation>Bluetooth wird vorbereitet</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Telefon von hier aus nutzen</translation>
-        </message>
-        <message>
-            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
-            <translation>Wenn dieser PC bereits in den Bluetooth-Einstellungen Ihres Telefons steht, entfernen Sie ihn dort und versuchen Sie es erneut.</translation>
-        </message>
-        <message>
-            <source>Your phone is asking to pair over Bluetooth.</source>
-            <translation>Ihr Telefon möchte sich über Bluetooth koppeln.</translation>
-        </message>
-        <message>
-            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
-            <translation>Tippen Sie auf die Nachricht, die dort gerade erschienen ist, wählen Sie „Neues Gerät koppeln“ und dann diesen PC. Keine Nachricht? Öffnen Sie dort selbst die Bluetooth-Einstellungen.</translation>
-        </message>
-        <message>
-            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
-            <translation>Sehen Sie den Bildschirm Ihres Telefons in diesem Panel und bedienen Sie es mit Maus und Tastatur. Bluetooth muss auf beiden Geräten eingeschaltet sein, und Sie koppeln nur einmal.</translation>
-        </message>
-        <message>
-            <source>Not now</source>
-            <translation>Nicht jetzt</translation>
-        </message>
-        <message>
-            <source>No</source>
-            <translation>Nein</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Abbrechen</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>Einrichten</translation>
-        </message>
-        <message>
-            <source>Try again</source>
-            <translation>Erneut versuchen</translation>
-        </message>
-        <message>
-            <source>Yes, pair</source>
-            <translation>Ja, koppeln</translation>
         </message>
     </context>
     <context>
@@ -3844,45 +3644,6 @@
         </message>
     </context>
     <context>
-        <name>WatchNote</name>
-        <message>
-            <source>Bluetooth is off, so you can only watch.</source>
-            <translation>Bluetooth ist ausgeschaltet, daher können Sie nur zusehen.</translation>
-        </message>
-        <message>
-            <source>This PC has no Bluetooth, so you can only watch.</source>
-            <translation>Dieser PC hat kein Bluetooth, daher können Sie nur zusehen.</translation>
-        </message>
-        <message>
-            <source>Pair over Bluetooth to use it from here.</source>
-            <translation>Koppeln Sie es über Bluetooth, um es von hier aus zu nutzen.</translation>
-        </message>
-        <message>
-            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
-            <translation>Ihr Telefon antwortet nicht über Bluetooth, daher können Sie nur zusehen.</translation>
-        </message>
-        <message>
-            <source>Bluetooth didn't start, so you can only watch.</source>
-            <translation>Bluetooth wurde nicht gestartet, daher können Sie nur zusehen.</translation>
-        </message>
-        <message>
-            <source>Connecting your mouse and keyboard</source>
-            <translation>Maus und Tastatur werden verbunden</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Einschalten</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>Einrichten</translation>
-        </message>
-        <message>
-            <source>Pair again</source>
-            <translation>Erneut koppeln</translation>
-        </message>
-    </context>
-    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -4231,6 +3992,14 @@
         <message>
             <source>Text editor</source>
             <translation>Editor</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Dokumente</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Bilder</translation>
         </message>
         <message>
             <source>Password manager</source>

@@ -25,7 +25,6 @@ import os
 import re
 import shutil
 import socket
-import stat
 import subprocess
 import sys
 import threading
@@ -2401,7 +2400,7 @@ class Setup:
         with open(os.path.join(work, "wildos", "settings.json"), "w", encoding="utf-8") as f:
             json.dump({"host": self.cfg["host_address"], "guest": self.cfg["guest_address"],
                        "account": account, "folders": self.cfg["folders"], "drive": self.cfg["drive"],
-                       "transport": "rdp", "existing": bool(self.existing()), "slowDisk": slow_disk(DISK)}, f)
+                       "transport": "rdp", "existing": bool(self.existing())}, f)
         out = PAYLOAD
         # Windows Setup looks for autounattend.xml at the root of every drive.
         p = subprocess.run(["xorriso", "-as", "mkisofs", "-quiet", "-J", "-joliet-long", "-r", "-V", "WILDOS_SETUP",
@@ -3105,11 +3104,7 @@ def about_pc():
 def slow_disk(path):
     """True when path is on a spinning hard disk, through any partition,
     encryption or LVM in between (they report what is underneath)."""
-    try:
-        st = os.stat(path)
-        dev = st.st_rdev if stat.S_ISBLK(st.st_mode) else _block_device(path)
-    except OSError:
-        dev = _block_device(os.path.dirname(path))
+    dev = _block_device(path if os.path.exists(path) else os.path.dirname(path))
     if not dev:
         return False
     where = os.path.realpath(f"/sys/dev/block/{os.major(dev)}:{os.minor(dev)}")

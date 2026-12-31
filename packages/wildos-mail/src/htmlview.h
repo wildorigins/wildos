@@ -19,7 +19,7 @@
 #include <memory>
 
 #include "messageview.h"
-class QNetworkReply;
+class QNetworkAccessManager;
 
 // Draws an email's HTML with litehtml: HTML and CSS only, no scripts, no
 // plug-ins, nothing fetched unless the person says "Show pictures". It is a
@@ -188,10 +188,6 @@ public:
     // sent and its subject, then the message. False only when the printer
     // couldn't be started; closing the dialog is not a failure.
     Q_INVOKABLE bool print();
-
-    // Asks the web for a picture, telling the sender nothing more than its
-    // address already does. The reply is the caller's to delete.
-    static QNetworkReply *ask(const QString &url);
 
 Q_SIGNALS:
     void htmlChanged();

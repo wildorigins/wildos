@@ -1,14 +1,10 @@
 #include "dnsroad.h"
 #include "netshared.h"
 
-#include <QDBusArgument>
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusObjectPath>
-#include <QDBusPendingCallWatcher>
-#include <QDBusPendingReply>
 #include <QDBusReply>
-#include <QDBusVariant>
 #include <QFile>
 #include <QProcess>
 #include <QSslSocket>
@@ -30,15 +26,7 @@ constexpr int later = 60000;
 constexpr int backAfter = 10 * 60 * 1000;
 // How often the usual road is looked at while it is open, as a provider can
 // go away in the middle of the day.
-constexpr int lookAfter = 60 * 1000;
-// Lookups that hang say so sooner. Asking systemd-resolved how many are
-// under way costs nothing on the network, and a healthy one is over in far
-// less than the time between two looks. Lookups that are refused are over at
-// once instead, and leave nothing in its cache.
-constexpr int listenEvery = 3000;
-constexpr int hangingFor = 2;
-// A slow line has lookups under way all the time and nothing wrong with it.
-constexpr int lookAtMost = 15 * 1000;
+constexpr int lookAfter = 2 * 60 * 1000;
 
 QVariant nmValue(const QString &path, const QString &interface, const QString &name)
 {
@@ -60,31 +48,9 @@ QString run(const QString &program, const QStringList &args)
     return process.exitCode() == 0 ? QString::fromUtf8(process.readAllStandardOutput()) : QString();
 }
 
-NetShared::Profile networkProfile(const QString &active)
-{
-    return NetShared::profile(nmValue(active, managerInterface + QStringLiteral(".Connection.Active"), QStringLiteral("Connection")).value<QDBusObjectPath>().path());
-}
-
-QString choice(const NetShared::Profile &p)
-{
-    return NetShared::dnsChoice(NetShared::profileDnsAddresses(p), p.value(QStringLiteral("ipv4")).value(QStringLiteral("ignore-auto-dns")).toBool());
-}
-
 QString unit(const QString &provider)
 {
     return QStringLiteral("wildos-dns@%1.service").arg(provider);
-}
-
-bool running(const QString &provider)
-{
-    return run(QStringLiteral("systemctl"), {QStringLiteral("is-active"), unit(provider)}).trimmed() == QLatin1String("active");
-}
-
-// What systemd-resolved really asks on this device. What was asked of it
-// earlier proves nothing: this service may have started again since.
-bool asksHere(const QString &device)
-{
-    return run(QStringLiteral("resolvectl"), {QStringLiteral("dns"), device}).contains(here);
 }
 }
 
@@ -96,21 +62,8 @@ DnsRoad::DnsRoad(QObject *parent)
     connect(&m_soon, &QTimer::timeout, this, &DnsRoad::look);
     m_again.setSingleShot(true);
     connect(&m_again, &QTimer::timeout, this, &DnsRoad::tryDirect);
-    m_listen.setInterval(listenEvery);
-    connect(&m_listen, &QTimer::timeout, this, &DnsRoad::listen);
     QDBusConnection::systemBus().connect(NetShared::nmService, managerPath, QStringLiteral("org.freedesktop.DBus.Properties"),
                                          QStringLiteral("PropertiesChanged"), this, SLOT(managerChanged(QString, QVariantMap, QStringList)));
-    // A network given other servers while it is up. They are passed on a
-    // moment after the profile changes.
-    m_changed.setSingleShot(true);
-    m_changed.setInterval(2000);
-    connect(&m_changed, &QTimer::timeout, this, [this] {
-        if (m_provider.isEmpty() || choice(networkProfile(m_network)) != m_provider) {
-            look();
-        }
-    });
-    QDBusConnection::systemBus().connect(NetShared::nmService, QString(), QStringLiteral("org.freedesktop.NetworkManager.Settings.Connection"),
-                                         QStringLiteral("Updated"), &m_changed, SLOT(start()));
     m_soon.start();
 }
 
@@ -125,7 +78,6 @@ void DnsRoad::look()
 {
     ++m_round;
     m_again.stop();
-    m_listen.stop();
     giveBack();
     m_tries = 0;
     m_provider.clear();
@@ -135,96 +87,32 @@ void DnsRoad::look()
     }
     const QString activeInterface = managerInterface + QStringLiteral(".Connection.Active");
     const auto devices = NetShared::unpack<QList<QDBusObjectPath>>(nmValue(active, activeInterface, QStringLiteral("Devices")));
-    const NetShared::Profile p = networkProfile(active);
+    const QString path = nmValue(active, activeInterface, QStringLiteral("Connection")).value<QDBusObjectPath>().path();
+    const NetShared::Profile p = NetShared::profile(path);
     m_uuid = p.value(QStringLiteral("connection")).value(QStringLiteral("uuid")).toString();
     if (devices.isEmpty() || p.isEmpty()) {
         return;
     }
     // Only for a provider's servers. Those somebody typed in are asked the
     // way they were typed in.
-    const QString chosen = choice(p);
-    const NetShared::DnsProvider *provider = NetShared::provider(chosen);
+    const QString choice = NetShared::dnsChoice(NetShared::profileDnsAddresses(p),
+                                                p.value(QStringLiteral("ipv4")).value(QStringLiteral("ignore-auto-dns")).toBool());
+    const NetShared::DnsProvider *provider = NetShared::provider(choice);
     if (!provider) {
         return;
     }
     m_network = active;
     m_device = nmValue(devices.constFirst().path(), managerInterface + QStringLiteral(".Device"), QStringLiteral("Interface")).toString();
-    m_provider = chosen;
+    m_provider = choice;
     const QString first = QString::fromLatin1(provider->ipv4).section(QLatin1Char(','), 0, 0);
     m_server = NetShared::serverAddress(first);
     m_serverName = first.section(QLatin1Char('#'), 1);
-    // With their names, which their certificates are checked against.
-    m_servers.clear();
-    const QStringList addresses = NetShared::profileDnsAddresses(p);
-    for (const char *family : {provider->ipv4, provider->ipv6}) {
-        for (const QString &server : QString::fromLatin1(family).split(QLatin1Char(','))) {
-            if (addresses.contains(NetShared::serverAddress(server))) {
-                m_servers.append(server);
-            }
-        }
-    }
-    // Left behind by this service before it was started again.
-    if (asksHere(m_device)) {
-        for (const auto &known : NetShared::dnsProviders) {
-            if (const QString one = QString::fromLatin1(known.id); running(one)) {
-                m_web = one;
-            }
-        }
-        if (m_web.isEmpty()) {
-            putBack();
-        }
-    }
     tryDirect();
-}
-
-void DnsRoad::listen()
-{
-    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.resolve1"), QStringLiteral("/org/freedesktop/resolve1"),
-                                                       QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("GetAll"));
-    call << QStringLiteral("org.freedesktop.resolve1.Manager");
-    auto watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(call, listenEvery), this);
-    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
-        watcher->deleteLater();
-        const QDBusPendingReply<QVariantMap> reply = *watcher;
-        if (!m_listen.isActive() || reply.isError()) {
-            return;
-        }
-        quint64 now = 0;
-        quint64 ever = 0;
-        const QDBusArgument counts = reply.value().value(QStringLiteral("TransactionStatistics")).value<QDBusArgument>();
-        counts.beginStructure();
-        counts >> now >> ever;
-        counts.endStructure();
-        quint64 cached = 0;
-        const QDBusArgument cache = reply.value().value(QStringLiteral("CacheStatistics")).value<QDBusArgument>();
-        cache.beginStructure();
-        cache >> cached;
-        cache.endStructure();
-        m_hanging = now > 0 ? m_hanging + 1 : 0;
-        // Some answers aren't kept either, which costs one look too many.
-        m_refused = m_refused || (m_asked > 0 && ever > m_asked && now == 0 && cached <= m_cached);
-        m_asked = ever;
-        m_cached = cached;
-        if ((m_hanging >= hangingFor || m_refused) && m_looked.elapsed() >= lookAtMost) {
-            m_again.stop();
-            tryDirect();
-        }
-    });
 }
 
 void DnsRoad::tryDirect()
 {
-    m_listen.stop();
-    m_hanging = 0;
-    m_refused = false;
-    m_asked = 0;
-    m_looked.start();
     if (m_provider.isEmpty() || m_device.isEmpty()) {
-        return;
-    }
-    // Other servers may have been picked for this network since.
-    if (choice(networkProfile(m_network)) != m_provider) {
-        look();
         return;
     }
     const int round = m_round;
@@ -242,7 +130,8 @@ void DnsRoad::tryDirect()
             giveBack();
             m_tries = 0;
             m_again.start(lookAfter);
-            m_listen.start();
+        } else if (m_web == m_provider) {
+            m_again.start(backAfter);
         } else {
             tryWeb(m_provider);
         }
@@ -271,12 +160,8 @@ void DnsRoad::tryWeb(const QString &provider)
             return;
         }
         if (code == 0) {
-            if (takeWeb(provider)) {
-                m_again.start(backAfter);
-                m_listen.start();
-            } else {
-                failed();
-            }
+            takeWeb(provider);
+            m_again.start(backAfter);
         } else if (provider == m_provider && !backup().isEmpty()) {
             tryWeb(backup());
         } else {
@@ -319,46 +204,24 @@ QString DnsRoad::backup() const
     return {};
 }
 
-bool DnsRoad::takeWeb(const QString &provider)
+void DnsRoad::takeWeb(const QString &provider)
 {
-    if (m_web == provider && running(provider) && asksHere(m_device)) {
-        return true;
+    if (m_web == provider) {
+        return;
     }
     // Both would listen in the same place.
-    if (!m_web.isEmpty() && m_web != provider) {
+    if (!m_web.isEmpty()) {
         run(QStringLiteral("systemctl"), {QStringLiteral("stop"), unit(m_web)});
     }
     run(QStringLiteral("systemctl"), {QStringLiteral("start"), unit(provider)});
-    const bool changed = m_web != provider;
-    m_web = provider;
-    if (!running(provider)) {
-        qWarning("wildos-dns did not start");
-        // Nothing listens there, so nothing may ask there.
-        if (asksHere(m_device)) {
-            putBack();
-        }
-        m_web.clear();
-        return false;
-    }
     run(QStringLiteral("resolvectl"), {QStringLiteral("dns"), m_device, here});
     run(QStringLiteral("resolvectl"), {QStringLiteral("dnsovertls"), m_device, QStringLiteral("no")});
-    if (!changed) {
-        qInfo("Encrypted DNS over HTTPS had stopped, so it was started again");
-    } else if (provider == m_provider) {
+    if (provider == m_provider) {
         qInfo("This network blocks encrypted DNS on its own port, so it goes over HTTPS");
     } else {
         qInfo("%s does not answer, so %s does, encrypted, until it is back", qPrintable(m_provider), qPrintable(provider));
     }
-    return true;
-}
-
-// The network's own servers again. NetworkManager's reapply says it worked
-// but passes nothing on when its own settings haven't changed, and they
-// haven't, so systemd-resolved is told directly.
-void DnsRoad::putBack()
-{
-    run(QStringLiteral("resolvectl"), QStringList{QStringLiteral("dnsovertls"), m_device, QStringLiteral("yes")});
-    run(QStringLiteral("resolvectl"), QStringList{QStringLiteral("dns"), m_device} + m_servers);
+    m_web = provider;
 }
 
 void DnsRoad::giveBack()
@@ -366,14 +229,7 @@ void DnsRoad::giveBack()
     if (m_web.isEmpty()) {
         return;
     }
-    // On another network by now, NetworkManager has given it servers already.
-    if (asksHere(m_device)) {
-        putBack();
-        if (asksHere(m_device)) {
-            qWarning("Could not put encrypted DNS back on its own port yet");
-            return;
-        }
-    }
+    run(QStringLiteral("nmcli"), {QStringLiteral("device"), QStringLiteral("reapply"), m_device});
     run(QStringLiteral("systemctl"), {QStringLiteral("stop"), unit(m_web)});
     m_web.clear();
     qInfo("Encrypted DNS is back on its own port");

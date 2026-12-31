@@ -94,11 +94,9 @@ T.Menu {
     // stands until they are all in.
     property bool rebuilding: false
     property real settledWidth: 0
-    // The width it has, and no longer worked out: a menu on its way out reads
-    // its own properties as unset, so rebuilding would stop nothing.
-    Component.onDestruction: widest = widest
+    Component.onDestruction: rebuilding = true
 
-    property real widest: {
+    readonly property real widest: {
         if (rebuilding) {
             return settledWidth;
         }
@@ -135,35 +133,11 @@ T.Menu {
     property bool submenuPointed: false
     readonly property bool pointed: overRows.hovered || overPanel.hovered || submenuPointed || (opener?.hovered ?? false)
     property bool wasPointed: false
-    // The window a submenu opens in takes the pointer from the row under it,
-    // though it hasn't moved (#900). The pointer counts as still there
-    // until it is seen somewhere else.
-    property bool lostToWindow: false
-    property point appearedAt
-    function moved(): bool {
-        const at = PressOrigin.pointer();
-        return Math.hypot(at.x - appearedAt.x, at.y - appearedAt.y) > 8;
-    }
-    readonly property Timer appearing: Timer {
-        interval: 250
-    }
-    readonly property Timer seeing: Timer {
-        interval: 100
-        repeat: true
-        running: control.visible && control.lostToWindow
-        onTriggered: control.lostToWindow = !control.moved()
-    }
     onPointedChanged: {
-        lostToWindow = !pointed && appearing.running && !moved();
         wasPointed = wasPointed || pointed;
         tellOpener();
     }
     onVisibleChanged: {
-        lostToWindow = false;
-        if (visible) {
-            appearedAt = PressOrigin.pointer();
-            appearing.restart();
-        }
         wasPointed = visible && pointed;
         tellOpener();
     }
@@ -174,7 +148,7 @@ T.Menu {
     }
     readonly property Timer leaving: Timer {
         interval: 400
-        running: control.visible && control.opener !== null && control.wasPointed && !control.pointed && !control.lostToWindow
+        running: control.visible && control.opener !== null && control.wasPointed && !control.pointed
         onTriggered: control.close()
     }
 
@@ -206,11 +180,7 @@ T.Menu {
     }
     onAboutToShow: {
         buildWaiting();
-        leavingNow = false;
-        pressedOpen = false;
-        noteButton();
         PressOrigin.settle();
-        PressOrigin.pointer();
     }
     Connections {
         target: control.waiting ? Style : null
@@ -352,7 +322,6 @@ T.Menu {
     // without moving to it first. The list takes the keys: the menu's own
     // arrow and Enter handling sits behind it and still gets the rest.
     onOpened: {
-        noteButton();
         lineUp();
         updateBackdrop();
         if (hasAccessKeys()) {
@@ -611,41 +580,7 @@ T.Menu {
             ScriptAction { script: control.sliding = false }
         }
     }
-    onClosed: {
-        sliding = false;
-        dropsFrom = null;
-    }
-
-    // The button a drop-down menu hangs from closes it again. Closing on the
-    // press alone left the click that followed to open it once more, for any
-    // press longer than the menu takes to fade (#897). A menu opened over the
-    // item clicked, at the pointer, still goes at the press.
-    property Item dropsFrom: null
-    property bool pressedOpen: false
-    closePolicy: T.Popup.CloseOnEscape | (dropsFrom ? T.Popup.CloseOnPressOutsideParent : T.Popup.CloseOnPressOutside)
-    function noteButton(): void {
-        const from = opener === null && parent instanceof T.AbstractButton ? parent : null;
-        dropsFrom = from && (y >= from.height - 1 || y + height <= 1) ? from : null;
-    }
-    // Noted as the menu starts to open as well as once it has: a second click
-    // can come while it is still fading in.
-    property bool leavingNow: false
-    onAboutToHide: leavingNow = true
-    readonly property Connections fromButton: Connections {
-        target: control.dropsFrom
-        function onPressedChanged() {
-            if (control.dropsFrom.pressed) {
-                control.pressedOpen = control.visible && !control.leavingNow;
-            }
-        }
-        // After the button's own handler, which asks for the menu again.
-        function onClicked() {
-            if (control.pressedOpen) {
-                control.pressedOpen = false;
-                Qt.callLater(control.close);
-            }
-        }
-    }
+    onClosed: sliding = false
     // A click elsewhere takes a menu's own window away at once. What was left
     // to fade was then drawn in the corner of the window it belongs to, the
     // top left of the screen for the desktop's menu (#872).

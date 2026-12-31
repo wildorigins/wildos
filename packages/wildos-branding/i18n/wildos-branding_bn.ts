@@ -1420,98 +1420,6 @@
             <comment>a protection</comment>
             <translation>বন্ধ</translation>
         </message>
-        <message>
-            <source>Your phone locked</source>
-            <translation>আপনার ফোন লক হয়ে গেছে</translation>
-        </message>
-        <message>
-            <source>Unlock it to carry on</source>
-            <translation>চালিয়ে যেতে এটি আনলক করুন</translation>
-        </message>
-        <message>
-            <source>Show again</source>
-            <translation>আবার দেখান</translation>
-        </message>
-        <message>
-            <source>Your phone said not now</source>
-            <translation>আপনার ফোন এখন রাজি হয়নি</translation>
-        </message>
-        <message>
-            <source>Ask again</source>
-            <translation>আবার অনুরোধ করুন</translation>
-        </message>
-        <message>
-            <source>No answer on your phone</source>
-            <translation>আপনার ফোনে কোনো উত্তর মেলেনি</translation>
-        </message>
-        <message>
-            <source>Stopped after 5 minutes</source>
-            <translation>5 মিনিট পরে থেমেছে</translation>
-        </message>
-        <message>
-            <source>Nobody was using it</source>
-            <translation>কেউ এটি ব্যবহার করছিল না</translation>
-        </message>
-        <message>
-            <source>Already showing on another PC</source>
-            <translation>আগে থেকেই অন্য পিসিতে দেখানো হচ্ছে</translation>
-        </message>
-        <message>
-            <source>Your phone can't ask you</source>
-            <translation>আপনার ফোন আপনাকে জিজ্ঞাসা করতে পারছে না</translation>
-        </message>
-        <message>
-            <source>Allow notifications for Wild OS Link on it</source>
-            <translation>ফোনে Wild OS Link-এর বিজ্ঞপ্তির অনুমতি দিন</translation>
-        </message>
-        <message>
-            <source>That didn't work</source>
-            <translation>এটি কাজ করেনি</translation>
-        </message>
-        <message>
-            <source>In its own window</source>
-            <translation>নিজস্ব উইন্ডোতে</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>এখান থেকে আপনার ফোন ব্যবহার করুন</translation>
-        </message>
-        <message>
-            <source>Show screen</source>
-            <translation>স্ক্রিন দেখান</translation>
-        </message>
-        <message>
-            <source>Tap Show on your phone</source>
-            <translation>আপনার ফোনে Show-এ ট্যাপ করুন</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>বাতিল</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>ছবি</translation>
-        </message>
-        <message>
-            <source>Files</source>
-            <translation>ফাইল</translation>
-        </message>
-        <message>
-            <source>Own window</source>
-            <translation>আলাদা উইন্ডো</translation>
-        </message>
-        <message>
-            <source>Saved</source>
-            <translation>সংরক্ষিত</translation>
-        </message>
-        <message>
-            <source>Screenshot</source>
-            <translation>স্ক্রিনশট</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>থামান</translation>
-        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1852,17 +1760,6 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>ক্যামেরা ও মাইক্রোফোনের ইতিহাস</translation>
-        </message>
-    </context>
-    <context>
-        <name>LiveScreen</name>
-        <message>
-            <source>This app hides its screen</source>
-            <translation>এই অ্যাপ তার স্ক্রিন লুকিয়ে রাখে</translation>
-        </message>
-        <message>
-            <source>It's still open on your phone. Carry on there, or go back home.</source>
-            <translation>এটি এখনও আপনার ফোনে খোলা আছে। সেখানে চালিয়ে যান, অথবা হোমে ফিরে যান।</translation>
         </message>
     </context>
     <context>
@@ -2370,21 +2267,6 @@
         </message>
     </context>
     <context>
-        <name>NavRow</name>
-        <message>
-            <source>Back</source>
-            <translation>পেছনে</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>হোম</translation>
-        </message>
-        <message>
-            <source>Recent apps</source>
-            <translation>সাম্প্রতিক অ্যাপ</translation>
-        </message>
-    </context>
-    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2850,17 +2732,6 @@
         </message>
     </context>
     <context>
-        <name>ScreenWindow</name>
-        <message>
-            <source>Keep on top</source>
-            <translation>সবার উপরে রাখুন</translation>
-        </message>
-        <message>
-            <source>Put back in the drawer</source>
-            <translation>ড্রয়ারে ফিরিয়ে রাখুন</translation>
-        </message>
-    </context>
-    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -3086,77 +2957,6 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>অন্যভাবে বা কম শব্দে লিখে দেখুন।</translation>
-        </message>
-    </context>
-    <context>
-        <name>SetupCard</name>
-        <message>
-            <source>Your phone didn't pair</source>
-            <translation>আপনার ফোন পেয়ার হয়নি</translation>
-        </message>
-        <message>
-            <source>Type this code on your phone</source>
-            <translation>আপনার ফোনে এই কোডটি লিখুন</translation>
-        </message>
-        <message>
-            <source>Is this code on your phone?</source>
-            <translation>এই কোডটি কি আপনার ফোনে আছে?</translation>
-        </message>
-        <message>
-            <source>Connecting</source>
-            <translation>সংযুক্ত হচ্ছে</translation>
-        </message>
-        <message>
-            <source>Now on your phone</source>
-            <translation>এবার আপনার ফোনে</translation>
-        </message>
-        <message>
-            <source>Getting Bluetooth ready</source>
-            <translation>ব্লুটুথ প্রস্তুত করা হচ্ছে</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>এখান থেকে আপনার ফোন ব্যবহার করুন</translation>
-        </message>
-        <message>
-            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
-            <translation>এই পিসি আগে থেকেই আপনার ফোনের ব্লুটুথ সেটিংসে থাকলে, সেখান থেকে সেটি সরিয়ে আবার চেষ্টা করুন।</translation>
-        </message>
-        <message>
-            <source>Your phone is asking to pair over Bluetooth.</source>
-            <translation>আপনার ফোন ব্লুটুথে পেয়ার করতে চাইছে।</translation>
-        </message>
-        <message>
-            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
-            <translation>ফোনে এইমাত্র আসা বার্তাটিতে ট্যাপ করুন, “নতুন ডিভাইস পেয়ার করুন” বেছে নিন, তারপর এই পিসি। কোনো বার্তা নেই? সেখানে নিজেই ব্লুটুথ সেটিংস খুলুন।</translation>
-        </message>
-        <message>
-            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
-            <translation>এই ড্রয়ারে আপনার ফোনের স্ক্রিন দেখুন, আর আপনার মাউস ও কিবোর্ড দিয়ে সেটি ব্যবহার করুন। দুটিতেই ব্লুটুথ চালু থাকতে হবে, আর পেয়ার করতে হবে শুধু একবার।</translation>
-        </message>
-        <message>
-            <source>Not now</source>
-            <translation>এখন নয়</translation>
-        </message>
-        <message>
-            <source>No</source>
-            <translation>না</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>বাতিল</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>সেটআপ</translation>
-        </message>
-        <message>
-            <source>Try again</source>
-            <translation>আবার চেষ্টা করুন</translation>
-        </message>
-        <message>
-            <source>Yes, pair</source>
-            <translation>হ্যাঁ, পেয়ার করুন</translation>
         </message>
     </context>
     <context>
@@ -3844,45 +3644,6 @@
         </message>
     </context>
     <context>
-        <name>WatchNote</name>
-        <message>
-            <source>Bluetooth is off, so you can only watch.</source>
-            <translation>ব্লুটুথ বন্ধ, তাই আপনি শুধু দেখতে পারবেন।</translation>
-        </message>
-        <message>
-            <source>This PC has no Bluetooth, so you can only watch.</source>
-            <translation>এই পিসিতে ব্লুটুথ নেই, তাই আপনি শুধু দেখতে পারবেন।</translation>
-        </message>
-        <message>
-            <source>Pair over Bluetooth to use it from here.</source>
-            <translation>এখান থেকে ব্যবহার করতে ব্লুটুথে পেয়ার করুন।</translation>
-        </message>
-        <message>
-            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
-            <translation>আপনার ফোন ব্লুটুথে সাড়া দিচ্ছে না, তাই আপনি শুধু দেখতে পারবেন।</translation>
-        </message>
-        <message>
-            <source>Bluetooth didn't start, so you can only watch.</source>
-            <translation>ব্লুটুথ চালু হয়নি, তাই আপনি শুধু দেখতে পারবেন।</translation>
-        </message>
-        <message>
-            <source>Connecting your mouse and keyboard</source>
-            <translation>আপনার মাউস ও কিবোর্ড সংযুক্ত হচ্ছে</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>চালু করুন</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>সেটআপ</translation>
-        </message>
-        <message>
-            <source>Pair again</source>
-            <translation>আবার পেয়ার করুন</translation>
-        </message>
-    </context>
-    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -4231,6 +3992,14 @@
         <message>
             <source>Text editor</source>
             <translation>টেক্সট এডিটর</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>ডকুমেন্ট</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>ছবি</translation>
         </message>
         <message>
             <source>Password manager</source>

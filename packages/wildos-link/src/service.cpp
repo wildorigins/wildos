@@ -1,15 +1,12 @@
 #include "service.h"
 
-#include "addresses.h"
 #include "beacon.h"
 #include "connection.h"
 #include "crypto.h"
-#include "dialler.h"
 #include "discovery.h"
 #include "offers.h"
 #include "pairing.h"
 #include "payload.h"
-#include "tlssocket.h"
 
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
@@ -20,9 +17,9 @@
 #include <QFileInfo>
 #include <QProcess>
 #include <QHostInfo>
-#include <QJsonArray>
 #include <QJsonDocument>
 #include <QNetworkInterface>
+#include <QSslSocket>
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QTimer>
@@ -44,12 +41,6 @@ constexpr int MaxLookSeconds = 120;
 constexpr int MaxApprovalSeconds = 60;
 const QString ErrorPrefix = QStringLiteral("org.wildos.Link.Error.");
 
-// Between two PCs these have a switch at each end, for what goes from there.
-bool ownWay(const DeviceRecord &record, const QString &feature)
-{
-    return record.type == QLatin1String("desktop") && (feature == QLatin1String("notifications") || feature == QLatin1String("messages"));
-}
-
 QString defaultName(const QString &type)
 {
     const QString host = QHostInfo::localHostName();
@@ -61,22 +52,23 @@ qint64 now()
     return QDateTime::currentMSecsSinceEpoch();
 }
 
-// Hands each incoming connection over as its bare descriptor, for a
-// TlsSocket to take.
+// Hands each incoming connection over as a QSslSocket that has not started
+// its handshake, so Connection sets it up and checks the peer itself.
 class SessionListener : public QTcpServer
 {
 public:
-    SessionListener(std::function<void(qintptr)> taken, QObject *parent)
-        : QTcpServer(parent)
-        , m_taken(std::move(taken))
-    {
-    }
+    using QTcpServer::QTcpServer;
 
 protected:
-    void incomingConnection(qintptr descriptor) override { m_taken(descriptor); }
-
-private:
-    std::function<void(qintptr)> m_taken;
+    void incomingConnection(qintptr descriptor) override
+    {
+        auto *socket = new QSslSocket(this);
+        if (socket->setSocketDescriptor(descriptor)) {
+            addPendingConnection(socket);
+        } else {
+            delete socket;
+        }
+    }
 };
 }
 
@@ -92,37 +84,32 @@ Service::Service(Store *store, const QString &deviceType, quint16 port, QObject 
 
 bool Service::start(bool onBus)
 {
-    m_ownAddresses = Addresses::own();
-    m_addresses = new Addresses(this);
-    connect(m_addresses, &Addresses::changed, this, &Service::onOwnAddresses);
-
-    m_server = new SessionListener([this](qintptr descriptor) {
-        auto *socket = new TlsSocket(m_store, m_deviceName);
-        if (!socket->setSocketDescriptor(descriptor)) {
-            delete socket;
-            ::close(int(descriptor));
-            return;
+    m_server = new SessionListener(this);
+    connect(m_server, &QTcpServer::newConnection, this, [this] {
+        while (QTcpSocket *raw = m_server->nextPendingConnection()) {
+            auto *socket = qobject_cast<QSslSocket *>(raw);
+            if (!socket) {
+                raw->deleteLater();
+                continue;
+            }
+            auto *connection = new Connection(socket, m_store, m_deviceName, m_deviceType, this);
+            adopt(connection);
+            if (m_offers) {
+                connection->setAcceptStrangers(true);
+                connect(connection, &Connection::strangerReady, this, [this, connection](const QByteArray &key) {
+                    QSslSocket *stranger = connection->takeSocket();
+                    m_unidentified.removeAll(connection);
+                    connection->disconnect(this);
+                    connection->deleteLater();
+                    if (stranger && m_offers) {
+                        m_offers->incoming(stranger, key);
+                    }
+                });
+            }
+            connection->startServer();
         }
-        // A file offer from a PC that is not linked is for somebody in the
-        // same place, never for whoever else is on a VPN.
-        const bool offers = m_offers && !Addresses::overVpn(socket->localAddress());
-        auto *connection = new Connection(socket, m_store, m_deviceName, m_deviceType, this);
-        adopt(connection);
-        if (offers) {
-            connection->setAcceptStrangers(true);
-            connect(connection, &Connection::strangerReady, this, [this, connection](const QByteArray &key) {
-                TlsSocket *stranger = connection->takeSocket();
-                m_unidentified.removeAll(connection);
-                connection->disconnect(this);
-                connection->deleteLater();
-                if (stranger && m_offers) {
-                    m_offers->incoming(stranger, key);
-                }
-            });
-        }
-        connection->startServer();
-    }, this);
-    if (!m_server->listen(m_listenAddress, m_port)) {
+    });
+    if (!m_server->listen(QHostAddress::Any, m_port)) {
         qWarning("wildos-link: could not listen on port %u: %s", m_port, qPrintable(m_server->errorString()));
     }
 
@@ -217,8 +204,6 @@ QString Service::featureOf(const QString &type)
         {QStringLiteral("wildos.automations."), QStringLiteral("automations")},
         // A small picture of the phone's screen for the Phone widget.
         {QStringLiteral("wildos.screen"), QStringLiteral("screen")},
-        {QStringLiteral("wildos.ganger."), QStringLiteral("ganger")},
-        {QStringLiteral("wildos.messages."), QStringLiteral("messages")},
     };
     for (const auto &[prefix, feature] : prefixes) {
         if (type.startsWith(prefix)) {
@@ -266,8 +251,6 @@ QVariantMap Service::describe(const DeviceRecord &record) const
         {QStringLiteral("lastSeen"), record.lastSeen},
         // Where it was last reached, empty before the first session.
         {QStringLiteral("address"), record.address},
-        {QStringLiteral("via"), via(record.id)},
-        {QStringLiteral("ganger"), record.ganger},
         {QStringLiteral("formFactor"), record.formFactor},
         {QStringLiteral("identityKey"), QString::fromLatin1(record.identityKey.toBase64())},
     };
@@ -289,21 +272,10 @@ bool Service::usable(const QString &id, const QString &feature) const
     if (!record || !connection || !connection->ready()) {
         return false;
     }
-    if (ownWay(*record, feature)) {
+    if (record->type == QLatin1String("desktop") && feature == QLatin1String("notifications")) {
         return accepts(id, feature, connection->peerFeatures());
     }
     return record->enabled.value(feature) && connection->peerFeatures().contains(feature);
-}
-
-bool Service::reachable(const QString &id) const
-{
-    Connection *connection = connectionFor(id);
-    return m_store->device(id) && connection && connection->ready();
-}
-
-bool Service::offers(const QString &id, const QString &feature) const
-{
-    return reachable(id) && connectionFor(id)->peerFeatures().contains(feature);
 }
 
 bool Service::accepts(const QString &id, const QString &feature, const QStringList &peerFeatures) const
@@ -312,7 +284,7 @@ bool Service::accepts(const QString &id, const QString &feature, const QStringLi
     if (!record) {
         return false;
     }
-    if (ownWay(*record, feature)) {
+    if (record->type == QLatin1String("desktop") && feature == QLatin1String("notifications")) {
         return record->enabled.value(feature) || peerFeatures.contains(feature);
     }
     return record->enabled.value(feature);
@@ -340,23 +312,21 @@ QVariantMap Service::Device(const QString &id)
 void Service::adopt(Connection *connection)
 {
     connection->setListenPort(m_port);
-    connection->setExtras(identityExtras());
     connect(connection, &Connection::streamRequested, this, [this, connection](const Packet &first) {
         const QString id = connection->deviceId();
-        TlsSocket *socket = connection->takeSocket();
+        QSslSocket *socket = connection->takeSocket();
         m_unidentified.removeAll(connection);
         connection->disconnect(this);
         connection->deleteLater();
         if (!socket) {
             return;
         }
-        const StreamHandler handler = m_streamHandlers.value(first.type);
-        if (!handler || !usable(id, featureOf(first.type))) {
+        if (!m_streamHandler || !usable(id, featureOf(first.type))) {
             socket->abort();
             socket->deleteLater();
             return;
         }
-        handler(id, first, socket);
+        m_streamHandler(id, first, socket);
     });
     m_unidentified.append(connection);
     connect(connection, &Connection::established, this, [this, connection] {
@@ -378,9 +348,7 @@ void Service::adopt(Connection *connection)
             old->deleteLater();
         }
         m_connections.insert(id, connection);
-        stopDialling(id);
         m_store->setAddress(id, connection->peerAddress());
-        heardIdentity(connection);
         if (!connection->peerFormFactor().isEmpty()) {
             m_store->setFormFactor(id, connection->peerFormFactor());
         }
@@ -392,7 +360,6 @@ void Service::adopt(Connection *connection)
         servePayload(connection, packetId);
     });
     connect(connection, &Connection::featuresChanged, this, [this, connection] {
-        heardIdentity(connection);
         announce(connection->deviceId());
     });
     connect(connection, &Connection::packetReceived, this, [this, connection](const Packet &packet) {
@@ -418,7 +385,9 @@ void Service::dialAll()
             continue;
         }
         lost.append(record);
-        dial(record, QStringList{record.address} + record.addresses, m_peerPort);
+        if (!record.address.isEmpty()) {
+            dial(record.address, m_peerPort);
+        }
     }
     // The stored address may be someone else's by now; asking the network
     // finds the device wherever it is.
@@ -427,111 +396,12 @@ void Service::dialAll()
     }
 }
 
-void Service::dial(const DeviceRecord &record, const QStringList &addresses, quint16 port)
+void Service::dial(const QString &address, quint16 port)
 {
-    const QString id = record.id;
-    if (const QPointer<Dialler> running = m_diallers.value(id)) {
-        return;
-    }
-    auto *dialler = new Dialler(m_store, m_deviceName, record.identityKey, this);
-    m_diallers.insert(id, dialler);
-    connect(dialler, &Dialler::failed, this, [this, id] {
-        stopDialling(id);
-    });
-    connect(dialler, &Dialler::reached, this, [this, id](TlsSocket *socket) {
-        stopDialling(id);
-        auto *connection = new Connection(socket, m_store, m_deviceName, m_deviceType, this);
-        adopt(connection);
-        connection->startClient();
-    });
-    dialler->start(addresses, port);
-}
-
-void Service::stopDialling(const QString &id)
-{
-    if (const QPointer<Dialler> dialler = m_diallers.take(id)) {
-        dialler->disconnect(this);
-        dialler->deleteLater();
-    }
-}
-
-QJsonObject Service::identityExtras() const
-{
-    QJsonObject extras{{QStringLiteral("addresses"), QJsonArray::fromStringList(m_ownAddresses)}};
-    if (m_hasGanger) {
-        extras.insert(QStringLiteral("ganger"), true);
-    }
-    return extras;
-}
-
-void Service::tellIdentity()
-{
-    for (const QPointer<Connection> &connection : std::as_const(m_connections)) {
-        if (connection && connection->ready()) {
-            connection->setExtras(identityExtras());
-            connection->resendIdentity();
-        }
-    }
-}
-
-void Service::setHasGanger(bool has)
-{
-    if (m_hasGanger != has) {
-        m_hasGanger = has;
-        tellIdentity();
-    }
-}
-
-void Service::onOwnAddresses()
-{
-    const QStringList now = Addresses::own();
-    if (now == m_ownAddresses) {
-        return;
-    }
-    m_ownAddresses = now;
-    // A session from an address this device no longer has is dead, though
-    // nothing would say so for a minute and a half.
-    const auto connections = m_connections.values();
-    for (const QPointer<Connection> &connection : connections) {
-        if (connection && !Addresses::isOwn(connection->localAddress())) {
-            connection->close();
-        }
-    }
-    tellIdentity();
-    dialAll();
-}
-
-void Service::heardIdentity(Connection *connection)
-{
-    const QString id = connection->deviceId();
-    if (!connection->peerAddresses().isEmpty()) {
-        m_store->setAddresses(id, connection->peerAddresses());
-    }
-    const DeviceRecord *record = m_store->device(id);
-    const bool phone = record && record->type == QLatin1String("phone");
-    m_store->setGanger(id, phone ? connection->peerFeatures().contains(QStringLiteral("ganger")) : connection->peerHasGanger());
-}
-
-QString Service::sessionAddress(const QString &id) const
-{
-    const Connection *connection = connectionFor(id);
-    return connection ? connection->peerAddress() : QString();
-}
-
-QString Service::via(const QString &id) const
-{
-    const Connection *connection = connectionFor(id);
-    if (!connection || !connection->ready()) {
-        return {};
-    }
-    return connection->overVpn() ? QStringLiteral("vpn") : QStringLiteral("network");
-}
-
-void Service::tellObservers()
-{
-    for (const auto &observer : std::as_const(m_changeObservers)) {
-        observer();
-    }
+    auto *socket = new QSslSocket;
+    auto *connection = new Connection(socket, m_store, m_deviceName, m_deviceType, this);
+    adopt(connection);
+    connection->startClient(address, port);
 }
 
 void Service::onPairedAsking(const QString &id, const QHostAddress &address, quint16 port)
@@ -544,11 +414,7 @@ void Service::onPairedAsking(const QString &id, const QHostAddress &address, qui
     }
     m_seekDials.insert(id, now());
     qInfo("wildos-link: %s asked for this device from %s", qPrintable(id), qPrintable(address.toString()));
-    if (const QPointer<Dialler> running = m_diallers.value(id)) {
-        running->add(address.toString(), port);
-    } else if (const DeviceRecord *record = m_store->device(id)) {
-        dial(*record, {address.toString()}, port);
-    }
+    dial(address.toString(), port);
 }
 
 bool Service::looking() const
@@ -678,7 +544,6 @@ void Service::announce(const QString &id)
     if (const DeviceRecord *record = m_store->device(id)) {
         Q_EMIT DeviceChanged(id, describe(*record));
     }
-    tellObservers();
 }
 
 void Service::onPacket(Connection *connection, const Packet &packet)
@@ -692,13 +557,6 @@ void Service::onPacket(Connection *connection, const Packet &packet)
     const QString feature = featureOf(packet.type);
     // A packet for a feature this side has switched off is dropped.
     if (!feature.isEmpty() && !accepts(id, feature, connection->peerFeatures())) {
-        return;
-    }
-    // Ganger's need the switch on at both ends, the sender's own included.
-    if (feature == QLatin1String("ganger")) {
-        if (m_gangerHandler && usable(id, feature)) {
-            m_gangerHandler(id, packet);
-        }
         return;
     }
     if (packet.type == PacketType::ApproveResponse) {
@@ -1010,7 +868,6 @@ void Service::forget(const QString &id, bool tellPeer)
         connection->close();
         connection->deleteLater();
     }
-    stopDialling(id);
     m_store->remove(id);
     // A phone that may approve admin prompts stops being able to the
     // moment it is unpaired, from either side (no password needed to take
@@ -1020,7 +877,6 @@ void Service::forget(const QString &id, bool tellPeer)
         QProcess::startDetached(QStringLiteral("pkexec"), {QStringLiteral("/usr/libexec/wildos/wildos-link-approvers-remove"), id});
     }
     Q_EMIT DeviceRemoved(id);
-    tellObservers();
 }
 
 void Service::SetFeature(const QString &id, const QString &feature, bool enabled)
@@ -1049,7 +905,6 @@ void Service::SetDeviceName(const QString &name)
         return;
     }
     m_deviceName = tidy;
-    tellObservers();
 }
 
 qint64 Service::Send(const QString &id, const QString &type, const QString &body)
@@ -1063,7 +918,7 @@ qint64 Service::Send(const QString &id, const QString &type, const QString &body
         error(QStringLiteral("NotReachable"), id);
         return 0;
     }
-    if (type == PacketType::Identity || type == PacketType::Unpair || type.startsWith(QLatin1String("wildos.pair.")) || type.startsWith(QLatin1String("wildos.approve.")) || type.startsWith(QLatin1String("wildos.ganger."))) {
+    if (type == PacketType::Identity || type == PacketType::Unpair || type.startsWith(QLatin1String("wildos.pair.")) || type.startsWith(QLatin1String("wildos.approve."))) {
         error(QStringLiteral("InvalidArgument"), QStringLiteral("%1 is sent by the daemon itself").arg(type));
         return 0;
     }
@@ -1154,7 +1009,7 @@ void Service::fetchPayload(const QString &id, qint64 packetId, QIODevice *target
     fetch->start();
 }
 
-void Service::openStream(const QString &id, const Packet &first, std::function<void(TlsSocket *)> done)
+void Service::openStream(const QString &id, const Packet &first, std::function<void(QSslSocket *)> done)
 {
     Connection *connection = connectionFor(id);
     const DeviceRecord *device = m_store->device(id);
@@ -1162,19 +1017,41 @@ void Service::openStream(const QString &id, const Packet &first, std::function<v
         done(nullptr);
         return;
     }
+    const QByteArray key = device->identityKey;
     const quint16 port = connection->peerListenPort() ? connection->peerListenPort() : m_peerPort;
-    // Where its session comes from need not be somewhere it can be dialled.
-    auto *dialler = new Dialler(m_store, m_deviceName, device->identityKey, this);
-    connect(dialler, &Dialler::reached, this, [dialler, first, done](TlsSocket *socket) {
-        dialler->deleteLater();
+    auto *socket = new QSslSocket(this);
+    socket->setSslConfiguration(Connection::tlsConfiguration(m_store, m_deviceName));
+    auto finished = std::make_shared<bool>(false);
+    auto finish = [socket, done, finished](bool ok) {
+        if (*finished) {
+            return;
+        }
+        *finished = true;
+        socket->disconnect();
+        if (!ok) {
+            socket->abort();
+            socket->deleteLater();
+        }
+        done(ok ? socket : nullptr);
+    };
+    connect(socket, &QSslSocket::sslErrors, socket, [socket] {
+        socket->ignoreSslErrors();
+    });
+    connect(socket, &QSslSocket::encrypted, this, [socket, key, first, finish] {
+        if (Crypto::certificatePublicRaw(socket->peerCertificate()) != key) {
+            finish(false);
+            return;
+        }
         socket->write(first.serialise());
-        done(socket);
+        finish(true);
     });
-    connect(dialler, &Dialler::failed, this, [dialler, done] {
-        dialler->deleteLater();
-        done(nullptr);
+    connect(socket, &QSslSocket::errorOccurred, this, [finish] {
+        finish(false);
     });
-    dialler->start(QStringList{connection->peerAddress()} + device->addresses, port);
+    QTimer::singleShot(10000, socket, [finish] {
+        finish(false);
+    });
+    socket->connectToHostEncrypted(connection->peerAddress(), port, QStringLiteral("wildos-link"));
 }
 
 qint64 Service::SendPayload(const QString &id, const QString &type, const QString &body, const QDBusUnixFileDescriptor &payload, qint64 size)
@@ -1185,10 +1062,6 @@ qint64 Service::SendPayload(const QString &id, const QString &type, const QStrin
     }
     if (size <= 0 || !payload.isValid()) {
         error(QStringLiteral("InvalidArgument"), QStringLiteral("A payload needs a file and its size; streams come with the camera"));
-        return 0;
-    }
-    if (type.startsWith(QLatin1String("wildos.ganger."))) {
-        error(QStringLiteral("InvalidArgument"), QStringLiteral("%1 is sent by the daemon itself").arg(type));
         return 0;
     }
     if (!usable(id, featureOf(type))) {

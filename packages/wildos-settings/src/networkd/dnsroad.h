@@ -1,6 +1,5 @@
 #pragma once
 
-#include <QElapsedTimer>
 #include <QObject>
 #include <QStringList>
 #include <QTimer>
@@ -31,10 +30,8 @@ private Q_SLOTS:
 
 private:
     void tryDirect();
-    void listen();
     void tryWeb(const QString &provider);
-    bool takeWeb(const QString &provider);
-    void putBack();
+    void takeWeb(const QString &provider);
     void failed();
     QString backup() const;
     void giveBack();
@@ -45,20 +42,10 @@ private:
     QString m_provider;
     QString m_server;
     QString m_serverName;
-    // Every address the network's profile names, for putting them back.
-    QStringList m_servers;
     // Who answers over HTTPS now, empty while the usual road is open.
     QString m_web;
     int m_tries = 0;
     int m_round = 0;
     QTimer m_soon;
-    QTimer m_changed;
     QTimer m_again;
-    // Notices lookups that hang, long before m_again comes round.
-    QTimer m_listen;
-    int m_hanging = 0;
-    bool m_refused = false;
-    quint64 m_asked = 0;
-    quint64 m_cached = 0;
-    QElapsedTimer m_looked;
 };

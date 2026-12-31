@@ -67,17 +67,10 @@ void EdgeApp::checkGaming()
 bool EdgeApp::registerOnBus()
 {
     QDBusConnection bus = QDBusConnection::sessionBus();
-    // The object first: "Edit widgets" is what starts the widgets the first
-    // time, and that call arrives the moment the name is taken. With nothing
-    // to answer it yet, the widgets came up without edit mode (#896).
-    if (!bus.registerObject(objectPath, this, QDBusConnection::ExportScriptableSlots)) {
-        return false;
-    }
     if (!bus.registerService(busName)) {
-        bus.unregisterObject(objectPath);
         return false;
     }
-    return true;
+    return bus.registerObject(objectPath, this, QDBusConnection::ExportScriptableSlots);
 }
 
 void EdgeApp::unregisterFromBus()

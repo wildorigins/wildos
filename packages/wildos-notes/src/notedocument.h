@@ -6,12 +6,10 @@
 #include <QObject>
 #include <QPointer>
 #include <QQmlEngine>
-#include <QSet>
 #include <QTimer>
 #include <QUrl>
 
 class MarkdownEditor;
-class QTextDocument;
 
 // The note open in a window. The editor shows the text under the title;
 // the title, pin and colour have controls of their own. Everything is
@@ -75,8 +73,6 @@ public:
     Q_INVOKABLE QString markdown();
     // On paper the note is laid out from its Markdown: headings, lists,
     // tables and pictures, black on white. False when Print was cancelled.
-    // The note laid out as it is printed.
-    void fillForPrint(QTextDocument &out);
     Q_INVOKABLE bool print();
     Q_INVOKABLE bool exportPdf(const QUrl &url);
     // Where Export as PDF starts: Documents, under the note's title.
@@ -97,14 +93,11 @@ private:
     void pullBody();
     void reloadFromDisk(const QString &path);
     void updateTags();
-    void rememberPictures();
     QString printable();
 
     QString m_path;
     NoteParts m_parts;
     QByteArray m_written;
-    // Every picture this note has shown since it was opened.
-    QSet<QString> m_pictures;
     QDateTime m_modified;
     QStringList m_tags;
     bool m_dirty = false;

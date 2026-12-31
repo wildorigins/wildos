@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import QtQuick.Templates as T
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
+import org.kde.kirigami as Kirigami
 import WildOS.UI as UI
 import org.wildos.shell as WildOS
 
@@ -19,7 +20,7 @@ PlasmoidItem {
     // Hidden from Settings > Personalisation > Taskbar. Compared with false
     // so a shell from before the switch existed still shows it.
     Plasmoid.status: WildOS.TaskbarStyle.taskView === false ? PlasmaCore.Types.HiddenStatus : PlasmaCore.Types.ActiveStatus
-    Plasmoid.icon: UI.BarStyle.dark ? "wildos-task-view" : "wildos-task-view-light"
+    Plasmoid.icon: UI.Style.dark ? "wildos-task-view" : "wildos-task-view-light"
     preferredRepresentation: fullRepresentation
     toolTipMainText: qsTr("Task view")
     toolTipSubText: "Win+Tab"
@@ -157,7 +158,7 @@ PlasmoidItem {
                     enabled: button.containsMouse
                     ColorAnimation { duration: UI.Style.hoverDuration }
                 }
-                color: button.pressed ? UI.BarStyle.surfacePressed : button.containsMouse ? UI.BarStyle.surfaceHover : UI.BarStyle.surfaceHoverClear
+                color: button.pressed ? UI.Style.surfacePressed : button.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
 
                 // Clicking never focuses the button, so this only shows when
                 // the keyboard reached it.
@@ -182,9 +183,11 @@ PlasmoidItem {
             NumberAnimation { target: button; property: "glyphScale"; to: 1; duration: UI.Style.motionFast - Math.round(UI.Style.motionFast / 3); easing: UI.Style.easeOut }
         }
 
-        UI.BarIcon {
-            parent: cell
-            iconSize: Math.round(26 * root.s)
+        Kirigami.Icon {
+            anchors.centerIn: cell
+            width: Math.round(26 * root.s)
+            height: Math.round(26 * root.s)
+            roundToIconSize: false
             source: Plasmoid.icon
             scale: button.glyphScale
         }

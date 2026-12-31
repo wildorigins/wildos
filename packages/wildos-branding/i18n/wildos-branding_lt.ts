@@ -1420,98 +1420,6 @@
             <comment>a protection</comment>
             <translation>Išjungta</translation>
         </message>
-        <message>
-            <source>Your phone locked</source>
-            <translation>Telefonas užsirakino</translation>
-        </message>
-        <message>
-            <source>Unlock it to carry on</source>
-            <translation>Atrakinkite jį, kad galėtumėte tęsti</translation>
-        </message>
-        <message>
-            <source>Show again</source>
-            <translation>Rodyti dar kartą</translation>
-        </message>
-        <message>
-            <source>Your phone said not now</source>
-            <translation>Telefone pasirinkta „Ne dabar“</translation>
-        </message>
-        <message>
-            <source>Ask again</source>
-            <translation>Klausti dar kartą</translation>
-        </message>
-        <message>
-            <source>No answer on your phone</source>
-            <translation>Telefone neatsakyta</translation>
-        </message>
-        <message>
-            <source>Stopped after 5 minutes</source>
-            <translation>Sustabdyta po 5 minučių</translation>
-        </message>
-        <message>
-            <source>Nobody was using it</source>
-            <translation>Niekas juo nesinaudojo</translation>
-        </message>
-        <message>
-            <source>Already showing on another PC</source>
-            <translation>Jau rodoma kitame kompiuteryje</translation>
-        </message>
-        <message>
-            <source>Your phone can't ask you</source>
-            <translation>Telefonas negali jūsų paklausti</translation>
-        </message>
-        <message>
-            <source>Allow notifications for Wild OS Link on it</source>
-            <translation>Leiskite jame „Wild OS Link“ pranešimus</translation>
-        </message>
-        <message>
-            <source>That didn't work</source>
-            <translation>Nepavyko</translation>
-        </message>
-        <message>
-            <source>In its own window</source>
-            <translation>Atskirame lange</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Naudokite telefoną iš čia</translation>
-        </message>
-        <message>
-            <source>Show screen</source>
-            <translation>Rodyti ekraną</translation>
-        </message>
-        <message>
-            <source>Tap Show on your phone</source>
-            <translation>Telefone bakstelėkite Show</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Atšaukti</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Paveikslėliai</translation>
-        </message>
-        <message>
-            <source>Files</source>
-            <translation>Failai</translation>
-        </message>
-        <message>
-            <source>Own window</source>
-            <translation>Atskiras langas</translation>
-        </message>
-        <message>
-            <source>Saved</source>
-            <translation>Įrašyta</translation>
-        </message>
-        <message>
-            <source>Screenshot</source>
-            <translation>Ekrano kopija</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>Stabdyti</translation>
-        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1854,17 +1762,6 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>Kameros ir mikrofono istorija</translation>
-        </message>
-    </context>
-    <context>
-        <name>LiveScreen</name>
-        <message>
-            <source>This app hides its screen</source>
-            <translation>Ši programa slepia savo ekraną</translation>
-        </message>
-        <message>
-            <source>It's still open on your phone. Carry on there, or go back home.</source>
-            <translation>Ji vis dar atidaryta telefone. Tęskite ten arba grįžkite į pagrindinį ekraną.</translation>
         </message>
     </context>
     <context>
@@ -2372,21 +2269,6 @@
         </message>
     </context>
     <context>
-        <name>NavRow</name>
-        <message>
-            <source>Back</source>
-            <translation>Atgal</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Pagrindinis</translation>
-        </message>
-        <message>
-            <source>Recent apps</source>
-            <translation>Naujausios programos</translation>
-        </message>
-    </context>
-    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2852,17 +2734,6 @@
         </message>
     </context>
     <context>
-        <name>ScreenWindow</name>
-        <message>
-            <source>Keep on top</source>
-            <translation>Laikyti viršuje</translation>
-        </message>
-        <message>
-            <source>Put back in the drawer</source>
-            <translation>Grąžinti į skydelį</translation>
-        </message>
-    </context>
-    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -3088,77 +2959,6 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Pabandykite pasakyti kitaip arba trumpiau.</translation>
-        </message>
-    </context>
-    <context>
-        <name>SetupCard</name>
-        <message>
-            <source>Your phone didn't pair</source>
-            <translation>Telefono susieti nepavyko</translation>
-        </message>
-        <message>
-            <source>Type this code on your phone</source>
-            <translation>Įveskite šį kodą telefone</translation>
-        </message>
-        <message>
-            <source>Is this code on your phone?</source>
-            <translation>Ar telefone rodomas šis kodas?</translation>
-        </message>
-        <message>
-            <source>Connecting</source>
-            <translation>Jungiamasi</translation>
-        </message>
-        <message>
-            <source>Now on your phone</source>
-            <translation>Dabar telefone</translation>
-        </message>
-        <message>
-            <source>Getting Bluetooth ready</source>
-            <translation>Ruošiamas Bluetooth</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Naudokite telefoną iš čia</translation>
-        </message>
-        <message>
-            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
-            <translation>Jei šis kompiuteris jau yra telefono Bluetooth nustatymuose, pamirškite jį ten ir bandykite dar kartą.</translation>
-        </message>
-        <message>
-            <source>Your phone is asking to pair over Bluetooth.</source>
-            <translation>Telefonas prašo susieti per Bluetooth.</translation>
-        </message>
-        <message>
-            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
-            <translation>Bakstelėkite ką tik jame pasirodžiusį pranešimą, pasirinkite „Susieti naują įrenginį“, tada šį kompiuterį. Pranešimo nėra? Patys atidarykite ten Bluetooth nustatymus.</translation>
-        </message>
-        <message>
-            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
-            <translation>Matykite telefono ekraną šiame skydelyje ir naudokite jį pele ir klaviatūra. Abiejuose įrenginiuose reikia Bluetooth, o susieti tereikia kartą.</translation>
-        </message>
-        <message>
-            <source>Not now</source>
-            <translation>Ne dabar</translation>
-        </message>
-        <message>
-            <source>No</source>
-            <translation>Ne</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Atšaukti</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>Nustatyti</translation>
-        </message>
-        <message>
-            <source>Try again</source>
-            <translation>Bandyti dar kartą</translation>
-        </message>
-        <message>
-            <source>Yes, pair</source>
-            <translation>Taip, susieti</translation>
         </message>
     </context>
     <context>
@@ -3847,45 +3647,6 @@
         </message>
     </context>
     <context>
-        <name>WatchNote</name>
-        <message>
-            <source>Bluetooth is off, so you can only watch.</source>
-            <translation>Bluetooth išjungtas, todėl galite tik žiūrėti.</translation>
-        </message>
-        <message>
-            <source>This PC has no Bluetooth, so you can only watch.</source>
-            <translation>Šiame kompiuteryje nėra Bluetooth, todėl galite tik žiūrėti.</translation>
-        </message>
-        <message>
-            <source>Pair over Bluetooth to use it from here.</source>
-            <translation>Susiekite per Bluetooth, kad galėtumėte naudoti iš čia.</translation>
-        </message>
-        <message>
-            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
-            <translation>Telefonas neatsako per Bluetooth, todėl galite tik žiūrėti.</translation>
-        </message>
-        <message>
-            <source>Bluetooth didn't start, so you can only watch.</source>
-            <translation>Bluetooth nepasileido, todėl galite tik žiūrėti.</translation>
-        </message>
-        <message>
-            <source>Connecting your mouse and keyboard</source>
-            <translation>Prijungiama pelė ir klaviatūra</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Įjungti</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>Nustatyti</translation>
-        </message>
-        <message>
-            <source>Pair again</source>
-            <translation>Susieti dar kartą</translation>
-        </message>
-    </context>
-    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -4234,6 +3995,14 @@
         <message>
             <source>Text editor</source>
             <translation>Teksto redaktorius</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Dokumentai</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Paveikslėliai</translation>
         </message>
         <message>
             <source>Password manager</source>

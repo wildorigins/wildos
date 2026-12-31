@@ -259,7 +259,7 @@ install(FILES data/org.wildos.settings.desktop DESTINATION ${CMAKE_INSTALL_DATAD
 install(DIRECTORY data/browser-keys DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos FILES_MATCHING PATTERN "*.asc")
 # Valve's public key, for the postinst.
 install(FILES data/valve-steam.gpg DESTINATION ${CMAKE_INSTALL_PREFIX}/share/wildos/settings)
-install(PROGRAMS data/settings-update-policy data/settings-users data/settings-locale data/settings-protection data/settings-firewall data/settings-firewall-off data/settings-apps-online data/settings-history data/settings-devices data/settings-network data/settings-cpu-threads data/settings-charge-limit data/settings-thunderbolt data/settings-32bit data/settings-game-overlay data/steam-overlay data/settings-gamescope data/settings-graphics-driver data/driver-key data/settings-anticheat data/settings-game-ready data/settings-steam data/settings-browser data/anticheat-check data/settings-wifi-driver data/settings-xbox-adapter data/settings-facetime-camera data/settings-input-method data/graphics-driver-trial data/graphics-driver-fallback data/nvidia-kernel-check data/settings-brave-spelling data/settings-fingerprint data/settings-fingerprint-key data/settings-security-keys data/settings-free-space data/settings-advanced data/settings-ad-block data/advanced-protection-apply data/settings-time-source data/settings-update-schedule data/updates-background data/settings-update-keep data/settings-update-parts data/settings-update-blockers data/settings-update-repair data/sign-in-notices data/video-background DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
+install(PROGRAMS data/settings-update-policy data/settings-users data/settings-locale data/settings-protection data/settings-firewall data/settings-firewall-off data/settings-apps-online data/settings-history data/settings-devices data/settings-network data/settings-cpu-threads data/settings-charge-limit data/settings-thunderbolt data/settings-32bit data/settings-game-overlay data/steam-overlay data/settings-gamescope data/settings-graphics-driver data/driver-key data/settings-anticheat data/settings-game-ready data/settings-steam data/settings-browser data/anticheat-check data/settings-wifi-driver data/settings-xbox-adapter data/settings-facetime-camera data/settings-input-method data/graphics-driver-trial data/graphics-driver-fallback data/nvidia-kernel-check data/settings-brave-spelling data/settings-fingerprint data/settings-fingerprint-key data/settings-security-keys data/settings-free-space data/settings-advanced data/advanced-protection-apply data/settings-time-source data/settings-update-schedule data/updates-background data/settings-update-keep data/settings-update-parts data/settings-update-blockers data/settings-update-repair data/sign-in-notices data/video-background DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
 # "Set as Wallpaper" on a video in Files.
 install(FILES data/org.wildos.video-background.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/kio/servicemenus)
 install(FILES data/fingerprint-key-readers DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos-settings)
@@ -272,7 +272,7 @@ install(FILES data/50-wildos-gamemode.rules DESTINATION ${CMAKE_INSTALL_DATADIR}
 # them. Other packages add hooks of their own to the same folder.
 install(PROGRAMS data/advanced-protection.d/usb_locked data/advanced-protection.d/radios_idle_off data/advanced-protection.d/dns
     data/advanced-protection.d/dns_provider data/advanced-protection.d/dns_strict data/advanced-protection.d/vpn_only
-    data/advanced-protection.d/fault_restart data/advanced-protection.d/ad_block
+    data/advanced-protection.d/fault_restart
     DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/wildos/advanced-protection.d)
 install(PROGRAMS data/wildos-radios-idle DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
 install(FILES data/wildos-usb-lock.service data/wildos-radios-idle.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
@@ -298,14 +298,6 @@ target_include_directories(wildos-auto-theme PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
 target_link_libraries(wildos-auto-theme PRIVATE Qt6::Core Qt6::Gui Qt6::DBus KF6::ConfigCore)
 install(TARGETS wildos-auto-theme RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES data/org.wildos.auto-theme.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart)
-
-# Apps that set the background, through the desktop portal.
-qt_add_executable(wildos-wallpaper-portal src/wallpaperportal/main.cpp src/wallpaperpair.cpp src/wallpaperpair.h)
-target_include_directories(wildos-wallpaper-portal PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(wildos-wallpaper-portal PRIVATE Qt6::Core Qt6::Gui Qt6::DBus KF6::ConfigCore)
-install(TARGETS wildos-wallpaper-portal RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
-install(FILES data/wildos-wallpaper.portal DESTINATION ${CMAKE_INSTALL_DATADIR}/xdg-desktop-portal/portals)
-install(FILES data/org.freedesktop.impl.portal.desktop.wildos.wallpaper.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
 # The accessibility shortcuts: a service in every session and the switches
 # the lock and sign-in screens run. It shares AccessCore with Settings so a
 # shortcut and its switch do the same thing.

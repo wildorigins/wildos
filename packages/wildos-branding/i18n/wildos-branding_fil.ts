@@ -1420,98 +1420,6 @@
             <comment>a protection</comment>
             <translation>Naka-off</translation>
         </message>
-        <message>
-            <source>Your phone locked</source>
-            <translation>Na-lock ang telepono mo</translation>
-        </message>
-        <message>
-            <source>Unlock it to carry on</source>
-            <translation>I-unlock ito para magpatuloy</translation>
-        </message>
-        <message>
-            <source>Show again</source>
-            <translation>Ipakita ulit</translation>
-        </message>
-        <message>
-            <source>Your phone said not now</source>
-            <translation>Hindi muna, sabi ng telepono mo</translation>
-        </message>
-        <message>
-            <source>Ask again</source>
-            <translation>Humiling ulit</translation>
-        </message>
-        <message>
-            <source>No answer on your phone</source>
-            <translation>Walang sagot sa telepono mo</translation>
-        </message>
-        <message>
-            <source>Stopped after 5 minutes</source>
-            <translation>Huminto pagkalipas ng 5 minuto</translation>
-        </message>
-        <message>
-            <source>Nobody was using it</source>
-            <translation>Walang gumagamit nito</translation>
-        </message>
-        <message>
-            <source>Already showing on another PC</source>
-            <translation>Ipinapakita na sa ibang PC</translation>
-        </message>
-        <message>
-            <source>Your phone can't ask you</source>
-            <translation>Hindi ka matanong ng telepono mo</translation>
-        </message>
-        <message>
-            <source>Allow notifications for Wild OS Link on it</source>
-            <translation>Payagan dito ang mga notification ng Wild OS Link</translation>
-        </message>
-        <message>
-            <source>That didn't work</source>
-            <translation>Hindi iyon gumana</translation>
-        </message>
-        <message>
-            <source>In its own window</source>
-            <translation>Sa sarili nitong window</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Gamitin ang telepono mo mula rito</translation>
-        </message>
-        <message>
-            <source>Show screen</source>
-            <translation>Ipakita ang screen</translation>
-        </message>
-        <message>
-            <source>Tap Show on your phone</source>
-            <translation>I-tap ang Show sa telepono mo</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Kanselahin</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Mga Larawan</translation>
-        </message>
-        <message>
-            <source>Files</source>
-            <translation>Mga File</translation>
-        </message>
-        <message>
-            <source>Own window</source>
-            <translation>Sariling window</translation>
-        </message>
-        <message>
-            <source>Saved</source>
-            <translation>Na-save</translation>
-        </message>
-        <message>
-            <source>Screenshot</source>
-            <translation>Screenshot</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>Ihinto</translation>
-        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1852,17 +1760,6 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>Kasaysayan ng camera at mikropono</translation>
-        </message>
-    </context>
-    <context>
-        <name>LiveScreen</name>
-        <message>
-            <source>This app hides its screen</source>
-            <translation>Itinatago ng app na ito ang screen nito</translation>
-        </message>
-        <message>
-            <source>It's still open on your phone. Carry on there, or go back home.</source>
-            <translation>Bukas pa rin ito sa telepono mo. Magpatuloy roon, o bumalik sa home.</translation>
         </message>
     </context>
     <context>
@@ -2370,21 +2267,6 @@
         </message>
     </context>
     <context>
-        <name>NavRow</name>
-        <message>
-            <source>Back</source>
-            <translation>Bumalik</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Home</translation>
-        </message>
-        <message>
-            <source>Recent apps</source>
-            <translation>Mga kamakailang app</translation>
-        </message>
-    </context>
-    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2850,17 +2732,6 @@
         </message>
     </context>
     <context>
-        <name>ScreenWindow</name>
-        <message>
-            <source>Keep on top</source>
-            <translation>Panatilihin sa ibabaw</translation>
-        </message>
-        <message>
-            <source>Put back in the drawer</source>
-            <translation>Ibalik sa drawer</translation>
-        </message>
-    </context>
-    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -3086,77 +2957,6 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Subukang sabihin sa ibang paraan, o gumamit ng mas kaunting salita.</translation>
-        </message>
-    </context>
-    <context>
-        <name>SetupCard</name>
-        <message>
-            <source>Your phone didn't pair</source>
-            <translation>Hindi naipares ang telepono mo</translation>
-        </message>
-        <message>
-            <source>Type this code on your phone</source>
-            <translation>I-type ang code na ito sa telepono mo</translation>
-        </message>
-        <message>
-            <source>Is this code on your phone?</source>
-            <translation>Nasa telepono mo ba ang code na ito?</translation>
-        </message>
-        <message>
-            <source>Connecting</source>
-            <translation>Kumokonekta</translation>
-        </message>
-        <message>
-            <source>Now on your phone</source>
-            <translation>Ngayon, sa telepono mo</translation>
-        </message>
-        <message>
-            <source>Getting Bluetooth ready</source>
-            <translation>Inihahanda ang Bluetooth</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Gamitin ang telepono mo mula rito</translation>
-        </message>
-        <message>
-            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
-            <translation>Kung nasa mga setting ng Bluetooth ng telepono mo na ang PC na ito, kalimutan ito roon at subukan ulit.</translation>
-        </message>
-        <message>
-            <source>Your phone is asking to pair over Bluetooth.</source>
-            <translation>Humihiling ang telepono mo na magpares sa Bluetooth.</translation>
-        </message>
-        <message>
-            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
-            <translation>I-tap ang mensaheng kalalabas lang doon, piliin ang “Magpares ng bagong device,” at pagkatapos ay ang PC na ito. Walang mensahe? Ikaw na ang magbukas ng mga setting ng Bluetooth doon.</translation>
-        </message>
-        <message>
-            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
-            <translation>Tingnan ang screen ng telepono mo sa drawer na ito, at gamitin ito gamit ang mouse at keyboard mo. Kailangang naka-on ang Bluetooth sa dalawa, at isang beses ka lang magpapares.</translation>
-        </message>
-        <message>
-            <source>Not now</source>
-            <translation>Hindi ngayon</translation>
-        </message>
-        <message>
-            <source>No</source>
-            <translation>Hindi</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Kanselahin</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>I-set up</translation>
-        </message>
-        <message>
-            <source>Try again</source>
-            <translation>Subukan ulit</translation>
-        </message>
-        <message>
-            <source>Yes, pair</source>
-            <translation>Oo, ipares</translation>
         </message>
     </context>
     <context>
@@ -3844,45 +3644,6 @@
         </message>
     </context>
     <context>
-        <name>WatchNote</name>
-        <message>
-            <source>Bluetooth is off, so you can only watch.</source>
-            <translation>Naka-off ang Bluetooth, kaya makakapanood ka lang.</translation>
-        </message>
-        <message>
-            <source>This PC has no Bluetooth, so you can only watch.</source>
-            <translation>Walang Bluetooth ang PC na ito, kaya makakapanood ka lang.</translation>
-        </message>
-        <message>
-            <source>Pair over Bluetooth to use it from here.</source>
-            <translation>Ipares sa Bluetooth para magamit ito mula rito.</translation>
-        </message>
-        <message>
-            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
-            <translation>Hindi sumasagot ang telepono mo sa Bluetooth, kaya makakapanood ka lang.</translation>
-        </message>
-        <message>
-            <source>Bluetooth didn't start, so you can only watch.</source>
-            <translation>Hindi nagsimula ang Bluetooth, kaya makakapanood ka lang.</translation>
-        </message>
-        <message>
-            <source>Connecting your mouse and keyboard</source>
-            <translation>Ikinokonekta ang mouse at keyboard mo</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>I-on</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>I-set up</translation>
-        </message>
-        <message>
-            <source>Pair again</source>
-            <translation>Ipares ulit</translation>
-        </message>
-    </context>
-    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -4231,6 +3992,14 @@
         <message>
             <source>Text editor</source>
             <translation>Text editor</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Mga Dokumento</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Mga Larawan</translation>
         </message>
         <message>
             <source>Password manager</source>

@@ -230,10 +230,6 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>শুধু আপনার ফোনে। আনতে ক্লিক করুন।</translation>
         </message>
-        <message>
-            <source>Reply</source>
-            <translation>উত্তর দিন</translation>
-        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -284,10 +280,6 @@
         <message>
             <source>Delete for me</source>
             <translation>আমার জন্য মুছুন</translation>
-        </message>
-        <message>
-            <source>Jump to the newest</source>
-            <translation>সবচেয়ে নতুনটিতে যান</translation>
         </message>
     </context>
     <context>
@@ -491,10 +483,6 @@
         <message>
             <source>Not connected</source>
             <translation>সংযুক্ত নেই</translation>
-        </message>
-        <message>
-            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
-            <translation>আপনার ফোন কি আপনার অন্য কোনো পিসির সঙ্গে সংযুক্ত? সেখানে বার্তা খুলুন, তারপর সেটিংস, এবং এই পিসির জন্য এর বার্তা চালু করুন।</translation>
         </message>
     </context>
     <context>
@@ -1239,38 +1227,6 @@
         <message>
             <source>In its own tab</source>
             <translation>নিজস্ব ট্যাবে</translation>
-        </message>
-        <message>
-            <source>Linked to %1</source>
-            <translation>%1-এর সঙ্গে সংযুক্ত</translation>
-        </message>
-        <message>
-            <source>Your other PCs</source>
-            <translation>আপনার অন্য পিসিগুলো</translation>
-        </message>
-        <message>
-            <source>Texts on %1 too</source>
-            <translation>%1-এও বার্তা</translation>
-        </message>
-        <message>
-            <source>Read and answer them there. What you read on one is read on the other</source>
-            <translation>সেখানে পড়ুন ও উত্তর দিন। একটিতে যা পড়েন তা অন্যটিতেও পড়া হয়ে যায়</translation>
-        </message>
-        <message>
-            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
-            <translation>এই বার্তাগুলো %1 থেকে আসে। সেখানে বার্তা অ্যাপের সেটিংসে এগুলো বন্ধ করতে পারেন।</translation>
-        </message>
-        <message>
-            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
-            <translation>আপনার ফোন কি আপনার অন্য কোনো পিসির সঙ্গে সংযুক্ত? সেখানে বার্তা খুলুন, তারপর সেটিংস, এবং এই পিসির জন্য এর বার্তা চালু করুন।</translation>
-        </message>
-        <message>
-            <source>Fill in sign-in codes</source>
-            <translation>সাইন-ইন কোড বসিয়ে দিন</translation>
-        </message>
-        <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>কোনো কোড এলে তা সরাসরি আপনি যে খালি ঘরে আছেন সেখানে বসে যায়। এটি চালু করার পর Brave একবার বন্ধ করে খুলতে হবে</translation>
         </message>
     </context>
     <context>

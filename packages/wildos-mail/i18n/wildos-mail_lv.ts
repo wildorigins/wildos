@@ -4608,10 +4608,6 @@ tika izlasīts %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>Jūsu atbilde netika nosūtīta</translation>
         </message>
-        <message>
-            <source>Copy code</source>
-            <translation>Kopēt kodu</translation>
-        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5742,14 +5738,6 @@ tika izlasīts %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Pievienot kontaktpersonām</translation>
-        </message>
-        <message>
-            <source>Verification code</source>
-            <translation>Verifikācijas kods</translation>
-        </message>
-        <message>
-            <source>Copy code</source>
-            <translation>Kopēt kodu</translation>
         </message>
     </context>
     <context>

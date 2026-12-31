@@ -50,22 +50,12 @@ class Player : public QObject
     Q_PROPERTY(bool muted READ muted WRITE setMuted NOTIFY mutedChanged)
     // "" for the file's own shape, or "16:9", "4:3", "21:9".
     Q_PROPERTY(QString aspect READ aspect WRITE setAspect NOTIFY aspectChanged)
-    // While a copy is being trimmed and cropped: the picture is in the
-    // file's own shape and without subtitles, whatever is chosen for
-    // watching, and moving about in it doesn't change where the video
-    // picks up next time.
-    Q_PROPERTY(bool editing READ editing WRITE setEditing NOTIFY editingChanged)
     // The videos beside the one playing: its folder's, or the ones opened
     // together (`queued`), which play one after the other.
     Q_PROPERTY(QStringList folderVideos READ folderVideos NOTIFY folderVideosChanged)
     Q_PROPERTY(bool queued READ queued NOTIFY folderVideosChanged)
     Q_PROPERTY(bool canNext READ canNext NOTIFY folderVideosChanged)
     Q_PROPERTY(bool canPrevious READ canPrevious NOTIFY folderVideosChanged)
-    // "off", "all" for the videos in the list, or "one" for this video.
-    Q_PROPERTY(QString repeat READ repeat WRITE setRepeat NOTIFY repeatChanged)
-    // The videos in the list play in a mixed order; the list itself stays
-    // as it is.
-    Q_PROPERTY(bool shuffle READ shuffle WRITE setShuffle NOTIFY shuffleChanged)
 
 public:
     // No default constructor: QML would make a second one instead of
@@ -105,16 +95,10 @@ public:
     void setMuted(bool muted);
     QString aspect() const { return m_aspect; }
     void setAspect(const QString &aspect);
-    bool editing() const { return m_editing; }
-    void setEditing(bool editing);
     QStringList folderVideos() const { return m_folderVideos; }
     bool queued() const { return m_queued; }
     bool canNext() const;
     bool canPrevious() const;
-    QString repeat() const { return m_repeat; }
-    void setRepeat(const QString &mode);
-    bool shuffle() const { return m_shuffle; }
-    void setShuffle(bool shuffle);
 
     Q_INVOKABLE void open(const QString &pathOrUrl);
     // Several files or folders at once: the first plays and the rest wait
@@ -129,12 +113,8 @@ public:
     Q_INVOKABLE void close();
     Q_INVOKABLE void seek(double seconds);
     Q_INVOKABLE void skip(double seconds);
-    // Pauses, and shows the picture before (-1) or after (1) this one.
-    Q_INVOKABLE void stepFrame(int direction);
     Q_INVOKABLE void next();
     Q_INVOKABLE void previous();
-    // Off, all, this video, and off again.
-    Q_INVOKABLE void cycleRepeat();
     Q_INVOKABLE void setAudioTrack(int id);
     Q_INVOKABLE void setSubtitleTrack(int id);
     // C: the next subtitle track, then Off.
@@ -168,10 +148,7 @@ Q_SIGNALS:
     void volumeChanged();
     void mutedChanged();
     void aspectChanged();
-    void editingChanged();
     void folderVideosChanged();
-    void repeatChanged();
-    void shuffleChanged();
     // A jump, for MPRIS's Seeked; in seconds.
     void seeked(double position);
     // Picked up from a remembered place, in seconds.
@@ -190,9 +167,6 @@ private:
     void readTracks(const QVariant &list);
     void readChapters(const QVariant &list);
     void readFolder();
-    void readOrder();
-    void step(const QString &path);
-    void applyLoop();
     void setMpv(const char *name, const QVariant &value);
     void command(const QVariantList &arguments);
     void saveSettings();
@@ -217,17 +191,9 @@ private:
     int m_volume = 100;
     bool m_muted = false;
     QString m_aspect;
-    bool m_editing = false;
     QStringList m_folderVideos;
     QStringList m_queue;
     bool m_queued = false;
-    // The order the list plays in: its own, or a mixed one.
-    QStringList m_order;
-    QString m_repeat = QStringLiteral("off");
-    bool m_shuffle = false;
-    // The video being opened comes from next() or previous(), not from a
-    // pick out of the list.
-    bool m_stepping = false;
     double m_resumeAt = 0;
     bool m_positionKnown = false;
     bool m_renderReady = false;

@@ -1302,22 +1302,6 @@
             <source>Type it again</source>
             <translation>다시 입력</translation>
         </message>
-        <message>
-            <source>Disk encryption</source>
-            <translation>디스크 암호화</translation>
-        </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>암호화되며, 모든 앱에서 대부분의 광고와 추적기가 차단됩니다</translation>
-        </message>
-        <message>
-            <source>Block ads in web browsers</source>
-            <translation>웹 브라우저에서 광고 차단</translation>
-        </message>
-        <message>
-            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
-            <translation>Firefox, Chrome, Chromium을 다음에 열 때 uBlock Origin을 추가합니다. Brave는 이미 광고를 차단합니다.</translation>
-        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -3524,10 +3508,6 @@
             <source>Videos</source>
             <translation>비디오</translation>
         </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>단색</translation>
-        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -5254,14 +5234,6 @@
             <translation>디스플레이가 둘 이상인 경우</translation>
         </message>
         <message>
-            <source>Hold the pointer between displays</source>
-            <translation>디스플레이 사이에서 포인터 붙잡기</translation>
-        </message>
-        <message>
-            <source>Stops it slipping onto the next display by accident</source>
-            <translation>실수로 옆 디스플레이로 넘어가지 않게 합니다</translation>
-        </message>
-        <message>
             <source>Multiple displays</source>
             <translation>다중 디스플레이</translation>
         </message>
@@ -5573,161 +5545,6 @@
         <message>
             <source>Theme colour only</source>
             <translation>테마 색만</translation>
-        </message>
-    </context>
-    <context>
-        <name>EncryptDiskCard</name>
-        <message>
-            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
-            <translation>이 PC에서는 Wild OS가 여러 디스크에 걸쳐 있어서, 다시 설치해야만 암호화할 수 있습니다.</translation>
-        </message>
-        <message>
-            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
-            <translation>시작 파티션에 공간이 부족합니다. 시스템, 시작 디스크에서 이전 버전을 제거한 다음 여기를 다시 확인하세요.</translation>
-        </message>
-        <message>
-            <source>The disk is almost full. Free some space and look here again.</source>
-            <translation>디스크가 거의 찼습니다. 공간을 확보한 다음 여기를 다시 확인하세요.</translation>
-        </message>
-        <message>
-            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
-            <translation>이 디스크의 구성에서는 Wild OS를 다시 설치해야만 암호화할 수 있습니다.</translation>
-        </message>
-        <message>
-            <source>Encrypting this disk, %1% done</source>
-            <translation>이 디스크를 암호화하는 중, %1% 완료</translation>
-        </message>
-        <message>
-            <source>Ready to start encrypting</source>
-            <translation>암호화를 시작할 준비가 되었습니다</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk</source>
-            <translation>이 디스크 암호화</translation>
-        </message>
-        <message>
-            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
-            <translation>PC를 계속 사용하고, 원할 때 언제든지 다시 시작하거나 종료하세요. 암호화는 멈춘 곳부터 이어집니다.</translation>
-        </message>
-        <message>
-            <source>It begins at the next start, once you've typed your new disk password.</source>
-            <translation>다음에 시작할 때 새 디스크 암호를 입력하면 시작됩니다.</translation>
-        </message>
-        <message>
-            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
-            <translation>암호화하지 않으면 이 PC나 드라이브를 가져간 사람은 누구나 파일을 읽을 수 있습니다. 암호화하는 동안에도 PC를 계속 사용할 수 있습니다.</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>켜기</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>취소</translation>
-        </message>
-        <message>
-            <source>Restart now</source>
-            <translation>지금 다시 시작</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk?</source>
-            <translation>이 디스크를 암호화할까요?</translation>
-        </message>
-        <message>
-            <source>Choose a disk password</source>
-            <translation>디스크 암호 정하기</translation>
-        </message>
-        <message>
-            <source>Save your recovery key</source>
-            <translation>복구 키 보관하기</translation>
-        </message>
-        <message>
-            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
-            <translation>먼저 파일을 백업하세요. 이 작업은 디스크의 모든 내용을 다시 쓰므로, 도중에 드라이브가 고장 나면 저장된 내용을 잃을 수 있습니다.</translation>
-        </message>
-        <message>
-            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
-            <translation>PC를 시작할 때마다 암호를 입력하게 됩니다. 암호와 복구 키를 모두 잃어버리면 저희를 포함해 누구도 파일을 되찾을 수 없습니다.</translation>
-        </message>
-        <message>
-            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
-            <translation>PC를 시작할 때, 로그인하기 전에 입력합니다. 8자 이상으로 정하세요.</translation>
-        </message>
-        <message>
-            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
-            <translation>암호를 잊었을 때 이 키로 디스크를 열 수 있습니다. 지금만 표시되므로 적어 두거나 인쇄해서 PC와 떨어진 곳에 보관하세요.</translation>
-        </message>
-        <message>
-            <source>Restart when it suits you. The next start asks for your new disk password.</source>
-            <translation>편한 때에 다시 시작하세요. 다음에 시작할 때 새 디스크 암호를 요구합니다.</translation>
-        </message>
-        <message>
-            <source>Encryption is off</source>
-            <translation>암호화가 꺼져 있습니다</translation>
-        </message>
-        <message>
-            <source>Nothing on the disk was changed.</source>
-            <translation>디스크에서 변경된 내용은 없습니다.</translation>
-        </message>
-        <message>
-            <source>Nothing was changed</source>
-            <translation>변경된 내용이 없습니다</translation>
-        </message>
-        <message>
-            <source>My files are backed up</source>
-            <translation>파일을 백업했습니다</translation>
-        </message>
-        <message>
-            <source>Plug the charger in first.</source>
-            <translation>먼저 충전기를 연결하세요.</translation>
-        </message>
-        <message>
-            <source>New disk password</source>
-            <translation>새 디스크 암호</translation>
-        </message>
-        <message>
-            <source>Type it again</source>
-            <translation>다시 입력</translation>
-        </message>
-        <message>
-            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
-            <translation>화면이 아니라 내 사본에서 3번과 6번 그룹을 입력하세요.</translation>
-        </message>
-        <message>
-            <source>Group 3</source>
-            <translation>그룹 3</translation>
-        </message>
-        <message>
-            <source>Group 6</source>
-            <translation>그룹 6</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>인쇄</translation>
-        </message>
-        <message>
-            <source>Wild OS recovery key</source>
-            <translation>Wild OS 복구 키</translation>
-        </message>
-        <message>
-            <source>Made on %1.</source>
-            <translation>%1에 만듦.</translation>
-        </message>
-        <message>
-            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
-            <translation>이 키 하나로 암호화된 디스크가 열립니다. PC와 떨어진 곳, 가능하면 두 곳에 보관하고 사진을 찍지 마세요.</translation>
-        </message>
-        <message>
-            <source>Getting ready. This takes about a minute.</source>
-            <translation>준비하는 중입니다. 1분 정도 걸립니다.</translation>
-        </message>
-        <message>
-            <source>Finish</source>
-            <translation>완료</translation>
-        </message>
-        <message>
-            <source>Next</source>
-            <translation>다음</translation>
         </message>
     </context>
     <context>
@@ -13461,14 +13278,6 @@
             <source>Show the saved keys</source>
             <translation>저장된 키 표시</translation>
         </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>암호화되며, 모든 앱에서 대부분의 광고와 추적기가 차단됩니다</translation>
-        </message>
-        <message>
-            <source>AdGuard encrypted</source>
-            <translation>AdGuard 암호화</translation>
-        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -15464,14 +15273,6 @@
             <source>App windows</source>
             <translation>앱 창</translation>
         </message>
-        <message>
-            <source>Show an app's icon while it opens</source>
-            <translation>앱이 열리는 동안 아이콘 표시</translation>
-        </message>
-        <message>
-            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
-            <translation>여는 데 시간이 걸리는 모든 앱에 대해 화면 가운데에 표시합니다. 일부 Wild OS 앱은 항상 표시합니다.</translation>
-        </message>
     </context>
     <context>
         <name>PhoneLink</name>
@@ -15746,30 +15547,6 @@
             <source>Get the Android app</source>
             <translation>Android 앱 받기</translation>
         </message>
-        <message>
-            <source>Connected over your VPN, battery %1%</source>
-            <translation>내 VPN을 통해 연결됨, 배터리 %1%</translation>
-        </message>
-        <message>
-            <source>Connected over your VPN</source>
-            <translation>내 VPN을 통해 연결됨</translation>
-        </message>
-        <message>
-            <source>See and use the agents on one PC from the other</source>
-            <translation>한 PC의 에이전트를 다른 PC에서 보고 사용합니다</translation>
-        </message>
-        <message>
-            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
-            <translation>휴대폰에서 이 PC의 에이전트를 보고 답합니다. 휴대폰 앱에서도 켜세요</translation>
-        </message>
-        <message>
-            <source>Texts on %1 too</source>
-            <translation>%1에서도 메시지 보기</translation>
-        </message>
-        <message>
-            <source>Read and answer them there. What you read on one is read on the other</source>
-            <translation>그곳에서 읽고 답장하세요. 한쪽에서 읽으면 다른 쪽에서도 읽음으로 표시됩니다</translation>
-        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -15811,57 +15588,6 @@
         <message>
             <source>Wild OS could not remove the PIN. Try again in a moment.</source>
             <translation>Wild OS에서 PIN을 제거할 수 없습니다. 잠시 후 다시 시도하세요.</translation>
-        </message>
-    </context>
-    <context>
-        <name>PlainColours</name>
-        <message>
-            <source>Black</source>
-            <translation>검정</translation>
-        </message>
-        <message>
-            <source>Grey</source>
-            <translation>회색</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>파랑</translation>
-        </message>
-        <message>
-            <source>Teal</source>
-            <translation>청록</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>초록</translation>
-        </message>
-        <message>
-            <source>Purple</source>
-            <translation>보라</translation>
-        </message>
-        <message>
-            <source>Pink</source>
-            <translation>분홍</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>빨강</translation>
-        </message>
-        <message>
-            <source>Orange</source>
-            <translation>주황</translation>
-        </message>
-        <message>
-            <source>White</source>
-            <translation>흰색</translation>
-        </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>단색</translation>
-        </message>
-        <message>
-            <source>Your own colour</source>
-            <translation>사용자 지정 색</translation>
         </message>
     </context>
     <context>
@@ -18060,6 +17786,14 @@
             <translation>여기서 할 일 없음</translation>
         </message>
         <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation>디스크를 그대로 암호화하는 기능은 아직 제공되지 않습니다</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation>이 PC를 가져간 사람은 누구나 내용을 읽을 수 있습니다. 이어지는 단계는 PC가 켜져 있는 동안에는 도움이 되며, 암호화를 켜고 Wild OS를 다시 설치하면 완전히 보호됩니다.</translation>
+        </message>
+        <message>
             <source>Status</source>
             <translation>상태</translation>
         </message>
@@ -18114,14 +17848,6 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>암호화는 콜드 상태의 PC를 보호합니다. 절전 모드나 잠금 상태에서는 키가 여전히 메모리에 있으며, 이는 나중에 긴급 잠금과 콜드 절전으로 해결합니다.</translation>
-        </message>
-        <message>
-            <source>You can turn it on under Advanced protection</source>
-            <translation>고급 보호에서 켤 수 있습니다</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
-            <translation>이 PC를 가져간 사람은 누구나 저장된 내용을 읽을 수 있습니다. 다음 단계들은 PC가 켜져 있는 동안에는 여전히 도움이 됩니다. 완전히 보호하려면 이 창을 닫고 이 디스크 암호화를 선택하세요.</translation>
         </message>
     </context>
     <context>
@@ -19697,6 +19423,10 @@
             <translation>설치 미디어에서 Wild OS를 실행 중이므로 아직 이 컴퓨터에 저장된 내용이 없습니다. 암호화는 설치할 때 선택할 수 있습니다.</translation>
         </message>
         <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
+            <translation>파일이 암호화되어 있지 않아서 이 컴퓨터의 드라이브를 가진 사람은 누구나 파일을 읽을 수 있습니다. 암호화는 Wild OS를 설치할 때만 설정할 수 있습니다. 켜려면 파일을 백업한 다음 "Wild OS 암호화"를 선택하고 Wild OS를 다시 설치하세요.</translation>
+        </message>
+        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>이 컴퓨터에 사용할 수 있는 보안 업데이트가 모두 설치되어 있습니다.</translation>
         </message>
@@ -19831,10 +19561,6 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Wild OS에서 확인하는 모든 항목이 정상입니다.</translation>
-        </message>
-        <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
-            <translation>파일이 암호화되어 있지 않아서 이 컴퓨터의 드라이브를 손에 넣은 사람은 누구나 파일을 읽을 수 있습니다. 개인 정보 및 보안, 고급 보호에서 암호화를 켤 수 있으며, 암호화하는 동안에도 PC를 계속 사용할 수 있습니다.</translation>
         </message>
     </context>
     <context>
@@ -20601,10 +20327,6 @@
     <context>
         <name>Scripts</name>
         <message>
-            <source>Let %1 change your background?</source>
-            <translation>%1에서 배경을 변경하도록 허용하시겠습니까?</translation>
-        </message>
-        <message>
             <source>Drivers installed</source>
             <translation>드라이버가 설치됨</translation>
         </message>
@@ -20855,14 +20577,6 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>이 PC가 마지막으로 켜져 있을 때 그래픽 카드가 응답하지 않았습니다. Wild OS에서 원인이 될 수 있는 설정을 변경했습니다. 새 설정을 사용하려면 다시 시작하세요.</translation>
-        </message>
-        <message>
-            <source>Allow</source>
-            <translation>허용</translation>
-        </message>
-        <message>
-            <source>Don't allow</source>
-            <translation>허용 안 함</translation>
         </message>
     </context>
     <context>
@@ -23480,10 +23194,6 @@
             <source>No pen or touch input</source>
             <translation>펜 또는 터치 입력 없음</translation>
         </message>
-        <message>
-            <source>Plain colour</source>
-            <translation>단색</translation>
-        </message>
     </context>
     <context>
         <name>TaskbarPage</name>
@@ -23820,6 +23530,10 @@
             <translation>작업 표시줄 뒤로 바탕 화면이 비치는 정도</translation>
         </message>
         <message>
+            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
+            <translation>이 기능을 사용하려면 설정, 개인 설정에서 투명 효과를 켜세요.</translation>
+        </message>
+        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23846,38 +23560,6 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>작업 표시줄이 이렇게 작으면 시간만 표시할 수 있습니다</translation>
-        </message>
-        <message>
-            <source>Taskbar background</source>
-            <translation>작업 표시줄 배경</translation>
-        </message>
-        <message>
-            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
-            <translation>끄면 아이콘과 시계만 바탕 화면 위에 바로 표시됩니다</translation>
-        </message>
-        <message>
-            <source>Show each window separately</source>
-            <translation>창을 각각 표시</translation>
-        </message>
-        <message>
-            <source>Every open window gets its own button. When off, an app's windows share one</source>
-            <translation>열린 창마다 단추가 생깁니다. 끄면 한 앱의 창들이 단추 하나를 함께 씁니다</translation>
-        </message>
-        <message>
-            <source>Show window names</source>
-            <translation>창 이름 표시</translation>
-        </message>
-        <message>
-            <source>A taskbar on the left or right only has room for icons</source>
-            <translation>왼쪽이나 오른쪽 작업 표시줄에는 아이콘만 들어갑니다</translation>
-        </message>
-        <message>
-            <source>Needs each window shown separately</source>
-            <translation>창을 각각 표시해야 사용할 수 있습니다</translation>
-        </message>
-        <message>
-            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
-            <translation>각 창의 아이콘 옆에 표시됩니다. 작업 표시줄이 차면 짧아집니다</translation>
         </message>
     </context>
     <context>

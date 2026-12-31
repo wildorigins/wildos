@@ -101,15 +101,6 @@ class Shape(unittest.TestCase):
         self.assertEqual(cpus.safe_disk(fast), self.xml)
         self.assertEqual(cpus.safe_disk(self.xml), self.xml)
 
-    def test_a_hard_disk_gets_its_writes_through_memory(self):
-        slow = cpus.safe_disk(self.xml, slow=True)
-        self.assertIn("cache='writeback' io='threads'", slow)
-        self.assertEqual(cpus.safe_disk(slow, slow=True), slow)
-        # Moved to a solid state disk, and back after a setup's fast writes.
-        self.assertEqual(cpus.safe_disk(slow), self.xml)
-        self.assertEqual(cpus.safe_disk(cpus.fast_disk(slow), slow=True), slow)
-        self.assertIn("cache='unsafe'", cpus.fast_disk(slow))
-
     def test_setup_gets_every_thread(self):
         p = cpus.everything()
         self.assertIsNone(p["pins"])

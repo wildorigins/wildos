@@ -4596,10 +4596,6 @@ was read on %4.</source>
             <source>Your reply wasn't sent</source>
             <translation>返信は送信されませんでした</translation>
         </message>
-        <message>
-            <source>Copy code</source>
-            <translation>コードをコピー</translation>
-        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5726,14 +5722,6 @@ was read on %4.</source>
         <message>
             <source>Add to contacts</source>
             <translation>連絡先に追加</translation>
-        </message>
-        <message>
-            <source>Verification code</source>
-            <translation>確認コード</translation>
-        </message>
-        <message>
-            <source>Copy code</source>
-            <translation>コードをコピー</translation>
         </message>
     </context>
     <context>

@@ -49,10 +49,7 @@ Item {
     property var lastIcon: null
     // Down the rail on the left or right, where the button narrows along
     // its height instead.
-    readonly property bool named: tasksRoot.namesShown && !isLauncher
-    // The part of the button the icon, its badges and its line belong to.
-    readonly property real iconWidth: named ? Style.button : width
-    width: Style.vertical ? Style.across : named ? tasksRoot.namedWidth : tasksRoot.buttonWidth
+    width: Style.vertical ? Style.across : tasksRoot.buttonWidth
     height: Style.vertical ? tasksRoot.buttonWidth : Style.across
 
     activeFocusOnTab: !orphaned
@@ -132,12 +129,6 @@ Item {
 
     Connections {
         target: task.tasksRoot
-        // Another window of the app has a button of its own.
-        function onAppShowedWindow(key: string): void {
-            if (task.isWindow && key === task.desktopKey) {
-                task.awaitingWindow = false;
-            }
-        }
         function onLaunchFinished(key: string): void {
             if (key === task.desktopKey) {
                 task.awaitingWindow = false;
@@ -304,7 +295,7 @@ Item {
              : task.hovered || task.menuOpen || task.dropTarget ? (task.isActive ? Style.focusedHover : Style.hover)
              : task.demandsAttention ? Style.attention
              : task.isActive ? Style.focused
-             : UI.BarStyle.surfaceHoverClear
+             : UI.Style.surfaceHoverClear
         Behavior on color {
             ColorAnimation { duration: Style.hoverDuration }
         }
@@ -345,35 +336,14 @@ Item {
     // while the icon moves underneath.
     Item {
         id: plate
-        width: task.iconWidth
-        height: parent.height
+        anchors.fill: parent
 
         TaskIcon {
             id: icon
-            button: plate
+            button: task
             source: task.model.decoration
             onSourceChanged: if (source) task.lastIcon = source
         }
-    }
-
-    WText {
-        visible: task.named
-        x: plate.width - Math.round(3 * Style.s)
-        width: Math.max(0, task.width - x - Style.insetAlong - Math.round(8 * Style.s))
-        height: parent.height
-        text: task.windowName
-    }
-
-    // The window's title without the app's name at its end: the icon says
-    // that, and it would take the room of what tells the windows apart.
-    readonly property string windowName: {
-        const title = String(model.display || "");
-        const app = String(model.AppName || "");
-        if (app.length === 0 || title.length <= app.length || !title.toLowerCase().endsWith(app.toLowerCase())) {
-            return title;
-        }
-        const left = title.slice(0, -app.length);
-        return /\s[\u2014\u2013-]\s*$/.test(left) ? left.replace(/\s+[\u2014\u2013-]\s*$/, "") || title : title;
     }
 
     // Badges hang on the middle of the icon's box, which is the same for
@@ -388,7 +358,7 @@ Item {
         required property real length
         readonly property real over: 1.5 * Style.s
         readonly property real right: Style.vertical && !Style.leftEdge
-            ? Math.min(plate.width + over, plate.width - Style.markBottom - Style.markHeight - 1) : plate.width + over
+            ? Math.min(task.width + over, task.width - Style.markBottom - Style.markHeight - 1) : task.width + over
         readonly property real bottom: Style.vertical
             ? task.height + over : task.height - Style.markBottom - Style.markHeight - 1
         readonly property real x: snap(Math.min(icon.x + icon.box / 2 + dx * Style.s - size / 2, right - length), icon.origin.x)
@@ -480,7 +450,7 @@ Item {
         // Placed by x and y, not anchors: anchors switched over while the
         // bar moves between the bottom and a rail can hold on to both sides
         // and stretch the line across the button.
-        x: !Style.vertical ? Math.round((plate.width - width) / 2)
+        x: !Style.vertical ? Math.round((parent.width - width) / 2)
             : Style.leftEdge ? Style.markBottom : parent.width - width - Style.markBottom
         y: Style.vertical ? Math.round((parent.height - height) / 2) : parent.height - height - Style.markBottom
         height: Style.vertical ? length : Style.markHeight
@@ -528,7 +498,7 @@ Item {
         // Placed by x and y, not anchors: anchors switched over while the
         // bar moves between the bottom and a rail can hold on to both sides
         // and stretch the line across the button.
-        x: !Style.vertical ? Math.round((plate.width - width) / 2)
+        x: !Style.vertical ? Math.round((parent.width - width) / 2)
             : Style.leftEdge ? Style.markBottom : parent.width - width - Style.markBottom
         y: Style.vertical ? Math.round((parent.height - height) / 2) : parent.height - height - Style.markBottom
         width: Style.vertical ? Style.markHeight : Math.round(24 * Style.s)
@@ -746,7 +716,6 @@ Item {
     TapHandler {
         id: middleTap
         acceptedButtons: Qt.MiddleButton
-        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
         gesturePolicy: TapHandler.ReleaseWithinBounds
         onTapped: task.newInstance()
     }
@@ -754,7 +723,6 @@ Item {
     // Windows opens the jump list when the right button comes up.
     TapHandler {
         acceptedButtons: Qt.RightButton
-        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
         gesturePolicy: TapHandler.ReleaseWithinBounds
         onTapped: task.tasksRoot.showMenu(task, false)
     }

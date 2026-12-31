@@ -381,18 +381,6 @@
             <source>Position in the song</source>
             <translation>Posisjon i sangen</translation>
         </message>
-        <message>
-            <source>Repeating this song</source>
-            <translation>Gjentar denne sangen</translation>
-        </message>
-        <message>
-            <source>Repeating all</source>
-            <translation>Gjentar alle</translation>
-        </message>
-        <message>
-            <source>Repeat</source>
-            <translation>Gjenta</translation>
-        </message>
     </context>
     <context>
         <name>MusicStyle</name>

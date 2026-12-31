@@ -1302,22 +1302,6 @@
             <source>Type it again</source>
             <translation>Saisissez-le de nouveau</translation>
         </message>
-        <message>
-            <source>Disk encryption</source>
-            <translation>Chiffrement du disque</translation>
-        </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Chiffré, et la plupart des publicités et des traqueurs sont bloqués dans toutes les applications</translation>
-        </message>
-        <message>
-            <source>Block ads in web browsers</source>
-            <translation>Bloquer les publicités dans les navigateurs web</translation>
-        </message>
-        <message>
-            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
-            <translation>Ajoute uBlock Origin à Firefox, Chrome et Chromium à leur prochaine ouverture. Brave bloque déjà les publicités.</translation>
-        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -3526,10 +3510,6 @@
             <source>Videos</source>
             <translation>Vidéos</translation>
         </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Couleurs unies</translation>
-        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -5257,14 +5237,6 @@
             <translation>Avec plusieurs écrans</translation>
         </message>
         <message>
-            <source>Hold the pointer between displays</source>
-            <translation>Retenir le pointeur entre les écrans</translation>
-        </message>
-        <message>
-            <source>Stops it slipping onto the next display by accident</source>
-            <translation>Évite qu'il passe sur l'écran voisin par accident</translation>
-        </message>
-        <message>
             <source>Multiple displays</source>
             <translation>Plusieurs écrans</translation>
         </message>
@@ -5576,161 +5548,6 @@
         <message>
             <source>Theme colour only</source>
             <translation>Couleur du thème uniquement</translation>
-        </message>
-    </context>
-    <context>
-        <name>EncryptDiskCard</name>
-        <message>
-            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
-            <translation>Ici, Wild OS est réparti sur plusieurs disques, et cela ne peut être chiffré qu'en le réinstallant.</translation>
-        </message>
-        <message>
-            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
-            <translation>La partition de démarrage est trop pleine. Supprimez une ancienne version dans Système, Disque de démarrage, puis revenez ici.</translation>
-        </message>
-        <message>
-            <source>The disk is almost full. Free some space and look here again.</source>
-            <translation>Le disque est presque plein. Libérez de l'espace, puis revenez ici.</translation>
-        </message>
-        <message>
-            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
-            <translation>Vu l'organisation de ce disque, il ne peut être chiffré qu'en réinstallant Wild OS.</translation>
-        </message>
-        <message>
-            <source>Encrypting this disk, %1% done</source>
-            <translation>Chiffrement de ce disque, %1 % effectués</translation>
-        </message>
-        <message>
-            <source>Ready to start encrypting</source>
-            <translation>Prêt à commencer le chiffrement</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk</source>
-            <translation>Chiffrer ce disque</translation>
-        </message>
-        <message>
-            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
-            <translation>Continuez à utiliser le PC, et redémarrez-le ou éteignez-le quand vous voulez. Le chiffrement reprendra là où il s'est arrêté.</translation>
-        </message>
-        <message>
-            <source>It begins at the next start, once you've typed your new disk password.</source>
-            <translation>Le chiffrement commencera au prochain démarrage, une fois que vous aurez saisi le nouveau mot de passe de votre disque.</translation>
-        </message>
-        <message>
-            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
-            <translation>Sans chiffrement, toute personne qui prend ce PC ou son disque peut lire vos fichiers. Vous pouvez continuer à utiliser le PC pendant l'opération.</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Activer</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Annuler</translation>
-        </message>
-        <message>
-            <source>Restart now</source>
-            <translation>Redémarrer maintenant</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk?</source>
-            <translation>Chiffrer ce disque ?</translation>
-        </message>
-        <message>
-            <source>Choose a disk password</source>
-            <translation>Choisissez un mot de passe de disque</translation>
-        </message>
-        <message>
-            <source>Save your recovery key</source>
-            <translation>Conservez votre clé de récupération</translation>
-        </message>
-        <message>
-            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
-            <translation>Sauvegardez d'abord vos fichiers. Cette opération réécrit tout le contenu du disque, et si le disque tombe en panne pendant ce temps, ce contenu pourrait être perdu.</translation>
-        </message>
-        <message>
-            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
-            <translation>Vous saisirez un mot de passe à chaque démarrage du PC. Si vous perdez à la fois le mot de passe et la clé de récupération, personne ne pourra récupérer vos fichiers, pas même nous.</translation>
-        </message>
-        <message>
-            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
-            <translation>Vous le saisirez au démarrage du PC, avant d'ouvrir votre session. Utilisez au moins 8 caractères.</translation>
-        </message>
-        <message>
-            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
-            <translation>Elle ouvre le disque si vous oubliez le mot de passe. Elle n'est affichée que maintenant, alors notez-la ou imprimez-la, et gardez-la loin du PC.</translation>
-        </message>
-        <message>
-            <source>Restart when it suits you. The next start asks for your new disk password.</source>
-            <translation>Redémarrez quand cela vous convient. Le prochain démarrage demandera le nouveau mot de passe de votre disque.</translation>
-        </message>
-        <message>
-            <source>Encryption is off</source>
-            <translation>Le chiffrement est désactivé</translation>
-        </message>
-        <message>
-            <source>Nothing on the disk was changed.</source>
-            <translation>Rien n'a été modifié sur le disque.</translation>
-        </message>
-        <message>
-            <source>Nothing was changed</source>
-            <translation>Rien n'a été modifié</translation>
-        </message>
-        <message>
-            <source>My files are backed up</source>
-            <translation>Mes fichiers sont sauvegardés</translation>
-        </message>
-        <message>
-            <source>Plug the charger in first.</source>
-            <translation>Branchez d'abord le chargeur.</translation>
-        </message>
-        <message>
-            <source>New disk password</source>
-            <translation>Nouveau mot de passe du disque</translation>
-        </message>
-        <message>
-            <source>Type it again</source>
-            <translation>Saisissez-le de nouveau</translation>
-        </message>
-        <message>
-            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
-            <translation>Saisissez les groupes 3 et 6 depuis votre copie, pas depuis l'écran.</translation>
-        </message>
-        <message>
-            <source>Group 3</source>
-            <translation>Groupe 3</translation>
-        </message>
-        <message>
-            <source>Group 6</source>
-            <translation>Groupe 6</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>Imprimer</translation>
-        </message>
-        <message>
-            <source>Wild OS recovery key</source>
-            <translation>Clé de récupération Wild OS</translation>
-        </message>
-        <message>
-            <source>Made on %1.</source>
-            <translation>Créée le %1.</translation>
-        </message>
-        <message>
-            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
-            <translation>Cette clé ouvre à elle seule le disque chiffré. Gardez-la loin du PC, idéalement à deux endroits, et ne la photographiez pas.</translation>
-        </message>
-        <message>
-            <source>Getting ready. This takes about a minute.</source>
-            <translation>Préparation en cours. Cela prend environ une minute.</translation>
-        </message>
-        <message>
-            <source>Finish</source>
-            <translation>Terminer</translation>
-        </message>
-        <message>
-            <source>Next</source>
-            <translation>Suivant</translation>
         </message>
     </context>
     <context>
@@ -13469,14 +13286,6 @@
             <source>Show the saved keys</source>
             <translation>Afficher les clés enregistrées</translation>
         </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Chiffré, et la plupart des publicités et des traqueurs sont bloqués dans toutes les applications</translation>
-        </message>
-        <message>
-            <source>AdGuard encrypted</source>
-            <translation>AdGuard chiffré</translation>
-        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -15472,14 +15281,6 @@
             <source>App windows</source>
             <translation>Fenêtres des applications</translation>
         </message>
-        <message>
-            <source>Show an app's icon while it opens</source>
-            <translation>Afficher l'icône d'une app pendant son ouverture</translation>
-        </message>
-        <message>
-            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
-            <translation>Au milieu de l'écran, pour toute app qui prend un moment. Certaines apps de Wild OS l'affichent toujours.</translation>
-        </message>
     </context>
     <context>
         <name>PhoneLink</name>
@@ -15754,30 +15555,6 @@
             <source>Get the Android app</source>
             <translation>Obtenir l'application Android</translation>
         </message>
-        <message>
-            <source>Connected over your VPN, battery %1%</source>
-            <translation>Connecté via votre VPN, batterie %1 %</translation>
-        </message>
-        <message>
-            <source>Connected over your VPN</source>
-            <translation>Connecté via votre VPN</translation>
-        </message>
-        <message>
-            <source>See and use the agents on one PC from the other</source>
-            <translation>Voir et utiliser les agents d'un PC depuis l'autre</translation>
-        </message>
-        <message>
-            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
-            <translation>Voir les agents de ce PC et leur répondre depuis votre téléphone. Activez aussi cette option dans l'application du téléphone</translation>
-        </message>
-        <message>
-            <source>Texts on %1 too</source>
-            <translation>Les SMS aussi sur %1</translation>
-        </message>
-        <message>
-            <source>Read and answer them there. What you read on one is read on the other</source>
-            <translation>Lisez-les et répondez-y là-bas. Ce que vous lisez sur l'un est lu sur l'autre</translation>
-        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -15819,57 +15596,6 @@
         <message>
             <source>Wild OS could not remove the PIN. Try again in a moment.</source>
             <translation>Wild OS n’a pas pu supprimer le code PIN. Réessayez dans un instant.</translation>
-        </message>
-    </context>
-    <context>
-        <name>PlainColours</name>
-        <message>
-            <source>Black</source>
-            <translation>Noir</translation>
-        </message>
-        <message>
-            <source>Grey</source>
-            <translation>Gris</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Bleu</translation>
-        </message>
-        <message>
-            <source>Teal</source>
-            <translation>Bleu canard</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Vert</translation>
-        </message>
-        <message>
-            <source>Purple</source>
-            <translation>Violet</translation>
-        </message>
-        <message>
-            <source>Pink</source>
-            <translation>Rose</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Rouge</translation>
-        </message>
-        <message>
-            <source>Orange</source>
-            <translation>Orange</translation>
-        </message>
-        <message>
-            <source>White</source>
-            <translation>Blanc</translation>
-        </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Couleurs unies</translation>
-        </message>
-        <message>
-            <source>Your own colour</source>
-            <translation>Votre propre couleur</translation>
         </message>
     </context>
     <context>
@@ -18075,6 +17801,14 @@
             <translation>Rien à faire ici</translation>
         </message>
         <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation>Le chiffrement d'un disque sur place n'est pas encore disponible</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation>N'importe qui emportant ce PC peut lire son contenu. Les étapes suivantes aident quand même tant qu'il est allumé, et réinstaller Wild OS avec le chiffrement activé le protège entièrement.</translation>
+        </message>
+        <message>
             <source>Status</source>
             <translation>État</translation>
         </message>
@@ -18129,14 +17863,6 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Le chiffrement protège un PC à froid. En veille ou verrouillé, la clé est encore en mémoire, ce que corrigent ensuite le Verrouillage d'urgence et la veille à froid.</translation>
-        </message>
-        <message>
-            <source>You can turn it on under Advanced protection</source>
-            <translation>Vous pouvez l'activer dans Protection avancée</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
-            <translation>Toute personne qui prend ce PC peut lire ce qu'il contient. Les étapes suivantes restent utiles tant que le PC est allumé. Pour le protéger complètement, fermez cette fenêtre et choisissez Chiffrer ce disque.</translation>
         </message>
     </context>
     <context>
@@ -19712,6 +19438,10 @@
             <translation>Vous utilisez Wild OS depuis le support d'installation, donc rien n'est encore enregistré sur cet ordinateur. Le chiffrement vous est proposé lors de l'installation.</translation>
         </message>
         <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
+            <translation>Vos fichiers ne sont pas chiffrés, donc toute personne qui a le disque de cet ordinateur pourrait les lire. Le chiffrement ne peut être configuré que pendant l'installation de Wild OS : pour l'activer, sauvegardez vos fichiers et réinstallez Wild OS en cochant « Chiffrer Wild OS ».</translation>
+        </message>
+        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Toutes les mises à jour de sécurité disponibles pour cet ordinateur sont installées.</translation>
         </message>
@@ -19846,10 +19576,6 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Tout ce que vérifie Wild OS est en ordre.</translation>
-        </message>
-        <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
-            <translation>Vos fichiers ne sont pas chiffrés, donc toute personne ayant le disque de cet ordinateur pourrait les lire. Vous pouvez activer le chiffrement dans Confidentialité et sécurité, Protection avancée, et continuer à utiliser le PC pendant l'opération.</translation>
         </message>
     </context>
     <context>
@@ -20616,10 +20342,6 @@
     <context>
         <name>Scripts</name>
         <message>
-            <source>Let %1 change your background?</source>
-            <translation>Autoriser %1 à changer votre arrière-plan ?</translation>
-        </message>
-        <message>
             <source>Drivers installed</source>
             <translation>Pilotes installés</translation>
         </message>
@@ -20870,14 +20592,6 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Votre carte graphique a cessé de répondre la dernière fois que ce PC était allumé. Wild OS a modifié un réglage qui peut en être la cause. Redémarrez pour utiliser le nouveau réglage.</translation>
-        </message>
-        <message>
-            <source>Allow</source>
-            <translation>Autoriser</translation>
-        </message>
-        <message>
-            <source>Don't allow</source>
-            <translation>Ne pas autoriser</translation>
         </message>
     </context>
     <context>
@@ -23495,10 +23209,6 @@
             <source>No pen or touch input</source>
             <translation>Aucune saisie au stylet ni tactile</translation>
         </message>
-        <message>
-            <source>Plain colour</source>
-            <translation>Couleur unie</translation>
-        </message>
     </context>
     <context>
         <name>TaskbarPage</name>
@@ -23835,6 +23545,10 @@
             <translation>La part du bureau visible à travers la barre des tâches</translation>
         </message>
         <message>
+            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
+            <translation>Activez Effets de transparence dans Paramètres, Personnalisation pour utiliser cette option.</translation>
+        </message>
+        <message>
             <source>%1%</source>
             <translation>%1 %</translation>
         </message>
@@ -23861,38 +23575,6 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>Une barre des tâches aussi petite n'a de place que pour l'heure</translation>
-        </message>
-        <message>
-            <source>Taskbar background</source>
-            <translation>Arrière-plan de la barre des tâches</translation>
-        </message>
-        <message>
-            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
-            <translation>Désactivez-le pour ne voir que les icônes et l'horloge, directement sur le bureau</translation>
-        </message>
-        <message>
-            <source>Show each window separately</source>
-            <translation>Afficher chaque fenêtre séparément</translation>
-        </message>
-        <message>
-            <source>Every open window gets its own button. When off, an app's windows share one</source>
-            <translation>Chaque fenêtre ouverte a son propre bouton. Si cette option est désactivée, les fenêtres d'une application en partagent un</translation>
-        </message>
-        <message>
-            <source>Show window names</source>
-            <translation>Afficher le nom des fenêtres</translation>
-        </message>
-        <message>
-            <source>A taskbar on the left or right only has room for icons</source>
-            <translation>Une barre des tâches à gauche ou à droite n'a de place que pour les icônes</translation>
-        </message>
-        <message>
-            <source>Needs each window shown separately</source>
-            <translation>Nécessite l'affichage séparé de chaque fenêtre</translation>
-        </message>
-        <message>
-            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
-            <translation>À côté de l'icône de chaque fenêtre. Ils raccourcissent quand la barre des tâches se remplit</translation>
         </message>
     </context>
     <context>

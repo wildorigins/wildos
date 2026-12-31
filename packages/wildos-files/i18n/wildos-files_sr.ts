@@ -1442,22 +1442,6 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>Слика</translation>
         </message>
-        <message>
-            <source>Delete %1?</source>
-            <translation>Избрисати %1?</translation>
-        </message>
-        <message>
-            <source>Delete %1 items?</source>
-            <translation>Избрисати ставке (%1)?</translation>
-        </message>
-        <message>
-            <source>You can get it back from the Recycle Bin.</source>
-            <translation>Можете га вратити из Корпе за отпатке.</translation>
-        </message>
-        <message>
-            <source>Delete</source>
-            <translation>Избриши</translation>
-        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2228,10 +2212,6 @@
         <message>
             <source>Later</source>
             <translation>Касније</translation>
-        </message>
-        <message>
-            <source>Ask before deleting</source>
-            <translation>Питај пре брисања</translation>
         </message>
     </context>
     <context>

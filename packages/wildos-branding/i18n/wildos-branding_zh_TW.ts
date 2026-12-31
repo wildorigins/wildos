@@ -1420,98 +1420,6 @@
             <comment>a protection</comment>
             <translation>關</translation>
         </message>
-        <message>
-            <source>Your phone locked</source>
-            <translation>手機已鎖定</translation>
-        </message>
-        <message>
-            <source>Unlock it to carry on</source>
-            <translation>解鎖手機以繼續</translation>
-        </message>
-        <message>
-            <source>Show again</source>
-            <translation>再次顯示</translation>
-        </message>
-        <message>
-            <source>Your phone said not now</source>
-            <translation>手機回應了現在不要</translation>
-        </message>
-        <message>
-            <source>Ask again</source>
-            <translation>再次詢問</translation>
-        </message>
-        <message>
-            <source>No answer on your phone</source>
-            <translation>手機上沒有回應</translation>
-        </message>
-        <message>
-            <source>Stopped after 5 minutes</source>
-            <translation>已在 5 分鐘後停止</translation>
-        </message>
-        <message>
-            <source>Nobody was using it</source>
-            <translation>當時沒有人使用</translation>
-        </message>
-        <message>
-            <source>Already showing on another PC</source>
-            <translation>已在另一部電腦上顯示</translation>
-        </message>
-        <message>
-            <source>Your phone can't ask you</source>
-            <translation>手機無法詢問您</translation>
-        </message>
-        <message>
-            <source>Allow notifications for Wild OS Link on it</source>
-            <translation>請在手機上允許 Wild OS Link 的通知</translation>
-        </message>
-        <message>
-            <source>That didn't work</source>
-            <translation>操作失敗</translation>
-        </message>
-        <message>
-            <source>In its own window</source>
-            <translation>在獨立視窗中</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>從這裡使用您的手機</translation>
-        </message>
-        <message>
-            <source>Show screen</source>
-            <translation>顯示螢幕</translation>
-        </message>
-        <message>
-            <source>Tap Show on your phone</source>
-            <translation>在手機上輕觸 Show</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>取消</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>圖片</translation>
-        </message>
-        <message>
-            <source>Files</source>
-            <translation>檔案</translation>
-        </message>
-        <message>
-            <source>Own window</source>
-            <translation>獨立視窗</translation>
-        </message>
-        <message>
-            <source>Saved</source>
-            <translation>已儲存</translation>
-        </message>
-        <message>
-            <source>Screenshot</source>
-            <translation>螢幕擷取畫面</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>停止</translation>
-        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1850,17 +1758,6 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>相機和麥克風歷程記錄</translation>
-        </message>
-    </context>
-    <context>
-        <name>LiveScreen</name>
-        <message>
-            <source>This app hides its screen</source>
-            <translation>此應用程式隱藏了自己的畫面</translation>
-        </message>
-        <message>
-            <source>It's still open on your phone. Carry on there, or go back home.</source>
-            <translation>它仍在手機上開啟。請在手機上繼續，或返回主畫面。</translation>
         </message>
     </context>
     <context>
@@ -2368,21 +2265,6 @@
         </message>
     </context>
     <context>
-        <name>NavRow</name>
-        <message>
-            <source>Back</source>
-            <translation>返回</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>主畫面</translation>
-        </message>
-        <message>
-            <source>Recent apps</source>
-            <translation>最近使用的應用程式</translation>
-        </message>
-    </context>
-    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2848,17 +2730,6 @@
         </message>
     </context>
     <context>
-        <name>ScreenWindow</name>
-        <message>
-            <source>Keep on top</source>
-            <translation>保持在最上層</translation>
-        </message>
-        <message>
-            <source>Put back in the drawer</source>
-            <translation>放回面板</translation>
-        </message>
-    </context>
-    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -3084,77 +2955,6 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>請換個說法，或用更少的字詞。</translation>
-        </message>
-    </context>
-    <context>
-        <name>SetupCard</name>
-        <message>
-            <source>Your phone didn't pair</source>
-            <translation>手機未能配對</translation>
-        </message>
-        <message>
-            <source>Type this code on your phone</source>
-            <translation>在手機上輸入此代碼</translation>
-        </message>
-        <message>
-            <source>Is this code on your phone?</source>
-            <translation>手機上顯示的是此代碼嗎？</translation>
-        </message>
-        <message>
-            <source>Connecting</source>
-            <translation>正在連線</translation>
-        </message>
-        <message>
-            <source>Now on your phone</source>
-            <translation>現在請看手機</translation>
-        </message>
-        <message>
-            <source>Getting Bluetooth ready</source>
-            <translation>正在準備 Bluetooth</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>從這裡使用您的手機</translation>
-        </message>
-        <message>
-            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
-            <translation>如果手機的 Bluetooth 設定中已有這部電腦，請在手機上將它清除，然後再試一次。</translation>
-        </message>
-        <message>
-            <source>Your phone is asking to pair over Bluetooth.</source>
-            <translation>您的手機正在要求透過 Bluetooth 配對。</translation>
-        </message>
-        <message>
-            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
-            <translation>輕觸手機上剛出現的訊息，選擇「配對新裝置」，然後選擇這部電腦。沒有訊息？請自行在手機上開啟 Bluetooth 設定。</translation>
-        </message>
-        <message>
-            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
-            <translation>在此面板中查看手機螢幕，並用滑鼠和鍵盤操作手機。兩部裝置都需要 Bluetooth，而且只需配對一次。</translation>
-        </message>
-        <message>
-            <source>Not now</source>
-            <translation>現在不要</translation>
-        </message>
-        <message>
-            <source>No</source>
-            <translation>否</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>取消</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>設定</translation>
-        </message>
-        <message>
-            <source>Try again</source>
-            <translation>再試一次</translation>
-        </message>
-        <message>
-            <source>Yes, pair</source>
-            <translation>是，配對</translation>
         </message>
     </context>
     <context>
@@ -3841,45 +3641,6 @@
         </message>
     </context>
     <context>
-        <name>WatchNote</name>
-        <message>
-            <source>Bluetooth is off, so you can only watch.</source>
-            <translation>Bluetooth 已關閉，因此只能觀看。</translation>
-        </message>
-        <message>
-            <source>This PC has no Bluetooth, so you can only watch.</source>
-            <translation>這部電腦沒有 Bluetooth，因此只能觀看。</translation>
-        </message>
-        <message>
-            <source>Pair over Bluetooth to use it from here.</source>
-            <translation>透過 Bluetooth 配對後即可從這裡操作。</translation>
-        </message>
-        <message>
-            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
-            <translation>手機沒有透過 Bluetooth 回應，因此只能觀看。</translation>
-        </message>
-        <message>
-            <source>Bluetooth didn't start, so you can only watch.</source>
-            <translation>Bluetooth 未能啟動，因此只能觀看。</translation>
-        </message>
-        <message>
-            <source>Connecting your mouse and keyboard</source>
-            <translation>正在連接滑鼠和鍵盤</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>開啟</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>設定</translation>
-        </message>
-        <message>
-            <source>Pair again</source>
-            <translation>重新配對</translation>
-        </message>
-    </context>
-    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -4228,6 +3989,14 @@
         <message>
             <source>Text editor</source>
             <translation>文字編輯器</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>文件</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>圖片</translation>
         </message>
         <message>
             <source>Password manager</source>

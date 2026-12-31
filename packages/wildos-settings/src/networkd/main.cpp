@@ -127,8 +127,6 @@ const QString addressedFile = QStringLiteral("/var/lib/wildos/network-address-de
 const QString addressModeFile = QStringLiteral("/var/lib/wildos/network-address-mode");
 const QString wifiNewFile = QStringLiteral("/etc/wildos/wifi-new-address");
 const QString heldFile = QStringLiteral("/var/lib/wildos/network-dns-held");
-// Lost notes are looked for once (NetShared::lostNote).
-const QString mendedFile = QStringLiteral("/var/lib/wildos/network-dns-mended");
 const QString vpnSeenFile = QStringLiteral("/var/lib/wildos/network-vpn-defaulted");
 const QString joinedFile = QStringLiteral("/run/wildos/vpn-joined");
 const QString advancedFile = QStringLiteral("/etc/wildos/advanced-protection");
@@ -797,12 +795,6 @@ private:
     // network afterwards is left alone, as with the default.
     void advancedDns(const QHash<QString, QPair<QString, QString>> &all)
     {
-        // NetworkManager is not up. Taken for having no networks, this
-        // threw every note away.
-        if (all.isEmpty()) {
-            return;
-        }
-        const bool mend = !QFile::exists(mendedFile);
         const QString mode = dnsMode();
         const QString provider = dnsProvider();
         const QString choice = mode + QLatin1Char(' ') + provider;
@@ -838,12 +830,6 @@ private:
             const bool ignoreAuto = ipv4.value(QStringLiteral("ignore-auto-dns")).toBool();
             const QString now = NetShared::dnsChoice(NetShared::profileDnsAddresses(p), ignoreAuto);
             const int tls = p.value(QStringLiteral("connection")).value(QStringLiteral("dns-over-tls"), -1).toInt();
-            if (mend && !m_held.contains(uuid) && m_defaulted.contains(uuid)) {
-                if (const QString lost = NetShared::lostNote(mode, provider, now, tls, ignoreAuto); !lost.isEmpty()) {
-                    keepNote(uuid, lost);
-                    heldChanged = true;
-                }
-            }
             const QString note = m_held.value(uuid);
             const NetShared::DnsPlan plan = NetShared::dnsPlan(mode, provider, note, now, tls, ignoreAuto);
             if (plan.target.isEmpty()) {
@@ -873,9 +859,6 @@ private:
         }
         if (heldChanged) {
             writeHeld();
-        }
-        if (mend) {
-            writeFile(mendedFile, QString());
         }
         m_dnsChoice = choice;
         m_dnsSeen = uuids;
@@ -1084,21 +1067,6 @@ private:
                 part += QLatin1Char(' ') + e.ip().toString() + QLatin1Char('/') + QString::number(e.prefixLength());
             }
             parts.append(part);
-        }
-        // Linked devices come in over the person's own VPN, and whether a
-        // tunnel is one shows in where it leads (settings-firewall).
-        for (const QNetworkInterface &tunnel : QNetworkInterface::allInterfaces()) {
-            const QString name = tunnel.name();
-            if (!(tunnel.flags() & QNetworkInterface::IsUp)
-                || (!name.startsWith(QLatin1String("tailscale"))
-                    && !readLines(QStringLiteral("/sys/class/net/%1/uevent").arg(name)).contains(QLatin1String("DEVTYPE=wireguard")))) {
-                continue;
-            }
-            QString part = name;
-            for (const QString &family : {QStringLiteral("-4"), QStringLiteral("-6")}) {
-                part += QLatin1Char(' ') + run(QStringLiteral("/usr/sbin/ip"), {family, QStringLiteral("route"), QStringLiteral("show"), QStringLiteral("table"), QStringLiteral("all"), QStringLiteral("dev"), name});
-            }
-            parts.append(part.simplified());
         }
         parts.sort();
         const QString signature = parts.join(QLatin1Char('\n'));

@@ -1420,98 +1420,6 @@
             <comment>a protection</comment>
             <translation>ఆఫ్</translation>
         </message>
-        <message>
-            <source>Your phone locked</source>
-            <translation>మీ ఫోన్ లాక్ అయింది</translation>
-        </message>
-        <message>
-            <source>Unlock it to carry on</source>
-            <translation>కొనసాగించడానికి దాన్ని అన్‌లాక్ చేయండి</translation>
-        </message>
-        <message>
-            <source>Show again</source>
-            <translation>మళ్లీ చూపించు</translation>
-        </message>
-        <message>
-            <source>Your phone said not now</source>
-            <translation>మీ ఫోన్ ఇప్పుడు వద్దు అని చెప్పింది</translation>
-        </message>
-        <message>
-            <source>Ask again</source>
-            <translation>మళ్లీ అడుగు</translation>
-        </message>
-        <message>
-            <source>No answer on your phone</source>
-            <translation>మీ ఫోన్‌లో సమాధానం లేదు</translation>
-        </message>
-        <message>
-            <source>Stopped after 5 minutes</source>
-            <translation>5 నిమిషాల తర్వాత ఆగిపోయింది</translation>
-        </message>
-        <message>
-            <source>Nobody was using it</source>
-            <translation>దాన్ని ఎవరూ ఉపయోగించడం లేదు</translation>
-        </message>
-        <message>
-            <source>Already showing on another PC</source>
-            <translation>ఇప్పటికే మరో PCలో చూపిస్తోంది</translation>
-        </message>
-        <message>
-            <source>Your phone can't ask you</source>
-            <translation>మీ ఫోన్ మిమ్మల్ని అడగలేకపోతోంది</translation>
-        </message>
-        <message>
-            <source>Allow notifications for Wild OS Link on it</source>
-            <translation>అందులో Wild OS Link నోటిఫికేషన్‌లను అనుమతించండి</translation>
-        </message>
-        <message>
-            <source>That didn't work</source>
-            <translation>అది పని చేయలేదు</translation>
-        </message>
-        <message>
-            <source>In its own window</source>
-            <translation>సొంత విండోలో</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>మీ ఫోన్‌ను ఇక్కడి నుండి ఉపయోగించండి</translation>
-        </message>
-        <message>
-            <source>Show screen</source>
-            <translation>స్క్రీన్ చూపించు</translation>
-        </message>
-        <message>
-            <source>Tap Show on your phone</source>
-            <translation>మీ ఫోన్‌లో Show నొక్కండి</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>రద్దు చేయి</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>చిత్రాలు</translation>
-        </message>
-        <message>
-            <source>Files</source>
-            <translation>ఫైల్‌లు</translation>
-        </message>
-        <message>
-            <source>Own window</source>
-            <translation>సొంత విండో</translation>
-        </message>
-        <message>
-            <source>Saved</source>
-            <translation>సేవ్ చేయబడింది</translation>
-        </message>
-        <message>
-            <source>Screenshot</source>
-            <translation>స్క్రీన్‌షాట్</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>ఆపు</translation>
-        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1852,17 +1760,6 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>కెమెరా మరియు మైక్రోఫోన్ చరిత్ర</translation>
-        </message>
-    </context>
-    <context>
-        <name>LiveScreen</name>
-        <message>
-            <source>This app hides its screen</source>
-            <translation>ఈ యాప్ తన స్క్రీన్‌ను దాచిపెడుతుంది</translation>
-        </message>
-        <message>
-            <source>It's still open on your phone. Carry on there, or go back home.</source>
-            <translation>అది మీ ఫోన్‌లో ఇంకా తెరిచే ఉంది. అక్కడ కొనసాగించండి లేదా హోమ్‌కు తిరిగి వెళ్లండి.</translation>
         </message>
     </context>
     <context>
@@ -2370,21 +2267,6 @@
         </message>
     </context>
     <context>
-        <name>NavRow</name>
-        <message>
-            <source>Back</source>
-            <translation>వెనుకకు</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>హోమ్</translation>
-        </message>
-        <message>
-            <source>Recent apps</source>
-            <translation>ఇటీవలి యాప్‌లు</translation>
-        </message>
-    </context>
-    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2850,17 +2732,6 @@
         </message>
     </context>
     <context>
-        <name>ScreenWindow</name>
-        <message>
-            <source>Keep on top</source>
-            <translation>పైన ఉంచు</translation>
-        </message>
-        <message>
-            <source>Put back in the drawer</source>
-            <translation>ప్యానెల్‌లో తిరిగి పెట్టు</translation>
-        </message>
-    </context>
-    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -3086,77 +2957,6 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>మరోలా లేదా తక్కువ పదాల్లో అడిగి చూడండి.</translation>
-        </message>
-    </context>
-    <context>
-        <name>SetupCard</name>
-        <message>
-            <source>Your phone didn't pair</source>
-            <translation>మీ ఫోన్ జత కాలేదు</translation>
-        </message>
-        <message>
-            <source>Type this code on your phone</source>
-            <translation>ఈ కోడ్‌ను మీ ఫోన్‌లో టైప్ చేయండి</translation>
-        </message>
-        <message>
-            <source>Is this code on your phone?</source>
-            <translation>ఈ కోడ్ మీ ఫోన్‌లో ఉందా?</translation>
-        </message>
-        <message>
-            <source>Connecting</source>
-            <translation>కనెక్ట్ అవుతోంది</translation>
-        </message>
-        <message>
-            <source>Now on your phone</source>
-            <translation>ఇప్పుడు మీ ఫోన్‌లో</translation>
-        </message>
-        <message>
-            <source>Getting Bluetooth ready</source>
-            <translation>బ్లూటూత్‌ను సిద్ధం చేస్తోంది</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>మీ ఫోన్‌ను ఇక్కడి నుండి ఉపయోగించండి</translation>
-        </message>
-        <message>
-            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
-            <translation>ఈ PC ఇప్పటికే మీ ఫోన్ బ్లూటూత్ సెట్టింగ్‌లలో ఉంటే, అక్కడ దాన్ని తీసివేసి మళ్లీ ప్రయత్నించండి.</translation>
-        </message>
-        <message>
-            <source>Your phone is asking to pair over Bluetooth.</source>
-            <translation>బ్లూటూత్ ద్వారా జత చేయమని మీ ఫోన్ అడుగుతోంది.</translation>
-        </message>
-        <message>
-            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
-            <translation>అందులో ఇప్పుడే వచ్చిన సందేశాన్ని నొక్కి, “కొత్త పరికరాన్ని పెయిర్ చేయండి” ఎంచుకుని, ఆపై ఈ PCని ఎంచుకోండి. సందేశం రాలేదా? అక్కడ బ్లూటూత్ సెట్టింగ్‌లను మీరే తెరవండి.</translation>
-        </message>
-        <message>
-            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
-            <translation>మీ ఫోన్ స్క్రీన్‌ను ఈ ప్యానెల్‌లో చూడండి, మీ మౌస్ మరియు కీబోర్డ్‌తో దాన్ని ఉపయోగించండి. రెండింటిలోనూ బ్లూటూత్ అవసరం, ఒక్కసారి జత చేస్తే చాలు.</translation>
-        </message>
-        <message>
-            <source>Not now</source>
-            <translation>ఇప్పుడు వద్దు</translation>
-        </message>
-        <message>
-            <source>No</source>
-            <translation>కాదు</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>రద్దు చేయి</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>సెటప్ చేయి</translation>
-        </message>
-        <message>
-            <source>Try again</source>
-            <translation>మళ్లీ ప్రయత్నించు</translation>
-        </message>
-        <message>
-            <source>Yes, pair</source>
-            <translation>అవును, జత చేయి</translation>
         </message>
     </context>
     <context>
@@ -3844,45 +3644,6 @@
         </message>
     </context>
     <context>
-        <name>WatchNote</name>
-        <message>
-            <source>Bluetooth is off, so you can only watch.</source>
-            <translation>బ్లూటూత్ ఆఫ్‌లో ఉంది, కాబట్టి మీరు చూడగలరు అంతే.</translation>
-        </message>
-        <message>
-            <source>This PC has no Bluetooth, so you can only watch.</source>
-            <translation>ఈ PCలో బ్లూటూత్ లేదు, కాబట్టి మీరు చూడగలరు అంతే.</translation>
-        </message>
-        <message>
-            <source>Pair over Bluetooth to use it from here.</source>
-            <translation>ఇక్కడి నుండి ఉపయోగించడానికి బ్లూటూత్ ద్వారా జత చేయండి.</translation>
-        </message>
-        <message>
-            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
-            <translation>మీ ఫోన్ బ్లూటూత్ ద్వారా స్పందించడం లేదు, కాబట్టి మీరు చూడగలరు అంతే.</translation>
-        </message>
-        <message>
-            <source>Bluetooth didn't start, so you can only watch.</source>
-            <translation>బ్లూటూత్ ప్రారంభం కాలేదు, కాబట్టి మీరు చూడగలరు అంతే.</translation>
-        </message>
-        <message>
-            <source>Connecting your mouse and keyboard</source>
-            <translation>మీ మౌస్ మరియు కీబోర్డ్‌ను కనెక్ట్ చేస్తోంది</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>ఆన్ చేయి</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>సెటప్ చేయి</translation>
-        </message>
-        <message>
-            <source>Pair again</source>
-            <translation>మళ్లీ జత చేయి</translation>
-        </message>
-    </context>
-    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -4231,6 +3992,14 @@
         <message>
             <source>Text editor</source>
             <translation>టెక్స్ట్ ఎడిటర్</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>పత్రాలు</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>చిత్రాలు</translation>
         </message>
         <message>
             <source>Password manager</source>

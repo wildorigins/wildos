@@ -2,87 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="da">
     <context>
-        <name>CopyEditor</name>
-        <message>
-            <source>Pause</source>
-            <translation>Pause</translation>
-        </message>
-        <message>
-            <source>Play</source>
-            <translation>Afspil</translation>
-        </message>
-        <message>
-            <source>Length %1</source>
-            <translation>Længde %1</translation>
-        </message>
-        <message>
-            <source>Shape</source>
-            <translation>Form</translation>
-        </message>
-        <message>
-            <source>Any shape</source>
-            <translation>Fri form</translation>
-        </message>
-        <message>
-            <source>Original</source>
-            <translation>Original</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Annuller</translation>
-        </message>
-        <message>
-            <source>Save a copy</source>
-            <translation>Gem en kopi</translation>
-        </message>
-    </context>
-    <context>
-        <name>CropFrame</name>
-        <message>
-            <source>Crop frame</source>
-            <translation>Beskæringsramme</translation>
-        </message>
-        <message>
-            <source>The arrow keys move it. With Shift they change its size.</source>
-            <translation>Piletasterne flytter den. Med Skift ændrer de størrelsen.</translation>
-        </message>
-    </context>
-    <context>
-        <name>Cutter</name>
-        <message>
-            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
-            <translation>%1 kunne ikke læses, så der blev ikke gemt en kopi. Filen er muligvis beskadiget.</translation>
-        </message>
-        <message>
-            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
-            <translation>Kopien kan ikke gemmes nogen steder. Der kan hverken skrives i videoens mappe eller i din mappe Videoer.</translation>
-        </message>
-        <message>
-            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
-            <translation>Der er ikke nok ledig plads i %1 til kopien, så intet blev gemt.</translation>
-        </message>
-        <message>
-            <source>The copy couldn't be saved. The original hasn't changed.</source>
-            <translation>Kopien kunne ikke gemmes. Originalen er ikke ændret.</translation>
-        </message>
-        <message>
-            <source>%1 (cropped)</source>
-            <translation>%1 (beskåret)</translation>
-        </message>
-        <message>
-            <source>%1 (cropped %2)</source>
-            <translation>%1 (beskåret %2)</translation>
-        </message>
-        <message>
-            <source>%1 (trimmed)</source>
-            <translation>%1 (forkortet)</translation>
-        </message>
-        <message>
-            <source>%1 (trimmed %2)</source>
-            <translation>%1 (forkortet %2)</translation>
-        </message>
-    </context>
-    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -213,6 +132,10 @@
             <translation>Pause</translation>
         </message>
         <message>
+            <source>Play</source>
+            <translation>Afspil</translation>
+        </message>
+        <message>
             <source>Leave full screen</source>
             <translation>Forlad fuld skærm</translation>
         </message>
@@ -300,62 +223,6 @@
             <source>Back to %1</source>
             <translation>Tilbage til %1</translation>
         </message>
-        <message>
-            <source>Saved as %1</source>
-            <translation>Gemt som %1</translation>
-        </message>
-        <message>
-            <source>Trim and crop</source>
-            <translation>Forkort og beskær</translation>
-        </message>
-        <message>
-            <source>The copy wasn't saved</source>
-            <translation>Kopien blev ikke gemt</translation>
-        </message>
-        <message>
-            <source>OK</source>
-            <translation>OK</translation>
-        </message>
-        <message>
-            <source>Stop saving the copy?</source>
-            <translation>Stop med at gemme kopien?</translation>
-        </message>
-        <message>
-            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
-            <translation>Den er ikke færdig, og den stopper, hvis du lukker Videoer. Originalen ændres ikke.</translation>
-        </message>
-        <message>
-            <source>Stop and close</source>
-            <translation>Stop og luk</translation>
-        </message>
-        <message>
-            <source>Keep saving</source>
-            <translation>Fortsæt med at gemme</translation>
-        </message>
-        <message>
-            <source>Repeat is off</source>
-            <translation>Gentagelse er slået fra</translation>
-        </message>
-        <message>
-            <source>Shuffle is off</source>
-            <translation>Bland er slået fra</translation>
-        </message>
-        <message>
-            <source>Repeat</source>
-            <translation>Gentag</translation>
-        </message>
-        <message>
-            <source>Shuffle</source>
-            <translation>Bland</translation>
-        </message>
-        <message>
-            <source>All videos in the list</source>
-            <translation>Alle videoer på listen</translation>
-        </message>
-        <message>
-            <source>This video</source>
-            <translation>Denne video</translation>
-        </message>
     </context>
     <context>
         <name>Player</name>
@@ -386,17 +253,6 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 er der ikke mere. Den kan være flyttet eller slettet.</translation>
-        </message>
-    </context>
-    <context>
-        <name>SaveNote</name>
-        <message>
-            <source>Saving a copy, %1%</source>
-            <translation>Gemmer en kopi, %1%</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Annuller</translation>
         </message>
     </context>
     <context>
@@ -471,41 +327,6 @@
         <message>
             <source>Full screen</source>
             <translation>Fuld skærm</translation>
-        </message>
-        <message>
-            <source>Trim and crop</source>
-            <translation>Forkort og beskær</translation>
-        </message>
-        <message>
-            <source>Repeating this video</source>
-            <translation>Gentager denne video</translation>
-        </message>
-        <message>
-            <source>Repeating all</source>
-            <translation>Gentager alle</translation>
-        </message>
-        <message>
-            <source>Repeat</source>
-            <translation>Gentag</translation>
-        </message>
-        <message>
-            <source>Shuffle is on</source>
-            <translation>Bland er slået til</translation>
-        </message>
-        <message>
-            <source>Shuffle</source>
-            <translation>Bland</translation>
-        </message>
-    </context>
-    <context>
-        <name>TrimBar</name>
-        <message>
-            <source>Start, %1</source>
-            <translation>Start, %1</translation>
-        </message>
-        <message>
-            <source>End, %1</source>
-            <translation>Slut, %1</translation>
         </message>
     </context>
     <context>

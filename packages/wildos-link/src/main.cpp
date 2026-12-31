@@ -1,12 +1,9 @@
 #include "clipboard.h"
-#include "control.h"
 #include "discovery.h"
 #include "forward.h"
 #include "findme.h"
-#include "ganger.h"
 #include "hotspot.h"
 #include "language.h"
-#include "livescreen.h"
 #include "media.h"
 #include "mirror.h"
 #include "notifications.h"
@@ -47,7 +44,6 @@ int main(int argc, char *argv[])
         : QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-link");
 
     Store store(directory);
-    store.setPhone(deviceType == QLatin1String("phone"));
     if (!store.load()) {
         return 1;
     }
@@ -69,9 +65,6 @@ int main(int argc, char *argv[])
                   QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/wildos/messages.conf"));
         QObject::connect(texts, &Texts::messengersChanged, notifications, &Notifications::setQuiet);
         new Mirror(&service, Mirror::defaultPaths());
-        new Ganger(&service);
-        new LiveScreen(&service);
-        new Control(&service, directory + QStringLiteral("/control.ini"));
     }
     if (!service.announce()) {
         return 1;

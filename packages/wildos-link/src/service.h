@@ -8,37 +8,32 @@
 #include <QDBusMessage>
 #include <QDBusUnixFileDescriptor>
 #include <QHash>
-#include <QHostAddress>
 #include <QObject>
 #include <QPointer>
 #include <QVariantMap>
 
 #include <functional>
 
-class Addresses;
 class BeaconAdvert;
 class BeaconScan;
 class Connection;
-class Dialler;
 class Discovery;
 class Offers;
 class Pairing;
+class QHostAddress;
 class QTcpSocket;
 class QTcpServer;
 class QIODevice;
+class QSslSocket;
 class QTimer;
-class TlsSocket;
 
 using DeviceList = QList<QVariantMap>;
 
 // wildos-link's daemon and its D-Bus API, org.wildos.Link at
 // /org/wildos/Link (data/org.wildos.Link.xml). Sessions listen on TCP 1716
-// and are also dialled every 30 seconds, and when this device's own
-// addresses change, to each paired device that is not connected: first
-// where it was last reached, then wherever else it said it can be
-// (dialler.h). That is what finds one away from home, over the person's own
-// VPN: no server of anybody's is in between. At the same time a query on
-// UDP 1718 asks lost devices to dial back, so a new address after a DHCP
+// and are also dialled to each paired device's last known address every
+// 30 seconds while it is not connected; at the same time a query on UDP
+// 1718 asks lost devices to dial back, so a new address after a DHCP
 // change is found (discovery.h). While pairing mode is open the computer
 // listens on TCP 1717 and advertises that over Bluetooth LE (beacon.h);
 // the phone dials it, found by the advertisement or as the far end of the
@@ -71,9 +66,6 @@ public:
     // Whether a feature works with that device now: it is connected and has
     // the feature on, and so do we.
     bool usable(const QString &id, const QString &feature) const;
-    bool reachable(const QString &id) const;
-    // Whether that device has its own switch for the feature on.
-    bool offers(const QString &id, const QString &feature) const;
     // For the daemon's own feature modules: sends when the device is
     // connected and the packet's feature is on at both ends.
     bool sendPacket(const QString &id, const Packet &packet);
@@ -83,32 +75,17 @@ public:
     // Writes a received packet's payload to target (not taken) and calls
     // done once it is all there or has failed.
     void fetchPayload(const QString &id, qint64 packetId, QIODevice *target, std::function<void(bool, const QString &)> done);
-    // Only this address is listened on, for tests.
-    void setListenAddress(const QHostAddress &address) { m_listenAddress = address; }
-    // Live streams (call audio, Ganger): a second TLS connection whose first line
+    // Live streams (call audio): a second TLS connection whose first line
     // says what it carries. openStream dials the device and hands over the
     // checked socket after sending first, or nullptr; the handler gets the
-    // ones a device opens here with that packet type, and owns the socket.
-    using StreamHandler = std::function<void(const QString &deviceId, const Packet &first, TlsSocket *socket)>;
-    void setStreamHandler(const QString &type, StreamHandler handler) { m_streamHandlers.insert(type, std::move(handler)); }
-    // Ganger's packets go to its module (ganger.h) and nowhere else: what
-    // its agents ask is not for every program on the session bus, and none
-    // of them may answer.
-    using PacketHandler = std::function<void(const QString &deviceId, const Packet &packet)>;
-    void setGangerHandler(PacketHandler handler) { m_gangerHandler = std::move(handler); }
-    // Called whenever a device or this one's name changes.
-    void addChangeObserver(std::function<void()> observer) { m_changeObservers.append(std::move(observer)); }
-    // Ganger is on this PC, for wildos.identity.
-    void setHasGanger(bool has);
-    // "vpn" or "network" while it is connected, or empty.
-    QString via(const QString &id) const;
-    // Where the device's session comes from, or empty.
-    QString sessionAddress(const QString &id) const;
+    // ones a device opens here, and owns the socket.
+    using StreamHandler = std::function<void(const QString &deviceId, const Packet &first, QSslSocket *socket)>;
+    void setStreamHandler(StreamHandler handler) { m_streamHandler = std::move(handler); }
     // Called for each packet another program sends through Send, so the
     // daemon's own modules can follow requests they then answer.
     using SendObserver = std::function<void(const QString &deviceId, const Packet &packet)>;
     void addSendObserver(SendObserver observer) { m_sendObservers.append(std::move(observer)); }
-    void openStream(const QString &id, const Packet &first, std::function<void(TlsSocket *)> done);
+    void openStream(const QString &id, const Packet &first, std::function<void(QSslSocket *)> done);
 
     uint protocolVersion() const { return 1; }
     QString deviceIdProperty() const { return m_store->deviceId(); }
@@ -176,20 +153,14 @@ private:
     QVariantMap describe(const DeviceRecord &record) const;
     Connection *connectionFor(const QString &id) const;
     // Whether packets of a feature may flow with that device: this side's
-    // switch, except for notifications and a phone's texts between two PCs,
-    // where each side's switch only says whether its own go to the other.
+    // switch, except for notifications between two PCs, where each side's
+    // switch only says whether its own go to the other.
     bool accepts(const QString &id, const QString &feature, const QStringList &peerFeatures) const;
     bool looking() const;
     void lookNearby();
     void onFound(const QJsonObject &here, const QHostAddress &address);
     void onPairedAsking(const QString &id, const QHostAddress &address, quint16 port);
-    void dial(const DeviceRecord &record, const QStringList &addresses, quint16 port);
-    void stopDialling(const QString &id);
-    QJsonObject identityExtras() const;
-    void tellIdentity();
-    void onOwnAddresses();
-    void tellObservers();
-    void heardIdentity(Connection *connection);
+    void dial(const QString &address, quint16 port);
     void adopt(Connection *connection);
     void dialAll();
     void onPacket(Connection *connection, const Packet &packet);
@@ -262,14 +233,7 @@ private:
     };
     void servePayload(Connection *connection, qint64 packetId);
     QHash<qint64, Outgoing> m_outgoing;
-    QHash<QString, StreamHandler> m_streamHandlers;
-    PacketHandler m_gangerHandler;
-    QList<std::function<void()>> m_changeObservers;
-    QHostAddress m_listenAddress = QHostAddress(QHostAddress::Any);
-    Addresses *m_addresses = nullptr;
-    QStringList m_ownAddresses;
-    bool m_hasGanger = false;
-    QHash<QString, QPointer<Dialler>> m_diallers;
+    StreamHandler m_streamHandler;
     QList<SendObserver> m_sendObservers;
     QHash<QString, Incoming> m_incoming;
 

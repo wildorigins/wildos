@@ -805,10 +805,7 @@ QImage ThemeIcon::render(qreal dpr, bool *blank)
     painter.setRenderHint(QPainter::SmoothPixmapTransform);
 
     if (!m_trim) {
-        // A picture an app sent, in whatever sizes it has: one smaller than
-        // the box is stretched to it.
-        const bool picture = m_key.startsWith(QLatin1Char('#'));
-        const QPixmap pixmap = iconPixmap(icon, QSize(int(width()), int(height())), dpr, !m_direct.isNull() || picture);
+        const QPixmap pixmap = iconPixmap(icon, QSize(int(width()), int(height())), dpr, !m_direct.isNull());
         if (pixmap.isNull()) {
             *blank = true;
             return {};

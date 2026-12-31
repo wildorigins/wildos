@@ -1302,22 +1302,6 @@
             <source>Type it again</source>
             <translation>Typ het opnieuw</translation>
         </message>
-        <message>
-            <source>Disk encryption</source>
-            <translation>Schijfversleuteling</translation>
-        </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Versleuteld, en de meeste advertenties en trackers worden in alle apps geblokkeerd</translation>
-        </message>
-        <message>
-            <source>Block ads in web browsers</source>
-            <translation>Advertenties in webbrowsers blokkeren</translation>
-        </message>
-        <message>
-            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
-            <translation>Voegt uBlock Origin toe aan Firefox, Chrome en Chromium wanneer ze de volgende keer worden geopend. Brave blokkeert advertenties al.</translation>
-        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -3526,10 +3510,6 @@
             <source>Videos</source>
             <translation>Video's</translation>
         </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Effen kleuren</translation>
-        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -5257,14 +5237,6 @@
             <translation>Met meer dan één beeldscherm</translation>
         </message>
         <message>
-            <source>Hold the pointer between displays</source>
-            <translation>Aanwijzer tussen beeldschermen tegenhouden</translation>
-        </message>
-        <message>
-            <source>Stops it slipping onto the next display by accident</source>
-            <translation>Voorkomt dat hij per ongeluk naar het volgende beeldscherm schiet</translation>
-        </message>
-        <message>
             <source>Multiple displays</source>
             <translation>Meerdere beeldschermen</translation>
         </message>
@@ -5576,161 +5548,6 @@
         <message>
             <source>Theme colour only</source>
             <translation>Alleen themakleur</translation>
-        </message>
-    </context>
-    <context>
-        <name>EncryptDiskCard</name>
-        <message>
-            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
-            <translation>Wild OS staat hier verspreid over meer dan één schijf, en dat kan alleen worden versleuteld door opnieuw te installeren.</translation>
-        </message>
-        <message>
-            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
-            <translation>De opstartpartitie is te vol. Verwijder een oude versie via Systeem &gt; Opstartschijf en kijk hier opnieuw.</translation>
-        </message>
-        <message>
-            <source>The disk is almost full. Free some space and look here again.</source>
-            <translation>De schijf is bijna vol. Maak wat ruimte vrij en kijk hier opnieuw.</translation>
-        </message>
-        <message>
-            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
-            <translation>Zoals deze schijf is ingedeeld, kan hij alleen worden versleuteld door Wild OS opnieuw te installeren.</translation>
-        </message>
-        <message>
-            <source>Encrypting this disk, %1% done</source>
-            <translation>Deze schijf wordt versleuteld, %1% klaar</translation>
-        </message>
-        <message>
-            <source>Ready to start encrypting</source>
-            <translation>Klaar om te beginnen met versleutelen</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk</source>
-            <translation>Deze schijf versleutelen</translation>
-        </message>
-        <message>
-            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
-            <translation>Je kunt de pc gewoon blijven gebruiken en opnieuw opstarten of uitschakelen wanneer je wilt. Het versleutelen gaat verder waar het was gestopt.</translation>
-        </message>
-        <message>
-            <source>It begins at the next start, once you've typed your new disk password.</source>
-            <translation>Het versleutelen begint de volgende keer dat de pc opstart, zodra je je nieuwe schijfwachtwoord hebt getypt.</translation>
-        </message>
-        <message>
-            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
-            <translation>Zonder versleuteling kan iedereen die deze pc of de schijf eruit meeneemt je bestanden lezen. Je kunt de pc blijven gebruiken tijdens het versleutelen.</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Inschakelen</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Annuleren</translation>
-        </message>
-        <message>
-            <source>Restart now</source>
-            <translation>Nu opnieuw opstarten</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk?</source>
-            <translation>Deze schijf versleutelen?</translation>
-        </message>
-        <message>
-            <source>Choose a disk password</source>
-            <translation>Kies een schijfwachtwoord</translation>
-        </message>
-        <message>
-            <source>Save your recovery key</source>
-            <translation>Bewaar je herstelsleutel</translation>
-        </message>
-        <message>
-            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
-            <translation>Maak eerst een back-up van je bestanden. Alles op de schijf wordt herschreven, en als de schijf het tijdens het versleutelen begeeft, kun je kwijtraken wat erop staat.</translation>
-        </message>
-        <message>
-            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
-            <translation>Je typt elke keer dat de pc opstart een wachtwoord. Als je zowel het wachtwoord als de herstelsleutel kwijtraakt, kan niemand je bestanden terughalen, ook wij niet.</translation>
-        </message>
-        <message>
-            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
-            <translation>Je typt het wanneer de pc opstart, voordat je je aanmeldt. Gebruik minstens 8 tekens.</translation>
-        </message>
-        <message>
-            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
-            <translation>De sleutel opent de schijf als je het wachtwoord vergeet. Hij wordt alleen nu getoond, dus schrijf hem op of druk hem af en bewaar hem niet bij de pc.</translation>
-        </message>
-        <message>
-            <source>Restart when it suits you. The next start asks for your new disk password.</source>
-            <translation>Start opnieuw op wanneer het je uitkomt. Bij de volgende keer opstarten wordt om je nieuwe schijfwachtwoord gevraagd.</translation>
-        </message>
-        <message>
-            <source>Encryption is off</source>
-            <translation>Versleuteling staat uit</translation>
-        </message>
-        <message>
-            <source>Nothing on the disk was changed.</source>
-            <translation>Er is niets op de schijf gewijzigd.</translation>
-        </message>
-        <message>
-            <source>Nothing was changed</source>
-            <translation>Er is niets gewijzigd</translation>
-        </message>
-        <message>
-            <source>My files are backed up</source>
-            <translation>Er is een back-up van mijn bestanden</translation>
-        </message>
-        <message>
-            <source>Plug the charger in first.</source>
-            <translation>Sluit eerst de oplader aan.</translation>
-        </message>
-        <message>
-            <source>New disk password</source>
-            <translation>Nieuw schijfwachtwoord</translation>
-        </message>
-        <message>
-            <source>Type it again</source>
-            <translation>Typ het opnieuw</translation>
-        </message>
-        <message>
-            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
-            <translation>Typ groep 3 en 6 over van je kopie, niet van het scherm.</translation>
-        </message>
-        <message>
-            <source>Group 3</source>
-            <translation>Groep 3</translation>
-        </message>
-        <message>
-            <source>Group 6</source>
-            <translation>Groep 6</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>Afdrukken</translation>
-        </message>
-        <message>
-            <source>Wild OS recovery key</source>
-            <translation>Herstelsleutel van Wild OS</translation>
-        </message>
-        <message>
-            <source>Made on %1.</source>
-            <translation>Gemaakt op %1.</translation>
-        </message>
-        <message>
-            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
-            <translation>Deze sleutel opent de versleutelde schijf op zichzelf. Bewaar hem uit de buurt van de pc, het liefst op twee plekken, en maak er geen foto van.</translation>
-        </message>
-        <message>
-            <source>Getting ready. This takes about a minute.</source>
-            <translation>Voorbereiden. Dit duurt ongeveer een minuut.</translation>
-        </message>
-        <message>
-            <source>Finish</source>
-            <translation>Voltooien</translation>
-        </message>
-        <message>
-            <source>Next</source>
-            <translation>Volgende</translation>
         </message>
     </context>
     <context>
@@ -13469,14 +13286,6 @@
             <source>Show the saved keys</source>
             <translation>De opgeslagen sleutels tonen</translation>
         </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Versleuteld, en de meeste advertenties en trackers worden in alle apps geblokkeerd</translation>
-        </message>
-        <message>
-            <source>AdGuard encrypted</source>
-            <translation>AdGuard versleuteld</translation>
-        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -15472,14 +15281,6 @@
             <source>App windows</source>
             <translation>App-vensters</translation>
         </message>
-        <message>
-            <source>Show an app's icon while it opens</source>
-            <translation>Het pictogram van een app tonen terwijl die opent</translation>
-        </message>
-        <message>
-            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
-            <translation>In het midden van het scherm, voor elke app die even nodig heeft. Sommige apps van Wild OS tonen het altijd.</translation>
-        </message>
     </context>
     <context>
         <name>PhoneLink</name>
@@ -15754,30 +15555,6 @@
             <source>Get the Android app</source>
             <translation>De Android-app downloaden</translation>
         </message>
-        <message>
-            <source>Connected over your VPN, battery %1%</source>
-            <translation>Verbonden via je VPN, batterij %1%</translation>
-        </message>
-        <message>
-            <source>Connected over your VPN</source>
-            <translation>Verbonden via je VPN</translation>
-        </message>
-        <message>
-            <source>See and use the agents on one PC from the other</source>
-            <translation>Bekijk en gebruik de agents op de ene pc vanaf de andere</translation>
-        </message>
-        <message>
-            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
-            <translation>Bekijk en beantwoord de agents van deze pc vanaf je telefoon. Zet dit ook aan in de app op de telefoon</translation>
-        </message>
-        <message>
-            <source>Texts on %1 too</source>
-            <translation>Berichten ook op %1</translation>
-        </message>
-        <message>
-            <source>Read and answer them there. What you read on one is read on the other</source>
-            <translation>Lees en beantwoord ze daar. Wat je op de ene leest, is op de andere gelezen</translation>
-        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -15819,57 +15596,6 @@
         <message>
             <source>Wild OS could not remove the PIN. Try again in a moment.</source>
             <translation>Wild OS kan de pincode niet verwijderen. Probeer het zo meteen opnieuw.</translation>
-        </message>
-    </context>
-    <context>
-        <name>PlainColours</name>
-        <message>
-            <source>Black</source>
-            <translation>Zwart</translation>
-        </message>
-        <message>
-            <source>Grey</source>
-            <translation>Grijs</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Blauw</translation>
-        </message>
-        <message>
-            <source>Teal</source>
-            <translation>Blauwgroen</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Groen</translation>
-        </message>
-        <message>
-            <source>Purple</source>
-            <translation>Paars</translation>
-        </message>
-        <message>
-            <source>Pink</source>
-            <translation>Roze</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Rood</translation>
-        </message>
-        <message>
-            <source>Orange</source>
-            <translation>Oranje</translation>
-        </message>
-        <message>
-            <source>White</source>
-            <translation>Wit</translation>
-        </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Effen kleuren</translation>
-        </message>
-        <message>
-            <source>Your own colour</source>
-            <translation>Je eigen kleur</translation>
         </message>
     </context>
     <context>
@@ -18075,6 +17801,14 @@
             <translation>Hier valt niets te doen</translation>
         </message>
         <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation>Een schijf ter plekke versleutelen is nog niet beschikbaar</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation>Iedereen die deze pc meeneemt, kan lezen wat erop staat. De volgende stappen helpen nog steeds terwijl hij aan staat, en Wild OS opnieuw installeren met versleuteling ingeschakeld beschermt hem volledig.</translation>
+        </message>
+        <message>
             <source>Status</source>
             <translation>Status</translation>
         </message>
@@ -18129,14 +17863,6 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Versleuteling beschermt een pc die koud is. Slapend of vergrendeld staat de sleutel nog in het geheugen, en dat lossen Lockdown en de koude slaapstand later op.</translation>
-        </message>
-        <message>
-            <source>You can turn it on under Advanced protection</source>
-            <translation>Je kunt versleuteling inschakelen via Geavanceerde beveiliging</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
-            <translation>Iedereen die deze pc meeneemt, kan lezen wat erop staat. De volgende stappen helpen nog steeds zolang de pc aanstaat. Om hem volledig te beveiligen, sluit je dit en kies je "Deze schijf versleutelen".</translation>
         </message>
     </context>
     <context>
@@ -19712,6 +19438,10 @@
             <translation>Je voert Wild OS uit vanaf het installatiemedium, dus er is nog niets opgeslagen op deze computer. Versleuteling wordt aangeboden tijdens de installatie.</translation>
         </message>
         <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
+            <translation>Je bestanden zijn niet versleuteld, dus iedereen met de schijf van deze computer kan ze lezen. Versleuteling kan alleen worden ingesteld terwijl Wild OS wordt geïnstalleerd: om het in te schakelen, maak je een back-up van je bestanden en installeer je Wild OS opnieuw met "Wild OS versleutelen" aangevinkt.</translation>
+        </message>
+        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Alle beveiligingsupdates die voor deze computer beschikbaar zijn, zijn geïnstalleerd.</translation>
         </message>
@@ -19846,10 +19576,6 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Alles wat Wild OS controleert, is in orde.</translation>
-        </message>
-        <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
-            <translation>Je bestanden zijn niet versleuteld, dus iedereen die de schijf van deze computer heeft, kan ze lezen. Je kunt versleuteling inschakelen via Privacy en beveiliging &gt; Geavanceerde beveiliging, en de pc blijven gebruiken tijdens het versleutelen.</translation>
         </message>
     </context>
     <context>
@@ -20616,10 +20342,6 @@
     <context>
         <name>Scripts</name>
         <message>
-            <source>Let %1 change your background?</source>
-            <translation>%1 je achtergrond laten wijzigen?</translation>
-        </message>
-        <message>
             <source>Drivers installed</source>
             <translation>Stuurprogramma's geïnstalleerd</translation>
         </message>
@@ -20870,14 +20592,6 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Je grafische kaart reageerde niet meer toen deze pc de vorige keer aanstond. Wild OS heeft een instelling gewijzigd die dit kan veroorzaken. Start opnieuw op om de nieuwe instelling te gebruiken.</translation>
-        </message>
-        <message>
-            <source>Allow</source>
-            <translation>Toestaan</translation>
-        </message>
-        <message>
-            <source>Don't allow</source>
-            <translation>Niet toestaan</translation>
         </message>
     </context>
     <context>
@@ -23495,10 +23209,6 @@
             <source>No pen or touch input</source>
             <translation>Geen pen- of aanraakinvoer</translation>
         </message>
-        <message>
-            <source>Plain colour</source>
-            <translation>Effen kleur</translation>
-        </message>
     </context>
     <context>
         <name>TaskbarPage</name>
@@ -23835,6 +23545,10 @@
             <translation>Hoeveel van het bureaublad door de taakbalk heen zichtbaar is</translation>
         </message>
         <message>
+            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
+            <translation>Schakel Transparantie-effecten in via Instellingen, Persoonlijke instellingen om dit te gebruiken.</translation>
+        </message>
+        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23861,38 +23575,6 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>Op een taakbalk van dit formaat past alleen de tijd</translation>
-        </message>
-        <message>
-            <source>Taskbar background</source>
-            <translation>Achtergrond van de taakbalk</translation>
-        </message>
-        <message>
-            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
-            <translation>Zet deze uit om alleen de pictogrammen en de klok te zien, direct op het bureaublad</translation>
-        </message>
-        <message>
-            <source>Show each window separately</source>
-            <translation>Elk venster apart tonen</translation>
-        </message>
-        <message>
-            <source>Every open window gets its own button. When off, an app's windows share one</source>
-            <translation>Elk open venster krijgt een eigen knop. Als dit uit staat, delen de vensters van een app er een</translation>
-        </message>
-        <message>
-            <source>Show window names</source>
-            <translation>Vensternamen tonen</translation>
-        </message>
-        <message>
-            <source>A taskbar on the left or right only has room for icons</source>
-            <translation>Een taakbalk links of rechts heeft alleen ruimte voor pictogrammen</translation>
-        </message>
-        <message>
-            <source>Needs each window shown separately</source>
-            <translation>Hiervoor moet elk venster apart worden getoond</translation>
-        </message>
-        <message>
-            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
-            <translation>Naast het pictogram van elk venster. Ze worden korter als de taakbalk vol raakt</translation>
         </message>
     </context>
     <context>

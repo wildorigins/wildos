@@ -5,7 +5,6 @@
 #include "packet.h"
 #include "service.h"
 #include "share.h"
-#include "tlssocket.h"
 
 #include <QDBusConnection>
 #include <QDBusInterface>
@@ -111,7 +110,7 @@ bool Offers::allowed(const QString &address)
     return true;
 }
 
-void Offers::incoming(TlsSocket *socket, const QByteArray &)
+void Offers::incoming(QSslSocket *socket, const QByteArray &)
 {
     const QString address = plainAddress(socket->peerAddress());
     if (!allowed(address)) {
@@ -140,7 +139,7 @@ void Offers::incoming(TlsSocket *socket, const QByteArray &)
     });
     in.timer->start(OfferWaitMs);
     m_incoming.insert(socket, in);
-    connect(socket, &TlsSocket::readyRead, this, [this, socket] {
+    connect(socket, &QSslSocket::readyRead, this, [this, socket] {
         const auto it = m_incoming.constFind(socket);
         if (it == m_incoming.cend()) {
             return;
@@ -154,7 +153,7 @@ void Offers::incoming(TlsSocket *socket, const QByteArray &)
             endIncoming(socket, false);
         }
     });
-    connect(socket, &TlsSocket::disconnected, this, [this, socket] {
+    connect(socket, &QSslSocket::disconnected, this, [this, socket] {
         if (m_incoming.contains(socket) && m_incoming.value(socket).accepted) {
             receive(socket);
         }
@@ -165,7 +164,7 @@ void Offers::incoming(TlsSocket *socket, const QByteArray &)
     readOffer(socket);
 }
 
-void Offers::readOffer(TlsSocket *socket)
+void Offers::readOffer(QSslSocket *socket)
 {
     if (!socket->canReadLine()) {
         if (socket->bytesAvailable() > MaxOfferLine) {
@@ -193,7 +192,7 @@ void Offers::readOffer(TlsSocket *socket)
     ask(socket);
 }
 
-void Offers::ask(TlsSocket *socket)
+void Offers::ask(QSslSocket *socket)
 {
     Incoming &in = m_incoming[socket];
     if (QStorageInfo(downloads()).bytesAvailable() < in.size) {
@@ -225,7 +224,7 @@ void Offers::onActionInvoked(uint id, const QString &key)
     }
     for (auto it = m_incoming.begin(); it != m_incoming.end(); ++it) {
         if (it->notification == id && id != 0 && it->offered && !it->accepted) {
-            TlsSocket *socket = it.key();
+            QSslSocket *socket = it.key();
             it->notification = 0;
             answer(socket, key == QLatin1String("accept"));
             return;
@@ -239,7 +238,7 @@ void Offers::onClosed(uint id, uint)
     for (auto it = m_incoming.begin(); it != m_incoming.end(); ++it) {
         if (it->notification == id && id != 0 && !it->accepted) {
             // Dismissed without an answer is a no.
-            TlsSocket *socket = it.key();
+            QSslSocket *socket = it.key();
             it->notification = 0;
             answer(socket, false);
             return;
@@ -247,7 +246,7 @@ void Offers::onClosed(uint id, uint)
     }
 }
 
-void Offers::answer(TlsSocket *socket, bool accept)
+void Offers::answer(QSslSocket *socket, bool accept)
 {
     const auto it = m_incoming.find(socket);
     if (it == m_incoming.end() || !socket) {
@@ -277,7 +276,7 @@ void Offers::answer(TlsSocket *socket, bool accept)
     receive(socket);
 }
 
-void Offers::receive(TlsSocket *socket)
+void Offers::receive(QSslSocket *socket)
 {
     const auto it = m_incoming.find(socket);
     if (it == m_incoming.end()) {
@@ -311,7 +310,7 @@ void Offers::receive(TlsSocket *socket)
     }
 }
 
-void Offers::endIncoming(TlsSocket *socket, bool ok)
+void Offers::endIncoming(QSslSocket *socket, bool ok)
 {
     const auto it = m_incoming.find(socket);
     if (it == m_incoming.end()) {

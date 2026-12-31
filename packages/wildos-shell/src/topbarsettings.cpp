@@ -7,7 +7,6 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QGuiApplication>
-#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLocale>
@@ -34,11 +33,6 @@ QString oneOf(const QString &value, const QStringList &allowed)
     return allowed.contains(v) ? v : allowed.first();
 }
 
-// Shared by every copy in plasmashell: the desktop and the bar may each have
-// a QML engine, and so a singleton, of their own.
-bool pale = false;
-QList<TopBarSettings *> all;
-
 const QStringList sizes = {QStringLiteral("standard"), QStringLiteral("compact")};
 const QStringList positions = {QStringLiteral("top"), QStringLiteral("left"), QStringLiteral("right")};
 const QStringList displayChoices = {QStringLiteral("same"), QStringLiteral("each")};
@@ -49,10 +43,6 @@ TopBarSettings::TopBarSettings(QObject *parent)
     : QObject(parent)
     , m_watcher(KConfigWatcher::create(config()))
 {
-    all.append(this);
-    connect(this, &QObject::destroyed, [](QObject *gone) {
-        all.removeIf([gone](TopBarSettings *each) { return static_cast<QObject *>(each) == gone; });
-    });
     connect(m_watcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
         // [TopBar][Screen eDP-1] arrives as "Screen eDP-1" under TopBar.
         if (group.name() == groupName || group.parent().name() == groupName) {
@@ -66,42 +56,7 @@ TopBarSettings::TopBarSettings(QObject *parent)
             Q_EMIT revisionChanged();
         });
     }
-    keepFirstLayout();
     read();
-}
-
-// A bar nobody has edited has no layout saved and follows the default, which
-// had a clock for Tokyo at first (#892). Bars already in use keep it: the
-// first default becomes their own layout, once.
-void TopBarSettings::keepFirstLayout()
-{
-    KSharedConfigPtr c = config();
-    KConfigGroup g = c->group(groupName);
-    if (g.readEntry("DefaultLayout", 1) >= 2) {
-        return;
-    }
-    if (g.readEntry("Enabled", false) && g.readEntry("Layout", QString()).trimmed().isEmpty()) {
-        const auto item = [](const char *type) { return QJsonObject{{QStringLiteral("type"), QLatin1String(type)}}; };
-        const QJsonObject layout{
-            {QStringLiteral("left"),
-             QJsonArray{item("search"),
-                        QJsonObject{{QStringLiteral("type"), QStringLiteral("path")}, {QStringLiteral("path"), defaultProjectsPath()}},
-                        item("clipboard"),
-                        item("capture")}},
-            {QStringLiteral("middle"), QJsonArray{item("media")}},
-            {QStringLiteral("right"),
-             QJsonArray{item("cpu"),
-                        item("memory"),
-                        item("gpu"),
-                        item("network"),
-                        QJsonObject{{QStringLiteral("type"), QStringLiteral("clock")},
-                                    {QStringLiteral("zone"), QStringLiteral("Asia/Tokyo")},
-                                    {QStringLiteral("city"), QStringLiteral("Tokyo")}}}},
-        };
-        g.writeEntry("Layout", QString::fromUtf8(QJsonDocument(layout).toJson(QJsonDocument::Compact)));
-    }
-    g.writeEntry("DefaultLayout", 2);
-    c->sync();
 }
 
 void TopBarSettings::read()
@@ -145,22 +100,6 @@ void TopBarSettings::setEditingScreen(const QString &screen)
     }
     m_editingScreen = screen;
     Q_EMIT editingScreenChanged();
-}
-
-bool TopBarSettings::onPale() const
-{
-    return pale;
-}
-
-void TopBarSettings::setOnPale(bool now)
-{
-    if (now == pale) {
-        return;
-    }
-    pale = now;
-    for (TopBarSettings *each : std::as_const(all)) {
-        Q_EMIT each->onPaleChanged();
-    }
 }
 
 QString TopBarSettings::primaryScreen() const

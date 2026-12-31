@@ -4596,10 +4596,6 @@ was read on %4.</source>
             <source>Your reply wasn't sent</source>
             <translation>답장을 보내지 않았습니다</translation>
         </message>
-        <message>
-            <source>Copy code</source>
-            <translation>코드 복사</translation>
-        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5726,14 +5722,6 @@ was read on %4.</source>
         <message>
             <source>Add to contacts</source>
             <translation>연락처에 추가</translation>
-        </message>
-        <message>
-            <source>Verification code</source>
-            <translation>인증 코드</translation>
-        </message>
-        <message>
-            <source>Copy code</source>
-            <translation>코드 복사</translation>
         </message>
     </context>
     <context>

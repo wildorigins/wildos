@@ -2,11 +2,6 @@
 # Runs the tests in a home of their own and checks what they leave on disk.
 export HOME=/tmp/home XDG_RUNTIME_DIR=/tmp/runtime LANG=C.UTF-8
 export QML_XHR_ALLOW_FILE_READ=1 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QT_FORCE_STDERR_LOGGING=1
-# The page engine, which won't start its sandbox as root.
-export QML_IMPORT_PATH=/build/qmlmodules QTWEBENGINE_DISABLE_SANDBOX=1
-# From the source: some mistakes in it only show when Qt can't use what was
-# compiled, as after an upgrade.
-export QML_DISABLE_DISK_CACHE=1
 mkdir -p "$HOME" && mkdir -p -m 700 $XDG_RUNTIME_DIR
 here=/src/tests/accounts
 failed=0
@@ -63,10 +58,6 @@ watch_for() { (while [ ! -e /tmp/watched ]; do holding "$1" >>/tmp/leaks; sleep 
 for part in "$@"; do
     case $part in
     servers) run servers ;;
-    page)
-        python3 "$here/pictures.py" &
-        run page
-        ;;
     hover) run hover ;;
     folders) run folders ;;
     preformatted)
@@ -84,22 +75,6 @@ for part in "$@"; do
         ;;
     firstday) run firstday ;;
     dayevents) run dayevents ;;
-    lookup)
-        run lookup
-        ;;
-    code)
-        mkdir -p /tmp/post
-        post() { printf 'From: %s\r\nTo: me@good.test\r\nSubject: %s\r\nDate: %s\r\nMessage-ID: <%s@good.test>\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\n\r\n%s\r\n' "$2" "$3" "$(date -R)" "$1" "$4" >"/tmp/post/$1"; }
-        post short 'Shop <no-reply@shop.test>' '482 913 is your sign-in code' '<p>Hello.</p>'
-        post deep 'Bank <no-reply@bank.test>' 'Finish signing in' "<p>Here is your code.</p><p>$(printf 'Words and more words. %.0s' $(seq 30))</p><p>Enter this code:</p><h1>90417362</h1>"
-        post lunch 'Ann <ann@good.test>' 'Lunch' '<p>Table for 4 at 1230, order 48291377.</p>'
-        python3 $here/desktop.py 2>/out/desktop.log &
-        courier code
-        run code
-        check "a code can be copied, and an ordinary message answered" \
-            "482 913 is your sign-in code: default copy read archive,Finish signing in: default copy read archive,Lunch: default inline-reply read archive" "$(paste -sd, /tmp/notes)"
-        check "both reach the clipboard as secrets, and the one copied from the message" "482913 True,90417362 True,90417362 True" "$(paste -sd, /tmp/copied)"
-        ;;
     sender)
         for f in Bills Bills/2026 Clients; do doveadm -c "$WORK/dovecot.conf" mailbox create -u me@good.test -s "$f"; done
         run sender

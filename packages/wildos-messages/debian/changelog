@@ -1,37 +1,3 @@
-wildos-messages (0.1.15) trixie; urgency=medium
-
-  * Settings has your other PCs, to show and answer your texts there.
-  * Settings has Fill in sign-in codes, off to begin with.
-
- -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 20:01:41 +0000
-
-wildos-messages (0.1.14) trixie; urgency=medium
-
-  * A tap on a touch screen no longer counts as a click of the right, middle
-    or back mouse button as well. Holding a finger opens the menu.
-
- -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 18:50:34 +0000
-
-wildos-messages (0.1.13) trixie; urgency=medium
-
-  * A chat keeps its place while you read further up, however you scroll,
-    and a button takes you back to the newest with a count of what came in.
-    Typing anywhere in a chat goes into the message, every message has a
-    Reply button, and the box grows further before it scrolls.
-  * WhatsApp messages pop up even when WhatsApp's page does not announce
-    them itself.
-
- -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 15:51:10 +0000
-
-wildos-messages (0.1.12) trixie; urgency=medium
-
-  * WhatsApp messages pop up with Messages closed. It keeps running from the
-    first sign-in, and can be turned off in Messages' settings.
-  * Each WhatsApp chat has its own pop-up. A new one replaced the last.
-  * WhatsApp starts again by itself after an update.
-
- -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 17:00:00 +0000
-
 wildos-messages (0.1.11) trixie; urgency=medium
 
   * Signal, Telegram and WhatsApp always have their tab. One that is not

@@ -1302,22 +1302,6 @@
             <source>Type it again</source>
             <translation>மீண்டும் தட்டச்சு செய்யவும்</translation>
         </message>
-        <message>
-            <source>Disk encryption</source>
-            <translation>வட்டுக் குறியாக்கம்</translation>
-        </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>குறியாக்கப்பட்டது, மேலும் எல்லா செயலிகளிலும் பெரும்பாலான விளம்பரங்களும் டிராக்கர்களும் தடுக்கப்படுகின்றன</translation>
-        </message>
-        <message>
-            <source>Block ads in web browsers</source>
-            <translation>இணைய உலாவிகளில் விளம்பரங்களைத் தடு</translation>
-        </message>
-        <message>
-            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
-            <translation>Firefox, Chrome, Chromium ஆகியவை அடுத்த முறை திறக்கும்போது uBlock Origin-ஐச் சேர்க்கும். Brave ஏற்கனவே விளம்பரங்களைத் தடுக்கிறது.</translation>
-        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -3526,10 +3510,6 @@
             <source>Videos</source>
             <translation>வீடியோக்கள்</translation>
         </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>ஒரே நிறங்கள்</translation>
-        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -5257,14 +5237,6 @@
             <translation>ஒன்றுக்கு மேற்பட்ட காட்சிகளுடன்</translation>
         </message>
         <message>
-            <source>Hold the pointer between displays</source>
-            <translation>காட்சிகளுக்கு இடையே சுட்டியை நிறுத்திப் பிடி</translation>
-        </message>
-        <message>
-            <source>Stops it slipping onto the next display by accident</source>
-            <translation>தவறுதலாக அடுத்த காட்சிக்கு நழுவுவதைத் தடுக்கும்</translation>
-        </message>
-        <message>
             <source>Multiple displays</source>
             <translation>பல காட்சிகள்</translation>
         </message>
@@ -5576,161 +5548,6 @@
         <message>
             <source>Theme colour only</source>
             <translation>தீம் நிறம் மட்டும்</translation>
-        </message>
-    </context>
-    <context>
-        <name>EncryptDiskCard</name>
-        <message>
-            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
-            <translation>இந்தக் கணினியில் Wild OS ஒன்றுக்கு மேற்பட்ட வட்டுகளில் பரவியுள்ளது. மீண்டும் நிறுவினால் மட்டுமே அதைக் குறியாக்க முடியும்.</translation>
-        </message>
-        <message>
-            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
-            <translation>தொடக்கப் பகிர்வில் போதுமான இடம் இல்லை. “கணினி”, “தொடக்க வட்டு” என்பதில் ஒரு பழைய பதிப்பை அகற்றிவிட்டு, மீண்டும் இங்கே பார்க்கவும்.</translation>
-        </message>
-        <message>
-            <source>The disk is almost full. Free some space and look here again.</source>
-            <translation>வட்டு கிட்டத்தட்ட நிரம்பிவிட்டது. சிறிது இடத்தைக் காலி செய்துவிட்டு, மீண்டும் இங்கே பார்க்கவும்.</translation>
-        </message>
-        <message>
-            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
-            <translation>இந்த வட்டு பிரிக்கப்பட்டுள்ள விதத்தால், Wild OS ஐ மீண்டும் நிறுவினால் மட்டுமே இதைக் குறியாக்க முடியும்.</translation>
-        </message>
-        <message>
-            <source>Encrypting this disk, %1% done</source>
-            <translation>இந்த வட்டு குறியாக்கப்படுகிறது, %1% முடிந்தது</translation>
-        </message>
-        <message>
-            <source>Ready to start encrypting</source>
-            <translation>குறியாக்கத்தைத் தொடங்கத் தயார்</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk</source>
-            <translation>இந்த வட்டைக் குறியாக்கு</translation>
-        </message>
-        <message>
-            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
-            <translation>கணினியைத் தொடர்ந்து பயன்படுத்தலாம். விரும்பும்போது மறுதொடக்கம் செய்யலாம் அல்லது அணைக்கலாம். குறியாக்கம் நின்ற இடத்திலிருந்து தொடரும்.</translation>
-        </message>
-        <message>
-            <source>It begins at the next start, once you've typed your new disk password.</source>
-            <translation>அடுத்த தொடக்கத்தில், உங்கள் புதிய வட்டுக் கடவுச்சொல்லை உள்ளிட்ட பிறகு குறியாக்கம் தொடங்கும்.</translation>
-        </message>
-        <message>
-            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
-            <translation>குறியாக்கம் இல்லாவிட்டால், இந்தக் கணினியையோ அதன் வட்டையோ எடுத்துச் செல்லும் எவரும் உங்கள் கோப்புகளைப் படிக்க முடியும். குறியாக்கம் நடக்கும்போதும் கணினியைப் பயன்படுத்தலாம்.</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>இயக்கு</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>ரத்துசெய்</translation>
-        </message>
-        <message>
-            <source>Restart now</source>
-            <translation>இப்போது மறுதொடக்கம் செய்</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk?</source>
-            <translation>இந்த வட்டைக் குறியாக்கவா?</translation>
-        </message>
-        <message>
-            <source>Choose a disk password</source>
-            <translation>வட்டுக் கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்</translation>
-        </message>
-        <message>
-            <source>Save your recovery key</source>
-            <translation>உங்கள் மீட்புச் சாவியைச் சேமிக்கவும்</translation>
-        </message>
-        <message>
-            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
-            <translation>முதலில் உங்கள் கோப்புகளைக் காப்புப் பிரதி எடுக்கவும். வட்டில் உள்ள அனைத்தும் மீண்டும் எழுதப்படும். அப்போது வட்டு பழுதானால், அதில் உள்ளவற்றை இழக்க நேரிடலாம்.</translation>
-        </message>
-        <message>
-            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
-            <translation>கணினி தொடங்கும் ஒவ்வொரு முறையும் ஒரு கடவுச்சொல்லை உள்ளிட வேண்டும். கடவுச்சொல், மீட்புச் சாவி இரண்டையும் தொலைத்துவிட்டால், உங்கள் கோப்புகளை யாராலும் மீட்க முடியாது, எங்களாலும் முடியாது.</translation>
-        </message>
-        <message>
-            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
-            <translation>கணினி தொடங்கும்போது, நீங்கள் உள்நுழைவதற்கு முன் இதை உள்ளிட வேண்டும். குறைந்தது 8 எழுத்துகளைப் பயன்படுத்தவும்.</translation>
-        </message>
-        <message>
-            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
-            <translation>கடவுச்சொல்லை மறந்துவிட்டால், இந்தச் சாவி வட்டைத் திறக்கும். இது இப்போது மட்டுமே காட்டப்படும். எனவே இதை எழுதி வைக்கவும் அல்லது அச்சிடவும், கணினியிலிருந்து தனியாக வைக்கவும்.</translation>
-        </message>
-        <message>
-            <source>Restart when it suits you. The next start asks for your new disk password.</source>
-            <translation>உங்களுக்கு வசதியாக இருக்கும்போது மறுதொடக்கம் செய்யவும். அடுத்த தொடக்கத்தில் உங்கள் புதிய வட்டுக் கடவுச்சொல் கேட்கப்படும்.</translation>
-        </message>
-        <message>
-            <source>Encryption is off</source>
-            <translation>குறியாக்கம் முடக்கத்தில் உள்ளது</translation>
-        </message>
-        <message>
-            <source>Nothing on the disk was changed.</source>
-            <translation>வட்டில் எதுவும் மாற்றப்படவில்லை.</translation>
-        </message>
-        <message>
-            <source>Nothing was changed</source>
-            <translation>எதுவும் மாற்றப்படவில்லை</translation>
-        </message>
-        <message>
-            <source>My files are backed up</source>
-            <translation>என் கோப்புகள் காப்புப் பிரதி எடுக்கப்பட்டுள்ளன</translation>
-        </message>
-        <message>
-            <source>Plug the charger in first.</source>
-            <translation>முதலில் சார்ஜரை இணைக்கவும்.</translation>
-        </message>
-        <message>
-            <source>New disk password</source>
-            <translation>புதிய வட்டுக் கடவுச்சொல்</translation>
-        </message>
-        <message>
-            <source>Type it again</source>
-            <translation>மீண்டும் தட்டச்சு செய்யவும்</translation>
-        </message>
-        <message>
-            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
-            <translation>திரையிலிருந்து அல்ல, உங்கள் நகலிலிருந்து குழுக்கள் 3 மற்றும் 6 ஐத் தட்டச்சு செய்யவும்.</translation>
-        </message>
-        <message>
-            <source>Group 3</source>
-            <translation>குழு 3</translation>
-        </message>
-        <message>
-            <source>Group 6</source>
-            <translation>குழு 6</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>அச்சிடு</translation>
-        </message>
-        <message>
-            <source>Wild OS recovery key</source>
-            <translation>Wild OS மீட்புச் சாவி</translation>
-        </message>
-        <message>
-            <source>Made on %1.</source>
-            <translation>%1 அன்று உருவாக்கப்பட்டது.</translation>
-        </message>
-        <message>
-            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
-            <translation>இந்தச் சாவி தனியாகவே குறியாக்கப்பட்ட வட்டைத் திறக்கும். இதைக் கணினியிலிருந்து விலக்கி, முடிந்தால் இரண்டு இடங்களில் வைக்கவும், இதைப் புகைப்படம் எடுக்க வேண்டாம்.</translation>
-        </message>
-        <message>
-            <source>Getting ready. This takes about a minute.</source>
-            <translation>தயாராகிறது. இதற்குச் சுமார் ஒரு நிமிடம் ஆகும்.</translation>
-        </message>
-        <message>
-            <source>Finish</source>
-            <translation>முடி</translation>
-        </message>
-        <message>
-            <source>Next</source>
-            <translation>அடுத்தது</translation>
         </message>
     </context>
     <context>
@@ -13469,14 +13286,6 @@
             <source>Show the saved keys</source>
             <translation>சேமித்த விசைகளைக் காட்டு</translation>
         </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>குறியாக்கப்பட்டது, மேலும் எல்லா செயலிகளிலும் பெரும்பாலான விளம்பரங்களும் டிராக்கர்களும் தடுக்கப்படுகின்றன</translation>
-        </message>
-        <message>
-            <source>AdGuard encrypted</source>
-            <translation>AdGuard குறியாக்கப்பட்டது</translation>
-        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -15472,14 +15281,6 @@
             <source>App windows</source>
             <translation>பயன்பாட்டுச் சாளரங்கள்</translation>
         </message>
-        <message>
-            <source>Show an app's icon while it opens</source>
-            <translation>செயலி திறக்கும்போது அதன் ஐகானைக் காட்டு</translation>
-        </message>
-        <message>
-            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
-            <translation>திறக்கச் சற்று நேரமாகும் எந்தச் செயலிக்கும் திரையின் நடுவில். சில Wild OS செயலிகள் இதை எப்போதும் காட்டும்.</translation>
-        </message>
     </context>
     <context>
         <name>PhoneLink</name>
@@ -15754,30 +15555,6 @@
             <source>Get the Android app</source>
             <translation>Android செயலியைப் பெறுக</translation>
         </message>
-        <message>
-            <source>Connected over your VPN, battery %1%</source>
-            <translation>உங்கள் VPN வழியாக இணைக்கப்பட்டது, பேட்டரி %1%</translation>
-        </message>
-        <message>
-            <source>Connected over your VPN</source>
-            <translation>உங்கள் VPN வழியாக இணைக்கப்பட்டது</translation>
-        </message>
-        <message>
-            <source>See and use the agents on one PC from the other</source>
-            <translation>ஒரு கணினியின் ஏஜென்ட்களை மற்றொன்றிலிருந்து பார்த்துப் பயன்படுத்துங்கள்</translation>
-        </message>
-        <message>
-            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
-            <translation>இந்தக் கணினியின் ஏஜென்ட்களை உங்கள் ஃபோனிலிருந்து பார்த்துப் பதிலளியுங்கள். ஃபோனின் பயன்பாட்டிலும் இதை இயக்குங்கள்</translation>
-        </message>
-        <message>
-            <source>Texts on %1 too</source>
-            <translation>%1 இலும் செய்திகள்</translation>
-        </message>
-        <message>
-            <source>Read and answer them there. What you read on one is read on the other</source>
-            <translation>அங்கே படித்து பதிலளிக்கலாம். ஒன்றில் படித்தது மற்றொன்றிலும் படித்ததாகும்</translation>
-        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -15819,57 +15596,6 @@
         <message>
             <source>Wild OS could not remove the PIN. Try again in a moment.</source>
             <translation>Wild OS ஆல் பின்னை நீக்க முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயலவும்.</translation>
-        </message>
-    </context>
-    <context>
-        <name>PlainColours</name>
-        <message>
-            <source>Black</source>
-            <translation>கருப்பு</translation>
-        </message>
-        <message>
-            <source>Grey</source>
-            <translation>சாம்பல்</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>நீலம்</translation>
-        </message>
-        <message>
-            <source>Teal</source>
-            <translation>நீலப்பச்சை</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>பச்சை</translation>
-        </message>
-        <message>
-            <source>Purple</source>
-            <translation>ஊதா</translation>
-        </message>
-        <message>
-            <source>Pink</source>
-            <translation>இளஞ்சிவப்பு</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>சிவப்பு</translation>
-        </message>
-        <message>
-            <source>Orange</source>
-            <translation>ஆரஞ்சு</translation>
-        </message>
-        <message>
-            <source>White</source>
-            <translation>வெள்ளை</translation>
-        </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>ஒரே நிறங்கள்</translation>
-        </message>
-        <message>
-            <source>Your own colour</source>
-            <translation>உங்கள் சொந்த நிறம்</translation>
         </message>
     </context>
     <context>
@@ -18075,6 +17801,14 @@
             <translation>இங்கே செய்ய எதுவும் இல்லை</translation>
         </message>
         <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation>இருக்கும் இடத்திலேயே வட்டைக் குறியாக்குவது இன்னும் கிடைக்கவில்லை</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation>இந்தக் கணினியை எடுப்பவர் யாரும் அதிலுள்ளதைப் படிக்க முடியும். அடுத்து வரும் படிகள் அது இயக்கத்தில் இருக்கும்போது இன்னும் உதவும், குறியாக்கத்தை இயக்கி Wild OS ஐ மீண்டும் நிறுவினால் அது முழுமையாகப் பாதுகாக்கப்படும்.</translation>
+        </message>
+        <message>
             <source>Status</source>
             <translation>நிலை</translation>
         </message>
@@ -18129,14 +17863,6 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>குறியாக்கம் குளிர்நிலையில் உள்ள கணினியைப் பாதுகாக்கிறது. உறக்கத்தில் அல்லது பூட்டியிருக்கும்போது சாவி இன்னும் நினைவகத்தில் இருக்கும், அதைப் பின்னர் முழுப் பூட்டும் குளிர் உறக்கமும் சரிசெய்கின்றன.</translation>
-        </message>
-        <message>
-            <source>You can turn it on under Advanced protection</source>
-            <translation>“மேம்பட்ட பாதுகாப்பு” என்பதில் இதை இயக்கலாம்</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
-            <translation>இந்தக் கணினியை எடுத்துச் செல்லும் எவரும் அதில் உள்ளவற்றைப் படிக்க முடியும். கணினி இயக்கத்தில் இருக்கும்போது, அடுத்து வரும் படிகள் அப்போதும் உதவும். முழுமையாகப் பாதுகாக்க, இதை மூடிவிட்டு “இந்த வட்டைக் குறியாக்கு” என்பதைத் தேர்ந்தெடுக்கவும்.</translation>
         </message>
     </context>
     <context>
@@ -19712,6 +19438,10 @@
             <translation>நீங்கள் நிறுவல் ஊடகத்திலிருந்து Wild OS ஐ இயக்குகிறீர்கள், எனவே இந்தக் கணினியில் இன்னும் எதுவும் சேமிக்கப்படவில்லை. நிறுவும்போது குறியாக்கம் வழங்கப்படும்.</translation>
         </message>
         <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
+            <translation>உங்கள் கோப்புகள் குறியாக்கம் செய்யப்படவில்லை, எனவே இந்தக் கணினியின் டிரைவ் வைத்திருக்கும் எவரும் அவற்றைப் படிக்கலாம். Wild OS நிறுவப்படும்போது மட்டுமே குறியாக்கத்தை அமைக்க முடியும்: இயக்க, உங்கள் கோப்புகளைக் காப்புப் பிரதி எடுத்து, “Wild OS ஐக் குறியாக்கு” என்பதைத் தேர்ந்தெடுத்து Wild OS ஐ மீண்டும் நிறுவவும்.</translation>
+        </message>
+        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>இந்தக் கணினிக்குக் கிடைக்கும் ஒவ்வொரு பாதுகாப்பு புதுப்பிப்பும் நிறுவப்பட்டுள்ளது.</translation>
         </message>
@@ -19846,10 +19576,6 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Wild OS சரிபார்க்கும் அனைத்தும் சரியாக உள்ளன.</translation>
-        </message>
-        <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
-            <translation>உங்கள் கோப்புகள் குறியாக்கப்படவில்லை. எனவே இந்தக் கணினியின் வட்டை வைத்திருக்கும் எவரும் அவற்றைப் படிக்க முடியும். “தனியுரிமை மற்றும் பாதுகாப்பு”, “மேம்பட்ட பாதுகாப்பு” என்பதில் குறியாக்கத்தை இயக்கலாம். அது நடக்கும்போதும் கணினியைப் பயன்படுத்தலாம்.</translation>
         </message>
     </context>
     <context>
@@ -20616,10 +20342,6 @@
     <context>
         <name>Scripts</name>
         <message>
-            <source>Let %1 change your background?</source>
-            <translation>உங்கள் பின்னணியை மாற்ற %1-ஐ அனுமதிக்கவா?</translation>
-        </message>
-        <message>
             <source>Drivers installed</source>
             <translation>இயக்கிகள் நிறுவப்பட்டன</translation>
         </message>
@@ -20870,14 +20592,6 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>இந்தக் கணினி கடைசியாக இயக்கத்தில் இருந்தபோது உங்கள் வரைகலை அட்டை பதிலளிப்பதை நிறுத்தியது. இதற்குக் காரணமாக இருக்கக்கூடிய ஓர் அமைப்பை Wild OS மாற்றியுள்ளது. புதிய அமைப்பைப் பயன்படுத்த மறுதொடக்கம் செய்யவும்.</translation>
-        </message>
-        <message>
-            <source>Allow</source>
-            <translation>அனுமதி</translation>
-        </message>
-        <message>
-            <source>Don't allow</source>
-            <translation>அனுமதிக்காதே</translation>
         </message>
     </context>
     <context>
@@ -23495,10 +23209,6 @@
             <source>No pen or touch input</source>
             <translation>பேனா அல்லது தொடு உள்ளீடு இல்லை</translation>
         </message>
-        <message>
-            <source>Plain colour</source>
-            <translation>ஒரே நிறம்</translation>
-        </message>
     </context>
     <context>
         <name>TaskbarPage</name>
@@ -23835,6 +23545,10 @@
             <translation>பணிப்பட்டியின் வழியே டெஸ்க்டாப் எவ்வளவு தெரியும்</translation>
         </message>
         <message>
+            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
+            <translation>இதைப் பயன்படுத்த அமைப்புகள், தனிப்பயனாக்கத்தில் ஒளிஊடுருவல் விளைவுகளை இயக்கவும்.</translation>
+        </message>
+        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23861,38 +23575,6 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>இவ்வளவு சிறிய பணிப்பட்டியில் நேரத்திற்கு மட்டுமே இடம் உள்ளது</translation>
-        </message>
-        <message>
-            <source>Taskbar background</source>
-            <translation>பணிப்பட்டியின் பின்னணி</translation>
-        </message>
-        <message>
-            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
-            <translation>டெஸ்க்டாப்பின் மீது நேரடியாக ஐகான்களையும் கடிகாரத்தையும் மட்டும் பார்க்க இதை அணைக்கவும்</translation>
-        </message>
-        <message>
-            <source>Show each window separately</source>
-            <translation>ஒவ்வொரு சாளரத்தையும் தனியாகக் காட்டு</translation>
-        </message>
-        <message>
-            <source>Every open window gets its own button. When off, an app's windows share one</source>
-            <translation>திறந்திருக்கும் ஒவ்வொரு சாளரத்திற்கும் தனிப் பொத்தான் கிடைக்கும். முடக்கினால், ஒரு பயன்பாட்டின் சாளரங்கள் ஒன்றைப் பகிரும்</translation>
-        </message>
-        <message>
-            <source>Show window names</source>
-            <translation>சாளரப் பெயர்களைக் காட்டு</translation>
-        </message>
-        <message>
-            <source>A taskbar on the left or right only has room for icons</source>
-            <translation>இடது அல்லது வலது பணிப்பட்டியில் ஐகான்களுக்கு மட்டுமே இடம் உண்டு</translation>
-        </message>
-        <message>
-            <source>Needs each window shown separately</source>
-            <translation>ஒவ்வொரு சாளரமும் தனியாகக் காட்டப்பட வேண்டும்</translation>
-        </message>
-        <message>
-            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
-            <translation>ஒவ்வொரு சாளரத்தின் ஐகானுக்கு அருகில். பணிப்பட்டி நிரம்பும்போது சுருங்கும்</translation>
         </message>
     </context>
     <context>

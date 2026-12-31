@@ -102,7 +102,6 @@ class System : public QObject
     Q_PROPERTY(bool taskbarShrinkWhenFull READ taskbarShrinkWhenFull WRITE setTaskbarShrinkWhenFull NOTIFY taskbarSizeChanged)
     // How clear the taskbar's glass is, 0 to 100, 25 being the theme's own
     // glass (wildosrc [Taskbar] Transparency, which WildOS.UI's Style draws).
-    Q_PROPERTY(bool taskbarBackground READ taskbarBackground WRITE setTaskbarBackground NOTIFY taskbarBackgroundChanged)
     Q_PROPERTY(int taskbarTransparency READ taskbarTransparency WRITE setTaskbarTransparency NOTIFY taskbarTransparencyChanged)
     Q_PROPERTY(QString wallpaperName READ wallpaperName NOTIFY wallpaperChanged)
     Q_PROPERTY(bool slideshow READ slideshow NOTIFY wallpaperChanged)
@@ -133,7 +132,6 @@ class System : public QObject
     Q_PROPERTY(QStringList powerProfiles READ powerProfiles NOTIFY powerChanged)
 
     Q_PROPERTY(bool snapEdges READ snapEdges WRITE setSnapEdges NOTIFY kwinChanged)
-    Q_PROPERTY(bool edgeHold READ edgeHold WRITE setEdgeHold NOTIFY kwinChanged)
     Q_PROPERTY(bool snapLayouts READ snapLayouts WRITE setSnapLayouts NOTIFY kwinChanged)
     Q_PROPERTY(bool snapAssist READ snapAssist WRITE setSnapAssist NOTIFY kwinChanged)
     Q_PROPERTY(bool altTabAllDesktops READ altTabAllDesktops WRITE setAltTabAllDesktops NOTIFY kwinChanged)
@@ -212,8 +210,6 @@ public:
     void setTaskbarEdgeResize(bool on);
     bool taskbarShrinkWhenFull() const;
     void setTaskbarShrinkWhenFull(bool on);
-    bool taskbarBackground() const;
-    void setTaskbarBackground(bool on);
     int taskbarTransparency() const;
     void setTaskbarTransparency(int percent);
     QString wallpaperName() const;
@@ -237,8 +233,6 @@ public:
 
     bool snapEdges() const;
     void setSnapEdges(bool on);
-    bool edgeHold() const;
-    void setEdgeHold(bool on);
     bool snapLayouts() const;
     void setSnapLayouts(bool on);
     bool dockedWindows() const;
@@ -282,11 +276,6 @@ public:
     Q_INVOKABLE QVariantList wallpapers() const;
     Q_INVOKABLE QString thumbnail(const QString &path) const;
     Q_INVOKABLE void setWallpaper(const QString &path);
-    // A picture of one colour, made the first time it is asked for, so
-    // everything that shows or follows the wallpaper takes it as any other.
-    Q_INVOKABLE QString plainWallpaper(const QColor &colour) const;
-    // The colour a wallpaper is a plain picture of, or an invalid one.
-    Q_INVOKABLE QColor plainColour(const QString &path) const;
     Q_INVOKABLE void setModeWallpapers(bool on);
     Q_INVOKABLE void setModeWallpaper(bool light, const QString &path);
     // Tries the video, then sets it like a picture. videoRefused says why
@@ -380,7 +369,6 @@ Q_SIGNALS:
     void taskbarWinModeStatusChanged();
     void taskbarShowDesktopChanged();
     void taskbarSizeChanged();
-    void taskbarBackgroundChanged();
     void taskbarTransparencyChanged();
     void transparencyChanged();
     void textScaleChanged();

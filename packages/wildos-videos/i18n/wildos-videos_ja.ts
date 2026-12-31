@@ -2,87 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ja">
     <context>
-        <name>CopyEditor</name>
-        <message>
-            <source>Pause</source>
-            <translation>一時停止</translation>
-        </message>
-        <message>
-            <source>Play</source>
-            <translation>再生</translation>
-        </message>
-        <message>
-            <source>Length %1</source>
-            <translation>長さ %1</translation>
-        </message>
-        <message>
-            <source>Shape</source>
-            <translation>形</translation>
-        </message>
-        <message>
-            <source>Any shape</source>
-            <translation>自由な形</translation>
-        </message>
-        <message>
-            <source>Original</source>
-            <translation>元の比率</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>キャンセル</translation>
-        </message>
-        <message>
-            <source>Save a copy</source>
-            <translation>コピーを保存</translation>
-        </message>
-    </context>
-    <context>
-        <name>CropFrame</name>
-        <message>
-            <source>Crop frame</source>
-            <translation>切り抜き枠</translation>
-        </message>
-        <message>
-            <source>The arrow keys move it. With Shift they change its size.</source>
-            <translation>矢印キーで移動します。Shift と一緒に押すとサイズが変わります。</translation>
-        </message>
-    </context>
-    <context>
-        <name>Cutter</name>
-        <message>
-            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
-            <translation>%1 を読み取れなかったため、コピーは保存されませんでした。ファイルが壊れている可能性があります。</translation>
-        </message>
-        <message>
-            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
-            <translation>コピーを保存できる場所がありません。この動画のフォルダーにもビデオフォルダーにも書き込めません。</translation>
-        </message>
-        <message>
-            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
-            <translation>%1 にコピー用の空き容量が足りないため、何も保存されませんでした。</translation>
-        </message>
-        <message>
-            <source>The copy couldn't be saved. The original hasn't changed.</source>
-            <translation>コピーを保存できませんでした。元のファイルは変わっていません。</translation>
-        </message>
-        <message>
-            <source>%1 (cropped)</source>
-            <translation>%1 (切り抜き)</translation>
-        </message>
-        <message>
-            <source>%1 (cropped %2)</source>
-            <translation>%1 (切り抜き %2)</translation>
-        </message>
-        <message>
-            <source>%1 (trimmed)</source>
-            <translation>%1 (トリミング)</translation>
-        </message>
-        <message>
-            <source>%1 (trimmed %2)</source>
-            <translation>%1 (トリミング %2)</translation>
-        </message>
-    </context>
-    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -213,6 +132,10 @@
             <translation>一時停止</translation>
         </message>
         <message>
+            <source>Play</source>
+            <translation>再生</translation>
+        </message>
+        <message>
             <source>Leave full screen</source>
             <translation>全画面表示を終了</translation>
         </message>
@@ -300,62 +223,6 @@
             <source>Back to %1</source>
             <translation>%1 に戻る</translation>
         </message>
-        <message>
-            <source>Saved as %1</source>
-            <translation>%1 として保存しました</translation>
-        </message>
-        <message>
-            <source>Trim and crop</source>
-            <translation>トリミングと切り抜き</translation>
-        </message>
-        <message>
-            <source>The copy wasn't saved</source>
-            <translation>コピーは保存されませんでした</translation>
-        </message>
-        <message>
-            <source>OK</source>
-            <translation>OK</translation>
-        </message>
-        <message>
-            <source>Stop saving the copy?</source>
-            <translation>コピーの保存を中止しますか?</translation>
-        </message>
-        <message>
-            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
-            <translation>まだ完了していません。アプリを閉じると中止されます。元のファイルは変わりません。</translation>
-        </message>
-        <message>
-            <source>Stop and close</source>
-            <translation>中止して閉じる</translation>
-        </message>
-        <message>
-            <source>Keep saving</source>
-            <translation>保存を続ける</translation>
-        </message>
-        <message>
-            <source>Repeat is off</source>
-            <translation>リピートはオフです</translation>
-        </message>
-        <message>
-            <source>Shuffle is off</source>
-            <translation>シャッフルはオフです</translation>
-        </message>
-        <message>
-            <source>Repeat</source>
-            <translation>繰り返し</translation>
-        </message>
-        <message>
-            <source>Shuffle</source>
-            <translation>シャッフル</translation>
-        </message>
-        <message>
-            <source>All videos in the list</source>
-            <translation>一覧のすべての動画</translation>
-        </message>
-        <message>
-            <source>This video</source>
-            <translation>この動画</translation>
-        </message>
     </context>
     <context>
         <name>Player</name>
@@ -386,17 +253,6 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 はもう存在しません。移動または削除された可能性があります。</translation>
-        </message>
-    </context>
-    <context>
-        <name>SaveNote</name>
-        <message>
-            <source>Saving a copy, %1%</source>
-            <translation>コピーを保存中、%1%</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>キャンセル</translation>
         </message>
     </context>
     <context>
@@ -471,41 +327,6 @@
         <message>
             <source>Full screen</source>
             <translation>全画面表示</translation>
-        </message>
-        <message>
-            <source>Trim and crop</source>
-            <translation>トリミングと切り抜き</translation>
-        </message>
-        <message>
-            <source>Repeating this video</source>
-            <translation>この動画をリピート中</translation>
-        </message>
-        <message>
-            <source>Repeating all</source>
-            <translation>すべてをリピート中</translation>
-        </message>
-        <message>
-            <source>Repeat</source>
-            <translation>繰り返し</translation>
-        </message>
-        <message>
-            <source>Shuffle is on</source>
-            <translation>シャッフルはオンです</translation>
-        </message>
-        <message>
-            <source>Shuffle</source>
-            <translation>シャッフル</translation>
-        </message>
-    </context>
-    <context>
-        <name>TrimBar</name>
-        <message>
-            <source>Start, %1</source>
-            <translation>開始、%1</translation>
-        </message>
-        <message>
-            <source>End, %1</source>
-            <translation>終了、%1</translation>
         </message>
     </context>
     <context>

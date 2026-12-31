@@ -253,9 +253,7 @@ void AutoConfig::tryMx(const QString &email)
         const QStringList parts = mx.split(QLatin1Char('.'), Qt::SkipEmptyParts);
         QStringList urls;
         const int most = qMax(2, int(parts.size()) - 1);
-        // No record at all leaves nothing to look up. Asking anyway failed and
-        // came back here, round and round.
-        for (int keep = most; !parts.isEmpty() && keep >= 2 && keep >= most - 1; --keep) {
+        for (int keep = most; keep >= 2 && keep >= most - 1; --keep) {
             const QString host = parts.mid(qMax(0, int(parts.size()) - keep)).join(QLatin1Char('.'));
             if (host != domainOf(email)) {
                 urls << QStringLiteral("https://autoconfig.thunderbird.net/v1.1/%1").arg(host);

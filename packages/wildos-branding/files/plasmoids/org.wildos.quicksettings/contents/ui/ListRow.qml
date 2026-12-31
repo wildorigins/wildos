@@ -95,11 +95,8 @@ FocusScope {
         Accessible.description: row.subtitle
         onClicked: row.clicked()
 
-        // Holding a finger on it opens its menu too.
-        onPressAndHold: row.rightClicked()
         TapHandler {
             acceptedButtons: Qt.RightButton
-            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
             onTapped: row.rightClicked()
         }
 

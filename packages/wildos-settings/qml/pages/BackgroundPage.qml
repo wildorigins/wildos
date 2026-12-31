@@ -6,15 +6,13 @@ import org.kde.plasma.private.battery
 import WildOS.Settings
 import WildOS.UI as UI
 
-// Background: a plain colour, every installed wallpaper, or a photo or video of
-// your own.
+// Background: every installed wallpaper, or a photo or video of your own.
 // Changes apply straight away. With a different wallpaper in dark mode, the two
 // cards at the top say which one the pictures below are for.
 PageScroll {
     id: page
 
     property bool forLight: System.lightMode
-    readonly property string current: !System.modeWallpapers ? System.wallpaper : page.forLight ? System.lightWallpaper : System.darkWallpaper
 
     readonly property bool videoShown: System.modeWallpapers
         ? System.isVideoWallpaper(System.lightWallpaper) || System.isVideoWallpaper(System.darkWallpaper)
@@ -203,22 +201,6 @@ PageScroll {
         Layout.fillWidth: true
         spacing: 10
 
-        SectionTitle {
-            Layout.fillWidth: true
-            text: qsTr("Plain colours")
-        }
-
-        PlainColours {
-            Layout.fillWidth: true
-            current: page.current
-            onPicked: path => page.choose(path)
-        }
-    }
-
-    ColumnLayout {
-        Layout.fillWidth: true
-        spacing: 10
-
         RowLayout {
             Layout.fillWidth: true
 
@@ -244,7 +226,7 @@ PageScroll {
         }
 
         WallpaperGrid {
-            current: page.current
+            current: !System.modeWallpapers ? System.wallpaper : page.forLight ? System.lightWallpaper : System.darkWallpaper
             onPicked: path => page.choose(path)
         }
     }

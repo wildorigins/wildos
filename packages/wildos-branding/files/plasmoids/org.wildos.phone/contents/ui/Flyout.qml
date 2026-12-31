@@ -1,60 +1,18 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Effects
 import QtQuick.Layouts
 import org.kde.ksvg as KSvg
 import WildOS.UI as UI
 
-// The phone drawer: the phone with its battery and a way to its settings, its
-// screen to use from here, Ring and Hotspot, and what it sent lately. Plasma's
-// theme draws the glass; sizes are the design's outer edge less the theme's
-// frame.
+// The phone flyout (Tray.dc): the phone with its battery and a way to its
+// settings, the quick tiles, then the files it sent lately. Plasma's theme
+// draws the glass; sizes are the board's outer edge less the theme's frame.
 FocusScope {
     id: flyout
 
     required property var phone
     readonly property var link: phone.link
-    readonly property var session: phone.session
-    readonly property bool asking: session !== null && session.state === "asking"
-    // In its own window the drawer goes back to the small phone.
-    readonly property bool live: session !== null && session.state === "showing" && !phone.ownWindow && !phone.setupCard
-    readonly property string reason: session ? session.reason : ""
-    property bool saved: false
-    readonly property bool allPictures: link.recentFiles.length > 0 && link.recentFiles.every(file => file.picture)
-
-    readonly property bool sideways: session !== null && session.size.width > session.size.height
-    readonly property real zoom: Math.min(Metrics.liveScale, (Screen.height - Metrics.besidePhone) / (Metrics.phoneHeight + 16))
-    // The phone's own shape inside the room there is for it.
-    readonly property size fitted: {
-        if (!session || session.size.width <= 0) {
-            return Qt.size(Metrics.phoneWidth * zoom, Metrics.phoneHeight * zoom);
-        }
-        const across = sideways ? innerWidth - 16 * zoom : Metrics.phoneWidth * zoom;
-        const scale = Math.min(across / session.size.width, Metrics.phoneHeight * zoom / session.size.height);
-        return Qt.size(Math.round(session.size.width * scale), Math.round(session.size.height * scale));
-    }
-
-    readonly property var said: {
-        switch (reason) {
-        case "locked":
-            return { title: qsTr("Your phone locked"), detail: qsTr("Unlock it to carry on"), action: qsTr("Show again") };
-        case "declined":
-            return { title: qsTr("Your phone said not now"), detail: "", action: qsTr("Ask again") };
-        case "unanswered":
-            return { title: qsTr("No answer on your phone"), detail: "", action: qsTr("Ask again") };
-        case "idle":
-            return { title: qsTr("Stopped after 5 minutes"), detail: qsTr("Nobody was using it"), action: qsTr("Show again") };
-        case "busy":
-            return { title: qsTr("Already showing on another PC"), detail: "", action: qsTr("Try again") };
-        case "no-notifications":
-            return { title: qsTr("Your phone can't ask you"), detail: qsTr("Allow notifications for Wild OS Link on it"), action: qsTr("Try again") };
-        case "failed":
-        case "unreachable":
-            return { title: qsTr("That didn't work"), detail: "", action: qsTr("Try again") };
-        }
-        return { title: phone.ownWindow ? qsTr("In its own window") : qsTr("Use your phone from here"), detail: "", action: phone.ownWindow ? "" : qsTr("Show screen") };
-    }
 
     KSvg.FrameSvgItem {
         id: frame
@@ -114,6 +72,26 @@ FocusScope {
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
+
+            // The outline phone, as on Settings > Phone.
+            Rectangle {
+                Layout.preferredWidth: 24
+                Layout.preferredHeight: 34
+                Layout.leftMargin: 1
+                radius: 5
+                color: "#0c0e12"
+                border.width: 1.6
+                border.color: Qt.rgba(1, 1, 1, 0.6)
+
+                Rectangle {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    y: parent.height - 4.5
+                    width: 7
+                    height: 1.4
+                    radius: 0.7
+                    color: Qt.rgba(1, 1, 1, 0.6)
+                }
+            }
 
             ColumnLayout {
                 Layout.fillWidth: true
@@ -180,323 +158,83 @@ FocusScope {
             }
         }
 
-        Loader {
-            Layout.fillWidth: true
-            active: flyout.phone.setupCard
-            visible: active
-            sourceComponent: SetupCard {
-                phone: flyout.phone
-            }
-        }
-
-        RowLayout {
-            Layout.fillWidth: true
-            visible: !flyout.live && !flyout.phone.setupCard
-            spacing: Metrics.sectionGap
-
-            PhoneFrame {
-                id: smallPhone
-                Layout.alignment: Qt.AlignTop
-                visible: flyout.link.canShow || flyout.asking
-
-                PhoneMessage {
-                    anchors.centerIn: parent
-                    width: parent.width - 16
-                    waiting: flyout.asking
-                    iconName: flyout.reason === "locked" ? "lock" : "phone"
-                    title: flyout.asking ? qsTr("Tap Show on your phone") : flyout.said.title
-                    detail: flyout.asking ? "" : flyout.said.detail
-                    action: flyout.asking ? qsTr("Cancel") : flyout.said.action
-                    onTriggered: flyout.asking ? flyout.phone.stopScreen() : flyout.phone.showScreen()
-                }
-            }
-
-            ColumnLayout {
-                Layout.fillWidth: true
-                Layout.alignment: Qt.AlignTop
-                spacing: 8
-
-                Tile {
-                    iconName: "ring"
-                    text: qsTr("Ring")
-                    enabled: flyout.link.canRing
-                    onClicked: flyout.link.ring()
-                }
-
-                Tile {
-                    iconName: "hotspot"
-                    text: qsTr("Hotspot")
-                    enabled: flyout.link.canHotspot
-                    onClicked: {
-                        flyout.link.hotspot();
-                        flyout.phone.expanded = false;
-                    }
-                }
-
-                GridLayout {
-                    id: heading
-                    columns: words.implicitWidth + openFiles.implicitWidth + columnSpacing > width ? 1 : 2
-                    rowSpacing: 2
-                    Layout.fillWidth: true
-                    Layout.topMargin: 6
-                    visible: flyout.link.recentFiles.length > 0
-
-                    UI.Label {
-                        id: words
-                        Layout.fillWidth: true
-                        text: flyout.allPictures ? qsTr("Pictures") : smallPhone.visible ? qsTr("Files") : qsTr("From your phone")
-                        size: 13
-                        font.weight: UI.Style.weightSemiBold
-                    }
-
-                    UI.LinkButton {
-                        id: openFiles
-                        text: qsTr("Open in Files")
-                        onClicked: flyout.phone.openDownloads()
-                    }
-                }
-
-                GridLayout {
-                    Layout.fillWidth: true
-                    visible: flyout.allPictures
-                    columns: 2
-                    columnSpacing: 6
-                    rowSpacing: 6
-
-                    Repeater {
-                        model: flyout.allPictures ? flyout.link.recentFiles : []
-                        delegate: Thumbnail {}
-                    }
-                }
-
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    visible: !flyout.allPictures
-                    spacing: 2
-                    property bool rowGroup: true
-                    property int tightRows: 0
-
-                    Repeater {
-                        model: flyout.allPictures ? [] : flyout.link.recentFiles.slice(0, 3)
-
-                        delegate: UI.ListRow {
-                            required property var modelData
-
-                            Layout.fillWidth: true
-                            iconName: modelData.picture ? "image" : "document"
-                            title: modelData.name
-                            status: smallPhone.visible ? "" : flyout.ago(modelData.when)
-                            minHeight: 40
-                            radius: 8
-                            divider: false
-                            interactive: true
-                            onClicked: flyout.phone.openFile(modelData.path)
-                        }
-                    }
-                }
-            }
-        }
-
-        // The phone at full size once its picture is here.
+        // Quick tiles, four to a row as drawn. Only what works is here.
         GridLayout {
-            id: liveRow
             Layout.fillWidth: true
-            visible: flyout.live
-            columns: flyout.sideways ? 1 : 2
-            columnSpacing: 4
+            columns: 4
+            columnSpacing: 8
             rowSpacing: 8
 
-            PhoneFrame {
-                id: bigPhone
-                Layout.row: 0
-                Layout.column: 0
-                cut: true
-                zoom: flyout.zoom
-                screenWidth: flyout.fitted.width
-                screenHeight: flyout.fitted.height
-                transformOrigin: Item.BottomLeft
-
-                Loader {
-                    anchors.fill: parent
-                    active: flyout.live
-                    focus: true
-                    sourceComponent: LiveScreen {
-                        focus: true
-                        session: flyout.session
-                        input: flyout.phone.input
-                    }
+            Tile {
+                iconName: "hotspot"
+                text: qsTr("Hotspot")
+                enabled: flyout.link.canHotspot
+                onClicked: {
+                    flyout.link.hotspot();
+                    flyout.phone.expanded = false;
                 }
             }
 
-            Item {
-                id: under
-                Layout.row: 1
-                Layout.column: 0
-                Layout.columnSpan: usable ? 1 : liveRow.columns
+            Tile {
+                iconName: "ring"
+                text: qsTr("Ring")
+                enabled: flyout.link.canRing
+                onClicked: flyout.link.ring()
+            }
+
+            // Keeps the tiles at a quarter of the width while fewer than four.
+            Repeater {
+                model: 2
+                delegate: Item {
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 1
+                    implicitHeight: 1
+                }
+            }
+        }
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: 2
+            visible: flyout.link.recentFiles.length > 0
+            property bool rowGroup: true
+            property int tightRows: 0
+
+            RowLayout {
                 Layout.fillWidth: true
-                Layout.topMargin: 2
-                implicitHeight: usable ? nav.implicitHeight : note.implicitHeight
-                readonly property bool usable: flyout.phone.input.state === "ready"
+                Layout.leftMargin: 2
+                Layout.bottomMargin: 6
 
-                NavRow {
-                    id: nav
-                    visible: under.usable
-                    width: bigPhone.width
-                    input: flyout.phone.input
+                UI.Label {
+                    Layout.fillWidth: true
+                    text: qsTr("From your phone")
+                    size: 14
+                    font.weight: UI.Style.weightSemiBold
                 }
 
-                WatchNote {
-                    id: note
-                    visible: !under.usable
-                    width: parent.width
-                    phone: flyout.phone
+                UI.LinkButton {
+                    text: qsTr("Open in Files")
+                    onClicked: flyout.phone.openDownloads()
                 }
             }
 
-            GridLayout {
-                Layout.row: flyout.sideways ? 2 : 0
-                Layout.column: flyout.sideways ? 0 : 1
-                Layout.fillWidth: true
-                Layout.fillHeight: !flyout.sideways
-                flow: flyout.sideways ? GridLayout.LeftToRight : GridLayout.TopToBottom
-                columns: flyout.sideways ? 5 : 1
-                rows: flyout.sideways ? 1 : 5
-                columnSpacing: 2
-                rowSpacing: 6
+            Repeater {
+                model: flyout.link.recentFiles
 
-                RailButton {
+                delegate: UI.ListRow {
+                    required property var modelData
+
                     Layout.fillWidth: true
-                    iconName: "external"
-                    text: qsTr("Own window")
-                    onClicked: {
-                        flyout.phone.ownWindow = true;
-                        flyout.phone.expanded = false;
-                    }
-                }
-
-                RailButton {
-                    Layout.fillWidth: true
-                    iconName: flyout.saved ? "checkmark" : "photo-camera"
-                    text: flyout.saved ? qsTr("Saved") : qsTr("Screenshot")
-                    onClicked: {
-                        flyout.saved = flyout.session.screenshot().length > 0;
-                        savedFor.restart();
-                    }
-                }
-
-                RailButton {
-                    Layout.fillWidth: true
-                    iconName: "ring"
-                    text: qsTr("Ring")
-                    enabled: flyout.link.canRing
-                    onClicked: flyout.link.ring()
-                }
-
-                Item {
-                    Layout.fillHeight: !flyout.sideways
-                    visible: !flyout.sideways
-                }
-
-                RailButton {
-                    Layout.fillWidth: true
-                    iconName: "close"
-                    text: qsTr("Stop")
-                    onClicked: flyout.phone.stopScreen()
+                    iconName: "document"
+                    title: modelData.name
+                    status: flyout.ago(modelData.when)
+                    minHeight: 40
+                    radius: 8
+                    divider: false
+                    interactive: true
+                    onClicked: flyout.phone.openFile(modelData.path)
                 }
             }
-        }
-    }
-
-    Timer {
-        id: savedFor
-        interval: 2000
-        onTriggered: flyout.saved = false
-    }
-
-    NumberAnimation {
-        id: grow
-        target: bigPhone
-        property: "scale"
-        from: 0.52
-        to: 1
-        duration: UI.Style.reducedMotion ? 0 : 460
-        easing.type: Easing.BezierSpline
-        easing.bezierCurve: [0.2, 0.85, 0.25, 1, 1, 1]
-    }
-
-    onLiveChanged: if (live && visible) grow.restart()
-
-    component Thumbnail: Item {
-        id: thumb
-
-        required property var modelData
-
-        Layout.fillWidth: true
-        Layout.preferredWidth: 1
-        implicitHeight: 78
-        activeFocusOnTab: true
-        Accessible.role: Accessible.Button
-        Accessible.name: modelData.name
-        Accessible.onPressAction: flyout.phone.openFile(modelData.path)
-        Keys.onReturnPressed: flyout.phone.openFile(modelData.path)
-
-        Rectangle {
-            anchors.fill: parent
-            radius: 10
-            color: UI.Style.tone(0.084)
-        }
-
-        Rectangle {
-            id: shape
-            anchors.fill: parent
-            radius: 10
-            visible: false
-            layer.enabled: true
-        }
-
-        Image {
-            id: picture
-            anchors.fill: parent
-            visible: false
-            asynchronous: true
-            autoTransform: true
-            fillMode: Image.PreserveAspectCrop
-            sourceSize.width: 256
-            source: "file://" + thumb.modelData.path.split("/").map(encodeURIComponent).join("/")
-        }
-
-        MultiEffect {
-            anchors.fill: parent
-            visible: picture.status === Image.Ready
-            source: picture
-            maskEnabled: true
-            maskSource: shape
-            maskThresholdMin: 0.5
-            maskSpreadAtMin: 1
-            brightness: thumbArea.containsMouse ? 0.06 : 0
-        }
-
-        UI.Icon {
-            anchors.centerIn: parent
-            visible: picture.status === Image.Error
-            name: "image"
-            size: 20
-        }
-
-        Rectangle {
-            anchors.fill: parent
-            radius: 10
-            color: "transparent"
-            visible: thumb.activeFocus
-            border.width: 2
-            border.color: UI.Style.accent
-        }
-
-        MouseArea {
-            id: thumbArea
-            anchors.fill: parent
-            hoverEnabled: true
-            onClicked: flyout.phone.openFile(thumb.modelData.path)
         }
     }
 
@@ -509,21 +247,20 @@ FocusScope {
 
         Layout.fillWidth: true
         Layout.preferredWidth: 1
-        implicitHeight: 46
-        radius: 12
+        implicitHeight: 68
+        radius: 14
         color: tileArea.pressed ? UI.Style.surfacePressed : tileArea.containsMouse && enabled ? UI.Style.surfaceHover : UI.Style.tone(0.084)
         opacity: enabled ? 1 : 0.5
 
         Accessible.role: Accessible.Button
         Accessible.name: text
 
-        RowLayout {
-            anchors.fill: parent
-            anchors.leftMargin: 14
-            anchors.rightMargin: 10
-            spacing: 12
+        ColumnLayout {
+            anchors.centerIn: parent
+            spacing: 6
 
             UI.Icon {
+                Layout.alignment: Qt.AlignHCenter
                 name: tile.iconName
                 size: 20
                 strokeWidth: 1.8
@@ -531,9 +268,9 @@ FocusScope {
             }
 
             UI.Label {
-                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignHCenter
                 text: tile.text
-                size: 13
+                size: 12
             }
         }
 

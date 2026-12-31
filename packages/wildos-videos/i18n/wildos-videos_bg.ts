@@ -2,87 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="bg">
     <context>
-        <name>CopyEditor</name>
-        <message>
-            <source>Pause</source>
-            <translation>Пауза</translation>
-        </message>
-        <message>
-            <source>Play</source>
-            <translation>Възпроизвеждане</translation>
-        </message>
-        <message>
-            <source>Length %1</source>
-            <translation>Дължина %1</translation>
-        </message>
-        <message>
-            <source>Shape</source>
-            <translation>Форма</translation>
-        </message>
-        <message>
-            <source>Any shape</source>
-            <translation>Свободна форма</translation>
-        </message>
-        <message>
-            <source>Original</source>
-            <translation>Оригинална</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Отказ</translation>
-        </message>
-        <message>
-            <source>Save a copy</source>
-            <translation>Запазване на копие</translation>
-        </message>
-    </context>
-    <context>
-        <name>CropFrame</name>
-        <message>
-            <source>Crop frame</source>
-            <translation>Рамка за изрязване</translation>
-        </message>
-        <message>
-            <source>The arrow keys move it. With Shift they change its size.</source>
-            <translation>Клавишите със стрелки я местят. С Shift променят размера ѝ.</translation>
-        </message>
-    </context>
-    <context>
-        <name>Cutter</name>
-        <message>
-            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
-            <translation>%1 не можа да се прочете, затова не е запазено копие. Файлът може да е повреден.</translation>
-        </message>
-        <message>
-            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
-            <translation>Няма къде да се запази копието. Не може да се записва нито в папката на това видео, нито в папката ви с видеоклипове.</translation>
-        </message>
-        <message>
-            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
-            <translation>В %1 няма достатъчно свободно място за копието, затова нищо не е запазено.</translation>
-        </message>
-        <message>
-            <source>The copy couldn't be saved. The original hasn't changed.</source>
-            <translation>Копието не можа да се запази. Оригиналът не е променен.</translation>
-        </message>
-        <message>
-            <source>%1 (cropped)</source>
-            <translation>%1 (изрязано)</translation>
-        </message>
-        <message>
-            <source>%1 (cropped %2)</source>
-            <translation>%1 (изрязано %2)</translation>
-        </message>
-        <message>
-            <source>%1 (trimmed)</source>
-            <translation>%1 (скъсено)</translation>
-        </message>
-        <message>
-            <source>%1 (trimmed %2)</source>
-            <translation>%1 (скъсено %2)</translation>
-        </message>
-    </context>
-    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -213,6 +132,10 @@
             <translation>Пауза</translation>
         </message>
         <message>
+            <source>Play</source>
+            <translation>Възпроизвеждане</translation>
+        </message>
+        <message>
             <source>Leave full screen</source>
             <translation>Изход от цял екран</translation>
         </message>
@@ -300,62 +223,6 @@
             <source>Back to %1</source>
             <translation>Обратно към %1</translation>
         </message>
-        <message>
-            <source>Saved as %1</source>
-            <translation>Запазена като %1</translation>
-        </message>
-        <message>
-            <source>Trim and crop</source>
-            <translation>Скъсяване и изрязване</translation>
-        </message>
-        <message>
-            <source>The copy wasn't saved</source>
-            <translation>Копието не е запазено</translation>
-        </message>
-        <message>
-            <source>OK</source>
-            <translation>OK</translation>
-        </message>
-        <message>
-            <source>Stop saving the copy?</source>
-            <translation>Да се спре ли запазването на копието?</translation>
-        </message>
-        <message>
-            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
-            <translation>Не е завършило и затварянето на приложението ще го спре. Оригиналът не се променя.</translation>
-        </message>
-        <message>
-            <source>Stop and close</source>
-            <translation>Спиране и затваряне</translation>
-        </message>
-        <message>
-            <source>Keep saving</source>
-            <translation>Продължаване</translation>
-        </message>
-        <message>
-            <source>Repeat is off</source>
-            <translation>Повтарянето е изключено</translation>
-        </message>
-        <message>
-            <source>Shuffle is off</source>
-            <translation>Разбъркването е изключено</translation>
-        </message>
-        <message>
-            <source>Repeat</source>
-            <translation>Повтаряне</translation>
-        </message>
-        <message>
-            <source>Shuffle</source>
-            <translation>Разбъркване</translation>
-        </message>
-        <message>
-            <source>All videos in the list</source>
-            <translation>Всички видеоклипове в списъка</translation>
-        </message>
-        <message>
-            <source>This video</source>
-            <translation>Това видео</translation>
-        </message>
     </context>
     <context>
         <name>Player</name>
@@ -386,17 +253,6 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 вече го няма. Може да е преместен или изтрит.</translation>
-        </message>
-    </context>
-    <context>
-        <name>SaveNote</name>
-        <message>
-            <source>Saving a copy, %1%</source>
-            <translation>Запазване на копие, %1%</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Отказ</translation>
         </message>
     </context>
     <context>
@@ -471,41 +327,6 @@
         <message>
             <source>Full screen</source>
             <translation>Цял екран</translation>
-        </message>
-        <message>
-            <source>Trim and crop</source>
-            <translation>Скъсяване и изрязване</translation>
-        </message>
-        <message>
-            <source>Repeating this video</source>
-            <translation>Повтаряне на това видео</translation>
-        </message>
-        <message>
-            <source>Repeating all</source>
-            <translation>Повтаряне на всички</translation>
-        </message>
-        <message>
-            <source>Repeat</source>
-            <translation>Повтаряне</translation>
-        </message>
-        <message>
-            <source>Shuffle is on</source>
-            <translation>Разбъркването е включено</translation>
-        </message>
-        <message>
-            <source>Shuffle</source>
-            <translation>Разбъркване</translation>
-        </message>
-    </context>
-    <context>
-        <name>TrimBar</name>
-        <message>
-            <source>Start, %1</source>
-            <translation>Начало, %1</translation>
-        </message>
-        <message>
-            <source>End, %1</source>
-            <translation>Край, %1</translation>
         </message>
     </context>
     <context>

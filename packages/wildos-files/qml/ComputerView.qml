@@ -170,7 +170,6 @@ FocusScope {
 
         TapHandler {
             acceptedButtons: Qt.RightButton
-            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
             onTapped: point => {
                 if (!card.selected) {
                     computer.folder.select(card.index, 0);
@@ -183,7 +182,6 @@ FocusScope {
         TapHandler {
             enabled: card.url.toString().length > 0
             acceptedButtons: Qt.MiddleButton
-            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
             onTapped: computer.view.newTab(card.url, false)
         }
 
@@ -318,7 +316,6 @@ FocusScope {
 
                         TapHandler {
                             acceptedButtons: Qt.RightButton | Qt.MiddleButton
-                            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                             onTapped: (point, button) => {
                                 if (button === Qt.MiddleButton) {
                                     computer.view.newTab(tile.url, false);

@@ -2,7 +2,8 @@
 
 // The layout a new top bar starts with (board 4.15): Search, the Projects
 // folder, Clipboard and Capture on the left; Now playing in the middle;
-// Processor, Memory, Graphics and Network speed on the right. projectsPath is ~/Projects when it exists, otherwise ~/Documents:
+// Processor, Memory, Graphics, Network speed and a clock for Tokyo on the
+// right. projectsPath is ~/Projects when it exists, otherwise ~/Documents:
 // the bar never makes folders in someone's home.
 function defaultLayout(projectsPath) {
     return {
@@ -19,7 +20,8 @@ function defaultLayout(projectsPath) {
             { type: "cpu" },
             { type: "memory" },
             { type: "gpu" },
-            { type: "network" }
+            { type: "network" },
+            { type: "clock", zone: "Asia/Tokyo", city: "Tokyo" }
         ]
     };
 }

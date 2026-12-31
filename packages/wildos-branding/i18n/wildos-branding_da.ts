@@ -1420,98 +1420,6 @@
             <comment>a protection</comment>
             <translation>Fra</translation>
         </message>
-        <message>
-            <source>Your phone locked</source>
-            <translation>Din telefon blev låst</translation>
-        </message>
-        <message>
-            <source>Unlock it to carry on</source>
-            <translation>Lås den op for at fortsætte</translation>
-        </message>
-        <message>
-            <source>Show again</source>
-            <translation>Vis igen</translation>
-        </message>
-        <message>
-            <source>Your phone said not now</source>
-            <translation>Din telefon sagde ikke nu</translation>
-        </message>
-        <message>
-            <source>Ask again</source>
-            <translation>Spørg igen</translation>
-        </message>
-        <message>
-            <source>No answer on your phone</source>
-            <translation>Intet svar på din telefon</translation>
-        </message>
-        <message>
-            <source>Stopped after 5 minutes</source>
-            <translation>Stoppet efter 5 minutter</translation>
-        </message>
-        <message>
-            <source>Nobody was using it</source>
-            <translation>Ingen brugte den</translation>
-        </message>
-        <message>
-            <source>Already showing on another PC</source>
-            <translation>Vises allerede på en anden pc</translation>
-        </message>
-        <message>
-            <source>Your phone can't ask you</source>
-            <translation>Din telefon kan ikke spørge dig</translation>
-        </message>
-        <message>
-            <source>Allow notifications for Wild OS Link on it</source>
-            <translation>Tillad meddelelser fra Wild OS Link på den</translation>
-        </message>
-        <message>
-            <source>That didn't work</source>
-            <translation>Det virkede ikke</translation>
-        </message>
-        <message>
-            <source>In its own window</source>
-            <translation>I sit eget vindue</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Brug din telefon herfra</translation>
-        </message>
-        <message>
-            <source>Show screen</source>
-            <translation>Vis skærm</translation>
-        </message>
-        <message>
-            <source>Tap Show on your phone</source>
-            <translation>Tryk på Show på din telefon</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Annuller</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Billeder</translation>
-        </message>
-        <message>
-            <source>Files</source>
-            <translation>Filer</translation>
-        </message>
-        <message>
-            <source>Own window</source>
-            <translation>Eget vindue</translation>
-        </message>
-        <message>
-            <source>Saved</source>
-            <translation>Gemt</translation>
-        </message>
-        <message>
-            <source>Screenshot</source>
-            <translation>Skærmbillede</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>Stop</translation>
-        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1852,17 +1760,6 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>Historik for kamera og mikrofon</translation>
-        </message>
-    </context>
-    <context>
-        <name>LiveScreen</name>
-        <message>
-            <source>This app hides its screen</source>
-            <translation>Denne app skjuler sin skærm</translation>
-        </message>
-        <message>
-            <source>It's still open on your phone. Carry on there, or go back home.</source>
-            <translation>Den er stadig åben på din telefon. Fortsæt der, eller gå tilbage til startskærmen.</translation>
         </message>
     </context>
     <context>
@@ -2370,21 +2267,6 @@
         </message>
     </context>
     <context>
-        <name>NavRow</name>
-        <message>
-            <source>Back</source>
-            <translation>Tilbage</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Hjem</translation>
-        </message>
-        <message>
-            <source>Recent apps</source>
-            <translation>Seneste apps</translation>
-        </message>
-    </context>
-    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2850,17 +2732,6 @@
         </message>
     </context>
     <context>
-        <name>ScreenWindow</name>
-        <message>
-            <source>Keep on top</source>
-            <translation>Behold øverst</translation>
-        </message>
-        <message>
-            <source>Put back in the drawer</source>
-            <translation>Sæt tilbage i panelet</translation>
-        </message>
-    </context>
-    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -3086,77 +2957,6 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Prøv at sige det på en anden måde eller med færre ord.</translation>
-        </message>
-    </context>
-    <context>
-        <name>SetupCard</name>
-        <message>
-            <source>Your phone didn't pair</source>
-            <translation>Din telefon blev ikke parret</translation>
-        </message>
-        <message>
-            <source>Type this code on your phone</source>
-            <translation>Skriv denne kode på din telefon</translation>
-        </message>
-        <message>
-            <source>Is this code on your phone?</source>
-            <translation>Står denne kode på din telefon?</translation>
-        </message>
-        <message>
-            <source>Connecting</source>
-            <translation>Opretter forbindelse</translation>
-        </message>
-        <message>
-            <source>Now on your phone</source>
-            <translation>Nu på din telefon</translation>
-        </message>
-        <message>
-            <source>Getting Bluetooth ready</source>
-            <translation>Gør Bluetooth klar</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Brug din telefon herfra</translation>
-        </message>
-        <message>
-            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
-            <translation>Hvis denne pc allerede er i telefonens Bluetooth-indstillinger, så glem den der, og prøv igen.</translation>
-        </message>
-        <message>
-            <source>Your phone is asking to pair over Bluetooth.</source>
-            <translation>Din telefon beder om at parre via Bluetooth.</translation>
-        </message>
-        <message>
-            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
-            <translation>Tryk på den besked, der lige er dukket op på den, vælg »Par en ny enhed« og derefter denne pc. Ingen besked? Åbn selv Bluetooth-indstillingerne der.</translation>
-        </message>
-        <message>
-            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
-            <translation>Se din telefons skærm i dette panel, og brug den med din mus og dit tastatur. Bluetooth skal være slået til på begge, og du parrer kun én gang.</translation>
-        </message>
-        <message>
-            <source>Not now</source>
-            <translation>Ikke nu</translation>
-        </message>
-        <message>
-            <source>No</source>
-            <translation>Nej</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Annuller</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>Konfigurer</translation>
-        </message>
-        <message>
-            <source>Try again</source>
-            <translation>Prøv igen</translation>
-        </message>
-        <message>
-            <source>Yes, pair</source>
-            <translation>Ja, par</translation>
         </message>
     </context>
     <context>
@@ -3844,45 +3644,6 @@
         </message>
     </context>
     <context>
-        <name>WatchNote</name>
-        <message>
-            <source>Bluetooth is off, so you can only watch.</source>
-            <translation>Bluetooth er slået fra, så du kan kun se med.</translation>
-        </message>
-        <message>
-            <source>This PC has no Bluetooth, so you can only watch.</source>
-            <translation>Denne pc har ikke Bluetooth, så du kan kun se med.</translation>
-        </message>
-        <message>
-            <source>Pair over Bluetooth to use it from here.</source>
-            <translation>Par via Bluetooth for at bruge den herfra.</translation>
-        </message>
-        <message>
-            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
-            <translation>Din telefon svarer ikke via Bluetooth, så du kan kun se med.</translation>
-        </message>
-        <message>
-            <source>Bluetooth didn't start, so you can only watch.</source>
-            <translation>Bluetooth startede ikke, så du kan kun se med.</translation>
-        </message>
-        <message>
-            <source>Connecting your mouse and keyboard</source>
-            <translation>Forbinder din mus og dit tastatur</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Slå til</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>Konfigurer</translation>
-        </message>
-        <message>
-            <source>Pair again</source>
-            <translation>Par igen</translation>
-        </message>
-    </context>
-    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -4231,6 +3992,14 @@
         <message>
             <source>Text editor</source>
             <translation>Teksteditor</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Dokumenter</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Billeder</translation>
         </message>
         <message>
             <source>Password manager</source>

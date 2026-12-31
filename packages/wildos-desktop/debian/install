@@ -38,7 +38,6 @@ files/systemd/apt-daily.service.d/wildos.conf usr/lib/systemd/system/apt-daily.s
 files/dbus/*.service usr/share/wildos/dbus-1/services/
 files/systemd/user/plasma-kaccess.service.d/90-wildos.conf usr/lib/systemd/user/plasma-kaccess.service.d/
 files/systemd/fprintd.service.d/wildos.conf usr/lib/systemd/system/fprintd.service.d/
-files/systemd/bluetooth.service.d/wildos-session-order.conf usr/lib/systemd/system/bluetooth.service.d/
 files/systemd/user/plasma-xdg-desktop-portal-kde.service usr/lib/systemd/user/
 files/environment.d/60-wildos-kpipewire-encoder usr/lib/systemd/user-environment-generators/
 files/pipewire/51-wildos-game-buffer.conf usr/share/pipewire/pipewire-pulse.conf.d/

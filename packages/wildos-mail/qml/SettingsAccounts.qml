@@ -266,7 +266,6 @@ ColumnLayout {
                 // Opens and closes on the header too.
                 TapHandler {
                     acceptedButtons: Qt.RightButton
-                    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                     onTapped: {
                         rowMenu.accountId = row.accountId;
                         rowMenu.popup();

@@ -1,9 +1,7 @@
 #!/bin/sh
 # Opens the page of a network that wants a sign-in first. Runs for
 # wildos-sign-in: links, which every "Open sign-in page" uses. wildos-network
-# answers with the address, and lets the page's own names be looked up. The
-# link it is given says nothing more, but the desktop file has to take one:
-# without %u KDE fetches the link as a file first and fails (#948).
+# answers with the address, and lets the page's own names be looked up.
 address=$(busctl --system --json=short call org.wildos.Network /org/wildos/Network org.wildos.Network OpenSignIn 2>/dev/null \
     | sed -n 's/.*"data":\["\(http:[^"]*\)"\].*/\1/p')
 exec xdg-open "${address:-http://wildos.io/}"

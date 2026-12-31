@@ -3,7 +3,6 @@
 #include "themes.h"
 #include "updateschedule.h"
 
-#include <KWindowEffects>
 #include <KConfig>
 #include <KConfigGroup>
 #include <KPluginMetaData>
@@ -21,7 +20,6 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QGuiApplication>
-#include <QImage>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -31,7 +29,6 @@
 #include <QOpenGLFunctions>
 #include <QProcess>
 #include <QRegularExpression>
-#include <QSaveFile>
 #include <QScreen>
 #include <QSet>
 #include <QStandardPaths>
@@ -209,7 +206,6 @@ System::System(QObject *parent)
             if (group.name() == QLatin1String("Taskbar")) {
                 Q_EMIT taskbarSizeChanged();
                 Q_EMIT taskbarTransparencyChanged();
-                Q_EMIT taskbarBackgroundChanged();
                 // The taskbar's own menu moves it too.
                 QString position = group.readEntry("Position", QStringLiteral("bottom"));
                 if (!QStringList{QStringLiteral("top"), QStringLiteral("left"), QStringLiteral("right")}.contains(position)) {
@@ -722,44 +718,8 @@ void System::readWallpaper()
     Q_EMIT wallpaperChanged();
 }
 
-static QString plainColourFolder()
-{
-    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos/plain-colours");
-}
-
-QString System::plainWallpaper(const QColor &colour) const
-{
-    if (!colour.isValid()) {
-        return {};
-    }
-    const QString path = QStringLiteral("%1/%2.png").arg(plainColourFolder(), colour.name(QColor::HexRgb).mid(1));
-    if (QFileInfo(path).size() > 0) {
-        return path;
-    }
-    QImage image(1920, 1080, QImage::Format_RGB32);
-    image.fill(colour);
-    QDir().mkpath(plainColourFolder());
-    QSaveFile file(path);
-    if (!file.open(QIODevice::WriteOnly) || !image.save(&file, "PNG") || !file.commit()) {
-        return {};
-    }
-    return path;
-}
-
-QColor System::plainColour(const QString &path) const
-{
-    const QFileInfo info(WallpaperPair::plainPath(path));
-    if (info.path() != plainColourFolder()) {
-        return {};
-    }
-    return QColor::fromString(QLatin1Char('#') + info.completeBaseName());
-}
-
 QString System::wallpaperName() const
 {
-    if (!m_slideshow && plainColour(m_wallpaper).isValid()) {
-        return tr("Plain colour");
-    }
     if (m_slideshow && !m_slideshowFolder.isEmpty()) {
         return tr("Photos from %1").arg(QFileInfo(m_slideshowFolder).fileName());
     }
@@ -777,12 +737,41 @@ QString System::wallpaperName() const
 void System::setWallpaper(const QString &path)
 {
     const QString local = localPath(path);
-    evaluatePlasmaScript(WallpaperPair::showScript(local));
-    if (m_wallpaperPair.on) {
-        WallpaperPair::adopt(local);
-        m_wallpaperPair = WallpaperPair::read();
+    const QString plugin = WallpaperPair::pluginFor(local);
+    const QString url = WallpaperPair::scriptString(QUrl::fromLocalFile(local).toString());
+    if (plugin.isEmpty()) {
+        // Written here rather than through plasma-apply-wallpaperimage,
+        // which takes only a plain path, so a photo picked in the file
+        // dialog (a file:// address) or named with an apostrophe never
+        // reached the desktop.
+        evaluatePlasmaScript(QStringLiteral("desktops().forEach(function (d) {"
+                                            "d.wallpaperPlugin = 'org.kde.image';"
+                                            "d.currentConfigGroup = ['Wallpaper', 'org.kde.image', 'General'];"
+                                            "d.writeConfig('Image', '%1');"
+                                            "d.reloadConfig(); });")
+                                 .arg(url));
+    } else {
+        // The image plugin's Image is written too: Settings, Welcome and the
+        // plain image plugin's fallback all read the wallpaper from there.
+        evaluatePlasmaScript(QStringLiteral("desktops().forEach(function (d) {"
+                                            "d.currentConfigGroup = ['Wallpaper', 'org.kde.image', 'General'];"
+                                            "d.writeConfig('Image', '%1');"
+                                            "d.wallpaperPlugin = '%2';"
+                                            "d.currentConfigGroup = ['Wallpaper', '%2', 'General'];"
+                                            "d.writeConfig('Image', '%1');"
+                                            "d.reloadConfig(); });")
+                                 .arg(url, WallpaperPair::scriptString(plugin)));
     }
-    // A picture of its own ends a slideshow, as the script above does.
+    if (m_wallpaperPair.on) {
+        // Chosen here, in Themes or from the home page, it is the picture
+        // for the mode on screen now.
+        m_wallpaperPair = WallpaperPair::read();
+        const bool light = lightMode();
+        (light ? m_wallpaperPair.light : m_wallpaperPair.dark) = WallpaperPair::plainPath(local);
+        m_wallpaperPair.lightShown = light;
+        WallpaperPair::write(m_wallpaperPair);
+    }
+    // A picture of its own ends a slideshow, as both scripts above do.
     m_wallpaper = local;
     m_slideshow = false;
     m_slideshowFolder.clear();
@@ -923,7 +912,12 @@ void System::setLockWallpaper(const QString &path)
     if (file.isEmpty()) {
         return;
     }
-    WallpaperPair::showOnLockScreen(file);
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kscreenlockerrc"));
+    KConfigGroup greeter = config->group(QStringLiteral("Greeter"));
+    greeter.writeEntry("WallpaperPlugin", QStringLiteral("org.kde.image"));
+    greeter.group(QStringLiteral("Wallpaper")).group(QStringLiteral("org.kde.image")).group(QStringLiteral("General"))
+        .writeEntry("Image", QUrl::fromLocalFile(file).toString(), KConfig::Notify);
+    config->sync();
     readLockWallpaper();
 }
 
@@ -1297,29 +1291,6 @@ void System::setSnapEdges(bool on)
     reconfigureKWin();
 }
 
-// KWin holds the pointer for a moment where two displays meet, and for much
-// longer in their corners.
-bool System::edgeHold() const
-{
-    KConfigGroup barrier = KSharedConfig::openConfig(QStringLiteral("kwinrc"))->group(QStringLiteral("EdgeBarrier"));
-    return barrier.readEntry("EdgeBarrier", 100) > 0 || barrier.readEntry("CornerBarrier", true);
-}
-
-void System::setEdgeHold(bool on)
-{
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kwinrc"));
-    KConfigGroup barrier = config->group(QStringLiteral("EdgeBarrier"));
-    if (on) {
-        barrier.deleteEntry("EdgeBarrier");
-        barrier.deleteEntry("CornerBarrier");
-    } else {
-        barrier.writeEntry("EdgeBarrier", 0);
-        barrier.writeEntry("CornerBarrier", false);
-    }
-    config->sync();
-    reconfigureKWin();
-}
-
 // Snap layouts and snap assist are one KWin effect, org.wildos.snap, which
 // reads its two switches from its own kwinrc group. A switch only counts as
 // on while the effect is enabled, so turning both off unloads it, and
@@ -1628,37 +1599,9 @@ void System::setTaskbarShrinkWhenFull(bool on)
     Q_EMIT taskbarSizeChanged();
 }
 
-bool System::taskbarBackground() const
-{
-    return taskbarGroup().readEntry("Background", true);
-}
-
-void System::setTaskbarBackground(bool on)
-{
-    if (on == taskbarBackground()) {
-        return;
-    }
-    writeTaskbar("Background", on);
-    Q_EMIT taskbarBackgroundChanged();
-}
-
-namespace
-{
-// Whether the taskbar is drawn as blurred glass, asked as the taskbar itself
-// does (wildos-ui's Theme), so the slider moves the value it is showing.
-bool taskbarBlurred()
-{
-    const KConfigGroup plugins = KSharedConfig::openConfig(QStringLiteral("kwinrc"))->group(QStringLiteral("Plugins"));
-    return plugins.hasKey("blurEnabled") ? plugins.readEntry("blurEnabled", true) : KWindowEffects::isEffectAvailable(KWindowEffects::BlurBehind);
-}
-}
-
-// While Transparency effects are off nothing is blurred behind the taskbar,
-// so how clear it is then is chosen apart, and solid until it is.
 int System::taskbarTransparency() const
 {
-    const int percent = taskbarBlurred() ? taskbarGroup().readEntry("Transparency", 25) : taskbarGroup().readEntry("TransparencyPlain", 0);
-    return std::clamp(percent, 0, 100);
+    return std::clamp(taskbarGroup().readEntry("Transparency", 25), 0, 100);
 }
 
 void System::setTaskbarTransparency(int percent)
@@ -1666,7 +1609,7 @@ void System::setTaskbarTransparency(int percent)
     if (percent == taskbarTransparency()) {
         return;
     }
-    writeTaskbar(taskbarBlurred() ? "Transparency" : "TransparencyPlain", std::clamp(percent, 0, 100));
+    writeTaskbar("Transparency", std::clamp(percent, 0, 100));
     Q_EMIT taskbarTransparencyChanged();
 }
 
@@ -2041,7 +1984,6 @@ void System::setTransparency(bool on)
     }
     reconfigureKWin();
     Q_EMIT transparencyChanged();
-    Q_EMIT taskbarTransparencyChanged();
 }
 
 namespace

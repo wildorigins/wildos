@@ -1302,22 +1302,6 @@
             <source>Type it again</source>
             <translation>Írja be újra</translation>
         </message>
-        <message>
-            <source>Disk encryption</source>
-            <translation>Lemeztitkosítás</translation>
-        </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Titkosított, és a legtöbb hirdetés és nyomkövető minden alkalmazásban le van tiltva</translation>
-        </message>
-        <message>
-            <source>Block ads in web browsers</source>
-            <translation>Hirdetések blokkolása a webböngészőkben</translation>
-        </message>
-        <message>
-            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
-            <translation>Hozzáadja a uBlock Origint a Firefoxhoz, a Chrome-hoz és a Chromiumhoz a következő megnyitásukkor. A Brave már blokkolja a hirdetéseket.</translation>
-        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -3524,10 +3508,6 @@
             <source>Videos</source>
             <translation>Videók</translation>
         </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Egyszínű hátterek</translation>
-        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -5254,14 +5234,6 @@
             <translation>Egynél több kijelző esetén</translation>
         </message>
         <message>
-            <source>Hold the pointer between displays</source>
-            <translation>Egérmutató visszatartása a kijelzők között</translation>
-        </message>
-        <message>
-            <source>Stops it slipping onto the next display by accident</source>
-            <translation>Nem engedi, hogy véletlenül átcsússzon a szomszédos kijelzőre</translation>
-        </message>
-        <message>
             <source>Multiple displays</source>
             <translation>Több kijelző</translation>
         </message>
@@ -5573,161 +5545,6 @@
         <message>
             <source>Theme colour only</source>
             <translation>Csak a téma színe</translation>
-        </message>
-    </context>
-    <context>
-        <name>EncryptDiskCard</name>
-        <message>
-            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
-            <translation>A Wild OS itt több lemezen oszlik el, és ez csak újratelepítéssel titkosítható.</translation>
-        </message>
-        <message>
-            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
-            <translation>Az indítópartíció túlságosan megtelt. Távolítson el egy régi verziót a Rendszer, Indítólemez alatt, majd nézzen vissza ide.</translation>
-        </message>
-        <message>
-            <source>The disk is almost full. Free some space and look here again.</source>
-            <translation>A lemez majdnem megtelt. Szabadítson fel egy kis helyet, majd nézzen vissza ide.</translation>
-        </message>
-        <message>
-            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
-            <translation>A lemez felosztása miatt csak a Wild OS újratelepítésével titkosítható.</translation>
-        </message>
-        <message>
-            <source>Encrypting this disk, %1% done</source>
-            <translation>A lemez titkosítása folyamatban, %1% kész</translation>
-        </message>
-        <message>
-            <source>Ready to start encrypting</source>
-            <translation>Készen áll a titkosítás indítására</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk</source>
-            <translation>A lemez titkosítása</translation>
-        </message>
-        <message>
-            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
-            <translation>Használja tovább a számítógépet, és indítsa újra vagy állítsa le, amikor csak szeretné. A titkosítás onnan folytatódik, ahol abbamaradt.</translation>
-        </message>
-        <message>
-            <source>It begins at the next start, once you've typed your new disk password.</source>
-            <translation>A következő indításkor kezdődik, miután beírta az új lemezjelszavát.</translation>
-        </message>
-        <message>
-            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
-            <translation>Titkosítás nélkül bárki elolvashatja a fájljait, aki elviszi ezt a számítógépet vagy a meghajtóját. A számítógépet a titkosítás közben is használhatja.</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Bekapcsolás</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Mégse</translation>
-        </message>
-        <message>
-            <source>Restart now</source>
-            <translation>Újraindítás most</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk?</source>
-            <translation>Titkosítja ezt a lemezt?</translation>
-        </message>
-        <message>
-            <source>Choose a disk password</source>
-            <translation>Válasszon lemezjelszót</translation>
-        </message>
-        <message>
-            <source>Save your recovery key</source>
-            <translation>Mentse el a helyreállítási kulcsát</translation>
-        </message>
-        <message>
-            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
-            <translation>Előbb készítsen biztonsági mentést a fájljairól. Ez a művelet a lemezen mindent újraír, és ha a meghajtó közben meghibásodik, elveszhet, ami rajta van.</translation>
-        </message>
-        <message>
-            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
-            <translation>A számítógép minden indításakor be kell írnia egy jelszót. Ha a jelszót és a helyreállítási kulcsot is elveszíti, senki sem tudja visszaszerezni a fájljait, mi sem.</translation>
-        </message>
-        <message>
-            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
-            <translation>A számítógép indításakor kell beírnia, még a bejelentkezés előtt. Legalább 8 karaktert használjon.</translation>
-        </message>
-        <message>
-            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
-            <translation>Ez nyitja meg a lemezt, ha elfelejti a jelszót. Csak most látható, ezért írja le vagy nyomtassa ki, és tartsa a számítógéptől távol.</translation>
-        </message>
-        <message>
-            <source>Restart when it suits you. The next start asks for your new disk password.</source>
-            <translation>Indítsa újra a számítógépet, amikor Önnek megfelel. A következő indítás az új lemezjelszavát kéri.</translation>
-        </message>
-        <message>
-            <source>Encryption is off</source>
-            <translation>A titkosítás ki van kapcsolva</translation>
-        </message>
-        <message>
-            <source>Nothing on the disk was changed.</source>
-            <translation>A lemezen semmi sem változott.</translation>
-        </message>
-        <message>
-            <source>Nothing was changed</source>
-            <translation>Semmi nem változott</translation>
-        </message>
-        <message>
-            <source>My files are backed up</source>
-            <translation>A fájljaimról van biztonsági mentés</translation>
-        </message>
-        <message>
-            <source>Plug the charger in first.</source>
-            <translation>Előbb csatlakoztassa a töltőt.</translation>
-        </message>
-        <message>
-            <source>New disk password</source>
-            <translation>Új lemezjelszó</translation>
-        </message>
-        <message>
-            <source>Type it again</source>
-            <translation>Írja be újra</translation>
-        </message>
-        <message>
-            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
-            <translation>Írja be a 3. és a 6. csoportot a példányáról, ne a képernyőről.</translation>
-        </message>
-        <message>
-            <source>Group 3</source>
-            <translation>3. csoport</translation>
-        </message>
-        <message>
-            <source>Group 6</source>
-            <translation>6. csoport</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>Nyomtatás</translation>
-        </message>
-        <message>
-            <source>Wild OS recovery key</source>
-            <translation>Wild OS helyreállítási kulcs</translation>
-        </message>
-        <message>
-            <source>Made on %1.</source>
-            <translation>Létrehozva: %1.</translation>
-        </message>
-        <message>
-            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
-            <translation>Ez a kulcs önmagában megnyitja a titkosított lemezt. Tartsa távol a számítógéptől, lehetőleg két helyen, és ne fényképezze le.</translation>
-        </message>
-        <message>
-            <source>Getting ready. This takes about a minute.</source>
-            <translation>Előkészítés. Ez körülbelül egy percig tart.</translation>
-        </message>
-        <message>
-            <source>Finish</source>
-            <translation>Befejezés</translation>
-        </message>
-        <message>
-            <source>Next</source>
-            <translation>Következő</translation>
         </message>
     </context>
     <context>
@@ -13461,14 +13278,6 @@
             <source>Show the saved keys</source>
             <translation>Mentett kulcsok megjelenítése</translation>
         </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Titkosított, és a legtöbb hirdetés és nyomkövető minden alkalmazásban le van tiltva</translation>
-        </message>
-        <message>
-            <source>AdGuard encrypted</source>
-            <translation>AdGuard (titkosított)</translation>
-        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -15464,14 +15273,6 @@
             <source>App windows</source>
             <translation>Alkalmazásablakok</translation>
         </message>
-        <message>
-            <source>Show an app's icon while it opens</source>
-            <translation>Az alkalmazás ikonja megnyitás közben</translation>
-        </message>
-        <message>
-            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
-            <translation>A képernyő közepén, minden alkalmazásnál, amelyhez kell egy pillanat. A Wild OS néhány saját alkalmazása mindig mutatja.</translation>
-        </message>
     </context>
     <context>
         <name>PhoneLink</name>
@@ -15746,30 +15547,6 @@
             <source>Get the Android app</source>
             <translation>Az Android-alkalmazás letöltése</translation>
         </message>
-        <message>
-            <source>Connected over your VPN, battery %1%</source>
-            <translation>Csatlakoztatva a saját VPN-en át, akkumulátor: %1%</translation>
-        </message>
-        <message>
-            <source>Connected over your VPN</source>
-            <translation>Csatlakoztatva a saját VPN-en át</translation>
-        </message>
-        <message>
-            <source>See and use the agents on one PC from the other</source>
-            <translation>Az egyik számítógép ügynökeinek megtekintése és használata a másikról</translation>
-        </message>
-        <message>
-            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
-            <translation>A számítógép ügynökeinek megtekintése és megválaszolása a telefonról. Kapcsolja be a telefon alkalmazásában is</translation>
-        </message>
-        <message>
-            <source>Texts on %1 too</source>
-            <translation>Üzenetek itt is: %1</translation>
-        </message>
-        <message>
-            <source>Read and answer them there. What you read on one is read on the other</source>
-            <translation>Ott is olvashatja és megválaszolhatja őket. Amit az egyiken elolvas, a másikon is olvasott</translation>
-        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -15811,57 +15588,6 @@
         <message>
             <source>Wild OS could not remove the PIN. Try again in a moment.</source>
             <translation>A Wild OS nem tudta eltávolítani a PIN-kódot. Próbálja újra egy pillanat múlva.</translation>
-        </message>
-    </context>
-    <context>
-        <name>PlainColours</name>
-        <message>
-            <source>Black</source>
-            <translation>Fekete</translation>
-        </message>
-        <message>
-            <source>Grey</source>
-            <translation>Szürke</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Kék</translation>
-        </message>
-        <message>
-            <source>Teal</source>
-            <translation>Kékeszöld</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Zöld</translation>
-        </message>
-        <message>
-            <source>Purple</source>
-            <translation>Lila</translation>
-        </message>
-        <message>
-            <source>Pink</source>
-            <translation>Rózsaszín</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Piros</translation>
-        </message>
-        <message>
-            <source>Orange</source>
-            <translation>Narancs</translation>
-        </message>
-        <message>
-            <source>White</source>
-            <translation>Fehér</translation>
-        </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Egyszínű hátterek</translation>
-        </message>
-        <message>
-            <source>Your own colour</source>
-            <translation>Saját szín</translation>
         </message>
     </context>
     <context>
@@ -18060,6 +17786,14 @@
             <translation>Itt nincs teendő</translation>
         </message>
         <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation>Egy lemez helyben titkosítása még nem érhető el</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation>Bárki, aki elviszi a számítógépet, elolvashatja, ami rajta van. A következő lépések bekapcsolt állapotban így is segítenek, és a Wild OS titkosítással való újratelepítése teljes védelmet ad.</translation>
+        </message>
+        <message>
             <source>Status</source>
             <translation>Állapot</translation>
         </message>
@@ -18114,14 +17848,6 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>A titkosítás a hideg számítógépet védi. Alvó vagy zárolt állapotban a kulcs még a memóriában van, ezt javítja később a Zárlat és a hideg alvás.</translation>
-        </message>
-        <message>
-            <source>You can turn it on under Advanced protection</source>
-            <translation>A Fokozott védelem alatt kapcsolhatja be</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
-            <translation>Aki elviszi ezt a számítógépet, elolvashatja, ami rajta van. A következő lépések így is segítenek, amíg a számítógép be van kapcsolva. A teljes védelemhez zárja be ezt az ablakot, és válassza A lemez titkosítása lehetőséget.</translation>
         </message>
     </context>
     <context>
@@ -19697,6 +19423,10 @@
             <translation>A Wild OS a telepítőmédiáról fut, ezért a számítógépen még semmi sincs tárolva. A titkosítást a telepítéskor kínálja fel a rendszer.</translation>
         </message>
         <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
+            <translation>A fájlok nincsenek titkosítva, ezért bárki elolvashatja őket, akinél ennek a számítógépnek a meghajtója van. A titkosítás csak a Wild OS telepítésekor állítható be: a bekapcsoláshoz készítsen biztonsági mentést a fájlokról, majd telepítse újra a Wild OS rendszert a „Rendszer titkosítása” bejelölésével.</translation>
+        </message>
+        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>A számítógéphez elérhető összes biztonsági frissítés telepítve van.</translation>
         </message>
@@ -19831,10 +19561,6 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Minden rendben van, amit a Wild OS ellenőriz.</translation>
-        </message>
-        <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
-            <translation>A fájljai nincsenek titkosítva, így bárki elolvashatja őket, akihez a számítógép meghajtója kerül. A titkosítást az Adatvédelem és biztonság, Fokozott védelem alatt kapcsolhatja be, és közben tovább használhatja a számítógépet.</translation>
         </message>
     </context>
     <context>
@@ -20601,10 +20327,6 @@
     <context>
         <name>Scripts</name>
         <message>
-            <source>Let %1 change your background?</source>
-            <translation>Engedélyezi, hogy a(z) %1 módosítsa a hátterét?</translation>
-        </message>
-        <message>
             <source>Drivers installed</source>
             <translation>Illesztőprogramok telepítve</translation>
         </message>
@@ -20855,14 +20577,6 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>A videokártya nem válaszolt, amikor ez a számítógép legutóbb be volt kapcsolva. A Wild OS módosított egy beállítást, amely ezt okozhatja. Az új beállítás használatához indítsa újra a számítógépet.</translation>
-        </message>
-        <message>
-            <source>Allow</source>
-            <translation>Engedélyezés</translation>
-        </message>
-        <message>
-            <source>Don't allow</source>
-            <translation>Nem engedélyezem</translation>
         </message>
     </context>
     <context>
@@ -23480,10 +23194,6 @@
             <source>No pen or touch input</source>
             <translation>Nincs toll- vagy érintéses bevitel</translation>
         </message>
-        <message>
-            <source>Plain colour</source>
-            <translation>Egyszínű</translation>
-        </message>
     </context>
     <context>
         <name>TaskbarPage</name>
@@ -23820,6 +23530,10 @@
             <translation>Mennyire látszik át az asztal a tálcán</translation>
         </message>
         <message>
+            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
+            <translation>A használatához kapcsolja be az Átlátszósági effektusokat a Beállítások, Testreszabás alatt.</translation>
+        </message>
+        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23846,38 +23560,6 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>Egy ilyen kicsi tálcán csak az idő fér el</translation>
-        </message>
-        <message>
-            <source>Taskbar background</source>
-            <translation>A tálca háttere</translation>
-        </message>
-        <message>
-            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
-            <translation>Kapcsolja ki, ha csak az ikonokat és az órát szeretné látni, közvetlenül az asztalon</translation>
-        </message>
-        <message>
-            <source>Show each window separately</source>
-            <translation>Minden ablak külön megjelenítése</translation>
-        </message>
-        <message>
-            <source>Every open window gets its own button. When off, an app's windows share one</source>
-            <translation>Minden nyitott ablak saját gombot kap. Kikapcsolva egy alkalmazás ablakai egy gombon osztoznak</translation>
-        </message>
-        <message>
-            <source>Show window names</source>
-            <translation>Ablaknevek megjelenítése</translation>
-        </message>
-        <message>
-            <source>A taskbar on the left or right only has room for icons</source>
-            <translation>A bal vagy jobb oldali tálcán csak ikonoknak van hely</translation>
-        </message>
-        <message>
-            <source>Needs each window shown separately</source>
-            <translation>Ehhez minden ablaknak külön kell megjelennie</translation>
-        </message>
-        <message>
-            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
-            <translation>Az ablakok ikonja mellett. Rövidülnek, ha a tálca megtelik</translation>
         </message>
     </context>
     <context>

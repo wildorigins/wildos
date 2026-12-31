@@ -2,6 +2,6 @@
 Type=Application
 Name=Sign-in page
 Comment=Opens the sign-in page of a network
-Exec=/usr/libexec/wildos/open-sign-in-page %u
+Exec=/usr/libexec/wildos/open-sign-in-page
 NoDisplay=true
 MimeType=x-scheme-handler/wildos-sign-in;

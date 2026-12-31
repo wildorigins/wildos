@@ -1420,98 +1420,6 @@
             <comment>a protection</comment>
             <translation>Väljas</translation>
         </message>
-        <message>
-            <source>Your phone locked</source>
-            <translation>Sinu telefon lukustus</translation>
-        </message>
-        <message>
-            <source>Unlock it to carry on</source>
-            <translation>Jätkamiseks ava selle lukk</translation>
-        </message>
-        <message>
-            <source>Show again</source>
-            <translation>Näita uuesti</translation>
-        </message>
-        <message>
-            <source>Your phone said not now</source>
-            <translation>Telefon vastas, et mitte praegu</translation>
-        </message>
-        <message>
-            <source>Ask again</source>
-            <translation>Küsi uuesti</translation>
-        </message>
-        <message>
-            <source>No answer on your phone</source>
-            <translation>Telefonis ei vastatud</translation>
-        </message>
-        <message>
-            <source>Stopped after 5 minutes</source>
-            <translation>Peatati 5 minuti järel</translation>
-        </message>
-        <message>
-            <source>Nobody was using it</source>
-            <translation>Keegi ei kasutanud seda</translation>
-        </message>
-        <message>
-            <source>Already showing on another PC</source>
-            <translation>Juba näidatakse teises arvutis</translation>
-        </message>
-        <message>
-            <source>Your phone can't ask you</source>
-            <translation>Telefon ei saa sinult küsida</translation>
-        </message>
-        <message>
-            <source>Allow notifications for Wild OS Link on it</source>
-            <translation>Luba selles Wild OS Linki teatised</translation>
-        </message>
-        <message>
-            <source>That didn't work</source>
-            <translation>See ei õnnestunud</translation>
-        </message>
-        <message>
-            <source>In its own window</source>
-            <translation>Oma aknas</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Kasuta telefoni siit</translation>
-        </message>
-        <message>
-            <source>Show screen</source>
-            <translation>Näita ekraani</translation>
-        </message>
-        <message>
-            <source>Tap Show on your phone</source>
-            <translation>Puuduta telefonis nuppu Show</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Loobu</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Pildid</translation>
-        </message>
-        <message>
-            <source>Files</source>
-            <translation>Failid</translation>
-        </message>
-        <message>
-            <source>Own window</source>
-            <translation>Oma aken</translation>
-        </message>
-        <message>
-            <source>Saved</source>
-            <translation>Salvestatud</translation>
-        </message>
-        <message>
-            <source>Screenshot</source>
-            <translation>Ekraanipilt</translation>
-        </message>
-        <message>
-            <source>Stop</source>
-            <translation>Peata</translation>
-        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1852,17 +1760,6 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>Kaamera ja mikrofoni ajalugu</translation>
-        </message>
-    </context>
-    <context>
-        <name>LiveScreen</name>
-        <message>
-            <source>This app hides its screen</source>
-            <translation>See rakendus peidab oma ekraani</translation>
-        </message>
-        <message>
-            <source>It's still open on your phone. Carry on there, or go back home.</source>
-            <translation>See on telefonis endiselt avatud. Jätka seal või mine tagasi avakuvale.</translation>
         </message>
     </context>
     <context>
@@ -2370,21 +2267,6 @@
         </message>
     </context>
     <context>
-        <name>NavRow</name>
-        <message>
-            <source>Back</source>
-            <translation>Tagasi</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Avakuva</translation>
-        </message>
-        <message>
-            <source>Recent apps</source>
-            <translation>Hiljutised rakendused</translation>
-        </message>
-    </context>
-    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2850,17 +2732,6 @@
         </message>
     </context>
     <context>
-        <name>ScreenWindow</name>
-        <message>
-            <source>Keep on top</source>
-            <translation>Hoia pealmisena</translation>
-        </message>
-        <message>
-            <source>Put back in the drawer</source>
-            <translation>Pane tagasi paneelile</translation>
-        </message>
-    </context>
-    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -3086,77 +2957,6 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Proovi seda öelda teisiti või vähemate sõnadega.</translation>
-        </message>
-    </context>
-    <context>
-        <name>SetupCard</name>
-        <message>
-            <source>Your phone didn't pair</source>
-            <translation>Telefoni sidumine ei õnnestunud</translation>
-        </message>
-        <message>
-            <source>Type this code on your phone</source>
-            <translation>Sisesta see kood telefonis</translation>
-        </message>
-        <message>
-            <source>Is this code on your phone?</source>
-            <translation>Kas see kood on sinu telefonis?</translation>
-        </message>
-        <message>
-            <source>Connecting</source>
-            <translation>Ühendamine</translation>
-        </message>
-        <message>
-            <source>Now on your phone</source>
-            <translation>Nüüd telefonis</translation>
-        </message>
-        <message>
-            <source>Getting Bluetooth ready</source>
-            <translation>Bluetoothi ettevalmistamine</translation>
-        </message>
-        <message>
-            <source>Use your phone from here</source>
-            <translation>Kasuta telefoni siit</translation>
-        </message>
-        <message>
-            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
-            <translation>Kui see arvuti on juba telefoni Bluetoothi sätetes, unusta see seal ja proovi uuesti.</translation>
-        </message>
-        <message>
-            <source>Your phone is asking to pair over Bluetooth.</source>
-            <translation>Telefon soovib Bluetoothi kaudu siduda.</translation>
-        </message>
-        <message>
-            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
-            <translation>Puuduta telefoni äsja ilmunud teadet, vali „Uue seadme sidumine“ ja seejärel see arvuti. Teadet pole? Ava seal ise Bluetoothi sätted.</translation>
-        </message>
-        <message>
-            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
-            <translation>Vaata telefoni ekraani sellel paneelil ning kasuta telefoni hiire ja klaviatuuriga. Bluetooth peab olema mõlemas sees ja siduda tuleb ainult üks kord.</translation>
-        </message>
-        <message>
-            <source>Not now</source>
-            <translation>Mitte praegu</translation>
-        </message>
-        <message>
-            <source>No</source>
-            <translation>Ei</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Loobu</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>Häälesta</translation>
-        </message>
-        <message>
-            <source>Try again</source>
-            <translation>Proovi uuesti</translation>
-        </message>
-        <message>
-            <source>Yes, pair</source>
-            <translation>Jah, seo</translation>
         </message>
     </context>
     <context>
@@ -3844,45 +3644,6 @@
         </message>
     </context>
     <context>
-        <name>WatchNote</name>
-        <message>
-            <source>Bluetooth is off, so you can only watch.</source>
-            <translation>Bluetooth on väljas, seega saad ainult vaadata.</translation>
-        </message>
-        <message>
-            <source>This PC has no Bluetooth, so you can only watch.</source>
-            <translation>Sellel arvutil pole Bluetoothi, seega saad ainult vaadata.</translation>
-        </message>
-        <message>
-            <source>Pair over Bluetooth to use it from here.</source>
-            <translation>Siit kasutamiseks seo telefon Bluetoothi kaudu.</translation>
-        </message>
-        <message>
-            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
-            <translation>Telefon ei vasta Bluetoothi kaudu, seega saad ainult vaadata.</translation>
-        </message>
-        <message>
-            <source>Bluetooth didn't start, so you can only watch.</source>
-            <translation>Bluetooth ei käivitunud, seega saad ainult vaadata.</translation>
-        </message>
-        <message>
-            <source>Connecting your mouse and keyboard</source>
-            <translation>Hiire ja klaviatuuri ühendamine</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Lülita sisse</translation>
-        </message>
-        <message>
-            <source>Set up</source>
-            <translation>Häälesta</translation>
-        </message>
-        <message>
-            <source>Pair again</source>
-            <translation>Seo uuesti</translation>
-        </message>
-    </context>
-    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -4231,6 +3992,14 @@
         <message>
             <source>Text editor</source>
             <translation>Tekstiredaktor</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Dokumendid</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Pildid</translation>
         </message>
         <message>
             <source>Password manager</source>

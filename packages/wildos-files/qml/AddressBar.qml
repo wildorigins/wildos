@@ -175,13 +175,11 @@ FocusScope {
 
                     TapHandler {
                         acceptedButtons: Qt.MiddleButton
-                        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                         onTapped: address.view.newTab(crumb.modelData.url, false)
                     }
 
                     TapHandler {
                         acceptedButtons: Qt.RightButton
-                        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                         onTapped: point => address.view.openAddressMenu(label, point.position.x, point.position.y, crumb.modelData.url)
                     }
 

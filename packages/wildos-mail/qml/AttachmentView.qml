@@ -477,7 +477,7 @@ Rectangle {
                     radius: UI.Style.radiusSm
                     color: "#ffffff"
                 }
-                MessageBody {
+                HtmlView {
                     id: body
                     readonly property real start: heading.height + 8
                     readonly property real shownTop: Math.min(Math.max(start, pageOf.contentY), start + contentHeight)
@@ -533,7 +533,7 @@ Rectangle {
                 clip: true
                 QQC.ScrollBar.vertical: UI.ScrollBar {}
 
-                MessageBody {
+                HtmlView {
                     id: page
                     x: 16
                     y: sheet.contentY + 16 - Math.min(16, sheet.contentY)

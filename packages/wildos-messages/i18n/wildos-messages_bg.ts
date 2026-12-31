@@ -230,10 +230,6 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>Само на телефона ви. Щракнете, за да го получите.</translation>
         </message>
-        <message>
-            <source>Reply</source>
-            <translation>Отговор</translation>
-        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -284,10 +280,6 @@
         <message>
             <source>Delete for me</source>
             <translation>Изтриване за мен</translation>
-        </message>
-        <message>
-            <source>Jump to the newest</source>
-            <translation>Към най-новото</translation>
         </message>
     </context>
     <context>
@@ -491,10 +483,6 @@
         <message>
             <source>Not connected</source>
             <translation>Няма връзка</translation>
-        </message>
-        <message>
-            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
-            <translation>Телефонът ви свързан ли е с друг ваш компютър? Отворете там Съобщения, после Настройки, и включете съобщенията му за този компютър.</translation>
         </message>
     </context>
     <context>
@@ -1239,38 +1227,6 @@
         <message>
             <source>In its own tab</source>
             <translation>В собствен раздел</translation>
-        </message>
-        <message>
-            <source>Linked to %1</source>
-            <translation>Свързан с %1</translation>
-        </message>
-        <message>
-            <source>Your other PCs</source>
-            <translation>Другите ви компютри</translation>
-        </message>
-        <message>
-            <source>Texts on %1 too</source>
-            <translation>Съобщенията и на %1</translation>
-        </message>
-        <message>
-            <source>Read and answer them there. What you read on one is read on the other</source>
-            <translation>Четете и отговаряйте там. Прочетеното на единия е прочетено и на другия</translation>
-        </message>
-        <message>
-            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
-            <translation>Тези съобщения идват от %1. Можете да ги спрете там, в настройките на Съобщения.</translation>
-        </message>
-        <message>
-            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
-            <translation>Телефонът ви свързан ли е с друг ваш компютър? Отворете там Съобщения, после Настройки, и включете съобщенията му за този компютър.</translation>
-        </message>
-        <message>
-            <source>Fill in sign-in codes</source>
-            <translation>Попълване на кодовете за вход</translation>
-        </message>
-        <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Полученият код отива направо в празното поле, в което сте. След включване затворете и отворете Brave веднъж</translation>
         </message>
     </context>
     <context>

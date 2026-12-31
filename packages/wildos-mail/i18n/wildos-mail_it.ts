@@ -4602,10 +4602,6 @@ Inviato: %3
             <source>Your reply wasn't sent</source>
             <translation>La tua risposta non è stata inviata</translation>
         </message>
-        <message>
-            <source>Copy code</source>
-            <translation>Copia codice</translation>
-        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5734,14 +5730,6 @@ Inviato: %3
         <message>
             <source>Add to contacts</source>
             <translation>Aggiungi ai contatti</translation>
-        </message>
-        <message>
-            <source>Verification code</source>
-            <translation>Codice di verifica</translation>
-        </message>
-        <message>
-            <source>Copy code</source>
-            <translation>Copia codice</translation>
         </message>
     </context>
     <context>

@@ -150,7 +150,6 @@ TapHandler {
 
     enabled: field !== null && field.enabled
     acceptedButtons: Qt.RightButton
-    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
     onPressedChanged: if (pressed) keepSelection()
     onCanceled: heldSelection = null
     onTapped: eventPoint => {

@@ -1302,22 +1302,6 @@
             <source>Type it again</source>
             <translation>Введите его ещё раз</translation>
         </message>
-        <message>
-            <source>Disk encryption</source>
-            <translation>Шифрование диска</translation>
-        </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Шифруется, а большая часть рекламы и трекеров блокируется во всех приложениях</translation>
-        </message>
-        <message>
-            <source>Block ads in web browsers</source>
-            <translation>Блокировать рекламу в браузерах</translation>
-        </message>
-        <message>
-            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
-            <translation>Добавляет uBlock Origin в Firefox, Chrome и Chromium при следующем открытии. Brave уже блокирует рекламу.</translation>
-        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -3528,10 +3512,6 @@
             <source>Videos</source>
             <translation>Видео</translation>
         </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Сплошные цвета</translation>
-        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -5260,14 +5240,6 @@
             <translation>При нескольких дисплеях</translation>
         </message>
         <message>
-            <source>Hold the pointer between displays</source>
-            <translation>Удерживать указатель между дисплеями</translation>
-        </message>
-        <message>
-            <source>Stops it slipping onto the next display by accident</source>
-            <translation>Не даёт ему случайно перескочить на соседний дисплей</translation>
-        </message>
-        <message>
             <source>Multiple displays</source>
             <translation>Несколько дисплеев</translation>
         </message>
@@ -5579,161 +5551,6 @@
         <message>
             <source>Theme colour only</source>
             <translation>Только цвет темы</translation>
-        </message>
-    </context>
-    <context>
-        <name>EncryptDiskCard</name>
-        <message>
-            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
-            <translation>Здесь Wild OS размещена на нескольких дисках, и зашифровать такую систему можно только при переустановке.</translation>
-        </message>
-        <message>
-            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
-            <translation>Загрузочный раздел слишком заполнен. Удалите старую версию в разделе «Система &gt; Загрузочный диск» и вернитесь сюда.</translation>
-        </message>
-        <message>
-            <source>The disk is almost full. Free some space and look here again.</source>
-            <translation>Диск почти заполнен. Освободите немного места и вернитесь сюда.</translation>
-        </message>
-        <message>
-            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
-            <translation>Диск размечен так, что зашифровать его можно, только установив Wild OS заново.</translation>
-        </message>
-        <message>
-            <source>Encrypting this disk, %1% done</source>
-            <translation>Диск шифруется, готово %1%</translation>
-        </message>
-        <message>
-            <source>Ready to start encrypting</source>
-            <translation>Всё готово к началу шифрования</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk</source>
-            <translation>Зашифровать этот диск</translation>
-        </message>
-        <message>
-            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
-            <translation>Продолжайте пользоваться компьютером, перезагружайте и выключайте его когда угодно. Шифрование продолжится с того места, где остановилось.</translation>
-        </message>
-        <message>
-            <source>It begins at the next start, once you've typed your new disk password.</source>
-            <translation>Шифрование начнётся при следующем запуске, когда вы введёте новый пароль диска.</translation>
-        </message>
-        <message>
-            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
-            <translation>Без шифрования любой, кто заберёт этот компьютер или его диск, сможет прочитать ваши файлы. Во время шифрования компьютером можно пользоваться.</translation>
-        </message>
-        <message>
-            <source>Turn on</source>
-            <translation>Включить</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Отмена</translation>
-        </message>
-        <message>
-            <source>Restart now</source>
-            <translation>Перезагрузить сейчас</translation>
-        </message>
-        <message>
-            <source>Encrypt this disk?</source>
-            <translation>Зашифровать этот диск?</translation>
-        </message>
-        <message>
-            <source>Choose a disk password</source>
-            <translation>Придумайте пароль диска</translation>
-        </message>
-        <message>
-            <source>Save your recovery key</source>
-            <translation>Сохраните ключ восстановления</translation>
-        </message>
-        <message>
-            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
-            <translation>Сначала сделайте резервную копию файлов. Всё содержимое диска будет перезаписано в зашифрованном виде, и если диск в это время выйдет из строя, данные на нём могут быть потеряны.</translation>
-        </message>
-        <message>
-            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
-            <translation>Пароль нужно будет вводить при каждом запуске компьютера. Если вы потеряете и пароль, и ключ восстановления, вернуть ваши файлы не сможет никто, даже мы.</translation>
-        </message>
-        <message>
-            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
-            <translation>Его нужно будет вводить при запуске компьютера, до входа в систему. Используйте не менее 8 символов.</translation>
-        </message>
-        <message>
-            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
-            <translation>Ключ откроет диск, если вы забудете пароль. Он показывается только сейчас, поэтому запишите или распечатайте его и храните отдельно от компьютера.</translation>
-        </message>
-        <message>
-            <source>Restart when it suits you. The next start asks for your new disk password.</source>
-            <translation>Перезагрузите компьютер, когда вам удобно. При следующем запуске потребуется новый пароль диска.</translation>
-        </message>
-        <message>
-            <source>Encryption is off</source>
-            <translation>Шифрование отключено</translation>
-        </message>
-        <message>
-            <source>Nothing on the disk was changed.</source>
-            <translation>На диске ничего не изменилось.</translation>
-        </message>
-        <message>
-            <source>Nothing was changed</source>
-            <translation>Ничего не изменено</translation>
-        </message>
-        <message>
-            <source>My files are backed up</source>
-            <translation>У меня есть резервная копия файлов</translation>
-        </message>
-        <message>
-            <source>Plug the charger in first.</source>
-            <translation>Сначала подключите зарядное устройство.</translation>
-        </message>
-        <message>
-            <source>New disk password</source>
-            <translation>Новый пароль диска</translation>
-        </message>
-        <message>
-            <source>Type it again</source>
-            <translation>Введите его ещё раз</translation>
-        </message>
-        <message>
-            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
-            <translation>Введите группы 3 и 6 из своей копии, а не с экрана.</translation>
-        </message>
-        <message>
-            <source>Group 3</source>
-            <translation>Группа 3</translation>
-        </message>
-        <message>
-            <source>Group 6</source>
-            <translation>Группа 6</translation>
-        </message>
-        <message>
-            <source>Print</source>
-            <translation>Печать</translation>
-        </message>
-        <message>
-            <source>Wild OS recovery key</source>
-            <translation>Ключ восстановления Wild OS</translation>
-        </message>
-        <message>
-            <source>Made on %1.</source>
-            <translation>Создан %1.</translation>
-        </message>
-        <message>
-            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
-            <translation>Этот ключ сам по себе открывает зашифрованный диск. Храните его вдали от компьютера, лучше в двух местах, и не фотографируйте.</translation>
-        </message>
-        <message>
-            <source>Getting ready. This takes about a minute.</source>
-            <translation>Подготовка. Это займёт около минуты.</translation>
-        </message>
-        <message>
-            <source>Finish</source>
-            <translation>Завершение</translation>
-        </message>
-        <message>
-            <source>Next</source>
-            <translation>Далее</translation>
         </message>
     </context>
     <context>
@@ -13477,14 +13294,6 @@
             <source>Show the saved keys</source>
             <translation>Показать сохранённые ключи</translation>
         </message>
-        <message>
-            <source>Encrypted, and most ads and trackers are blocked in every app</source>
-            <translation>Шифруется, а большая часть рекламы и трекеров блокируется во всех приложениях</translation>
-        </message>
-        <message>
-            <source>AdGuard encrypted</source>
-            <translation>AdGuard, шифрованный</translation>
-        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -15480,14 +15289,6 @@
             <source>App windows</source>
             <translation>Окна приложений</translation>
         </message>
-        <message>
-            <source>Show an app's icon while it opens</source>
-            <translation>Показывать значок приложения при открытии</translation>
-        </message>
-        <message>
-            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
-            <translation>В центре экрана, для любого приложения, которому нужно время. Некоторые приложения Wild OS показывают его всегда.</translation>
-        </message>
     </context>
     <context>
         <name>PhoneLink</name>
@@ -15762,30 +15563,6 @@
             <source>Get the Android app</source>
             <translation>Скачать приложение для Android</translation>
         </message>
-        <message>
-            <source>Connected over your VPN, battery %1%</source>
-            <translation>Подключено через ваш VPN, заряд %1%</translation>
-        </message>
-        <message>
-            <source>Connected over your VPN</source>
-            <translation>Подключено через ваш VPN</translation>
-        </message>
-        <message>
-            <source>See and use the agents on one PC from the other</source>
-            <translation>Просматривайте агентов одного компьютера и работайте с ними с другого</translation>
-        </message>
-        <message>
-            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
-            <translation>Просматривайте агентов этого компьютера и отвечайте им с телефона. Включите это и в приложении на телефоне</translation>
-        </message>
-        <message>
-            <source>Texts on %1 too</source>
-            <translation>Сообщения и на %1</translation>
-        </message>
-        <message>
-            <source>Read and answer them there. What you read on one is read on the other</source>
-            <translation>Читайте и отвечайте там. Прочитанное на одном прочитано и на другом</translation>
-        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -15827,57 +15604,6 @@
         <message>
             <source>Wild OS could not remove the PIN. Try again in a moment.</source>
             <translation>Wild OS не удалось удалить ПИН-код. Повторите попытку через некоторое время.</translation>
-        </message>
-    </context>
-    <context>
-        <name>PlainColours</name>
-        <message>
-            <source>Black</source>
-            <translation>Чёрный</translation>
-        </message>
-        <message>
-            <source>Grey</source>
-            <translation>Серый</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Синий</translation>
-        </message>
-        <message>
-            <source>Teal</source>
-            <translation>Бирюзовый</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Зелёный</translation>
-        </message>
-        <message>
-            <source>Purple</source>
-            <translation>Фиолетовый</translation>
-        </message>
-        <message>
-            <source>Pink</source>
-            <translation>Розовый</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Красный</translation>
-        </message>
-        <message>
-            <source>Orange</source>
-            <translation>Оранжевый</translation>
-        </message>
-        <message>
-            <source>White</source>
-            <translation>Белый</translation>
-        </message>
-        <message>
-            <source>Plain colours</source>
-            <translation>Сплошные цвета</translation>
-        </message>
-        <message>
-            <source>Your own colour</source>
-            <translation>Свой цвет</translation>
         </message>
     </context>
     <context>
@@ -18090,6 +17816,14 @@
             <translation>Здесь ничего делать не нужно</translation>
         </message>
         <message>
+            <source>Encrypting a disk in place isn't available yet</source>
+            <translation>Шифрование диска на месте пока недоступно</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
+            <translation>Любой, кто заберёт этот компьютер, сможет прочитать его содержимое. Следующие шаги всё равно помогают, пока он включён, а переустановка Wild OS с включённым шифрованием защитит его полностью.</translation>
+        </message>
+        <message>
             <source>Status</source>
             <translation>Состояние</translation>
         </message>
@@ -18144,14 +17878,6 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Шифрование защищает выключенный компьютер. В спящем или заблокированном состоянии ключ остаётся в памяти, и это позже исправляют экстренная блокировка и холодный сон.</translation>
-        </message>
-        <message>
-            <source>You can turn it on under Advanced protection</source>
-            <translation>Шифрование можно включить в разделе «Расширенная защита»</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
-            <translation>Любой, кто заберёт этот компьютер, сможет прочитать всё, что на нём есть. Следующие шаги всё равно помогают, пока компьютер включён. Чтобы защитить его полностью, закройте это окно и выберите «Зашифровать этот диск».</translation>
         </message>
     </context>
     <context>
@@ -19727,6 +19453,10 @@
             <translation>Вы запустили Wild OS с установочного носителя, поэтому на этом компьютере пока ничего не хранится. Шифрование предлагается при установке.</translation>
         </message>
         <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
+            <translation>Ваши файлы не зашифрованы, поэтому любой, у кого окажется накопитель этого компьютера, сможет их прочитать. Шифрование можно настроить только при установке Wild OS: чтобы включить его, создайте резервную копию файлов и установите Wild OS заново, отметив «Зашифровать Wild OS».</translation>
+        </message>
+        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Установлены все доступные для этого компьютера обновления безопасности.</translation>
         </message>
@@ -19861,10 +19591,6 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Всё, что проверяет Wild OS, в порядке.</translation>
-        </message>
-        <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
-            <translation>Ваши файлы не зашифрованы, поэтому их сможет прочитать любой, у кого окажется диск этого компьютера. Шифрование можно включить в разделе «Конфиденциальность и защита &gt; Расширенная защита», и во время него компьютером можно пользоваться.</translation>
         </message>
     </context>
     <context>
@@ -20631,10 +20357,6 @@
     <context>
         <name>Scripts</name>
         <message>
-            <source>Let %1 change your background?</source>
-            <translation>Разрешить приложению %1 изменить ваш фон?</translation>
-        </message>
-        <message>
             <source>Drivers installed</source>
             <translation>Драйверы установлены</translation>
         </message>
@@ -20885,14 +20607,6 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Когда этот компьютер был включён в прошлый раз, видеокарта перестала отвечать. Wild OS изменила параметр, который может быть причиной. Перезагрузите компьютер, чтобы использовать новый параметр.</translation>
-        </message>
-        <message>
-            <source>Allow</source>
-            <translation>Разрешить</translation>
-        </message>
-        <message>
-            <source>Don't allow</source>
-            <translation>Не разрешать</translation>
         </message>
     </context>
     <context>
@@ -23510,10 +23224,6 @@
             <source>No pen or touch input</source>
             <translation>Нет ввода с помощью пера или касаний</translation>
         </message>
-        <message>
-            <source>Plain colour</source>
-            <translation>Сплошной цвет</translation>
-        </message>
     </context>
     <context>
         <name>TaskbarPage</name>
@@ -23850,6 +23560,10 @@
             <translation>Насколько рабочий стол виден сквозь панель задач</translation>
         </message>
         <message>
+            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
+            <translation>Чтобы использовать это, включите «Эффекты прозрачности» в разделе «Параметры» &gt; «Персонализация».</translation>
+        </message>
+        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23876,38 +23590,6 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>На такой маленькой панели задач помещается только время</translation>
-        </message>
-        <message>
-            <source>Taskbar background</source>
-            <translation>Фон панели задач</translation>
-        </message>
-        <message>
-            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
-            <translation>Выключите, чтобы видеть только значки и часы прямо на рабочем столе</translation>
-        </message>
-        <message>
-            <source>Show each window separately</source>
-            <translation>Показывать каждое окно отдельно</translation>
-        </message>
-        <message>
-            <source>Every open window gets its own button. When off, an app's windows share one</source>
-            <translation>У каждого открытого окна своя кнопка. Если выключено, у окон одного приложения она общая</translation>
-        </message>
-        <message>
-            <source>Show window names</source>
-            <translation>Показывать названия окон</translation>
-        </message>
-        <message>
-            <source>A taskbar on the left or right only has room for icons</source>
-            <translation>На панели задач слева или справа хватает места только для значков</translation>
-        </message>
-        <message>
-            <source>Needs each window shown separately</source>
-            <translation>Нужно, чтобы каждое окно показывалось отдельно</translation>
-        </message>
-        <message>
-            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
-            <translation>Рядом со значком каждого окна. Сокращаются, когда панель задач заполняется</translation>
         </message>
     </context>
     <context>

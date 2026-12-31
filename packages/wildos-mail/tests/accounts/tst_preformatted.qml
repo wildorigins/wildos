@@ -142,31 +142,22 @@ TestCase {
         wait(500);
         const body = find(pane, i => i.selectedText !== undefined && i.visible && i.contentHeight > 0);
         verify(body !== null);
-        const place = words => {
-            body.findText = words;
-            tryCompare(body, "findCount", 1);
-            const at = body.mapToItem(pane, 0, body.findRect(0).y + 5);
-            body.findText = "";
-            tryCompare(body, "findCount", 0);
-            return at;
-        };
-        const first = place("gdbus");
-        const last = place("CloseNotification 42");
+        body.findText = "gdbus";
+        const first = body.mapToItem(pane, 0, body.findRect(0).y + 5);
+        body.findText = "42";
+        const last = body.mapToItem(pane, 0, body.findRect(0).y + 5);
+        body.findText = "";
         verify(first.x > 10);
         mousePress(pane, 4, first.y);
         mouseMove(pane, 200, first.y + 5);
         mouseMove(pane, pane.width - 20, last.y);
         mouseRelease(pane, pane.width - 20, last.y);
-        tryVerify(() => body.hasSelection);
-        wait(150);
-        compare(body.selectedText().trim(), test.command);
+        compare(body.selectedText(), test.command);
         picture("preformatted-pane", pane.parent);
         mousePress(pane, pane.width - 20, last.y);
         mouseMove(pane, 200, first.y + 5);
         mouseMove(pane, 4, first.y);
         mouseRelease(pane, 4, first.y);
-        tryVerify(() => body.hasSelection);
-        wait(150);
-        compare(body.selectedText().trim(), test.command);
+        compare(body.selectedText(), test.command);
     }
 }

@@ -385,12 +385,9 @@ Item {
 
         property bool uiVisible: false
         property bool seenPositionChange: false
-        // The last press came from a finger. It leaves no pointer behind when
-        // it lifts, so the box waits for its timer instead of going at once.
-        property bool byFinger: false
         // With several displays the pointer can be on another one than the box.
         property bool blockUI: lockScreenUi.boxHere && (inputPanel.keyboardActive
-            || ((containsMouse || byFinger || lockScreenUi.severalDisplays) && (mainStack.depth > 1 || mainBlock.mainPasswordBox.text.length > 0)))
+            || ((containsMouse || lockScreenUi.severalDisplays) && (mainStack.depth > 1 || mainBlock.mainPasswordBox.text.length > 0)))
         // Breeze's loader lifts the sign-in block by the keyboard's height,
         // which Qt only knows over the older text input protocol. When it
         // doesn't, the password box rises above the top half of the screen,
@@ -406,8 +403,7 @@ Item {
         hoverEnabled: true
         cursorShape: uiVisible || PasswordSync.shownOn !== "" ? Qt.ArrowCursor : Qt.BlankCursor
         drag.filterChildren: true
-        onPressed: mouse => {
-            byFinger = mouse.source === Qt.MouseEventSynthesizedByQt;
+        onPressed: {
             if (boxPlace.item !== null) {
                 boxPlace.item.take();
             }
@@ -415,11 +411,8 @@ Item {
         }
         // Only a click brings the box to this display. The pointer moving
         // wakes it where it is.
-        onPositionChanged: mouse => {
-            if (mouse.source !== Qt.MouseEventSynthesizedByQt) {
-                byFinger = false;
-            }
-            if (seenPositionChange || byFinger) {
+        onPositionChanged: {
+            if (seenPositionChange) {
                 lockScreenUi.wake();
             } else if (!lockScreenUi.severalDisplays) {
                 uiVisible = false;
@@ -463,7 +456,7 @@ Item {
             interval: 300
             onTriggered: {
                 // Not when it only went to another display.
-                if (!lockScreenRoot.containsMouse && !lockScreenRoot.byFinger && !inputPanel.keyboardActive && !lockScreenUi.severalDisplays) {
+                if (!lockScreenRoot.containsMouse && !inputPanel.keyboardActive && !lockScreenUi.severalDisplays) {
                     lockScreenRoot.uiVisible = false;
                 }
             }

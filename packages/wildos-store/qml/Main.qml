@@ -758,7 +758,6 @@ UI.AppWindow {
 
         TapHandler {
             acceptedButtons: Qt.BackButton
-            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
             onTapped: {
                 if (root.history.length > 0) {
                     root.back();

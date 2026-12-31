@@ -21,14 +21,8 @@ T.ItemDelegate {
     focusPolicy: Qt.NoFocus
     Accessible.role: Accessible.Row
 
-    // Holding a finger on it opens its menu too.
-    onPressAndHold: {
-        row.clicked();
-        row.menuRequested(Qt.point(pressX, pressY));
-    }
     TapHandler {
         acceptedButtons: Qt.RightButton
-        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
         onTapped: eventPoint => {
             row.clicked();
             row.menuRequested(eventPoint.position);

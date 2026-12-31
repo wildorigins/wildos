@@ -1,5 +1,4 @@
 #include "formatter.h"
-#include "mailpage.h"
 
 #include <QBuffer>
 #include <QClipboard>
@@ -677,7 +676,7 @@ QString Formatter::safe(const QString &html)
     return out + rest(html.mid(done));
 }
 
-int Formatter::appendOriginal(const QString &html, QObject *shown)
+int Formatter::appendOriginal(const QString &html, HtmlView *shown)
 {
     if (!m_document) {
         return -1;
@@ -685,13 +684,7 @@ int Formatter::appendOriginal(const QString &html, QObject *shown)
     QTextDocument *doc = m_document->textDocument();
     const QString ready = safe(html);
     static const QRegularExpression held(QStringLiteral(R"re("(wildos-remote:([A-Za-z0-9_-]*))")re"));
-    // Shown by one or the other (MessageBody.qml).
-    QHash<QString, QImage> pictures;
-    if (const auto *page = qobject_cast<MailPage *>(shown)) {
-        pictures = page->pictures();
-    } else if (const auto *view = qobject_cast<HtmlView *>(shown)) {
-        pictures = view->pictures();
-    }
+    const QHash<QString, QImage> pictures = shown ? shown->pictures() : QHash<QString, QImage>();
     QImage none(1, 1, QImage::Format_ARGB32_Premultiplied);
     none.fill(Qt::transparent);
     for (auto it = held.globalMatch(ready); it.hasNext();) {
