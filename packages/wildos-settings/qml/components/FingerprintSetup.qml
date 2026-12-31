@@ -243,7 +243,7 @@ T.Popup {
                 // bottom as touches count (y = 43 - 38 * progress on the 48
                 // grid).
                 Item {
-                    id: print
+                    id: finger
 
                     readonly property real unit: 120 / 48
                     readonly property real clipTop: (43 - 38 * Math.min(ring.shown, 1)) * unit
@@ -258,8 +258,8 @@ T.Popup {
                         height: 48
                         preferredRendererType: Shape.CurveRenderer
                         transform: Scale {
-                            xScale: print.unit
-                            yScale: print.unit
+                            xScale: finger.unit
+                            yScale: finger.unit
                         }
 
                         ShapePath {
@@ -273,19 +273,19 @@ T.Popup {
                     }
 
                     Item {
-                        y: print.clipTop
+                        y: finger.clipTop
                         width: 120
-                        height: 120 - print.clipTop
+                        height: 120 - finger.clipTop
                         clip: true
 
                         Shape {
-                            y: -print.clipTop
+                            y: -finger.clipTop
                             width: 48
                             height: 48
                             preferredRendererType: Shape.CurveRenderer
                             transform: Scale {
-                                xScale: print.unit
-                                yScale: print.unit
+                                xScale: finger.unit
+                                yScale: finger.unit
                             }
 
                             ShapePath {
