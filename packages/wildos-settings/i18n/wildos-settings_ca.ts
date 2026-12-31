@@ -3510,6 +3510,10 @@
             <source>Videos</source>
             <translation>Vídeos</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Colors llisos</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15599,6 +15603,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>Negre</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Gris</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Blau</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Verd blavós</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Verd</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Lila</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Rosa</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Vermell</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Taronja</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Blanc</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Colors llisos</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>El teu propi color</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23208,6 +23263,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>No hi ha entrada de llapis ni tàctil</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>Color llis</translation>
         </message>
     </context>
     <context>

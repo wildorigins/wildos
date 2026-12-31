@@ -322,6 +322,7 @@ T.Menu {
     // without moving to it first. The list takes the keys: the menu's own
     // arrow and Enter handling sits behind it and still gets the rest.
     onOpened: {
+        noteButton();
         lineUp();
         updateBackdrop();
         if (hasAccessKeys()) {
@@ -580,7 +581,38 @@ T.Menu {
             ScriptAction { script: control.sliding = false }
         }
     }
-    onClosed: sliding = false
+    onClosed: {
+        sliding = false;
+        dropsFrom = null;
+    }
+
+    // The button a drop-down menu hangs from closes it again. Closing on the
+    // press alone left the click that followed to open it once more, for any
+    // press longer than the menu takes to fade (#897). A menu opened over the
+    // item clicked, at the pointer, still goes at the press.
+    property Item dropsFrom: null
+    property bool pressedOpen: false
+    closePolicy: T.Popup.CloseOnEscape | (dropsFrom ? T.Popup.CloseOnPressOutsideParent : T.Popup.CloseOnPressOutside)
+    function noteButton(): void {
+        const from = opener === null && parent instanceof T.AbstractButton ? parent : null;
+        dropsFrom = from && (y >= from.height - 1 || y + height <= 1) ? from : null;
+        pressedOpen = false;
+    }
+    readonly property Connections fromButton: Connections {
+        target: control.dropsFrom
+        function onPressedChanged() {
+            if (control.dropsFrom.pressed) {
+                control.pressedOpen = control.opened;
+            }
+        }
+        // After the button's own handler, which asks for the menu again.
+        function onClicked() {
+            if (control.pressedOpen) {
+                control.pressedOpen = false;
+                Qt.callLater(control.close);
+            }
+        }
+    }
     // A click elsewhere takes a menu's own window away at once. What was left
     // to fade was then drawn in the corner of the window it belongs to, the
     // top left of the screen for the desktop's menu (#872).

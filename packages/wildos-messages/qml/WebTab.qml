@@ -101,6 +101,11 @@ FocusScope {
     }
     Connections {
         target: tab.web
+        function onStageChanged() {
+            if (["list", "chat"].includes(tab.web.stage)) {
+                WhatsApp.signedIn();
+            }
+        }
         function onPopUp(title, body) {
             if (!(tab.shown && tab.Window.active)) {
                 WhatsApp.popUp(title, body, Phone.show, qsTr("New message"));
@@ -115,8 +120,8 @@ FocusScope {
     }
     Connections {
         target: WhatsApp
-        function onPopUpClicked() {
-            tab.web?.answered();
+        function onPopUpClicked(title) {
+            tab.web?.answered(title);
         }
         function onChanged() {
             if (!WhatsApp.connected) {

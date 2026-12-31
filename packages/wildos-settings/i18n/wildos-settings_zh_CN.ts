@@ -3508,6 +3508,10 @@
             <source>Videos</source>
             <translation>视频</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>纯色</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15591,6 +15595,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>黑色</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>灰色</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>蓝色</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>青色</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>绿色</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>紫色</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>粉色</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>红色</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>橙色</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>白色</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>纯色</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>你自己的颜色</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23193,6 +23248,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>没有笔或触控输入</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>纯色</translation>
         </message>
     </context>
     <context>

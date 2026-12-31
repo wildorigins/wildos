@@ -3510,6 +3510,10 @@
             <source>Videos</source>
             <translation>Videos</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Einfarbig</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15599,6 +15603,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>Schwarz</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Grau</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Blau</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Türkis</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Grün</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Lila</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Rosa</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Rot</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Orange</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Weiß</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Einfarbig</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Ihre eigene Farbe</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23208,6 +23263,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>Keine Stift- oder Toucheingabe</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>Einfarbig</translation>
         </message>
     </context>
     <context>

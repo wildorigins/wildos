@@ -3508,6 +3508,10 @@
             <source>Videos</source>
             <translation>비디오</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>단색</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15591,6 +15595,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>검정</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>회색</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>파랑</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>청록</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>초록</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>보라</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>분홍</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>빨강</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>주황</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>흰색</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>단색</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>사용자 지정 색</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23193,6 +23248,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>펜 또는 터치 입력 없음</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>단색</translation>
         </message>
     </context>
     <context>

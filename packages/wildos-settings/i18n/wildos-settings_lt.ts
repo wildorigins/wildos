@@ -3512,6 +3512,10 @@
             <source>Videos</source>
             <translation>Vaizdo įrašai</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Vientisos spalvos</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15607,6 +15611,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>Juoda</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Pilka</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Mėlyna</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Žalsvai mėlyna</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Žalia</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Violetinė</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Rožinė</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Raudona</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Oranžinė</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Balta</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Vientisos spalvos</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Jūsų pačių spalva</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23223,6 +23278,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>Nėra rašiklio ar lietimo įvesties</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>Vientisa spalva</translation>
         </message>
     </context>
     <context>

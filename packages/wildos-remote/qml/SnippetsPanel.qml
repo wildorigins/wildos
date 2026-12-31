@@ -12,6 +12,7 @@ Item {
     property var tab: null
     property bool runAll: false
     property string chosen
+    readonly property bool editing: snippetDialog.visible
 
     signal runRequested(string command)
     signal runAllToggled()

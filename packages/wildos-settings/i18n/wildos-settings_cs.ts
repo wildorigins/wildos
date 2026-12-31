@@ -3512,6 +3512,10 @@
             <source>Videos</source>
             <translation>Videa</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Jednolité barvy</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15607,6 +15611,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>Černá</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Šedá</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Modrá</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Modrozelená</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Zelená</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Fialová</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Růžová</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Červená</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Oranžová</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Bílá</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Jednolité barvy</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Vaše vlastní barva</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23223,6 +23278,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>Žádný vstup perem ani dotykem</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>Jednolitá barva</translation>
         </message>
     </context>
     <context>

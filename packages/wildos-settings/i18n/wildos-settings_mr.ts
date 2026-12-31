@@ -3510,6 +3510,10 @@
             <source>Videos</source>
             <translation>व्हिडिओ</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>साधे रंग</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15599,6 +15603,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>काळा</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>राखाडी</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>निळा</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>निळसर हिरवा</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>हिरवा</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>जांभळा</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>गुलाबी</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>लाल</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>नारिंगी</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>पांढरा</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>साधे रंग</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>तुमचा स्वतःचा रंग</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23208,6 +23263,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>पेन किंवा टच इनपुट नाही</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>साधा रंग</translation>
         </message>
     </context>
     <context>

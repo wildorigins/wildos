@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Shapes
 import WildOS.UI as UI
+import org.wildos.shell as WildOS
 import "Defaults.js" as Defaults
 
 // The whole top bar as boards 4.15 to 4.20 draw it: three regions, the
@@ -158,14 +159,14 @@ FocusScope {
     }
 
     // Everything drawn on the bar. With Clear there is no glass behind it,
-    // so a soft shadow keeps white text readable on a light wallpaper.
+    // so a soft shadow keeps the text readable on a busy wallpaper.
     Item {
         id: content
         anchors.fill: parent
         layer.enabled: bar.look === "clear" && !bar.preview
         layer.effect: MultiEffect {
             shadowEnabled: true
-            shadowColor: Qt.rgba(0, 0, 0, 0.75)
+            shadowColor: WildOS.TopBarSettings.onPale ? Qt.rgba(1, 1, 1, 0.6) : Qt.rgba(0, 0, 0, 0.75)
             shadowBlur: 0.35
             shadowVerticalOffset: 1
             shadowHorizontalOffset: 0

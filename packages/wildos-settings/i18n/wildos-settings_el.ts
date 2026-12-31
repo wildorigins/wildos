@@ -3510,6 +3510,10 @@
             <source>Videos</source>
             <translation>Βίντεο</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Μονόχρωμα</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15599,6 +15603,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>Μαύρο</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Γκρι</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Μπλε</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Γαλαζοπράσινο</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Πράσινο</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Μωβ</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Ροζ</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Κόκκινο</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Πορτοκαλί</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Λευκό</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Μονόχρωμα</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Δικό σας χρώμα</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23208,6 +23263,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>Δεν υπάρχει είσοδος γραφίδας ή αφής</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>Μονόχρωμο</translation>
         </message>
     </context>
     <context>

@@ -7,9 +7,13 @@
 
 namespace
 {
-constexpr QSize copySize(48, 27);
+constexpr QSize copySize(96, 54);
 // White on a background this light has a contrast of about 2 to 1.
 constexpr double paleFrom = 0.48;
+// The dark ink on one this dark has no more.
+constexpr double darkTo = 0.066;
+// White may be hard to read on this much of a name before it changes.
+constexpr double paleShare = 0.25;
 
 double linear(int channel)
 {
@@ -100,12 +104,18 @@ bool WallpaperTone::pale(const QRectF &area) const
     if (part.isEmpty()) {
         return false;
     }
-    double sum = 0;
+    // A name can lie across a pale sky and a dark hill. It takes the ink that
+    // is lost on less of it: judged by the average, one mostly on the sky
+    // stayed white (#898).
+    int whiteLost = 0;
+    int darkLost = 0;
     for (int y = part.top(); y <= part.bottom(); ++y) {
         for (int x = part.left(); x <= part.right(); ++x) {
             const QRgb pixel = m_copy.pixel(x, y);
-            sum += 0.2126 * linear(qRed(pixel)) + 0.7152 * linear(qGreen(pixel)) + 0.0722 * linear(qBlue(pixel));
+            const double light = 0.2126 * linear(qRed(pixel)) + 0.7152 * linear(qGreen(pixel)) + 0.0722 * linear(qBlue(pixel));
+            whiteLost += light > paleFrom;
+            darkLost += light < darkTo;
         }
     }
-    return sum / (part.width() * part.height()) > paleFrom;
+    return whiteLost > darkLost && whiteLost > paleShare * part.width() * part.height();
 }

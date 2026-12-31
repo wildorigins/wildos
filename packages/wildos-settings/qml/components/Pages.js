@@ -181,7 +181,7 @@ const all = {
         keywords: "theme themes look style appearance dawn orchard graphite overclock ember estuary gaming neon glass tint rgb lighting underglow glow keyboard lighting mouse lighting openrgb accent custom colour" },
     "background": { title: QT_TR_NOOP("Background"), parent: "personalisation", icon: "image", component: "BackgroundPage",
         description: QT_TR_NOOP("Pictures and your own photos"),
-        keywords: "wallpaper background desktop background desktop picture photo image change wallpaper set wallpaper dark mode wallpaper light mode wallpaper night wallpaper day wallpaper video wallpaper live wallpaper moving animated" },
+        keywords: "wallpaper background desktop background desktop picture photo image change wallpaper set wallpaper dark mode wallpaper light mode wallpaper night wallpaper day wallpaper video wallpaper live wallpaper moving animated plain colour solid colour single colour plain color solid color" },
     "colours": { title: QT_TR_NOOP("Colours"), parent: "personalisation", icon: "drop", component: "ColoursPage",
         description: QT_TR_NOOP("Accent colour"),
         keywords: "accent colour color colors highlight theme custom colour folder folders folder colour folder color icons yellow" },

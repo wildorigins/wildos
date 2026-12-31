@@ -1,3 +1,9 @@
+wildos-shell (0.1.157) trixie; urgency=medium
+
+  * The top bar can tell whether the wallpaper behind it is pale (#891).
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 20:00:00 +0000
+
 wildos-shell (0.1.156) trixie; urgency=medium
 
   * Dragging the edge between snapped windows resizes the windows on both

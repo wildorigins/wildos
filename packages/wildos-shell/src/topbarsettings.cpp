@@ -33,6 +33,11 @@ QString oneOf(const QString &value, const QStringList &allowed)
     return allowed.contains(v) ? v : allowed.first();
 }
 
+// Shared by every copy in plasmashell: the desktop and the bar may each have
+// a QML engine, and so a singleton, of their own.
+bool pale = false;
+QList<TopBarSettings *> all;
+
 const QStringList sizes = {QStringLiteral("standard"), QStringLiteral("compact")};
 const QStringList positions = {QStringLiteral("top"), QStringLiteral("left"), QStringLiteral("right")};
 const QStringList displayChoices = {QStringLiteral("same"), QStringLiteral("each")};
@@ -43,6 +48,10 @@ TopBarSettings::TopBarSettings(QObject *parent)
     : QObject(parent)
     , m_watcher(KConfigWatcher::create(config()))
 {
+    all.append(this);
+    connect(this, &QObject::destroyed, [](QObject *gone) {
+        all.removeIf([gone](TopBarSettings *each) { return static_cast<QObject *>(each) == gone; });
+    });
     connect(m_watcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
         // [TopBar][Screen eDP-1] arrives as "Screen eDP-1" under TopBar.
         if (group.name() == groupName || group.parent().name() == groupName) {
@@ -100,6 +109,22 @@ void TopBarSettings::setEditingScreen(const QString &screen)
     }
     m_editingScreen = screen;
     Q_EMIT editingScreenChanged();
+}
+
+bool TopBarSettings::onPale() const
+{
+    return pale;
+}
+
+void TopBarSettings::setOnPale(bool now)
+{
+    if (now == pale) {
+        return;
+    }
+    pale = now;
+    for (TopBarSettings *each : std::as_const(all)) {
+        Q_EMIT each->onPaleChanged();
+    }
 }
 
 QString TopBarSettings::primaryScreen() const

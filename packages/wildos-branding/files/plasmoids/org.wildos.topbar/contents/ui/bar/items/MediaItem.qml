@@ -18,7 +18,7 @@ import org.wildos.shell as WildOS
 Item {
     id: item
 
-    readonly property color barInk: WildOS.TopBarSettings.look === "taskbar" && !UI.Style.dark ? "#1c1f24" : "#ffffff"
+    readonly property color barInk: (WildOS.TopBarSettings.look === "taskbar" && !UI.Style.dark) || (WildOS.TopBarSettings.look === "clear" && WildOS.TopBarSettings.onPale) ? "#1c1f24" : "#ffffff"
 
     required property var config
     property bool compact: false
@@ -228,7 +228,7 @@ Item {
     component Control: Item {
         id: control
 
-        readonly property color barInk: WildOS.TopBarSettings.look === "taskbar" && !UI.Style.dark ? "#1c1f24" : "#ffffff"
+        readonly property color barInk: (WildOS.TopBarSettings.look === "taskbar" && !UI.Style.dark) || (WildOS.TopBarSettings.look === "clear" && WildOS.TopBarSettings.onPale) ? "#1c1f24" : "#ffffff"
 
         property string name
         property string label

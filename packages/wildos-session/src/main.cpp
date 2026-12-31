@@ -65,15 +65,15 @@ int main(int argc, char *argv[])
     QQuickWindow::setDefaultAlphaBuffer(true);
 
     QDBusConnection bus = QDBusConnection::sessionBus();
+    QQmlEngine engine;
+    Host host(&engine);
+    // Before the name, as a call that started this arrives with it.
+    bus.registerObject(objectPath, &host, QDBusConnection::ExportScriptableSlots);
     if (!bus.registerService(busName)) {
         std::fprintf(stderr, "wildos-session: already running\n");
         return 0;
     }
-
-    QQmlEngine engine;
-    Host host(&engine);
     app.installEventFilter(&host);
-    bus.registerObject(objectPath, &host, QDBusConnection::ExportScriptableSlots);
     host.loadAll();
     return app.exec();
 }

@@ -3508,6 +3508,10 @@
             <source>Videos</source>
             <translation>ビデオ</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>単色</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15591,6 +15595,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>ブラック</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>グレー</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>青</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>ティール</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>緑</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>紫</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>ピンク</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>赤</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>オレンジ</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>白</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>単色</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>独自の色</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23193,6 +23248,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>ペンまたはタッチ入力はありません</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>単色</translation>
         </message>
     </context>
     <context>

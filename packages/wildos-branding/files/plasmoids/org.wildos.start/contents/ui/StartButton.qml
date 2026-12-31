@@ -4,7 +4,6 @@ import QtQuick.Templates as T
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.private.sessions as Sessions
-import org.kde.kirigami as Kirigami
 import WildOS.UI as UI
 import org.wildos.shell as WildOS
 
@@ -273,11 +272,9 @@ MouseArea {
     // the widget's settings is shown as it is.
     readonly property var lightVariants: ["wildos-start", "wildos-start-logo"]
 
-    Kirigami.Icon {
-        anchors.centerIn: cell
-        width: Math.round(30 * button.s)
-        height: Math.round(30 * button.s)
-        roundToIconSize: false
+    UI.BarIcon {
+        parent: cell
+        iconSize: Math.round(30 * button.s)
         source: button.lightVariants.includes(Plasmoid.icon) && !UI.Style.dark ? Plasmoid.icon + "-light" : Plasmoid.icon
         scale: button.logoScale
     }

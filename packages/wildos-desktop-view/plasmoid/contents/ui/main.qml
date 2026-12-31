@@ -4,6 +4,7 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.private.containmentlayoutmanager as ContainmentLayoutManager
 import WildOS.Desktop as Desktop
+import org.wildos.shell as Shell
 
 // The Wild OS desktop containment. Plasma draws the wallpaper behind it
 // (the org.kde.image plugin set by the look-and-feel layout); everything in
@@ -127,6 +128,25 @@ ContainmentItem {
         target: root.wallpaper?.configuration ?? null
         function onValueChanged() {
             desktop.tone.refresh();
+        }
+    }
+
+    // The top bar's Clear look has only the wallpaper behind it.
+    Binding {
+        target: Shell.TopBarSettings
+        property: "onPale"
+        when: Plasmoid.screen === 0
+        restoreMode: Binding.RestoreNone
+        value: {
+            desktop.tone.revision;
+            const wallpaper = desktop.tone.wallpaper;
+            if (!wallpaper) {
+                return false;
+            }
+            const side = Shell.TopBarSettings.position;
+            return desktop.tone.pale(side === "left" ? Qt.rect(0, 0, 32, wallpaper.height)
+                : side === "right" ? Qt.rect(wallpaper.width - 32, 0, 32, wallpaper.height)
+                : Qt.rect(0, 0, wallpaper.width, 32));
         }
     }
 

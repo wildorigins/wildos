@@ -510,6 +510,12 @@ PageScroll {
                     }
                 }
 
+                UI.ProgressBar {
+                    Layout.fillWidth: true
+                    visible: openDialog.working
+                    indeterminate: true
+                }
+
                 UI.Label {
                     Layout.fillWidth: true
                     visible: text.length > 0
@@ -619,6 +625,12 @@ PageScroll {
                     Layout.fillWidth: true
                     enabled: !pinDialog.working
                     onAccepted: pinDialog.start()
+                }
+
+                UI.ProgressBar {
+                    Layout.fillWidth: true
+                    visible: pinDialog.working
+                    indeterminate: true
                 }
 
                 UI.Label {

@@ -3508,6 +3508,10 @@
             <source>Videos</source>
             <translation>Video</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Màu trơn</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15591,6 +15595,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>Đen</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Xám</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Xanh dương</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Xanh mòng két</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Xanh lá</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Tím</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Hồng</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Đỏ</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Cam</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Trắng</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Màu trơn</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Màu của riêng bạn</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23193,6 +23248,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>Không có đầu vào bút hoặc cảm ứng</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>Màu trơn</translation>
         </message>
     </context>
     <context>

@@ -1,3 +1,12 @@
+wildos-remote (0.1.34) trixie; urgency=medium
+
+  * Typing and clicking in the snippet window no longer reach the terminal
+    behind it (#885).
+  * Tab stays inside a dialog over the terminal, so a password or a command
+    can't end up being typed there.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 18:30:00 +0000
+
 wildos-remote (0.1.33) trixie; urgency=medium
 
   * F1 goes to the PC you're connected to, not to Help.

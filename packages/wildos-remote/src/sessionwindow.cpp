@@ -20,6 +20,7 @@
 #include <QQmlEngine>
 #include <QQuickItem>
 #include <QQuickWidget>
+#include <QQuickWindow>
 #include <QRegularExpression>
 #include <QShortcut>
 #include <QSplitter>
@@ -523,6 +524,36 @@ SessionWindow *SessionWindow::instance(bool create)
     return window;
 }
 
+// The layer over the terminal. A widget hands the keyboard to the next widget
+// when Tab goes past its last button, and here that is the terminal, so the
+// rest of what was typed in a dialog went to the server. While a dialog or
+// menu holds the window, Tab goes round inside it as it does everywhere else.
+class ChromeLayer : public QQuickWidget
+{
+public:
+    explicit ChromeLayer(SessionWindow *window)
+        : QQuickWidget(window)
+        , m_session(window)
+    {
+    }
+
+protected:
+    bool focusNextPrevChild(bool next) override
+    {
+        if (!m_session->chromeFull()) {
+            return QQuickWidget::focusNextPrevChild(next);
+        }
+        QQuickItem *from = quickWindow()->activeFocusItem();
+        if (QQuickItem *to = from ? from->nextItemInFocusChain(next) : nullptr) {
+            to->forceActiveFocus(next ? Qt::TabFocusReason : Qt::BacktabFocusReason);
+        }
+        return true;
+    }
+
+private:
+    SessionWindow *const m_session;
+};
+
 SessionWindow::SessionWindow()
     : QWidget(nullptr)
 {
@@ -537,7 +568,7 @@ SessionWindow::SessionWindow()
     m_stack->setAttribute(Qt::WA_TranslucentBackground);
     m_stack->setAutoFillBackground(false);
 
-    m_chrome = new QQuickWidget(this);
+    m_chrome = new ChromeLayer(this);
     m_chrome->setAttribute(Qt::WA_AlwaysStackOnTop);
     m_chrome->setAttribute(Qt::WA_TranslucentBackground);
     m_chrome->setClearColor(Qt::transparent);

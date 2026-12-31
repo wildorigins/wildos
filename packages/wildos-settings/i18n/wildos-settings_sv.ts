@@ -3510,6 +3510,10 @@
             <source>Videos</source>
             <translation>Videoklipp</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Enfärgade bakgrunder</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15599,6 +15603,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>Svart</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Grå</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Blå</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Blågrön</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Grön</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Lila</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Rosa</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Röd</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Orange</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Vit</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Enfärgade bakgrunder</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Din egen färg</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23208,6 +23263,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>Ingen inmatning med penna eller pekskärm</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>Enfärgad</translation>
         </message>
     </context>
     <context>

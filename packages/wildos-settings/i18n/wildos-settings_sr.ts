@@ -3512,6 +3512,10 @@
             <source>Videos</source>
             <translation>Видео снимци</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Једнобојне позадине</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15607,6 +15611,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>Црна</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Сива</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Плава</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Плавозелена</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Зелена</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Љубичаста</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Ружичаста</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Црвена</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Наранџаста</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Бела</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Једнобојне позадине</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Ваша сопствена боја</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23223,6 +23278,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>Нема уноса оловком или додиром</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>Једнобојно</translation>
         </message>
     </context>
     <context>

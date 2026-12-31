@@ -1,3 +1,9 @@
+wildos-protect (0.1.10) trixie; urgency=medium
+
+  * No failed service at every start where the disk isn't encrypted (#792).
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 21:30:00 +0000
+
 wildos-protect (0.1.9) trixie; urgency=medium
 
   * The disk can open without a password on a PC that shows the start-up

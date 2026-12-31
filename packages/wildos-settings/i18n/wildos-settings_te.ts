@@ -3510,6 +3510,10 @@
             <source>Videos</source>
             <translation>వీడియోలు</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>సాదా రంగులు</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15599,6 +15603,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>నలుపు</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>బూడిద</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>నీలం</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>నీలి ఆకుపచ్చ</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>ఆకుపచ్చ</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>ఊదా</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>గులాబీ</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>ఎరుపు</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>నారింజ</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>తెలుపు</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>సాదా రంగులు</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>మీ స్వంత రంగు</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23208,6 +23263,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>పెన్ లేదా టచ్ ఇన్‌పుట్ లేదు</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>సాదా రంగు</translation>
         </message>
     </context>
     <context>

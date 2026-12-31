@@ -3510,6 +3510,10 @@
             <source>Videos</source>
             <translation>Video</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Tinte unite</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15599,6 +15603,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>Nero</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Grigio</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Blu</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Verde acqua</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Verde</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Viola</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Rosa</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Rosso</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Arancione</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Bianco</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Tinte unite</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Colore personalizzato</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23208,6 +23263,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>Nessun input da penna o tocco</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>Tinta unita</translation>
         </message>
     </context>
     <context>

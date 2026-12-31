@@ -3508,6 +3508,10 @@
             <source>Videos</source>
             <translation>วิดีโอ</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>สีพื้น</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15591,6 +15595,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>สีดำ</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>เทา</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>น้ำเงิน</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>เขียวอมฟ้า</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>เขียว</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>ม่วง</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>ชมพู</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>แดง</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>ส้ม</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>ขาว</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>สีพื้น</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>สีของคุณเอง</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23193,6 +23248,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>ไม่มีการป้อนข้อมูลด้วยปากกาหรือการสัมผัส</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>สีพื้น</translation>
         </message>
     </context>
     <context>

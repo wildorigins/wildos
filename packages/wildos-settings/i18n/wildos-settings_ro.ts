@@ -3512,6 +3512,10 @@
             <source>Videos</source>
             <translation>Videoclipuri</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Culori uni</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15607,6 +15611,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>Negru</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Gri</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Albastru</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Turcoaz</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Verde</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Mov</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Roz</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Roșu</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Portocaliu</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Alb</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Culori uni</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Culoarea dvs.</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23223,6 +23278,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>Fără intrare de la stilou sau atingere</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>Culoare uni</translation>
         </message>
     </context>
     <context>

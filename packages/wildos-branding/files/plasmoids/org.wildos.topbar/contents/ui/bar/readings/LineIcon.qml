@@ -9,7 +9,7 @@ import org.wildos.shell as WildOS
 Item {
     id: icon
 
-    readonly property color barInk: WildOS.TopBarSettings.look === "taskbar" && !UI.Style.dark ? "#1c1f24" : "#ffffff"
+    readonly property color barInk: (WildOS.TopBarSettings.look === "taskbar" && !UI.Style.dark) || (WildOS.TopBarSettings.look === "clear" && WildOS.TopBarSettings.onPale) ? "#1c1f24" : "#ffffff"
 
     property string name
     property color color: Qt.alpha(barInk, 0.86)

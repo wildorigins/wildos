@@ -21,6 +21,7 @@
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQmlComponent>
+#include <QProcess>
 #include <QQuickStyle>
 #include <QQuickWindow>
 
@@ -34,6 +35,8 @@ int main(int argc, char *argv[])
     // window, and this has to be said before there is an app.
     QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
     QApplication app(argc, argv);
+    // Read now: an update that replaces the file changes what this says.
+    const QString self = QCoreApplication::applicationFilePath();
     app.setOrganizationDomain(u"wildos.org"_s);
     app.setOrganizationName(u"wildos"_s);
     app.setApplicationName(u"messages"_s);
@@ -87,5 +90,10 @@ int main(int argc, char *argv[])
     const int code = app.exec();
     // The windows go while the engine is still whole.
     delete windows;
+    // An update ended it, and WhatsApp's messages have to go on popping up.
+    if (shell->stay() && Shell::replaced()) {
+        service.unregister();
+        QProcess::startDetached(self, {u"--service"_s});
+    }
     return code;
 }

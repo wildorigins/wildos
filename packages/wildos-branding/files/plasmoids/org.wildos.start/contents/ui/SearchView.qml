@@ -213,7 +213,7 @@ FocusScope {
             .map(p => {
                 const place = p.place.length > 0 ? p.place : qsTr("Settings");
                 return { header: false, kind: "settings", src: -1, page: p.page, reveal: p.reveal, title: p.title, subtitle: place, detail: place,
-                         icon: "preferences-system", plain: "", titled: p.titled, leads: !appNamed && (p.exact || (p.titled && query.length > 3)) };
+                         icon: "preferences-system", plain: "", titled: p.titled, leads: !appNamed && (p.exact || (p.titled && (query.length > 3 || p.title.toLowerCase().startsWith(typed)))) };
             });
     }
 

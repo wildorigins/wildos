@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QHash>
 #include <QObject>
 #include <QQmlEngine>
 #include <QUrl>
@@ -27,6 +28,9 @@ public:
     void setConnected(bool on);
     bool keep() const;
     void setKeep(bool on);
+    // Pop-ups need it running, so it stays from the first sign-in unless the
+    // person has said otherwise.
+    Q_INVOKABLE void signedIn();
     bool noted() const;
     void setNoted(bool on);
     QUrl page() const;
@@ -38,13 +42,15 @@ public:
 
 Q_SIGNALS:
     void changed();
-    void popUpClicked();
+    void popUpClicked(const QString &title);
 
 private Q_SLOTS:
     void onActionInvoked(uint id, const QString &action);
     void onActivationToken(uint id, const QString &token);
+    void onClosed(uint id);
 
 private:
     explicit WhatsApp(QObject *parent);
-    uint m_popUp = 0;
+    // The pop-ups on screen, one for each chat, and what each is called.
+    QHash<uint, QString> m_popUps;
 };

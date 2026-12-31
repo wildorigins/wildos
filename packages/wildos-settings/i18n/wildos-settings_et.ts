@@ -3510,6 +3510,10 @@
             <source>Videos</source>
             <translation>Videod</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Ühevärvilised taustad</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15599,6 +15603,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>Must</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Hall</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Sinine</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Sinakasroheline</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Roheline</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Lilla</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Roosa</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Punane</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Oranž</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Valge</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Ühevärvilised taustad</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Sinu enda värv</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23208,6 +23263,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>Pliiatsi- ega puutesisendit pole</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>Ühevärviline</translation>
         </message>
     </context>
     <context>

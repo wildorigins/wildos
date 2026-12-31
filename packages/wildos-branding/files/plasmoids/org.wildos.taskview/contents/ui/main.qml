@@ -3,7 +3,6 @@ import QtQuick.Layouts
 import QtQuick.Templates as T
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
-import org.kde.kirigami as Kirigami
 import WildOS.UI as UI
 import org.wildos.shell as WildOS
 
@@ -183,11 +182,9 @@ PlasmoidItem {
             NumberAnimation { target: button; property: "glyphScale"; to: 1; duration: UI.Style.motionFast - Math.round(UI.Style.motionFast / 3); easing: UI.Style.easeOut }
         }
 
-        Kirigami.Icon {
-            anchors.centerIn: cell
-            width: Math.round(26 * root.s)
-            height: Math.round(26 * root.s)
-            roundToIconSize: false
+        UI.BarIcon {
+            parent: cell
+            iconSize: Math.round(26 * root.s)
             source: Plasmoid.icon
             scale: button.glyphScale
         }

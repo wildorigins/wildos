@@ -48,9 +48,31 @@ QString run(const QString &program, const QStringList &args)
     return process.exitCode() == 0 ? QString::fromUtf8(process.readAllStandardOutput()) : QString();
 }
 
+NetShared::Profile networkProfile(const QString &active)
+{
+    return NetShared::profile(nmValue(active, managerInterface + QStringLiteral(".Connection.Active"), QStringLiteral("Connection")).value<QDBusObjectPath>().path());
+}
+
+QString choice(const NetShared::Profile &p)
+{
+    return NetShared::dnsChoice(NetShared::profileDnsAddresses(p), p.value(QStringLiteral("ipv4")).value(QStringLiteral("ignore-auto-dns")).toBool());
+}
+
 QString unit(const QString &provider)
 {
     return QStringLiteral("wildos-dns@%1.service").arg(provider);
+}
+
+bool running(const QString &provider)
+{
+    return run(QStringLiteral("systemctl"), {QStringLiteral("is-active"), unit(provider)}).trimmed() == QLatin1String("active");
+}
+
+// What systemd-resolved really asks on this device. What was asked of it
+// earlier proves nothing: this service may have started again since.
+bool asksHere(const QString &device)
+{
+    return run(QStringLiteral("resolvectl"), {QStringLiteral("dns"), device}).contains(here);
 }
 }
 
@@ -87,32 +109,56 @@ void DnsRoad::look()
     }
     const QString activeInterface = managerInterface + QStringLiteral(".Connection.Active");
     const auto devices = NetShared::unpack<QList<QDBusObjectPath>>(nmValue(active, activeInterface, QStringLiteral("Devices")));
-    const QString path = nmValue(active, activeInterface, QStringLiteral("Connection")).value<QDBusObjectPath>().path();
-    const NetShared::Profile p = NetShared::profile(path);
+    const NetShared::Profile p = networkProfile(active);
     m_uuid = p.value(QStringLiteral("connection")).value(QStringLiteral("uuid")).toString();
     if (devices.isEmpty() || p.isEmpty()) {
         return;
     }
     // Only for a provider's servers. Those somebody typed in are asked the
     // way they were typed in.
-    const QString choice = NetShared::dnsChoice(NetShared::profileDnsAddresses(p),
-                                                p.value(QStringLiteral("ipv4")).value(QStringLiteral("ignore-auto-dns")).toBool());
-    const NetShared::DnsProvider *provider = NetShared::provider(choice);
+    const QString chosen = choice(p);
+    const NetShared::DnsProvider *provider = NetShared::provider(chosen);
     if (!provider) {
         return;
     }
     m_network = active;
     m_device = nmValue(devices.constFirst().path(), managerInterface + QStringLiteral(".Device"), QStringLiteral("Interface")).toString();
-    m_provider = choice;
+    m_provider = chosen;
     const QString first = QString::fromLatin1(provider->ipv4).section(QLatin1Char(','), 0, 0);
     m_server = NetShared::serverAddress(first);
     m_serverName = first.section(QLatin1Char('#'), 1);
+    // With their names, which their certificates are checked against.
+    m_servers.clear();
+    const QStringList addresses = NetShared::profileDnsAddresses(p);
+    for (const char *family : {provider->ipv4, provider->ipv6}) {
+        for (const QString &server : QString::fromLatin1(family).split(QLatin1Char(','))) {
+            if (addresses.contains(NetShared::serverAddress(server))) {
+                m_servers.append(server);
+            }
+        }
+    }
+    // Left behind by this service before it was started again.
+    if (asksHere(m_device)) {
+        for (const QString &one : {QStringLiteral("quad9"), QStringLiteral("cloudflare")}) {
+            if (running(one)) {
+                m_web = one;
+            }
+        }
+        if (m_web.isEmpty()) {
+            putBack();
+        }
+    }
     tryDirect();
 }
 
 void DnsRoad::tryDirect()
 {
     if (m_provider.isEmpty() || m_device.isEmpty()) {
+        return;
+    }
+    // Other servers may have been picked for this network since.
+    if (choice(networkProfile(m_network)) != m_provider) {
+        look();
         return;
     }
     const int round = m_round;
@@ -130,8 +176,6 @@ void DnsRoad::tryDirect()
             giveBack();
             m_tries = 0;
             m_again.start(lookAfter);
-        } else if (m_web == m_provider) {
-            m_again.start(backAfter);
         } else {
             tryWeb(m_provider);
         }
@@ -160,8 +204,11 @@ void DnsRoad::tryWeb(const QString &provider)
             return;
         }
         if (code == 0) {
-            takeWeb(provider);
-            m_again.start(backAfter);
+            if (takeWeb(provider)) {
+                m_again.start(backAfter);
+            } else {
+                failed();
+            }
         } else if (provider == m_provider && !backup().isEmpty()) {
             tryWeb(backup());
         } else {
@@ -204,24 +251,46 @@ QString DnsRoad::backup() const
     return {};
 }
 
-void DnsRoad::takeWeb(const QString &provider)
+bool DnsRoad::takeWeb(const QString &provider)
 {
-    if (m_web == provider) {
-        return;
+    if (m_web == provider && running(provider) && asksHere(m_device)) {
+        return true;
     }
     // Both would listen in the same place.
-    if (!m_web.isEmpty()) {
+    if (!m_web.isEmpty() && m_web != provider) {
         run(QStringLiteral("systemctl"), {QStringLiteral("stop"), unit(m_web)});
     }
     run(QStringLiteral("systemctl"), {QStringLiteral("start"), unit(provider)});
+    const bool changed = m_web != provider;
+    m_web = provider;
+    if (!running(provider)) {
+        qWarning("wildos-dns did not start");
+        // Nothing listens there, so nothing may ask there.
+        if (asksHere(m_device)) {
+            putBack();
+        }
+        m_web.clear();
+        return false;
+    }
     run(QStringLiteral("resolvectl"), {QStringLiteral("dns"), m_device, here});
     run(QStringLiteral("resolvectl"), {QStringLiteral("dnsovertls"), m_device, QStringLiteral("no")});
-    if (provider == m_provider) {
+    if (!changed) {
+        qInfo("Encrypted DNS over HTTPS had stopped, so it was started again");
+    } else if (provider == m_provider) {
         qInfo("This network blocks encrypted DNS on its own port, so it goes over HTTPS");
     } else {
         qInfo("%s does not answer, so %s does, encrypted, until it is back", qPrintable(m_provider), qPrintable(provider));
     }
-    m_web = provider;
+    return true;
+}
+
+// The network's own servers again. NetworkManager's reapply says it worked
+// but passes nothing on when its own settings haven't changed, and they
+// haven't, so systemd-resolved is told directly.
+void DnsRoad::putBack()
+{
+    run(QStringLiteral("resolvectl"), QStringList{QStringLiteral("dnsovertls"), m_device, QStringLiteral("yes")});
+    run(QStringLiteral("resolvectl"), QStringList{QStringLiteral("dns"), m_device} + m_servers);
 }
 
 void DnsRoad::giveBack()
@@ -229,7 +298,14 @@ void DnsRoad::giveBack()
     if (m_web.isEmpty()) {
         return;
     }
-    run(QStringLiteral("nmcli"), {QStringLiteral("device"), QStringLiteral("reapply"), m_device});
+    // On another network by now, NetworkManager has given it servers already.
+    if (asksHere(m_device)) {
+        putBack();
+        if (asksHere(m_device)) {
+            qWarning("Could not put encrypted DNS back on its own port yet");
+            return;
+        }
+    }
     run(QStringLiteral("systemctl"), {QStringLiteral("stop"), unit(m_web)});
     m_web.clear();
     qInfo("Encrypted DNS is back on its own port");

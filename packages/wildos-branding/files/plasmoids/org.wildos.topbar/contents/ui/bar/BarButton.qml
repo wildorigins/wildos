@@ -14,8 +14,9 @@ import org.wildos.shell as WildOS
 Item {
     id: button
 
-    // Dark text and icons on the Taskbar look's light bar in light mode.
-    readonly property color barInk: WildOS.TopBarSettings.look === "taskbar" && !UI.Style.dark ? "#1c1f24" : "#ffffff"
+    // Dark text and icons on the Taskbar look's light bar in light mode, and on
+    // a Clear bar over a pale wallpaper.
+    readonly property color barInk: (WildOS.TopBarSettings.look === "taskbar" && !UI.Style.dark) || (WildOS.TopBarSettings.look === "clear" && WildOS.TopBarSettings.onPale) ? "#1c1f24" : "#ffffff"
 
     default property alias content: row.data
 
@@ -31,13 +32,16 @@ Item {
     property real spacing: 6
     // Search is a fixed 26px square (22 in Compact) with no padding.
     property real fixedWidth: 0
+    // How far the button answers past its plate, so pushing the pointer against
+    // the edge of the screen still lands on it, as on the taskbar.
+    readonly property real reach: compact ? 2 : 4
     property string tip: ""
     // A right click goes to the bar (its menu offers Edit the top bar and
     // Remove) unless the item has a menu of its own and sets this.
     property bool ownMenu: false
 
     readonly property real itemHeight: compact ? 20 : 24
-    readonly property bool hovered: hover.hovered
+    readonly property bool hovered: hover.hovered || edgeHover.hovered
     readonly property bool pressed: mouse.pressed
 
     readonly property color ink: barInk
@@ -69,6 +73,10 @@ Item {
     MouseArea {
         id: mouse
         anchors.fill: parent
+        anchors.topMargin: button.vertical ? 0 : -button.reach
+        anchors.bottomMargin: anchors.topMargin
+        anchors.leftMargin: button.vertical ? -button.reach : 0
+        anchors.rightMargin: anchors.leftMargin
         enabled: !button.preview
         acceptedButtons: button.ownMenu ? Qt.LeftButton | Qt.RightButton : Qt.LeftButton
         onClicked: mouse => {
@@ -80,9 +88,19 @@ Item {
         }
     }
 
+
     HoverHandler {
         id: hover
         enabled: !button.preview
+    }
+
+    Item {
+        anchors.fill: mouse
+
+        HoverHandler {
+            id: edgeHover
+            enabled: !button.preview
+        }
     }
 
     Row {

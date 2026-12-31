@@ -3510,6 +3510,10 @@
             <source>Videos</source>
             <translation>Mga Video</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Mga simpleng kulay</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15599,6 +15603,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>Itim</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Abo</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Asul</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Teal</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Berde</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Lila</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Rosas</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Pula</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Kahel</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Puti</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Mga simpleng kulay</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Sarili mong kulay</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23208,6 +23263,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>Walang pen o touch input</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>Simpleng kulay</translation>
         </message>
     </context>
     <context>

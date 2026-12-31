@@ -72,15 +72,20 @@ void Shell::setStay(bool stay)
     }
 }
 
+bool Shell::replaced()
+{
+    return QFile::symLinkTarget(u"/proc/self/exe"_s).endsWith(" (deleted)"_L1);
+}
+
 void Shell::rest()
 {
-    // An update put another version in place: opening it again has to bring
-    // that one and not this. The moment is for the panel to leave.
-    const bool replaced = QFile::symLinkTarget(u"/proc/self/exe"_s).endsWith(" (deleted)"_L1);
-    if (m_shown || (m_stay && !replaced)) {
+    // After an update, opening it again has to bring the new version and not
+    // this one. The moment is for the panel to leave.
+    const bool old = replaced();
+    if (m_shown || (m_stay && !old)) {
         m_end.stop();
     } else {
-        m_end.start(replaced ? std::chrono::seconds(1) : std::chrono::minutes(2));
+        m_end.start(old ? std::chrono::seconds(1) : std::chrono::minutes(2));
     }
 }
 

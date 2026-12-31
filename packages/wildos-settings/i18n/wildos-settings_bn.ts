@@ -3510,6 +3510,10 @@
             <source>Videos</source>
             <translation>ভিডিও</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>একরঙা</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15599,6 +15603,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>কালো</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>ধূসর</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>নীল</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>টিল</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>সবুজ</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>বেগুনি</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>গোলাপি</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>লাল</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>কমলা</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>সাদা</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>একরঙা</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>আপনার নিজের রং</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23208,6 +23263,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>কোনো পেন বা টাচ ইনপুট নেই</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>একরঙা</translation>
         </message>
     </context>
     <context>

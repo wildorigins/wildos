@@ -1,3 +1,17 @@
+wildos-desktop-view (0.1.53) trixie; urgency=medium
+
+  * An icon's name takes the colour that reads best on what is behind the
+    name itself (#898).
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 22:00:00 +0000
+
+wildos-desktop-view (0.1.52) trixie; urgency=medium
+
+  * A selected icon stands out on a pale wallpaper whatever the accent
+    colour (#889).
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 20:00:00 +0000
+
 wildos-desktop-view (0.1.51) trixie; urgency=medium
 
   * A shortcut to an app can be renamed: the link takes the name, and one

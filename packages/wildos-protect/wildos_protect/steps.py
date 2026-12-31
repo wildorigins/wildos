@@ -860,6 +860,10 @@ def lockdown_release():
     means the lockdown password or the recovery key was typed."""
     conf = strength.settings(CONF)
     active = conf.get("lockdown_active", "")
+    if not check.root_luks().get("encrypted"):
+        # Protect this PC has more to it than the disk, so it can be set up
+        # on one that isn't encrypted. There is nothing to open there.
+        return
     device = _device()
     for tid, tok in _tokens(device).items():
         if tok.get("type", "").startswith(PARKED):

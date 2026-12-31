@@ -9,7 +9,7 @@ import org.wildos.shell as WildOS
 Item {
     id: ring
 
-    readonly property color barInk: WildOS.TopBarSettings.look === "taskbar" && !UI.Style.dark ? "#1c1f24" : "#ffffff"
+    readonly property color barInk: (WildOS.TopBarSettings.look === "taskbar" && !UI.Style.dark) || (WildOS.TopBarSettings.look === "clear" && WildOS.TopBarSettings.onPale) ? "#1c1f24" : "#ffffff"
 
     // 0 to 1.
     property real value: 0

@@ -7,7 +7,7 @@ import org.wildos.shell as WildOS
 UI.Label {
     id: reading
 
-    readonly property color barInk: WildOS.TopBarSettings.look === "taskbar" && !UI.Style.dark ? "#1c1f24" : "#ffffff"
+    readonly property color barInk: (WildOS.TopBarSettings.look === "taskbar" && !UI.Style.dark) || (WildOS.TopBarSettings.look === "clear" && WildOS.TopBarSettings.onPale) ? "#1c1f24" : "#ffffff"
 
     property bool figures: false
     // The widest this value gets, as a string or a list of strings: the

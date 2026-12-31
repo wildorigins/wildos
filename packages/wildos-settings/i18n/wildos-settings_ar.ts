@@ -3518,6 +3518,10 @@
             <source>Videos</source>
             <translation>مقاطع الفيديو</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>ألوان سادة</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15631,6 +15635,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>أسود</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>رمادي</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>أزرق</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>أزرق مخضر</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>أخضر</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>بنفسجي</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>وردي</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>أحمر</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>برتقالي</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>أبيض</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>ألوان سادة</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>لونك الخاص</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23268,6 +23323,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>لا يوجد إدخال بالقلم أو اللمس</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>لون سادة</translation>
         </message>
     </context>
     <context>

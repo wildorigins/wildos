@@ -1,3 +1,25 @@
+wildos-settings (0.1.398) trixie; urgency=medium
+
+  * Virtual machines keep the network address they were given, so Proxmox
+    with its firewall on lets them online (#815).
+  * Encrypted DNS: after going over HTTPS for a while, the network's own
+    servers are really put back before wildos-dns stops, so names keep being
+    found. A fallback that stops is started again.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 20:00:00 +0000
+
+wildos-settings (0.1.397) trixie; urgency=medium
+
+  * The desktop background can be a plain colour (#886).
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 19:00:00 +0000
+
+wildos-settings (0.1.396) trixie; urgency=medium
+
+  * A moving bar while the TPM is being set up, which can take minutes (#865).
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 18:30:00 +0000
+
 wildos-settings (0.1.395) trixie; urgency=medium
 
   * Default apps shows Pictures for photos.

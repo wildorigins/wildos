@@ -1,3 +1,12 @@
+wildos-messages (0.1.12) trixie; urgency=medium
+
+  * WhatsApp messages pop up with Messages closed. It keeps running from the
+    first sign-in, and can be turned off in Messages' settings.
+  * Each WhatsApp chat has its own pop-up. A new one replaced the last.
+  * WhatsApp starts again by itself after an update.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 17:00:00 +0000
+
 wildos-messages (0.1.11) trixie; urgency=medium
 
   * Signal, Telegram and WhatsApp always have their tab. One that is not

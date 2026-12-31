@@ -20,6 +20,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QGuiApplication>
+#include <QImage>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -29,6 +30,7 @@
 #include <QOpenGLFunctions>
 #include <QProcess>
 #include <QRegularExpression>
+#include <QSaveFile>
 #include <QScreen>
 #include <QSet>
 #include <QStandardPaths>
@@ -718,8 +720,44 @@ void System::readWallpaper()
     Q_EMIT wallpaperChanged();
 }
 
+static QString plainColourFolder()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos/plain-colours");
+}
+
+QString System::plainWallpaper(const QColor &colour) const
+{
+    if (!colour.isValid()) {
+        return {};
+    }
+    const QString path = QStringLiteral("%1/%2.png").arg(plainColourFolder(), colour.name(QColor::HexRgb).mid(1));
+    if (QFileInfo(path).size() > 0) {
+        return path;
+    }
+    QImage image(1920, 1080, QImage::Format_RGB32);
+    image.fill(colour);
+    QDir().mkpath(plainColourFolder());
+    QSaveFile file(path);
+    if (!file.open(QIODevice::WriteOnly) || !image.save(&file, "PNG") || !file.commit()) {
+        return {};
+    }
+    return path;
+}
+
+QColor System::plainColour(const QString &path) const
+{
+    const QFileInfo info(WallpaperPair::plainPath(path));
+    if (info.path() != plainColourFolder()) {
+        return {};
+    }
+    return QColor::fromString(QLatin1Char('#') + info.completeBaseName());
+}
+
 QString System::wallpaperName() const
 {
+    if (!m_slideshow && plainColour(m_wallpaper).isValid()) {
+        return tr("Plain colour");
+    }
     if (m_slideshow && !m_slideshowFolder.isEmpty()) {
         return tr("Photos from %1").arg(QFileInfo(m_slideshowFolder).fileName());
     }

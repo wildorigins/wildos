@@ -3508,6 +3508,10 @@
             <source>Videos</source>
             <translation>Videók</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Egyszínű hátterek</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15591,6 +15595,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>Fekete</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Szürke</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Kék</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Kékeszöld</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Zöld</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Lila</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Rózsaszín</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Piros</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Narancs</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Fehér</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Egyszínű hátterek</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Saját szín</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23193,6 +23248,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>Nincs toll- vagy érintéses bevitel</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>Egyszínű</translation>
         </message>
     </context>
     <context>

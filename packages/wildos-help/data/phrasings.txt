@@ -1162,6 +1162,9 @@ can i use a video as my wallpaper
 one wallpaper for light mode and another for dark
 looping video on the desktop
 set a day and a night background
+solid colour background
+black desktop with no picture
+just one colour instead of a wallpaper
 
 [page:colours]
 change accent colour

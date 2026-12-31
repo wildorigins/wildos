@@ -3510,6 +3510,10 @@
             <source>Videos</source>
             <translation>வீடியோக்கள்</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>ஒரே நிறங்கள்</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15599,6 +15603,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>கருப்பு</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>சாம்பல்</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>நீலம்</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>நீலப்பச்சை</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>பச்சை</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>ஊதா</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>இளஞ்சிவப்பு</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>சிவப்பு</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>ஆரஞ்சு</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>வெள்ளை</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>ஒரே நிறங்கள்</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>உங்கள் சொந்த நிறம்</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23208,6 +23263,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>பேனா அல்லது தொடு உள்ளீடு இல்லை</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>ஒரே நிறம்</translation>
         </message>
     </context>
     <context>

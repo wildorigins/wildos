@@ -26,6 +26,27 @@ ColumnLayout {
     // its count changing, and after Clear all the card stayed on "You're
     // all caught up" with a new notification behind it.
     readonly property bool empty: newestFirst.count === 0
+    // The last ones are on their way out: the empty state comes in while they
+    // go. Waiting for them left a bare card in between (#894).
+    property bool emptying: false
+    readonly property bool emptyShown: empty || emptying
+    onEmptyChanged: if (empty) emptying = false
+    Timer {
+        id: emptyingTimer
+        // As a notification leaving fades from sight. Any sooner and the words
+        // lie across it.
+        readonly property int lead: Math.round(UI.Style.motionNormal * 0.9)
+        onTriggered: card.emptying = !card.empty
+    }
+    function emptyAfter(delay: int): void {
+        emptyingTimer.interval = delay + emptyingTimer.lead;
+        emptyingTimer.restart();
+    }
+    // Something stayed after all, or a new one came while the last ones went.
+    function notEmptying(): void {
+        emptyingTimer.stop();
+        emptying = false;
+    }
 
     // Newest at the top. Plasma's model keeps arrival order here, so the
     // card sorts by the time each notification was sent.
@@ -67,7 +88,10 @@ ColumnLayout {
 
     Connections {
         target: newestFirst
-        function onRowsInserted() { regroupTimer.restart(); }
+        function onRowsInserted() {
+            card.notEmptying();
+            regroupTimer.restart();
+        }
         function onRowsRemoved() { regroupTimer.restart(); }
         function onRowsMoved() { regroupTimer.restart(); }
         function onLayoutChanged() { regroupTimer.restart(); }
@@ -127,6 +151,9 @@ ColumnLayout {
         clearing = true;
         let left = leaving.length;
         const emptying = leaving.length === history.count;
+        if (emptying) {
+            emptyAfter(Math.min(leaving.length - 1, 8) * 30);
+        }
         leaving.forEach((entry, i) => entry.leave(Math.min(i, 8) * 30, !emptying, () => {
             if (--left === 0) {
                 card.clock.clearAll();
@@ -325,7 +352,7 @@ ColumnLayout {
         Layout.preferredHeight: swap.running ? from + (natural - from) * progress : natural
         clip: swap.running
 
-        readonly property real natural: card.empty
+        readonly property real natural: card.emptyShown
             ? emptyState.y + emptyState.implicitHeight + 2
             : scroller.natural
         property real from: 0
@@ -343,7 +370,7 @@ ColumnLayout {
 
         Connections {
             target: card
-            function onEmptyChanged() {
+            function onEmptyShownChanged() {
                 if (!card.clock.expanded) {
                     return;
                 }
@@ -440,7 +467,16 @@ ColumnLayout {
                                 onReplyRequested: card.clock.replyInPopup(entry.snapshot())
                                 // The last one does not close up first: the card eases
                                 // straight from it to the empty state.
-                                onCloseRequested: leave(0, card.history.count > 1, () => card.clock.closeNotification(card.history, entry.sourceIndex()))
+                                onCloseRequested: {
+                                    if (leaving) {
+                                        return;
+                                    }
+                                    const last = card.history.count <= 1;
+                                    if (last) {
+                                        card.emptyAfter(0);
+                                    }
+                                    leave(0, !last, () => card.clock.closeNotification(card.history, entry.sourceIndex()));
+                                }
 
                                 // Leaving, as on Windows: it slides off to the
                                 // right as it fades, then the gap closes up.
@@ -486,6 +522,7 @@ ColumnLayout {
                                 // A notification that stays (a running job, or one
                                 // the app keeps) comes back into place.
                                 function settle(): void {
+                                    card.notEmptying();
                                     leaveAnim.stop();
                                     enterAnim.stop();
                                     stayed.stop();
@@ -543,7 +580,7 @@ ColumnLayout {
         // change what may notify.
         ColumnLayout {
             id: emptyState
-            visible: card.empty
+            visible: card.emptyShown
             // It fades in with a small rise as the card eases down to it.
             y: 14
             width: body.width

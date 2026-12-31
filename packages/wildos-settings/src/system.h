@@ -276,6 +276,11 @@ public:
     Q_INVOKABLE QVariantList wallpapers() const;
     Q_INVOKABLE QString thumbnail(const QString &path) const;
     Q_INVOKABLE void setWallpaper(const QString &path);
+    // A picture of one colour, made the first time it is asked for, so
+    // everything that shows or follows the wallpaper takes it as any other.
+    Q_INVOKABLE QString plainWallpaper(const QColor &colour) const;
+    // The colour a wallpaper is a plain picture of, or an invalid one.
+    Q_INVOKABLE QColor plainColour(const QString &path) const;
     Q_INVOKABLE void setModeWallpapers(bool on);
     Q_INVOKABLE void setModeWallpaper(bool light, const QString &path);
     // Tries the video, then sets it like a picture. videoRefused says why

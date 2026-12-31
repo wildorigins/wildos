@@ -1,3 +1,24 @@
+wildos-branding (0.1.385) trixie; urgency=medium
+
+  * Search in Start: a page of Settings whose name starts with what was typed
+    comes before apps that only match on a keyword (#893).
+  * Notifications: the empty state comes in while the last ones leave (#894).
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 21:00:00 +0000
+
+wildos-branding (0.1.384) trixie; urgency=medium
+
+  * Text on the top bar's Clear look turns dark on a pale wallpaper (#891),
+    and its buttons answer right up to the edge of the screen (#890).
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 20:00:00 +0000
+
+wildos-branding (0.1.383) trixie; urgency=medium
+
+  * The Start and Task view icons are sharp at 125% and other scales (#881).
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 18:30:00 +0000
+
 wildos-branding (0.1.382) trixie; urgency=medium
 
   * Photos open in Pictures, which takes over the pins Gwenview had, and

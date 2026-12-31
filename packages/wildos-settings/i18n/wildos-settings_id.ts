@@ -3508,6 +3508,10 @@
             <source>Videos</source>
             <translation>Video</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Warna polos</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15591,6 +15595,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>Hitam</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Abu-abu</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Biru</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Hijau kebiruan</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Hijau</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Ungu</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Merah muda</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Merah</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Oranye</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Putih</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Warna polos</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Warna Anda sendiri</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23193,6 +23248,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>Tidak ada input pena atau sentuh</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>Warna polos</translation>
         </message>
     </context>
     <context>

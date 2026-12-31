@@ -3512,6 +3512,10 @@
             <source>Videos</source>
             <translation>Відео</translation>
         </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Суцільні кольори</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15607,6 +15611,57 @@
         </message>
     </context>
     <context>
+        <name>PlainColours</name>
+        <message>
+            <source>Black</source>
+            <translation>Чорний</translation>
+        </message>
+        <message>
+            <source>Grey</source>
+            <translation>Сірий</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Синій</translation>
+        </message>
+        <message>
+            <source>Teal</source>
+            <translation>Бірюзовий</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Зелений</translation>
+        </message>
+        <message>
+            <source>Purple</source>
+            <translation>Фіолетовий</translation>
+        </message>
+        <message>
+            <source>Pink</source>
+            <translation>Рожевий</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Червоний</translation>
+        </message>
+        <message>
+            <source>Orange</source>
+            <translation>Помаранчевий</translation>
+        </message>
+        <message>
+            <source>White</source>
+            <translation>Білий</translation>
+        </message>
+        <message>
+            <source>Plain colours</source>
+            <translation>Суцільні кольори</translation>
+        </message>
+        <message>
+            <source>Your own colour</source>
+            <translation>Ваш власний колір</translation>
+        </message>
+    </context>
+    <context>
         <name>PowerAdvancedPage</name>
         <message>
             <source>On battery power, pressing the power button will</source>
@@ -23223,6 +23278,10 @@
         <message>
             <source>No pen or touch input</source>
             <translation>Немає введення пером чи дотиком</translation>
+        </message>
+        <message>
+            <source>Plain colour</source>
+            <translation>Суцільний колір</translation>
         </message>
     </context>
     <context>

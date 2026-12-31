@@ -31,7 +31,8 @@ private Q_SLOTS:
 private:
     void tryDirect();
     void tryWeb(const QString &provider);
-    void takeWeb(const QString &provider);
+    bool takeWeb(const QString &provider);
+    void putBack();
     void failed();
     QString backup() const;
     void giveBack();
@@ -42,6 +43,8 @@ private:
     QString m_provider;
     QString m_server;
     QString m_serverName;
+    // Every address the network's profile names, for putting them back.
+    QStringList m_servers;
     // Who answers over HTTPS now, empty while the usual road is open.
     QString m_web;
     int m_tries = 0;

@@ -39,8 +39,10 @@ Item {
         if (!tile.parent || !view.tone.wallpaper) {
             return false;
         }
-        const at = tile.parent.mapToItem(view.tone.wallpaper, posX, posY + 15 + view.iconSize);
-        return view.tone.pale(Qt.rect(at.x, at.y, width, view.lineHeight * 2));
+        // Only what the name covers.
+        const wide = Math.min(label.width, label.contentWidth);
+        const at = tile.parent.mapToItem(view.tone.wallpaper, posX + (width - wide) / 2, posY + 15 + view.iconSize);
+        return view.tone.pale(Qt.rect(at.x, at.y, wide, label.height));
     }
 
     x: posX
@@ -59,11 +61,16 @@ Item {
         id: plate
         anchors.fill: parent
         radius: 10
-        color: tile.selected || tile.dragHover ? UI.Style.fillSelected(0.28, 0.28)
+        // On a pale wallpaper the light plate and an accent of nearly the same
+        // colour both vanish, so the plate darkens instead.
+        color: tile.onPale ? Qt.rgba(0, 0, 0, tile.selected || tile.dragHover ? 0.16 : hover.containsMouse ? 0.08 : 0)
+            : tile.selected || tile.dragHover ? UI.Style.fillSelected(0.28, 0.28)
             : hover.containsMouse ? UI.Style.fillSubtle(0.14, 0.14)
             : Qt.alpha(UI.Style.fillSubtle(0.14, 0.14), 0)
         border.width: 1
-        border.color: tile.selected || tile.dragHover ? Qt.rgba(tile.accentText.r, tile.accentText.g, tile.accentText.b, 0.55)
+        border.color: tile.onPale && (tile.selected || tile.dragHover) ? Qt.rgba(0, 0, 0, 0.42)
+            : tile.onPale && (hover.containsMouse || (tile.current && tile.view.keyboardUsed)) ? Qt.rgba(0, 0, 0, 0.24)
+            : tile.selected || tile.dragHover ? Qt.rgba(tile.accentText.r, tile.accentText.g, tile.accentText.b, 0.55)
             : hover.containsMouse || (tile.current && tile.view.keyboardUsed) ? Qt.rgba(tile.accentText.r, tile.accentText.g, tile.accentText.b, 0.30)
             : "transparent"
         Behavior on color {

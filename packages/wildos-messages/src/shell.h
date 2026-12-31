@@ -32,6 +32,8 @@ public:
     void setShown(bool shown);
     bool stay() const { return m_stay; }
     void setStay(bool stay);
+    // Whether an update put another version in place of this one.
+    static bool replaced();
 
     // Covers the work area above the windows. To be called before the
     // window is first shown.

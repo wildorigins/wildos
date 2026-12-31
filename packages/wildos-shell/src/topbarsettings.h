@@ -47,6 +47,9 @@ class TopBarSettings : public QObject
     // The connector name of the screen whose bar is being edited, or empty.
     // The bar sets it; the panel reads it to make that bar 42px tall.
     Q_PROPERTY(QString editingScreen READ editingScreen WRITE setEditingScreen NOTIFY editingScreenChanged)
+    // Whether the wallpaper behind a Clear bar is too light for white text.
+    // The desktop says so; the bar's window can't see what is behind it.
+    Q_PROPERTY(bool onPale READ onPale WRITE setOnPale NOTIFY onPaleChanged)
     Q_PROPERTY(QString primaryScreen READ primaryScreen NOTIFY primaryScreenChanged)
 
 public:
@@ -63,6 +66,8 @@ public:
     QString editingScreen() const { return m_editingScreen; }
     void setEditingScreen(const QString &screen);
     QString primaryScreen() const;
+    bool onPale() const;
+    void setOnPale(bool pale);
 
     // The parsed layout for the bar on a screen, or null when there is none
     // or it cannot be read (the bar then uses its default layout).
@@ -104,6 +109,7 @@ Q_SIGNALS:
     void revisionChanged();
     void editingScreenChanged();
     void primaryScreenChanged();
+    void onPaleChanged();
 
 private:
     void read();
