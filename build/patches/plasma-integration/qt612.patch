@@ -1,4 +1,5 @@
-Description: Build with Qt 6.12, which renamed a private header and dropped an argument
+Description: Build with Qt 6.12, which renamed a private header, dropped an argument
+ and wants its private parts asked for by name
 Author: Wild OS Developers <dev@wildos.io>
 
 diff -ruN a/qt6/src/platformtheme/kdeplatformtheme.h b/qt6/src/platformtheme/kdeplatformtheme.h
@@ -25,3 +26,16 @@ diff -ruN a/qt6/src/platformtheme/kfontsettingsdata.cpp b/qt6/src/platformtheme/
  
      if (qobject_cast<QApplication *>(QCoreApplication::instance())) {
          QApplication::setFont(*font(KFontSettingsData::GeneralFont));
+diff -ruN a/qt6/CMakeLists.txt b/qt6/CMakeLists.txt
+--- a/qt6/CMakeLists.txt	2026-12-31 21:59:03.314156501 +0000
++++ b/qt6/CMakeLists.txt	2026-12-31 21:59:03.318215551 +0000
+@@ -5,6 +5,9 @@
+ 
+ find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED Widgets DBus QuickControls2 WaylandClient)
+ find_package(Qt6Gui ${QT_MIN_VERSION} CONFIG REQUIRED Private)
++if (Qt6Gui_VERSION VERSION_GREATER_EQUAL "6.10.0")
++    find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED GuiPrivate)
++endif()
+ 
+ # https://bugreports.qt.io/browse/QTBUG-114706
+ add_library(Qt::Core ALIAS Qt6::Core)
