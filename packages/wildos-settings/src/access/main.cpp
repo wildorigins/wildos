@@ -9,6 +9,9 @@
 //                                       sticky-keys, for the lock and
 //                                       sign-in screens, where global
 //                                       shortcuts do not reach
+//   wildos-access show on-screen-keyboard
+//                                       brings the keyboard up, for its
+//                                       entry in Start
 //   wildos-access zoom in|out|reset     the magnifier, for the sign-in
 //                                       screen
 //   wildos-access restore               starts the screen reader if it was
@@ -121,6 +124,8 @@ int main(int argc, char **argv)
             AccessCore::setStickyKeys(!AccessCore::stickyKeys());
         }
         finish();
+    } else if (command == QLatin1String("show") && what == QLatin1String("on-screen-keyboard")) {
+        AccessCore::setOnScreenKeyboard(true, &app, finish);
     } else if (command == QLatin1String("zoom") && (what == QLatin1String("in") || what == QLatin1String("out") || what == QLatin1String("reset"))) {
         AccessCore::zoom(what);
         finish();
@@ -128,7 +133,7 @@ int main(int argc, char **argv)
         AccessCore::restoreScreenReader();
         finish();
     } else {
-        qWarning("Usage: wildos-access [toggle high-contrast|screen-reader|sticky-keys] [zoom in|out|reset] [restore]");
+        qWarning("Usage: wildos-access [toggle high-contrast|screen-reader|sticky-keys] [show on-screen-keyboard] [zoom in|out|reset] [restore]");
         return 2;
     }
     return app.exec();

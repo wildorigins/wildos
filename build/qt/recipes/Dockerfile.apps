@@ -1,0 +1,4 @@
+FROM debian:trixie
+RUN printf 'deb http://deb.debian.org/debian trixie main\ndeb-src http://deb.debian.org/debian trixie main\ndeb http://deb.debian.org/debian-security trixie-security main\ndeb-src http://deb.debian.org/debian-security trixie-security main\ndeb http://deb.debian.org/debian trixie-backports main\n' > /etc/apt/sources.list; rm -f /etc/apt/sources.list.d/*
+RUN apt-get update -q && apt-get install -y -q --no-install-recommends build-essential dpkg-dev devscripts equivs fakeroot ccache debhelper pkg-kde-tools ca-certificates xz-utils locales
+RUN mkdir -p /wl && cd /wl && apt-get download -q -t trixie-backports libwayland-dev libwayland-bin libwayland-client0 libwayland-server0 libwayland-cursor0 libwayland-egl1 wayland-protocols && ls /wl

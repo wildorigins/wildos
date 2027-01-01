@@ -1,3 +1,11 @@
+wildos-files (0.1.124) trixie; urgency=medium
+
+  * A cloud drive that has stopped answering no longer keeps the PC awake (#955).
+    It connects again after waking.
+  * Stopping a cloud drive is no longer recorded as a failure.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 22:08:01 +0000
+
 wildos-files (0.1.123) trixie; urgency=medium
 
   * A tap on a touch screen no longer counts as a click of the right, middle

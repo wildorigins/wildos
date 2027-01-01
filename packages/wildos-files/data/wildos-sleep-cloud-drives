@@ -1,0 +1,53 @@
+#!/bin/sh
+# Lets the PC sleep while an app is reading a cloud drive. The network goes
+# down before this runs, so an answer that hasn't come yet may never come,
+# and the kernel can't freeze an app that is waiting for one: it gives up
+# after 20 seconds and the PC stays awake.
+#
+# A cloud drive still holding someone up after two seconds is cut off, which
+# ends the wait with an error. rclone doesn't notice and goes on with a
+# folder nobody can open, so its service starts again after waking. Changes
+# not uploaded yet are in rclone's cache and go up then.
+#
+# systemd-sleep runs this with $1 = pre or post.
+
+connections=${WILDOS_FUSE:-/sys/fs/fuse/connections}
+mounts=${WILDOS_MOUNTINFO:-/proc/self/mountinfo}
+cut=${WILDOS_CLOUD_CUT:-/run/wildos-cloud-cut}
+
+# "ID UID REMOTE" of each rclone mount with someone waiting. A mount's device
+# number is its name in $connections.
+stuck() {
+    awk '{
+        for (i = 7; i <= NF; i++) if ($i == "-") break
+        if ($(i + 1) != "fuse.rclone" || !match($(i + 3), /user_id=[0-9]+/)) next
+        uid = substr($(i + 3), RSTART + 8, RLENGTH - 8)
+        split($3, n, ":"); remote = $(i + 2); sub(/:.*/, "", remote)
+        print n[1] * 1048576 + n[2], uid, remote
+    }' "$mounts" | sort -u | while read -r id uid remote; do
+        [ "$(cat "$connections/$id/waiting" 2>/dev/null || echo 0)" -gt 0 ] && echo "$id $uid $remote"
+    done
+}
+
+case $1 in
+pre)
+    for _ in 1 2 3 4 5 6 7 8; do
+        [ -n "$(stuck)" ] || exit 0
+        sleep 0.25
+    done
+    stuck > "$cut"
+    while read -r id uid remote; do
+        echo "Cutting off a cloud drive that doesn't answer, so the PC can sleep"
+        echo 1 > "$connections/$id/abort"
+    done < "$cut" ;;
+post)
+    [ -e "$cut" ] || exit 0
+    while read -r id uid remote; do
+        user=$(id -nu "$uid" 2>/dev/null) || continue
+        # A unit of its own, as the person's systemd may still be frozen here.
+        systemd-run --quiet --collect --no-block \
+            systemctl --user --machine="$user@.host" try-restart "wildos-cloud@$remote.service"
+    done < "$cut"
+    rm -f "$cut" ;;
+esac
+exit 0

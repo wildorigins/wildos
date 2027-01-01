@@ -1,0 +1,9 @@
+sed -i 's/struct ScalableFollowsColorEntry : public ScalableEntry/struct ScalableFollowsColorEntry : public QIconLoaderEngineEntry/; /^struct ScalableFollowsColorEntry/,/^};/s/^};/    QIcon svgIcon;\n};/' src/xdgiconloader/xdgiconloader_p.h
+python3 - <<'P'
+p='src/xdgiconloader/xdgiconloader.cpp'
+s=open(p).read()
+a='std::unique_ptr<ScalableEntry> iconEntry = (followColorScheme() && theme.followsColorScheme()) ? std::make_unique<ScalableFollowsColorEntry>() : std::make_unique<ScalableEntry>();'
+b='std::unique_ptr<QIconLoaderEngineEntry> iconEntry;\n                        if (followColorScheme() && theme.followsColorScheme())\n                            iconEntry = std::make_unique<ScalableFollowsColorEntry>();\n                        else\n                            iconEntry = std::make_unique<ScalableEntry>();'
+assert a in s
+open(p,'w').write(s.replace(a,b))
+P

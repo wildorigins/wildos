@@ -19,6 +19,7 @@ for last; do :; done
 [ -e "$tmp/offline" ] && exit 100
 case " \$* " in
     *" -s "*) echo "Remv \$last [1]"; [ ! -e "$tmp/needed" ] || echo "Remv other [1]"; exit ;;
+    *" -d "*) [ ! -e "$tmp/slow" ] || exec sleep 20; exit ;;
     *" remove "*) echo "-\$last" >> "$tmp/asked"; sed -i "/^\$last\$/d" "$tmp/installed"; exit ;;
 esac
 echo "\$last" >> "$tmp/asked"
@@ -30,7 +31,7 @@ printf '# a comment\none\ntwo\n' > "$tmp/list"
 
 fresh() {
     : > "$tmp/installed"; : > "$tmp/asked"; : > "$tmp/dpkg.log"
-    rm -rf "$tmp/state" "$tmp/offline" "$tmp/needed"
+    rm -rf "$tmp/state" "$tmp/offline" "$tmp/needed" "$tmp/slow"
 }
 expect() {
     got=$(paste -sd' ' "$tmp/asked")
@@ -60,4 +61,12 @@ fresh; echo old > "$tmp/installed"; echo '2026-12-28 10:00:00 remove two:amd64 0
 sh "$here/../files/new-apps"; expect "the new one not wanted" "one"
 fresh; printf 'one\ntwo\n' > "$tmp/installed"; sh "$here/../files/new-apps" --mark; echo old >> "$tmp/installed"
 sh "$here/../files/new-apps"; expect "the old one added to a new installation" ""
+printf 'one\ntwo\n' > "$tmp/list"
+fresh; touch "$tmp/slow"; began=$(date +%s)
+sh "$here/../files/new-apps" & job=$!
+sleep 1; kill -CONT "$job"
+if wait "$job"; then echo "new-apps: shut down half way counted as done" >&2; exit 1; fi
+[ $(($(date +%s) - began)) -lt 10 ] || { echo "new-apps: a shutdown waited for a download" >&2; exit 1; }
+expect "shut down while downloading" ""
+rm "$tmp/slow"; sh "$here/../files/new-apps"; expect "the next start" "one two"
 echo "new-apps: ok"

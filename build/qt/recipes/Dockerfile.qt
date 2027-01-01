@@ -1,0 +1,15 @@
+FROM wildos-builder:latest AS qt612-build
+USER root
+RUN sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/*.sources && apt-get update && apt-get install -y --no-install-recommends ninja-build ccache && apt-get build-dep -y --no-install-recommends qt6-base qt6-declarative qt6-multimedia qt6-tools
+
+FROM qt612-build AS qt612-kde
+RUN apt-get update && apt-get build-dep -y --no-install-recommends kf6-kwindowsystem kf6-kdbusaddons kf6-kcolorscheme kf6-kiconthemes kf6-kjobwidgets kf6-kglobalaccel kf6-kconfigwidgets kf6-kxmlgui kf6-kirigami kf6-kcmutils kf6-qqc2-desktop-style kf6-kio kwayland layer-shell-qt libkscreen kscreenlocker kglobalacceld plasma5support libplasma kwin plasma-integration plasma-workspace plasma-desktop plasma-nm powerdevil kscreen kinfocenter kde-cli-tools xdg-desktop-portal-kde dolphin kate kde-spectacle kpipewire libksysguard sddm qtermwidget
+RUN mkdir /ksrc && cd /ksrc && apt-get source kf6-kwindowsystem kf6-kdbusaddons kf6-kcolorscheme kf6-kiconthemes kf6-kjobwidgets kf6-kglobalaccel kf6-kconfigwidgets kf6-kxmlgui kf6-kirigami kf6-kcmutils kf6-qqc2-desktop-style kf6-kio kwayland layer-shell-qt libkscreen kscreenlocker kglobalacceld plasma5support libplasma kwin plasma-integration plasma-workspace plasma-desktop plasma-nm powerdevil kscreen kinfocenter kde-cli-tools xdg-desktop-portal-kde dolphin kate kde-spectacle kpipewire libksysguard sddm qtermwidget >/dev/null 2>&1; ls /ksrc
+
+FROM qt612-kde AS qt612-kde2
+RUN P=$(dpkg-query -W -f '${Package} ${source:Package}\n' | awk '$2=="wayland"{print $1}'); apt-get update -qq; apt-get install -y -t trixie-backports $P wayland-protocols && dpkg-query -W $P wayland-protocols
+
+FROM qt612-kde2
+USER root
+RUN ls /etc/apt/sources.list.d; grep -rq trixie-backports /etc/apt/sources.list.d || echo "deb http://deb.debian.org/debian trixie-backports main" > /etc/apt/sources.list.d/bpo.list
+RUN apt-get update -q && apt-get install -y -q --no-install-recommends -t trixie-backports debhelper && apt-get install -y -q --no-install-recommends dpkg-dev devscripts equivs dh-exec pkg-kde-tools dh-python fakeroot ccache libwayland-dev

@@ -1,3 +1,9 @@
+wildos-mail (0.2.92) trixie; urgency=medium
+
+  * Builds with Qt 6.12. Thanks to Losses.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 20:05:00 +0000
+
 wildos-mail (0.2.91) trixie; urgency=medium
 
   * Formatted mail is drawn by the browser engine, so it looks the way its

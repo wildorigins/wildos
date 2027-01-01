@@ -1,0 +1,3 @@
+sed -i 's/arg(c.unicode(), 2, 16/arg(cc, 2, 16/' plugins/itemfakevim/fakevim/fakevimhandler.cpp; sed -i -E 's/QChar\((Icon[A-Za-z]+)\)/QChar(static_cast<int>(\1))/' plugins/itemencrypted/itemencrypted.cpp
+find src plugins -name '*.cpp' | xargs sed -i -E 's/QChar\((Icon[A-Za-z]+|icon)\)/QChar(static_cast<int>(\1))/'
+sed -i 's/QLockFile lockFile = lockFilePath();/QLockFile lockFile{lockFilePath()};/' src/common/server.cpp

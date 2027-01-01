@@ -1,0 +1,2 @@
+sed -i 's/loggerName(s)/loggerName(QFile(s))/g' src/FileAppender.cpp; sed -i -E 's/loggerName\(fileName\(\)\)/loggerName(QFile(fileName()))/g' src/RollingFileAppender.cpp
+sed -i 's/explicit DLogHelperPrivate(int version/explicit DLogHelperPrivate(decltype(QObjectPrivateVersion) version/' src/dloghelper.cpp

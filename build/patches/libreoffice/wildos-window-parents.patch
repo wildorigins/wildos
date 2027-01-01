@@ -108,7 +108,7 @@ Forwarded: not-needed
  #include <QtDBus/QDBusMetaType>
  #include <QtDBus/QDBusObjectPath>
 +#ifdef WILDOS_QT_PRIVATE
-+#include <QtGui/private/qgenericunixservices_p.h>
++#include <QtGui/private/qdesktopunixservices_p.h>
 +#include <QtGui/private/qguiapplication_p.h>
 +#include <QtGui/qpa/qplatformintegration.h>
 +#endif
@@ -150,7 +150,7 @@ Forwarded: not-needed
 +    QWindow* pWindow = aShown(pParent);
 +    if (!pWindow)
 +        pWindow = aShown(lcl_transientParent(nullptr));
-+    auto pServices = dynamic_cast<QGenericUnixServices*>(
++    auto pServices = dynamic_cast<QDesktopUnixServices*>(
 +        QGuiApplicationPrivate::platformIntegration()->services());
 +    return pWindow && pServices ? pServices->portalWindowIdentifier(pWindow) : QString();
 +#else

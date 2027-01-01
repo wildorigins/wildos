@@ -36,7 +36,7 @@ Item {
             findBar.start();
         }
     }
-    function print() {
+    function printDocument() {
         if (doc.open) {
             doc.print();
         }
@@ -301,7 +301,7 @@ Item {
                             { text: qsTr("Show in Files"), icon: "open-folder", run: () => NoteStore.showInFiles(pane.doc.path) },
                             { separator: true },
                             { text: qsTr("Find in this note"), icon: "search", shortcut: "Ctrl+F", run: () => pane.startFind() },
-                            { text: qsTr("Print"), shortcut: "Ctrl+P", run: () => pane.print() },
+                            { text: qsTr("Print"), shortcut: "Ctrl+P", run: () => pane.printDocument() },
                             { text: qsTr("Export as PDF"), run: () => pane.exportPdf() },
                             { separator: true },
                             { text: qsTr("Delete"), icon: "delete", danger: true, run: () => pane.deleteRequested(pane.doc.path) },

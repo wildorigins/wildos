@@ -1,3 +1,9 @@
+wildos-settings (0.1.416) trixie; urgency=medium
+
+  * wildos-access show on-screen-keyboard brings the keyboard up.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 22:08:01 +0000
+
 wildos-settings (0.1.415) trixie; urgency=medium
 
   * A linked PC's page can turn on your texts for that PC.

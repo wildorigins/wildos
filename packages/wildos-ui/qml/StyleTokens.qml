@@ -616,17 +616,17 @@ QtObject {
     // .3, 1): quick to start, gentle to land, never past its target. Set it
     // whole with `easing: Style.easeOut`; places that cannot reach this
     // module write out easeOutCurve.
-    readonly property var easeOutCurve: [0.22, 1, 0.3, 1, 1, 1]
+    readonly property list<real> easeOutCurve: [0.22, 1, 0.3, 1, 1, 1]
     readonly property var easeOut: ({ type: Easing.BezierSpline, bezierCurve: easeOutCurve })
     // Fluent's three curves. Decelerate (0, 0, 0, 1) for anything arriving,
     // accelerate (1, 0, 1, 1) for anything leaving, standard (0.8, 0, 0.2,
     // 1) for something that moves from one place to another on screen (a
     // switch's knob, a selection pill).
-    readonly property var easeDecelerateCurve: [0, 0, 0, 1, 1, 1]
+    readonly property list<real> easeDecelerateCurve: [0, 0, 0, 1, 1, 1]
     readonly property var easeDecelerate: ({ type: Easing.BezierSpline, bezierCurve: easeDecelerateCurve })
-    readonly property var easeAccelerateCurve: [1, 0, 1, 1, 1, 1]
+    readonly property list<real> easeAccelerateCurve: [1, 0, 1, 1, 1, 1]
     readonly property var easeAccelerate: ({ type: Easing.BezierSpline, bezierCurve: easeAccelerateCurve })
-    readonly property var easeStandardCurve: [0.8, 0, 0.2, 1, 1, 1]
+    readonly property list<real> easeStandardCurve: [0.8, 0, 0.2, 1, 1, 1]
     readonly property var easeStandard: ({ type: Easing.BezierSpline, bezierCurve: easeStandardCurve })
     // easing.type for leaving: accelerates away, like Fluent's accelerate.
     readonly property int easeExit: Easing.InCubic

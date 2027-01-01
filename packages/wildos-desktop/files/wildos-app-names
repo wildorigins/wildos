@@ -228,7 +228,6 @@ rename org.kde.kinfocenter "About this computer" "System information"
 rename brave-browser "Brave" "Web browser"
 rename mullvad-browser "Mullvad Browser" "Private web browser"
 rename firefox-esr "Firefox" "Web browser"
-rename dist-virtual-keyboard "On-screen keyboard" "On-screen keyboard"
 
 # Kate stays installed for its editor component but must not turn up as a
 # second text editor in "Open with" either, so its file types go too.
@@ -250,6 +249,7 @@ hide org.kde.kfind
 hide org.kde.khelpcenter
 hide calamares
 hide systemcheck
+hide dist-virtual-keyboard
 hide dist-stop-virtual-keyboard
 hide set-labwc-keymap
 hide kvantummanager

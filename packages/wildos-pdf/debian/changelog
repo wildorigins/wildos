@@ -1,3 +1,9 @@
+wildos-pdf (0.2.2) trixie; urgency=medium
+
+  * Works with Qt 6.12. Thanks to Losses.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 19:25:00 +0000
+
 wildos-pdf (0.2.1) trixie; urgency=medium
 
   * A tap on a touch screen no longer counts as a click of the right, middle

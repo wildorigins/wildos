@@ -1,3 +1,9 @@
+wildos-branding (0.1.401) trixie; urgency=medium
+
+  * On-screen keyboard in Start opens Wild OS's keyboard (#958).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 22:08:01 +0000
+
 wildos-branding (0.1.400) trixie; urgency=medium
 
   * A tap on a touch screen no longer counts as a click of the right, middle

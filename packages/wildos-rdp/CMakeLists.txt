@@ -8,6 +8,10 @@ include(GNUInstallDirs)
 # Qt6::GuiPrivate (below) only for QPlatformNativeInterface: the xdg_toplevel behind a
 # window, which Qt 6.8 offers no public way to reach.
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui DBus)
+# From Qt 6.10 the private targets are asked for by name.
+if(Qt6_VERSION VERSION_GREATER_EQUAL 6.10)
+    find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)
+endif()
 find_package(KF6Config REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 include(engine.cmake)

@@ -13,6 +13,8 @@ Type=notify
 NotifyAccess=main
 ExecStart=/usr/libexec/wildos/cloud-drive mount %i
 ExecStopPost=/usr/libexec/wildos/cloud-drive unmounted %i
+# rclone's exit code when it is asked to stop.
+SuccessExitStatus=143
 Restart=on-failure
 RestartSec=15s
 RestartSteps=6

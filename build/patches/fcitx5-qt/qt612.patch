@@ -1,0 +1,14 @@
+Description: Ask for Qt's private parts as Qt 6.12 wants
+Author: Wild OS Developers <dev@wildos.io>
+
+diff -ru a/qt6/immodule-probing/CMakeLists.txt b/qt6/immodule-probing/CMakeLists.txt
+--- a/qt6/immodule-probing/CMakeLists.txt	2026-12-31 21:32:12.024096013 +0000
++++ b/qt6/immodule-probing/CMakeLists.txt	2026-12-31 21:32:12.028603524 +0000
+@@ -1,5 +1,5 @@
+ add_executable(fcitx5-qt6-immodule-probing main.cpp)
+-target_include_directories(fcitx5-qt6-immodule-probing PRIVATE ${Qt6Gui_PRIVATE_INCLUDE_DIRS})
++target_link_libraries(fcitx5-qt6-immodule-probing Qt6::GuiPrivate)
+ target_link_libraries(fcitx5-qt6-immodule-probing Qt6::Gui)
+ 
+ install(TARGETS fcitx5-qt6-immodule-probing DESTINATION "${CMAKE_INSTALL_BINDIR}")
+\ No newline at end of file
