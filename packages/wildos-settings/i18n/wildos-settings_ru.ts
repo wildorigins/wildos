@@ -20623,6 +20623,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>Разрешить приложению %1 изменить ваш фон?</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>Драйверы установлены</translation>
         </message>

@@ -20593,6 +20593,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>Engedélyezi, hogy a(z) %1 módosítsa a hátterét?</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>Illesztőprogramok telepítve</translation>
         </message>

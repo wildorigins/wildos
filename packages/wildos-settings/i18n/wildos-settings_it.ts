@@ -20608,6 +20608,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>Consentire a %1 di cambiare il tuo sfondo?</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>Driver installati</translation>
         </message>

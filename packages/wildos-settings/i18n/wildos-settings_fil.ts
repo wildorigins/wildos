@@ -20608,6 +20608,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>Payagan ang %1 na palitan ang background mo?</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>Na-install ang mga driver</translation>
         </message>

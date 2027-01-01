@@ -20593,6 +20593,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>อนุญาตให้ %1 เปลี่ยนพื้นหลังของคุณหรือไม่</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>ติดตั้งไดรเวอร์แล้ว</translation>
         </message>

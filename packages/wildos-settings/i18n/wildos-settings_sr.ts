@@ -20623,6 +20623,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>Дозволити апликацији %1 да промени вашу позадину?</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>Драјвери су инсталирани</translation>
         </message>

@@ -20593,6 +20593,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>要允許 %1 變更您的背景嗎？</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>已安裝驅動程式</translation>
         </message>

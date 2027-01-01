@@ -20668,6 +20668,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>هل تريد السماح لـ %1 بتغيير خلفيتك؟</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>تم تثبيت برامج التشغيل</translation>
         </message>

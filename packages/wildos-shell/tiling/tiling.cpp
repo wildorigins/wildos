@@ -355,7 +355,12 @@ void Tiling::watch(KWin::Window *window)
     // Sent when a window's smallest or largest size changes, which is how a
     // fixed-size window becomes resizable.
     c << connect(window, &KWin::Window::maximizeableChanged, this, changed);
-    c << connect(window, &KWin::Window::quickTileModeChanged, this, [this, window] {
+    // Act on the request as soon as KWin makes it, before the Wayland client
+    // acknowledges the configure. Waiting for quickTileModeChanged leaves
+    // KWin's old quick tile in place when a client does not commit straight
+    // away: the next shortcut can then toggle that stale tile instead of
+    // moving the window, and the window jumps to KWin's snap slot first.
+    c << connect(window, &KWin::Window::requestedTileChanged, this, [this, window] {
         quickTiled(window);
     });
     // Whether it is a move or a resize is read as it starts: by the time it
@@ -1201,7 +1206,7 @@ void Tiling::quickTiled(KWin::Window *window)
     if (m_applying || window->isInteractiveMove() || !takesPart(window)) {
         return;
     }
-    const KWin::QuickTileMode mode = window->quickTileMode();
+    const KWin::QuickTileMode mode = window->requestedQuickTileMode();
     if (mode == KWin::QuickTileMode(KWin::QuickTileFlag::None)) {
         return;
     }
@@ -1241,9 +1246,14 @@ void Tiling::swapWith(KWin::Window *window, int direction)
     // stacked in it, as in niri.
     if (a.kind == Kind::Emerge) {
         const int c = a.strip.columns.value(a.order.indexOf(window), -1);
-        if (c >= 0) {
-            a.strip = Arrange::stripSwapColumns(a.strip, c, c + direction);
+        const int target = c + direction;
+        // At the end of the strip there is nowhere to move: requestTile(nullptr)
+        // in quickTiled() already put the window back in its own slot, so
+        // leave it there without relaying out (no jump at the edge).
+        if (c < 0 || target < 0 || target >= a.strip.widths.size()) {
+            return;
         }
+        a.strip = Arrange::stripSwapColumns(a.strip, c, target);
         for (const auto &w : std::as_const(a.order)) {
             if (w) {
                 m_tracked[w].requested = QRectF();

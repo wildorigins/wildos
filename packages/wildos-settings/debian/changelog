@@ -1,3 +1,12 @@
+wildos-settings (0.1.413) trixie; urgency=medium
+
+  * The sign-in page of public Wi-Fi opens again: the link was handed to a
+    program that couldn't read it, and only an error came up (#948).
+  * Apps can change the background, such as a picture of the day. Wild OS
+    asks before an app does it the first time (#949).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 18:37:07 +0000
+
 wildos-settings (0.1.412) trixie; urgency=medium
 
   * The malware check has a bug for its icon instead of a plain document.

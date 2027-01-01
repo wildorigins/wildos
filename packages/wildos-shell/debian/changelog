@@ -1,3 +1,10 @@
+wildos-shell (0.1.164) trixie; urgency=medium
+
+  * The Windows key with Left or Right moves an arranged window on the first
+    press, and the scrolling strip stops at its ends. Thanks to 6y6oH.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 18:37:07 +0000
+
 wildos-shell (0.1.163) trixie; urgency=medium
 
   * Each window can have its own button on the taskbar, with its name beside

@@ -20593,6 +20593,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>%1 に背景の変更を許可しますか?</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>ドライバーがインストールされました</translation>
         </message>

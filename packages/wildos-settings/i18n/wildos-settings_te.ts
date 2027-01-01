@@ -20608,6 +20608,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>మీ నేపథ్యాన్ని మార్చడానికి %1ను అనుమతించాలా?</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>డ్రైవర్‌లు ఇన్‌స్టాల్ అయ్యాయి</translation>
         </message>

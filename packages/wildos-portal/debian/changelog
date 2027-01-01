@@ -1,3 +1,10 @@
+wildos-portal (0.1.30) trixie; urgency=medium
+
+  * Apps that set the background reach the part of Settings that does it
+    (#949).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 18:37:07 +0000
+
 wildos-portal (0.1.29) trixie; urgency=medium
 
   * Open and Save follow a change to File name extensions or hidden items

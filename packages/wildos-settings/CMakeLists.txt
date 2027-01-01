@@ -298,6 +298,14 @@ target_include_directories(wildos-auto-theme PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
 target_link_libraries(wildos-auto-theme PRIVATE Qt6::Core Qt6::Gui Qt6::DBus KF6::ConfigCore)
 install(TARGETS wildos-auto-theme RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES data/org.wildos.auto-theme.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart)
+
+# Apps that set the background, through the desktop portal.
+qt_add_executable(wildos-wallpaper-portal src/wallpaperportal/main.cpp src/wallpaperpair.cpp src/wallpaperpair.h)
+target_include_directories(wildos-wallpaper-portal PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(wildos-wallpaper-portal PRIVATE Qt6::Core Qt6::Gui Qt6::DBus KF6::ConfigCore)
+install(TARGETS wildos-wallpaper-portal RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
+install(FILES data/wildos-wallpaper.portal DESTINATION ${CMAKE_INSTALL_DATADIR}/xdg-desktop-portal/portals)
+install(FILES data/org.freedesktop.impl.portal.desktop.wildos.wallpaper.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
 # The accessibility shortcuts: a service in every session and the switches
 # the lock and sign-in screens run. It shares AccessCore with Settings so a
 # shortcut and its switch do the same thing.

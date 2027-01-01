@@ -20608,6 +20608,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>Voleu permetre que %1 canviï el vostre fons?</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>S'han instal·lat els controladors</translation>
         </message>

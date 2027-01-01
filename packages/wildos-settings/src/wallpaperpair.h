@@ -38,6 +38,14 @@ QString plainPath(const QString &urlOrPath);
 // chosen under another theme stays a still image.
 QString pluginFor(const QString &path);
 
+// The Plasma script that shows `path` on every screen.
+QString showScript(const QString &path);
+// Makes `path` the picture for the mode on screen now, for anyone with one
+// for light mode and another for dark.
+void adopt(const QString &path);
+// The lock screen's picture; `file` is a picture, not a package.
+void showOnLockScreen(const QString &file);
+
 // For a single-quoted string in a Plasma script.
 QString scriptString(QString text);
 

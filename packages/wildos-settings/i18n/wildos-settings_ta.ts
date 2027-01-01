@@ -20608,6 +20608,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>உங்கள் பின்னணியை மாற்ற %1-ஐ அனுமதிக்கவா?</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>இயக்கிகள் நிறுவப்பட்டன</translation>
         </message>

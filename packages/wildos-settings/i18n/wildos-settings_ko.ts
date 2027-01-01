@@ -20593,6 +20593,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>%1에서 배경을 변경하도록 허용하시겠습니까?</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>드라이버가 설치됨</translation>
         </message>

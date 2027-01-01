@@ -20608,6 +20608,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>Να επιτρέπεται στην εφαρμογή %1 να αλλάξει το φόντο σας;</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>Τα προγράμματα οδήγησης εγκαταστάθηκαν</translation>
         </message>

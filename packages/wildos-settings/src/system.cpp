@@ -777,41 +777,12 @@ QString System::wallpaperName() const
 void System::setWallpaper(const QString &path)
 {
     const QString local = localPath(path);
-    const QString plugin = WallpaperPair::pluginFor(local);
-    const QString url = WallpaperPair::scriptString(QUrl::fromLocalFile(local).toString());
-    if (plugin.isEmpty()) {
-        // Written here rather than through plasma-apply-wallpaperimage,
-        // which takes only a plain path, so a photo picked in the file
-        // dialog (a file:// address) or named with an apostrophe never
-        // reached the desktop.
-        evaluatePlasmaScript(QStringLiteral("desktops().forEach(function (d) {"
-                                            "d.wallpaperPlugin = 'org.kde.image';"
-                                            "d.currentConfigGroup = ['Wallpaper', 'org.kde.image', 'General'];"
-                                            "d.writeConfig('Image', '%1');"
-                                            "d.reloadConfig(); });")
-                                 .arg(url));
-    } else {
-        // The image plugin's Image is written too: Settings, Welcome and the
-        // plain image plugin's fallback all read the wallpaper from there.
-        evaluatePlasmaScript(QStringLiteral("desktops().forEach(function (d) {"
-                                            "d.currentConfigGroup = ['Wallpaper', 'org.kde.image', 'General'];"
-                                            "d.writeConfig('Image', '%1');"
-                                            "d.wallpaperPlugin = '%2';"
-                                            "d.currentConfigGroup = ['Wallpaper', '%2', 'General'];"
-                                            "d.writeConfig('Image', '%1');"
-                                            "d.reloadConfig(); });")
-                                 .arg(url, WallpaperPair::scriptString(plugin)));
-    }
+    evaluatePlasmaScript(WallpaperPair::showScript(local));
     if (m_wallpaperPair.on) {
-        // Chosen here, in Themes or from the home page, it is the picture
-        // for the mode on screen now.
+        WallpaperPair::adopt(local);
         m_wallpaperPair = WallpaperPair::read();
-        const bool light = lightMode();
-        (light ? m_wallpaperPair.light : m_wallpaperPair.dark) = WallpaperPair::plainPath(local);
-        m_wallpaperPair.lightShown = light;
-        WallpaperPair::write(m_wallpaperPair);
     }
-    // A picture of its own ends a slideshow, as both scripts above do.
+    // A picture of its own ends a slideshow, as the script above does.
     m_wallpaper = local;
     m_slideshow = false;
     m_slideshowFolder.clear();
@@ -952,12 +923,7 @@ void System::setLockWallpaper(const QString &path)
     if (file.isEmpty()) {
         return;
     }
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kscreenlockerrc"));
-    KConfigGroup greeter = config->group(QStringLiteral("Greeter"));
-    greeter.writeEntry("WallpaperPlugin", QStringLiteral("org.kde.image"));
-    greeter.group(QStringLiteral("Wallpaper")).group(QStringLiteral("org.kde.image")).group(QStringLiteral("General"))
-        .writeEntry("Image", QUrl::fromLocalFile(file).toString(), KConfig::Notify);
-    config->sync();
+    WallpaperPair::showOnLockScreen(file);
     readLockWallpaper();
 }
 

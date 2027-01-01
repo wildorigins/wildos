@@ -20638,6 +20638,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>Ali želite aplikaciji %1 dovoliti, da spremeni vaše ozadje?</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>Gonilniki so nameščeni</translation>
         </message>

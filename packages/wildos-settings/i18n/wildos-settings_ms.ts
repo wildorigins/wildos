@@ -20593,6 +20593,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>Benarkan %1 menukar latar belakang anda?</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>Pemacu dipasang</translation>
         </message>

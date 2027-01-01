@@ -20608,6 +20608,10 @@
     <context>
         <name>Scripts</name>
         <message>
+            <source>Let %1 change your background?</source>
+            <translation>Saako %1 vaihtaa taustasi?</translation>
+        </message>
+        <message>
             <source>Drivers installed</source>
             <translation>Ajurit asennettu</translation>
         </message>
