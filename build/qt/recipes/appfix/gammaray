@@ -22,3 +22,37 @@ a='    auto *mut = QMutableTouchEvent::from(&event);\n    mut->setTarget(m_event
 assert a in s
 open(p,'w').write(s.replace(a,'    QMutableTouchEvent::setTarget(&event, m_eventReceiver);\n'))
 P
+# Qt keeps these two to itself, and the header calls them.
+cat >> plugins/qmlsupport/qmlcontextpropertyadaptor.cpp <<'P'
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
+namespace QV4 {
+PropertyKey IdentifierHash::reverseLookup(int value) const
+{
+    for (int i = 0; d && i < d->alloc; ++i) {
+        if (d->entries[i].identifier.isValid() && d->entries[i].value == value)
+            return d->entries[i].identifier;
+    }
+    return PropertyKey::invalid();
+}
+
+template<>
+QString IdentifierHash::toString<QString>(PropertyKey key) const
+{
+    return key.isValid() ? key.toQString() : QString();
+}
+}
+#endif
+P
+python3 - <<'P'
+p='plugins/eventmonitor/eventmonitor.cpp'; s=open(p).read()
+a='void **argv = metaCallEvent->args();'; assert a in s
+s=s.replace(a,'''// Only a subclass may read the arguments.
+                    struct Arguments : QMetaCallEvent
+                    {
+                        static void **of(QMetaCallEvent *event) { return static_cast<Arguments *>(event)->d.args_; }
+                    };
+                    void **argv = Arguments::of(metaCallEvent);''')
+open(p,'w').write(s)
+P
+sed -i -E 's/setSlowModeEnabled\(([A-Za-z_]+)\)/setSpeedModifier(\1 ? 0.2 : 1.0)/' plugins/quickinspector/quickinspector.cpp

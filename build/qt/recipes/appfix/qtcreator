@@ -21,3 +21,26 @@ P
 sed -i 's/camera->calculateGlobalVariables(rect);/camera->calculateProjection(rect);/' $e/camerageometry.cpp
 # The list of a folder comes from beginEntryList alone now.
 sed -i '/QStringList entryList(QDir::Filters filters, const QStringList &filterNames) const final;/s/ final;/;/' src/libs/utils/fsengine/fsenginehandler.cpp
+python3 - <<'P'
+import re
+d='src/tools/qmlpuppet/qmlpuppet/'
+p=d+'instances/qt5bakelightsnodeinstanceserver.cpp'; s=open(p).read()
+a='''[this](QQuick3DLightmapBaker::BakingStatus status,
+            std::optional<QString> msg, QQuick3DLightmapBaker::BakingControl *) {
+'''
+assert a in s
+s=s.replace(a,'''[this](const QVariantMap &payload,
+            QQuick3DLightmapBaker::BakingControl *) {
+        const auto status = QQuick3DLightmapBaker::BakingStatus(payload.value("status").toInt());
+        const QString msg = payload.value("message").toString();
+''').replace('BakingStatus::Progress:','BakingStatus::None:\n        case QQuick3DLightmapBaker::BakingStatus::Info:').replace('msg.value_or("")','msg')
+s=s.replace('''        case QQuick3DLightmapBaker::BakingStatus::Cancelled:''','''        case QQuick3DLightmapBaker::BakingStatus::Failed:
+            abort(msg);
+            break;
+        case QQuick3DLightmapBaker::BakingStatus::Cancelled:''')
+open(p,'w').write(s)
+p=d+'runner/qmlruntime.cpp'; s=open(p).read(); a='setSlowModeEnabled(true)'; assert a in s
+open(p,'w').write(s.replace(a,'setSpeedModifier(0.2)'))
+P
+# QFile::copy has a second form now, so its address can't be picked by a cast of this shape.
+sed -i -E 's/static_cast<bool\(\*\)\(const QString &, const QString &\)>\(&QFile::(link|copy)\)/+[](const QString \&from, const QString \&to) { return bool(QFile::\1(from, to)); }/' src/plugins/texteditor/highlightersettingspage.cpp

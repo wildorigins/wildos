@@ -1,0 +1,3 @@
+# Qt moved its private drawing thread pool from QThreadPoolPrivate to QGuiApplicationPrivate.
+sed -i -e 's/^class QThreadPoolPrivate$/class QGuiApplicationPrivate/' -e 's/static QThreadPool \*qtGuiInstance();/static QThreadPool *qtGuiThreadPool();/' -e 's/delete QThreadPoolPrivate::qtGuiInstance();/delete QGuiApplicationPrivate::qtGuiThreadPool();/' gb.qt6/src/main.cpp
+grep -q 'delete QGuiApplicationPrivate::qtGuiThreadPool' gb.qt6/src/main.cpp
