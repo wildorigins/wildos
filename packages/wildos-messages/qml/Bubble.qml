@@ -46,7 +46,8 @@ Item {
     ParallelAnimation {
         id: entrance
         readonly property int length: Math.round(280 * UI.Style.motionPace)
-        readonly property var ease: ({ type: Easing.BezierSpline, bezierCurve: [0.2, 0.9, 0.3, 1, 1, 1] })
+        readonly property list<real> easeCurve: [0.2, 0.9, 0.3, 1, 1, 1]
+        readonly property var ease: ({ type: Easing.BezierSpline, bezierCurve: easeCurve })
         NumberAnimation { target: body; property: "opacity"; from: 0; to: 1; duration: entrance.length; easing: entrance.ease }
         NumberAnimation { target: lift; property: "y"; from: 14; to: 0; duration: entrance.length; easing: entrance.ease }
         NumberAnimation { target: body; property: "scale"; from: 0.96; to: 1; duration: entrance.length; easing: entrance.ease }
