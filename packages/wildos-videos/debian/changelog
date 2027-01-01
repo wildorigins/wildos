@@ -1,3 +1,9 @@
+wildos-videos (0.1.26) trixie; urgency=medium
+
+  * Built for Qt 6.12.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 16:20:00 +0000
+
 wildos-videos (0.1.25) trixie; urgency=medium
 
   * The , and . keys go back and forward one frame, while watching and while
