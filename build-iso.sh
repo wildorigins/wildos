@@ -64,7 +64,10 @@ case "$cache" in
     *) [ "$cache" = wildos-cache ] || echo "Using the shared wildos-cache volume, not $cache"; cache=wildos-cache ;;
 esac
 
-docker build -t wildos-builder build
+builder=${WILDOS_BUILDER:-wildos-builder}
+docker build -t "$builder" build
+# The Dockerfile has Debian's Qt; Wild OS builds with its own (build/qt).
+tools/qt-set.sh builder
 mkdir -p out
 
 # How many commits changed each set of patches Wild OS applies to a Debian
@@ -89,7 +92,7 @@ if [ "${1:-}" = --fetch-rebuilds ] || [ -n "${WILDOS_REBUILDS_FROM:-}" ]; then
         -e GITHUB_ACTIONS \
         -v "$PWD":/src:ro \
         -v "$rebuilds":/rebuilds \
-        wildos-builder bash /src/tools/fetch-rebuilds.sh
+        "$builder" bash /src/tools/fetch-rebuilds.sh
     if [ "${1:-}" = --fetch-rebuilds ]; then exit 0; fi
 fi
 
@@ -141,4 +144,4 @@ docker run --rm --name "$name" ${rights[@]+"${rights[@]}"} \
     -v "$cache":/cache \
     -v "$rebuilds":/rebuilds \
     -v wildos-ccache:/ccache \
-    wildos-builder bash /src/build/build.sh "$@"
+    "$builder" bash /src/build/build.sh "$@"
