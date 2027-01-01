@@ -607,7 +607,7 @@ UI.AppWindow {
     Shortcut {
         sequence: StandardKey.Print
         enabled: window.section === "mail" && !window.composing && !window.showSettings && readingPane.hasMessage
-        onActivated: readingPane.printDocument()
+        onActivated: readingPane.printMessage()
     }
     // Only from the message list, never while typing anywhere else.
     Shortcut {
@@ -2049,7 +2049,7 @@ UI.AppWindow {
                 { text: qsTr("Find in this message"), shortcut: "F4", enabled: readingPane.hasMessage, run: () => readingPane.openFind() },
                 ...(readingPane.view.key === k && readingPane.view.offersKey ? [{ text: qsTr("Add the sender's key"), icon: "key", run: () => { keyAdder.active = true; keyAdder.item.keys.offer(readingPane.view.offeredKey()); } }] : []),
                 { text: qsTr("View message source"), icon: "code", run: () => sourceDialog.ask(k) },
-                { text: qsTr("Print"), icon: "printer", shortcut: "Ctrl+P", enabled: readingPane.hasMessage, run: () => readingPane.printDocument() },
+                { text: qsTr("Print"), icon: "printer", shortcut: "Ctrl+P", enabled: readingPane.hasMessage, run: () => readingPane.printMessage() },
                 { separator: true },
                 { text: qsTr("Delete"), icon: "delete", danger: true, run: () => MailEngine.removeKeys([k]) }
             ];

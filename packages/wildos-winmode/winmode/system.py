@@ -1088,6 +1088,9 @@ class Service:
 
         dbusutil.in_thread(work, done=finished)
 
+    def on_hard_disk(self):
+        return setup.slow_disk(existing.DISK if self.state.get("existing") else setup.DISK)
+
     def match_cpus(self):
         """Windows' processors, their pinning and its disk thread
         (cpus.plan), brought in line with the host at every cold start:
@@ -1100,7 +1103,7 @@ class Service:
         except virsh.VirshError as e:
             log("processor count:", e)
             return
-        shaped = cpus.safe_disk(cpus.shape_xml(xml, p))
+        shaped = cpus.safe_disk(cpus.shape_xml(xml, p), slow=self.on_hard_disk())
         if shaped == xml:
             self.graphics_safely()
             return
@@ -1501,6 +1504,8 @@ class Service:
         time no Windows app is open, as for a new memory limit."""
         if self.state.get("setting_up") or self.upkeep_running:
             return
+        if self.tell_disk():
+            return
         for name in UPKEEP_SCRIPTS:
             if name == "tune" and not self.state.get("tune"):
                 continue
@@ -1526,6 +1531,33 @@ class Service:
             if want and self.state.get(name) != want:
                 self.run_upkeep(name, script, want)
                 return
+
+    def tell_disk(self):
+        """Leaves word in Windows when it is on a hard disk, or no longer is,
+        for tune.ps1: Windows sees a virtual disk and can't tell. True while
+        that is being done; the rest of the upkeep follows it."""
+        slow = self.on_hard_disk()
+        if not self.state.get("tune") or self.state.get("slow_disk", False) == slow:
+            return False
+        self.upkeep_running = True
+
+        def work():
+            path = r"C:\ProgramData\WildOS\slow-disk"
+            return qga.powershell(self.domain, f"New-Item -ItemType File -Force '{path}' | Out-Null" if slow else
+                                  f"Remove-Item '{path}' -ErrorAction SilentlyContinue; exit 0", 120)
+
+        def finished(result):
+            self.upkeep_running = False
+            if isinstance(result, Exception) or result[0] != 0:
+                # Tried again when wild-guest next connects.
+                log("telling Windows about its disk:", result)
+                return
+            self.state["slow_disk"] = slow
+            self.save_state()
+            self.guest_upkeep()
+
+        dbusutil.in_thread(work, done=finished)
+        return True
 
     def run_upkeep(self, name, script, version):
         """One upkeep script, in the background. tune.ps1 has to stay inside

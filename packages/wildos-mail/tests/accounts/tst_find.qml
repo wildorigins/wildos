@@ -178,7 +178,7 @@ TestCase {
         tryCompare(bar, "total", 1);
         const r = card.body.findRect(0);
         mouseClick(card.body, r.x + 8, r.y - card.body.contentY + r.height / 2);
-        compare(pane.asked, ["https://evil.net/", "www.bank.com"]);
+        tryCompare(pane, "asked", ["https://evil.net/", "www.bank.com"]);
         bar.forceActiveFocus();
         pane.closeFind();
         MailEngine.messages.conversations = false;

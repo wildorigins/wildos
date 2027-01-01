@@ -5504,6 +5504,9 @@ show images from this sender
 copy text of a message
 view an email full size
 links in emails
+newsletter layout is all wrong
+emails don't look like they do in outlook
+video in an email won't play
 blank boxes where photos should be
 preview pane
 do emails run scripts
@@ -15120,6 +15123,8 @@ slow office in windows mode
 windows takes ages to respond
 fps terrible in a windows program
 laptop crawls with windows mode on
+hard drive at 100% with windows mode
+hdd constantly busy when windows is running
 speed up windows apps
 
 [troubleshooting/windows-mode-problems#graphics-for-windows]

@@ -686,6 +686,9 @@ int main(int argc, char *argv[])
         calendar = calendar || qstrcmp(argv[i], "--calendar") == 0;
     }
 
+    // The page engine, if a message needs it, draws with this window's
+    // graphics, which has to be known before there is one.
+    QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
     // A QApplication, not a QGuiApplication: only then does the KDE
     // platform theme hand open and save dialogs to the Wild OS file dialog.
     QApplication app(argc, argv);

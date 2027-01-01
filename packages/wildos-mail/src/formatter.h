@@ -85,7 +85,7 @@ public:
     // Puts the message answered under the words, to be edited with them, and
     // says where it starts. shown is the view it was drawn in, whose
     // pictures carry over.
-    Q_INVOKABLE int appendOriginal(const QString &html, HtmlView *shown);
+    Q_INVOKABLE int appendOriginal(const QString &html, QObject *shown);
     Q_INVOKABLE void insertLink(const QString &url, const QString &text);
     Q_INVOKABLE void insertText(const QString &text);
     // A picture from a file, kept in the text itself (a signature's logo),

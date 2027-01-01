@@ -39,6 +39,8 @@ RUN apt-get update \
         libqtermwidget-dev \
         libutf8proc-dev \
         qt6-wayland-dev \
+        qt6-pdf-dev \
+        qt6-webengine-dev \
         qt6-wayland-dev-tools \
         plasma-wayland-protocols \
         libwayland-dev \

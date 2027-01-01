@@ -2,7 +2,9 @@
 // or does something else with the keys:
 //
 //   Win+Up         maximise; a window snapped to a half goes to the top
-//                  quarter, one in a bottom quarter back to the half
+//                  quarter, one in a bottom quarter back to the half;
+//                  straight after Win+Down has minimised a window, bring
+//                  that one back
 //   Win+Down       restore a maximised window; a snapped half goes to the
 //                  bottom quarter, a top quarter back to the half; anything
 //                  else is minimised
@@ -26,6 +28,45 @@
 // A snapped window may sit a few pixels off its share of the screen
 // (rounding, an app that sizes in steps of a character).
 const slack = 12;
+
+// What Win+Down has just minimised, the last one at the end, for Win+Up to
+// bring back. It counts for a moment only, and not once another window has
+// been chosen, so Win+Up never fetches a window put away long ago.
+const straightAfter = 5000;
+let putAway = [];
+let putAwayAt = 0;
+let activeThen = null;
+
+function stillStraightAfter() {
+    return Date.now() - putAwayAt < straightAfter && workspace.activeWindow === activeThen;
+}
+
+function putAwayNow(w) {
+    if (!stillStraightAfter()) {
+        putAway = [];
+    }
+    w.minimized = true;
+    putAway.push(w);
+    putAwayAt = Date.now();
+    activeThen = workspace.activeWindow;
+}
+
+function bringLastBack() {
+    if (!stillStraightAfter()) {
+        putAway = [];
+    }
+    while (putAway.length > 0) {
+        const w = putAway.pop();
+        if (w && !w.deleted && w.minimized) {
+            w.minimized = false;
+            workspace.activeWindow = w;
+            putAwayAt = Date.now();
+            activeThen = w;
+            return true;
+        }
+    }
+    return false;
+}
 
 function inUse() {
     const w = workspace.activeWindow;
@@ -57,6 +98,9 @@ function snapped(w) {
 }
 
 function up() {
+    if (bringLastBack()) {
+        return;
+    }
     const w = inUse();
     if (!w || w.maximizeMode === 3 || w.fullScreen) {
         return;
@@ -86,7 +130,7 @@ function down() {
     } else if (at && at.row === "Top") {
         workspace["slotWindowQuickTile" + at.side]();
     } else if (w.minimizable) {
-        w.minimized = true;
+        putAwayNow(w);
     }
 }
 
@@ -107,7 +151,7 @@ function unstretch() {
     if (w.maximizeMode & 1) {
         w.setMaximize(false, (w.maximizeMode & 2) !== 0);
     } else if (w.minimizable) {
-        w.minimized = true;
+        putAwayNow(w);
     }
 }
 

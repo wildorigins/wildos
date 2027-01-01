@@ -1369,7 +1369,7 @@ class Upkeep(unittest.TestCase):
         from unittest import mock
         from winmode import system
         ran = []
-        svc = SimpleNamespace(state=state, upkeep_running=False,
+        svc = SimpleNamespace(state=state, upkeep_running=False, tell_disk=lambda: False,
                               run_upkeep=lambda name, script, version: ran.append((name, version)))
         with tempfile.TemporaryDirectory() as d:
             os.makedirs(os.path.join(d, "guest"))
@@ -1379,6 +1379,36 @@ class Upkeep(unittest.TestCase):
             with mock.patch.object(system.config, "DATA", d):
                 system.Service.guest_upkeep(svc)
         return ran
+
+    def told(self, state, slow, code=0):
+        from types import SimpleNamespace
+        from unittest import mock
+        from winmode import system
+        said, again = [], []
+        svc = SimpleNamespace(state=state, upkeep_running=False, domain="w", on_hard_disk=lambda: slow,
+                              save_state=lambda: None, guest_upkeep=lambda: again.append(1))
+        with mock.patch.object(system.qga, "powershell", lambda d, script, t: said.append(script) or (code, "", "")), \
+                mock.patch.object(system.dbusutil, "in_thread", lambda work, done: done(work())):
+            return system.Service.tell_disk(svc), said, again, svc
+
+    def test_windows_is_told_about_a_hard_disk_once(self):
+        state = {"tune": "7"}
+        doing, said, again, svc = self.told(state, True)
+        self.assertTrue(doing)
+        self.assertIn("New-Item", said[0])
+        self.assertEqual((again, state["slow_disk"], svc.upkeep_running), ([1], True, False))
+        self.assertEqual(self.told(state, True)[:2], (False, []))
+        self.assertIn("Remove-Item", self.told(state, False)[1][0])
+        self.assertFalse(state["slow_disk"])
+
+    def test_a_disk_windows_was_not_told_about_is_tried_again(self):
+        state = {"tune": "7"}
+        self.assertEqual(self.told(state, True, code=1)[2], [])
+        self.assertNotIn("slow_disk", state)
+
+    def test_nothing_is_said_about_a_fast_disk_or_to_an_older_windows(self):
+        self.assertEqual(self.told({"tune": "7"}, False)[:2], (False, []))
+        self.assertEqual(self.told({}, True)[:2], (False, []))
 
     def test_a_windows_set_up_before_tune_is_left_alone(self):
         self.assertEqual(self.run_upkeep_with({"prompts": "1", "speed": "1", "opengl": "3"}), [])
@@ -2139,7 +2169,7 @@ class MicrosoftAccountActivation(unittest.TestCase):
         self.assertIn("if (-not $activation -or $activation.LastWriteTime -lt (Get-Date).AddDays(-1)) {", tune[gate:policy])
         # The new version reaches Windows through upkeep, but the long
         # capabilities check stays keyed to its own version.
-        self.assertIn("$version = '6'", tune)
+        self.assertIn("$version = '7'", tune)
         self.assertIn("$featuresVersion = '2'", tune)
         self.assertIn('$state.features -ne "$featuresVersion/$buildId"', tune)
 

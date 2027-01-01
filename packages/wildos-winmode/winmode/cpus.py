@@ -102,11 +102,18 @@ def everything(limit=MAX_VCPUS):
     return plan([], limit=limit)
 
 
-def safe_disk(xml):
-    """The disk back to writing through to it: setup installs with this
-    PC's cache taking Windows' writes (fast_disk) and must never leave it
-    that way."""
-    return re.sub(r"(<driver\b[^>]*?)cache='unsafe'([^>]*?)io='threads'", r"\1cache='none'\2io='native'", xml)
+def safe_disk(xml, slow=False):
+    """The disk as Windows uses it day to day: setup installs with this PC's
+    cache taking Windows' writes, whatever it asks (fast_disk), and must
+    never leave it that way.
+
+    Straight to the disk, except on a hard disk (slow). There each of the
+    small writes Windows is always making cost a movement of the disk, and
+    updates kept it at 100%. This PC's memory takes them first and writes
+    them together, which halved the time the disk was busy. Nothing is less
+    safe: what Windows asks to be on the disk is, before it goes on."""
+    cache, io = ("writeback", "threads") if slow else ("none", "native")
+    return re.sub(r"(<driver\b[^>]*?)cache='(?:unsafe|none|writeback)'([^>]*?)io='(?:threads|native)'", rf"\1cache='{cache}'\2io='{io}'", xml)
 
 
 def fast_disk(xml):
@@ -114,7 +121,7 @@ def fast_disk(xml):
     on, thousands of times; letting this PC's cache take them makes the
     install much quicker. Only safe while a lost install can simply be done
     again, which is what setup does if the PC restarts meanwhile."""
-    return re.sub(r"(<driver\b[^>]*?)cache='none'([^>]*?)io='native'", r"\1cache='unsafe'\2io='threads'", xml, count=1)
+    return re.sub(r"(<driver\b[^>]*?)cache='(?:none|writeback)'([^>]*?)io='(?:native|threads)'", r"\1cache='unsafe'\2io='threads'", xml, count=1)
 
 
 def _ranges(cpus):

@@ -207,11 +207,21 @@ public:
     QImage inlineImage(const QString &src) const;
     // A picture written into the HTML itself.
     static QImage dataImage(const QString &src);
+    // The bytes of a picture the message carries, by its cid, empty for
+    // anything that isn't a picture.
+    QByteArray inlineBytes(const QString &id) const;
     // Whether a picture from the web looks like a tracker: so small or
     // hidden it can only be there to report the opening.
     bool isTracker(const QString &src) const
     {
         return m_trackerUrls.contains(src);
+    }
+    // The same for an address as the browser engine writes it.
+    bool isTracker(const QUrl &address) const
+    {
+        return std::any_of(m_trackerUrls.cbegin(), m_trackerUrls.cend(), [&address](const QString &tracker) {
+            return QUrl(tracker) == address;
+        });
     }
 
     QVariantMap protection() const

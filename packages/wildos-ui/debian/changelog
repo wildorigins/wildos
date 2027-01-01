@@ -1,3 +1,9 @@
+wildos-ui (0.1.149) trixie; urgency=medium
+
+  * A window with menus in it can close without taking the app down.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 19:40:00 +0000
+
 wildos-ui (0.1.148) trixie; urgency=medium
 
   * A tap on a touch screen no longer counts as a click of the right, middle

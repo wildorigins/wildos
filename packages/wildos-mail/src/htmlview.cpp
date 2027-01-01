@@ -1560,12 +1560,8 @@ void HtmlView::load_image(const litehtml::tchar_t *src, const litehtml::tchar_t 
     }
 }
 
-void HtmlView::fetch(const QString &url)
+QNetworkReply *HtmlView::ask(const QString &url)
 {
-    if (m_fetching.contains(url)) {
-        return;
-    }
-    m_fetching.insert(url);
     QNetworkRequest request{QUrl(url)};
     // Nothing that tells the sender more than the picture's address already
     // does: no cookies, no referrer, a browser-like agent.
@@ -1576,7 +1572,16 @@ void HtmlView::fetch(const QString &url)
     request.setAttribute(QNetworkRequest::CacheLoadControlAttribute,
                          WorkOffline::instance()->active() ? QNetworkRequest::AlwaysCache : QNetworkRequest::PreferCache);
     request.setTransferTimeout(20000);
-    QNetworkReply *reply = network()->get(request);
+    return network()->get(request);
+}
+
+void HtmlView::fetch(const QString &url)
+{
+    if (m_fetching.contains(url)) {
+        return;
+    }
+    m_fetching.insert(url);
+    QNetworkReply *reply = ask(url);
     const int generation = m_htmlGeneration;
     connect(reply, &QNetworkReply::finished, this, [this, reply, url, generation]() {
         reply->deleteLater();

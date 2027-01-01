@@ -1006,6 +1006,11 @@ QImage MessageView::inlineImage(const QString &src) const
     return {};
 }
 
+QByteArray MessageView::inlineBytes(const QString &id) const
+{
+    return m_inlineImages.contains(id) ? m_inline.value(id) : QByteArray();
+}
+
 QImage MessageView::dataImage(const QString &src)
 {
     const int comma = src.indexOf(QLatin1Char(','));

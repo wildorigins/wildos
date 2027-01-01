@@ -10,6 +10,8 @@ Build-Depends:
  qt6-declarative-dev,
  qt6-svg-dev,
  qt6-shadertools-dev,
+ qt6-pdf-dev,
+ qt6-webengine-dev,
  qtkeychain-qt6-dev,
  libcamel1.2-dev,
  libedataserver1.2-dev,
@@ -51,13 +53,14 @@ Depends:
  qml6-module-qtquick-shapes,
  qml6-module-qtquick-dialogs,
  qml6-module-qtquick-pdf,
+ qml6-module-qtwebengine,
  qml6-module-qtqml-workerscript,
  sonnet6-plugins,
  fonts-noto-core,
 Description: Wild OS Mail
  Email for Wild OS on evolution-data-server's mail engine: IMAP and SMTP
- accounts kept on the PC for offline reading, messages drawn without
- scripts and with web pictures blocked until asked for, trackers blocked
+ accounts kept on the PC for offline reading, messages drawn by a browser
+ engine without scripts and with web pictures blocked until asked for, trackers blocked
  even then, and photo locations removed from attachments.
  .
  Also Wild OS Calendar, on evolution-data-server's calendar service: day,

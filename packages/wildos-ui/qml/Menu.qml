@@ -94,9 +94,11 @@ T.Menu {
     // stands until they are all in.
     property bool rebuilding: false
     property real settledWidth: 0
-    Component.onDestruction: rebuilding = true
+    // The width it has, and no longer worked out: a menu on its way out reads
+    // its own properties as unset, so rebuilding would stop nothing.
+    Component.onDestruction: widest = widest
 
-    readonly property real widest: {
+    property real widest: {
         if (rebuilding) {
             return settledWidth;
         }

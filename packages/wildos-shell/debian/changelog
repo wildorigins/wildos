@@ -1,3 +1,12 @@
+wildos-shell (0.1.165) trixie; urgency=medium
+
+  * Moving a window past the edge of the scrolling strip slides the strip
+    along. Thanks to 6y6oH.
+  * The Windows key with Up brings back a window minimised just before with
+    the Windows key and Down. Thanks to 6y6oH.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 19:39:51 +0000
+
 wildos-shell (0.1.164) trixie; urgency=medium
 
   * The Windows key with Left or Right moves an arranged window on the first

@@ -1,3 +1,11 @@
+wildos-winmode (0.3.101) trixie; urgency=medium
+
+  * Windows on a hard disk no longer keeps it at 100%: its small writes go
+    through memory, the clean-up after updates is left to Windows, and a
+    clean-up that was cut short doesn't begin again at every start.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 19:27:38 +0000
+
 wildos-winmode (0.3.100) trixie; urgency=medium
 
   * Apps installed in Windows appear in Start a moment later, however they

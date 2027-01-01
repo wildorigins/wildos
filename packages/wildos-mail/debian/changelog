@@ -1,8 +1,18 @@
-wildos-mail (0.2.91) trixie; urgency=medium
+wildos-mail (0.2.92) trixie; urgency=medium
 
   * Builds with Qt 6.12. Thanks to Losses.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 19:25:00 +0000
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 20:05:00 +0000
+
+wildos-mail (0.2.91) trixie; urgency=medium
+
+  * Formatted mail is drawn by the browser engine, so it looks the way its
+    sender made it. Nothing in it can run, and pictures from the web still
+    wait to be asked for.
+  * Adding an account whose domain has no mail server record no longer
+    searches for ever: it goes on to the settings to fill in.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 19:40:00 +0000
 
 wildos-mail (0.2.90) trixie; urgency=medium
 
