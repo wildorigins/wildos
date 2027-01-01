@@ -1093,7 +1093,7 @@ FocusScope {
         RowLayout {
             anchors.left: parent.left
             anchors.leftMargin: 20
-            anchors.right: buttons.left
+            anchors.right: powerModeButton.visible ? powerModeButton.left : buttons.left
             anchors.rightMargin: 10
             anchors.verticalCenter: parent.verticalCenter
             spacing: 10
@@ -1123,14 +1123,15 @@ FocusScope {
 
         // No battery: the row becomes Power mode (EmptyStates.dc), the
         // power-profiles-daemon setting Windows calls the same. Choosing it
-        // lists the modes this computer offers.
+        // lists the modes this computer offers. With a battery it is a button
+        // beside the others, and its tip names the mode.
         T.AbstractButton {
             id: powerModeButton
-            visible: !flyout.editing && flyout.power !== null && !flyout.power.hasBattery && flyout.power.powerModesAvailable
-            anchors.left: parent.left
-            anchors.leftMargin: 12
+            readonly property bool compact: flyout.power !== null && flyout.power.hasBattery
+            visible: !flyout.editing && flyout.power !== null && flyout.power.powerModesAvailable
+            x: compact ? buttons.x - buttons.spacing - width : 12
             anchors.verticalCenter: parent.verticalCenter
-            width: Math.min(modeRow.implicitWidth + 16, buttons.x - 12 - x)
+            width: compact ? 40 : Math.min(modeRow.implicitWidth + 16, buttons.x - 24)
             height: 40
             padding: 0
             hoverEnabled: true
@@ -1160,8 +1161,8 @@ FocusScope {
                 RowLayout {
                     id: modeRow
                     readonly property string modeName: flyout.modeLabel(flyout.power ? flyout.power.powerMode : "")
-                    x: 8
-                    width: parent.width - 16
+                    x: powerModeButton.compact ? 11 : 8
+                    width: parent.width - 2 * x
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 10
 
@@ -1173,12 +1174,14 @@ FocusScope {
                     }
 
                     UI.Label {
+                        visible: !powerModeButton.compact
                         text: qsTr("Power mode")
                         font.weight: UI.Style.weightMedium
                         Layout.minimumWidth: implicitWidth
                     }
 
                     UI.Label {
+                        visible: !powerModeButton.compact
                         Layout.fillWidth: true
                         text: modeRow.modeName
                         elide: Text.ElideRight
@@ -1186,6 +1189,11 @@ FocusScope {
                         color: UI.Style.inkMuted
                     }
                 }
+            }
+
+            UI.Tooltip {
+                visible: powerModeButton.compact && powerModeButton.hovered && !powerMenu.visible
+                text: powerModeButton.Accessible.name
             }
 
             UI.Menu {
