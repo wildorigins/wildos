@@ -13,6 +13,8 @@ UI.Menu {
     readonly property string source: game?.source ?? ""
     // Steam takes its own games off the PC. The top bit marks games added to it by hand.
     readonly property bool removable: installed && source === "Steam" && Number(game?.appId) < 0x80000000
+    // Added by hand, so there is no launcher to open.
+    readonly property bool manual: source === "Manual"
     readonly property bool adjustable: removable && GameOptions.available
     signal playChosen()
     signal detailsChosen()
@@ -21,6 +23,7 @@ UI.Menu {
     signal sourceChosen()
     signal settingsChosen()
     signal uninstallChosen()
+    signal removeChosen()
 
     component Row: UI.MenuItem {
         height: visible ? implicitHeight : 0
@@ -59,12 +62,13 @@ UI.Menu {
         onTriggered: menu.settingsChosen()
     }
     Row {
+        visible: !menu.manual
         iconName: "external"
         text: qsTr("Open in %1").arg(menu.source)
         onTriggered: menu.sourceChosen()
     }
     UI.MenuSeparator {
-        visible: menu.removable
+        visible: menu.removable || menu.manual
         height: visible ? implicitHeight : 0
     }
     Row {
@@ -74,5 +78,13 @@ UI.Menu {
         iconName: "trash"
         text: qsTr("Uninstall")
         onTriggered: menu.uninstallChosen()
+    }
+    Row {
+        visible: menu.manual
+        enabled: !menu.running
+        danger: true
+        iconName: "trash"
+        text: qsTr("Remove from Games")
+        onTriggered: menu.removeChosen()
     }
 }

@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Pridať hru</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Hry pre Windows bežia s Wild OS Proton. Súbory hry zostanú tam, kde sú.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Vyberte program hry</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Hry</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Všetky súbory</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Názov</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Zrušiť</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Pridať</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Heroic sa nepodarilo spustiť. Otvorte Heroic a skúste to znova.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Hry pre Windows potrebujú Steam a Wild OS Proton. Nainštalujte ich v Nastavenia, Hry.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>Program chýba alebo sa nedá spustiť. Odstráňte hru a pridajte ju znova.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Túto natívnu hru sa nepodarilo spustiť. Skontrolujte jej spustiteľný súbor a povolenia.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Odinštalovať</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Odstrániť z Hier</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Nastavenia hry</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Z knižnice %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Pridané vami</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -566,12 +617,32 @@
             <translation>Vyhľadať nové hry</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Pridať hru</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Nastavenia</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>O aplikácii Games</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 je vo vašej knižnici</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Odstrániť %1 z Hier?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Súbory hry a uložené pozície zostanú v tomto počítači a hru môžete pridať znova.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Odstrániť</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -659,6 +730,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Pridané vami</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Nikdy</translation>

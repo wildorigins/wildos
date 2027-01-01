@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>একটি গেম যোগ করুন</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Windows গেম Wild OS Proton দিয়ে চলে। গেমের নিজস্ব ফাইল যেখানে আছে সেখানেই থাকে।</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>গেমের প্রোগ্রাম বেছে নিন</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>গেম</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>সব ফাইল</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>নাম</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>বাতিল</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>যোগ করুন</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Heroic চালু করা যায়নি। Heroic খুলে আবার চেষ্টা করুন।</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Windows গেমের জন্য Steam ও Wild OS Proton দরকার। সেটিংস, গেমিং থেকে ইনস্টল করুন।</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>প্রোগ্রামটি নেই বা চালানো যাচ্ছে না। গেমটি সরিয়ে আবার যোগ করুন।</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>এই নেটিভ গেমটি চালু করা যায়নি। এর প্রোগ্রাম ফাইল ও অনুমতি পরীক্ষা করুন।</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>আনইনস্টল করুন</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>গেম থেকে সরান</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>গেমের সেটিংস</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>%1 থেকে</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>আপনার যোগ করা</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -565,12 +616,32 @@
             <translation>নতুন গেম খুঁজুন</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>একটি গেম যোগ করুন</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>সেটিংস</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Games সম্পর্কে</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 আপনার লাইব্রেরিতে আছে</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>গেম থেকে %1 সরাবেন?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>গেমের ফাইল ও সেভ এই পিসিতেই থাকে, আর আপনি এটি আবার যোগ করতে পারেন।</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>সরান</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -658,6 +729,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>আপনার যোগ করা</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>কখনও না</translation>

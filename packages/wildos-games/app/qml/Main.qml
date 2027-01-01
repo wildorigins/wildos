@@ -339,7 +339,7 @@ UI.AppWindow {
         userMenu.popup(userChip, 0, userChip.height + 4);
     }
 
-    readonly property var openPopup: settings.opened ? settings : gameDialog.opened ? gameDialog : about.opened ? about : stopDialog.opened ? stopDialog : uninstallDialog.opened ? uninstallDialog : gameMenu.opened ? gameMenu : userMenu.opened ? userMenu : null
+    readonly property var openPopup: settings.opened ? settings : addDialog.opened ? addDialog : removeDialog.opened ? removeDialog : gameDialog.opened ? gameDialog : about.opened ? about : stopDialog.opened ? stopDialog : uninstallDialog.opened ? uninstallDialog : gameMenu.opened ? gameMenu : userMenu.opened ? userMenu : null
 
     // To the next row that can be chosen, past the lines between them and the rows left out.
     function stepInMenu(menu, by) {
@@ -1019,6 +1019,11 @@ UI.AppWindow {
             onTriggered: window.lookAgain()
         }
         UI.MenuItem {
+            iconName: "plus"
+            text: qsTr("Add a game")
+            onTriggered: addDialog.start()
+        }
+        UI.MenuItem {
             iconName: "menu-settings"
             text: qsTr("Settings")
             onTriggered: settings.open()
@@ -1047,6 +1052,47 @@ UI.AppWindow {
             uninstallDialog.name = game.title;
             uninstallDialog.open();
         }
+        onRemoveChosen: {
+            removeDialog.appId = game.appId;
+            removeDialog.name = game.title;
+            removeDialog.open();
+        }
+    }
+
+    AddGameDialog {
+        id: addDialog
+        onClosed: rest.forceActiveFocus()
+        onAdded: name => window.showToast(qsTr("%1 is in your library").arg(name))
+    }
+
+    UI.Dialog {
+        id: removeDialog
+        property string appId
+        property string name
+        title: qsTr("Remove %1 from Games?").arg(name)
+        text: qsTr("The game's files and saves stay on this PC, and you can add it again.")
+        onClosed: rest.forceActiveFocus()
+        onOpened: cancelRemove.forceActiveFocus()
+
+        buttons: [
+            UI.Button {
+                id: cancelRemove
+                text: qsTr("Cancel")
+                onClicked: removeDialog.close()
+            },
+            UI.Button {
+                text: qsTr("Remove")
+                danger: true
+                onClicked: {
+                    removeDialog.close();
+                    if (!ManualLibrary.removeEntry(removeDialog.appId)) {
+                        window.showToast(Say.engine(ManualLibrary.lastError));
+                    } else if (window.view === "details") {
+                        window.showView(window.origin);
+                    }
+                }
+            }
+        ]
     }
 
     UI.Dialog {

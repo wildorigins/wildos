@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Lägg till ett spel</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Windows-spel körs med Wild OS Proton. Spelets egna filer stannar där de är.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Välj spelets program</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Spel</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Alla filer</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Namn</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Avbryt</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Lägg till</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Det gick inte att starta Heroic. Öppna Heroic och försök igen.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Windows-spel behöver Steam och Wild OS Proton. Installera dem från Inställningar, Spel.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>Programmet saknas eller kan inte köras. Ta bort spelet och lägg till det igen.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Det gick inte att starta det här Linuxspelet. Kontrollera programfilen och dess behörigheter.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Avinstallera</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Ta bort från Spel</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Spelinställningar</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Från %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Tillagda av dig</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -565,12 +616,32 @@
             <translation>Sök efter nya spel</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Lägg till ett spel</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Inställningar</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Om Games</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 finns i ditt bibliotek</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Ta bort %1 från Spel?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Spelets filer och sparningar stannar på den här datorn, och du kan lägga till det igen.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Ta bort</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -658,6 +729,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Tillagda av dig</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Aldrig</translation>

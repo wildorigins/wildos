@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>게임 추가</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Windows 게임은 Wild OS Proton으로 실행됩니다. 게임 파일은 지금 위치에 그대로 있습니다.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>게임 프로그램 선택</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>게임</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>모든 파일</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>이름</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>취소</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>추가</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Heroic을 시작하지 못했습니다. Heroic을 연 다음 다시 시도하세요.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Windows 게임에는 Steam과 Wild OS Proton이 필요합니다. 설정, 게임에서 설치하세요.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>프로그램이 없거나 실행할 수 없습니다. 게임을 제거한 뒤 다시 추가하세요.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>이 네이티브 게임을 시작하지 못했습니다. 실행 파일과 권한을 확인하세요.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>제거</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>게임에서 제거</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>게임 설정</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>%1 게임</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>직접 추가함</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -564,12 +615,32 @@
             <translation>새 게임 찾기</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>게임 추가</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>설정</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Games 정보</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1이(가) 라이브러리에 있습니다</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>%1을(를) 게임에서 제거할까요?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>게임 파일과 저장 데이터는 이 PC에 남으며, 나중에 다시 추가할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>제거</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -657,6 +728,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>직접 추가함</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>없음</translation>

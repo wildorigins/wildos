@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Legg til et spill</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Windows-spill kjører med Wild OS Proton. Filene til spillet blir der de er.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Velg programmet til spillet</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Spill</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Alle filer</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Navn</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Avbryt</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Legg til</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Kunne ikke starte Heroic. Åpne Heroic og prøv igjen.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Windows-spill trenger Steam og Wild OS Proton. Installer dem fra Innstillinger, Spill.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>Programmet mangler eller kan ikke kjøres. Fjern spillet og legg det til på nytt.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Kunne ikke starte dette Linux-spillet. Kontroller programfilen og tillatelsene.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Avinstaller</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Fjern fra Spill</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Spillinnstillinger</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Fra %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Lagt til av deg</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -565,12 +616,32 @@
             <translation>Se etter nye spill</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Legg til et spill</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Innstillinger</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Om Games</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 er i biblioteket ditt</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Vil du fjerne %1 fra Spill?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Filene og lagringene til spillet blir på denne PC-en, og du kan legge det til igjen.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Fjern</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -658,6 +729,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Lagt til av deg</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Aldri</translation>

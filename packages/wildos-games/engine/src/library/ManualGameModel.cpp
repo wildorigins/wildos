@@ -4,6 +4,7 @@
 #include "library/GameRoles.h"
 #include "sources/desktop/DesktopEntry.h"
 #include "tracking/PlaySessionStore.h"
+#include "tracking/WindowsGame.h"
 
 #include <QColor>
 #include <QDir>
@@ -21,6 +22,18 @@ namespace {
 QString encodedTarget(const QVariantMap& entry) {
   return QString::fromUtf8(
       QJsonDocument(QJsonObject::fromVariantMap(entry)).toJson(QJsonDocument::Compact));
+}
+
+const QString kProton = QStringLiteral("/usr/bin/wildos-proton");
+
+// Proton lives among Steam's own tools, as Settings installs it.
+bool protonInstalled() {
+  if (!QFileInfo(kProton).isExecutable()) return false;
+  const QString home = QDir::homePath();
+  for (const QString& root : {QStringLiteral("/.local/share/Steam"), QStringLiteral("/.steam/debian-installation"),
+                              QStringLiteral("/.steam/steam")})
+    if (QFileInfo::exists(home + root + QStringLiteral("/compatibilitytools.d/wildos-proton/ge/proton"))) return true;
+  return false;
 }
 } // namespace
 
@@ -219,15 +232,14 @@ bool ManualGameModel::validateLaunch(const QString& target, const QString& id, Q
     return fail("The manual game identity is invalid");
   const QString program = object.value("executable").toString();
   const QString cwd = object.value("directory").toString();
+  // Files copied from Windows are rarely marked as programs, and Proton doesn't ask.
+  const bool windows = QDir::isAbsolutePath(program) && WindowsGame::isProgram(program);
   if (!QDir::isAbsolutePath(program) || !QFileInfo(program).isFile() ||
-      !QFileInfo(program).isExecutable())
+      (!windows && !QFileInfo(program).isExecutable()))
     return fail(
-        "The executable is missing or cannot be run. Edit the manual game's path or permissions.");
-  QFile executableFile(program);
-  if (executableFile.open(QIODevice::ReadOnly) && executableFile.read(2) == "MZ") {
-    return fail(
-        "Add Windows games through Steam, Heroic, Lutris, or Faugus to configure their runner.");
-  }
+        "The executable is missing or cannot be run. Remove the game and add it again.");
+  if (windows && !protonInstalled())
+    return fail("Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.");
   if (!QDir::isAbsolutePath(cwd) || !QFileInfo(cwd).isDir())
     return fail("The working folder is missing. Edit the manual game's working folder.");
   if (!object.value("arguments").isArray())
@@ -240,8 +252,9 @@ bool ManualGameModel::validateLaunch(const QString& target, const QString& id, Q
   }
   if (parsed.size() > PersonalDataRules::kMaxManualArguments || program.contains(QChar::Null) || cwd.contains(QChar::Null))
     return fail("The manual launch details are invalid");
+  if (windows) parsed = QStringList{QStringLiteral("run"), WindowsGame::data(id), program} + parsed;
   if (executable)
-    *executable = program;
+    *executable = windows ? kProton : program;
   if (arguments)
     *arguments = parsed;
   if (directory)

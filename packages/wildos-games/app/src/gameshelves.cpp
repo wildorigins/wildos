@@ -329,7 +329,7 @@ void GameShelves::rebuild() {
     return sizes[a] != sizes[b] ? sizes[a] > sizes[b] : a.localeAwareCompare(b) < 0;
   });
   for (const QString& source : std::as_const(order))
-    add(shelf(QStringLiteral("source:") + source, tr("From %1").arg(source), kRowCount,
+    add(shelf(QStringLiteral("source:") + source, source == QLatin1String("Manual") ? tr("Added by you") : tr("From %1").arg(source), kRowCount,
               [&source](const Entry& e) { return e.source == source; }, byPlayed));
 
   m_gameCount = int(entries.size());

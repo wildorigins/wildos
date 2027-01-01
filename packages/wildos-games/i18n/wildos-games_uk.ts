@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Додати гру</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Ігри для Windows працюють через Wild OS Proton. Файли гри залишаються на своєму місці.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Виберіть програму гри</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Ігри</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Усі файли</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Назва</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Скасувати</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Додати</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Не вдалося запустити Heroic. Відкрийте Heroic і спробуйте ще раз.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Іграм для Windows потрібні Steam і Wild OS Proton. Установіть їх у Параметри, Ігри.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>Програми немає або її не вдається запустити. Вилучіть гру й додайте її знову.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Не вдалося запустити цю нативну гру. Перевірте її виконуваний файл і дозволи.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Видалити</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Вилучити з Ігор</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Параметри гри</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Із %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Додано вами</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -566,12 +617,32 @@
             <translation>Знайти нові ігри</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Додати гру</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Параметри</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Про Ігри</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 тепер у вашій бібліотеці</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Вилучити %1 з Ігор?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Файли та збереження гри залишаться на цьому комп'ютері, і її можна буде додати знову.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Вилучити</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -659,6 +730,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Додано вами</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Ніколи</translation>

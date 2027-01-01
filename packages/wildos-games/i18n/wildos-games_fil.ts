@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Magdagdag ng laro</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Tumatakbo ang mga larong Windows gamit ang Wild OS Proton. Mananatili ang mga file ng laro kung nasaan ang mga ito.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Piliin ang program ng laro</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Mga Laro</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Lahat ng file</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Pangalan</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Kanselahin</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Idagdag</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Hindi mabuksan ang Heroic. Buksan ang Heroic at subukan ulit.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Kailangan ng mga larong Windows ang Steam at Wild OS Proton. I-install ang mga ito mula sa Mga Setting, Paglalaro.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>Nawawala o hindi mapatakbo ang program. Alisin ang laro at idagdag itong muli.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Hindi masimulan ang native na larong ito. Tingnan ang executable file at mga pahintulot nito.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>I-uninstall</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Alisin sa Mga Laro</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Mga setting ng laro</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Mula sa %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Idinagdag mo</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -565,12 +616,32 @@
             <translation>Maghanap ng mga bagong laro</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Magdagdag ng laro</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Mga Setting</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Tungkol sa Games</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>Nasa library mo na ang %1</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Alisin ang %1 sa Mga Laro?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Mananatili sa PC na ito ang mga file at save ng laro, at maaari mo itong idagdag muli.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Alisin</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -658,6 +729,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Idinagdag mo</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Hindi kailanman</translation>

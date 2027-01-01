@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Adicionar um jogo</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Os jogos do Windows funcionam com o Wild OS Proton. Os arquivos do jogo ficam onde estão.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Escolha o programa do jogo</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Jogos</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Todos os arquivos</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nome</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancelar</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Adicionar</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Não foi possível iniciar o Heroic. Abra o Heroic e tente de novo.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Os jogos do Windows precisam do Steam e do Wild OS Proton. Instale-os em Configurações, Jogos.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>O programa não existe ou não pode ser executado. Remova o jogo e adicione-o de novo.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Não foi possível iniciar este jogo nativo. Verifique o arquivo executável e as permissões.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Desinstalar</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Remover de Jogos</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Configurações do jogo</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Jogos %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Adicionados por você</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -565,12 +616,32 @@
             <translation>Procurar novos jogos</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Adicionar um jogo</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Configurações</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Sobre o Games</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 está na sua biblioteca</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Remover %1 de Jogos?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Os arquivos e os saves do jogo ficam neste PC, e você pode adicioná-lo de novo.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Remover</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -658,6 +729,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Adicionados por você</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Nunca</translation>

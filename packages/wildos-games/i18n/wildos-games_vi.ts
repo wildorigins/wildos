@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Thêm trò chơi</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Trò chơi Windows chạy bằng Wild OS Proton. Tệp của trò chơi vẫn ở nguyên chỗ cũ.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Chọn chương trình của trò chơi</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Trò chơi</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Tất cả tệp</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Tên</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Hủy</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Thêm</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Không khởi động được Heroic. Hãy mở Heroic rồi thử lại.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Trò chơi Windows cần Steam và Wild OS Proton. Cài đặt từ Cài đặt, Trò chơi.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>Không tìm thấy hoặc không chạy được chương trình. Hãy xóa trò chơi rồi thêm lại.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Không khởi động được trò chơi Linux này. Hãy kiểm tra tệp thực thi và quyền của trò chơi.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Gỡ cài đặt</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Xóa khỏi Trò chơi</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Cài đặt trò chơi</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Từ %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Do bạn thêm</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -564,12 +615,32 @@
             <translation>Tìm trò chơi mới</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Thêm trò chơi</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Cài đặt</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Giới thiệu về Games</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 đã có trong thư viện của bạn</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Xóa %1 khỏi Trò chơi?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Tệp và dữ liệu lưu của trò chơi vẫn ở trên PC này, và bạn có thể thêm lại.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Xóa</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -657,6 +728,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Do bạn thêm</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Chưa bao giờ</translation>

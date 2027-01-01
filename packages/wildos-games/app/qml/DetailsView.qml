@@ -133,7 +133,7 @@ FocusScope {
             }
             Fact {
                 label: qsTr("Source")
-                value: view.game?.source ?? ""
+                value: Say.source(view.game?.source ?? "")
             }
             Fact {
                 label: qsTr("Runs with")

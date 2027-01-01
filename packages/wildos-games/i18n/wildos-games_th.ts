@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>เพิ่มเกม</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>เกม Windows ทำงานด้วย Wild OS Proton ไฟล์ของเกมจะอยู่ที่เดิม</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>เลือกโปรแกรมของเกม</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>เกม</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>ไฟล์ทั้งหมด</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>ชื่อ</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ยกเลิก</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>เพิ่ม</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>เริ่ม Heroic ไม่ได้ เปิด Heroic แล้วลองอีกครั้ง</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>เกม Windows ต้องใช้ Steam และ Wild OS Proton ติดตั้งได้จาก การตั้งค่า, เกม</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>ไม่พบโปรแกรมหรือเปิดไม่ได้ ให้เอาเกมออกแล้วเพิ่มใหม่</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>เริ่มเกมเนทีฟนี้ไม่ได้ ตรวจสอบไฟล์โปรแกรมและสิทธิ์ของไฟล์</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>ถอนการติดตั้ง</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>เอาออกจากเกม</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>การตั้งค่าเกม</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>จาก %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>คุณเพิ่มเอง</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -564,12 +615,32 @@
             <translation>ค้นหาเกมใหม่</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>เพิ่มเกม</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>การตั้งค่า</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>เกี่ยวกับ Games</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 อยู่ในคลังของคุณแล้ว</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>เอา %1 ออกจากเกมไหม</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>ไฟล์และเซฟของเกมยังอยู่ในพีซีนี้ และคุณเพิ่มเกมใหม่ได้</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>เอาออก</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -657,6 +728,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>คุณเพิ่มเอง</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>ไม่เคย</translation>

@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Dodaj igru</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Igre za Windows rade uz Wild OS Proton. Datoteke igre ostaju gdje jesu.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Odaberite program igre</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Igre</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Sve datoteke</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Naziv</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Odustani</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Dodaj</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Heroic se nije uspio pokrenuti. Otvorite Heroic i pokušajte ponovno.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Igre za Windows trebaju Steam i Wild OS Proton. Instalirajte ih u Postavke, Igre.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>Program nedostaje ili se ne može pokrenuti. Uklonite igru i dodajte je ponovno.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Ova igra za Linux nije se uspjela pokrenuti. Provjerite njezinu izvršnu datoteku i dozvole.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Deinstaliraj</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Ukloni iz Igara</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Postavke igre</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Iz %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Dodali ste vi</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -566,12 +617,32 @@
             <translation>Potraži nove igre</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Dodaj igru</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Postavke</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>O aplikaciji Igre</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 je u vašoj biblioteci</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Ukloniti %1 iz Igara?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Datoteke igre i spremljene igre ostaju na ovom računalu, a igru možete ponovno dodati.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Ukloni</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -659,6 +730,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Dodali ste vi</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Nikad</translation>

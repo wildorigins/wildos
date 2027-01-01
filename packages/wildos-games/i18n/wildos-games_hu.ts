@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Játék hozzáadása</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>A windowsos játékok a Wild OS Proton segítségével futnak. A játék fájljai a helyükön maradnak.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Válassza ki a játék programját</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Játékok</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Minden fájl</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Név</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Hozzáadás</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>A Heroic nem indult el. Nyissa meg a Heroicot, és próbálja újra.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>A windowsos játékokhoz Steam és Wild OS Proton kell. Telepítse őket itt: Beállítások, Játék.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>A program hiányzik vagy nem futtatható. Távolítsa el a játékot, majd adja hozzá újra.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Ez a natív játék nem indult el. Ellenőrizze a futtatható fájlját és az engedélyeit.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Eltávolítás</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Eltávolítás a Játékokból</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Játék beállításai</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Innen: %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Ön adta hozzá</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -564,12 +615,32 @@
             <translation>Új játékok keresése</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Játék hozzáadása</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Beállítások</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>A Games névjegye</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 már a könyvtárában van</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Eltávolítja a Játékokból: %1?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>A játék fájljai és mentései ezen a gépen maradnak, és a játékot újra hozzáadhatja.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Eltávolítás</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -657,6 +728,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Ön adta hozzá</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Soha</translation>

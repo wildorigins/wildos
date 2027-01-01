@@ -1,5 +1,7 @@
 #include "tracking/LauncherInstalls.h"
 
+#include "tracking/WindowsGame.h"
+
 #include <QDir>
 #include <QFileInfo>
 #include <QHash>
@@ -378,7 +380,8 @@ std::optional<QVector<Record>> read(const QSqlDatabase& database) {
           .executablePath = exe,
           .extraExecutables = {},
           .launchArguments = args,
-          .winePrefix = {},
+          .winePrefix = WindowsGame::isProgram(exe)
+                            ? WindowsGame::data(id) + QStringLiteral("/pfx") : QString(),
       });
     }
   }

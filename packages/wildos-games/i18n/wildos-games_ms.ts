@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Tambah permainan</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Permainan Windows berjalan dengan Wild OS Proton. Fail permainan kekal di tempatnya.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Pilih program permainan</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Permainan</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Semua fail</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nama</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Batal</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Tambah</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Heroic tidak dapat dimulakan. Buka Heroic dan cuba lagi.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Permainan Windows memerlukan Steam dan Wild OS Proton. Pasang daripada Tetapan, Permainan.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>Program tiada atau tidak dapat dijalankan. Alih keluar permainan dan tambah semula.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Tidak dapat memulakan permainan natif ini. Semak fail atur cara dan keizinannya.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Nyahpasang</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Alih keluar daripada Permainan</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Tetapan permainan</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Daripada %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Ditambah oleh anda</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -564,12 +615,32 @@
             <translation>Cari permainan baharu</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Tambah permainan</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Tetapan</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Perihal Games</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 ada dalam pustaka anda</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Alih keluar %1 daripada Permainan?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Fail dan simpanan permainan kekal pada PC ini, dan anda boleh menambahnya semula.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Alih keluar</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -657,6 +728,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Ditambah oleh anda</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Tidak pernah</translation>

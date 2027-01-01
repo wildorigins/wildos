@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>गेम जोड़ें</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Windows गेम Wild OS Proton से चलते हैं। गेम की अपनी फ़ाइलें जहाँ हैं वहीं रहती हैं।</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>गेम का प्रोग्राम चुनें</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>गेम</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>सभी फ़ाइलें</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>नाम</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>रद्द करें</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>जोड़ें</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Heroic शुरू नहीं हो सका। Heroic खोलें और फिर से कोशिश करें।</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Windows गेम के लिए Steam और Wild OS Proton चाहिए। इन्हें सेटिंग, गेमिंग से इंस्टॉल करें।</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>प्रोग्राम मौजूद नहीं है या चलाया नहीं जा सकता। गेम हटाकर फिर से जोड़ें।</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>यह नेटिव गेम शुरू नहीं हो सका। इसकी प्रोग्राम फ़ाइल और अनुमतियाँ जाँचें।</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>अनइंस्टॉल करें</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>गेम से हटाएँ</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>गेम की सेटिंग</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>%1 से</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>आपके जोड़े हुए</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -565,12 +616,32 @@
             <translation>नए गेम ढूँढें</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>गेम जोड़ें</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>सेटिंग</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Games के बारे में</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 आपकी लाइब्रेरी में है</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>%1 को गेम से हटाएँ?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>गेम की फ़ाइलें और सेव इसी पीसी पर रहते हैं, और आप इसे फिर से जोड़ सकते हैं।</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>हटाएँ</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -658,6 +729,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>आपके जोड़े हुए</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>कभी नहीं</translation>

@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Добавяне на игра</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Игрите за Windows работят с Wild OS Proton. Файловете на играта остават там, където са.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Изберете програмата на играта</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Игри</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Всички файлове</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Име</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отказ</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Добавяне</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Heroic не можа да се стартира. Отворете Heroic и опитайте отново.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Игрите за Windows изискват Steam и Wild OS Proton. Инсталирайте ги от Настройки, Игри.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>Програмата липсва или не може да се стартира. Премахнете играта и я добавете отново.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Тази игра за Linux не можа да се стартира. Проверете изпълнимия ѝ файл и разрешенията.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Деинсталиране</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Премахване от Игри</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Настройки на играта</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>От %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Добавени от вас</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -565,12 +616,32 @@
             <translation>Търсене на нови игри</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Добавяне на игра</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Настройки</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>За Игри</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 е в библиотеката ви</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Да се премахне ли %1 от Игри?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Файловете и записаните игри остават на този компютър и можете да я добавите отново.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Премахване</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -658,6 +729,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Добавени от вас</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Никога</translation>

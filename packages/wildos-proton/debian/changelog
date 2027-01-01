@@ -1,3 +1,9 @@
+wildos-proton (0.1.14) trixie; urgency=medium
+
+  * wildos-proton run starts a Windows program that is not a Steam game.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 23:55:46 +0000
+
 wildos-proton (0.1.13) trixie; urgency=medium
 
   * Reads and sets one Steam game's Proton version, launch options and

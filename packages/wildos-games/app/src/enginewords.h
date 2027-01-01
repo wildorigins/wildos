@@ -35,5 +35,7 @@ inline constexpr const char *engineWords[] = {
     QT_TRANSLATE_NOOP("Engine", "Steam could not be asked to uninstall the game."),
     QT_TRANSLATE_NOOP("Engine", "Lutris could not be started. Open Lutris and try again."),
     QT_TRANSLATE_NOOP("Engine", "Heroic could not be started. Open Heroic and try again."),
+    QT_TRANSLATE_NOOP("Engine", "Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming."),
+    QT_TRANSLATE_NOOP("Engine", "The executable is missing or cannot be run. Remove the game and add it again."),
     QT_TRANSLATE_NOOP("Engine", "Could not start this native game. Check its executable and permissions."),
 };

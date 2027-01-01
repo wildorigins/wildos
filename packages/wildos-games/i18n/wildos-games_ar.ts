@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>إضافة لعبة</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>تعمل ألعاب Windows باستخدام Wild OS Proton. تبقى ملفات اللعبة في مكانها.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>اختر برنامج اللعبة</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>الألعاب</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>كل الملفات</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>الاسم</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>إلغاء الأمر</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>إضافة</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>تعذر بدء تشغيل Heroic. افتح Heroic وحاول مرة أخرى.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>تحتاج ألعاب Windows إلى Steam وWild OS Proton. ثبّتهما من الإعدادات, الألعاب.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>ملف تشغيل اللعبة مفقود أو لا يمكن تشغيله. أزل اللعبة وأضفها مرة أخرى.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>تعذر بدء تشغيل هذه اللعبة الأصلية. تحقق من ملفها التنفيذي وأذوناته.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>إلغاء التثبيت</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>إزالة من الألعاب</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>إعدادات اللعبة</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>من %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>أضفتها أنت</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -569,12 +620,32 @@
             <translation>البحث عن ألعاب جديدة</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>إضافة لعبة</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>الإعدادات</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>حول Games</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>أصبحت %1 في مكتبتك</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>هل تريد إزالة %1 من الألعاب؟</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>تبقى ملفات اللعبة وبياناتها المحفوظة على هذا الكمبيوتر، ويمكنك إضافتها مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>إزالة</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -662,6 +733,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>أضفتها أنت</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>أبدًا</translation>

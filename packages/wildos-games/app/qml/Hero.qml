@@ -29,7 +29,7 @@ Column {
             id: from
             em: hero.em
             size: 1.5
-            text: hero.running ? qsTr("Running now") : hero.starting ? qsTr("Starting") : hero.game?.source ?? ""
+            text: hero.running ? qsTr("Running now") : hero.starting ? qsTr("Starting") : Say.source(hero.game?.source ?? "")
             color: hero.tint
             font.weight: UI.Style.weightMedium
         }

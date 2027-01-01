@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Afegeix un joc</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Els jocs de Windows funcionen amb Wild OS Proton. Els fitxers del joc es queden on són.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Trieu el programa del joc</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Jocs</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Tots els fitxers</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nom</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancel·la</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Afegeix</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>No s'ha pogut iniciar Heroic. Obre Heroic i torna-ho a provar.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Els jocs de Windows necessiten Steam i Wild OS Proton. Instal·leu-los des de Configuració, Jocs.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>El programa no hi és o no es pot executar. Elimineu el joc i torneu-lo a afegir.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>No s'ha pogut iniciar aquest joc natiu. Comprova'n el fitxer executable i els permisos.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Desinstal·la</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Elimina de Jocs</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Configuració del joc</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Jocs a %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Afegits per vós</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -565,12 +616,32 @@
             <translation>Cerca jocs nous</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Afegeix un joc</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Configuració</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Quant a Games</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 és a la vostra biblioteca</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Voleu eliminar %1 de Jocs?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Els fitxers i les partides desades es queden en aquest PC, i podeu tornar a afegir el joc.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Elimina</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -658,6 +729,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Afegits per vós</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Mai</translation>

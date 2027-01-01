@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>添加游戏</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Windows 游戏通过 Wild OS Proton 运行。游戏文件会留在原来的位置。</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>选择游戏的程序</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>游戏</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>所有文件</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名称</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>添加</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>无法启动 Heroic。请打开 Heroic 后重试。</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Windows 游戏需要 Steam 和 Wild OS Proton。请在“设置 &gt; 游戏”中安装。</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>找不到该程序或无法运行。请移除游戏后重新添加。</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>无法启动此原生游戏。请检查其可执行文件和权限。</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>卸载</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>从游戏中移除</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>游戏设置</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>来自 %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>由你添加</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -564,12 +615,32 @@
             <translation>查找新游戏</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>添加游戏</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>设置</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>关于 Games</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 已在你的游戏库中</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>从游戏中移除 %1？</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>游戏文件和存档会留在这台电脑上，你可以随时重新添加。</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>移除</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -657,6 +728,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>由你添加</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>从未</translation>

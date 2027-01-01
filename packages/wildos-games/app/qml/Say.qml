@@ -9,6 +9,11 @@ QtObject {
         return text ? qsTranslate("Engine", text) : "";
     }
 
+    // Where a game came from. Launchers keep their own names.
+    function source(name: string): string {
+        return name === "Manual" ? qsTr("Added by you") : name ?? "";
+    }
+
     function daysAgo(seconds: real): int {
         const then = new Date(seconds * 1000);
         const now = new Date();

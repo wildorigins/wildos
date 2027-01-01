@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Lisa mäng</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Windowsi mängud töötavad Wild OS Protoniga. Mängu failid jäävad sinna, kus need on.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Vali mängu programm</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Mängud</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Kõik failid</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nimi</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Loobu</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Lisa</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Heroicut ei saanud käivitada. Ava Heroic ja proovi uuesti.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Windowsi mängud vajavad Steami ja Wild OS Protonit. Paigalda need jaotisest Sätted, Mängud.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>Programm puudub või seda ei saa käivitada. Eemalda mäng ja lisa see uuesti.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Seda Linuxi mängu ei saanud käivitada. Kontrolli selle programmifaili ja õigusi.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Desinstalli</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Eemalda Mängudest</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Mängu sätted</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Allikas: %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Sinu lisatud</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -565,12 +616,32 @@
             <translation>Otsi uusi mänge</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Lisa mäng</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Sätted</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Teave Gamesi kohta</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 on sinu kogus</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Kas eemaldada %1 Mängudest?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Mängu failid ja salvestused jäävad sellesse arvutisse ja saad selle uuesti lisada.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Eemalda</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -658,6 +729,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Sinu lisatud</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Mitte kunagi</translation>

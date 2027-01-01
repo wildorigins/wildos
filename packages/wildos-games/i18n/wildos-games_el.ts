@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Προσθήκη παιχνιδιού</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Τα παιχνίδια Windows τρέχουν με το Wild OS Proton. Τα αρχεία του παιχνιδιού μένουν εκεί που είναι.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Επιλέξτε το πρόγραμμα του παιχνιδιού</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Παιχνίδια</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Όλα τα αρχεία</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Όνομα</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Άκυρο</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Προσθήκη</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Δεν ήταν δυνατή η εκκίνηση του Heroic. Ανοίξτε το Heroic και δοκιμάστε ξανά.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Τα παιχνίδια Windows χρειάζονται το Steam και το Wild OS Proton. Εγκαταστήστε τα από Ρυθμίσεις, Παιχνίδια.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>Το πρόγραμμα λείπει ή δεν μπορεί να εκτελεστεί. Καταργήστε το παιχνίδι και προσθέστε το ξανά.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Δεν ήταν δυνατή η εκκίνηση αυτού του παιχνιδιού Linux. Ελέγξτε το εκτελέσιμο αρχείο και τα δικαιώματά του.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Κατάργηση εγκατάστασης</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Κατάργηση από τα Παιχνίδια</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Ρυθμίσεις παιχνιδιού</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Από %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Προστέθηκαν από εσάς</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -565,12 +616,32 @@
             <translation>Αναζήτηση νέων παιχνιδιών</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Προσθήκη παιχνιδιού</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Ρυθμίσεις</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Πληροφορίες για το Games</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>Το %1 είναι στη βιβλιοθήκη σας</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Κατάργηση του %1 από τα Παιχνίδια;</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Τα αρχεία και οι αποθηκεύσεις του παιχνιδιού μένουν σε αυτόν τον υπολογιστή και μπορείτε να το προσθέσετε ξανά.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Κατάργηση</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -658,6 +729,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Προστέθηκαν από εσάς</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Ποτέ</translation>

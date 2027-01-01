@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Dodaj grę</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Gry z Windows działają z Wild OS Proton. Pliki gry zostają tam, gdzie są.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Wybierz program gry</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Gry</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Wszystkie pliki</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nazwa</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anuluj</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Dodaj</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Nie udało się uruchomić Heroic. Otwórz Heroic i spróbuj ponownie.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Gry z Windows wymagają Steam i Wild OS Proton. Zainstaluj je w Ustawienia, Gry.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>Brakuje programu lub nie można go uruchomić. Usuń grę i dodaj ją ponownie.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Nie udało się uruchomić tej natywnej gry. Sprawdź jej plik wykonywalny i uprawnienia.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Odinstaluj</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Usuń z Gier</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Ustawienia gry</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Z biblioteki %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Dodane przez Ciebie</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -566,12 +617,32 @@
             <translation>Szukaj nowych gier</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Dodaj grę</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Ustawienia</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>O aplikacji Games</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 jest w Twojej bibliotece</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Usunąć %1 z Gier?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Pliki i zapisy gry zostają na tym komputerze, a grę możesz dodać ponownie.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Usuń</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -659,6 +730,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Dodane przez Ciebie</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Nigdy</translation>

@@ -18,7 +18,7 @@ FocusScope {
             { key: "favourites", title: qsTr("Favourites") }
         ];
         for (const source of Library.librarySources) {
-            list.push({ key: "source:" + source, title: source });
+            list.push({ key: "source:" + source, title: Say.source(source) });
         }
         // Only there while something is hidden, as the way to bring it back.
         if (Shelves.hiddenCount > 0) {

@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Lisää peli</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Windows-pelit toimivat Wild OS Protonilla. Pelin omat tiedostot pysyvät paikoillaan.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Valitse pelin ohjelma</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Pelit</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Kaikki tiedostot</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Nimi</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Peruuta</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Lisää</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Heroicia ei voitu käynnistää. Avaa Heroic ja yritä uudelleen.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Windows-pelit tarvitsevat Steamin ja Wild OS Protonin. Asenna ne kohdasta Asetukset, Pelaaminen.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>Ohjelma puuttuu tai sitä ei voi käynnistää. Poista peli ja lisää se uudelleen.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Natiivipeliä ei voitu käynnistää. Tarkista sen ohjelmatiedosto ja käyttöoikeudet.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Poista asennus</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Poista Peleistä</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Pelin asetukset</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Lähde: %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Itse lisätyt</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -565,12 +616,32 @@
             <translation>Etsi uusia pelejä</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Lisää peli</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Asetukset</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Tietoja Gamesista</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 on kirjastossasi</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Poistetaanko %1 Peleistä?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Pelin tiedostot ja tallennukset jäävät tälle tietokoneelle, ja voit lisätä pelin uudelleen.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Poista</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -658,6 +729,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Itse lisätyt</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Ei koskaan</translation>

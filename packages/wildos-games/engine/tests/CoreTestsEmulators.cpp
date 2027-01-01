@@ -221,7 +221,7 @@ void CoreTests::launcherGamesPreserveCacheAndLaunchSafely() {
   }
   const QVariantMap manualInspection = launcher.inspect({{"source", "Manual"}, {"appId", game.gameId},
                                                         {"launchTarget", LauncherGameModel::launchTarget(game)}});
-  QVERIFY(manualInspection.value("error").toString().contains(QStringLiteral("manual game's path")));
+  QVERIFY(manualInspection.value("error").toString().contains(QStringLiteral("add it again")));
   // Fresh discovery after an unmount can omit a standard root without a warning.
   // Its last observed games must remain cached rather than being treated as deletions.
   const QString drive = directory.path() + QStringLiteral("/portable-ps5");
@@ -479,6 +479,17 @@ void CoreTests::manualGamesImportEditLaunchAndRemove() {
   ManualGameModel reloaded(database);
   QCOMPARE(reloaded.get(id).value(QStringLiteral("title")).toString(), QStringLiteral("Renamed Test"));
   QVERIFY(reloaded.get(id).value(QStringLiteral("favorite")).toBool());
+  // A Windows program needs no permission to run, but without Proton it says what is missing.
+  const QString windowsGame = directory.path() + QStringLiteral("/windows.exe");
+  writeFile(windowsGame, "MZ");
+  QVERIFY(QFile::setPermissions(windowsGame, QFile::ReadOwner | QFile::WriteOwner));
+  const QJsonObject windowsEntry{{"id", "w"}, {"title", "W"}, {"executable", windowsGame},
+                                 {"directory", directory.path()}, {"arguments", QJsonArray{}}};
+  QString windowsError;
+  QVERIFY(!ManualGameModel::validateLaunch(
+      QString::fromUtf8(QJsonDocument(windowsEntry).toJson(QJsonDocument::Compact)), QStringLiteral("w"),
+      nullptr, nullptr, nullptr, &windowsError));
+  QVERIFY(windowsError.contains(QStringLiteral("Wild OS Proton")));
   const QString desktop = directory.path() + QStringLiteral("/native.desktop");
   writeFile(desktop, QStringLiteral("[Desktop Entry]\nType=Application\nName=Desktop Game\nIcon=game-icon\n"
                                    "Exec=\"%1\" \"two words\" %% %c %k %i %U\nPath=%2\n")

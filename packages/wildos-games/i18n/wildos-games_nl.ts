@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Game toevoegen</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Windows-games draaien met Wild OS Proton. De bestanden van de game blijven waar ze zijn.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Kies het programma van de game</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Games</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Alle bestanden</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Naam</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuleren</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Toevoegen</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Heroic kan niet worden gestart. Open Heroic en probeer het opnieuw.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Windows-games hebben Steam en Wild OS Proton nodig. Installeer ze via Instellingen, Gamen.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>Het programma ontbreekt of kan niet worden gestart. Verwijder de game en voeg hem opnieuw toe.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Kan deze Linux-game niet starten. Controleer het programmabestand en de machtigingen.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Verwijderen</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Verwijderen uit Games</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Spelinstellingen</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Van %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Door jou toegevoegd</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -565,12 +616,32 @@
             <translation>Nieuwe games zoeken</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Game toevoegen</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Instellingen</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Over Games</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 staat in je bibliotheek</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>%1 uit Games verwijderen?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>De bestanden en opgeslagen games blijven op deze pc en je kunt de game opnieuw toevoegen.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Verwijderen</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -658,6 +729,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Door jou toegevoegd</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Nooit</translation>

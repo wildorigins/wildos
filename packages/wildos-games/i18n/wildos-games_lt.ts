@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Pridėti žaidimą</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>„Windows“ žaidimai veikia su „Wild OS Proton“. Žaidimo failai lieka ten, kur yra.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Pasirinkite žaidimo programą</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Žaidimai</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Visi failai</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Pavadinimas</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atšaukti</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Pridėti</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Nepavyko paleisti „Heroic“. Atidarykite „Heroic“ ir bandykite dar kartą.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>„Windows“ žaidimams reikia „Steam“ ir „Wild OS Proton“. Įdiekite juos iš Nustatymai, Žaidimai.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>Programos nėra arba jos negalima paleisti. Pašalinkite žaidimą ir pridėkite jį iš naujo.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Nepavyko paleisti šio „Linux“ žaidimo. Patikrinkite jo vykdomąjį failą ir teises.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Pašalinti</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Pašalinti iš Žaidimų</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Žaidimo nustatymai</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>Iš „%1“</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Pridėta jūsų</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -566,12 +617,32 @@
             <translation>Ieškoti naujų žaidimų</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Pridėti žaidimą</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Nustatymai</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Apie „Games“</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 jau jūsų bibliotekoje</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>Pašalinti %1 iš Žaidimų?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Žaidimo failai ir išsaugoti duomenys lieka šiame kompiuteryje, o žaidimą galite pridėti vėl.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Pašalinti</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -659,6 +730,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Pridėta jūsų</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Niekada</translation>

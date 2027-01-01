@@ -14,6 +14,8 @@
 #   apply [--wait]    write what Steam's config needs (waits for Steam to close)
 #   game ID           JSON of one Steam game's Proton, launch options and graphics card
 #   set-game ID       change them, from JSON on standard input
+#   run DIR EXE ARG.. run a Windows program that isn't a Steam game, its
+#                     Windows files kept in DIR (what Games adds by hand)
 
 import hashlib
 import json
@@ -778,6 +780,58 @@ def apply_later():
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def container(root, appid):
+    """The entry point of the Steam runtime a tool asks for, in whichever
+    library Steam put it."""
+    folders = [root]
+    libraries = vdf_read(os.path.join(root, "steamapps", "libraryfolders.vdf")) or {}
+    for entry in (libraries.get("libraryfolders") or {}).values():
+        if isinstance(entry, dict) and entry.get("path"):
+            folders.append(entry["path"])
+    for folder in folders:
+        manifest = vdf_read(os.path.join(folder, "steamapps", "appmanifest_%s.acf" % appid)) or {}
+        name = (manifest.get("AppState") or {}).get("installdir")
+        entry = name and os.path.join(folder, "steamapps", "common", name, "_v2-entry-point")
+        if entry and os.access(entry, os.X_OK):
+            return entry
+    return None
+
+
+def run(data, exe, args):
+    """The way Steam starts a game with this tool, without Steam: its runtime
+    container, our launcher, then Proton."""
+    root = steam_root()
+    tool = root and tool_dir(root)
+    if not tool or not os.path.isfile(os.path.join(tool, "ge", "proton")):
+        sys.stderr.write("wildos-proton: Wild OS Proton is not installed\n")
+        return 3
+    if not os.path.isfile(exe):
+        sys.stderr.write("wildos-proton: %s is missing\n" % exe)
+        return 4
+    data, exe = os.path.abspath(data), os.path.abspath(exe)
+    os.makedirs(data, exist_ok=True)
+    folder = os.path.dirname(exe)
+    env = os.environ
+    env["STEAM_COMPAT_CLIENT_INSTALL_PATH"] = root
+    env["STEAM_COMPAT_DATA_PATH"] = data
+    env["STEAM_COMPAT_INSTALL_PATH"] = folder
+    env["STEAM_COMPAT_TOOL_PATHS"] = tool
+    # Proton wants a number; this is the one it uses for games it can't name.
+    env.setdefault("SteamAppId", "0")
+    env.setdefault("SteamGameId", "0")
+    env.setdefault("WINEDEBUG", "-all")
+    command = [os.path.join(tool, "wildos-run"), "waitforexitandrun", exe] + args
+    manifest = (vdf_read(os.path.join(tool, "toolmanifest.vdf")) or {}).get("manifest") or {}
+    entry = container(root, manifest.get("require_tool_appid") or "4183110")
+    if entry:
+        # The container sees the home folder and what is named here. A game
+        # on another drive would be missing without its folder.
+        env["STEAM_COMPAT_MOUNTS"] = ":".join(filter(None, [folder, data, env.get("STEAM_COMPAT_MOUNTS")]))
+        command = [entry, "--verb=waitforexitandrun", "--"] + command
+    os.chdir(folder)
+    os.execv(command[0], command)
+
+
 def status():
     root = steam_root()
     pin = pinned()
@@ -839,9 +893,11 @@ def main(argv):
             print(json.dumps(game_settings(argv[2])))
             return 0
         return set_game(argv[2], json.load(sys.stdin))
+    if command == "run" and len(argv) > 3:
+        return run(argv[2], argv[3], argv[4:])
     if command == "apply":
         return apply("--wait" in argv)
-    sys.stderr.write(__doc__ if __doc__ else "usage: wildos-proton status|install|ensure|default|hdr|sync|apply|game|set-game\n")
+    sys.stderr.write(__doc__ if __doc__ else "usage: wildos-proton status|install|ensure|default|hdr|sync|apply|game|set-game|run\n")
     return 1
 
 

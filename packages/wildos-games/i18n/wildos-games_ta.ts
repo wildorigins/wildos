@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>ஒரு விளையாட்டைச் சேர்</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Windows விளையாட்டுகள் Wild OS Proton மூலம் இயங்குகின்றன. விளையாட்டின் கோப்புகள் இருக்கும் இடத்திலேயே இருக்கும்.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>விளையாட்டின் நிரலைத் தேர்ந்தெடுக்கவும்</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>விளையாட்டுகள்</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>அனைத்துக் கோப்புகள்</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>பெயர்</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ரத்துசெய்</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>சேர்</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Heroic ஐ தொடங்க முடியவில்லை. Heroic ஐ திறந்து மீண்டும் முயலவும்.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Windows விளையாட்டுகளுக்கு Steam மற்றும் Wild OS Proton தேவை. அமைப்புகள், கேமிங் இலிருந்து நிறுவவும்.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>நிரல் இல்லை அல்லது இயக்க முடியவில்லை. விளையாட்டை அகற்றி மீண்டும் சேர்க்கவும்.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>இந்த நேட்டிவ் விளையாட்டைத் தொடங்க முடியவில்லை. அதன் நிரல் கோப்பையும் அனுமதிகளையும் சரிபார்க்கவும்.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>நிறுவல் நீக்கு</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>விளையாட்டுகளிலிருந்து அகற்று</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>விளையாட்டு அமைப்புகள்</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>%1 இலிருந்து</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>நீங்கள் சேர்த்தவை</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -565,12 +616,32 @@
             <translation>புதிய விளையாட்டுகளைத் தேடு</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>ஒரு விளையாட்டைச் சேர்</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>அமைப்புகள்</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Games பற்றி</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 உங்கள் நூலகத்தில் உள்ளது</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>விளையாட்டுகளிலிருந்து %1 ஐ அகற்றவா?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>விளையாட்டின் கோப்புகளும் சேமிப்புகளும் இந்தக் கணினியிலேயே இருக்கும், மீண்டும் சேர்க்கலாம்.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>அகற்று</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -658,6 +729,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>நீங்கள் சேர்த்தவை</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>ஒருபோதும் இல்லை</translation>

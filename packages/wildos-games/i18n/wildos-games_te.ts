@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>గేమ్‌ను జోడించండి</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Windows గేమ్‌లు Wild OS Protonతో నడుస్తాయి. గేమ్ ఫైళ్లు ఉన్న చోటే ఉంటాయి.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>గేమ్ ప్రోగ్రామ్‌ను ఎంచుకోండి</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>గేమ్‌లు</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>అన్ని ఫైళ్లు</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>పేరు</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>జోడించు</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Heroic ప్రారంభం కాలేదు. Heroicను తెరిచి మళ్లీ ప్రయత్నించండి.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Windows గేమ్‌లకు Steam, Wild OS Proton కావాలి. వాటిని సెట్టింగ్‌లు, గేమింగ్ నుండి ఇన్‌స్టాల్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>ప్రోగ్రామ్ లేదు లేదా నడపడం కుదరదు. గేమ్‌ను తీసివేసి మళ్లీ జోడించండి.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>ఈ నేటివ్ గేమ్‌ను ప్రారంభించలేకపోయాం. దాని ప్రోగ్రామ్ ఫైల్‌ను, అనుమతులను తనిఖీ చేయండి.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>అన్‌ఇన్‌స్టాల్ చేయి</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>గేమ్‌ల నుండి తీసివేయి</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>గేమ్ సెట్టింగ్‌లు</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>%1 నుండి</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>మీరు జోడించినవి</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -565,12 +616,32 @@
             <translation>కొత్త గేమ్‌ల కోసం వెతుకు</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>గేమ్‌ను జోడించండి</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>సెట్టింగ్‌లు</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Games గురించి</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 మీ లైబ్రరీలో ఉంది</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>గేమ్‌ల నుండి %1ను తీసివేయాలా?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>గేమ్ ఫైళ్లు, సేవ్‌లు ఈ PCలోనే ఉంటాయి, మీరు దాన్ని మళ్లీ జోడించవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>తీసివేయి</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -658,6 +729,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>మీరు జోడించినవి</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>ఎప్పుడూ లేదు</translation>

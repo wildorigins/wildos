@@ -46,7 +46,7 @@ Depends:
  qt6-wayland,
  xdg-utils,
 Breaks:
- wildos-proton (<< 0.1.13),
+ wildos-proton (<< 0.1.14),
 Description: Wild OS Games
  Games gathers the games from Steam, Heroic, Lutris, Epic, GOG, itch.io and
  other launchers into one library, with their artwork, play time and

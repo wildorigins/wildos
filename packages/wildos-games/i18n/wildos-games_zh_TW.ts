@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>新增遊戲</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Windows 遊戲透過 Wild OS Proton 執行。遊戲檔案會留在原來的位置。</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>選擇遊戲的程式</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>遊戲</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>所有檔案</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名稱</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>新增</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>無法啟動 Heroic。請開啟 Heroic 後再試一次。</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Windows 遊戲需要 Steam 和 Wild OS Proton。請在「設定 &gt; 遊戲」中安裝。</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>找不到該程式或無法執行。請移除遊戲後重新新增。</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>無法啟動此原生遊戲。請檢查其執行檔和權限。</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>解除安裝</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>從遊戲中移除</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>遊戲設定</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>來自 %1</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>由你新增</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -564,12 +615,32 @@
             <translation>尋找新遊戲</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>新增遊戲</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>設定</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>關於 Games</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 已在你的遊戲庫中</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>要從遊戲中移除 %1 嗎？</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>遊戲檔案和存檔會留在這部電腦上，你可以隨時重新新增。</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>移除</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -657,6 +728,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>由你新增</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>從未</translation>

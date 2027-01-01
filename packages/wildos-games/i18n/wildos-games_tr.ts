@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>Oyun ekle</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Windows oyunları Wild OS Proton ile çalışır. Oyunun kendi dosyaları olduğu yerde kalır.</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>Oyunun programını seçin</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Oyunlar</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>Tüm dosyalar</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>Ad</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>İptal</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Ekle</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Heroic başlatılamadı. Heroic'i açıp yeniden deneyin.</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Windows oyunları için Steam ve Wild OS Proton gerekir. Bunları Ayarlar, Oyun bölümünden yükleyin.</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>Program yok veya çalıştırılamıyor. Oyunu kaldırıp yeniden ekleyin.</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>Bu Linux oyunu başlatılamadı. Çalıştırılabilir dosyasını ve izinlerini denetleyin.</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>Kaldır</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>Oyunlar'dan kaldır</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>Oyun ayarları</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>%1 oyunları</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>Sizin ekledikleriniz</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -564,12 +615,32 @@
             <translation>Yeni oyunları ara</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>Oyun ekle</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>Ayarlar</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Games hakkında</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 kitaplığınızda</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>%1 Oyunlar'dan kaldırılsın mı?</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>Oyunun dosyaları ve kayıtları bu bilgisayarda kalır, oyunu yeniden ekleyebilirsiniz.</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Kaldır</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -657,6 +728,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>Sizin ekledikleriniz</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>Hiçbir zaman</translation>

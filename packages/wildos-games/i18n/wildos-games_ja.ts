@@ -37,6 +37,41 @@
         </message>
     </context>
     <context>
+        <name>AddGameDialog</name>
+        <message>
+            <source>Add a game</source>
+            <translation>ゲームを追加</translation>
+        </message>
+        <message>
+            <source>Windows games run with Wild OS Proton. The game's own files stay where they are.</source>
+            <translation>Windows のゲームは Wild OS Proton で動きます。ゲームのファイルは今の場所に残ります。</translation>
+        </message>
+        <message>
+            <source>Choose the game's program</source>
+            <translation>ゲームのプログラムを選択</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>ゲーム</translation>
+        </message>
+        <message>
+            <source>All files</source>
+            <translation>すべてのファイル</translation>
+        </message>
+        <message>
+            <source>Name</source>
+            <translation>名前</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>キャンセル</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>追加</translation>
+        </message>
+    </context>
+    <context>
         <name>Cover</name>
         <message>
             <source>%1, not installed</source>
@@ -241,6 +276,14 @@
             <translation>Heroic を起動できませんでした。Heroic を開いてから、もう一度お試しください。</translation>
         </message>
         <message>
+            <source>Windows games need Steam and Wild OS Proton. Install them from Settings, Gaming.</source>
+            <translation>Windows のゲームには Steam と Wild OS Proton が必要です。設定、ゲーム からインストールしてください。</translation>
+        </message>
+        <message>
+            <source>The executable is missing or cannot be run. Remove the game and add it again.</source>
+            <translation>プログラムが見つからないか、実行できません。ゲームを削除してから追加し直してください。</translation>
+        </message>
+        <message>
             <source>Could not start this native game. Check its executable and permissions.</source>
             <translation>このネイティブゲームを起動できませんでした。実行ファイルとアクセス許可を確認してください。</translation>
         </message>
@@ -355,6 +398,10 @@
             <translation>アンインストール</translation>
         </message>
         <message>
+            <source>Remove from Games</source>
+            <translation>ゲームから削除</translation>
+        </message>
+        <message>
             <source>Game settings</source>
             <translation>ゲームの設定</translation>
         </message>
@@ -376,6 +423,10 @@
         <message>
             <source>From %1</source>
             <translation>%1 のゲーム</translation>
+        </message>
+        <message>
+            <source>Added by you</source>
+            <translation>自分で追加したゲーム</translation>
         </message>
         <message>
             <source>Linux</source>
@@ -564,12 +615,32 @@
             <translation>新しいゲームを探す</translation>
         </message>
         <message>
+            <source>Add a game</source>
+            <translation>ゲームを追加</translation>
+        </message>
+        <message>
             <source>Settings</source>
             <translation>設定</translation>
         </message>
         <message>
             <source>About Games</source>
             <translation>Games について</translation>
+        </message>
+        <message>
+            <source>%1 is in your library</source>
+            <translation>%1 をライブラリに追加しました</translation>
+        </message>
+        <message>
+            <source>Remove %1 from Games?</source>
+            <translation>%1 をゲームから削除しますか？</translation>
+        </message>
+        <message>
+            <source>The game's files and saves stay on this PC, and you can add it again.</source>
+            <translation>ゲームのファイルとセーブデータはこの PC に残り、あとで追加し直せます。</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>削除</translation>
         </message>
         <message>
             <source>Uninstall %1?</source>
@@ -657,6 +728,10 @@
     </context>
     <context>
         <name>Say</name>
+        <message>
+            <source>Added by you</source>
+            <translation>自分で追加したゲーム</translation>
+        </message>
         <message>
             <source>Never</source>
             <translation>なし</translation>
