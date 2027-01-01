@@ -1,9 +1,9 @@
 #include "callaudio.h"
 
 #include "packet.h"
+#include "tlssocket.h"
 
 #include <QProcess>
-#include <QSslSocket>
 #include <QtEndian>
 
 #include <opus/opus.h>
@@ -23,15 +23,14 @@ QStringList command(const char *variable, const QString &fallback)
 }
 }
 
-CallAudio::CallAudio(QSslSocket *socket, bool opener, QObject *parent)
+CallAudio::CallAudio(TlsSocket *socket, bool opener, QObject *parent)
     : QObject(parent)
     , m_socket(socket)
     , m_opener(opener)
 {
     socket->setParent(this);
-    connect(socket, &QSslSocket::readyRead, this, &CallAudio::onSocket);
-    connect(socket, &QSslSocket::disconnected, this, &CallAudio::stop);
-    connect(socket, &QSslSocket::errorOccurred, this, &CallAudio::stop);
+    connect(socket, &TlsSocket::readyRead, this, &CallAudio::onSocket);
+    connect(socket, &TlsSocket::disconnected, this, &CallAudio::stop);
 }
 
 CallAudio::~CallAudio()

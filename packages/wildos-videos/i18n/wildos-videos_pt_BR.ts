@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="pt_BR">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>Pausar</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Reproduzir</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>Duração %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>Formato</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>Forma livre</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>Original</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancelar</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>Salvar uma cópia</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>Moldura de corte</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>As teclas de seta movem a moldura. Com Shift, mudam o tamanho.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>Não foi possível ler %1, então nenhuma cópia foi salva. O arquivo pode estar danificado.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>Não há onde salvar a cópia. Não é possível gravar na pasta deste vídeo nem na sua pasta Vídeos.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>Não há espaço livre suficiente em %1 para a cópia, então nada foi salvo.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>Não foi possível salvar a cópia. O original não mudou.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (recortado)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (recortado %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (aparado)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (aparado %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>Pausar</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>Reproduzir</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>Sair da tela inteira</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>Voltar para %1</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>Salva como %1</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Aparar e recortar</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>A cópia não foi salva</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>OK</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>Parar de salvar a cópia?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>Ela não terminou, e fechar o Vídeos a interrompe. O original não é alterado.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>Parar e fechar</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>Continuar salvando</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 não está mais lá. Pode ter sido movido ou excluído.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>Salvando uma cópia, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancelar</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>Tela inteira</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Aparar e recortar</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>Início, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>Fim, %1</translation>
         </message>
     </context>
     <context>

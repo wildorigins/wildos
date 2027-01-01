@@ -229,7 +229,7 @@ MouseArea {
             enabled: button.containsMouse
             ColorAnimation { duration: UI.Style.hoverDuration }
         }
-        color: button.pressed ? UI.Style.surfacePressed : quick.expanded ? UI.Style.surfaceSelected : button.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+        color: button.pressed ? UI.BarStyle.surfacePressed : quick.expanded ? UI.BarStyle.surfaceSelected : button.containsMouse ? UI.BarStyle.surfaceHover : UI.BarStyle.surfaceHoverClear
     }
 
     // A grid of one row, or of one column on a rail. Left to right with no
@@ -274,6 +274,7 @@ MouseArea {
                     anchors.fill: parent
                     visible: button.quick.networkKind === "wifi"
                     bars: button.quick.wifiBars
+                    color: UI.BarStyle.iconInk
                     opacity: button.quick.network && button.quick.network.connecting ? 0.6 : 1
                 }
                 UI.Glyph {
@@ -283,20 +284,20 @@ MouseArea {
                     // looks like a second one.
                     path: networkIcon.alert ? Icons.ethernetScreen : Icons.ethernet
                     fillPath: networkIcon.alert ? "" : Icons.ethernetPlug
-                    color: UI.Style.iconInk
+                    color: UI.BarStyle.iconInk
                 }
                 UI.Glyph {
                     anchors.fill: parent
                     visible: button.quick.networkKind === "flight"
                     path: Icons.flight
-                    color: UI.Style.iconInk
+                    color: UI.BarStyle.iconInk
                 }
                 // No connection: a globe struck through, as Windows 11 shows.
                 UI.Glyph {
                     anchors.fill: parent
                     visible: button.quick.networkKind === "offline"
                     path: Icons.globe + Icons.slash
-                    color: UI.Style.iconInk
+                    color: UI.BarStyle.iconInk
                     strokeWidth: 1.8
                 }
             }
@@ -329,7 +330,7 @@ MouseArea {
                 anchors.fill: parent
                 visible: networkIcon.vpn || networkIcon.alert
                 fillPath: networkIcon.badge
-                color: UI.Style.iconInk
+                color: UI.BarStyle.iconInk
             }
         }
 
@@ -341,7 +342,7 @@ MouseArea {
             Layout.preferredHeight: Math.round(18 * button.s)
             percent: button.quick.audio ? button.quick.audio.percent : 0
             muted: !button.showVolume || button.quick.audio.muted
-            color: UI.Style.iconInk
+            color: UI.BarStyle.iconInk
         }
 
         BatteryGlyph {
@@ -356,6 +357,8 @@ MouseArea {
             // still plugged in.
             charging: button.quick.power ? button.quick.power.pluggedIn : false
             low: button.quick.batteryLow
+            color: UI.BarStyle.iconInk
+            lowColor: UI.BarStyle.warning
         }
 
         UI.Label {
@@ -369,7 +372,7 @@ MouseArea {
             text: (button.quick.power ? button.quick.power.percent : 0) + "%"
             size: 12 * button.s
             font.features: { "tnum": 1 }
-            color: UI.Style.iconInk
+            color: UI.BarStyle.iconInk
         }
     }
 }

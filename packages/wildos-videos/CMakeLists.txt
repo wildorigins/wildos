@@ -32,6 +32,7 @@ qt_add_qml_module(wildos-videos
         src/positions.cpp src/positions.h
         src/thumbnails.cpp src/thumbnails.h
         src/library.cpp src/library.h
+        src/cutter.cpp src/cutter.h
         src/player.cpp src/player.h
         src/videooutput.cpp src/videooutput.h
         src/inhibitor.cpp src/inhibitor.h

@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>Upišite je ponovno</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>Šifriranje diska</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5244,6 +5248,14 @@
             <translation>Kad je više od jednog zaslona</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>Zadrži pokazivač između zaslona</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>Sprječava da slučajno prijeđe na susjedni zaslon</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>Više zaslona</translation>
         </message>
@@ -5555,6 +5567,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>Samo boja teme</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>Wild OS je ovdje raspoređen na više diskova, a to se može šifrirati samo ponovnom instalacijom.</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>Particija za pokretanje je prepuna. Uklonite staru verziju u odjeljku Sustav, Disk za pokretanje pa ponovno pogledajte ovdje.</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>Disk je gotovo pun. Oslobodite malo prostora pa ponovno pogledajte ovdje.</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>Zbog načina na koji je ovaj disk podijeljen, može se šifrirati samo ponovnom instalacijom sustava Wild OS.</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>Šifriranje ovog diska, dovršeno %1 %</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>Spremno za početak šifriranja</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>Šifriraj ovaj disk</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>Nastavite koristiti računalo i ponovno ga pokrenite ili isključite kad god želite. Šifriranje se nastavlja ondje gdje je stalo.</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>Počinje pri sljedećem pokretanju, nakon što upišete novu zaporku diska.</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>Bez šifriranja svatko tko uzme ovo računalo ili njegov pogon može čitati vaše datoteke. Računalo možete koristiti i dok šifriranje traje.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Uključi</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Odustani</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Ponovno pokreni sada</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>Šifrirati ovaj disk?</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>Odaberite zaporku diska</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>Spremite ključ za oporavak</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>Najprije sigurnosno kopirajte svoje datoteke. Ovim se ponovno zapisuje sve na disku, a ako se pogon pokvari dok to traje, mogli biste izgubiti ono što je na njemu.</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>Zaporku ćete upisivati pri svakom pokretanju računala. Ako izgubite i zaporku i ključ za oporavak, nitko ne može vratiti vaše datoteke, pa ni mi.</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>Upisivat ćete je pri pokretanju računala, prije prijave. Upotrijebite najmanje 8 znakova.</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>Otvara disk ako zaboravite zaporku. Prikazuje se samo sada, zato ga zapišite ili ispišite i držite podalje od računala.</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>Ponovno pokrenite računalo kad vam odgovara. Sljedeće pokretanje tražit će novu zaporku diska.</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>Šifriranje je isključeno</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>Ništa na disku nije promijenjeno.</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Ništa nije promijenjeno</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>Moje su datoteke sigurnosno kopirane</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>Najprije priključite punjač.</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>Nova zaporka diska</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>Upišite je ponovno</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>Upišite skupine 3 i 6 iz svoje kopije, ne sa zaslona.</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>Skupina 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>Skupina 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Ispiši</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Ključ za oporavak Wild OS-a</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>Izrađeno %1.</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>Ovaj ključ sam otvara šifrirani disk. Držite ga podalje od računala, idealno na dva mjesta, i nemojte ga fotografirati.</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>Priprema je u tijeku. Traje otprilike minutu.</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>Završetak</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Dalje</translation>
         </message>
     </context>
     <context>
@@ -15567,6 +15734,22 @@
             <source>Get the Android app</source>
             <translation>Preuzmi aplikaciju za Android</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>Povezano putem vašeg VPN-a, baterija %1%</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>Povezano putem vašeg VPN-a</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>Pregledajte i koristite agente na jednom računalu s drugog</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>Pregledajte agente ovog računala i odgovorite im s telefona. Uključite to i u aplikaciji na telefonu</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17871,14 +18054,6 @@
             <translation>Ovdje nema ništa za napraviti</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Šifriranje diska na mjestu još nije dostupno</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>Svatko tko uzme ovo računalo može pročitati što je na njemu. Sljedeći koraci i dalje pomažu dok je uključeno, a ponovna instalacija Wild OS-a s uključenim šifriranjem potpuno ga štiti.</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>Status</translation>
         </message>
@@ -17933,6 +18108,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Šifriranje štiti računalo koje je hladno. U mirovanju ili zaključano, ključ je i dalje u memoriji, a to kasnije rješavaju potpuno zaključavanje i hladno mirovanje.</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Možete ga uključiti u odjeljku Napredna zaštita</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>Svatko tko uzme ovo računalo može čitati što je na njemu. Koraci koji slijede ipak pomažu dok je računalo uključeno. Za potpunu zaštitu zatvorite ovaj prozor i odaberite Šifriraj ovaj disk.</translation>
         </message>
     </context>
     <context>
@@ -19508,10 +19691,6 @@
             <translation>Wild OS pokrećete s instalacijskog medija pa se na ovom računalu još ništa ne pohranjuje. Šifriranje se nudi pri instalaciji.</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>Vaše datoteke nisu šifrirane pa ih svatko tko dođe do pogona ovog računala može pročitati. Šifriranje se može postaviti samo dok se Wild OS instalira: da biste ga uključili, napravite sigurnosnu kopiju datoteka i ponovno instalirajte Wild OS s označenom opcijom „Šifriraj Wild OS“.</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Instalirana su sva sigurnosna ažuriranja dostupna za ovo računalo.</translation>
         </message>
@@ -19646,6 +19825,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Sve što Wild OS provjerava je u redu.</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>Vaše datoteke nisu šifrirane, pa bi ih mogao čitati svatko tko ima pogon ovog računala. Šifriranje možete uključiti u odjeljku Privatnost i sigurnost, Napredna zaštita i nastaviti koristiti računalo dok traje.</translation>
         </message>
     </context>
     <context>
@@ -23619,10 +23802,6 @@
             <translation>Koliko se radne površine vidi kroz programsku traku</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>Uključite efekte prozirnosti u Postavke, Personalizacija da biste ovo koristili.</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23649,6 +23828,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>Na tako maloj programskoj traci ima mjesta samo za vrijeme</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>Pozadina programske trake</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>Isključite je da biste vidjeli samo ikone i sat, izravno na radnoj površini</translation>
         </message>
     </context>
     <context>

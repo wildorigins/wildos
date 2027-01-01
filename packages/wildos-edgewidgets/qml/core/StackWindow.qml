@@ -15,6 +15,10 @@ Window {
     readonly property bool shown: EdgeConfig.enabled && !EdgeApp.editing && ids.length > 0
     readonly property bool vertical: EdgeMetrics.vertical(edge)
     readonly property int thickness: EdgeMetrics.thickness(edge)
+    // A widget this PC has nothing for, a battery's on a desktop PC say,
+    // stays in the layout without showing. An edge with only those on it is
+    // empty to look at, so it takes no room from windows or other stacks.
+    readonly property bool filled: shown && stack.plan.length > 0
 
     screen: owner.screen
     flags: Qt.FramelessWindowHint | Qt.WindowDoesNotAcceptFocus
@@ -37,12 +41,12 @@ Window {
         window: window
         edge: window.edge === "top" ? StackSurface.Top : window.edge === "bottom" ? StackSurface.Bottom
             : window.edge === "left" ? StackSurface.Left : StackSurface.Right
-        exclusiveZone: EdgeConfig.reserve ? window.thickness : 0
+        exclusiveZone: EdgeConfig.reserve && window.filled ? window.thickness : 0
         // A side stack starts below a top stack and ends above a bottom one.
         // When windows stop at the widgets the strips' reserved space does
         // that already.
-        marginStart: window.vertical && !EdgeConfig.reserve && window.owner.stackShown("top") ? EdgeMetrics.stripHeight : 0
-        marginEnd: window.vertical && !EdgeConfig.reserve && window.owner.stackShown("bottom") ? EdgeMetrics.stripHeight : 0
+        marginStart: window.vertical && !EdgeConfig.reserve && window.owner.stackFilled("top") ? EdgeMetrics.stripHeight : 0
+        marginEnd: window.vertical && !EdgeConfig.reserve && window.owner.stackFilled("bottom") ? EdgeMetrics.stripHeight : 0
         inputRect: {
             const f = stack.frame;
             const used = Math.max(1, Math.round(stack.usedLength));

@@ -13,9 +13,9 @@ Item {
     // 0 to 1, or below 0 when unknown.
     property real progress: -1
     property bool waiting: false
-    property color ink: UI.Style.dark ? "#ffffff" : UI.Style.iconInk
+    property color ink: UI.BarStyle.dark ? "#ffffff" : UI.BarStyle.iconInk
 
-    readonly property color fill: waiting ? (UI.Style.dark ? "#e6c07b" : "#8a6a1c") : UI.Style.accent
+    readonly property color fill: waiting ? (UI.BarStyle.dark ? "#e6c07b" : "#8a6a1c") : UI.BarStyle.accent
     readonly property bool known: progress >= 0
     property real shown: known ? Math.min(1, progress) : 0.25
     Behavior on shown {

@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>మళ్లీ టైప్ చేయండి</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>డిస్క్ ఎన్‌క్రిప్షన్</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5241,6 +5245,14 @@
             <translation>ఒకటి కంటే ఎక్కువ డిస్‌ప్లేలు ఉన్నప్పుడు</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>డిస్‌ప్లేల మధ్య పాయింటర్‌ను ఆపి ఉంచండి</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>పొరపాటున పక్క డిస్‌ప్లేకు జారిపోకుండా ఆపుతుంది</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>బహుళ డిస్‌ప్లేలు</translation>
         </message>
@@ -5552,6 +5564,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>థీమ్ రంగు మాత్రమే</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>ఈ PCలో Wild OS ఒకటి కంటే ఎక్కువ డిస్క్‌లలో విస్తరించి ఉంది. మళ్లీ ఇన్‌స్టాల్ చేస్తేనే దాన్ని ఎన్‌క్రిప్ట్ చేయవచ్చు.</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>స్టార్టప్ పార్టిషన్‌లో తగినంత స్థలం లేదు. “సిస్టమ్”, “స్టార్టప్ డిస్క్”లో పాత వెర్షన్‌ను తీసివేసి, మళ్లీ ఇక్కడ చూడండి.</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>డిస్క్ దాదాపు నిండిపోయింది. కొంత స్థలాన్ని ఖాళీ చేసి, మళ్లీ ఇక్కడ చూడండి.</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>ఈ డిస్క్‌ను విభజించిన తీరు వల్ల, Wild OSను మళ్లీ ఇన్‌స్టాల్ చేస్తేనే దీన్ని ఎన్‌క్రిప్ట్ చేయవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>ఈ డిస్క్ ఎన్‌క్రిప్ట్ అవుతోంది, %1% పూర్తయింది</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>ఎన్‌క్రిప్షన్ ప్రారంభించడానికి సిద్ధంగా ఉంది</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>ఈ డిస్క్‌ను ఎన్‌క్రిప్ట్ చేయి</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>PCని ఉపయోగిస్తూ ఉండండి. మీకు కావలసినప్పుడు పునఃప్రారంభించండి లేదా షట్ డౌన్ చేయండి. ఎన్‌క్రిప్షన్ ఆగిన చోటు నుండి కొనసాగుతుంది.</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>తదుపరి ప్రారంభంలో మీరు మీ కొత్త డిస్క్ పాస్‌వర్డ్‌ను నమోదు చేసిన తర్వాత ఎన్‌క్రిప్షన్ మొదలవుతుంది.</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>ఎన్‌క్రిప్షన్ లేకపోతే, ఈ PCని లేదా దాని డిస్క్‌ను తీసుకెళ్లిన ఎవరైనా మీ ఫైళ్లను చదవగలరు. ఎన్‌క్రిప్షన్ జరుగుతున్నప్పుడు కూడా మీరు PCని ఉపయోగించవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>ఆన్ చేయి</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>ఇప్పుడే పునఃప్రారంభించండి</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>ఈ డిస్క్‌ను ఎన్‌క్రిప్ట్ చేయాలా?</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>డిస్క్ పాస్‌వర్డ్‌ను ఎంచుకోండి</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>మీ రికవరీ కీని సేవ్ చేసుకోండి</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>ముందుగా మీ ఫైళ్లను బ్యాకప్ చేయండి. డిస్క్‌లో ఉన్నదంతా తిరిగి రాయబడుతుంది. అది జరుగుతున్నప్పుడు డిస్క్ పాడైతే, అందులో ఉన్నవి పోవచ్చు.</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>PC ప్రారంభమైన ప్రతిసారీ మీరు పాస్‌వర్డ్‌ను నమోదు చేయాలి. పాస్‌వర్డ్, రికవరీ కీ రెండింటినీ పోగొట్టుకుంటే, మీ ఫైళ్లను ఎవరూ తిరిగి తీసుకురాలేరు, మేము కూడా తీసుకురాలేము.</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>PC ప్రారంభమైనప్పుడు, మీరు సైన్ ఇన్ చేయడానికి ముందు దీన్ని నమోదు చేస్తారు. కనీసం 8 అక్షరాలు ఉపయోగించండి.</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>మీరు పాస్‌వర్డ్‌ను మర్చిపోతే ఈ కీ డిస్క్‌ను తెరుస్తుంది. ఇది ఇప్పుడు మాత్రమే కనిపిస్తుంది, కాబట్టి దీన్ని రాసుకోండి లేదా ప్రింట్ చేయండి, PCకి దూరంగా ఉంచండి.</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>మీకు వీలైనప్పుడు పునఃప్రారంభించండి. తదుపరి ప్రారంభంలో మీ కొత్త డిస్క్ పాస్‌వర్డ్ అడుగుతుంది.</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>ఎన్‌క్రిప్షన్ ఆఫ్‌లో ఉంది</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>డిస్క్‌లో ఏదీ మార్చబడలేదు.</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>ఏదీ మార్చబడలేదు</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>నా ఫైళ్లు బ్యాకప్ చేయబడ్డాయి</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>ముందుగా ఛార్జర్‌ను కనెక్ట్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>కొత్త డిస్క్ పాస్‌వర్డ్</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>మళ్లీ టైప్ చేయండి</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>స్క్రీన్ నుండి కాదు, మీ కాపీ నుండి 3 మరియు 6 సమూహాలను టైప్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>సమూహం 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>సమూహం 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>ప్రింట్ చేయి</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Wild OS రికవరీ కీ</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>%1న తయారు చేయబడింది.</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>ఈ కీ ఎన్‌క్రిప్ట్ చేసిన డిస్క్‌ను స్వయంగా తెరుస్తుంది. దీన్ని PCకి దూరంగా ఉంచండి, వీలైతే రెండు చోట్ల, మరియు దాన్ని ఫోటో తీయకండి.</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>సిద్ధమవుతోంది. దీనికి దాదాపు ఒక నిమిషం పడుతుంది.</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>పూర్తి చేయి</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>తదుపరిది</translation>
         </message>
     </context>
     <context>
@@ -15559,6 +15726,22 @@
             <source>Get the Android app</source>
             <translation>Android యాప్‌ను పొందండి</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>మీ VPN ద్వారా కనెక్ట్ అయింది, బ్యాటరీ %1%</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>మీ VPN ద్వారా కనెక్ట్ అయింది</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>ఒక PCలోని ఏజెంట్‌లను మరో PC నుండి చూసి వాడండి</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>ఈ PC ఏజెంట్‌లను మీ ఫోన్ నుండి చూసి వాటికి సమాధానం ఇవ్వండి. దీన్ని ఫోన్ యాప్‌లో కూడా ఆన్ చేయండి</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17856,14 +18039,6 @@
             <translation>ఇక్కడ చేయాల్సింది ఏమీ లేదు</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>ఉన్న డిస్క్‌ను అక్కడికక్కడే ఎన్‌క్రిప్ట్ చేయడం ఇంకా అందుబాటులో లేదు</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>ఈ PCని తీసుకెళ్లే ఎవరైనా దానిలో ఉన్నది చదవగలరు. ఇది ఆన్‌లో ఉన్నప్పుడు తదుపరి దశలు ఇంకా సహాయపడతాయి, మరియు ఎన్‌క్రిప్షన్ ఆన్ చేసి Wild OSను మళ్లీ ఇన్‌స్టాల్ చేస్తే దాన్ని పూర్తిగా రక్షిస్తుంది.</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>స్థితి</translation>
         </message>
@@ -17918,6 +18093,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>ఎన్‌క్రిప్షన్ కోల్డ్‌గా ఉన్న PCని రక్షిస్తుంది. నిద్రలో లేదా లాక్ చేసి ఉన్నప్పుడు కీ ఇంకా మెమరీలో ఉంటుంది, దాన్నే లాక్‌డౌన్ మరియు కోల్డ్ స్లీప్ తర్వాత సరిచేస్తాయి.</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>మీరు దీన్ని “అధునాతన రక్షణ”లో ఆన్ చేయవచ్చు</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>ఈ PCని తీసుకెళ్లిన ఎవరైనా ఇందులో ఉన్నవాటిని చదవగలరు. PC ఆన్‌లో ఉన్నప్పుడు, తర్వాతి దశలు అప్పటికీ సహాయపడతాయి. దీన్ని పూర్తిగా రక్షించడానికి, దీన్ని మూసివేసి “ఈ డిస్క్‌ను ఎన్‌క్రిప్ట్ చేయి” ఎంచుకోండి.</translation>
         </message>
     </context>
     <context>
@@ -19493,10 +19676,6 @@
             <translation>మీరు ఇన్‌స్టాల్ మీడియా నుండి Wild OSను నడుపుతున్నారు, కాబట్టి ఈ కంప్యూటర్‌లో ఇంకా ఏదీ నిల్వ చేయబడలేదు. ఇన్‌స్టాల్ చేసేటప్పుడు ఎన్‌క్రిప్షన్ అందించబడుతుంది.</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>మీ ఫైళ్లు ఎన్‌క్రిప్ట్ చేయబడలేదు, కాబట్టి ఈ కంప్యూటర్ డ్రైవ్ ఉన్న ఎవరైనా వాటిని చదవగలరు. ఎన్‌క్రిప్షన్‌ను Wild OS ఇన్‌స్టాల్ చేసే సమయంలో మాత్రమే సెటప్ చేయగలరు: దీన్ని ఆన్ చేయడానికి, మీ ఫైళ్లను బ్యాకప్ చేసి, "Wild OSను ఎన్‌క్రిప్ట్ చేయి" టిక్ చేసి Wild OSను మళ్లీ ఇన్‌స్టాల్ చేయండి.</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>ఈ కంప్యూటర్‌కు అందుబాటులో ఉన్న ప్రతి భద్రతా నవీకరణ ఇన్‌స్టాల్ చేయబడింది.</translation>
         </message>
@@ -19631,6 +19810,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Wild OS తనిఖీ చేసేవన్నీ సరిగ్గా ఉన్నాయి.</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>మీ ఫైళ్లు ఎన్‌క్రిప్ట్ చేయబడలేదు, కాబట్టి ఈ కంప్యూటర్ డిస్క్ చేతికి దొరికిన ఎవరైనా వాటిని చదవగలరు. మీరు “గోప్యత మరియు భద్రత”, “అధునాతన రక్షణ”లో ఎన్‌క్రిప్షన్‌ను ఆన్ చేయవచ్చు. అది జరుగుతున్నప్పుడు కూడా PCని ఉపయోగించవచ్చు.</translation>
         </message>
     </context>
     <context>
@@ -23604,10 +23787,6 @@
             <translation>టాస్క్‌బార్ గుండా డెస్క్‌టాప్ ఎంత కనిపిస్తుంది</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>దీన్ని ఉపయోగించడానికి సెట్టింగ్‌లు, వ్యక్తిగతీకరణలో పారదర్శకత ప్రభావాలను ఆన్ చేయండి.</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23634,6 +23813,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>ఇంత చిన్న టాస్క్‌బార్‌లో సమయానికి మాత్రమే చోటు ఉంటుంది</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>టాస్క్‌బార్ నేపథ్యం</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>డెస్క్‌టాప్‌పై నేరుగా ఐకాన్‌లు, గడియారం మాత్రమే కనిపించాలంటే దీన్ని ఆఫ్ చేయండి</translation>
         </message>
     </context>
     <context>

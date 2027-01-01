@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>तो पुन्हा टाइप करा</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>डिस्क एन्क्रिप्शन</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5241,6 +5245,14 @@
             <translation>एकापेक्षा जास्त डिस्प्लेसह</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>डिस्प्लेंच्या मध्ये पॉइंटर रोखून ठेवा</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>तो चुकून शेजारच्या डिस्प्लेवर जाण्यापासून थांबवते</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>एकाधिक डिस्प्ले</translation>
         </message>
@@ -5552,6 +5564,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>फक्त थीमचा रंग</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>इथे Wild OS एकापेक्षा जास्त डिस्कवर पसरलेली आहे, आणि अशी मांडणी पुन्हा इंस्टॉल करूनच एन्क्रिप्ट करता येते.</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>स्टार्टअप विभाजन खूप भरले आहे. सिस्टम &gt; स्टार्टअप डिस्क मध्ये एक जुनी आवृत्ती काढून टाका आणि इथे पुन्हा पाहा.</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>डिस्क जवळजवळ भरली आहे. थोडी जागा मोकळी करा आणि इथे पुन्हा पाहा.</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>या डिस्कची मांडणी अशी आहे की Wild OS पुन्हा इंस्टॉल करूनच ती एन्क्रिप्ट करता येते.</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>ही डिस्क एन्क्रिप्ट होत आहे, %1% पूर्ण</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>एन्क्रिप्शन सुरू करण्यास तयार</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>ही डिस्क एन्क्रिप्ट करा</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>PC वापरणे सुरू ठेवा आणि हवे तेव्हा रीस्टार्ट किंवा बंद करा. एन्क्रिप्शन जिथे थांबले होते तिथून पुढे सुरू होते.</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>पुढच्या स्टार्टअपला, तुम्ही तुमचा नवीन डिस्क पासवर्ड टाइप केल्यावर एन्क्रिप्शन सुरू होते.</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>एन्क्रिप्शन नसेल तर हा PC किंवा त्याचा ड्राइव्ह नेणारी कोणतीही व्यक्ती तुमच्या फाइल वाचू शकते. एन्क्रिप्शन सुरू असताना तुम्ही PC वापरत राहू शकता.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>चालू करा</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>रद्द करा</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>आता रीस्टार्ट करा</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>ही डिस्क एन्क्रिप्ट करायची का?</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>डिस्क पासवर्ड निवडा</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>तुमची रिकव्हरी की जतन करा</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>आधी तुमच्या फाइलचा बॅकअप घ्या. यात डिस्कवरील सर्व काही पुन्हा लिहिले जाते, आणि हे सुरू असताना ड्राइव्ह बिघडल्यास त्यावरील डेटा गमावला जाऊ शकतो.</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>PC सुरू होताना प्रत्येक वेळी तुम्हाला पासवर्ड टाइप करावा लागेल. पासवर्ड आणि रिकव्हरी की दोन्ही हरवल्यास, तुमच्या फाइल कोणीही परत मिळवू शकत नाही, आम्हीसुद्धा नाही.</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>PC सुरू होताना, साइन इन करण्यापूर्वी तुम्ही तो टाइप कराल. किमान 8 अक्षरे वापरा.</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>तुम्ही पासवर्ड विसरल्यास ही की डिस्क उघडते. ती फक्त आत्ताच दाखवली जाते, म्हणून ती लिहून ठेवा किंवा प्रिंट करा आणि PC पासून दूर ठेवा.</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>तुम्हाला सोयीचे असेल तेव्हा रीस्टार्ट करा. पुढच्या स्टार्टअपला तुमचा नवीन डिस्क पासवर्ड विचारला जाईल.</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>एन्क्रिप्शन बंद आहे</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>डिस्कवर काहीही बदलले नाही.</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>काहीही बदललेले नाही</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>माझ्या फाइलचा बॅकअप घेतलेला आहे</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>आधी चार्जर जोडा.</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>नवीन डिस्क पासवर्ड</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>तो पुन्हा टाइप करा</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>स्क्रीनवरून नाही, तुमच्या प्रतीतून गट 3 आणि 6 टाइप करा.</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>गट 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>गट 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>प्रिंट करा</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Wild OS रिकव्हरी की</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>%1 रोजी बनवली.</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>ही की स्वतःच एन्क्रिप्ट केलेली डिस्क उघडते. ती PC पासून दूर ठेवा, शक्यतो दोन ठिकाणी, आणि तिचा फोटो काढू नका.</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>तयारी सुरू आहे. याला सुमारे एक मिनिट लागतो.</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>पूर्ण करा</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>पुढील</translation>
         </message>
     </context>
     <context>
@@ -15559,6 +15726,22 @@
             <source>Get the Android app</source>
             <translation>Android ॲप मिळवा</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>तुमच्या VPN द्वारे कनेक्ट केलेला, बॅटरी %1%</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>तुमच्या VPN द्वारे कनेक्ट केलेला</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>एका PC वरील एजंट दुसऱ्या PC वरून पहा आणि वापरा</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>या PC चे एजंट तुमच्या फोनवरून पहा आणि त्यांना उत्तर द्या. हे फोनच्या अ‍ॅपमध्येही चालू करा</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17856,14 +18039,6 @@
             <translation>इथे काही करायचे नाही</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>डिस्क जागेवरच एन्क्रिप्ट करणे अजून उपलब्ध नाही</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>हा PC घेऊन जाणारा कोणीही त्यावर काय आहे ते वाचू शकतो. पुढील पायऱ्या तो चालू असताना तरीही मदत करतात, आणि एन्क्रिप्शन चालू ठेवून Wild OS पुन्हा इंस्टॉल केल्याने त्याचे पूर्ण संरक्षण होते.</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>स्थिती</translation>
         </message>
@@ -17918,6 +18093,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>एन्क्रिप्शन कोल्ड असलेल्या PC चे संरक्षण करते. स्लीपमध्ये किंवा लॉक असताना की अजूनही मेमरीत असते, आणि लॉकडाउन व कोल्ड स्लीप नंतर तेच दुरुस्त करतात.</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>तुम्ही प्रगत संरक्षण मध्ये एन्क्रिप्शन चालू करू शकता</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>हा PC नेणारी कोणतीही व्यक्ती त्यावरील सर्व काही वाचू शकते. PC चालू असताना पुढील पायऱ्यांचा तरीही उपयोग होतो. त्याच्या पूर्ण संरक्षणासाठी, हे बंद करा आणि “ही डिस्क एन्क्रिप्ट करा” निवडा.</translation>
         </message>
     </context>
     <context>
@@ -19493,10 +19676,6 @@
             <translation>तुम्ही इंस्टॉल मीडियावरून Wild OS चालवत आहात, त्यामुळे या संगणकावर अजून काहीही साठवलेले नाही. इंस्टॉल करताना एनक्रिप्शनचा पर्याय दिला जातो.</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>तुमच्या फाइल्स एनक्रिप्टेड नाहीत, त्यामुळे या संगणकाचा ड्राइव्ह हाती असलेला कोणीही त्या वाचू शकतो. एनक्रिप्शन फक्त Wild OS इंस्टॉल करतानाच सेट करता येते: ते चालू करण्यासाठी तुमच्या फाइल्सचा बॅकअप घ्या आणि “Encrypt Wild OS” निवडून Wild OS पुन्हा इंस्टॉल करा.</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>या संगणकासाठी उपलब्ध असलेले प्रत्येक सुरक्षा अपडेट इंस्टॉल केलेले आहे.</translation>
         </message>
@@ -19631,6 +19810,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Wild OS तपासते ते सर्व काही ठीक आहे.</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>तुमच्या फाइल एन्क्रिप्ट केलेल्या नाहीत, त्यामुळे या कॉम्प्युटरचा ड्राइव्ह ज्याच्याकडे असेल ती कोणतीही व्यक्ती त्या वाचू शकते. तुम्ही गोपनीयता आणि सुरक्षितता &gt; प्रगत संरक्षण मध्ये एन्क्रिप्शन चालू करू शकता आणि ते सुरू असताना PC वापरत राहू शकता.</translation>
         </message>
     </context>
     <context>
@@ -23604,10 +23787,6 @@
             <translation>टास्कबारमधून डेस्कटॉप किती दिसतो</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>हे वापरण्यासाठी सेटिंग्ज, वैयक्तिकरण मध्ये पारदर्शकता प्रभाव चालू करा.</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23634,6 +23813,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>इतक्या लहान टास्कबारमध्ये फक्त वेळेसाठी जागा असते</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>टास्कबारची पार्श्वभूमी</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>थेट डेस्कटॉपवर फक्त आयकॉन आणि घड्याळ दिसण्यासाठी हे बंद करा</translation>
         </message>
     </context>
     <context>

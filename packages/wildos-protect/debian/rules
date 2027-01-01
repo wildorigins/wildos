@@ -3,7 +3,10 @@
 %:
 	dh $@
 
+CFLAGS += $(shell dpkg-buildflags --get CFLAGS) $(shell dpkg-buildflags --get CPPFLAGS) -Wall -Wextra
+
 override_dh_auto_build:
+	$(CC) $(CFLAGS) $(shell dpkg-buildflags --get LDFLAGS) -o src/wildos-encrypt-start src/wildos-encrypt-start.c $$(pkg-config --cflags --libs libcryptsetup)
 
 override_dh_auto_install:
 
@@ -13,4 +16,7 @@ execute_after_dh_fixperms:
 	chmod 0755 debian/wildos-protect/usr/libexec/wildos/wildos-cold
 	chmod 0755 debian/wildos-protect/usr/lib/wildos-protect/cold-resume.sh
 	chmod 0755 debian/wildos-protect/usr/lib/systemd/system-sleep/wildos-sleep-cold
+	chmod 0755 debian/wildos-protect/usr/lib/systemd/system-sleep/wildos-sleep-encrypt
 	chmod 0755 debian/wildos-protect/usr/lib/dracut/modules.d/95wildos-protect/module-setup.sh
+	chmod 0755 debian/wildos-protect/usr/lib/dracut/modules.d/96wildos-encrypt/module-setup.sh
+	chmod 0755 debian/wildos-protect/usr/lib/dracut/modules.d/96wildos-encrypt/wildos-encrypt-boot

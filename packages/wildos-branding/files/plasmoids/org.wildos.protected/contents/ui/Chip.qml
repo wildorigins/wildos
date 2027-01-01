@@ -105,7 +105,7 @@ MouseArea {
             enabled: chip.containsMouse
             ColorAnimation { duration: UI.Style.hoverDuration }
         }
-        color: chip.pressed ? UI.Style.surfacePressed : chip.security.expanded ? UI.Style.surfaceSelected : chip.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+        color: chip.pressed ? UI.BarStyle.surfacePressed : chip.security.expanded ? UI.BarStyle.surfaceSelected : chip.containsMouse ? UI.BarStyle.surfaceHover : UI.BarStyle.surfaceHoverClear
     }
 
     ShieldGlyph {
@@ -114,6 +114,6 @@ MouseArea {
         height: Math.round(16 * chip.s)
         mark: chip.security.level === "protected" ? "tick"
             : chip.security.level === "attention" ? "bang" : ""
-        color: chip.security.level === "attention" ? UI.Style.warning : UI.Style.accent
+        color: chip.security.level === "attention" ? UI.BarStyle.warning : UI.BarStyle.accent
     }
 }

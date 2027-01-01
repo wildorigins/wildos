@@ -58,6 +58,16 @@ discovery port is how linked PCs find each other on the network.
 Mirrored folders, which the same service runs, are let in from Home
 networks only.
 
+A linked device away from home comes in over the person's own VPN, on
+whatever network this computer is: WireGuard, or Tailscale. Only the
+sessions port (TCP 1716) opens there, and only to private addresses (on
+Tailscale, to Tailscale's own). A WireGuard tunnel that this computer's
+internet goes through gets nothing: that is what a VPN company's looks like,
+and its other customers may be on the far side. Neither do OpenVPN and the
+like, which look the same whoever runs them. Pairing, finding devices and
+mirrored folders stay off every VPN, and wildos-link takes no file offers
+from devices that are not linked there.
+
 The devices on this PC's mobile hotspot get an address and name lookups
 from it and nothing else, whatever is switched on for Home networks. They
 are passed on to the internet, but not into what this PC runs for itself:
@@ -133,6 +143,15 @@ PHONE_LINK_PORTS = (("tcp", 1716), ("tcp", 1717), ("udp", 1718))
 # networks: never on a public one, and not over a phone's USB link.
 MIRROR_ENGINE = "/usr/bin/syncthing"
 MIRROR_PORTS = (("tcp", 1719),)
+
+
+# The way in for a linked device away from home: its session and nothing else.
+VPN_LINK_PORT = ("tcp", 1716)
+PRIVATE4 = ["10.0.0.0/8", "100.64.0.0/10", "172.16.0.0/12", "192.168.0.0/16"]
+PRIVATE6 = ["fc00::/7"]
+# What Tailscale gives out: every computer on it has one of each.
+TAILSCALE4 = ["100.64.0.0/10"]
+TAILSCALE6 = ["fd7a:115c:a1e0::/48"]
 
 
 # The drivers of a phone's network over its cable. A USB Wi-Fi stick or a
@@ -341,7 +360,8 @@ def nmcli_fields(line):
 def active_networks():
     """The Wi-Fi, Ethernet and other links NetworkManager has up, each with
     the address ranges of the network it is on and its routers. VPN tunnels
-    are left out: nobody on the far side of one is "on this network"."""
+    are left out: nobody on the far side of one is "on this network". What
+    may come in through one is own_vpns' business."""
     # At start-up the firewall goes up before NetworkManager (or even D-Bus)
     # runs, and nmcli would wait for them; wildos-network applies the rules
     # again once a network is up. The bus socket is checked first: at
@@ -399,6 +419,51 @@ def active_networks():
         nets.append({"uuid": uuid, "name": name, "type": kind, "device": dev, "shared": shared,
                      "v4": collapse(v4), "v6": collapse(v6), "global6": global6, "gateways": gateways})
     return nets
+
+
+def carries_internet(routes):
+    """Whether this computer's internet goes through a tunnel: a default
+    route, or the wide public ranges some set-ups cut one up into."""
+    for route in routes:
+        if route.get("type", "unicast") != "unicast":
+            continue
+        dst = route.get("dst", "")
+        if dst == "default":
+            return True
+        try:
+            net = ipaddress.ip_network(dst)
+        except ValueError:
+            continue
+        private = [ipaddress.ip_network(n) for n in (PRIVATE4 if net.version == 4 else PRIVATE6)]
+        if net.prefixlen <= 8 and not any(net.subnet_of(p) for p in private):
+            return True
+    return False
+
+
+def own_vpns():
+    """The tunnels a linked device may come in through, each with the
+    addresses it may have there."""
+    def ask(*args):
+        p = run(["ip"] + list(args))
+        try:
+            return json.loads(p.stdout) if p and p.returncode == 0 and p.stdout.strip() else []
+        except ValueError:
+            return []
+
+    vpns = []
+    for link in ask("-j", "-d", "link", "show", "up"):
+        dev, kind = link.get("ifname", ""), link.get("linkinfo", {}).get("info_kind", "")
+        if not IFACE_RE.match(dev):
+            continue
+        # Tailscale can send the internet through another computer of the
+        # person's too, and still only their own are on it.
+        if kind == "tun" and dev.startswith("tailscale"):
+            vpns.append({"device": dev, "v4": TAILSCALE4, "v6": TAILSCALE6})
+        elif kind == "wireguard":
+            routes = [r for fam in ("-4", "-6") for r in ask(fam, "-j", "route", "show", "table", "all", "dev", dev)]
+            if not carries_internet(routes):
+                vpns.append({"device": dev, "v4": PRIVATE4, "v6": PRIVATE6})
+    return vpns
 
 
 def collapse(cidrs):
@@ -492,7 +557,7 @@ def accept_lines(dev, net, proto, port, scope, address=None):
     return out
 
 
-def ruleset(cfg, level, nets, session, extras):
+def ruleset(cfg, level, nets, session, extras, vpns=()):
     body = [
         "ct state established,related accept",
         "ct state invalid drop",
@@ -555,6 +620,9 @@ def ruleset(cfg, level, nets, session, extras):
             if not allowed or (r.get("until") or 0) and r["until"] <= now:
                 continue
             body += accept_lines(dev, net, r["proto"], r["port"], r["scope"], r.get("address"))
+    if os.path.exists(PHONE_LINK):
+        for vpn in vpns:
+            body += accept_lines(vpn["device"], vpn, *VPN_LINK_PORT, "network")
     # Only new connections sent to this computer itself are logged, not
     # what every device broadcasts to the whole network, and never more
     # than a few a minute.
@@ -586,6 +654,7 @@ def apply():
         write_json(CONFIG, cfg)
 
     nets = active_networks() if cfg["enabled"] else []
+    vpns = own_vpns() if cfg["enabled"] and os.path.exists(PHONE_LINK) else []
     session = load_session()
     try:
         os.remove(MARK)
@@ -599,11 +668,11 @@ def apply():
         loaded = False
     else:
         extras = extra_lines()
-        loaded, err = nft_load(ruleset(cfg, level, nets, session, extras))
+        loaded, err = nft_load(ruleset(cfg, level, nets, session, extras, vpns))
         if not loaded and extras:
             # A broken line in firewall.d must never leave the computer open.
             print("firewall.d ignored: " + err, file=sys.stderr)
-            loaded, err = nft_load(ruleset(cfg, level, nets, session, []))
+            loaded, err = nft_load(ruleset(cfg, level, nets, session, [], vpns))
         if not loaded:
             print(err, file=sys.stderr)
         else:

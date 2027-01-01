@@ -19,8 +19,8 @@ MouseArea {
     property bool wasExpanded: false
 
     readonly property var pills: [
-        { name: "microphone", on: lights.micInUse, off: lights.microphone.blocked, color: lights.amber, path: Glyphs.mic, offPath: Glyphs.micOff },
-        { name: "camera", on: lights.cameraInUse, off: lights.camera.blocked, color: lights.green, path: Glyphs.camera, offPath: Glyphs.cameraOff }
+        { name: "microphone", on: lights.micInUse, off: lights.microphone.blocked, color: lights.barAmber, path: Glyphs.mic, offPath: Glyphs.micOff },
+        { name: "camera", on: lights.cameraInUse, off: lights.camera.blocked, color: lights.barGreen, path: Glyphs.camera, offPath: Glyphs.cameraOff }
     ].filter(p => p.on || p.off)
 
     // The taskbar's size: 1 at Standard, the lights in proportion.
@@ -121,12 +121,12 @@ MouseArea {
             radius: spaced ? WildOS.TaskbarStyle.highlightRadius : (lit ? 10 : UI.Style.radiusSm) * light.s
             color: {
                 const c = modelData.color;
-                const base = lit ? Qt.rgba(c.r, c.g, c.b, 0.20) : UI.Style.surfaceHoverClear;
+                const base = lit ? Qt.rgba(c.r, c.g, c.b, 0.20) : UI.BarStyle.surfaceHoverClear;
                 if (light.pressed) {
-                    return lit ? Qt.rgba(c.r, c.g, c.b, 0.34) : UI.Style.surfacePressed;
+                    return lit ? Qt.rgba(c.r, c.g, c.b, 0.34) : UI.BarStyle.surfacePressed;
                 }
                 if (light.lights.expanded || light.containsMouse) {
-                    return lit ? Qt.rgba(c.r, c.g, c.b, 0.28) : light.lights.expanded ? UI.Style.surfaceSelected : UI.Style.surfaceHover;
+                    return lit ? Qt.rgba(c.r, c.g, c.b, 0.28) : light.lights.expanded ? UI.BarStyle.surfaceSelected : UI.BarStyle.surfaceHover;
                 }
                 return base;
             }
@@ -162,7 +162,7 @@ MouseArea {
                 height: width
                 path: pill.modelData.offPath
                 strokeWidth: 2
-                color: UI.Style.iconInk
+                color: UI.BarStyle.iconInk
             }
         }
     }

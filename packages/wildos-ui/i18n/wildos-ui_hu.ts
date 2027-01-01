@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>Ez a szokásosnál tovább tart</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>Adja meg az új lemezjelszavát a titkosítás indításához</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>Hagyja üresen, ha titkosítás nélkül szeretné indítani</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

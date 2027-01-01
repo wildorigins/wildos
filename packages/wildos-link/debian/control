@@ -17,13 +17,17 @@ Description: Wild OS linked devices
  or with another Wild OS PC, straight between the two with no server or
  account in the middle. Devices pair once, over Bluetooth, a USB cable or
  the local network, by comparing a six digit code on both screens; after
- that they talk over TLS 1.3 on the local network, each side trusting only
- the key it paired with. A PC that is not linked can only offer a file,
+ that they talk over TLS 1.3 on the local network, or over the person's own
+ VPN when they are away from it, each side trusting only the key it paired
+ with. A PC that is not linked can only offer a file,
  which is asked about first.
  .
  Mirrored folders keeps chosen folders the same on linked PCs, through
  Syncthing run by this service with everything beyond the local network
  switched off.
+ .
+ Linked devices can also use each other's Ganger, which this service carries
+ between them and hands to the Ganger on this PC.
  .
  It runs only while something asks for it or a device is paired. Other
  parts of Wild OS reach it through the org.wildos.Link D-Bus interface.

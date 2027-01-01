@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>Ketik lagi</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>Enkripsi disk</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5238,6 +5242,14 @@
             <translation>Dengan lebih dari satu layar</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>Tahan penunjuk di antara layar</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>Mencegahnya bergeser ke layar sebelah tanpa sengaja</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>Beberapa layar</translation>
         </message>
@@ -5549,6 +5561,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>Hanya warna tema</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>Di sini Wild OS tersebar di lebih dari satu disk, dan itu hanya bisa dienkripsi dengan menginstal ulang.</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>Partisi startup terlalu penuh. Hapus versi lama di Sistem, Disk startup, lalu lihat lagi di sini.</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>Disk hampir penuh. Kosongkan sebagian ruang, lalu lihat lagi di sini.</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>Dengan susunan disk ini, enkripsi hanya bisa dilakukan dengan menginstal ulang Wild OS.</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>Mengenkripsi disk ini, %1% selesai</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>Siap memulai enkripsi</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>Enkripsi disk ini</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>Tetap gunakan PC seperti biasa, dan mulai ulang atau matikan kapan pun Anda mau. Enkripsi akan berlanjut dari titik terakhirnya.</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>Enkripsi dimulai pada startup berikutnya, setelah Anda mengetik kata sandi disk yang baru.</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>Tanpa enkripsi, siapa pun yang mengambil PC ini atau drive-nya dapat membaca file Anda. Anda tetap bisa menggunakan PC selama proses berlangsung.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Aktifkan</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Batal</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Mulai ulang sekarang</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>Enkripsi disk ini?</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>Pilih kata sandi disk</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>Simpan kunci pemulihan Anda</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>Cadangkan file Anda dulu. Proses ini menulis ulang semua isi disk, dan jika drive rusak saat proses berlangsung, isinya bisa hilang.</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>Anda akan mengetik kata sandi setiap kali PC dinyalakan. Jika Anda kehilangan kata sandi sekaligus kunci pemulihan, tidak ada yang bisa mengembalikan file Anda, termasuk kami.</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>Anda akan mengetiknya saat PC dinyalakan, sebelum masuk. Gunakan minimal 8 karakter.</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>Kunci ini membuka disk jika Anda lupa kata sandinya. Kunci ini hanya ditampilkan sekarang, jadi catat atau cetak, dan simpan jauh dari PC.</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>Mulai ulang kapan pun Anda siap. Startup berikutnya akan meminta kata sandi disk Anda yang baru.</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>Enkripsi nonaktif</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>Tidak ada yang diubah pada disk.</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Tidak ada yang diubah</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>File saya sudah dicadangkan</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>Colokkan pengisi daya dulu.</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>Kata sandi disk yang baru</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>Ketik lagi</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>Ketik kelompok 3 dan 6 dari salinan Anda, bukan dari layar.</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>Kelompok 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>Kelompok 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Cetak</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Kunci pemulihan Wild OS</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>Dibuat pada %1.</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>Kunci ini membuka disk terenkripsi dengan sendirinya. Simpan jauh dari PC, idealnya di dua tempat, dan jangan memotretnya.</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>Sedang bersiap. Ini memerlukan waktu sekitar satu menit.</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>Selesai</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Berikutnya</translation>
         </message>
     </context>
     <context>
@@ -15551,6 +15718,22 @@
             <source>Get the Android app</source>
             <translation>Dapatkan aplikasi Android</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>Tersambung melalui VPN Anda, baterai %1%</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>Tersambung melalui VPN Anda</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>Lihat dan gunakan agen di satu PC dari PC lainnya</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>Lihat dan jawab agen PC ini dari ponsel Anda. Aktifkan juga di aplikasi ponsel</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17841,14 +18024,6 @@
             <translation>Tidak ada yang perlu dilakukan di sini</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Mengenkripsi disk di tempat belum tersedia</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>Siapa pun yang mengambil PC ini dapat membaca isinya. Langkah berikut tetap membantu saat PC menyala, dan menginstal ulang Wild OS dengan enkripsi aktif akan melindunginya sepenuhnya.</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>Status</translation>
         </message>
@@ -17903,6 +18078,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Enkripsi melindungi PC yang dingin. Saat tidur atau terkunci, kunci masih ada di memori, dan itulah yang nanti diperbaiki oleh Penguncian total dan tidur dingin.</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Anda dapat mengaktifkannya di Perlindungan lanjutan</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>Siapa pun yang mengambil PC ini dapat membaca isinya. Langkah-langkah berikut tetap membantu selama PC menyala. Untuk melindunginya sepenuhnya, tutup jendela ini dan pilih Enkripsi disk ini.</translation>
         </message>
     </context>
     <context>
@@ -19478,10 +19661,6 @@
             <translation>Anda menjalankan Wild OS dari media instalasi, jadi belum ada yang disimpan di komputer ini. Enkripsi ditawarkan saat Anda menginstal.</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>Berkas Anda tidak dienkripsi, jadi siapa pun yang memegang drive komputer ini dapat membacanya. Enkripsi hanya dapat disiapkan saat Wild OS diinstal: untuk mengaktifkannya, cadangkan berkas Anda dan instal Wild OS lagi dengan "Enkripsi Wild OS" dicentang.</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Semua pembaruan keamanan yang tersedia untuk komputer ini telah diinstal.</translation>
         </message>
@@ -19616,6 +19795,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Semua yang diperiksa Wild OS dalam kondisi baik.</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>File Anda tidak dienkripsi, jadi siapa pun yang memegang drive komputer ini bisa membacanya. Anda dapat mengaktifkan enkripsi di Privasi dan keamanan, Perlindungan lanjutan, dan tetap menggunakan PC selama proses berlangsung.</translation>
         </message>
     </context>
     <context>
@@ -23589,10 +23772,6 @@
             <translation>Seberapa banyak desktop yang terlihat menembus bilah tugas</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>Aktifkan Efek transparansi di Pengaturan, Personalisasi untuk menggunakan ini.</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23619,6 +23798,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>Bilah tugas sekecil ini hanya cukup untuk jam</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>Latar belakang bilah tugas</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>Matikan untuk melihat hanya ikon dan jam, langsung di atas desktop</translation>
         </message>
     </context>
     <context>

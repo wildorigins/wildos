@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fi">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>Keskeytä</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Toista</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>Pituus %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>Muoto</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>Vapaa muoto</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>Alkuperäinen</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Peruuta</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>Tallenna kopio</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>Rajauskehys</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>Nuolinäppäimet siirtävät sitä. Vaihtonäppäimen kanssa ne muuttavat kokoa.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>Kohdetta %1 ei voitu lukea, joten kopiota ei tallennettu. Tiedosto voi olla vioittunut.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>Kopiota ei voi tallentaa minnekään. Tämän videon kansioon tai Videot-kansioosi ei voi kirjoittaa.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>Kohteessa %1 ei ole tarpeeksi vapaata tilaa kopiolle, joten mitään ei tallennettu.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>Kopiota ei voitu tallentaa. Alkuperäinen ei ole muuttunut.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (rajattu)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (rajattu %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (lyhennetty)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (lyhennetty %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>Keskeytä</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>Toista</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>Poistu koko näytön tilasta</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>Takaisin kohtaan %1</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>Tallennettu nimellä %1</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Lyhennä ja rajaa</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>Kopiota ei tallennettu</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>OK</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>Lopetetaanko kopion tallennus?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>Se ei ole valmis, ja Videoiden sulkeminen keskeyttää sen. Alkuperäinen ei muutu.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>Lopeta ja sulje</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>Jatka tallennusta</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 ei ole enää olemassa. Se on voitu siirtää tai poistaa.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>Tallennetaan kopiota, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Peruuta</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>Koko näyttö</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Lyhennä ja rajaa</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>Alku, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>Loppu, %1</translation>
         </message>
     </context>
     <context>

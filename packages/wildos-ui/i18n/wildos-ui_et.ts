@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>See võtab tavalisest kauem aega</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>Krüptimise alustamiseks sisesta oma uus kettaparool</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>Krüptimata käivitamiseks jäta tühjaks</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

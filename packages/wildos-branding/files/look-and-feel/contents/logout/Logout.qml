@@ -124,6 +124,50 @@ Item {
         onNewData: source => disconnectSource(source)
     }
 
+    // Ganger may first ask about unfinished jobs (before-leaving), once this
+    // screen has gone, and then does the action itself. Whatever goes wrong
+    // with asking, the action goes ahead within a second. The countdown never
+    // asks: nobody may be there to answer.
+    property var leaving: null
+
+    P5Support.DataSource {
+        id: beforeLeaving
+        engine: "executable"
+        onNewData: (source, data) => {
+            disconnectSource(source);
+            root.leave(data["exit code"] === 0);
+        }
+    }
+
+    Timer {
+        id: leavingLimit
+        interval: 1000
+        onTriggered: root.leave(false)
+    }
+
+    function askThenLeave(action: string, update: bool, go: var): void {
+        if (root.leaving) {
+            return;
+        }
+        root.leaving = go;
+        leavingLimit.start();
+        beforeLeaving.connectSource("/usr/libexec/wildos/before-leaving " + action + (update ? " update" : ""));
+    }
+
+    function leave(asking: bool): void {
+        const go = root.leaving;
+        if (!go) {
+            return;
+        }
+        root.leaving = null;
+        leavingLimit.stop();
+        if (asking) {
+            root.cancelRequested();
+        } else {
+            go();
+        }
+    }
+
     function openTaskManager(): void {
         runner.connectSource("kstart --application org.wildos.taskmanager");
         root.cancelRequested();
@@ -312,7 +356,7 @@ Item {
                 text: qsTr("Sleep")
                 iconName: "moon"
                 visible: spdMethods.SuspendState
-                onClicked: root.sleepRequested()
+                onClicked: root.askThenLeave("sleep", false, () => root.sleepRequested())
                 onNavigate: step => choices.step(sleepButton, step)
             }
 
@@ -332,7 +376,7 @@ Item {
                 visible: maysd
                 primary: root.isReboot
                 focus: root.isReboot
-                onClicked: root.updatesPending ? root.rebootUpdateRequested() : root.rebootRequested()
+                onClicked: root.askThenLeave("restart", root.updatesPending, () => root.updatesPending ? root.rebootUpdateRequested() : root.rebootRequested())
                 onNavigate: step => choices.step(restartButton, step)
             }
 
@@ -343,7 +387,7 @@ Item {
                 visible: maysd
                 primary: root.isHalt || root.showAllOptions
                 focus: root.isHalt || root.showAllOptions
-                onClicked: root.updatesPending ? root.haltUpdateRequested() : root.haltRequested()
+                onClicked: root.askThenLeave("shutdown", root.updatesPending, () => root.updatesPending ? root.haltUpdateRequested() : root.haltRequested())
                 onNavigate: step => choices.step(shutDownButton, step)
             }
         }
@@ -388,13 +432,13 @@ Item {
             SecondaryButton {
                 text: qsTr("Restart without updating")
                 visible: root.updatesPending && maysd
-                onClicked: root.rebootRequested()
+                onClicked: root.askThenLeave("restart", false, () => root.rebootRequested())
             }
 
             SecondaryButton {
                 text: qsTr("Shut down without updating")
                 visible: root.updatesPending && maysd
-                onClicked: root.haltRequested()
+                onClicked: root.askThenLeave("shutdown", false, () => root.haltRequested())
             }
 
             SecondaryButton {

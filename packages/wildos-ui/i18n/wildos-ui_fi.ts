@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>Tämä kestää tavallista kauemmin</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>Aloita salaus antamalla levyn uusi salasana</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>Jätä tyhjäksi, jos haluat käynnistää ilman salausta</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

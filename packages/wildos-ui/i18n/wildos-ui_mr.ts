@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>याला नेहमीपेक्षा जास्त वेळ लागत आहे</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>एन्क्रिप्शन सुरू करण्यासाठी तुमचा नवीन डिस्क पासवर्ड टाका</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>एन्क्रिप्ट न करता PC सुरू करण्यासाठी रिकामे सोडा</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

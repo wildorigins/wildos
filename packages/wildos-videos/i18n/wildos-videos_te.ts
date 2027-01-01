@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="te">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>పాజ్ చేయి</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>ప్లే చేయి</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>నిడివి %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>ఆకారం</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>ఏ ఆకారమైనా</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>అసలు</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>కాపీని సేవ్ చేయి</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>క్రాప్ ఫ్రేమ్</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>బాణం కీలు దీన్ని కదిలిస్తాయి. Shift తో అవి దీని పరిమాణాన్ని మారుస్తాయి.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>%1 ను చదవలేకపోయాం, కాబట్టి కాపీ సేవ్ కాలేదు. ఫైల్ పాడై ఉండవచ్చు.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>కాపీని సేవ్ చేయడానికి చోటు లేదు. ఈ వీడియో ఫోల్డర్‌లో గానీ మీ వీడియోల ఫోల్డర్‌లో గానీ రాయడం కుదరదు.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>%1 లో కాపీకి సరిపడా ఖాళీ స్థలం లేదు, కాబట్టి ఏదీ సేవ్ కాలేదు.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>కాపీని సేవ్ చేయలేకపోయాం. అసలు ఫైల్ మారలేదు.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (క్రాప్ చేసినది)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (క్రాప్ చేసినది %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (కుదించినది)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (కుదించినది %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>పాజ్ చేయి</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>ప్లే చేయి</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>పూర్తి స్క్రీన్ నుండి నిష్క్రమించు</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>%1కి తిరిగి వెళ్ళు</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>%1గా సేవ్ చేయబడింది</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>కుదించి క్రాప్ చేయి</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>కాపీ సేవ్ కాలేదు</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>సరే</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>కాపీని సేవ్ చేయడం ఆపాలా?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>ఇది ఇంకా పూర్తి కాలేదు, యాప్‌ను మూసివేస్తే ఆగిపోతుంది. అసలు ఫైల్ మారదు.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>ఆపి మూసివేయి</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>సేవ్ చేయడం కొనసాగించు</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 ఇక్కడ లేదు. అది తరలించబడి లేదా తొలగించబడి ఉండవచ్చు.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>కాపీ సేవ్ అవుతోంది, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>రద్దు చేయి</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>పూర్తి స్క్రీన్</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>కుదించి క్రాప్ చేయి</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>ప్రారంభం, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>ముగింపు, %1</translation>
         </message>
     </context>
     <context>

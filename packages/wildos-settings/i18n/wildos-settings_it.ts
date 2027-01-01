@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>Digitala di nuovo</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>Crittografia del disco</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5241,6 +5245,14 @@
             <translation>Con più di uno schermo</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>Trattieni il puntatore tra gli schermi</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>Evita che passi per sbaglio sullo schermo accanto</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>Più schermi</translation>
         </message>
@@ -5552,6 +5564,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>Solo colore del tema</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>Qui Wild OS è distribuito su più dischi e può essere crittografato solo con una nuova installazione.</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>La partizione di avvio è troppo piena. Rimuovi una vecchia versione in Sistema, Disco di avvio, poi torna qui.</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>Il disco è quasi pieno. Libera un po' di spazio, poi torna qui.</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>Per come è organizzato, questo disco può essere crittografato solo installando di nuovo Wild OS.</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>Crittografia di questo disco, %1% completato</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>Tutto pronto per iniziare la crittografia</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>Crittografa questo disco</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>Continua a usare il PC e riavvialo o spegnilo quando vuoi. La crittografia riprende da dove si era fermata.</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>Inizia al prossimo avvio, dopo che avrai digitato la nuova password del disco.</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>Senza crittografia, chiunque prenda questo PC o la sua unità può leggere i tuoi file. Puoi continuare a usare il PC durante l'operazione.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Attiva</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annulla</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Riavvia ora</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>Crittografare questo disco?</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>Scegli una password del disco</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>Salva la chiave di ripristino</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>Prima esegui il backup dei tuoi file. L'operazione riscrive tutto il contenuto del disco e, se l'unità si guasta nel frattempo, quel contenuto potrebbe andare perso.</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>Dovrai digitare una password a ogni avvio del PC. Se perdi sia la password sia la chiave di ripristino, nessuno potrà recuperare i tuoi file, nemmeno noi.</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>La digiterai all'avvio del PC, prima di accedere. Usa almeno 8 caratteri.</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>Apre il disco se dimentichi la password. Viene mostrata solo ora, quindi scrivila o stampala e tienila lontana dal PC.</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>Riavvia quando preferisci. Il prossimo avvio chiederà la nuova password del disco.</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>La crittografia è disattivata</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>Sul disco non è stato modificato nulla.</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Non è stato modificato nulla</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>Ho eseguito il backup dei miei file</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>Prima collega il caricabatterie.</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>Nuova password del disco</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>Digitala di nuovo</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>Inserisci i gruppi 3 e 6 dalla tua copia, non dallo schermo.</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>Gruppo 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>Gruppo 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Stampa</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Chiave di ripristino di Wild OS</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>Creata il %1.</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>Questa chiave apre da sola il disco crittografato. Tienila lontana dal PC, possibilmente in due posti, e non fotografarla.</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>Preparazione in corso. Ci vuole circa un minuto.</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>Fine</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Successivo</translation>
         </message>
     </context>
     <context>
@@ -15559,6 +15726,22 @@
             <source>Get the Android app</source>
             <translation>Scarica l'app per Android</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>Connesso tramite la tua VPN, batteria al %1%</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>Connesso tramite la tua VPN</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>Vedi e usa gli agenti di un PC dall'altro</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>Vedi gli agenti di questo PC e rispondi loro dal telefono. Attivalo anche nell'app del telefono</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17856,14 +18039,6 @@
             <translation>Qui non c'è niente da fare</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>La crittografia di un disco già in uso non è ancora disponibile</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>Chiunque prenda questo PC può leggerne il contenuto. I passaggi successivi aiutano comunque mentre è acceso, e reinstallare Wild OS con la crittografia attiva lo protegge del tutto.</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>Stato</translation>
         </message>
@@ -17918,6 +18093,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>La crittografia protegge un PC freddo. In sospensione o bloccato, la chiave è ancora in memoria, ed è questo che Blocco totale e la sospensione a freddo risolvono più avanti.</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Puoi attivarla in Protezione avanzata</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>Chiunque prenda questo PC può leggerne il contenuto. I passaggi che seguono sono comunque utili mentre il PC è acceso. Per proteggerlo completamente, chiudi questa finestra e scegli Crittografa questo disco.</translation>
         </message>
     </context>
     <context>
@@ -19493,10 +19676,6 @@
             <translation>Stai usando Wild OS dal supporto di installazione, quindi su questo computer non è ancora memorizzato nulla. La crittografia viene proposta durante l'installazione.</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>I tuoi file non sono crittografati, quindi chiunque abbia l'unità di questo computer potrebbe leggerli. La crittografia si può configurare solo durante l'installazione di Wild OS: per attivarla, fai il backup dei tuoi file e reinstalla Wild OS con "Crittografa Wild OS" selezionato.</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Tutti gli aggiornamenti di sicurezza disponibili per questo computer sono installati.</translation>
         </message>
@@ -19631,6 +19810,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Tutto ciò che Wild OS controlla è a posto.</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>I tuoi file non sono crittografati, quindi chiunque abbia l'unità di questo computer potrebbe leggerli. Puoi attivare la crittografia in Privacy e sicurezza, Protezione avanzata, e continuare a usare il PC durante l'operazione.</translation>
         </message>
     </context>
     <context>
@@ -23604,10 +23787,6 @@
             <translation>Quanto del desktop si vede attraverso la barra delle applicazioni</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>Attiva gli effetti di trasparenza in Impostazioni, Personalizzazione per usarlo.</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23634,6 +23813,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>In una barra delle applicazioni così piccola c'è spazio solo per l'ora</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>Sfondo della barra delle applicazioni</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>Disattivalo per vedere solo le icone e l'orologio, direttamente sul desktop</translation>
         </message>
     </context>
     <context>

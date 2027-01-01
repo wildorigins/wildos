@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>所需的時間比平常長</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>輸入新的磁碟密碼以開始加密</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>留空則直接開機，不加密</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

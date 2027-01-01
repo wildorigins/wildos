@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>Tas aizņem ilgāk nekā parasti</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>Ievadiet diska jauno paroli, lai sāktu šifrēšanu</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>Atstājiet tukšu, lai startētu bez šifrēšanas</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

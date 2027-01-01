@@ -1,3 +1,32 @@
+wildos-branding (0.1.389) trixie; urgency=medium
+
+  * Shut down, Restart and Sleep in Start and on the sign-out screen let
+    Ganger ask about unfinished jobs first (before-leaving). Without a yes
+    from a running Ganger within half a second they go on as before.
+  * update-power prepare: has the next shutdown or restart finish the update.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 23:45:00 +0000
+
+wildos-branding (0.1.388) trixie; urgency=medium
+
+  * Snap layouts open from the maximise button of every Wild OS app with its
+    own title bar, and of Ganger.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 23:55:00 +0000
+
+wildos-branding (0.1.387) trixie; urgency=medium
+
+  * What is on the taskbar takes the wallpaper's light or dark ink when the
+    taskbar has no background.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 23:30:00 +0000
+
+wildos-branding (0.1.386) trixie; urgency=medium
+
+  * A new top bar has no clock for Tokyo (#892).
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 23:00:00 +0000
+
 wildos-branding (0.1.385) trixie; urgency=medium
 
   * Search in Start: a page of Settings whose name starts with what was typed

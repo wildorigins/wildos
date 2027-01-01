@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>Việc này lâu hơn bình thường</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>Nhập mật khẩu ổ đĩa mới của bạn để bắt đầu mã hóa</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>Để trống để khởi động mà không mã hóa</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

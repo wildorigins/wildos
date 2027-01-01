@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ta">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>இடைநிறுத்து</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>இயக்கு</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>நீளம் %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>வடிவம்</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>எந்த வடிவமும்</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>அசல்</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ரத்துசெய்</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>நகலைச் சேமி</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>செதுக்கும் சட்டகம்</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>அம்புக்குறி விசைகள் இதை நகர்த்தும். Shift உடன் அவை அளவை மாற்றும்.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>%1 ஐப் படிக்க முடியவில்லை, எனவே நகல் சேமிக்கப்படவில்லை. கோப்பு சேதமடைந்திருக்கலாம்.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>நகலைச் சேமிக்க இடமில்லை. இந்த வீடியோவின் கோப்புறையிலோ உங்கள் வீடியோக்கள் கோப்புறையிலோ எழுத முடியாது.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>%1 இல் நகலுக்குப் போதுமான காலி இடம் இல்லை, எனவே எதுவும் சேமிக்கப்படவில்லை.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>நகலைச் சேமிக்க முடியவில்லை. அசல் மாறவில்லை.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (செதுக்கியது)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (செதுக்கியது %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (சுருக்கியது)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (சுருக்கியது %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>இடைநிறுத்து</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>இயக்கு</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>முழுத்திரையிலிருந்து வெளியேறு</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>%1 க்குத் திரும்பு</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>%1 எனச் சேமிக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>சுருக்கி செதுக்கு</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>நகல் சேமிக்கப்படவில்லை</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>சரி</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>நகலைச் சேமிப்பதை நிறுத்தவா?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>இது இன்னும் முடியவில்லை, செயலியை மூடினால் நின்றுவிடும். அசல் மாறாது.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>நிறுத்தி மூடு</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>தொடர்ந்து சேமி</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 இனி அங்கே இல்லை. அது நகர்த்தப்பட்டிருக்கலாம் அல்லது நீக்கப்பட்டிருக்கலாம்.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>நகல் சேமிக்கப்படுகிறது, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ரத்துசெய்</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>முழுத் திரை</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>சுருக்கி செதுக்கு</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>தொடக்கம், %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>முடிவு, %1</translation>
         </message>
     </context>
     <context>

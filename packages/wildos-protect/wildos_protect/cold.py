@@ -21,7 +21,7 @@ import shutil
 import subprocess
 import sys
 
-from . import check, steps, strength
+from . import check, encrypt, steps, strength
 
 ROOT = "/run/wildos-cold"
 RESUME = "/usr/lib/wildos-protect/cold-resume.sh"
@@ -189,6 +189,11 @@ def teardown():
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "sleep"
+    # The disk's key is in use on every block until all of them are done, so
+    # it can't be wiped before then. The PC still sleeps, behind its lock.
+    if encrypt.state():
+        sh("systemctl", "suspend", check_ok=False)
+        return
     name, device = mapping()
     ways, slot = order(mode, device)
     build()

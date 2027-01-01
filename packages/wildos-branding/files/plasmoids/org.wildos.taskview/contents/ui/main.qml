@@ -19,7 +19,7 @@ PlasmoidItem {
     // Hidden from Settings > Personalisation > Taskbar. Compared with false
     // so a shell from before the switch existed still shows it.
     Plasmoid.status: WildOS.TaskbarStyle.taskView === false ? PlasmaCore.Types.HiddenStatus : PlasmaCore.Types.ActiveStatus
-    Plasmoid.icon: UI.Style.dark ? "wildos-task-view" : "wildos-task-view-light"
+    Plasmoid.icon: UI.BarStyle.dark ? "wildos-task-view" : "wildos-task-view-light"
     preferredRepresentation: fullRepresentation
     toolTipMainText: qsTr("Task view")
     toolTipSubText: "Win+Tab"
@@ -157,7 +157,7 @@ PlasmoidItem {
                     enabled: button.containsMouse
                     ColorAnimation { duration: UI.Style.hoverDuration }
                 }
-                color: button.pressed ? UI.Style.surfacePressed : button.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+                color: button.pressed ? UI.BarStyle.surfacePressed : button.containsMouse ? UI.BarStyle.surfaceHover : UI.BarStyle.surfaceHoverClear
 
                 // Clicking never focuses the button, so this only shows when
                 // the keyboard reached it.

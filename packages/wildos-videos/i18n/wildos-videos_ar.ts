@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ar">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>إيقاف مؤقت</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>تشغيل</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>المدة %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>الشكل</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>شكل حر</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>الأصلي</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>إلغاء الأمر</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>حفظ نسخة</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>إطار الاقتصاص</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>مفاتيح الأسهم تحرّكه. ومع Shift تغيّر حجمه.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>تعذّرت قراءة %1، لذلك لم تُحفظ أي نسخة. قد يكون الملف تالفًا.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>لا يوجد مكان لحفظ النسخة. لا يمكن الكتابة في مجلد هذا الفيديو ولا في مجلد الفيديوهات لديك.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>لا توجد مساحة حرة كافية في %1 للنسخة، لذلك لم يُحفظ شيء.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>تعذّر حفظ النسخة. لم يتغيّر الملف الأصلي.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (مقصوص الإطار)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (مقصوص الإطار %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (مقصّر)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (مقصّر %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>إيقاف مؤقت</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>تشغيل</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>مغادرة وضع ملء الشاشة</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>العودة إلى %1</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>تم الحفظ باسم %1</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>تقصير واقتصاص</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>لم تُحفظ النسخة</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>موافق</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>هل تريد إيقاف حفظ النسخة؟</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>لم يكتمل الحفظ، وإغلاق التطبيق يوقفه. لن يتغيّر الملف الأصلي.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>إيقاف وإغلاق</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>متابعة الحفظ</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 لم يعد موجودًا. ربما تم نقله أو حذفه.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>جارٍ حفظ نسخة، %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>إلغاء الأمر</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>ملء الشاشة</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>تقصير واقتصاص</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>البداية، %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>النهاية، %1</translation>
         </message>
     </context>
     <context>

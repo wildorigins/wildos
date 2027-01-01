@@ -8,6 +8,9 @@
 #   update-power waiting    prints yes when an update waits for a restart
 #   update-power shutdown   signs out and shuts down, finishing the update
 #   update-power restart    signs out and restarts, finishing the update
+#   update-power prepare shutdown|restart
+#                           only has the next shutdown or restart finish the
+#                           update, whoever starts it (before-leaving)
 
 prepared=/var/lib/PackageKit/prepared-update
 
@@ -49,8 +52,14 @@ case "${1:-}" in
         trigger reboot
         leave logoutAndReboot reboot
         ;;
+    prepare)
+        case "${2:-}" in
+            shutdown) trigger power-off ;;
+            restart) trigger reboot ;;
+        esac
+        ;;
     *)
-        echo "usage: update-power waiting|shutdown|restart" >&2
+        echo "usage: update-power waiting|shutdown|restart|prepare" >&2
         exit 2
         ;;
 esac

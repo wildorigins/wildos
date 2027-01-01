@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>Skriv den igen</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>Diskkryptering</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5241,6 +5245,14 @@
             <translation>Med mere end én skærm</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>Hold markøren tilbage mellem skærme</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>Forhindrer, at den glider over på den næste skærm ved et uheld</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>Flere skærme</translation>
         </message>
@@ -5552,6 +5564,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>Kun temafarven</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>Wild OS er fordelt på mere end én disk her, og det kan kun krypteres ved at installere igen.</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>Startpartitionen er for fuld. Fjern en gammel version under »System«, »Startdisk«, og kig her igen.</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>Disken er næsten fuld. Frigør noget plads, og kig her igen.</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>Sådan som denne disk er inddelt, kan den kun krypteres ved at installere Wild OS igen.</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>Krypterer denne disk, %1 % færdig</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>Klar til at starte krypteringen</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>Krypter denne disk</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>Brug bare pc'en videre, og genstart eller luk ned, når du vil. Krypteringen fortsætter, hvor den slap.</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>Den begynder ved næste opstart, når du har skrevet din nye diskadgangskode.</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>Uden kryptering kan enhver, der tager denne pc eller dens drev, læse dine filer. Du kan bruge pc'en, mens krypteringen er i gang.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Slå til</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuller</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Genstart nu</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>Vil du kryptere denne disk?</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>Vælg en diskadgangskode</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>Gem din gendannelsesnøgle</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>Tag først en sikkerhedskopi af dine filer. Krypteringen skriver alt på disken igen, og hvis drevet svigter undervejs, kan du miste det, der ligger på det.</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>Du skal skrive en adgangskode, hver gang pc'en starter. Hvis du mister både adgangskoden og gendannelsesnøglen, kan ingen få dine filer tilbage, heller ikke os.</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>Du skal skrive den, når pc'en starter, før du logger på. Brug mindst 8 tegn.</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>Den åbner disken, hvis du glemmer adgangskoden. Den vises kun nu, så skriv den ned eller udskriv den, og opbevar den et andet sted end pc'en.</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>Genstart, når det passer dig. Næste opstart beder om din nye diskadgangskode.</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>Kryptering er slået fra</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>Intet på disken blev ændret.</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Intet blev ændret</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>Mine filer er sikkerhedskopieret</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>Tilslut opladeren først.</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>Ny diskadgangskode</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>Skriv den igen</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>Skriv gruppe 3 og 6 fra din kopi, ikke fra skærmen.</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>Gruppe 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>Gruppe 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Udskriv</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Wild OS-gendannelsesnøgle</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>Lavet %1.</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>Denne nøgle åbner den krypterede disk alene. Opbevar den væk fra pc'en, helst to steder, og tag ikke billeder af den.</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>Gør klar. Det tager cirka et minut.</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>Afslut</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Næste</translation>
         </message>
     </context>
     <context>
@@ -15559,6 +15726,22 @@
             <source>Get the Android app</source>
             <translation>Hent Android-appen</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>Forbundet via din VPN, batteri %1%</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>Forbundet via din VPN</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>Se og brug agenterne på den ene pc fra den anden</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>Se og svar denne pc's agenter fra din telefon. Slå det også til i telefonens app</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17856,14 +18039,6 @@
             <translation>Intet at gøre her</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Kryptering af en disk på stedet er ikke tilgængelig endnu</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>Alle, der tager denne pc, kan læse, hvad der er på den. De følgende trin hjælper stadig, mens den er tændt, og en geninstallation af Wild OS med kryptering slået til beskytter den fuldt ud.</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>Status</translation>
         </message>
@@ -17918,6 +18093,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Kryptering beskytter en pc, der er kold. I slumretilstand eller låst ligger nøglen stadig i hukommelsen, og det er det, Nødlås og kold slumretilstand løser senere.</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Du kan slå det til under »Avanceret beskyttelse«</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>Enhver, der tager denne pc, kan læse, hvad der ligger på den. De næste trin hjælper stadig, mens pc'en er tændt. Hvis du vil beskytte den helt, skal du lukke dette og vælge »Krypter denne disk«.</translation>
         </message>
     </context>
     <context>
@@ -19493,10 +19676,6 @@
             <translation>Du kører Wild OS fra installationsmediet, så der er endnu ikke gemt noget på denne computer. Kryptering tilbydes, når du installerer.</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>Dine filer er ikke krypteret, så enhver med denne computers drev kan læse dem. Kryptering kan kun opsættes, mens Wild OS installeres: Sikkerhedskopiér dine filer, og installér Wild OS igen med »Kryptér Wild OS« markeret for at slå det til.</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Alle sikkerhedsopdateringer, der findes til denne computer, er installeret.</translation>
         </message>
@@ -19631,6 +19810,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Alt, Wild OS tjekker, er i orden.</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>Dine filer er ikke krypteret, så enhver, der har denne computers drev, kan læse dem. Du kan slå kryptering til under »Anonymitet og sikkerhed«, »Avanceret beskyttelse« og bruge pc'en imens.</translation>
         </message>
     </context>
     <context>
@@ -23604,10 +23787,6 @@
             <translation>Hvor meget af skrivebordet der skinner igennem proceslinjen</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>Slå Gennemsigtighedseffekter til under Indstillinger, Tilpasning for at bruge dette.</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23634,6 +23813,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>På en så lille proceslinje er der kun plads til klokkeslættet</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>Proceslinjens baggrund</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>Slå den fra for kun at se ikonerne og uret direkte på skrivebordet</translation>
         </message>
     </context>
     <context>

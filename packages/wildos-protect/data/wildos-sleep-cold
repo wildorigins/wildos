@@ -14,6 +14,8 @@ minutes=$(sed -n 's/^sleep_cold_minutes=//p' /etc/wildos/protect.conf 2>/dev/nul
 # nothing each time.
 set -- "$1" "$2" /dev/mapper/luks-*
 [ -e "$3" ] || exit 0
+# Nor can the key be wiped while the disk is still being encrypted.
+[ -e /var/lib/wildos-protect/encrypt.json ] && exit 0
 alarm=/sys/class/rtc/rtc0/wakealarm
 [ -w "$alarm" ] || exit 0
 at=/run/wildos-sleep-at
@@ -24,6 +26,7 @@ pre)
     echo 0 > "$alarm"
     echo "+$((minutes * 60))" > "$alarm" ;;
 post)
+    [ -e "$at" ] || exit 0
     echo 0 > "$alarm"
     started=$(cat "$at" 2>/dev/null || echo 0)
     rm -f "$at"

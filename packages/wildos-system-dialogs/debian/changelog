@@ -1,3 +1,10 @@
+wildos-system-dialogs (0.1.76) trixie; urgency=medium
+
+  * Shut down, Restart and Sleep on the Ctrl+Alt+Del screen let Ganger ask
+    about unfinished jobs first.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 23:45:00 +0000
+
 wildos-system-dialogs (0.1.75) trixie; urgency=medium
 
   * Import from a phone or a card opens Pictures.

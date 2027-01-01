@@ -158,7 +158,7 @@ PlasmoidItem {
                 dockedAcross: Math.round((root.box ? 36 : 40) * root.s)
                 dockedRadius: root.box ? dockedAcross / 2 : 8 * root.s
                 border.width: root.box ? 1 : 0
-                border.color: UI.Style.borderControl
+                border.color: UI.BarStyle.borderControl
                 // Fades in on hover and clears at once, so moving along a list
                 // never lights two items. It comes before the colour so it sees
                 // the change in hover first.
@@ -166,7 +166,7 @@ PlasmoidItem {
                     enabled: button.containsMouse
                     ColorAnimation { duration: UI.Style.hoverDuration }
                 }
-                color: button.pressed ? UI.Style.surfacePressed : button.containsMouse ? UI.Style.surfaceHover : root.box ? UI.Style.layer(0.05, false, 0.04) : UI.Style.surfaceHoverClear
+                color: button.pressed ? UI.BarStyle.surfacePressed : button.containsMouse ? UI.BarStyle.surfaceHover : root.box ? UI.BarStyle.layer(0.05, false, 0.04) : UI.BarStyle.surfaceHoverClear
 
                 // Clicking never focuses the button, so this only shows when
                 // the keyboard reached it.
@@ -197,7 +197,7 @@ PlasmoidItem {
             x: cell.x + (root.box ? Math.round(16 * root.s) : Math.round((cell.width - width) / 2))
             name: "search"
             size: Math.round((root.box ? 16 : 22) * root.s)
-            color: root.box ? UI.Style.inkMuted : UI.Style.ink
+            color: root.box ? UI.BarStyle.inkMuted : UI.BarStyle.ink
             scale: button.glyphScale
         }
 
@@ -210,7 +210,7 @@ PlasmoidItem {
             anchors.rightMargin: Math.round(16 * root.s)
             text: qsTr("Search")
             size: 13 * root.s
-            color: UI.Style.inkMuted
+            color: UI.BarStyle.inkMuted
             elide: Text.ElideRight
         }
     }

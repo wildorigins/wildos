@@ -64,15 +64,39 @@ KWin.SceneEffect {
         return KWin.Workspace.clientArea(maximizeArea, output, KWin.Workspace.currentDesktop);
     }
 
-    // Wild OS apps that draw their own title bar, so tabs (Files) or search
-    // (Store) can sit in it. Each has 46 px window buttons with close at the
-    // right edge and maximise beside it; the value is the title bar height.
+    // Apps that draw their own title bar with the buttons of WildOS.UI's
+    // WindowButtons: 46 px each, close at the right edge and maximise beside
+    // it. The value is the title bar's height. A new app with its own title
+    // bar goes in here, or resting on its maximise button shows nothing.
     readonly property var wildosTitleBars: ({
+        "Ganger": 35,
+        "libreoffice-calc": 42,
+        "libreoffice-impress": 42,
+        "libreoffice-writer": 42,
+        "org.wildos.archive": 44,
+        "org.wildos.backup": 44,
+        "org.wildos.calendar": 42,
+        "org.wildos.camera": 44,
+        "org.wildos.cooler": 44,
+        "org.wildos.disks": 42,
         "org.wildos.files": 42,
+        "org.wildos.games": 44,
+        "org.wildos.help": 42,
+        "org.wildos.mail": 42,
+        "org.wildos.messages": 44,
+        "org.wildos.music": 44,
+        "org.wildos.notes": 44,
+        "org.wildos.pdf": 42,
+        "org.wildos.pictures": 42,
+        "org.wildos.remote": 40,
+        "org.wildos.report": 44,
+        "org.wildos.screenshot": 42,
         "org.wildos.settings": 42,
-        "org.wildos.store": 52,
+        "org.wildos.store": 46,
+        "org.wildos.taskmanager": 46,
         "org.wildos.terminal": 42,
-        "org.wildos.taskmanager": 46
+        "org.wildos.videos": 44,
+        "org.wildos.voice": 44
     })
 
     // The maximise button of a window with a server-drawn title bar or a
@@ -82,19 +106,19 @@ KWin.SceneEffect {
         if (!eligible(window)) {
             return Qt.rect(0, 0, 0, 0);
         }
-        // KWin reports these by their app id, and does not count a title bar
-        // the app draws itself as a border, so they are matched by name.
-        const ownTitle = wildosTitleBars[window.resourceClass];
-        if (ownTitle !== undefined) {
-            const f = window.frameGeometry;
-            return Qt.rect(f.x + f.width - 92, f.y, 46, ownTitle);
-        }
-        if (window.noBorder) {
-            return Qt.rect(0, 0, 0, 0);
-        }
         const frame = window.frameGeometry;
         const titleHeight = window.clientGeometry.y - frame.y;
+        // KWin does not count a title bar the app draws itself as a border,
+        // so those are matched by app id. The small ones (Properties, a quick
+        // note) have no maximise button.
         if (titleHeight < 16) {
+            const ownTitle = wildosTitleBars[window.resourceClass];
+            if (ownTitle === undefined || window.modal || frame.width < 500) {
+                return Qt.rect(0, 0, 0, 0);
+            }
+            return Qt.rect(frame.x + frame.width - 92, frame.y, 46, ownTitle);
+        }
+        if (window.noBorder) {
             return Qt.rect(0, 0, 0, 0);
         }
         return Layouts.maximiseButtonRect(frame, titleHeight, window.maximizeMode, effect.configuration);

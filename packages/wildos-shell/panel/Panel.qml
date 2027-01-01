@@ -18,6 +18,7 @@ import org.kde.plasma.shell.panel 0.1 as Panel
 
 import org.kde.plasma.plasmoid 2.0
 
+import QtQuick.Effects
 import Qt5Compat.GraphicalEffects
 import QtQuick.Templates as T
 import Qt.labs.folderlistmodel
@@ -44,6 +45,9 @@ Item {
     // of icons, its thickness the same three sizes.
     readonly property bool usePills: !topBar
     readonly property bool docked: !WildOS.TaskbarStyle.floating
+    // Settings > Personalisation > Taskbar > Background off: the widgets sit
+    // straight on the wallpaper, in the ink BarStyle picks for it.
+    readonly property bool bare: usePills && UI.BarStyle.bare
     // The height the bar is drawn at (Settings > Personalisation > Taskbar >
     // Size: 40, 52 or 64 px docked, or 40 to 104 by dragging its edge), live
     // while it moves to a new size or its edge is dragged. Floating pills keep their 62 to 52 proportion and
@@ -658,7 +662,7 @@ Item {
                 }
             }
             OpacityMask {
-                visible: !root.docked
+                visible: !root.docked && !root.bare
                 anchors.fill: shadowLayer
                 source: shadowLayer
                 maskSource: shadowMask
@@ -666,7 +670,7 @@ Item {
             }
 
             Rectangle {
-                visible: !root.docked
+                visible: !root.docked && !root.bare
                 anchors.fill: parent
                 radius: root.pillRadius
                 color: UI.Style.taskbarFloating
@@ -676,7 +680,7 @@ Item {
             // The inset 0 1px 0 highlight along the top, inside the border.
             // Light pills only: on dark Mica it reads as a glass tell.
             Rectangle {
-                visible: !root.docked && !UI.Style.dark
+                visible: !root.docked && !root.bare && !UI.Style.dark
                 x: root.pillRadius
                 y: 1
                 width: parent.width - root.pillRadius * 2
@@ -687,12 +691,12 @@ Item {
             // Docked: the bar fills its edge of the screen, with a hairline
             // along the edge that faces the desktop.
             Rectangle {
-                visible: root.docked
+                visible: root.docked && !root.bare
                 anchors.fill: parent
                 color: UI.Style.taskbarDocked
             }
             Rectangle {
-                visible: root.docked
+                visible: root.docked && !root.bare
                 x: root.verticalPanel && root.leftEdge ? parent.width - 1 : 0
                 y: !root.verticalPanel && root.topEdge ? parent.height - 1 : 0
                 width: root.verticalPanel ? 1 : parent.width
@@ -761,8 +765,9 @@ Item {
     property real rightShadowMargin: -(width - floatingTranslucentItem.width - floatingTranslucentItem.x)
     property real bottomShadowMargin: -(height - floatingTranslucentItem.height - floatingTranslucentItem.y)
 
-    // The top bar's blur covers exactly the bar; a Clear bar has none (its
-    // background hints, below).
+    // The top bar's blur covers exactly the bar; a Clear bar has none, and
+    // neither has a taskbar without a background (their background hints,
+    // below).
     property var panelMask: topBar ? WildOS.PillMask.region([Qt.rect(0, 0, width, height)], 0)
         : usePills ? WildOS.PillMask.region(pillRects, pillRadius) : floatingness === 0 ? (panelOpacity === 1 ? opaqueItem.mask : translucentItem.mask) : (panelOpacity === 1 ? floatingOpaqueItem.mask : floatingTranslucentItem.mask)
 
@@ -1012,7 +1017,7 @@ Item {
                 return;
             }
 
-            return root.topBarClear ? PlasmaCore.Types.NoBackground : containment.plasmoid.backgroundHints;
+            return root.topBarClear || root.bare ? PlasmaCore.Types.NoBackground : containment.plasmoid.backgroundHints;
         }
         restoreMode: Binding.RestoreBinding
     }
@@ -1063,8 +1068,75 @@ Item {
             return prefix;
         }
     }
+    // Without a background a soft shade around everything on the bar, light
+    // under dark ink and dark under light, keeps it readable where the
+    // wallpaper is busy. Made white first, as a black glyph would stay black
+    // whatever colour it is given. A tight one draws the edges and a wide one
+    // calms what is behind, as under the desktop's own labels.
+    component BarShade: MultiEffect {
+        brightness: UI.BarStyle.dark ? 0 : 1
+        colorization: 1
+        colorizationColor: UI.BarStyle.dark ? "black" : "white"
+        blurEnabled: true
+        blur: 1
+        autoPaddingEnabled: false
+    }
+    Loader {
+        active: root.bare
+        anchors.fill: containmentParent
+        sourceComponent: Item {
+            id: shade
+            // Room for the shade past the bar's own edges. MultiEffect's
+            // padding went out of step when the bar changed size.
+            readonly property int room: 16
+
+            ShaderEffectSource {
+                id: barPicture
+                anchors.fill: parent
+                sourceItem: containmentParent
+                visible: false
+            }
+            // Only what is solid has a shade: the see-through plate behind a
+            // button under the pointer would become a white or black box.
+            MultiEffect {
+                id: barSolids
+                anchors.fill: parent
+                source: barPicture
+                maskEnabled: true
+                maskSource: barPicture
+                maskThresholdMin: 0.7
+                maskSpreadAtMin: 0.2
+                autoPaddingEnabled: false
+                visible: false
+            }
+            ShaderEffectSource {
+                id: solidPicture
+                anchors.fill: parent
+                anchors.margins: -shade.room
+                sourceItem: barSolids
+                sourceRect: Qt.rect(-shade.room, -shade.room, shade.width + 2 * shade.room, shade.height + 2 * shade.room)
+                visible: false
+            }
+            BarShade {
+                anchors.fill: solidPicture
+                source: solidPicture
+                blurMax: 12
+                opacity: 0.5
+            }
+            BarShade {
+                anchors.fill: solidPicture
+                source: solidPicture
+                blurMax: 3
+                opacity: 0.85
+            }
+        }
+    }
+
     Item {
         id: containmentParent
+        // Widgets that are not Wild OS's, and apps' one-colour icons.
+        Kirigami.Theme.inherit: !root.bare || UI.BarStyle.dark === UI.Style.dark
+        Kirigami.Theme.textColor: UI.BarStyle.iconInk
         anchors.centerIn: root.usePills || root.topBar ? undefined : (isOpaque ? floatingOpaqueItem : floatingTranslucentItem)
         // In pill mode the widgets sit in the pills' band: 62 px floating,
         // with the 14 px gap to the screen edge below it (above it when the
@@ -1436,10 +1508,11 @@ Item {
         onXChanged: trailPublish.restart()
         onYChanged: trailPublish.restart()
 
-        // Floating, the trail is a pill of its own like the others.
+        // Floating, the trail is a pill of its own like the others. It has
+        // one without a background too: it is there only inside a group.
         Rectangle {
             anchors.fill: parent
-            visible: !root.docked
+            visible: !root.docked || root.bare
             radius: height / 2
             color: UI.Style.taskbarFloating
             border.width: 1

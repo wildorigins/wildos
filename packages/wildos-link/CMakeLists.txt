@@ -14,14 +14,17 @@ include(GNUInstallDirs)
 
 # The protocol and the service, shared by the daemon and wildos-link-peer.
 add_library(linkcore STATIC
+    src/addresses.cpp src/addresses.h
     src/beacon.cpp src/beacon.h
     src/callaudio.cpp src/callaudio.h
     src/clipboard.cpp src/clipboard.h
     src/connection.cpp src/connection.h
     src/crypto.cpp src/crypto.h
+    src/dialler.cpp src/dialler.h
     src/discovery.cpp src/discovery.h
     src/findme.cpp src/findme.h
     src/forward.cpp src/forward.h
+    src/ganger.cpp src/ganger.h
     src/hotspot.cpp src/hotspot.h
     src/media.cpp src/media.h
     src/mirror.cpp src/mirror.h
@@ -33,10 +36,12 @@ add_library(linkcore STATIC
     src/payload.cpp src/payload.h
     src/service.cpp src/service.h
     src/share.cpp src/share.h
+    src/splice.cpp src/splice.h
     src/store.cpp src/store.h
     src/syncthing.cpp src/syncthing.h
     src/telephony.cpp src/telephony.h
     src/texts.cpp src/texts.h
+    src/tlssocket.cpp src/tlssocket.h
 )
 target_link_libraries(linkcore PUBLIC Qt6::Core Qt6::DBus Qt6::Network qt6keychain OpenSSL::Crypto OpenSSL::SSL PkgConfig::OPUS)
 

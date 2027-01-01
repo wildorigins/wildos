@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>يستغرق هذا وقتًا أطول من المعتاد</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>أدخل كلمة مرور القرص الجديدة لبدء التشفير</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>اتركها فارغة لبدء التشغيل بدون تشفير</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

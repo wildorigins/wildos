@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>Ini butuh waktu lebih lama dari biasanya</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>Masukkan kata sandi disk Anda yang baru untuk memulai enkripsi</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>Biarkan kosong untuk memulai tanpa mengenkripsi</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

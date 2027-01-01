@@ -108,10 +108,10 @@ MouseArea {
             enabled: button.containsMouse
             ColorAnimation { duration: UI.Style.hoverDuration }
         }
-        color: button.pressed ? UI.Style.surfacePressed : button.updates.expanded ? UI.Style.surfaceSelected : button.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+        color: button.pressed ? UI.BarStyle.surfacePressed : button.updates.expanded ? UI.BarStyle.surfaceSelected : button.containsMouse ? UI.BarStyle.surfaceHover : UI.BarStyle.surfaceHoverClear
     }
 
-    readonly property color ink: button.updates.failed ? UI.Style.warning : UI.Style.dark ? "#ffffff" : UI.Style.iconInk
+    readonly property color ink: button.updates.failed ? UI.BarStyle.warning : UI.BarStyle.dark ? "#ffffff" : UI.BarStyle.iconInk
     // The arrows only while updates wait or the last check failed, and
     // before the first read; the Orbit ring for everything else.
     readonly property bool arrows: !button.updates.loaded || button.updates.phase === "na"
@@ -155,6 +155,6 @@ MouseArea {
         width: Math.round(8 * button.s)
         height: width
         radius: width / 2
-        color: button.updates.securityCount > 0 ? UI.Style.warning : UI.Style.accent
+        color: button.updates.securityCount > 0 ? UI.BarStyle.warning : UI.BarStyle.accent
     }
 }

@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ms">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>Jeda</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Main</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>Tempoh %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>Bentuk</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>Bentuk bebas</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>Asal</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Batal</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>Simpan salinan</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>Bingkai pangkas</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>Kekunci anak panah menggerakkannya. Dengan Shift, saiznya berubah.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>%1 tidak dapat dibaca, jadi tiada salinan disimpan. Fail mungkin rosak.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>Tiada tempat untuk menyimpan salinan. Folder video ini dan folder Video anda tidak boleh ditulis.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>Ruang kosong di %1 tidak mencukupi untuk salinan, jadi tiada apa yang disimpan.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>Salinan tidak dapat disimpan. Fail asal tidak berubah.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (dipangkas)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (dipangkas %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (dipendekkan)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (dipendekkan %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>Jeda</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>Main</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>Keluar daripada skrin penuh</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>Kembali ke %1</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>Disimpan sebagai %1</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Pendekkan dan pangkas</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>Salinan tidak disimpan</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>OK</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>Berhenti menyimpan salinan?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>Ia belum siap, dan menutup aplikasi akan menghentikannya. Fail asal tidak berubah.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>Henti dan tutup</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>Terus simpan</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 tiada lagi di sana. Ia mungkin telah dialihkan atau dipadam.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>Menyimpan salinan, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Batal</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>Skrin penuh</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Pendekkan dan pangkas</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>Mula, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>Tamat, %1</translation>
         </message>
     </context>
     <context>

@@ -1,5 +1,6 @@
 #include "pressfeel.h"
 
+#include <QCursor>
 #include <QGuiApplication>
 #include <QMatrix4x4>
 #include <QMouseEvent>
@@ -34,6 +35,36 @@ QPointF centreOf(QQuickItem *item)
 {
     return item->mapToScene(QPointF(item->width() / 2, item->height() / 2));
 }
+}
+
+namespace
+{
+class PointerWatch : public QObject
+{
+public:
+    using QObject::QObject;
+    QPointF at;
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override
+    {
+        if (event->type() == QEvent::MouseMove && watched->isWindowType()) {
+            at = static_cast<QMouseEvent *>(event)->globalPosition();
+        }
+        return false;
+    }
+};
+}
+
+QPointF PressOrigin::pointer()
+{
+    static QPointer<PointerWatch> watch;
+    if (!watch) {
+        watch = new PointerWatch(qGuiApp);
+        watch->at = QCursor::pos();
+        qGuiApp->installEventFilter(watch);
+    }
+    return watch->at;
 }
 
 PressFeel::PressFeel(QObject *parent)

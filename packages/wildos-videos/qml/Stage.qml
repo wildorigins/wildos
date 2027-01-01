@@ -27,12 +27,48 @@ Item {
     // Why the video is not playing, if it could not be opened.
     property string errorText
 
+    // Trim and crop is open: the picture makes room for it and the player's
+    // own controls step aside.
+    readonly property bool editing: Player.editing
+    // Kept here for the window's menu and note too. Every app's
+    // translations are loaded together, and in a file called Main this
+    // word becomes the one for playing a game.
+    readonly property string playText: qsTr("Play")
+    // What was chosen for a copy that didn't get saved.
+    property var kept: null
+    // Where the video was before.
+    property real before: 0
+
+    function edit() {
+        if (editing || pip || !Player.loaded || !Player.hasVideo || Player.duration <= 0) {
+            return;
+        }
+        Player.pause();
+        before = Player.position;
+        Player.editing = true;
+        editorLoader.item.begin(kept && kept.path === Player.path ? kept : null);
+    }
+    function stopEditing() {
+        if (editing) {
+            Player.pause();
+            Player.seek(before);
+            Player.editing = false;
+        }
+    }
+    function saveCopy() {
+        const e = editorLoader.item;
+        kept = { path: Player.path, start: e.start, end: e.end, shape: e.shape, area: e.area };
+        Cutter.save(Player.path, e.start, e.end, Player.duration, e.area);
+        stopEditing();
+    }
+
     readonly property bool chromeShown: !Player.playing || pointerRecently || menuOpen || controlsHovered.hovered || !Player.loaded
     property bool pointerRecently: true
     // How far up from the foot the controls reach, so a note can sit clear
     // of them.
     readonly property real controlsReach: controls.height + controls.anchors.bottomMargin
 
+    signal editRequested()
     signal fullscreenRequested()
     signal pipRequested()
     signal speedMenuRequested(Item button)
@@ -73,6 +109,7 @@ Item {
             stage.wake();
         }
         function onFileChanged() {
+            Player.editing = false;
             stage.wake();
         }
     }
@@ -94,7 +131,11 @@ Item {
         }
 
         VideoOutput {
-            anchors.fill: parent
+            readonly property rect place: stage.editing && editorLoader.item ? editorLoader.item.pictureRect : Qt.rect(0, 0, parent.width, parent.height)
+            x: place.x
+            y: place.y
+            width: place.width
+            height: place.height
         }
 
         Rectangle {
@@ -102,7 +143,7 @@ Item {
             anchors.right: parent.right
             anchors.top: parent.top
             height: 90
-            visible: !stage.pip
+            visible: !stage.pip && !stage.editing
             opacity: stage.chromeShown ? 1 : 0
             Behavior on opacity {
                 NumberAnimation { duration: UI.Style.motionNormal }
@@ -118,6 +159,7 @@ Item {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             height: stage.pip ? 100 : 150
+            visible: !stage.editing
             opacity: stage.chromeShown ? 1 : 0
             Behavior on opacity {
                 NumberAnimation { duration: UI.Style.motionNormal }
@@ -144,6 +186,7 @@ Item {
     MouseArea {
         id: surface
         anchors.fill: parent
+        enabled: !stage.editing
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         cursorShape: stage.chromeShown ? Qt.ArrowCursor : Qt.BlankCursor
@@ -241,7 +284,7 @@ Item {
         anchors.top: parent.top
         anchors.rightMargin: 14
         anchors.topMargin: 14
-        visible: stage.panelHidden && !stage.pip && !stage.fullscreen && opacity > 0
+        visible: stage.panelHidden && !stage.pip && !stage.fullscreen && !stage.editing && opacity > 0
         opacity: stage.chromeShown ? 1 : 0
         Behavior on opacity {
             NumberAnimation { duration: UI.Style.motionNormal }
@@ -254,7 +297,7 @@ Item {
 
     ColumnLayout {
         id: heading
-        visible: !stage.pip && Player.loaded
+        visible: !stage.pip && !stage.editing && Player.loaded
         x: 22
         y: 18
         width: Math.min(parent.width - 44, implicitWidth)
@@ -293,7 +336,7 @@ Item {
         anchors.bottomMargin: stage.pip ? 8 : 18
         spacing: stage.pip ? 4 : 10
         opacity: stage.chromeShown ? 1 : 0
-        visible: opacity > 0 && Player.loaded
+        visible: opacity > 0 && Player.loaded && !stage.editing
         Behavior on opacity {
             NumberAnimation { duration: UI.Style.motionNormal }
         }
@@ -317,7 +360,7 @@ Item {
             PictureButton {
                 iconName: Player.playing ? "pause" : "play"
                 iconSize: 20
-                tip: Player.playing ? qsTr("Pause") : qsTr("Play")
+                tip: Player.playing ? qsTr("Pause") : stage.playText
                 onClicked: Player.playPause()
             }
             PictureButton {
@@ -406,6 +449,12 @@ Item {
                 onClicked: stage.subtitlesMenuRequested(subtitlesButton)
             }
             PictureButton {
+                visible: !stage.pip && Player.hasVideo
+                iconName: "cut"
+                tip: qsTr("Trim and crop")
+                onClicked: stage.editRequested()
+            }
+            PictureButton {
                 id: settingsButton
                 tipAllowed: !stage.menuOpen
                 visible: !stage.pip
@@ -424,6 +473,19 @@ Item {
                 tip: stage.fullscreen ? qsTr("Leave full screen") : qsTr("Full screen")
                 onClicked: stage.fullscreenRequested()
             }
+        }
+    }
+
+    Loader {
+        id: editorLoader
+        anchors.fill: parent
+        active: stage.editing
+        focus: active
+        sourceComponent: CopyEditor {
+            cornerRadius: stage.cornerRadius
+            roundBottomRight: stage.roundBottomRight
+            onCancelRequested: stage.stopEditing()
+            onSaveRequested: stage.saveCopy()
         }
     }
 }

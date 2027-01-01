@@ -52,14 +52,14 @@ MouseArea {
             enabled: button.containsMouse
             ColorAnimation { duration: UI.Style.hoverDuration }
         }
-        color: button.pressed ? UI.Style.surfacePressed : button.arrange.expanded ? UI.Style.surfaceSelected
-            : button.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+        color: button.pressed ? UI.BarStyle.surfacePressed : button.arrange.expanded ? UI.BarStyle.surfaceSelected
+            : button.containsMouse ? UI.BarStyle.surfaceHover : UI.BarStyle.surfaceHoverClear
     }
 
     UI.Icon {
         anchors.centerIn: parent
         name: "arrange-" + button.arrange.layout
         size: Math.round(18 * button.s)
-        color: UI.Style.iconInk
+        color: UI.BarStyle.iconInk
     }
 }

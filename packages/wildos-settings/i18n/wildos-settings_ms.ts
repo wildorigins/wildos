@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>Taip sekali lagi</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>Penyulitan cakera</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5238,6 +5242,14 @@
             <translation>Dengan lebih daripada satu paparan</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>Tahan penuding di antara paparan</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>Menghalangnya daripada tergelincir ke paparan sebelah secara tidak sengaja</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>Berbilang paparan</translation>
         </message>
@@ -5549,6 +5561,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>Warna tema sahaja</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>Wild OS di sini terbahagi pada lebih daripada satu cakera, dan susunan ini hanya boleh disulitkan dengan memasang semula.</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>Petak permulaan terlalu penuh. Buang satu versi lama dalam Sistem &gt; Cakera permulaan, kemudian lihat di sini semula.</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>Cakera hampir penuh. Kosongkan sedikit ruang dan lihat di sini semula.</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>Dengan susunan cakera ini, ia hanya boleh disulitkan dengan memasang semula Wild OS.</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>Menyulitkan cakera ini, %1% selesai</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>Sedia untuk mula menyulitkan</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>Sulitkan cakera ini</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>Teruskan menggunakan PC, dan mulakan semula atau matikannya bila-bila masa anda suka. Penyulitan akan bersambung dari tempat ia berhenti.</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>Penyulitan bermula pada permulaan seterusnya, selepas anda menaip kata laluan cakera baharu anda.</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>Tanpa penyulitan, sesiapa yang mengambil PC ini atau pemacunya boleh membaca fail anda. Anda boleh terus menggunakan PC semasa penyulitan dijalankan.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Hidupkan</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Batal</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Mulakan semula sekarang</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>Sulitkan cakera ini?</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>Pilih kata laluan cakera</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>Simpan kunci pemulihan anda</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>Sandarkan fail anda dahulu. Proses ini menulis semula semua yang ada pada cakera, dan jika pemacu rosak semasa ia dijalankan, kandungannya boleh hilang.</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>Anda perlu menaip kata laluan setiap kali PC dimulakan. Jika anda kehilangan kedua-dua kata laluan dan kunci pemulihan, tiada sesiapa dapat mengembalikan fail anda, kami juga tidak dapat.</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>Anda akan menaipnya apabila PC dimulakan, sebelum anda mendaftar masuk. Gunakan sekurang-kurangnya 8 aksara.</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>Kunci ini membuka cakera jika anda terlupa kata laluan. Ia hanya ditunjukkan sekarang, jadi tulis atau cetak kunci ini dan simpan jauh daripada PC.</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>Mulakan semula PC apabila sesuai bagi anda. Permulaan seterusnya akan meminta kata laluan cakera baharu anda.</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>Penyulitan dimatikan</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>Tiada apa-apa pada cakera yang diubah.</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Tiada apa-apa diubah</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>Fail saya telah disandarkan</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>Pasang pengecas dahulu.</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>Kata laluan cakera baharu</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>Taip sekali lagi</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>Taip kumpulan 3 dan 6 daripada salinan anda, bukan daripada skrin.</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>Kumpulan 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>Kumpulan 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Cetak</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Kunci pemulihan Wild OS</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>Dibuat pada %1.</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>Kunci ini membuka cakera yang disulitkan dengan sendirinya. Simpan jauh daripada PC, sebaik-baiknya di dua tempat, dan jangan mengambil gambarnya.</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>Sedang bersedia. Ini mengambil masa kira-kira seminit.</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>Selesai</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Seterusnya</translation>
         </message>
     </context>
     <context>
@@ -15551,6 +15718,22 @@
             <source>Get the Android app</source>
             <translation>Dapatkan aplikasi Android</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>Disambungkan melalui VPN anda, bateri %1%</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>Disambungkan melalui VPN anda</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>Lihat dan gunakan ejen pada satu PC daripada PC yang lain</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>Lihat dan jawab ejen PC ini daripada telefon anda. Hidupkan juga dalam aplikasi telefon</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17841,14 +18024,6 @@
             <translation>Tiada apa-apa perlu dibuat di sini</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Menyulitkan cakera di tempatnya belum tersedia</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>Sesiapa yang mengambil PC ini boleh membaca kandungannya. Langkah seterusnya masih membantu semasa ia hidup, dan memasang semula Wild OS dengan penyulitan dihidupkan melindunginya sepenuhnya.</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>Status</translation>
         </message>
@@ -17903,6 +18078,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Penyulitan melindungi PC yang sejuk. Semasa tidur atau dikunci, kunci masih dalam memori, dan itulah yang dibaiki oleh Kunci rapat dan tidur sejuk kemudian.</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Anda boleh menghidupkan penyulitan dalam Perlindungan lanjutan</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>Sesiapa yang mengambil PC ini boleh membaca kandungannya. Langkah-langkah berikut masih membantu semasa PC dihidupkan. Untuk melindunginya sepenuhnya, tutup ini dan pilih “Sulitkan cakera ini”.</translation>
         </message>
     </context>
     <context>
@@ -19478,10 +19661,6 @@
             <translation>Anda sedang menjalankan Wild OS daripada media pemasangan, jadi belum ada apa-apa disimpan pada komputer ini. Penyulitan ditawarkan semasa anda memasang.</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>Fail anda tidak disulitkan, jadi sesiapa yang memiliki pemacu komputer ini boleh membacanya. Penyulitan hanya boleh disediakan semasa Wild OS dipasang: untuk menghidupkannya, sandarkan fail anda dan pasang Wild OS semula dengan “Sulitkan Wild OS” ditanda.</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Setiap kemas kini keselamatan yang ada untuk komputer ini telah dipasang.</translation>
         </message>
@@ -19616,6 +19795,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Semua yang disemak oleh Wild OS adalah baik.</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>Fail anda tidak disulitkan, jadi sesiapa yang memiliki pemacu komputer ini boleh membacanya. Anda boleh menghidupkan penyulitan dalam Privasi dan keselamatan &gt; Perlindungan lanjutan, dan terus menggunakan PC semasa ia dijalankan.</translation>
         </message>
     </context>
     <context>
@@ -23589,10 +23772,6 @@
             <translation>Berapa banyak desktop kelihatan menembusi bar tugas</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>Hidupkan Kesan ketelusan dalam Tetapan, Pemperibadian untuk menggunakan ini.</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23619,6 +23798,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>Bar tugas sekecil ini hanya muat untuk masa</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>Latar belakang bar tugas</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>Matikannya untuk melihat ikon dan jam sahaja, terus di atas desktop</translation>
         </message>
     </context>
     <context>

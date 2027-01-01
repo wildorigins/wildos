@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>Wpisz je ponownie</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>Szyfrowanie dysku</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5244,6 +5248,14 @@
             <translation>Przy więcej niż jednym ekranie</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>Przytrzymuj wskaźnik myszy między ekranami</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>Zapobiega przypadkowemu przejściu na sąsiedni ekran</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>Wiele ekranów</translation>
         </message>
@@ -5555,6 +5567,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>Tylko kolor motywu</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>Wild OS zajmuje tu więcej niż jeden dysk, a taki układ można zaszyfrować tylko przez ponowną instalację.</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>Partycja startowa jest zbyt pełna. Usuń starą wersję w sekcji System &gt; Dysk startowy i zajrzyj tu ponownie.</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>Dysk jest prawie pełny. Zwolnij trochę miejsca i zajrzyj tu ponownie.</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>Przy takim układzie dysku można go zaszyfrować tylko przez ponowną instalację Wild OS.</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>Szyfrowanie tego dysku, ukończono %1%</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>Wszystko gotowe do rozpoczęcia szyfrowania</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>Zaszyfruj ten dysk</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>Korzystaj dalej z komputera i uruchamiaj go ponownie lub wyłączaj, kiedy chcesz. Szyfrowanie będzie kontynuowane od miejsca, w którym się zatrzymało.</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>Szyfrowanie zacznie się przy następnym uruchomieniu, gdy wpiszesz nowe hasło do dysku.</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>Bez szyfrowania każdy, kto zabierze ten komputer lub jego dysk, może odczytać Twoje pliki. Podczas szyfrowania możesz dalej korzystać z komputera.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Włącz</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anuluj</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Uruchom ponownie teraz</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>Zaszyfrować ten dysk?</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>Wybierz hasło do dysku</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>Zachowaj klucz odzyskiwania</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>Najpierw utwórz kopię zapasową plików. Cała zawartość dysku zostanie zapisana na nowo, a jeśli dysk ulegnie w tym czasie awarii, możesz stracić to, co na nim jest.</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>Hasło trzeba będzie wpisywać przy każdym uruchomieniu komputera. Jeśli stracisz i hasło, i klucz odzyskiwania, nikt nie odzyska Twoich plików, my też nie.</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>Będziesz je wpisywać przy uruchamianiu komputera, przed zalogowaniem. Użyj co najmniej 8 znaków.</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>Klucz otwiera dysk, jeśli zapomnisz hasła. Jest pokazywany tylko teraz, więc zapisz go na kartce lub wydrukuj i trzymaj z dala od komputera.</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>Uruchom ponownie, kiedy Ci to odpowiada. Następne uruchomienie poprosi o nowe hasło do dysku.</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>Szyfrowanie jest wyłączone</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>Nic na dysku nie zostało zmienione.</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Nic nie zostało zmienione</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>Mam kopię zapasową swoich plików</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>Najpierw podłącz ładowarkę.</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>Nowe hasło do dysku</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>Wpisz je ponownie</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>Wpisz grupy 3 i 6 ze swojej kopii, nie z ekranu.</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>Grupa 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>Grupa 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Drukuj</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Klucz odzyskiwania Wild OS</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>Utworzono %1.</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>Ten klucz sam otwiera zaszyfrowany dysk. Przechowuj go z dala od komputera, najlepiej w dwóch miejscach, i nie rób mu zdjęć.</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>Przygotowywanie. Potrwa to około minuty.</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>Zakończ</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Dalej</translation>
         </message>
     </context>
     <context>
@@ -15567,6 +15734,22 @@
             <source>Get the Android app</source>
             <translation>Pobierz aplikację na Androida</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>Połączono przez Twój VPN, bateria %1%</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>Połączono przez Twój VPN</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>Przeglądaj agentów na jednym komputerze i używaj ich z drugiego</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>Przeglądaj agentów tego komputera i odpowiadaj im z telefonu. Włącz to też w aplikacji na telefonie</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17871,14 +18054,6 @@
             <translation>Nic tu nie trzeba robić</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Szyfrowanie dysku na miejscu nie jest jeszcze dostępne</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>Każdy, kto zabierze ten komputer, może przeczytać, co na nim jest. Kolejne kroki i tak pomagają, gdy jest włączony, a ponowna instalacja Wild OS z włączonym szyfrowaniem w pełni go chroni.</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>Stan</translation>
         </message>
@@ -17933,6 +18108,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Szyfrowanie chroni komputer w stanie zimnym. Gdy jest uśpiony lub zablokowany, klucz nadal jest w pamięci, co później naprawiają Blokada awaryjna i zimne uśpienie.</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Szyfrowanie możesz włączyć w sekcji Zaawansowana ochrona</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>Każdy, kto zabierze ten komputer, może odczytać jego zawartość. Kolejne kroki i tak pomagają, gdy komputer jest włączony. Aby w pełni go chronić, zamknij to okno i wybierz „Zaszyfruj ten dysk”.</translation>
         </message>
     </context>
     <context>
@@ -19508,10 +19691,6 @@
             <translation>Wild OS działa z nośnika instalacyjnego, więc nic nie jest jeszcze zapisane na tym komputerze. Szyfrowanie jest oferowane podczas instalacji.</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>Twoje pliki nie są zaszyfrowane, więc każdy, kto ma dysk tego komputera, mógłby je odczytać. Szyfrowanie można skonfigurować tylko podczas instalacji Wild OS: aby je włączyć, utwórz kopię zapasową plików i zainstaluj Wild OS ponownie z zaznaczoną opcją „Encrypt Wild OS”.</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Wszystkie dostępne dla tego komputera aktualizacje zabezpieczeń są zainstalowane.</translation>
         </message>
@@ -19646,6 +19825,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Wszystko, co sprawdza Wild OS, jest w porządku.</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>Twoje pliki nie są zaszyfrowane, więc każdy, kto ma dysk tego komputera, może je odczytać. Szyfrowanie możesz włączyć w sekcji Prywatność i zabezpieczenia &gt; Zaawansowana ochrona i w jego trakcie dalej korzystać z komputera.</translation>
         </message>
     </context>
     <context>
@@ -23619,10 +23802,6 @@
             <translation>Jak bardzo pulpit prześwituje przez pasek zadań</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>Włącz Efekty przezroczystości w obszarze Ustawienia, Personalizacja, aby z tego korzystać.</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23649,6 +23828,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>Na tak małym pasku zadań mieści się tylko godzina</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>Tło paska zadań</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>Wyłącz, aby widzieć tylko ikony i zegar bezpośrednio na pulpicie</translation>
         </message>
     </context>
     <context>

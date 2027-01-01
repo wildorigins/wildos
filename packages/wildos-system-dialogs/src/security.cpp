@@ -103,6 +103,10 @@ void Security::show()
 
 void Security::close()
 {
+    // The answer decides, within half a second (askThenLeave).
+    if (m_leaving) {
+        return;
+    }
     if (m_open) {
         m_open = false;
         Q_EMIT openChanged();
@@ -249,6 +253,34 @@ void Security::shutdownCall(const QString &kdeMethod, const QString &logindMetho
     });
 }
 
+// Ganger may first ask about unfinished jobs, and then does the action itself
+// (wildos-branding's before-leaving asks the same for Start and the sign-out
+// screen). Only a running Ganger that says yes within half a second holds
+// anything up. The screen stays until the answer, as closing it can end this
+// process.
+void Security::askThenLeave(const QString &action, const std::function<void()> &go)
+{
+    if (m_leaving) {
+        return;
+    }
+    m_leaving = true;
+    auto message = QDBusMessage::createMethodCall(QStringLiteral("io.wildos.Ganger"), QStringLiteral("/io/wildos/Ganger"),
+                                                  QStringLiteral("io.wildos.Ganger1"), QStringLiteral("BeforeLeaving"));
+    message << action;
+    message.setAutoStartService(false);
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message, 500), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, go] {
+        watcher->deleteLater();
+        m_leaving = false;
+        const QList<QVariant> answer = watcher->reply().arguments();
+        if (!watcher->isError() && !answer.isEmpty() && answer.constFirst().typeId() == QMetaType::Bool && answer.constFirst().toBool()) {
+            close();
+        } else {
+            go();
+        }
+    });
+}
+
 void Security::changePassword()
 {
     close();
@@ -271,7 +303,9 @@ void Security::logindSleep(const QString &method)
 
 void Security::sleep()
 {
-    logindSleep(QStringLiteral("Suspend"));
+    askThenLeave(QStringLiteral("sleep"), [this] {
+        logindSleep(QStringLiteral("Suspend"));
+    });
 }
 
 void Security::hibernate()
@@ -281,14 +315,18 @@ void Security::hibernate()
 
 void Security::shutDown()
 {
-    close();
-    shutdownCall(QStringLiteral("logoutAndShutdown"), QStringLiteral("PowerOff"));
+    askThenLeave(QStringLiteral("shutdown"), [this] {
+        close();
+        shutdownCall(QStringLiteral("logoutAndShutdown"), QStringLiteral("PowerOff"));
+    });
 }
 
 void Security::restart()
 {
-    close();
-    shutdownCall(QStringLiteral("logoutAndReboot"), QStringLiteral("Reboot"));
+    askThenLeave(QStringLiteral("restart"), [this] {
+        close();
+        shutdownCall(QStringLiteral("logoutAndReboot"), QStringLiteral("Reboot"));
+    });
 }
 
 void Security::networkSettings()

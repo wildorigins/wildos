@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sk">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>Pozastaviť</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Prehrať</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>Dĺžka %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>Tvar</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>Ľubovoľný tvar</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>Pôvodný</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Zrušiť</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>Uložiť kópiu</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>Rám orezania</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>Šípky ho posúvajú. So Shiftom menia jeho veľkosť.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>Súbor %1 sa nepodarilo prečítať, preto sa neuložila žiadna kópia. Súbor môže byť poškodený.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>Kópiu nie je kam uložiť. Nedá sa zapisovať ani do priečinka tohto videa, ani do vášho priečinka Videá.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>V %1 nie je dosť voľného miesta na kópiu, preto sa nič neuložilo.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>Kópiu sa nepodarilo uložiť. Originál sa nezmenil.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (orezané)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (orezané %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (skrátené)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (skrátené %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>Pozastaviť</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>Prehrať</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>Ukončiť celú obrazovku</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>Späť na %1</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>Uložené ako %1</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Skrátiť a orezať</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>Kópia sa neuložila</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>OK</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>Prestať ukladať kópiu?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>Nie je hotová a zatvorenie aplikácie Videá ju preruší. Originál sa nemení.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>Prerušiť a zavrieť</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>Ukladať ďalej</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>Súbor %1 tu už nie je. Mohol byť presunutý alebo odstránený.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>Ukladá sa kópia, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Zrušiť</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>Celá obrazovka</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Skrátiť a orezať</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>Začiatok, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>Koniec, %1</translation>
         </message>
     </context>
     <context>

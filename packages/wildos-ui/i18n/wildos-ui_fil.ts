@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>Mas matagal ito kaysa karaniwan</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>Ilagay ang bagong password ng disk mo para simulan ang pag-encrypt</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>Iwanang blangko para magsimula nang hindi nag-e-encrypt</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

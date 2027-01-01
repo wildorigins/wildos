@@ -119,7 +119,7 @@ MouseArea {
                 enabled: button.containsMouse
                 ColorAnimation { duration: UI.Style.hoverDuration }
             }
-            color: button.pressed ? UI.Style.surfacePressed : button.clock.expanded ? UI.Style.surfaceSelected : button.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+            color: button.pressed ? UI.BarStyle.surfacePressed : button.clock.expanded ? UI.BarStyle.surfaceSelected : button.containsMouse ? UI.BarStyle.surfaceHover : UI.BarStyle.surfaceHoverClear
         }
     }
 
@@ -190,7 +190,7 @@ MouseArea {
                     width: Math.round(14 * button.s)
                     height: width
                     path: "M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"
-                    color: UI.Style.inkStatus
+                    color: UI.BarStyle.inkStatus
                 }
 
                 // A circle for one or two digits, a short pill for 99+.
@@ -200,7 +200,7 @@ MouseArea {
                     height: Math.round(16 * button.s)
                     width: mark.text.length < 3 ? height : Math.max(height, Math.round(count.implicitWidth + 8 * button.s))
                     radius: height / 2
-                    color: UI.Style.accent
+                    color: UI.BarStyle.accent
                     Accessible.ignored: true
 
                     UI.Label {
@@ -217,7 +217,7 @@ MouseArea {
                         text: mark.text
                         size: (mark.text.length === 1 ? 10 : 9) * button.s
                         font.weight: UI.Style.weightSemiBold
-                        color: UI.Style.textOnAccent
+                        color: UI.BarStyle.textOnAccent
                         // The usual text snaps to whole pixels, up to one off
                         // the middle here.
                         renderType: Text.CurveRendering
@@ -248,6 +248,7 @@ MouseArea {
                 text: Formats.time(button.clock.now, WildOS.TaskbarStyle.clockSeconds)
                 size: button.vertical ? button.railTimeSize : 13 * button.textScale
                 weight: UI.Style.weightMedium
+                color: UI.BarStyle.ink
             }
 
             UI.Label {
@@ -258,7 +259,8 @@ MouseArea {
                     : WildOS.TaskbarStyle.clockLongDate ? Formats.longDate(button.clock.now) : Formats.shortDate(button.clock.now)
                 size: button.vertical ? button.railTimeSize * 0.9 : 12 * button.textScale
                 font.features: { "tnum": 1 }
-                color: UI.Style.inkStatus
+                // The quieter ink is lost on a wallpaper.
+                color: UI.BarStyle.bare ? UI.BarStyle.ink : UI.BarStyle.inkStatus
             }
         }
     }

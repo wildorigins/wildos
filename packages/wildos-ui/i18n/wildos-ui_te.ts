@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>దీనికి సాధారణం కంటే ఎక్కువ సమయం పడుతోంది</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>ఎన్‌క్రిప్షన్ ప్రారంభించడానికి కొత్త డిస్క్ పాస్‌వర్డ్ నమోదు చేయండి</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>ఎన్‌క్రిప్ట్ చేయకుండా ప్రారంభించడానికి దీన్ని ఖాళీగా వదిలేయండి</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

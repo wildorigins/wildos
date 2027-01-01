@@ -58,6 +58,10 @@ PageScroll {
 
     function statusText(device) {
         if (device.reachable === true) {
+            if (device.via === "vpn") {
+                return device.type === "phone" && (device.battery ?? -1) >= 0 ? qsTr("Connected over your VPN, battery %1%").arg(device.battery)
+                                                                              : qsTr("Connected over your VPN");
+            }
             if (device.type === "phone") {
                 return (device.battery ?? -1) >= 0 ? qsTr("Connected nearby, battery %1%").arg(device.battery) : qsTr("Connected nearby");
             }
@@ -251,7 +255,7 @@ PageScroll {
                             color: page.reachable ? UI.Style.accent : UI.Style.inkSubtle
                         }
                         UI.Label {
-                            text: page.reachable ? (page.isPhone ? qsTr("Connected nearby") : qsTr("Connected on this network")) : qsTr("Not connected")
+                            text: page.reachable ? (page.selected.via === "vpn" ? qsTr("Connected over your VPN") : page.isPhone ? qsTr("Connected nearby") : qsTr("Connected on this network")) : qsTr("Not connected")
                             color: UI.Style.inkMuted
                         }
                     }
@@ -320,8 +324,11 @@ PageScroll {
                         { feature: "share", icon: "send", title: qsTr("Send files"),
                           description: qsTr("No prompt between your own devices") },
                         { feature: "notifications", icon: "bell", title: qsTr("Notifications"),
-                          description: qsTr("Show this PC's notifications on %1").arg(page.selected.name || "") }
-                    ]
+                          description: qsTr("Show this PC's notifications on %1").arg(page.selected.name || "") },
+                        { feature: "ganger", icon: "terminal", title: "Ganger",
+                          description: qsTr("See and use the agents on one PC from the other") }
+                    // A daemon from before Ganger does not know it.
+                    ].filter(row => row.feature !== "ganger" || "ganger" in (page.selected.enabled || {}))
 
                     delegate: UI.SettingRow {
                         id: pcRow
@@ -399,9 +406,12 @@ PageScroll {
                         { features: ["share"], icon: "folder", title: qsTr("Files and photos"),
                           description: qsTr("New photos and downloads from your phone appear in Files") },
                         { features: ["hotspot"], icon: "hotspot", title: qsTr("Instant hotspot"),
-                          description: qsTr("Your phone shows in the network list. No password needed") }
-                    // Android does not let an app turn the hotspot on.
-                    ].filter(row => !page.isAndroid || row.icon !== "hotspot")
+                          description: qsTr("Your phone shows in the network list. No password needed") },
+                        { features: ["ganger"], icon: "terminal", title: "Ganger",
+                          description: qsTr("See and answer this PC's agents from your phone. Turn it on in the phone's app too") }
+                    // Android does not let an app turn the hotspot on, and a
+                    // daemon from before Ganger does not know it.
+                    ].filter(row => row.icon === "hotspot" ? !page.isAndroid : row.icon !== "terminal" || "ganger" in (page.phone.enabled || {}))
 
                     delegate: UI.SettingRow {
                         id: row

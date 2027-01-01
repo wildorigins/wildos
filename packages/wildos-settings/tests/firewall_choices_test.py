@@ -9,6 +9,7 @@ import importlib.machinery
 import importlib.util
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -37,10 +38,12 @@ class Choices(unittest.TestCase):
         for name in ("CONFIG", "SESSION", "STATE", "LOCK", "MARK", "LEVEL_FILE", "EXTRA_DIR"):
             setattr(fw, name, os.path.join(self.dir.name, name))
         self.nets = [net()]
+        self.links, self.routes = [], {}
         self.rules = ""
         self.units = []
         fw.active_networks = lambda: self.nets
         fw.nft_load = self.loaded
+        self.real_run, fw.run = fw.run, self.ran
         fw.history = lambda what, **data: None
         fw.network_name = lambda uuid: "Net"
         fw.systemctl = lambda *args: self.units.append(args) or True
@@ -55,6 +58,17 @@ class Choices(unittest.TestCase):
     def loaded(self, text):
         self.rules = text
         return True, ""
+
+    def ran(self, args, **options):
+        """Answers for ip, about made-up tunnels."""
+        out = "[]"
+        if args[0] != "ip":
+            return self.real_run(args, **options)
+        if "link" in args:
+            out = json.dumps([{"ifname": name, "linkinfo": {"info_kind": kind}} for name, kind in self.links])
+        elif "route" in args:
+            out = json.dumps([r for r in self.routes.get(args[-1], []) if (":" in r["dst"]) == ("-6" in args)])
+        return subprocess.CompletedProcess(args, 0, out, "")
 
     def run_helper(self, *args):
         sys.argv = ["settings-firewall", *args]
@@ -170,6 +184,38 @@ class Choices(unittest.TestCase):
         self.run_helper("apply")
         self.assertEqual(self.state()["link"], "")
         self.assertIn("tcp dport 1717", self.rules, "a phone's cable is always let in")
+
+    def let_in(self, dev):
+        return [line.strip() for line in self.rules.splitlines() if 'iifname "%s"' % dev in line]
+
+    def test_linked_devices_over_your_own_vpn(self):
+        self.links = [("wg0", "wireguard"), ("tailscale0", "tun"), ("tun0", "tun"), ("lan0", "")]
+        self.routes = {"wg0": [{"dst": "10.6.0.0/24"}, {"dst": "192.168.1.0/24"}, {"dst": "fd00:6::/64"}, {"type": "multicast", "dst": "ff00::/8"}],
+                       "tailscale0": [{"dst": "default"}, {"dst": "100.101.102.103"}]}
+        # On a public network too: that is where a PC away from home is.
+        self.run_helper("trust", A, "public")
+        self.assertEqual(self.let_in("wg0"), [
+            'iifname "wg0" ip saddr { 10.0.0.0/8, 100.64.0.0/10, 172.16.0.0/12, 192.168.0.0/16 } tcp dport 1716 accept',
+            'iifname "wg0" ip6 saddr { fc00::/7 } tcp dport 1716 accept'])
+        self.assertEqual(self.let_in("tailscale0"), [
+            'iifname "tailscale0" ip saddr { 100.64.0.0/10 } tcp dport 1716 accept',
+            'iifname "tailscale0" ip6 saddr { fd7a:115c:a1e0::/48 } tcp dport 1716 accept'])
+        self.assertEqual(self.let_in("tun0"), [], "OpenVPN looks the same whoever runs it")
+        self.assertEqual(self.let_in("lan0"), [])
+
+    def test_nothing_comes_in_over_a_vpn_company(self):
+        self.links = [("wg0", "wireguard")]
+        for routes in ([{"dst": "default"}], [{"dst": "0.0.0.0/1"}, {"dst": "128.0.0.0/1"}], [{"dst": "::/0"}],
+                       [{"dst": "8.0.0.0/7"}, {"dst": "10.0.0.0/8"}]):
+            self.routes = {"wg0": routes}
+            self.run_helper("apply")
+            self.assertEqual(self.let_in("wg0"), [], routes)
+
+    def test_no_vpn_rule_without_linked_devices(self):
+        self.links = [("tailscale0", "tun")]
+        self.fw.PHONE_LINK = "/nowhere"
+        self.run_helper("apply")
+        self.assertEqual(self.let_in("tailscale0"), [])
 
     def test_port_added_at_work(self):
         self.run_helper("trust", A, "work")

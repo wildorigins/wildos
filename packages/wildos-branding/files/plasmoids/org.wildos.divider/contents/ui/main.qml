@@ -60,7 +60,7 @@ PlasmoidItem {
             anchors.verticalCenterOffset: WildOS.TaskbarStyle.vertical && spaced ? before + 1 - Math.ceil((before + 1 + after) / 2) : 0
             width: WildOS.TaskbarStyle.vertical ? Math.round(0.42 * WildOS.TaskbarStyle.height) : 1
             height: WildOS.TaskbarStyle.vertical ? 1 : Math.round(Plasmoid.configuration.lineHeight * line.s)
-            color: Plasmoid.configuration.lineHeight > 24 ? UI.Style.borderControl : UI.Style.borderGlass
+            color: Plasmoid.configuration.lineHeight > 24 ? UI.BarStyle.borderControl : UI.BarStyle.borderGlass
         }
     }
 }

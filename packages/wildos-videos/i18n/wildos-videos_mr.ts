@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="mr">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>विराम द्या</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>प्ले करा</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>कालावधी %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>आकार</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>कोणताही आकार</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>मूळ</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>रद्द करा</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>प्रत जतन करा</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>क्रॉप चौकट</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>बाण की ती हलवतात. Shift सह त्या तिचा आकार बदलतात.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>%1 वाचता आली नाही, त्यामुळे प्रत जतन झाली नाही. फाइल खराब झालेली असू शकते.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>प्रत जतन करायला जागा नाही. या व्हिडिओच्या फोल्डरमध्ये किंवा तुमच्या व्हिडिओ फोल्डरमध्ये लिहिता येत नाही.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>%1 मध्ये प्रतीसाठी पुरेशी मोकळी जागा नाही, त्यामुळे काहीही जतन झाले नाही.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>प्रत जतन करता आली नाही. मूळ फाइल बदललेली नाही.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (क्रॉप केलेले)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (क्रॉप केलेले %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (लहान केलेले)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (लहान केलेले %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>विराम द्या</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>प्ले करा</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>पूर्ण स्क्रीनमधून बाहेर पडा</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>%1 वर परत जा</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>%1 म्हणून जतन केले</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>लहान आणि क्रॉप करा</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>प्रत जतन झाली नाही</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>ठीक आहे</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>प्रत जतन करणे थांबवायचे?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>ती पूर्ण झालेली नाही आणि ॲप बंद केल्यास ती थांबेल. मूळ फाइल बदलत नाही.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>थांबवा आणि बंद करा</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>जतन करणे सुरू ठेवा</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 आता तिथे नाही. ती हलवली किंवा हटवली गेली असू शकते.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>प्रत जतन होत आहे, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>रद्द करा</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>पूर्ण स्क्रीन</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>लहान आणि क्रॉप करा</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>सुरुवात, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>शेवट, %1</translation>
         </message>
     </context>
     <context>

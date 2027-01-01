@@ -22,7 +22,7 @@ Architecture: any
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- wildos-ui (>= 0.1.44),
+ wildos-ui (>= 0.1.142),
  wildos-shell (>= 0.1.157),
  plasma-workspace (>= 4:6.3),
  kio6,

@@ -1256,6 +1256,8 @@ windows mode status icon
 dock that hides itself
 taskbar won't go away in full screen
 can i make the taskbar see through
+turn off the taskbar background
+separate taskbar transparency
 move the taskbar to my main monitor
 show the taskbar on both screens
 remove the task view button
@@ -4201,6 +4203,9 @@ video output settings
 everything to do with monitors
 
 [using/displays#arranging-your-screens]
+mouse gets stuck between monitors
+remove the cursor lock going from monitor to monitor
+pointer sticks at the edge of the screen
 plugged in a monitor and nothing happens
 mouse goes the wrong way between screens
 duplicate my screen
@@ -5315,6 +5320,24 @@ same files on my laptop and desktop
 sync a folder between two pcs
 copy my documents to the other pc automatically
 
+[using/linked-devices#away-from-home]
+use my linked pc when i'm not at home
+linked devices over tailscale
+link my pcs over wireguard
+connect my phone to my pc from anywhere
+reach my home pc from work
+phone link on mobile data
+connected over your vpn
+linked devices outside the house
+does it work on another network
+tailscale
+my laptop can't find my desktop when i'm out
+send a file to my home pc while travelling
+linked devices stop working when i leave the house
+get to my desktop from a cafe
+linked phone away from wifi
+use linked devices through my own vpn
+
 [using/linked-devices#copy-photos-with-a-cable]
 phone shows in files but it is empty
 copy photos off my phone with a cable
@@ -6327,6 +6350,28 @@ islands style panel
 make it flush with the screen edge
 can the taskbar icons go on the left
 put the start button in the corner
+
+[using/taskbar#transparency-and-background]
+remove the taskbar background
+invisible taskbar
+taskbar with no background
+hide the bar but keep the icons
+make the taskbar fully transparent
+only show icons on the taskbar
+taskbar see through without transparency effects
+separate taskbar transparency from windows
+clear taskbar
+see my wallpaper behind the taskbar
+get rid of the black bar at the bottom
+taskbar icons floating on the wallpaper
+turn off the taskbar background
+transparent taskbar like translucenttb
+how clear is the taskbar
+taskbar transparency slider
+make the bar at the bottom disappear but not the icons
+taskbar glass strength
+why did my taskbar icons turn black
+taskbar background came back in high contrast
 
 [using/taskbar#hiding-the-taskbar]
 auto hide taskbar
@@ -8428,6 +8473,9 @@ windows media player for songs
 favourite tracks
 
 [apps/notes-music-videos-and-archive#videos]
+go one frame at a time in a video
+step through a video frame by frame
+next frame key
 play a film
 video player
 open an mkv file
@@ -8470,6 +8518,21 @@ look inside a zip without extracting
 drag files out of a zip
 gz file
 extract all
+
+[apps/notes-music-videos-and-archive#trim-and-crop-a-video]
+trim to the exact frame
+trim a video
+cut a video shorter
+crop a video
+cut the start off a clip
+cut the end off a recording
+make a video square
+shorten a screen recording
+video editor
+how do i edit a video
+save part of a video
+remove black bars from a video
+change a video to vertical
 
 [apps/pdf]
 open a pdf
@@ -15321,6 +15384,28 @@ less secure install choice
 remove the boot password option at setup
 encryption optional
 why is encryption recommended
+
+[install/encryption-and-recovery-key#turn-it-on-after-installing]
+encrypt my disk after installing
+turn on encryption later
+i forgot to turn on encryption when i installed
+add disk encryption to an existing install
+can i encrypt without reinstalling
+enable full disk encryption
+turn on bitlocker
+is there something like bitlocker here
+encrypt my laptop
+encrypt the whole drive now
+my disk isn't encrypted how do i fix that
+how long does encrypting the disk take
+can i use the pc while it's encrypting
+what happens if the power goes while encrypting
+cancel encrypting my disk
+encryption stuck at a percentage
+it says the start-up partition is too full to encrypt
+why can't i turn on encryption
+protect my files if the laptop is stolen
+set a password for the disk
 
 [install/first-start]
 first time setup after installing

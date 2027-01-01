@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>Això triga més del normal</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>Introdueix la contrasenya nova del disc per començar a xifrar</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>Deixa-ho buit per iniciar sense xifrar</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

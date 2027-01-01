@@ -6,6 +6,9 @@
 //   wildos-link-peer pair <host>        pair with a device in pairing mode
 //                                       (USB pairing, port 1717), accepting
 //                                       the code once both screens show it
+//   wildos-link-peer link <other dir>   make this folder's device and that
+//                                       one's a linked pair, with no code to
+//                                       compare, for tests of two PCs
 //   wildos-link-peer run [script]       connect to the paired device and
 //                                       run a script, from a file or stdin
 //
@@ -15,6 +18,12 @@
 //                              send one packet with the file as payload
 //   wait <seconds>             wait, printing what arrives
 //   approve yes|no             answer approval requests from now on
+//   feature <name> on|off      this side's switch for the paired device; a
+//                              phone's for ganger starts off
+//   open <json>                open a stream to the PC's Ganger, as the phone
+//                              app does: open {"kind":"phone"}
+//   say <text>                 send that stream a line
+//   shut                       end it, once the PC has too
 // Call audio the other side opens is echoed straight back. With --files DIR
 // it shares that folder read-only, as Wild OS Mobile does for phone:/.
 // With --discovery-port 1718 it finds and is found by lost paired devices
@@ -28,14 +37,18 @@
 // people: [{address, name}], messages: [{id, body, ago (seconds), type, read,
 // attachments}]}). A text sent to a number ending in 13 fails. --old-texts
 // leaves out what only newer apps say (wildos.sms.*).
+// With --ganger DIR it carries the Ganger in that folder, as the daemon does.
+// Without, a stream opened here is sent straight back.
 // Everything received is printed as "<- type body"; a payload that comes
 // with a packet is fetched into the peer's directory and its size printed.
 
 #include "../src/callaudio.h"
 #include "../src/crypto.h"
+#include "../src/ganger.h"
 #include "../src/pairing.h"
 #include "../src/service.h"
 #include "../src/store.h"
+#include "../src/tlssocket.h"
 
 #include <QCommandLineParser>
 #include <QCoreApplication>
@@ -49,7 +62,6 @@
 #include <QStandardPaths>
 #include <QTcpSocket>
 #include <QTextStream>
-#include <QSslSocket>
 #include <QTimer>
 
 #include <cstdio>
@@ -68,7 +80,7 @@ class Runner : public QObject
 {
 public:
     Runner(Service *service, QIODevice *input, const QString &dir, const QString &files, const QString &screen, const QString &screenSize,
-           const QString &texts, bool oldTexts)
+           const QString &texts, bool oldTexts, const QString &ganger)
         : m_service(service)
         , m_input(input)
         , m_dir(dir)
@@ -125,7 +137,18 @@ public:
                 next();
             }
         });
-        service->setStreamHandler([this](const QString &, const Packet &first, QSslSocket *socket) {
+        if (ganger.isEmpty()) {
+            service->setGangerHandler([](const QString &, const Packet &packet) {
+                say(QStringLiteral("<- %1 %2").arg(packet.type, QString::fromUtf8(QJsonDocument(packet.body).toJson(QJsonDocument::Compact))));
+            });
+            service->setStreamHandler(PacketType::GangerStream, [this](const QString &, const Packet &first, TlsSocket *socket) {
+                say(QStringLiteral("<- stream %1").arg(first.type));
+                echo(socket);
+            });
+        } else {
+            new Ganger(service, ganger, this);
+        }
+        service->setStreamHandler(PacketType::CallAudio, [this](const QString &, const Packet &first, TlsSocket *socket) {
             say(QStringLiteral("<- stream %1").arg(first.type));
             auto *audio = new CallAudio(socket, false, this);
             audio->setEcho(true);
@@ -142,6 +165,50 @@ public:
     }
 
 private:
+    void echo(TlsSocket *socket)
+    {
+        socket->setParent(this);
+        const auto pass = [socket] {
+            while (socket->bytesAvailable() > 0 && socket->bytesToWrite() < 256 * 1024) {
+                socket->write(socket->read(64 * 1024));
+            }
+            if (socket->peerFinished() && socket->bytesAvailable() == 0) {
+                socket->disconnectFromHost();
+            }
+        };
+        connect(socket, &TlsSocket::readyRead, this, pass);
+        connect(socket, &TlsSocket::bytesWritten, this, pass);
+        connect(socket, &TlsSocket::readChannelFinished, this, pass);
+        connect(socket, &TlsSocket::disconnected, socket, &QObject::deleteLater);
+        pass();
+    }
+
+    void openGanger(const QByteArray &first)
+    {
+        m_service->openStream(m_target, Packet::make(PacketType::GangerStream, QJsonDocument::fromJson(first).object()), [this](TlsSocket *socket) {
+            if (!socket) {
+                say(QStringLiteral("!! the stream did not open (feature off or not reachable)"));
+                next();
+                return;
+            }
+            say(QStringLiteral("-> stream open"));
+            m_stream = socket;
+            socket->setParent(this);
+            const auto print = [socket] {
+                while (socket->canReadLine()) {
+                    say(QStringLiteral("<- stream: %1").arg(QString::fromUtf8(socket->readLine()).trimmed()));
+                }
+            };
+            connect(socket, &TlsSocket::readyRead, this, print);
+            connect(socket, &TlsSocket::disconnected, this, [print, socket] {
+                print();
+                say(QStringLiteral("<- stream closed"));
+                socket->deleteLater();
+            });
+            next();
+        });
+    }
+
     // The shared folder's file for a phone:/ path, or empty if it would
     // leave the folder.
     QString local(const QString &path) const
@@ -294,7 +361,10 @@ private:
             if (verb == QLatin1String("send")) {
                 const QString type = rest.section(QLatin1Char(' '), 0, 0);
                 const QString body = rest.section(QLatin1Char(' '), 1);
-                const qint64 id = m_service->Send(m_target, type, body.isEmpty() ? QStringLiteral("{}") : body);
+                // The daemon keeps Ganger's from programs that use Send.
+                const bool ganger = type.startsWith(QLatin1String("wildos.ganger."));
+                const qint64 id = ganger ? m_service->sendPacket(m_target, Packet::make(type, QJsonDocument::fromJson(body.toUtf8()).object()))
+                                         : m_service->Send(m_target, type, body.isEmpty() ? QStringLiteral("{}") : body);
                 say(id ? QStringLiteral("-> %1").arg(type) : QStringLiteral("!! %1 not sent (feature off or not reachable)").arg(type));
             } else if (verb == QLatin1String("sendfile")) {
                 const QString type = rest.section(QLatin1Char(' '), 0, 0);
@@ -312,6 +382,15 @@ private:
                 return;
             } else if (verb == QLatin1String("approve")) {
                 m_answer = rest == QLatin1String("yes") ? QStringLiteral("approve") : QStringLiteral("deny");
+            } else if (verb == QLatin1String("feature")) {
+                m_service->SetFeature(m_target, rest.section(QLatin1Char(' '), 0, 0), rest.endsWith(QLatin1String(" on")));
+            } else if (verb == QLatin1String("open")) {
+                openGanger(rest.toUtf8());
+                return;
+            } else if (verb == QLatin1String("say") && m_stream) {
+                m_stream->write(rest.toUtf8() + '\n');
+            } else if (verb == QLatin1String("shut") && m_stream) {
+                m_stream->finishWriting();
             } else if (verb == QLatin1String("quit")) {
                 QCoreApplication::exit(0);
                 return;
@@ -332,6 +411,7 @@ private:
     qint64 m_started = QDateTime::currentMSecsSinceEpoch();
     QString m_target;
     QString m_answer;
+    QPointer<TlsSocket> m_stream;
 };
 
 int main(int argc, char *argv[])
@@ -359,8 +439,9 @@ int main(int argc, char *argv[])
                                            QStringLiteral("port"), QStringLiteral("0"));
     const QCommandLineOption texts(QStringLiteral("texts"), QStringLiteral("Conversations to have, as JSON."), QStringLiteral("file"));
     const QCommandLineOption oldTexts(QStringLiteral("old-texts"), QStringLiteral("Answer about texts as an older app does."));
-    parser.addOptions({dir, type, port, peerPort, files, screen, screenSize, discoveryPort, texts, oldTexts});
-    parser.addPositionalArgument(QStringLiteral("command"), QStringLiteral("pair <host> or run [script]"));
+    const QCommandLineOption ganger(QStringLiteral("ganger"), QStringLiteral("The folder of a Ganger to carry."), QStringLiteral("dir"));
+    parser.addOptions({dir, type, port, peerPort, files, screen, screenSize, discoveryPort, texts, oldTexts, ganger});
+    parser.addPositionalArgument(QStringLiteral("command"), QStringLiteral("pair <host>, link <other dir> or run [script]"));
     parser.process(app);
     const QStringList args = parser.positionalArguments();
     if (args.isEmpty()) {
@@ -368,6 +449,7 @@ int main(int argc, char *argv[])
     }
 
     Store store(parser.value(dir), false);
+    store.setPhone(parser.value(type) == QLatin1String("phone"));
     if (!store.load()) {
         return 1;
     }
@@ -412,6 +494,27 @@ int main(int argc, char *argv[])
         return app.exec();
     }
 
+    if (args.first() == QLatin1String("link") && args.size() == 2) {
+        Store other(args.at(1), false);
+        if (!other.load()) {
+            return 1;
+        }
+        const QByteArray secret = Crypto::randomBytes(32);
+        const auto record = [&secret](const Store &whose, const QString &itsType) {
+            DeviceRecord out;
+            out.id = whose.deviceId();
+            out.name = out.id.left(6);
+            out.type = itsType;
+            out.identityKey = whose.identityPublic();
+            out.pairSecret = secret;
+            return out;
+        };
+        other.add(record(store, parser.value(type)));
+        store.add(record(other, QStringLiteral("desktop")));
+        say(QStringLiteral("linked %1 and %2").arg(store.deviceId(), other.deviceId()));
+        return 0;
+    }
+
     if (args.first() == QLatin1String("run")) {
         QFile input;
         if (args.size() > 1) {
@@ -432,7 +535,7 @@ int main(int argc, char *argv[])
             return 1;
         }
         Runner runner(&service, &input, parser.value(dir), parser.value(files), parser.value(screen), parser.value(screenSize),
-                      parser.value(texts), parser.isSet(oldTexts));
+                      parser.value(texts), parser.isSet(oldTexts), parser.value(ganger));
         return app.exec();
     }
     parser.showHelp(2);

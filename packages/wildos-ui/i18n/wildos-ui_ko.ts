@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>평소보다 오래 걸리고 있습니다</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>암호화를 시작하려면 새 디스크 암호를 입력하세요</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>암호화하지 않고 시작하려면 비워 두세요</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

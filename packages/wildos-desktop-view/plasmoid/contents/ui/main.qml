@@ -5,6 +5,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.private.containmentlayoutmanager as ContainmentLayoutManager
 import WildOS.Desktop as Desktop
 import org.wildos.shell as Shell
+import WildOS.UI as UI
 
 // The Wild OS desktop containment. Plasma draws the wallpaper behind it
 // (the org.kde.image plugin set by the look-and-feel layout); everything in
@@ -147,6 +148,28 @@ ContainmentItem {
             return desktop.tone.pale(side === "left" ? Qt.rect(0, 0, 32, wallpaper.height)
                 : side === "right" ? Qt.rect(wallpaper.width - 32, 0, 32, wallpaper.height)
                 : Qt.rect(0, 0, wallpaper.width, 32));
+        }
+    }
+
+    // So has a taskbar without a background.
+    Binding {
+        target: UI.Theme
+        property: "taskbarOnPale"
+        when: Plasmoid.screen === 0 && UI.BarStyle.bare
+        restoreMode: Binding.RestoreNone
+        value: {
+            desktop.tone.revision;
+            const wallpaper = desktop.tone.wallpaper;
+            if (!wallpaper) {
+                return false;
+            }
+            const edge = Shell.TaskbarStyle.edge;
+            const gap = Shell.TaskbarStyle.floating ? 14 : 0;
+            const thick = Shell.TaskbarStyle.pillHeight;
+            return desktop.tone.pale(edge === "left" ? Qt.rect(gap, 0, thick, wallpaper.height)
+                : edge === "right" ? Qt.rect(wallpaper.width - gap - thick, 0, thick, wallpaper.height)
+                : edge === "top" ? Qt.rect(0, gap, wallpaper.width, thick)
+                : Qt.rect(0, wallpaper.height - gap - thick, wallpaper.width, thick));
         }
     }
 

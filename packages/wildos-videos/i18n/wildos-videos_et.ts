@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="et">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>Peata ajutiselt</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Esita</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>Pikkus %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>Kuju</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>Vaba kuju</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>Algne</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Loobu</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>Salvesta koopia</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>Kärpimisraam</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>Nooleklahvid liigutavad seda. Koos tõstuklahviga muudavad need suurust.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>Faili %1 ei saanud lugeda, seega koopiat ei salvestatud. Fail võib olla kahjustatud.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>Koopiat pole kuhugi salvestada. Selle video kausta ega sinu videote kausta ei saa kirjutada.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>Asukohas %1 pole koopia jaoks piisavalt vaba ruumi, seega midagi ei salvestatud.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>Koopiat ei saanud salvestada. Originaal pole muutunud.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (kärbitud)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (kärbitud %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (lühendatud)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (lühendatud %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>Peata ajutiselt</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>Esita</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>Välju täisekraanist</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>Tagasi: %1</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>Salvestatud nimega %1</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Lühenda ja kärbi</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>Koopiat ei salvestatud</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>OK</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>Kas lõpetada koopia salvestamine?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>See pole valmis ja Videote sulgemine katkestab selle. Originaal ei muutu.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>Lõpeta ja sulge</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>Jätka salvestamist</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 pole enam seal. See võib olla teisaldatud või kustutatud.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>Koopia salvestamine, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Loobu</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>Täisekraan</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Lühenda ja kärbi</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>Algus, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>Lõpp, %1</translation>
         </message>
     </context>
     <context>

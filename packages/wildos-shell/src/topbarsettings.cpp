@@ -7,6 +7,7 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QGuiApplication>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLocale>
@@ -65,7 +66,42 @@ TopBarSettings::TopBarSettings(QObject *parent)
             Q_EMIT revisionChanged();
         });
     }
+    keepFirstLayout();
     read();
+}
+
+// A bar nobody has edited has no layout saved and follows the default, which
+// had a clock for Tokyo at first (#892). Bars already in use keep it: the
+// first default becomes their own layout, once.
+void TopBarSettings::keepFirstLayout()
+{
+    KSharedConfigPtr c = config();
+    KConfigGroup g = c->group(groupName);
+    if (g.readEntry("DefaultLayout", 1) >= 2) {
+        return;
+    }
+    if (g.readEntry("Enabled", false) && g.readEntry("Layout", QString()).trimmed().isEmpty()) {
+        const auto item = [](const char *type) { return QJsonObject{{QStringLiteral("type"), QLatin1String(type)}}; };
+        const QJsonObject layout{
+            {QStringLiteral("left"),
+             QJsonArray{item("search"),
+                        QJsonObject{{QStringLiteral("type"), QStringLiteral("path")}, {QStringLiteral("path"), defaultProjectsPath()}},
+                        item("clipboard"),
+                        item("capture")}},
+            {QStringLiteral("middle"), QJsonArray{item("media")}},
+            {QStringLiteral("right"),
+             QJsonArray{item("cpu"),
+                        item("memory"),
+                        item("gpu"),
+                        item("network"),
+                        QJsonObject{{QStringLiteral("type"), QStringLiteral("clock")},
+                                    {QStringLiteral("zone"), QStringLiteral("Asia/Tokyo")},
+                                    {QStringLiteral("city"), QStringLiteral("Tokyo")}}}},
+        };
+        g.writeEntry("Layout", QString::fromUtf8(QJsonDocument(layout).toJson(QJsonDocument::Compact)));
+    }
+    g.writeEntry("DefaultLayout", 2);
+    c->sync();
 }
 
 void TopBarSettings::read()

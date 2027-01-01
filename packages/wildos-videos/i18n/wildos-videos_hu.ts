@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hu">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>Szüneteltetés</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Lejátszás</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>Hossz: %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>Alak</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>Szabad alak</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>Eredeti</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>Másolat mentése</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>Vágókeret</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>A nyílbillentyűk mozgatják. A Shifttel együtt a méretét változtatják.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>A(z) %1 nem olvasható, ezért nem készült másolat. Lehet, hogy a fájl sérült.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>Nincs hová menteni a másolatot. Sem a videó mappájába, sem a Videók mappába nem lehet írni.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>Nincs elég szabad hely itt a másolathoz: %1, ezért semmi sem lett mentve.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>A másolatot nem sikerült menteni. Az eredeti nem változott.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (körbevágva)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (körbevágva %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (rövidítve)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (rövidítve %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>Szüneteltetés</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>Lejátszás</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>Kilépés a teljes képernyőből</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>Vissza ide: %1</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>Mentve mint %1</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Rövidítés és körbevágás</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>A másolat nem lett mentve</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>OK</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>Leállítja a másolat mentését?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>Még nincs kész, és a Videók bezárása leállítja. Az eredeti nem változik.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>Leállítás és bezárás</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>Mentés folytatása</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>A(z) %1 már nincs ott. Lehet, hogy áthelyezték vagy törölték.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>Másolat mentése, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Mégse</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>Teljes képernyő</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Rövidítés és körbevágás</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>Kezdet, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>Vég, %1</translation>
         </message>
     </context>
     <context>

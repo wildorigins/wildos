@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>Dit duurt langer dan normaal</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>Voer je nieuwe schijfwachtwoord in om te beginnen met versleutelen</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>Laat dit leeg om de pc te starten zonder te versleutelen</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

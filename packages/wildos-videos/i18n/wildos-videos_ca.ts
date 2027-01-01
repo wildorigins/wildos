@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ca">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>Posa en pausa</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Reprodueix</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>Durada %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>Forma</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>Forma lliure</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>Original</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancel·la</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>Desa una còpia</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>Marc de retall</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>Les tecles de fletxa el mouen. Amb Maj en canvien la mida.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>No s'ha pogut llegir %1, de manera que no s'ha desat cap còpia. Pot ser que el fitxer estigui malmès.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>No hi ha on desar la còpia. No es pot escriure ni a la carpeta d'aquest vídeo ni a la carpeta Vídeos.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>No hi ha prou espai lliure a %1 per a la còpia, de manera que no s'ha desat res.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>No s'ha pogut desar la còpia. L'original no ha canviat.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (enquadrat)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (enquadrat %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (retallat)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (retallat %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>Posa en pausa</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>Reprodueix</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>Surt de la pantalla completa</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>Torna a %1</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>Desat com a %1</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Retalla i enquadra</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>La còpia no s'ha desat</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>D'acord</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>Voleu deixar de desar la còpia?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>No ha acabat, i tancar Vídeos l'atura. L'original no canvia.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>Atura i tanca</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>Continua desant</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 ja no hi és. Pot haver estat mogut o suprimit.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>S'està desant una còpia, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancel·la</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>Pantalla completa</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Retalla i enquadra</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>Inici, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>Final, %1</translation>
         </message>
     </context>
     <context>

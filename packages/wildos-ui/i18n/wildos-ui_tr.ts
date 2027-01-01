@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>Bu, normalden uzun sürüyor</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>Şifrelemeyi başlatmak için yeni disk parolanızı girin</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>Şifrelemeden başlatmak için boş bırakın</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

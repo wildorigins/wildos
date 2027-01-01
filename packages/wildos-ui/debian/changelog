@@ -1,3 +1,25 @@
+wildos-ui (0.1.142) trixie; urgency=medium
+
+  * BarStyle: the design tokens for what sits on the taskbar, which without a
+    background follow the wallpaper. The tokens themselves are StyleTokens.
+  * The taskbar's transparency no longer depends on Transparency effects.
+  * An app's own translations win over another package's wording.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 23:50:00 +0000
+
+wildos-ui (0.1.141) trixie; urgency=medium
+
+  * The words the new start-up prompt for disk encryption uses.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 23:30:00 +0000
+
+wildos-ui (0.1.140) trixie; urgency=medium
+
+  * A submenu stays open while the pointer rests on the row that opened it
+    (#900).
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 22:30:00 +0000
+
 wildos-ui (0.1.139) trixie; urgency=medium
 
   * Menu: the button a menu drops from closes it, however long it is held

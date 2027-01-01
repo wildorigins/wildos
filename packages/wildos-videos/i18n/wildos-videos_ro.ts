@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ro">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>Pauză</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Redare</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>Durată %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>Formă</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>Formă liberă</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>Original</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anulare</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>Salvare copie</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>Cadru de decupare</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>Tastele săgeată îl mută. Cu Shift îi schimbă dimensiunea.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>%1 nu a putut fi citit, așa că nu s-a salvat nicio copie. Fișierul poate fi deteriorat.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>Copia nu are unde fi salvată. Nu se poate scrie nici în dosarul acestui videoclip, nici în dosarul Videoclipuri.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>Nu este destul spațiu liber în %1 pentru copie, așa că nu s-a salvat nimic.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>Copia nu a putut fi salvată. Originalul nu s-a schimbat.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (decupat)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (decupat %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (scurtat)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (scurtat %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>Pauză</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>Redare</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>Ieșire din ecran complet</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>Înapoi la %1</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>Salvat ca %1</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Scurtează și decupează</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>Copia nu a fost salvată</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>OK</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>Oprești salvarea copiei?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>Nu este gata, iar închiderea aplicației o oprește. Originalul nu se schimbă.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>Oprește și închide</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>Continuă salvarea</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 nu mai este acolo. Poate a fost mutat sau șters.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>Se salvează o copie, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anulare</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>Ecran complet</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Scurtează și decupează</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>Început, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>Sfârșit, %1</translation>
         </message>
     </context>
     <context>

@@ -6,8 +6,8 @@ import WildOS.Settings
 import WildOS.UI as UI
 
 // P05 Disk encryption: what the installer set up, read from the disk's
-// own header. A disk that isn't encrypted is said plainly; encrypting one
-// in place is not something this set-up can do yet.
+// own header. A disk that isn't encrypted is said plainly; turning it on
+// is a card of its own on Advanced protection (EncryptDiskCard.qml).
 ProtectPage {
     id: page
 
@@ -63,7 +63,7 @@ ProtectPage {
 
                         UI.Label {
                             Layout.fillWidth: true
-                            text: page.wizard.encrypted ? qsTr("Nothing to do here") : qsTr("Encrypting a disk in place isn't available yet")
+                            text: page.wizard.encrypted ? qsTr("Nothing to do here") : qsTr("You can turn it on under Advanced protection")
                             size: 13
                             wrapMode: Text.Wrap
                             color: UI.Style.inkMuted
@@ -74,7 +74,7 @@ ProtectPage {
                 UI.Label {
                     visible: !page.wizard.encrypted
                     Layout.fillWidth: true
-                    text: qsTr("Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.")
+                    text: qsTr("Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.")
                     size: 13
                     lineHeight: 1.4
                     wrapMode: Text.Wrap

@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="el">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>Παύση</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Αναπαραγωγή</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>Διάρκεια %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>Σχήμα</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>Ελεύθερο σχήμα</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>Αρχικό</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Άκυρο</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>Αποθήκευση αντιγράφου</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>Πλαίσιο περικοπής</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>Τα βέλη το μετακινούν. Με το Shift αλλάζουν το μέγεθός του.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>Δεν ήταν δυνατή η ανάγνωση του %1, οπότε δεν αποθηκεύτηκε αντίγραφο. Το αρχείο ίσως είναι κατεστραμμένο.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>Δεν υπάρχει πού να αποθηκευτεί το αντίγραφο. Δεν επιτρέπεται η εγγραφή ούτε στον φάκελο αυτού του βίντεο ούτε στον φάκελο Βίντεο.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>Δεν υπάρχει αρκετός ελεύθερος χώρος στο %1 για το αντίγραφο, οπότε δεν αποθηκεύτηκε τίποτα.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>Δεν ήταν δυνατή η αποθήκευση του αντιγράφου. Το πρωτότυπο δεν έχει αλλάξει.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (με περικοπή)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (με περικοπή %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (συντομευμένο)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (συντομευμένο %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>Παύση</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>Αναπαραγωγή</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>Έξοδος από πλήρη οθόνη</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>Επιστροφή στο %1</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>Αποθηκεύτηκε ως %1</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Συντόμευση και περικοπή</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>Το αντίγραφο δεν αποθηκεύτηκε</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>OK</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>Διακοπή αποθήκευσης του αντιγράφου;</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>Δεν έχει ολοκληρωθεί και το κλείσιμο των Βίντεο το διακόπτει. Το πρωτότυπο δεν αλλάζει.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>Διακοπή και κλείσιμο</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>Συνέχεια αποθήκευσης</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>Το %1 δεν υπάρχει πια. Μπορεί να έχει μετακινηθεί ή διαγραφεί.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>Αποθήκευση αντιγράφου, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Άκυρο</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>Πλήρης οθόνη</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Συντόμευση και περικοπή</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>Αρχή, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>Τέλος, %1</translation>
         </message>
     </context>
     <context>

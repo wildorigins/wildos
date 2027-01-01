@@ -10,20 +10,21 @@ import WildOS.UI as UI
 QtObject {
     readonly property bool dark: UI.Style.dark
 
-    function dot(level: string): color {
+    // onDark is for the chip, which can sit on the wallpaper itself.
+    function dot(level: string, onDark = dark): color {
         switch (level) {
         case "running":
         case "ready":
-            return dark ? "#7fe0ad" : "#1c9a62";
+            return onDark ? "#7fe0ad" : "#1c9a62";
         case "paused":
         case "starting":
         case "settingup":
-            return dark ? "#8fb4ff" : "#3a56c4";
+            return onDark ? "#8fb4ff" : "#3a56c4";
         case "updating":
         case "attention":
-            return dark ? "#f5c27a" : "#b7791f";
+            return onDark ? "#f5c27a" : "#b7791f";
         }
-        return dark ? Qt.rgba(232 / 255, 236 / 255, 248 / 255, 0.55) : Qt.rgba(29 / 255, 31 / 255, 35 / 255, 0.45);
+        return onDark ? Qt.rgba(232 / 255, 236 / 255, 248 / 255, 0.55) : Qt.rgba(29 / 255, 31 / 255, 35 / 255, 0.45);
     }
 
     // The panel's state pill: a soft fill of the dot's colour with lighter
@@ -50,6 +51,6 @@ QtObject {
     }
 
     // The taskbar behind the chip, for the ring that sets the dot off the
-    // window mark.
-    readonly property color bar: dark ? Qt.rgba(20 / 255, 22 / 255, 26 / 255, UI.Style.solid(0.88)) : Qt.rgba(246 / 255, 248 / 255, 252 / 255, UI.Style.solid(0.92))
+    // window mark. On a bar without a background there is nothing to match.
+    readonly property color bar: UI.BarStyle.bare ? "transparent" : dark ? Qt.rgba(20 / 255, 22 / 255, 26 / 255, UI.Style.solid(0.88)) : Qt.rgba(246 / 255, 248 / 255, 252 / 255, UI.Style.solid(0.92))
 }

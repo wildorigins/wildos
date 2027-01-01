@@ -27,7 +27,7 @@ cleanup
 docker network create --subnet 172.31.77.0/24 $NET >/dev/null
 
 start() {
-    docker run -d --cpus 1 --memory 1g --name "$NAME-$1" --hostname "pc-$1" --network $NET --ip "$2" -v "$BUILD":/b:ro -v "$TESTS":/t:ro "$IMAGE" sleep 900 >/dev/null
+    docker run -d --cpus 1 --memory 1g --oom-score-adj 1000 --name "$NAME-$1" --hostname "pc-$1" --network $NET --ip "$2" -v "$BUILD":/b:ro -v "$TESTS":/t:ro "$IMAGE" sleep 900 >/dev/null
     docker exec "$NAME-$1" sh -c 'mkdir -p /tmp/h/Downloads; dbus-daemon --session --fork --print-address=3 3>/tmp/bus'
     x "$1" "nohup python3 /t/fakes.py >/tmp/fakes.err 2>&1 &"
     sleep 1
@@ -91,7 +91,7 @@ link a "Device $B" | grep -q "'reachable': <true>" && link a "Device $B" | grep 
 check $? "pc-a has pc-b linked as a desktop, connected"
 link b "Device $A" | grep -q "'reachable': <true>"
 check $? "pc-b has pc-a linked, connected"
-link a "Device $B" | grep -q "'features': <\['clipboard', 'share', 'presence', 'sync'\]>"
+link a "Device $B" | grep -q "'features': <\['clipboard', 'share', 'presence', 'sync', 'ganger'\]>"
 check $? "a PC starts with clipboard, files, presence and sync on, notifications off"
 
 # Clipboard both ways.

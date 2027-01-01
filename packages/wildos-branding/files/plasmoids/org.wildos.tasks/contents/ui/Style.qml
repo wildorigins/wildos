@@ -23,27 +23,27 @@ QtObject {
 
     // Colours come from the shared tokens, so the buttons follow light and
     // dark mode, the accent and high contrast like Start beside them.
-    readonly property color ink: UI.Style.iconInk
-    readonly property color accent: UI.Style.accent
-    readonly property color textOnAccent: UI.Style.textOnAccent
-    readonly property color warning: UI.Style.warning
+    readonly property color ink: UI.BarStyle.iconInk
+    readonly property color accent: UI.BarStyle.accent
+    readonly property color textOnAccent: UI.BarStyle.textOnAccent
+    readonly property color warning: UI.BarStyle.warning
 
-    readonly property color hover: UI.Style.surfaceHover
-    readonly property color pressed: UI.Style.surfacePressed
+    readonly property color hover: UI.BarStyle.surfaceHover
+    readonly property color pressed: UI.BarStyle.surfacePressed
     // The app in front sits on a soft highlight (LaunchStates, focused).
-    readonly property color focused: UI.Style.tone(0.10)
-    readonly property color focusedHover: UI.Style.tone(0.14)
+    readonly property color focused: UI.BarStyle.tone(0.10)
+    readonly property color focusedHover: UI.BarStyle.tone(0.14)
     // Starting: a pale line in the accent and a faint glow that pulses
     // with it.
-    readonly property color startingMark: UI.Style.accentText
-    readonly property color startingGlow: UI.Style.tone(0.07)
-    readonly property color attention: Qt.rgba(UI.Style.warning.r, UI.Style.warning.g, UI.Style.warning.b, 0.22)
+    readonly property color startingMark: UI.BarStyle.accentText
+    readonly property color startingGlow: UI.BarStyle.tone(0.07)
+    readonly property color attention: Qt.rgba(UI.BarStyle.warning.r, UI.BarStyle.warning.g, UI.BarStyle.warning.b, 0.22)
     // The speaker badge is a solid disc, lighter than the bar in dark mode
     // so it stands out from it.
-    readonly property color badge: UI.Style.contrast ? UI.Style.windowOpaque : UI.Style.dark ? "#41444f" : "#ffffff"
-    readonly property color badgeHover: Qt.tint(badge, UI.Style.surfacePressed)
-    readonly property color badgeBorder: UI.Style.borderControl
-    readonly property color progressTrack: UI.Style.tone(0.22)
+    readonly property color badge: UI.BarStyle.contrast ? UI.BarStyle.windowOpaque : UI.BarStyle.dark ? "#41444f" : "#ffffff"
+    readonly property color badgeHover: Qt.tint(badge, UI.BarStyle.surfacePressed)
+    readonly property color badgeBorder: UI.BarStyle.borderControl
+    readonly property color progressTrack: UI.BarStyle.tone(0.22)
 
     // The artboard's app buttons: 48 px square, 12 px corners, 4 px apart.
     // Icons are trimmed to their visible shape and drawn as tall as the Start
@@ -87,7 +87,7 @@ QtObject {
     readonly property int startingCycle: 1600
     readonly property int markHeight: 3
     readonly property int markBottom: spaced ? WildOS.TaskbarStyle.pillGap + Math.round(3 * s) : Math.round(2 * s)
-    readonly property color mark: UI.Style.tone(0.7)
+    readonly property color mark: UI.BarStyle.tone(0.7)
 
     // The press dip: down to 0.86 and back to full size.
     readonly property real dipScale: 0.86

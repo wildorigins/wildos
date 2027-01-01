@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="tr">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>Duraklat</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Oynat</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>Süre %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>Biçim</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>Serbest biçim</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>Özgün</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>İptal</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>Kopyasını kaydet</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>Kırpma çerçevesi</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>Ok tuşları çerçeveyi taşır. Shift ile boyutunu değiştirir.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>%1 okunamadı, bu yüzden kopya kaydedilmedi. Dosya bozuk olabilir.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>Kopyayı kaydedecek yer yok. Ne bu videonun klasörüne ne de Videolar klasörünüze yazılabiliyor.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>%1 konumunda kopya için yeterli boş alan yok, bu yüzden hiçbir şey kaydedilmedi.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>Kopya kaydedilemedi. Orijinal değişmedi.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (kırpılmış)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (kırpılmış %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (kısaltılmış)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (kısaltılmış %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>Duraklat</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>Oynat</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>Tam ekrandan çık</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>%1 konumuna dön</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>%1 adıyla kaydedildi</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Kısalt ve kırp</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>Kopya kaydedilmedi</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>Tamam</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>Kopyanın kaydı durdurulsun mu?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>Henüz bitmedi ve Videolar kapatılırsa durur. Orijinal değişmez.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>Durdur ve kapat</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>Kaydetmeyi sürdür</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 artık yok. Taşınmış veya silinmiş olabilir.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>Kopya kaydediliyor, %%1</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>İptal</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>Tam ekran</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Kısalt ve kırp</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>Başlangıç, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>Bitiş, %1</translation>
         </message>
     </context>
     <context>

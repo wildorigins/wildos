@@ -524,6 +524,21 @@ PageScroll {
                         }
                     }
                 }
+
+                UI.SettingRow {
+                    visible: page.several
+                    title: qsTr("Hold the pointer between displays")
+                    description: qsTr("Stops it slipping onto the next display by accident")
+                    status: System.edgeHold ? qsTr("On") : qsTr("Off")
+                    minHeight: 52
+
+                    UI.Toggle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        Accessible.name: qsTr("Hold the pointer between displays")
+                        checked: System.edgeHold
+                        onToggled: System.edgeHold = checked
+                    }
+                }
             }
         }
 

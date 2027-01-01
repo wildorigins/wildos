@@ -1,3 +1,19 @@
+wildos-videos (0.1.25) trixie; urgency=medium
+
+  * The , and . keys go back and forward one frame, while watching and while
+    trimming.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 00:10:00 +0000
+
+wildos-videos (0.1.24) trixie; urgency=medium
+
+  * Trim and crop, from the scissors under the picture: choose the start and
+    end, crop to any shape or a fixed one, and save a copy. The original is
+    never changed.
+  * Picture in picture has the right shape for videos filmed upright.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 22:00:00 +0000
+
 wildos-videos (0.1.23) trixie; urgency=medium
 
   * The app has a new icon, one solid object that reads clearly on the

@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>Nhập lại</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>Mã hóa đĩa</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5238,6 +5242,14 @@
             <translation>Khi có nhiều hơn một màn hình</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>Giữ con trỏ lại giữa các màn hình</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>Ngăn con trỏ vô tình trượt sang màn hình bên cạnh</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>Nhiều màn hình</translation>
         </message>
@@ -5549,6 +5561,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>Chỉ màu chủ đề</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>Trên máy này, Wild OS nằm trên nhiều ổ đĩa và chỉ có thể mã hóa bằng cách cài đặt lại.</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>Phân vùng khởi động quá đầy. Hãy xóa một phiên bản cũ trong "Hệ thống", "Ổ đĩa khởi động" rồi quay lại đây xem.</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>Ổ đĩa gần đầy. Hãy giải phóng bớt dung lượng rồi quay lại đây xem.</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>Với cách phân chia hiện tại, ổ đĩa này chỉ có thể được mã hóa bằng cách cài đặt lại Wild OS.</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>Đang mã hóa ổ đĩa này, đã xong %1%</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>Sẵn sàng bắt đầu mã hóa</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>Mã hóa ổ đĩa này</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>Bạn cứ tiếp tục dùng PC, khởi động lại hoặc tắt máy bất cứ lúc nào. Quá trình mã hóa sẽ tiếp tục từ chỗ đã dừng.</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>Quá trình mã hóa bắt đầu ở lần khởi động tới, sau khi bạn nhập mật khẩu ổ đĩa mới.</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>Nếu không mã hóa, bất kỳ ai lấy PC này hoặc ổ đĩa của nó đều có thể đọc tệp của bạn. Bạn vẫn có thể dùng PC trong khi mã hóa.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Bật</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Hủy</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Khởi động lại ngay</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>Mã hóa ổ đĩa này?</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>Chọn mật khẩu ổ đĩa</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>Lưu khóa khôi phục của bạn</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>Hãy sao lưu tệp của bạn trước. Mọi thứ trên ổ đĩa sẽ được ghi lại, và nếu ổ đĩa bị hỏng trong lúc đó, bạn có thể mất dữ liệu trên ổ.</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>Bạn sẽ nhập mật khẩu mỗi khi PC khởi động. Nếu bạn mất cả mật khẩu lẫn khóa khôi phục, không ai có thể lấy lại tệp của bạn, kể cả chúng tôi.</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>Bạn sẽ nhập mật khẩu này khi PC khởi động, trước khi đăng nhập. Hãy dùng ít nhất 8 ký tự.</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>Khóa này mở ổ đĩa nếu bạn quên mật khẩu. Khóa chỉ hiển thị lúc này, vì vậy hãy ghi lại hoặc in ra và cất ở nơi tách biệt với PC.</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>Hãy khởi động lại khi thuận tiện. Lần khởi động tới sẽ hỏi mật khẩu ổ đĩa mới của bạn.</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>Mã hóa đang tắt</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>Không có gì trên ổ đĩa bị thay đổi.</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Chưa có gì bị thay đổi</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>Tệp của tôi đã được sao lưu</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>Hãy cắm bộ sạc trước.</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>Mật khẩu ổ đĩa mới</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>Nhập lại</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>Nhập nhóm 3 và nhóm 6 từ bản của bạn, không phải từ màn hình.</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>Nhóm 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>Nhóm 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>In</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Khóa khôi phục Wild OS</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>Tạo ngày %1.</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>Khóa này tự mở được ổ đĩa đã mã hóa. Hãy cất xa PC, tốt nhất ở hai nơi, và đừng chụp ảnh nó.</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>Đang chuẩn bị. Việc này mất khoảng một phút.</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>Hoàn tất</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Tiếp</translation>
         </message>
     </context>
     <context>
@@ -15551,6 +15718,22 @@
             <source>Get the Android app</source>
             <translation>Tải ứng dụng Android</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>Đã kết nối qua VPN của bạn, pin %1%</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>Đã kết nối qua VPN của bạn</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>Xem và dùng các tác nhân trên một PC từ PC kia</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>Xem và trả lời các tác nhân của PC này từ điện thoại. Hãy bật cả trong ứng dụng trên điện thoại</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17841,14 +18024,6 @@
             <translation>Không cần làm gì ở đây</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Chưa hỗ trợ mã hóa ổ đĩa tại chỗ</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>Bất kỳ ai lấy PC này đều đọc được dữ liệu trên đó. Các bước tiếp theo vẫn giúp ích khi máy đang bật, và cài lại Wild OS với mã hóa được bật sẽ bảo vệ hoàn toàn.</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>Trạng thái</translation>
         </message>
@@ -17903,6 +18078,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Mã hóa bảo vệ PC ở trạng thái nguội. Khi ngủ hoặc khóa màn hình, khóa vẫn nằm trong bộ nhớ, và Khóa chặt cùng ngủ nguội sẽ khắc phục điều đó sau.</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Bạn có thể bật trong "Bảo vệ nâng cao"</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>Bất kỳ ai lấy PC này đều có thể đọc dữ liệu trên đó. Các bước tiếp theo vẫn có ích khi máy đang bật. Để bảo vệ hoàn toàn, hãy đóng phần này và chọn "Mã hóa ổ đĩa này".</translation>
         </message>
     </context>
     <context>
@@ -19478,10 +19661,6 @@
             <translation>Bạn đang chạy Wild OS từ phương tiện cài đặt, nên chưa có gì được lưu trên máy tính này. Tùy chọn mã hóa sẽ có khi bạn cài đặt.</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>Tệp của bạn chưa được mã hóa, nên bất kỳ ai có ổ đĩa của máy tính này đều có thể đọc chúng. Chỉ có thể thiết lập mã hóa khi cài đặt Wild OS: để bật, hãy sao lưu tệp và cài lại Wild OS với tùy chọn "Encrypt Wild OS" được chọn.</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Mọi bản cập nhật bảo mật hiện có cho máy tính này đã được cài đặt.</translation>
         </message>
@@ -19616,6 +19795,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Mọi thứ mà Wild OS kiểm tra đều ổn.</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>Tệp của bạn chưa được mã hóa, nên bất kỳ ai có ổ đĩa của máy tính này đều có thể đọc chúng. Bạn có thể bật mã hóa trong "Quyền riêng tư và bảo mật", "Bảo vệ nâng cao" và vẫn dùng PC trong khi mã hóa.</translation>
         </message>
     </context>
     <context>
@@ -23589,10 +23772,6 @@
             <translation>Mức màn hình nền hiện xuyên qua thanh tác vụ</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>Hãy bật Hiệu ứng trong suốt trong Cài đặt, Cá nhân hóa để dùng tính năng này.</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23619,6 +23798,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>Thanh tác vụ nhỏ thế này chỉ đủ chỗ cho giờ</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>Nền thanh tác vụ</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>Tắt để chỉ thấy các biểu tượng và đồng hồ, ngay trên màn hình nền</translation>
         </message>
     </context>
     <context>

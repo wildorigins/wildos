@@ -4,13 +4,17 @@ Priority: optional
 Maintainer: Wild OS Developers <dev@wildos.io>
 Build-Depends:
  debhelper-compat (= 13),
+ libcryptsetup-dev,
+ pkgconf,
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
 
 Package: wildos-protect
-Architecture: all
+Architecture: any
 Depends:
  ${misc:Depends},
+ ${shlibs:Depends},
+ btrfs-progs,
  python3,
  python3-dbus,
  python3-gi,

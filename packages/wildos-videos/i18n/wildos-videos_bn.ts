@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="bn">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>বিরতি দিন</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>চালান</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>দৈর্ঘ্য %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>আকৃতি</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>যেকোনো আকৃতি</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>মূল</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>বাতিল</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>কপি সংরক্ষণ করুন</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>ক্রপ ফ্রেম</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>তীর কীগুলো এটি সরায়। Shift সহ সেগুলো এর আকার বদলায়।</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>%1 পড়া যায়নি, তাই কোনো কপি সংরক্ষণ হয়নি। ফাইলটি নষ্ট হয়ে থাকতে পারে।</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>কপি সংরক্ষণের কোনো জায়গা নেই। এই ভিডিওর ফোল্ডারে বা আপনার ভিডিও ফোল্ডারে লেখা যাচ্ছে না।</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>%1-এ কপির জন্য যথেষ্ট খালি জায়গা নেই, তাই কিছুই সংরক্ষণ হয়নি।</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>কপিটি সংরক্ষণ করা যায়নি। মূল ফাইল বদলায়নি।</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (ক্রপ করা)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (ক্রপ করা %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (ছোট করা)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (ছোট করা %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>বিরতি দিন</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>চালান</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>ফুল স্ক্রিন থেকে বেরিয়ে আসুন</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>%1-এ ফিরে যান</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>%1 নামে সংরক্ষিত</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>ছোট ও ক্রপ করুন</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>কপিটি সংরক্ষণ হয়নি</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>ঠিক আছে</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>কপি সংরক্ষণ বন্ধ করবেন?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>এটি শেষ হয়নি, আর অ্যাপ বন্ধ করলে এটি থেমে যাবে। মূল ফাইল বদলায় না।</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>থামিয়ে বন্ধ করুন</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>সংরক্ষণ চালিয়ে যান</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 আর নেই। এটি সরানো বা মুছে ফেলা হয়ে থাকতে পারে।</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>কপি সংরক্ষণ হচ্ছে, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>বাতিল</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>পুরো স্ক্রিন</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>ছোট ও ক্রপ করুন</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>শুরু, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>শেষ, %1</translation>
         </message>
     </context>
     <context>

@@ -364,6 +364,17 @@ PageScroll {
         }
 
         Heading {
+            visible: encryptCard.offered
+            text: qsTr("Disk encryption")
+        }
+
+        EncryptDiskCard {
+            id: encryptCard
+            Layout.fillWidth: true
+            onNotice: (title, text, warning) => notice.show(title, text, warning)
+        }
+
+        Heading {
             visible: openRow.offered
             text: qsTr("When this PC starts")
         }

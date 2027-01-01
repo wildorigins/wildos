@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>To traja dlje kot običajno</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>Vnesite novo geslo diska, da se začne šifriranje</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>Pustite prazno za zagon računalnika brez šifriranja</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>I-type ulit</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>Disk encryption</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5241,6 +5245,14 @@
             <translation>Kapag mahigit isa ang display</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>Pigilan ang pointer sa pagitan ng mga display</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>Pinipigilan itong lumipat sa katabing display nang hindi sinasadya</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>Maraming display</translation>
         </message>
@@ -5552,6 +5564,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>Kulay ng theme lang</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>Nakakalat ang Wild OS sa higit sa isang disk dito, at mae-encrypt lang iyon kung mag-i-install ulit.</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>Masyadong puno ang start-up partition. Mag-alis ng lumang bersyon sa System, Start-up disk, at tumingin ulit dito.</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>Halos puno na ang disk. Magbakante ng espasyo at tumingin ulit dito.</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>Dahil sa pagkakaayos ng disk na ito, mae-encrypt lang ito kung i-install ulit ang Wild OS.</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>Ine-encrypt ang disk na ito, %1% tapos na</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>Handa nang simulan ang pag-encrypt</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>I-encrypt ang disk na ito</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>Ituloy lang ang paggamit sa PC, at mag-restart o mag-shut down kung kailan mo gusto. Magpapatuloy ito kung saan ito huminto.</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>Magsisimula ito sa susunod na start-up, kapag nailagay mo na ang bagong password ng disk mo.</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>Kung walang encryption, mababasa ng sinumang kumuha sa PC na ito o sa drive nito ang mga file mo. Magagamit mo pa rin ang PC habang ginagawa ito.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>I-on</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Kanselahin</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>I-restart ngayon</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>I-encrypt ang disk na ito?</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>Pumili ng password ng disk</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>I-save ang recovery key mo</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>I-back up muna ang mga file mo. Isinusulat nitong muli ang lahat ng nasa disk, at kung masira ang drive habang ginagawa ito, puwedeng mawala ang laman nito.</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>Magta-type ka ng password tuwing magsisimula ang PC. Kung mawala mo pareho ang password at ang recovery key, walang makakabawi sa mga file mo, kahit kami.</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>Ita-type mo ito kapag nagsimula ang PC, bago ka mag-sign in. Gumamit ng hindi bababa sa 8 character.</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>Binubuksan nito ang disk kung makalimutan mo ang password. Ngayon lang ito ipapakita, kaya isulat o i-print ito, at itago nang malayo sa PC.</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>Mag-restart kapag maginhawa sa iyo. Hihingin ng susunod na start-up ang bagong password ng disk mo.</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>Naka-off ang encryption</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>Walang binago sa disk.</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Walang binago</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>Naka-back up na ang mga file ko</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>Isaksak muna ang charger.</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>Bagong password ng disk</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>I-type ulit</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>I-type ang mga grupo 3 at 6 mula sa kopya mo, hindi mula sa screen.</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>Grupo 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>Grupo 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>I-print</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Recovery key ng Wild OS</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>Ginawa noong %1.</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>Kaya ng key na ito na buksan nang mag-isa ang naka-encrypt na disk. Itago ito nang malayo sa PC, mas mabuti kung sa dalawang lugar, at huwag itong kunan ng litrato.</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>Naghahanda. Tatagal ito nang mga isang minuto.</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>Tapusin</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Susunod</translation>
         </message>
     </context>
     <context>
@@ -15559,6 +15726,22 @@
             <source>Get the Android app</source>
             <translation>Kunin ang Android app</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>Nakakonekta sa pamamagitan ng VPN mo, baterya %1%</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>Nakakonekta sa pamamagitan ng VPN mo</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>Tingnan at gamitin ang mga agent sa isang PC mula sa isa pa</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>Tingnan at sagutin ang mga agent ng PC na ito mula sa telepono mo. I-on din ito sa app ng telepono</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17856,14 +18039,6 @@
             <translation>Walang kailangang gawin dito</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Hindi pa available ang pag-encrypt ng disk nang hindi binubura</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>Mababasa ng sinumang kumuha sa PC na ito ang laman nito. Nakakatulong pa rin ang mga susunod na hakbang habang naka-on ito, at ganap itong mapoprotektahan ng muling pag-install ng Wild OS na naka-on ang encryption.</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>Status</translation>
         </message>
@@ -17918,6 +18093,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Pinoprotektahan ng encryption ang PC na cold. Kapag naka-sleep o naka-lock, nasa memory pa rin ang key, at iyon ang aayusin ng Lockdown at cold sleep mamaya.</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Mai-on mo ito sa Advanced protection</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>Mababasa ng sinumang kumuha sa PC na ito ang laman nito. Nakakatulong pa rin ang mga susunod na hakbang habang naka-on ang PC. Para ganap itong maprotektahan, isara ang window na ito at piliin ang I-encrypt ang disk na ito.</translation>
         </message>
     </context>
     <context>
@@ -19493,10 +19676,6 @@
             <translation>Pinapatakbo mo ang Wild OS mula sa install media, kaya wala pang naka-store sa computer na ito. Iniaalok ang pag-encrypt kapag nag-install ka.</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>Hindi naka-encrypt ang mga file mo, kaya mababasa ang mga ito ng sinumang may drive ng computer na ito. Maise-set up lang ang pag-encrypt habang ini-install ang Wild OS: para i-on ito, i-back up ang mga file mo at i-install muli ang Wild OS na may check ang "Encrypt Wild OS".</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Naka-install ang lahat ng update sa seguridad na available para sa computer na ito.</translation>
         </message>
@@ -19631,6 +19810,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Maayos ang lahat ng sinusuri ng Wild OS.</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>Hindi naka-encrypt ang mga file mo, kaya mababasa ang mga ito ng sinumang may hawak ng drive ng computer na ito. Mai-on mo ang encryption sa Privacy at seguridad, Advanced protection, at magagamit mo pa rin ang PC habang ginagawa ito.</translation>
         </message>
     </context>
     <context>
@@ -23604,10 +23787,6 @@
             <translation>Gaano karami ng desktop ang nakikita sa likod ng taskbar</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>I-on ang Mga epekto ng transparency sa Mga Setting, Pag-personalize para magamit ito.</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23634,6 +23813,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>Oras lang ang kasya sa ganito kaliit na taskbar</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>Background ng taskbar</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>I-off ito para mga icon at orasan lang ang makita, diretso sa desktop</translation>
         </message>
     </context>
     <context>

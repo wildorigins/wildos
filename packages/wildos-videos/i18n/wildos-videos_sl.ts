@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sl">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>Začasno ustavi</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Predvajaj</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>Dolžina %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>Oblika</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>Poljubna oblika</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>Izvirno</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Prekliči</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>Shrani kopijo</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>Okvir za obrezovanje</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>Puščične tipke ga premikajo. S tipko Shift mu spremenijo velikost.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>Datoteke %1 ni bilo mogoče prebrati, zato kopija ni bila shranjena. Datoteka je morda poškodovana.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>Kopije ni kam shraniti. Pisati ni mogoče niti v mapo tega videa niti v vašo mapo z videi.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>V %1 ni dovolj prostora za kopijo, zato ni bilo shranjeno nič.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>Kopije ni bilo mogoče shraniti. Izvirnik se ni spremenil.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (obrezano)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (obrezano %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (skrajšano)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (skrajšano %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>Začasno ustavi</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>Predvajaj</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>Zapusti celozaslonski način</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>Nazaj na %1</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>Shranjeno kot %1</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Skrajšaj in obreži</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>Kopija ni bila shranjena</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>V redu</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>Želite prenehati shranjevati kopijo?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>Ni še končana in če zaprete aplikacijo, se prekine. Izvirnik se ne spremeni.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>Prekini in zapri</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>Shranjuj naprej</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 ni več tam. Morda je bil premaknjen ali izbrisan.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>Shranjevanje kopije, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Prekliči</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>Celoten zaslon</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Skrajšaj in obreži</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>Začetek, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>Konec, %1</translation>
         </message>
     </context>
     <context>

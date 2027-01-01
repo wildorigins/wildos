@@ -16,6 +16,10 @@ struct DeviceRecord {
     QByteArray identityKey;
     QByteArray pairSecret;
     QString address;
+    // Everywhere it last said it can be reached, best first.
+    QStringList addresses;
+    // It has Ganger, as it last said. A phone says so with its switch.
+    bool ganger = false;
     QMap<QString, bool> enabled;
     qint64 lastSeen = 0;
     // A PC's own word for what it is, "laptop" or "desktop", once it has
@@ -35,6 +39,10 @@ public:
     // useKeychain false never looks in the secret store (wildos-link-peer).
     explicit Store(const QString &directory, bool useKeychain = true, QObject *parent = nullptr);
 
+    // This is a phone, where a few features wait for its own switch. Before
+    // load().
+    void setPhone(bool phone) { m_phone = phone; }
+
     // Loads or makes the identity key, then the paired devices.
     bool load();
 
@@ -51,17 +59,20 @@ public:
     void remove(const QString &id);
     void setEnabled(const QString &id, const QString &feature, bool on);
     void setAddress(const QString &id, const QString &address);
+    void setAddresses(const QString &id, const QStringList &addresses);
+    void setGanger(const QString &id, bool ganger);
     void setLastSeen(const QString &id, qint64 when);
     void setFormFactor(const QString &id, const QString &formFactor);
 
     // Every feature module and its default. With a phone everything is on
     // except the camera (phone as webcam), as drawn on the canvas. With
     // another PC only what two PCs share is on: the clipboard, files,
-    // presence and mirrored folders (sync); notifications start off.
+    // presence, mirrored folders (sync) and Ganger; notifications start off.
     static const QStringList &features();
     static bool defaultEnabled(const QString &feature, const QString &peerType = QStringLiteral("phone"));
 
 private:
+    bool startsOn(const QString &feature, const QString &peerType) const;
     QByteArray readSecret(const QString &key) const;
     bool writeSecret(const QString &key, const QByteArray &value) const;
     void deleteSecret(const QString &key) const;
@@ -69,6 +80,7 @@ private:
 
     QString m_directory;
     bool m_useKeychain;
+    bool m_phone = false;
     Crypto::Key m_identity;
     QHash<QString, DeviceRecord> m_devices;
 };

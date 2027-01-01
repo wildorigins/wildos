@@ -22,6 +22,11 @@ namespace
 // fresh account before the welcome app runs).
 const QColor glacier(0x8f, 0xb4, 0xff);
 
+// Shared by every copy in plasmashell: the desktop and the taskbar each have
+// a QML engine, and so a Theme, of their own.
+bool pale = false;
+QList<Theme *> all;
+
 QColor parseColour(const QString &value)
 {
     // The colours module writes "r,g,b"; older tools wrote a #hex name.
@@ -56,6 +61,10 @@ QColor jsonColour(const QJsonValue &value)
 Theme::Theme(QObject *parent)
     : QObject(parent)
 {
+    all.append(this);
+    connect(this, &QObject::destroyed, [](QObject *gone) {
+        all.removeIf([gone](Theme *each) { return static_cast<QObject *>(each) == gone; });
+    });
     read();
     qGuiApp->installEventFilter(this);
     HistorySwipe::install();
@@ -258,10 +267,32 @@ void Theme::readTaskbar()
     constexpr int standard = 25;
     KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
     config->reparseConfiguration();
-    const int transparency = std::clamp(config->group(QStringLiteral("Taskbar")).readEntry("Transparency", standard), 0, 100);
+    const KConfigGroup group = config->group(QStringLiteral("Taskbar"));
+    const bool background = group.readEntry("Background", true);
+    if (background != m_taskbarBackground) {
+        m_taskbarBackground = background;
+        Q_EMIT taskbarBackgroundChanged();
+    }
+    const int transparency = std::clamp(m_transparency ? group.readEntry("Transparency", standard) : group.readEntry("TransparencyPlain", 0), 0, 100);
     if (transparency != m_taskbarTransparency) {
         m_taskbarTransparency = transparency;
         Q_EMIT taskbarTransparencyChanged();
+    }
+}
+
+bool Theme::taskbarOnPale() const
+{
+    return pale;
+}
+
+void Theme::setTaskbarOnPale(bool now)
+{
+    if (now == pale) {
+        return;
+    }
+    pale = now;
+    for (Theme *each : std::as_const(all)) {
+        Q_EMIT each->taskbarOnPaleChanged();
     }
 }
 
@@ -281,6 +312,7 @@ void Theme::readEffects()
     }
     if (on != m_transparency) {
         m_transparency = on;
+        readTaskbar();
         Q_EMIT transparencyChanged();
     }
 }

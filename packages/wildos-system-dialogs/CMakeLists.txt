@@ -82,6 +82,11 @@ if(WILDOS_DIALOGS_TESTS)
     target_include_directories(phoneready-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(phoneready-test PRIVATE Qt6::Core Qt6::DBus Qt6::Test)
     add_test(NAME phoneready COMMAND dbus-run-session -- $<TARGET_FILE:phoneready-test>)
+    # Plays Ganger, KDE's sign-out and logind, on buses of its own.
+    qt_add_executable(leaving-test tests/leaving_test.cpp src/security.cpp src/security.h src/session.cpp src/session.h)
+    target_include_directories(leaving-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(leaving-test PRIVATE Qt6::Gui Qt6::DBus Qt6::Test KF6::ConfigCore KF6::CoreAddons)
+    add_test(NAME leaving COMMAND dbus-run-session -- $<TARGET_FILE:leaving-test>)
 endif()
 
 # Runs inside whatever started a 32-bit program, sandboxes included, so it

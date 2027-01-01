@@ -12,6 +12,7 @@ Item {
     property bool charging: false
     property bool low: false
     property color color: UI.Style.iconInk
+    property color lowColor: UI.Style.warning
 
     // The fill spans x 5 to 20 of the 28 by 24 artwork.
     readonly property real fillWidth: Math.max(1.4, 15 * Math.min(100, Math.max(0, percent)) / 100)
@@ -41,7 +42,7 @@ Item {
         }
         ShapePath {
             strokeColor: "transparent"
-            fillColor: glyph.charging ? "transparent" : glyph.low ? UI.Style.warning : glyph.color
+            fillColor: glyph.charging ? "transparent" : glyph.low ? glyph.lowColor : glyph.color
             PathSvg { path: glyph.roundedRect(5, 9, glyph.fillWidth, 6, 1.2) }
         }
         ShapePath {

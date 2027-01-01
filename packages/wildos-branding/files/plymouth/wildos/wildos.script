@@ -991,6 +991,10 @@ fun prompt_kind(text) {
         return "key";
     if (contains(text, "lockdown", 8))
         return "lockdown";
+    # The first start after encryption is turned on in Settings
+    # (wildos-protect's 96wildos-encrypt).
+    if (contains(text, "begin encrypting", 16))
+        return "begin";
     return "";
 }
 
@@ -1079,7 +1083,9 @@ fun show_view(name) {
     global.field_file = "field.png";
     global.field_x = -160;
     global.hint_file = "hint.png";
-    if (global.refused >= 3)
+    if (contains(global.prompt_file, "begin", 5))
+        global.hint_file = "hint-begin.png";
+    else if (global.refused >= 3)
         global.hint_file = "hint-forgotten.png";
     if (name == "menu") {
         file = "prompt-other.png";

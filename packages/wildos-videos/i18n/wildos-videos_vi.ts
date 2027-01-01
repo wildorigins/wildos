@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="vi">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>Tạm dừng</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Phát</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>Độ dài %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>Hình dạng</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>Hình dạng tự do</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>Gốc</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Hủy</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>Lưu bản sao</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>Khung cắt</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>Các phím mũi tên di chuyển khung. Giữ Shift để đổi kích thước.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>Không đọc được %1 nên chưa lưu bản sao nào. Tệp có thể bị hỏng.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>Không có nơi nào để lưu bản sao. Không thể ghi vào thư mục của video này cũng như thư mục Video của bạn.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>%1 không đủ dung lượng trống cho bản sao nên chưa lưu gì.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>Không lưu được bản sao. Bản gốc không thay đổi.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (đã cắt khung)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (đã cắt khung %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (đã cắt ngắn)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (đã cắt ngắn %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>Tạm dừng</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>Phát</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>Thoát toàn màn hình</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>Quay lại %1</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>Đã lưu thành %1</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Cắt ngắn và cắt khung</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>Bản sao chưa được lưu</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>OK</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>Dừng lưu bản sao?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>Bản sao chưa xong và việc đóng ứng dụng sẽ dừng lưu. Bản gốc không thay đổi.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>Dừng và đóng</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>Tiếp tục lưu</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 không còn ở đó nữa. Có thể nó đã bị di chuyển hoặc xóa.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>Đang lưu bản sao, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Hủy</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>Toàn màn hình</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Cắt ngắn và cắt khung</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>Bắt đầu, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>Kết thúc, %1</translation>
         </message>
     </context>
     <context>

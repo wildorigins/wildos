@@ -1,3 +1,32 @@
+wildos-settings (0.1.402) trixie; urgency=medium
+
+  * System, Display: with more than one display, choose whether the pointer is
+    held for a moment at the edge between them.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 00:30:00 +0000
+
+wildos-settings (0.1.401) trixie; urgency=medium
+
+  * The firewall lets linked devices in over your own Tailscale or WireGuard
+    VPN, and nothing else. A VPN that carries all your internet stays shut.
+  * Linked devices: a switch for Ganger, and it says when a device is
+    connected over your VPN.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 21:30:00 +0000
+
+wildos-settings (0.1.400) trixie; urgency=medium
+
+  * Personalisation, Taskbar: Taskbar background can be turned off, and the
+    transparency works with Transparency effects off too.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 23:50:00 +0000
+
+wildos-settings (0.1.399) trixie; urgency=medium
+
+  * Advanced protection: turn on disk encryption after installing.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 23:30:00 +0000
+
 wildos-settings (0.1.398) trixie; urgency=medium
 
   * Virtual machines keep the network address they were given, so Proxmox

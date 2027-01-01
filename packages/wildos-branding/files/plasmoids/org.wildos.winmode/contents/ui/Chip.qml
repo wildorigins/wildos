@@ -128,11 +128,11 @@ MouseArea {
             along: chip.boxAlong
             dockedAcross: chip.boxAcross
             dockedRadius: UI.Style.radiusSm * chip.s
-            color: chip.pressed ? UI.Style.surfacePressed
-                : chip.spaced ? (chip.winmode.expanded ? UI.Style.surfaceSelected : chip.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear)
-                : chip.winmode.expanded || chip.containsMouse ? UI.Style.tone(0.12) : UI.Style.tone(0.07)
+            color: chip.pressed ? UI.BarStyle.surfacePressed
+                : chip.spaced ? (chip.winmode.expanded ? UI.BarStyle.surfaceSelected : chip.containsMouse ? UI.BarStyle.surfaceHover : UI.BarStyle.surfaceHoverClear)
+                : chip.winmode.expanded || chip.containsMouse ? UI.BarStyle.tone(0.12) : UI.BarStyle.tone(0.07)
             border.width: chip.spaced ? 0 : 1
-            border.color: chip.winmode.expanded ? UI.Style.tone(0.10) : "transparent"
+            border.color: chip.winmode.expanded ? UI.BarStyle.tone(0.10) : "transparent"
             Behavior on color {
                 ColorAnimation { duration: UI.Style.hoverDuration }
             }
@@ -155,7 +155,7 @@ MouseArea {
                     name: "windowsapps"
                     size: mark.m
                     strokeWidth: 1.8
-                    color: UI.Style.ink
+                    color: UI.BarStyle.ink
                 }
 
                 // A ring of the bar's colour around the dot keeps it apart
@@ -172,6 +172,7 @@ MouseArea {
                     StatusDot {
                         anchors.centerIn: parent
                         level: chip.winmode.level
+                        dark: UI.BarStyle.dark
                     }
                 }
 
@@ -205,13 +206,14 @@ MouseArea {
                     size: 12 * chip.textScale
                     font.weight: UI.Style.weightSemiBold
                     lineHeight: 1.2
+                    color: UI.BarStyle.ink
                 }
 
                 UI.Label {
                     text: chip.winmode.stateText
                     size: 11 * chip.textScale
                     lineHeight: 1.2
-                    color: chip.winmode.level === "attention" ? Tones.dot("attention") : UI.Style.inkMuted
+                    color: chip.winmode.level === "attention" ? Tones.dot("attention", UI.BarStyle.dark) : UI.BarStyle.inkMuted
                 }
             }
         }

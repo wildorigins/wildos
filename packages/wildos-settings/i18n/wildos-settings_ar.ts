@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>اكتبها مرة أخرى</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>تشفير القرص</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5253,6 +5257,14 @@
             <translation>مع أكثر من شاشة</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>تثبيت المؤشر بين الشاشات</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>يمنع انزلاقه إلى الشاشة المجاورة دون قصد</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>شاشات متعددة</translation>
         </message>
@@ -5564,6 +5576,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>لون السمة فقط</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>يتوزع Wild OS هنا على أكثر من قرص، ولا يمكن تشفير ذلك إلا بتثبيته من جديد.</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>قسم بدء التشغيل ممتلئ أكثر من اللازم. أزل إصدارًا قديمًا من «النظام»، «قرص بدء التشغيل»، ثم عُد إلى هنا.</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>القرص ممتلئ تقريبًا. وفّر بعض المساحة ثم عُد إلى هنا.</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>بسبب طريقة تقسيم هذا القرص، لا يمكن تشفيره إلا بتثبيت Wild OS من جديد.</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>جارٍ تشفير هذا القرص، اكتمل %1%</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>جاهز لبدء التشفير</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>تشفير هذا القرص</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>واصل استخدام الكمبيوتر، وأعد تشغيله أو أوقفه متى شئت. سيُستأنف التشفير من حيث توقف.</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>يبدأ التشفير عند بدء التشغيل التالي، بعد أن تكتب كلمة مرور القرص الجديدة.</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>بدون التشفير، يمكن لأي شخص يأخذ هذا الكمبيوتر أو محرك أقراصه أن يقرأ ملفاتك. يمكنك مواصلة استخدام الكمبيوتر أثناء التشفير.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>تشغيل</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>إلغاء الأمر</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>إعادة التشغيل الآن</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>هل تريد تشفير هذا القرص؟</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>اختر كلمة مرور للقرص</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>احفظ مفتاح الاسترداد</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>انسخ ملفاتك احتياطيًا أولًا. يعيد التشفير كتابة كل ما على القرص، وإذا تعطل القرص أثناء ذلك فقد تفقد ما عليه.</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>ستكتب كلمة مرور في كل مرة يبدأ فيها تشغيل الكمبيوتر. إذا فقدت كلمة المرور ومفتاح الاسترداد معًا، فلن يستطيع أحد استعادة ملفاتك، ولا حتى نحن.</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>ستكتبها عند بدء تشغيل الكمبيوتر، قبل تسجيل الدخول. استخدم 8 أحرف على الأقل.</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>يفتح هذا المفتاح القرص إذا نسيت كلمة المرور. لن يظهر إلا الآن، لذا اكتبه على ورقة أو اطبعه، واحتفظ به بعيدًا عن الكمبيوتر.</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>أعد التشغيل عندما يناسبك. سيطلب بدء التشغيل التالي كلمة مرور القرص الجديدة.</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>التشفير متوقف</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>لم يتغير أي شيء على القرص.</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>لم يتغير شيء</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>ملفاتي منسوخة احتياطيًا</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>وصّل الشاحن أولًا.</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>كلمة مرور القرص الجديدة</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>اكتبها مرة أخرى</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>اكتب المجموعتين 3 و6 من نسختك، لا من الشاشة.</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>المجموعة 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>المجموعة 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>طباعة</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>مفتاح استرداد Wild OS</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>أُنشئ في %1.</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>هذا المفتاح يفتح القرص المشفّر وحده. احفظه بعيدًا عن الكمبيوتر، ويُفضّل في مكانين، ولا تصوّره.</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>جارٍ التحضير. يستغرق هذا دقيقة تقريبًا.</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>إنهاء</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>التالي</translation>
         </message>
     </context>
     <context>
@@ -15591,6 +15758,22 @@
             <source>Get the Android app</source>
             <translation>الحصول على تطبيق Android</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>متصل عبر شبكة VPN الخاصة بك، البطارية %1%</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>متصل عبر شبكة VPN الخاصة بك</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>اعرض الوكلاء على أحد الكمبيوترين واستخدمهم من الآخر</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>اعرض وكلاء هذا الكمبيوتر وأجب عنهم من هاتفك. شغّل هذا الخيار في تطبيق الهاتف أيضًا</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17916,14 +18099,6 @@
             <translation>لا شيء للقيام به هنا</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>تشفير القرص في مكانه غير متاح بعد</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>يمكن لأي شخص يأخذ هذا الكمبيوتر قراءة ما عليه. الخطوات التالية تظل مفيدة أثناء تشغيله، وإعادة تثبيت Wild OS مع تشغيل التشفير تحميه بالكامل.</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>الحالة</translation>
         </message>
@@ -17978,6 +18153,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>يحمي التشفير الكمبيوتر وهو بارد. أثناء السكون أو القفل يظل المفتاح في الذاكرة، وهذا ما يعالجه الإغلاق التام والسكون البارد لاحقًا.</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>يمكنك تشغيله من «الحماية المتقدمة»</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>يمكن لأي شخص يأخذ هذا الكمبيوتر أن يقرأ ما عليه. تظل الخطوات التالية مفيدة ما دام الكمبيوتر قيد التشغيل. لحمايته بالكامل، أغلق هذه النافذة واختر «تشفير هذا القرص».</translation>
         </message>
     </context>
     <context>
@@ -19553,10 +19736,6 @@
             <translation>أنت تشغّل Wild OS من وسائط التثبيت، لذا لا يوجد شيء مخزّن على هذا الكمبيوتر بعد. يُعرض التشفير عند التثبيت.</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>ملفاتك غير مشفّرة، لذا يمكن لأي شخص يملك محرك أقراص هذا الكمبيوتر قراءتها. لا يمكن إعداد التشفير إلا أثناء تثبيت Wild OS: لتشغيله، انسخ ملفاتك احتياطيًا ثم ثبّت Wild OS مرة أخرى مع تحديد «تشفير Wild OS».</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>جميع التحديثات الأمنية المتاحة لهذا الكمبيوتر مثبّتة.</translation>
         </message>
@@ -19691,6 +19870,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>كل ما يفحصه Wild OS سليم.</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>ملفاتك غير مشفّرة، لذا يمكن لأي شخص يحصل على محرك أقراص هذا الكمبيوتر أن يقرأها. يمكنك تشغيل التشفير من «الخصوصية والأمان»، «الحماية المتقدمة»، ومواصلة استخدام الكمبيوتر أثناء ذلك.</translation>
         </message>
     </context>
     <context>
@@ -23664,10 +23847,6 @@
             <translation>مقدار ما يظهر من سطح المكتب عبر شريط المهام</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>شغّل «تأثيرات الشفافية» في الإعدادات، التخصيص لاستخدام ذلك.</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23694,6 +23873,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>شريط مهام بهذا الصغر لا يتسع إلا للوقت</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>خلفية شريط المهام</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>أوقفها لترى الأيقونات والساعة فقط، مباشرة على سطح المكتب</translation>
         </message>
     </context>
     <context>

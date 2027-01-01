@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>Унесите је поново</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>Шифровање диска</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5244,6 +5248,14 @@
             <translation>Са више екрана</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>Задржи показивач између екрана</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>Спречава да случајно пређе на суседни екран</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>Више екрана</translation>
         </message>
@@ -5555,6 +5567,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>Само боја теме</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>Wild OS је на овом рачунару распоређен на више дискова, а то може да се шифрује само поновном инсталацијом.</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>Партиција за покретање је препуна. Уклоните неку стару верзију у одељку „Систем“, „Диск за покретање“, па поново погледајте овде.</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>Диск је скоро пун. Ослободите мало простора, па поново погледајте овде.</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>Због начина на који је овај диск подељен, може да се шифрује само поновном инсталацијом Wild OS-а.</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>Шифровање овог диска, готово %1%</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>Спремно за почетак шифровања</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>Шифруј овај диск</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>Наставите да користите рачунар и поново га покрените или искључите кад год желите. Шифровање се наставља тамо где је стало.</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>Почиње при следећем покретању, када унесете нову лозинку диска.</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>Без шифровања, свако ко узме овај рачунар или његов диск може да прочита ваше датотеке. Док шифровање траје, можете да користите рачунар.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Укључи</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Откажи</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Поново покрени сада</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>Желите ли да шифрујете овај диск?</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>Изаберите лозинку диска</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>Сачувајте кључ за опоравак</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>Прво направите резервну копију својих датотека. Све на диску се поново уписује, па ако се диск поквари док то траје, можете изгубити оно што је на њему.</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>Лозинку ћете уносити сваки пут када се рачунар покрене. Ако изгубите и лозинку и кључ за опоравак, нико не може да вам врати датотеке, па ни ми.</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>Уносићете је када се рачунар покрене, пре него што се пријавите. Користите најмање 8 знакова.</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>Њиме се отвара диск ако заборавите лозинку. Приказује се само сада, зато га запишите или одштампајте и чувајте даље од рачунара.</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>Поново покрените рачунар када вам одговара. При следећем покретању ће се тражити нова лозинка диска.</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>Шифровање је искључено</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>Ништа на диску није промењено.</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Ништа није промењено</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>Имам резервну копију својих датотека</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>Прво прикључите пуњач.</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>Нова лозинка диска</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>Унесите је поново</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>Унесите групе 3 и 6 из своје копије, не са екрана.</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>Група 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>Група 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Штампај</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Wild OS кључ за опоравак</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>Направљено %1.</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>Овај кључ сам отвара шифровани диск. Држите га далеко од рачунара, најбоље на два места, и немојте га фотографисати.</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>Припрема је у току. Ово траје око један минут.</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>Заврши</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Даље</translation>
         </message>
     </context>
     <context>
@@ -15567,6 +15734,22 @@
             <source>Get the Android app</source>
             <translation>Преузми апликацију за Android</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>Повезан преко вашег VPN-а, батерија %1%</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>Повезан преко вашег VPN-а</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>Прегледајте и користите агенте на једном рачунару са другог</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>Прегледајте агенте овог рачунара и одговорите им са телефона. Укључите то и у апликацији на телефону</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17871,14 +18054,6 @@
             <translation>Овде нема шта да се ради</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Шифровање постојећег диска још није доступно</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>Свако ко узме овај рачунар може да прочита шта је на њему. Следећи кораци и даље помажу док је укључен, а поновна инсталација система Wild OS са укљученим шифровањем га потпуно штити.</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>Стање</translation>
         </message>
@@ -17933,6 +18108,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Шифровање штити рачунар који је хладан. Када спава или је закључан, кључ је и даље у меморији, а то касније решавају Блокада и хладно спавање.</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Можете да га укључите у одељку „Напредна заштита“</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>Свако ко узме овај рачунар може да прочита оно што је на њему. Кораци који следе ипак помажу док је рачунар укључен. Да бисте га потпуно заштитили, затворите ово и изаберите „Шифруј овај диск“.</translation>
         </message>
     </context>
     <context>
@@ -19508,10 +19691,6 @@
             <translation>Wild OS покрећете са инсталационог медија, па на овом рачунару још ништа није сачувано. Шифровање се нуди при инсталацији.</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>Ваше датотеке нису шифроване, па свако ко има диск овог рачунара може да их прочита. Шифровање се може подесити само док је Wild OS инсталиран: да бисте га укључили, направите резервну копију датотека и поново инсталирајте Wild OS са означеном опцијом „Шифруј Wild OS“.</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Свако безбедносно ажурирање доступно за овај рачунар је инсталирано.</translation>
         </message>
@@ -19646,6 +19825,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Све што Wild OS проверава је у реду.</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>Ваше датотеке нису шифроване, па би свако ко има диск овог рачунара могао да их прочита. Шифровање можете да укључите у одељку „Приватност и безбедност“, „Напредна заштита“, и да користите рачунар док оно траје.</translation>
         </message>
     </context>
     <context>
@@ -23619,10 +23802,6 @@
             <translation>Колико се радне површине види кроз траку задатака</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>Укључите Ефекте провидности у Подешавања, Персонализација да бисте ово користили.</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23649,6 +23828,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>На тако малој траци задатака има места само за време</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>Позадина траке задатака</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>Искључите је да бисте видели само иконе и сат, директно на радној површини</translation>
         </message>
     </context>
     <context>

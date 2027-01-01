@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>Tai užtrunka ilgiau nei įprastai</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>Įveskite naują disko slaptažodį, kad pradėtumėte šifravimą</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>Palikite tuščią, kad paleistumėte nešifruodami</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

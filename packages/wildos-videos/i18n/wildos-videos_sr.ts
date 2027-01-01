@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sr">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>Паузирај</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Пусти</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>Дужина %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>Облик</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>Слободан облик</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>Изворно</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Откажи</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>Сачувај копију</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>Оквир за исецање</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>Тастери са стрелицама га померају. Са тастером Shift му мењају величину.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>%1 не може да се прочита, па копија није сачувана. Датотека је можда оштећена.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>Копија нема где да се сачува. Не може да се уписује ни у фасциклу овог видеа ни у вашу фасциклу са видео снимцима.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>У %1 нема довољно слободног простора за копију, па ништа није сачувано.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>Копија није могла да се сачува. Оригинал се није променио.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (исечено)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (исечено %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (скраћено)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (скраћено %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>Паузирај</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>Пусти</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>Изађи из целог екрана</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>Назад на %1</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>Сачувано као %1</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Скрати и исеци</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>Копија није сачувана</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>У реду</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>Прекинути чување копије?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>Није завршено, а затварање апликације га прекида. Оригинал се не мења.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>Прекини и затвори</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>Настави чување</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 више није ту. Можда је премештен или избрисан.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>Чување копије, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Откажи</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>Цео екран</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Скрати и исеци</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>Почетак, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>Крај, %1</translation>
         </message>
     </context>
     <context>

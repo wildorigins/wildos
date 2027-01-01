@@ -57,7 +57,7 @@ MouseArea {
             enabled: button.containsMouse
             ColorAnimation { duration: UI.Style.hoverDuration }
         }
-        color: button.pressed ? UI.Style.surfacePressed : button.indicator.expanded ? UI.Style.surfaceSelected : button.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+        color: button.pressed ? UI.BarStyle.surfacePressed : button.indicator.expanded ? UI.BarStyle.surfaceSelected : button.containsMouse ? UI.BarStyle.surfaceHover : UI.BarStyle.surfaceHoverClear
     }
 
     ColumnLayout {
@@ -69,6 +69,7 @@ MouseArea {
             Layout.alignment: Qt.AlignHCenter
             text: button.layout ? button.layout.language : ""
             size: button.textSize
+            color: UI.BarStyle.ink
         }
 
         UI.Label {
@@ -76,6 +77,7 @@ MouseArea {
             Layout.alignment: Qt.AlignHCenter
             text: button.layout ? button.layout.country : ""
             size: button.textSize
+            color: UI.BarStyle.ink
         }
     }
 }

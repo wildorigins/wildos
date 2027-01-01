@@ -15,7 +15,7 @@
   - Feature names are the module names: notifications, sms, telephony,
     clipboard, share, hotspot, camera, findmyphone, mpris, battery, approve,
     lock, presence, live, handoff, appstream, sync, backup, manage,
-    automations, screen.
+    automations, screen, ganger.
   - Times are milliseconds since the Unix epoch, as in Protocol v1.
   - Errors are org.wildos.Link.Error.<Name>: UnknownDevice, NotPaired,
     NotReachable, FeatureOff, NoPairing, Busy, Denied, InvalidArgument.
@@ -50,12 +50,19 @@
         charging         b
         lastSeen         x   time of its last packet or advert, 0 if never
         address          s   where it was last reached, empty before that
+        via              s   while reachable, "network", or "vpn" when the
+                             session runs over the person's own VPN; empty
+                             otherwise
+        ganger           b   its last word on having Ganger: a PC has it
+                             installed, a phone has it switched on
         formFactor       s   a PC's "laptop" or "desktop", or "android" for a
                              phone on Wild OS Link, from its identity
                              packet (empty for a phone or before it connected)
         identityKey      s   its Ed25519 public key, base64 (for wildos-link-approvers)
       A "desktop" is another Wild OS PC. Its switches start with clipboard,
-      share, presence and sync on and everything else off. Between two PCs
+      share, presence, sync and ganger on and everything else off. A phone's
+      has ganger on here too: the phone's own switch, off until its person
+      turns it on, decides. Between two PCs
       "notifications" on one side means that side's own notifications show
       on the other, so it is usable when either side has it on.
     -->
@@ -172,7 +179,9 @@
       usable with that device (FeatureOff otherwise; core types are always
       allowed). body is the packet's body as JSON text. Returns the packet
       id (its ms timestamp). NotReachable when no session is up: nothing is
-      queued, the caller decides.
+      queued, the caller decides. Ganger's own types (wildos.ganger.*) are
+      InvalidArgument: they only go over its socket (ganger.h), and one that
+      arrives is not in PacketReceived either.
     -->
     <method name="Send">
       <arg name="id" type="s" direction="in"/>

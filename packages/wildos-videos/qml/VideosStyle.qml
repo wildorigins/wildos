@@ -43,6 +43,12 @@ QtObject {
         const ss = (s < 10 ? "0" : "") + s;
         return h > 0 ? h + ":" + (m < 10 ? "0" : "") + m + ":" + ss : m + ":" + ss;
     }
+    // To a tenth of a second, for choosing where a copy starts and ends:
+    // "0:05.3".
+    function fine(seconds) {
+        const tenths = Math.max(0, Math.round(seconds * 10));
+        return time(Math.floor(tenths / 10)) + Qt.locale().decimalPoint + tenths % 10;
+    }
     // The thumbnails' lengths are written with two figures for minutes, as
     // the board does: "08:40", "24:12", "1:02:03".
     function length(seconds) {

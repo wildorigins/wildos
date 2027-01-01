@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>暂停</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>播放</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>长度 %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>形状</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>任意形状</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>原始比例</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>保存副本</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>裁剪框</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>方向键可移动裁剪框，按住 Shift 可调整大小。</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>无法读取 %1，因此未保存副本。文件可能已损坏。</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>没有可保存副本的位置。此视频所在的文件夹和你的“视频”文件夹都无法写入。</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>%1 中的可用空间不足以保存副本，因此未保存任何内容。</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>无法保存副本。原文件没有更改。</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (已裁剪)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (已裁剪 %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (已剪短)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (已剪短 %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>暂停</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>播放</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>退出全屏</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>返回到 %1</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>已保存为 %1</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>剪短和裁剪</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>副本未保存</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>确定</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>停止保存副本？</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>副本尚未完成，关闭应用会停止保存。原文件不会更改。</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>停止并关闭</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>继续保存</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 已不存在。它可能已被移动或删除。</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>正在保存副本，%1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>全屏</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>剪短和裁剪</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>开始，%1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>结束，%1</translation>
         </message>
     </context>
     <context>

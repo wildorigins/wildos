@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lt">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>Pristabdyti</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Groti</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>Trukmė %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>Forma</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>Laisva forma</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>Originali</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atšaukti</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>Įrašyti kopiją</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>Apkirpimo rėmelis</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>Rodyklių klavišai jį perkelia. Su Shift jie keičia jo dydį.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>Nepavyko perskaityti %1, todėl kopija neįrašyta. Failas gali būti sugadintas.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>Nėra kur įrašyti kopijos. Negalima rašyti nei į šio vaizdo įrašo aplanką, nei į jūsų vaizdo įrašų aplanką.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>%1 nepakanka laisvos vietos kopijai, todėl nieko neįrašyta.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>Nepavyko įrašyti kopijos. Originalas nepakito.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (apkirptas)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (apkirptas %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (sutrumpintas)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (sutrumpintas %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>Pristabdyti</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>Groti</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>Išeiti iš viso ekrano</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>Atgal į %1</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>Įrašyta kaip %1</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Trumpinti ir apkirpti</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>Kopija neįrašyta</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>Gerai</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>Nebeįrašyti kopijos?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>Ji nebaigta, o uždarius vaizdo įrašų programą bus nutraukta. Originalas nekeičiamas.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>Stabdyti ir užverti</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>Įrašyti toliau</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1 nebėra. Jis gali būti perkeltas arba ištrintas.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>Įrašoma kopija, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atšaukti</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>Visas ekranas</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>Trumpinti ir apkirpti</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>Pradžia, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>Pabaiga, %1</translation>
         </message>
     </context>
     <context>

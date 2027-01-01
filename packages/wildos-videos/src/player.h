@@ -50,6 +50,11 @@ class Player : public QObject
     Q_PROPERTY(bool muted READ muted WRITE setMuted NOTIFY mutedChanged)
     // "" for the file's own shape, or "16:9", "4:3", "21:9".
     Q_PROPERTY(QString aspect READ aspect WRITE setAspect NOTIFY aspectChanged)
+    // While a copy is being trimmed and cropped: the picture is in the
+    // file's own shape and without subtitles, whatever is chosen for
+    // watching, and moving about in it doesn't change where the video
+    // picks up next time.
+    Q_PROPERTY(bool editing READ editing WRITE setEditing NOTIFY editingChanged)
     // The videos beside the one playing: its folder's, or the ones opened
     // together (`queued`), which play one after the other.
     Q_PROPERTY(QStringList folderVideos READ folderVideos NOTIFY folderVideosChanged)
@@ -95,6 +100,8 @@ public:
     void setMuted(bool muted);
     QString aspect() const { return m_aspect; }
     void setAspect(const QString &aspect);
+    bool editing() const { return m_editing; }
+    void setEditing(bool editing);
     QStringList folderVideos() const { return m_folderVideos; }
     bool queued() const { return m_queued; }
     bool canNext() const;
@@ -113,6 +120,8 @@ public:
     Q_INVOKABLE void close();
     Q_INVOKABLE void seek(double seconds);
     Q_INVOKABLE void skip(double seconds);
+    // Pauses, and shows the picture before (-1) or after (1) this one.
+    Q_INVOKABLE void stepFrame(int direction);
     Q_INVOKABLE void next();
     Q_INVOKABLE void previous();
     Q_INVOKABLE void setAudioTrack(int id);
@@ -148,6 +157,7 @@ Q_SIGNALS:
     void volumeChanged();
     void mutedChanged();
     void aspectChanged();
+    void editingChanged();
     void folderVideosChanged();
     // A jump, for MPRIS's Seeked; in seconds.
     void seeked(double position);
@@ -191,6 +201,7 @@ private:
     int m_volume = 100;
     bool m_muted = false;
     QString m_aspect;
+    bool m_editing = false;
     QStringList m_folderVideos;
     QStringList m_queue;
     bool m_queued = false;

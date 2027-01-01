@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>Trwa to dłużej niż zwykle</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>Wpisz nowe hasło do dysku, aby rozpocząć szyfrowanie</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>Zostaw puste, aby uruchomić komputer bez szyfrowania</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

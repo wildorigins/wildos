@@ -68,9 +68,16 @@ class Theme : public QObject
     Q_PROPERTY(QColor taskbarTint READ taskbarTint NOTIFY themeChanged)
     // Settings > Personalisation > Taskbar > Transparency (wildosrc
     // [Taskbar] Transparency): 0 is solid, 100 the clearest, and 25 the
-    // glass as the theme gives it. With Transparency effects off Style
-    // makes the bar solid with everything else.
+    // glass as the theme gives it. While Transparency effects are off
+    // nothing blurs what is behind the bar, so that has a value of its own
+    // (TransparencyPlain), solid until someone moves the slider.
     Q_PROPERTY(int taskbarTransparency READ taskbarTransparency NOTIFY taskbarTransparencyChanged)
+    // Whether the taskbar has a background at all ([Taskbar] Background).
+    Q_PROPERTY(bool taskbarBackground READ taskbarBackground NOTIFY taskbarBackgroundChanged)
+    // Without one: whether the wallpaper behind the main display's taskbar
+    // is too light for white icons. The desktop says so, as the taskbar's
+    // window can't see what is behind it.
+    Q_PROPERTY(bool taskbarOnPale READ taskbarOnPale WRITE setTaskbarOnPale NOTIFY taskbarOnPaleChanged)
     // Settings > Personalisation > Transparency effects, which is KWin's blur
     // (kwinrc [Plugins] blurEnabled). Until someone chooses, KWin leaves it
     // off where the processor draws the desktop, and this says so. Style
@@ -110,6 +117,9 @@ public:
     bool hasTaskbarTint() const { return themeMode() && m_taskbarTint.isValid(); }
     QColor taskbarTint() const { return m_taskbarTint; }
     int taskbarTransparency() const { return m_taskbarTransparency; }
+    bool taskbarBackground() const { return m_taskbarBackground; }
+    bool taskbarOnPale() const;
+    void setTaskbarOnPale(bool pale);
     bool transparency() const { return m_transparency; }
     bool hasPanelTint() const { return themeMode() && m_panelTint.isValid(); }
     QColor panelTint() const { return m_panelTint; }
@@ -129,6 +139,8 @@ Q_SIGNALS:
     void strongerTextChanged();
     void themeChanged();
     void taskbarTransparencyChanged();
+    void taskbarBackgroundChanged();
+    void taskbarOnPaleChanged();
     void transparencyChanged();
 
 private:
@@ -164,6 +176,7 @@ private:
     QColor m_glass;
     QColor m_taskbarTint;
     int m_taskbarTransparency = 25;
+    bool m_taskbarBackground = true;
     bool m_transparency = true;
     QColor m_panelTint;
     QColor m_textOnAccent;

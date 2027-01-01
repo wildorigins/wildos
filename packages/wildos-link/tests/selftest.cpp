@@ -1,17 +1,31 @@
 // Checks the protocol pieces a working pairing alone does not prove.
+#include "../src/addresses.h"
 #include "../src/crypto.h"
+#include "../src/dialler.h"
 #include "../src/discovery.h"
 #include "../src/onetimecode.h"
 #include "../src/packet.h"
 #include "../src/pairing.h"
+#include "../src/service.h"
+#include "../src/store.h"
 #include "../src/texts.h"
+#include "../src/tlssocket.h"
 
-#include <QJsonArray>
+#include <QCoreApplication>
 #include <QDir>
+#include <QElapsedTimer>
+#include <QEventLoop>
+#include <QJsonArray>
 #include <QJsonObject>
+#include <QTcpServer>
+#include <QTcpSocket>
 #include <QTemporaryDir>
+#include <QTimer>
+
+#include <functional>
 
 #include <cstdio>
+#include <unistd.h>
 
 static int failures = 0;
 
@@ -21,8 +35,218 @@ static void check(bool ok, const char *what)
     failures += ok ? 0 : 1;
 }
 
-int main()
+static bool waitFor(const std::function<bool()> &condition, int ms)
 {
+    QElapsedTimer timer;
+    timer.start();
+    while (!condition() && timer.elapsed() < ms) {
+        QEventLoop loop;
+        QTimer::singleShot(10, &loop, &QEventLoop::quit);
+        loop.exec();
+    }
+    return condition();
+}
+
+// Everything on this PC's network interfaces, faked.
+static void checkAddresses()
+{
+    QJsonArray sent{QStringLiteral("127.0.0.1"), QStringLiteral("::1"), QStringLiteral("169.254.7.7"), QStringLiteral("fe80::1"), QStringLiteral("0.0.0.0"),
+                    QStringLiteral("224.0.0.1"), QStringLiteral("pc.example"), 7, QStringLiteral("192.168.1.5"), QStringLiteral("192.168.1.5")};
+    check(Addresses::accepted(sent) == QStringList{QStringLiteral("192.168.1.5")}, "of a device's addresses only ones it can be dialled at count, once");
+    for (int i = 1; i < 60; ++i) {
+        sent.append(QStringLiteral("100.64.0.%1").arg(i));
+    }
+    const QStringList taken = Addresses::accepted(sent);
+    check(taken.size() == 16 && taken.first() == QLatin1String("192.168.1.5") && taken.last() == QLatin1String("100.64.0.15"),
+          "and no more than the first 16");
+
+    QTemporaryDir sysfs;
+    const QDir net(sysfs.path());
+    const auto make = [&](const QString &name, const QString &file, const QByteArray &text) {
+        net.mkpath(name);
+        QFile out(net.filePath(name + QLatin1Char('/') + file));
+        out.open(QIODevice::WriteOnly);
+        out.write(text);
+    };
+    make(QStringLiteral("work"), QStringLiteral("uevent"), "DEVTYPE=wireguard\nINTERFACE=work\n");
+    make(QStringLiteral("corp"), QStringLiteral("tun_flags"), "0x1001\n");
+    make(QStringLiteral("vm7"), QStringLiteral("tun_flags"), "0x1002\n");
+    make(QStringLiteral("enp5s0"), QStringLiteral("uevent"), "INTERFACE=enp5s0\n");
+    const auto vpn = [&](const char *name) {
+        return Addresses::isVpn(QString::fromLatin1(name), sysfs.path());
+    };
+    check(vpn("tailscale0") && vpn("wg0") && vpn("tun0") && vpn("work") && vpn("corp"), "a tunnel is known by its name or its kind");
+    check(!vpn("enp5s0") && !vpn("vm7") && !vpn("wlan0"), "a network card is no tunnel, nor a virtual machine's");
+    bool inside = true;
+    for (const char *name : {"docker0", "br-0123", "veth1", "virbr0", "vnet3", "podman1", "lxcbr0", "waydroid0"}) {
+        inside = inside && Addresses::isInside(QString::fromLatin1(name), sysfs.path());
+    }
+    check(inside && !Addresses::isInside(QStringLiteral("enp5s0"), sysfs.path()), "containers and virtual machines are left out");
+    bool usable = Addresses::own().size() <= 16;
+    for (const QString &address : Addresses::own()) {
+        usable = usable && !QHostAddress(address).isLoopback() && !QHostAddress(address).isLinkLocal();
+    }
+    check(usable, "nor are loopback and link-local in this PC's own list");
+}
+
+static DeviceRecord recordOf(const Store &store, const QString &type)
+{
+    DeviceRecord record;
+    record.id = store.deviceId();
+    record.name = record.id.left(6);
+    record.type = type;
+    record.identityKey = store.identityPublic();
+    record.pairSecret = QByteArray(32, 's');
+    return record;
+}
+
+static void checkStore()
+{
+    QTemporaryDir folder;
+    QTemporaryDir otherFolder;
+    Store other(otherFolder.path(), false);
+    other.load();
+    {
+        Store store(folder.path(), false);
+        store.load();
+        store.add(recordOf(other, QStringLiteral("desktop")));
+        store.setAddresses(other.deviceId(), {QStringLiteral("192.168.1.5"), QStringLiteral("100.64.0.9")});
+        store.setGanger(other.deviceId(), true);
+    }
+    Store again(folder.path(), false);
+    again.load();
+    const DeviceRecord *record = again.device(other.deviceId());
+    check(record && record->addresses.size() == 2 && record->ganger, "a device's addresses and Ganger are kept between runs");
+    check(record && record->enabled.value(QStringLiteral("ganger")) && Store::defaultEnabled(QStringLiteral("ganger"), QStringLiteral("phone")),
+          "Ganger starts on, on a PC, for a PC and for a phone");
+    QTemporaryDir phoneFolder;
+    Store phone(phoneFolder.path(), false);
+    phone.setPhone(true);
+    phone.load();
+    phone.add(recordOf(other, QStringLiteral("desktop")));
+    check(!phone.device(other.deviceId())->enabled.value(QStringLiteral("ganger")), "and off on a phone, until it is switched on there");
+}
+
+// One port on several loopback addresses stands in for one PC's several
+// addresses.
+static void checkDialling()
+{
+    QTemporaryDir folders[3];
+    Store a(folders[0].path(), false);
+    Store b(folders[1].path(), false);
+    Store stranger(folders[2].path(), false);
+    a.load();
+    b.load();
+    stranger.load();
+    b.add(recordOf(a, QStringLiteral("desktop")));
+
+    // Takes the call and never says a word, as slow as an address gets.
+    QTcpServer dead;
+    dead.listen(QHostAddress(QStringLiteral("127.0.0.2")), 0);
+    const quint16 port = dead.serverPort();
+    Service there(&b, QStringLiteral("desktop"), port);
+    there.setListenAddress(QHostAddress(QStringLiteral("127.0.0.3")));
+    there.start(false);
+
+    QTcpServer imposter;
+    imposter.listen(QHostAddress(QStringLiteral("127.0.0.4")), port);
+    int called = 0;
+    int learned = 0;
+    QObject::connect(&imposter, &QTcpServer::newConnection, &imposter, [&] {
+        QTcpSocket *raw = imposter.nextPendingConnection();
+        auto *socket = new TlsSocket(&stranger, QStringLiteral("stranger"), &imposter);
+        const int fd = ::dup(int(raw->socketDescriptor()));
+        raw->deleteLater();
+        socket->setSocketDescriptor(fd);
+        ++called;
+        QObject::connect(socket, &TlsSocket::encrypted, &imposter, [&] {
+            ++learned;
+        });
+        socket->startServer();
+    });
+
+    a.add(recordOf(b, QStringLiteral("desktop")));
+    a.setAddress(b.deviceId(), QStringLiteral("127.0.0.2"));
+    a.setAddresses(b.deviceId(), {QStringLiteral("127.0.0.4"), QStringLiteral("127.0.0.3")});
+    QElapsedTimer timer;
+    timer.start();
+    Service here(&a, QStringLiteral("desktop"), 0);
+    here.setPeerPort(port);
+    here.setListenAddress(QHostAddress(QStringLiteral("127.0.0.5")));
+    here.start(false);
+    const bool met = waitFor([&] {
+        return !here.via(b.deviceId()).isEmpty() && !there.via(a.deviceId()).isEmpty();
+    }, 5000);
+    check(met && a.device(b.deviceId())->address == QLatin1String("127.0.0.3"), "past a dead address and somebody else's, the right one is found");
+    std::printf("     in %lld ms\n", timer.elapsed());
+    check(met && here.via(b.deviceId()) == QLatin1String("network") && !here.Device(b.deviceId()).value(QStringLiteral("address")).toString().isEmpty(),
+          "and is not taken for a VPN");
+    check(called == 1 && learned == 0, "whoever has the other address is hung up on before this PC shows its key");
+
+    bool reached = false;
+    bool failed = false;
+    Dialler only(&a, QStringLiteral("a"), b.identityPublic());
+    QObject::connect(&only, &Dialler::reached, &only, [&](TlsSocket *) {
+        reached = true;
+    });
+    QObject::connect(&only, &Dialler::failed, &only, [&] {
+        failed = true;
+    });
+    only.start({QStringLiteral("127.0.0.4")}, port);
+    waitFor([&] {
+        return failed || reached;
+    }, 5000);
+    check(failed && !reached && called == 2 && learned == 0, "the wrong key alone is refused");
+}
+
+static void checkHalfClose()
+{
+    QTemporaryDir folders[2];
+    Store a(folders[0].path(), false);
+    Store b(folders[1].path(), false);
+    a.load();
+    b.load();
+    QTcpServer server;
+    server.listen(QHostAddress::LocalHost, 0);
+    TlsSocket near(&a, QStringLiteral("a"));
+    TlsSocket far(&b, QStringLiteral("b"));
+    QByteArray asked;
+    const QByteArray answer = Crypto::randomBytes(5 * 1024 * 1024);
+    QByteArray got;
+    bool gone = false;
+    QObject::connect(&server, &QTcpServer::newConnection, &server, [&] {
+        QTcpSocket *raw = server.nextPendingConnection();
+        far.setSocketDescriptor(::dup(int(raw->socketDescriptor())));
+        raw->deleteLater();
+        far.startServer();
+    });
+    QObject::connect(&far, &TlsSocket::readyRead, &far, [&] {
+        asked += far.readAll();
+    });
+    QObject::connect(&far, &TlsSocket::readChannelFinished, &far, [&] {
+        far.write(answer);
+        far.disconnectFromHost();
+    });
+    QObject::connect(&near, &TlsSocket::encrypted, &near, [&] {
+        near.write("question");
+        near.finishWriting();
+    });
+    QObject::connect(&near, &TlsSocket::readyRead, &near, [&] {
+        got += near.readAll();
+    });
+    QObject::connect(&near, &TlsSocket::disconnected, &near, [&] {
+        gone = true;
+    });
+    near.connectToPeer(QStringLiteral("127.0.0.1"), server.serverPort(), b.identityPublic());
+    waitFor([&] {
+        return gone;
+    }, 10000);
+    check(asked == "question" && gone && got == answer, "one side can end its half and still be sent 5 MB");
+}
+
+int main(int argc, char *argv[])
+{
+    QCoreApplication app(argc, argv);
     Crypto::Key a = Crypto::generateX25519();
     Crypto::Key b = Crypto::generateX25519();
     const QByteArray transcript = Crypto::canonicalJson(QJsonArray{QJsonObject{{QStringLiteral("z"), 1}, {QStringLiteral("a"), 2}}});
@@ -116,6 +340,11 @@ int main()
     check(talk({QStringLiteral("MyBank")}) == talk({QStringLiteral("mybank")}) && talk({QStringLiteral("MyBank")}) != talk({QStringLiteral("60123")}),
           "a sender with a name has its own");
     check(talk({QStringLiteral("1"), QStringLiteral("2")}) == talk({QStringLiteral("2"), QStringLiteral("1")}), "a group is the same in any order");
+
+    checkAddresses();
+    checkStore();
+    checkDialling();
+    checkHalfClose();
 
     return failures == 0 ? 0 : 1;
 }

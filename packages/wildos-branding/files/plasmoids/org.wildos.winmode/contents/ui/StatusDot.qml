@@ -7,8 +7,9 @@ Item {
     id: dot
 
     property string level: ""
+    property bool dark: UI.Style.dark
     readonly property bool pulsing: level === "starting" || level === "updating"
-    readonly property color colour: Tones.dot(level)
+    readonly property color colour: Tones.dot(level, dark)
 
     implicitWidth: 8
     implicitHeight: 8

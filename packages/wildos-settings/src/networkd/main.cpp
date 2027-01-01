@@ -1068,6 +1068,21 @@ private:
             }
             parts.append(part);
         }
+        // Linked devices come in over the person's own VPN, and whether a
+        // tunnel is one shows in where it leads (settings-firewall).
+        for (const QNetworkInterface &tunnel : QNetworkInterface::allInterfaces()) {
+            const QString name = tunnel.name();
+            if (!(tunnel.flags() & QNetworkInterface::IsUp)
+                || (!name.startsWith(QLatin1String("tailscale"))
+                    && !readLines(QStringLiteral("/sys/class/net/%1/uevent").arg(name)).contains(QLatin1String("DEVTYPE=wireguard")))) {
+                continue;
+            }
+            QString part = name;
+            for (const QString &family : {QStringLiteral("-4"), QStringLiteral("-6")}) {
+                part += QLatin1Char(' ') + run(QStringLiteral("/usr/sbin/ip"), {family, QStringLiteral("route"), QStringLiteral("show"), QStringLiteral("table"), QStringLiteral("all"), QStringLiteral("dev"), name});
+            }
+            parts.append(part.simplified());
+        }
         parts.sort();
         const QString signature = parts.join(QLatin1Char('\n'));
 

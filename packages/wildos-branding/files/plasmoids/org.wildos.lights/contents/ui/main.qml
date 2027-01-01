@@ -21,6 +21,9 @@ PlasmoidItem {
     // still read as lit.
     readonly property color amber: UI.Style.dark ? "#ffb454" : "#a35f00"
     readonly property color green: UI.Style.dark ? "#5fd38d" : "#1d7a4c"
+    // The same on the bar, which can sit on the wallpaper itself.
+    readonly property color barAmber: UI.BarStyle.dark ? "#ffb454" : "#a35f00"
+    readonly property color barGreen: UI.BarStyle.dark ? "#5fd38d" : "#1d7a4c"
 
     // What camera-mic last reported. Not "state": Item has one.
     property var report: ({})

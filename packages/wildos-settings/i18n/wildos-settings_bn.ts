@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>আবার টাইপ করুন</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>ডিস্ক এনক্রিপশন</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5241,6 +5245,14 @@
             <translation>একাধিক ডিসপ্লে থাকলে</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>ডিসপ্লেগুলোর মাঝখানে পয়েন্টার আটকে রাখুন</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>ভুল করে পাশের ডিসপ্লেতে চলে যাওয়া বন্ধ করে</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>একাধিক ডিসপ্লে</translation>
         </message>
@@ -5552,6 +5564,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>শুধু থিমের রং</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>এখানে Wild OS একাধিক ডিস্কে ছড়িয়ে আছে, আর তা এনক্রিপ্ট করতে হলে আবার নতুন করে ইনস্টল করতে হবে।</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>স্টার্টআপ পার্টিশন অতিরিক্ত ভরে গেছে। "সিস্টেম", "স্টার্টআপ ডিস্ক"-এ গিয়ে একটি পুরোনো সংস্করণ সরান, তারপর এখানে আবার দেখুন।</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>ডিস্ক প্রায় ভরে গেছে। কিছু জায়গা খালি করে এখানে আবার দেখুন।</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>এই ডিস্ক যেভাবে ভাগ করা আছে, তাতে এটি এনক্রিপ্ট করতে হলে Wild OS আবার ইনস্টল করতে হবে।</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>এই ডিস্ক এনক্রিপ্ট হচ্ছে, %1% সম্পন্ন</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>এনক্রিপশন শুরুর জন্য প্রস্তুত</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>এই ডিস্ক এনক্রিপ্ট করুন</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>পিসি ব্যবহার করতে থাকুন, আর যখন ইচ্ছা রিস্টার্ট বা বন্ধ করুন। যেখানে থেমেছিল, সেখান থেকেই আবার চলবে।</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>পরের বার পিসি চালু হলে, আপনি নতুন ডিস্ক পাসওয়ার্ড লেখার পর এটি শুরু হবে।</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>এনক্রিপশন না থাকলে, কেউ এই পিসি বা এর ড্রাইভ নিয়ে গেলে আপনার ফাইল পড়তে পারবে। এনক্রিপশন চলার সময়ও আপনি পিসি ব্যবহার করতে পারবেন।</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>চালু করুন</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>বাতিল</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>এখনই রিস্টার্ট করুন</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>এই ডিস্ক এনক্রিপ্ট করবেন?</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>একটি ডিস্ক পাসওয়ার্ড ঠিক করুন</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>আপনার রিকভারি কী সংরক্ষণ করুন</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>আগে আপনার ফাইলের ব্যাকআপ নিন। এতে ডিস্কের সবকিছু নতুন করে লেখা হয়, আর কাজ চলার সময় ড্রাইভ নষ্ট হলে তাতে থাকা সবকিছু হারিয়ে যেতে পারে।</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>প্রতিবার পিসি চালু হলে আপনাকে একটি পাসওয়ার্ড লিখতে হবে। পাসওয়ার্ড আর রিকভারি কী দুটোই হারালে কেউ আপনার ফাইল ফিরিয়ে আনতে পারবে না, আমরাও না।</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>পিসি চালু হলে, সাইন ইন করার আগে এটি লিখতে হবে। অন্তত ৮টি অক্ষর ব্যবহার করুন।</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>পাসওয়ার্ড ভুলে গেলে এটি দিয়ে ডিস্ক খোলা যায়। এটি শুধু এখনই দেখানো হচ্ছে, তাই লিখে রাখুন বা প্রিন্ট করুন, আর পিসি থেকে দূরে রাখুন।</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>সুবিধামতো সময়ে রিস্টার্ট করুন। পরের বার চালু হলে আপনার নতুন ডিস্ক পাসওয়ার্ড চাওয়া হবে।</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>এনক্রিপশন বন্ধ আছে</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>ডিস্কের কিছুই বদলানো হয়নি।</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>কিছুই বদলানো হয়নি</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>আমার ফাইলের ব্যাকআপ নেওয়া আছে</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>আগে চার্জার লাগান।</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>নতুন ডিস্ক পাসওয়ার্ড</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>আবার টাইপ করুন</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>স্ক্রিন থেকে নয়, আপনার কপি থেকে 3 ও 6 নম্বর গ্রুপ টাইপ করুন।</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>গ্রুপ 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>গ্রুপ 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>প্রিন্ট করুন</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Wild OS রিকভারি কী</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>%1 তারিখে তৈরি।</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>এই কী একাই এনক্রিপ্ট করা ডিস্ক খোলে। এটি পিসি থেকে দূরে রাখুন, সম্ভব হলে দুই জায়গায়, এবং এর ছবি তুলবেন না।</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>প্রস্তুতি চলছে। এতে প্রায় এক মিনিট লাগে।</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>শেষ</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>পরেরটি</translation>
         </message>
     </context>
     <context>
@@ -15559,6 +15726,22 @@
             <source>Get the Android app</source>
             <translation>Android অ্যাপটি নিন</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>আপনার VPN-এর মাধ্যমে সংযুক্ত, ব্যাটারি %1%</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>আপনার VPN-এর মাধ্যমে সংযুক্ত</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>এক পিসির এজেন্টগুলো অন্য পিসি থেকে দেখুন ও ব্যবহার করুন</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>আপনার ফোন থেকে এই পিসির এজেন্টগুলো দেখুন ও উত্তর দিন। ফোনের অ্যাপেও এটি চালু করুন</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17856,14 +18039,6 @@
             <translation>এখানে কিছু করার নেই</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>যেখানে আছে সেখানেই ডিস্ক এনক্রিপ্ট করা এখনও উপলভ্য নয়</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>যে কেউ এই পিসি নিয়ে গেলে এতে যা আছে পড়তে পারবে। পরের ধাপগুলো পিসি চালু থাকাকালীন তবুও সাহায্য করে, আর এনক্রিপশন চালু রেখে Wild OS আবার ইনস্টল করলে এটি পুরোপুরি সুরক্ষিত হয়।</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>অবস্থা</translation>
         </message>
@@ -17918,6 +18093,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>এনক্রিপশন ঠান্ডা পিসিকে সুরক্ষা দেয়। স্লিপে বা লক থাকলে কী তখনও মেমরিতে থাকে, যা পরে লকডাউন ও ঠান্ডা স্লিপ ঠিক করে।</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>আপনি "উন্নত সুরক্ষা" থেকে এটি চালু করতে পারেন</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>কেউ এই পিসি নিয়ে গেলে এতে যা আছে তা পড়তে পারবে। পিসি চালু থাকা অবস্থায় পরের ধাপগুলি তবুও কাজে লাগে। পুরোপুরি সুরক্ষার জন্য এটি বন্ধ করে "এই ডিস্ক এনক্রিপ্ট করুন" বেছে নিন।</translation>
         </message>
     </context>
     <context>
@@ -19493,10 +19676,6 @@
             <translation>আপনি ইনস্টল মিডিয়া থেকে Wild OS চালাচ্ছেন, তাই এই কম্পিউটারে এখনও কিছু সংরক্ষিত নেই। ইনস্টলের সময় এনক্রিপশনের সুযোগ দেওয়া হয়।</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>আপনার ফাইল এনক্রিপ্টেড নয়, তাই এই কম্পিউটারের ড্রাইভ যার হাতে যাবে সে-ই তা পড়তে পারবে। এনক্রিপশন শুধু Wild OS ইনস্টল করার সময়ই চালু করা যায়: চালু করতে ফাইলের ব্যাকআপ নিন এবং “Encrypt Wild OS” টিক দিয়ে Wild OS আবার ইনস্টল করুন।</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>এই কম্পিউটারের জন্য উপলব্ধ সব নিরাপত্তা আপডেট ইনস্টল করা আছে।</translation>
         </message>
@@ -19631,6 +19810,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Wild OS যা যাচাই করে সবই ঠিক আছে।</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>আপনার ফাইল এনক্রিপ্ট করা নেই, তাই এই কম্পিউটারের ড্রাইভ যার হাতে যাবে সে-ই সেগুলি পড়তে পারবে। "গোপনীয়তা ও নিরাপত্তা", "উন্নত সুরক্ষা" থেকে এনক্রিপশন চালু করতে পারেন, আর কাজ চলার সময়ও পিসি ব্যবহার করতে পারবেন।</translation>
         </message>
     </context>
     <context>
@@ -23604,10 +23787,6 @@
             <translation>টাস্কবারের মধ্য দিয়ে ডেস্কটপের কতটা দেখা যায়</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>এটি ব্যবহার করতে সেটিংসে ব্যক্তিগতকরণের স্বচ্ছতার ইফেক্ট চালু করুন।</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23634,6 +23813,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>এত ছোট টাস্কবারে শুধু সময় দেখানোর জায়গা থাকে</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>টাস্কবারের ব্যাকগ্রাউন্ড</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>সরাসরি ডেস্কটপের ওপর শুধু আইকন আর ঘড়ি দেখতে এটি বন্ধ করুন</translation>
         </message>
     </context>
     <context>

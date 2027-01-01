@@ -3,13 +3,13 @@
 #include "callaudio.h"
 #include "packet.h"
 #include "service.h"
+#include "tlssocket.h"
 
 #include <QDBusConnection>
 #include <QDBusInterface>
 #include <QDBusReply>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QSslSocket>
 
 namespace
 {
@@ -141,8 +141,8 @@ void Telephony::startAudio(const QString &deviceId, const QString &callId, const
     if (onPhone) {
         return;
     }
-    m_service->openStream(deviceId, Packet::make(QStringLiteral("wildos.call.audio"), {{QStringLiteral("callId"), callId}}),
-                          [this, callId](QSslSocket *socket) {
+    m_service->openStream(deviceId, Packet::make(PacketType::CallAudio, {{QStringLiteral("callId"), callId}}),
+                          [this, callId](TlsSocket *socket) {
                               auto it = m_calls.find(callId);
                               if (!socket || it == m_calls.end()) {
                                   if (socket) {

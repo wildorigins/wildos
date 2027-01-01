@@ -58,6 +58,12 @@ QtObject {
         return EdgeConfig.enabled && !EdgeApp.editing && ids(edge).length > 0;
     }
 
+    // Whether anything on the edge can be seen.
+    function stackFilled(edge) {
+        const stack = edge === "top" ? topStack : edge === "bottom" ? bottomStack : edge === "left" ? leftStack : rightStack;
+        return stack.object !== null && stack.object.filled;
+    }
+
     // A change waiting to be applied (below).
     property var pending: null
 

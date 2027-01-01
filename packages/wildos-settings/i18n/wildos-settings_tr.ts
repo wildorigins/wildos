@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>Yeniden yazın</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>Disk şifreleme</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5238,6 +5242,14 @@
             <translation>Birden fazla ekranla</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>İşaretçiyi ekranlar arasında tut</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>Yanlışlıkla yandaki ekrana kaymasını önler</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>Birden fazla ekran</translation>
         </message>
@@ -5549,6 +5561,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>Yalnızca tema rengi</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>Wild OS bu bilgisayarda birden fazla diske yayılmış durumda ve bu ancak yeniden yükleme yapılarak şifrelenebilir.</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>Başlangıç bölümü çok dolu. “Sistem”, “Başlangıç diski” altında eski bir sürümü kaldırın ve buraya yeniden bakın.</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>Disk neredeyse dolu. Biraz yer açın ve buraya yeniden bakın.</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>Bu diskin bölümlenme biçimi nedeniyle disk ancak Wild OS yeniden yüklenerek şifrelenebilir.</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>Bu disk şifreleniyor, %%1 tamamlandı</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>Şifrelemeye başlamaya hazır</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>Bu diski şifrele</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>Bilgisayarı kullanmaya devam edin, istediğiniz zaman yeniden başlatın veya kapatın. Şifreleme kaldığı yerden devam eder.</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>Şifreleme, bir sonraki başlangıçta yeni disk parolanızı yazmanızın ardından başlar.</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>Şifreleme olmadan, bu bilgisayarı veya sürücüsünü alan herkes dosyalarınızı okuyabilir. Şifreleme sürerken bilgisayarı kullanmaya devam edebilirsiniz.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Aç</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>İptal</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Şimdi yeniden başlat</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>Bu disk şifrelensin mi?</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>Bir disk parolası seçin</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>Kurtarma anahtarınızı saklayın</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>Önce dosyalarınızı yedekleyin. Bu işlem diskteki her şeyi yeniden yazar ve bu sırada sürücü arızalanırsa içindekiler kaybolabilir.</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>Bilgisayar her başladığında bir parola yazacaksınız. Hem parolayı hem de kurtarma anahtarını kaybederseniz dosyalarınızı kimse geri getiremez, biz de getiremeyiz.</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>Bunu bilgisayar başladığında, oturum açmadan önce yazacaksınız. En az 8 karakter kullanın.</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>Parolayı unutursanız diski bu anahtar açar. Yalnızca şimdi gösteriliyor, bu yüzden bir yere yazın veya yazdırın ve bilgisayardan ayrı bir yerde saklayın.</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>Size uygun olduğunda yeniden başlatın. Bir sonraki başlangıçta yeni disk parolanız istenecek.</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>Şifreleme kapalı</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>Diskte hiçbir şey değiştirilmedi.</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Hiçbir şey değiştirilmedi</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>Dosyalarım yedeklendi</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>Önce şarj aletini takın.</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>Yeni disk parolası</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>Yeniden yazın</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>3. ve 6. grupları ekrandan değil, kopyanızdan yazın.</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>Grup 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>Grup 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Yazdır</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Wild OS kurtarma anahtarı</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>%1 tarihinde oluşturuldu.</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>Bu anahtar şifreli diski tek başına açar. Onu bilgisayardan uzakta, mümkünse iki yerde saklayın ve fotoğrafını çekmeyin.</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>Hazırlanıyor. Bu yaklaşık bir dakika sürer.</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>Bitir</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Sonraki</translation>
         </message>
     </context>
     <context>
@@ -15551,6 +15718,22 @@
             <source>Get the Android app</source>
             <translation>Android uygulamasını edinin</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>VPN'iniz üzerinden bağlı, pil %%1</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>VPN'iniz üzerinden bağlı</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>Bir bilgisayardaki aracıları diğerinden görün ve kullanın</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>Bu bilgisayarın aracılarını telefonunuzdan görün ve yanıtlayın. Telefondaki uygulamada da açın</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17841,14 +18024,6 @@
             <translation>Burada yapılacak bir şey yok</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Bir diski yerinde şifrelemek henüz kullanılamıyor</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>Bu bilgisayarı alan herkes üzerindekileri okuyabilir. Sonraki adımlar bilgisayar açıkken yine yardımcı olur ve Wild OS'u şifreleme açık olarak yeniden yüklemek onu tamamen korur.</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>Durum</translation>
         </message>
@@ -17903,6 +18078,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Şifreleme soğuk bir bilgisayarı korur. Uykudayken veya kilitliyken anahtar hâlâ bellektedir, bunu daha sonra Tam kilit ve soğuk uyku düzeltir.</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Bunu “Gelişmiş koruma” altında açabilirsiniz</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>Bu bilgisayarı alan herkes içindekileri okuyabilir. Sonraki adımlar, bilgisayar açıkken yine de işe yarar. Bilgisayarı tam olarak korumak için bunu kapatın ve “Bu diski şifrele” seçeneğini seçin.</translation>
         </message>
     </context>
     <context>
@@ -19478,10 +19661,6 @@
             <translation>Wild OS'u yükleme ortamından çalıştırıyorsunuz, bu yüzden bu bilgisayarda henüz hiçbir şey depolanmıyor. Şifreleme, yükleme sırasında sunulur.</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>Dosyalarınız şifrelenmemiş, bu yüzden bu bilgisayarın sürücüsüne sahip olan herkes bunları okuyabilir. Şifreleme yalnızca Wild OS yüklenirken ayarlanabilir: açmak için dosyalarınızı yedekleyin ve Wild OS'u “Wild OS'u şifrele” işaretli olarak yeniden yükleyin.</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Bu bilgisayar için sunulan tüm güvenlik güncelleştirmeleri yüklü.</translation>
         </message>
@@ -19616,6 +19795,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Wild OS'un denetlediği her şey yolunda.</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>Dosyalarınız şifreli değil, bu yüzden bu bilgisayarın sürücüsünü ele geçiren herkes onları okuyabilir. Şifrelemeyi “Gizlilik ve güvenlik”, “Gelişmiş koruma” altında açabilir ve işlem sürerken bilgisayarı kullanmaya devam edebilirsiniz.</translation>
         </message>
     </context>
     <context>
@@ -23589,10 +23772,6 @@
             <translation>Masaüstünün görev çubuğunun ne kadar arkasından göründüğü</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>Bunu kullanmak için Ayarlar, Kişiselleştirme bölümünde Saydamlık efektlerini açın.</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%%1</translation>
         </message>
@@ -23619,6 +23798,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>Bu kadar küçük bir görev çubuğuna yalnızca saat sığar</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>Görev çubuğu arka planı</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>Yalnızca simgeleri ve saati doğrudan masaüstünün üzerinde görmek için kapatın</translation>
         </message>
     </context>
     <context>

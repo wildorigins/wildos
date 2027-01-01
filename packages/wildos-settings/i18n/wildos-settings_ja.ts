@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>もう一度入力</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>ディスクの暗号化</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5238,6 +5242,14 @@
             <translation>複数のディスプレイがある場合</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>ディスプレイの境目でポインターを止める</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>誤って隣のディスプレイに移動するのを防ぎます</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>マルチ ディスプレイ</translation>
         </message>
@@ -5549,6 +5561,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>テーマの色のみ</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>この PC では Wild OS が複数のディスクにまたがっているため、暗号化するには再インストールが必要です。</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>起動パーティションの空きが足りません。[システム]、[起動ディスク] で古いバージョンを削除してから、もう一度ここを確認してください。</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>ディスクの空きがほとんどありません。空き領域を増やしてから、もう一度ここを確認してください。</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>このディスクの構成では、暗号化するには Wild OS の再インストールが必要です。</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>このディスクを暗号化しています、%1% 完了</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>暗号化を開始する準備ができました</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>このディスクを暗号化する</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>PC はそのまま使い続けることができ、再起動やシャットダウンもいつでもできます。暗号化は中断したところから再開します。</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>次回の起動時に、ディスクの新しいパスワードを入力すると始まります。</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>暗号化しないと、この PC やドライブを持ち去った人は誰でもファイルを読み取れます。暗号化の処理中も PC を使い続けることができます。</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>オンにする</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>キャンセル</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>今すぐ再起動</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>このディスクを暗号化しますか?</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>ディスクのパスワードを決めてください</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>回復キーを保管してください</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>先にファイルをバックアップしてください。この処理ではディスク上のすべてのデータを書き換えるため、途中でドライブが故障すると、中のデータが失われるおそれがあります。</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>PC を起動するたびにパスワードを入力します。パスワードと回復キーの両方をなくすと、ファイルは誰にも取り戻せません。Wild OS の開発元にもできません。</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>PC の起動時、サインインの前に入力します。8 文字以上にしてください。</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>パスワードを忘れたときに、このキーでディスクを開けます。表示されるのは今だけです。書き留めるか印刷して、PC とは別の場所に保管してください。</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>都合のよいときに再起動してください。次回の起動時に、ディスクの新しいパスワードの入力が必要です。</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>暗号化はオフです</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>ディスクの内容は何も変更されていません。</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>何も変更されませんでした</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>ファイルをバックアップしました</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>先に充電器を接続してください。</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>ディスクの新しいパスワード</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>もう一度入力</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>画面ではなく控えから、グループ 3 と 6 を入力してください。</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>グループ 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>グループ 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>印刷</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Wild OS 回復キー</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>作成日: %1。</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>このキーだけで暗号化されたディスクを開けます。PC から離れた場所、できれば 2 か所に保管し、写真は撮らないでください。</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>準備しています。1 分ほどかかります。</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>完了</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>次へ</translation>
         </message>
     </context>
     <context>
@@ -15551,6 +15718,22 @@
             <source>Get the Android app</source>
             <translation>Android アプリを入手</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>自分の VPN 経由で接続中、バッテリー %1%</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>自分の VPN 経由で接続中</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>一方の PC のエージェントを、もう一方の PC から確認して使えます</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>この PC のエージェントをスマートフォンから確認して返答できます。スマートフォンのアプリでもオンにしてください</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17841,14 +18024,6 @@
             <translation>ここで行うことはありません</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>ディスクをそのまま暗号化する機能はまだ利用できません</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>この PC を持ち去った人は誰でも中身を読み取れます。この後の手順は PC がオンの間は役立ちます。暗号化をオンにして Wild OS を再インストールすると、完全に保護されます。</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>状態</translation>
         </message>
@@ -17903,6 +18078,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>暗号化はコールド状態の PC を保護します。スリープ中やロック中はキーがまだメモリにあり、これは後でロックダウンとコールド スリープで解決します。</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>[高度な保護] でオンにできます</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>この PC を持ち去った人は誰でも中のデータを読み取れます。この後の手順は、PC の電源が入っている間は役に立ちます。完全に保護するには、この画面を閉じて [このディスクを暗号化する] を選んでください。</translation>
         </message>
     </context>
     <context>
@@ -19478,10 +19661,6 @@
             <translation>Wild OS をインストール メディアから実行しているため、この PC にはまだ何も保存されていません。暗号化はインストール時に選べます。</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>ファイルは暗号化されていないため、この PC のドライブがあれば誰でも読み取れます。暗号化は Wild OS のインストール時にのみ設定できます。オンにするには、ファイルをバックアップして、[Wild OS を暗号化する] にチェックを入れて Wild OS をもう一度インストールしてください。</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>この PC で利用できるセキュリティ更新プログラムはすべてインストールされています。</translation>
         </message>
@@ -19616,6 +19795,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Wild OS が確認する項目はすべて問題ありません。</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>ファイルが暗号化されていないため、このコンピューターのドライブを手に入れた人は誰でも読み取れます。暗号化は [プライバシーとセキュリティ]、[高度な保護] でオンにでき、処理中も PC を使い続けることができます。</translation>
         </message>
     </context>
     <context>
@@ -23589,10 +23772,6 @@
             <translation>タスクバー越しにデスクトップが透けて見える度合い</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>これを使うには、[設定]、[個人用設定] で透明効果をオンにしてください。</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23619,6 +23798,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>この大きさのタスクバーには時刻しか入りません</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>タスクバーの背景</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>オフにすると、アイコンと時計だけがデスクトップに直接表示されます</translation>
         </message>
     </context>
     <context>

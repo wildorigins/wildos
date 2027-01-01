@@ -156,7 +156,7 @@ MouseArea {
             { text: qsTr("Sign out"), icon: "sign-out", accessKey: "I", run: () => session.requestLogout(Sessions.SessionManagement.ConfirmationMode.Skip) }
         ];
         if (session.canSuspend) {
-            power.push({ text: qsTr("Sleep"), icon: "moon", accessKey: "S", run: () => session.suspend() });
+            power.push({ text: qsTr("Sleep"), icon: "moon", accessKey: "S", run: () => start.sleep() });
         }
         power.push({ text: start.updateWaiting ? qsTr("Update and shut down") : qsTr("Shut down"), icon: "power", accessKey: "U", run: () => start.shutDown() },
             { text: start.updateWaiting ? qsTr("Update and restart") : qsTr("Restart"), icon: "refresh", accessKey: "R", run: () => start.restart() });
@@ -215,10 +215,10 @@ MouseArea {
             dockedAlong: Math.round(40 * button.s)
             dockedAcross: dockedAlong
             dockedRadius: 8 * button.s
-            color: button.pressed ? Style.pressed
-                 : button.launcher.expanded ? Style.accentTint
-                 : button.containsMouse ? Style.hover
-                 : UI.Style.surfaceHoverClear
+            color: button.pressed ? UI.BarStyle.surfacePressed
+                 : button.launcher.expanded ? UI.BarStyle.accentAlpha(0.26, 0.20)
+                 : button.containsMouse ? UI.BarStyle.surfaceHover
+                 : UI.BarStyle.surfaceHoverClear
             Behavior on color {
                 ColorAnimation { duration: Style.hoverDuration }
             }
@@ -275,7 +275,7 @@ MouseArea {
     UI.BarIcon {
         parent: cell
         iconSize: Math.round(30 * button.s)
-        source: button.lightVariants.includes(Plasmoid.icon) && !UI.Style.dark ? Plasmoid.icon + "-light" : Plasmoid.icon
+        source: button.lightVariants.includes(Plasmoid.icon) && !UI.BarStyle.dark ? Plasmoid.icon + "-light" : Plasmoid.icon
         scale: button.logoScale
     }
 }

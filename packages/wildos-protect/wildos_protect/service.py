@@ -22,7 +22,7 @@ import dbus.mainloop.glib
 import dbus.service
 from gi.repository import GLib
 
-from . import check, steps, strength
+from . import check, encrypt, steps, strength
 
 log = logging.getLogger("wildos-protect")
 
@@ -85,6 +85,8 @@ class Service(dbus.service.Object):
         if conf.get("lockdown_password") == "on":
             steps.lockdown_engage()
         cold = conf.get("lockdown_cold", "keep-apps")
+        if cold == "hibernate" and encrypt.state():
+            cold = "keep-apps"
         if cold == "hibernate" and check.power()["hibernate"]:
             subprocess.Popen(["systemctl", "hibernate"])
         elif cold != "none":
@@ -142,6 +144,9 @@ def main():
     # A TPM key that needs nothing typed, kept in step with the start-up files.
     if "--reseal" in sys.argv:
         sys.exit(0 if steps.reseal(started="--started" in sys.argv) else 1)
+    # The rest of a disk whose encryption was turned on after installing.
+    if "--encrypt" in sys.argv:
+        sys.exit(steps.encrypt_work())
     if "--relock" in sys.argv:
         sys.exit(0 if steps.relock(keep_previous=True) else 1)
     dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)

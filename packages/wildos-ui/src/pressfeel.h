@@ -86,6 +86,8 @@ public:
     // still on its way up from the click, which left the menu a pixel or two
     // off for good.
     Q_INVOKABLE void settle();
+    // Where the pointer was last seen by any window of this app.
+    Q_INVOKABLE static QPointF pointer();
     static bool settled();
 
     struct Place {

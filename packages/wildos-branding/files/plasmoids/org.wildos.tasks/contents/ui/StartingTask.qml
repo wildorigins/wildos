@@ -74,7 +74,7 @@ Item {
             enabled: hover.hovered
             ColorAnimation { duration: Style.hoverDuration }
         }
-        color: hover.hovered ? Style.hover : UI.Style.surfaceHoverClear
+        color: hover.hovered ? Style.hover : UI.BarStyle.surfaceHoverClear
     }
 
     Highlight {

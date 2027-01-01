@@ -112,6 +112,7 @@ Q_SIGNALS:
     void onPaleChanged();
 
 private:
+    void keepFirstLayout();
     void read();
 
     KConfigWatcher::Ptr m_watcher;

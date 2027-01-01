@@ -24,7 +24,7 @@ import subprocess
 import sys
 import threading
 
-from . import check, startup, strength
+from . import check, encrypt, startup, strength
 
 STATE_DIR = os.environ.get("STATE_DIRECTORY", "/var/lib/wildos-protect")
 JOURNAL = os.path.join(STATE_DIR, "journal.json")
@@ -946,6 +946,42 @@ def step_decrypt(args: dict, progress) -> dict:
     raise StepError("Turning encryption off isn't available yet.")
 
 
+def step_encrypt_key(args: dict, progress) -> dict:
+    """The recovery key for a disk about to be encrypted, to save first."""
+    return {"key": new_recovery_key()}
+
+
+def step_encrypt(args: dict, progress) -> dict:
+    """Gets a PC that isn't encrypted ready; the next start begins it."""
+    password, recovery = args.get("password", ""), args.get("recovery", "")
+    if len(password) < 8 or "\n" in password or len(password.encode()) > 512:
+        raise StepError("Use at least 8 characters.")
+    if not RECOVERY_SHAPE.match(recovery):
+        raise StepError("The recovery key is missing.")
+    if encrypt.status(check.root_luks()["encrypted"]).get("stage") != "off":
+        raise StepError("The disk is encrypted already, or about to be.")
+    progress("encrypt", 0.1, "Preparing the disk")
+    try:
+        encrypt.prepare(password, recovery, lambda: _rebuild_initramfs(progress, "encrypt"))
+    except Exception:
+        encrypt.cancel(lambda: _rebuild_initramfs(progress, "encrypt"))
+        raise
+    return {"ok": True}
+
+
+def step_encrypt_cancel(args: dict, progress) -> dict:
+    try:
+        encrypt.cancel(lambda: _rebuild_initramfs(progress, "encrypt"))
+    except encrypt.Refused:
+        raise StepError("The disk is already being encrypted.") from None
+    return {"ok": True}
+
+
+def encrypt_work() -> int:
+    """The background job, run by wildos-encrypt.service."""
+    return encrypt.work(lambda: _rebuild_initramfs(lambda *a: None, "encrypt"), _alone(wait=True))
+
+
 def step_header_backup(args: dict, progress) -> dict:
     """A copy of the LUKS header on a drive the person picks."""
     device = _device()
@@ -981,6 +1017,9 @@ STEPS = {
     "lockdown": step_lockdown,
     "sleep-cold": step_sleep_cold,
     "header-backup": step_header_backup,
+    "encrypt-key": step_encrypt_key,
+    "encrypt": step_encrypt,
+    "encrypt-cancel": step_encrypt_cancel,
 }
 
 
@@ -988,6 +1027,9 @@ def apply(step: str, args: dict, progress) -> dict:
     fn = STEPS.get(step)
     if fn is None:
         raise StepError("Unknown step.")
+    # Keys can't be added or taken away until every block is done.
+    if encrypt.state() and step != "encrypt-cancel":
+        raise StepError("The disk is still being encrypted. Try again once that has finished.")
     if not _lock.acquire(blocking=False):
         raise StepError("Another step is still running.")
     try:
@@ -997,7 +1039,7 @@ def apply(step: str, args: dict, progress) -> dict:
         except StepError:
             resume_journal()
             raise
-        except (subprocess.SubprocessError, OSError, ValueError, KeyError) as e:
+        except (subprocess.SubprocessError, OSError, ValueError, KeyError, encrypt.Refused) as e:
             resume_journal()
             raise StepError("Something went wrong, so nothing was changed.") from e
     finally:

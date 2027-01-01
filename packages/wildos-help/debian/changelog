@@ -1,3 +1,40 @@
+wildos-help (0.1.17) trixie; urgency=medium
+
+  * The newest guides.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 23:28:11 +0000
+
+wildos-help (0.1.16) trixie; urgency=medium
+
+  * Linked devices: using Ganger from another PC or your phone, and
+    reaching your devices away from home over your own VPN.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 00:35:00 +0000
+
+wildos-help (0.1.15) trixie; urgency=medium
+
+  * The newest guides.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 22:53:46 +0000
+
+wildos-help (0.1.14) trixie; urgency=medium
+
+  * The newest guides.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 22:38:12 +0000
+
+wildos-help (0.1.13) trixie; urgency=medium
+
+  * The newest guides.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 22:24:19 +0000
+
+wildos-help (0.1.12) trixie; urgency=medium
+
+  * Finds the guide for encrypting after installing by more words.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 23:30:00 +0000
+
 wildos-help (0.1.11) trixie; urgency=medium
 
   * The newest guides.

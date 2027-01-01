@@ -249,3 +249,10 @@ RUN apt-get update \
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libmobi-dev libdjvulibre-dev \
     && rm -rf /var/lib/apt/lists/*
+
+# Protect this PC (wildos-protect) writes the header of a disk whose
+# encryption is turned on after installing with cryptsetup's library. Last, so
+# no layer above is built again.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libcryptsetup-dev \
+    && rm -rf /var/lib/apt/lists/*

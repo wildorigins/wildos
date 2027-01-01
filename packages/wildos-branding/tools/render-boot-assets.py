@@ -415,6 +415,14 @@ def jobs_for_scale(scale, dest):
     add("caret", (0, 0, 5, 20), '<rect width="1" height="20" fill="#ffffff"/>')
     add("bullet", BULLET_CANVAS, '<circle cx="5" cy="7" r="3" fill="#ffffff"/>')
 
+    # The first start after encryption is turned on in Settings.
+    add("prompt-begin", PROMPT_CANVAS,
+        text_el("Enter your new disk password to start encrypting", 14, 400, LABEL, -31))
+    add("prompt-begin-retry", PROMPT_CANVAS,
+        text_el("That password did not work. Try again.", 14, 400, LABEL, -31))
+    add("hint-begin", HINT_CANVAS,
+        text_el("Leave it empty to start without encrypting", 12, 400, MUTED, 74))
+
     hint = "Your files are encrypted until this is entered"
     row = 14 + 8 + text_width(hint, 12, 400)
     x0 = -row / 2

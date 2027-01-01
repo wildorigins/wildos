@@ -2,55 +2,70 @@
 
 #include "packet.h"
 
+#include <QHostAddress>
 #include <QObject>
 #include <QSslConfiguration>
 #include <QPointer>
 #include <QStringList>
 
 class QIODevice;
-class QSslSocket;
 class Store;
+class TlsSocket;
 
 // One TLS 1.3 session with a paired device, either way round. Each side
 // shows a self-signed certificate made from its identity key; after the
 // handshake the peer's key must be a paired device's, or the connection is
 // dropped. The first packet each way is wildos.identity (deviceName,
 // deviceType, protocolVersion, features: the modules this side has
-// switched on for that peer). A kdeconnect.ping every 30 seconds keeps it
+// switched on for that peer, addresses: where else this side can be
+// reached, ganger: whether Ganger is on this PC), sent again when any of it
+// changes. A kdeconnect.ping every 30 seconds keeps it
 // alive; 90 seconds of silence closes it.
 class Connection : public QObject
 {
     Q_OBJECT
 
 public:
-    Connection(QSslSocket *socket, Store *store, const QString &deviceName, const QString &deviceType, QObject *parent = nullptr);
+    Connection(TlsSocket *socket, Store *store, const QString &deviceName, const QString &deviceType, QObject *parent = nullptr);
     // The port this side listens on, sent in wildos.identity.
     void setListenPort(quint16 port) { m_listenPort = port; }
     // The port the peer listens on, from its identity, or 0.
     quint16 peerListenPort() const { return m_peerListenPort; }
+    // What this side says in wildos.identity beside the basics.
+    void setExtras(const QJsonObject &extras) { m_extras = extras; }
     // Server side only: a peer whose key is not paired is handed over
     // through strangerReady instead of being dropped, for a file offer
     // (offers.h). Off by default and on the phone.
     void setAcceptStrangers(bool accept) { m_acceptStrangers = accept; }
     // Hands the socket of a stream connection over to its handler; this
     // connection is finished with it.
-    QSslSocket *takeSocket();
+    TlsSocket *takeSocket();
     ~Connection() override;
 
     // Server side: the socket is already connected; start the handshake.
     void startServer();
-    // Client side: connect to host:port and start the handshake.
-    void startClient(const QString &host, quint16 port);
+    // Client side: the socket has reached the device and checked its key
+    // (Dialler).
+    void startClient();
 
     QString deviceId() const { return m_deviceId; }
     // This side dialled it (startClient).
     bool outgoing() const { return m_outgoing; }
     bool ready() const { return m_ready; }
     QString peerAddress() const;
+    QHostAddress localAddress() const;
+    // This session runs over a VPN.
+    bool overVpn() const { return m_overVpn; }
     int peerProtocolVersion() const { return m_peerProtocol; }
     QStringList peerFeatures() const { return m_peerFeatures; }
     // "laptop" or "desktop" from a PC's identity, empty from a phone.
     QString peerFormFactor() const { return m_peerFormFactor; }
+    // Where else the peer says it can be reached; empty from an older one.
+    QStringList peerAddresses() const { return m_peerAddresses; }
+    // A PC that has Ganger.
+    bool peerHasGanger() const { return m_peerHasGanger; }
+    // This PC's own "laptop" or "desktop".
+    static QString ownFormFactor();
 
     bool send(const Packet &packet);
     // Streams a payload the peer asked for on this connection, then
@@ -72,7 +87,8 @@ Q_SIGNALS:
     void packetReceived(const Packet &packet);
     // The peer opened this connection to fetch a payload (wildos.payload.fetch).
     void payloadRequested(qint64 packetId);
-    // The peer opened this connection for a live stream (wildos.call.audio).
+    // The peer opened this connection for a live stream (wildos.call.audio,
+    // wildos.ganger.stream).
     void streamRequested(const Packet &packet);
     // An unpaired peer finished the TLS handshake (setAcceptStrangers);
     // nothing has been read from it yet. Take the socket or close.
@@ -83,9 +99,8 @@ private:
     void onEncrypted();
     void readLines();
     void sendIdentity();
-    void configure();
 
-    QPointer<QSslSocket> m_socket;
+    QPointer<TlsSocket> m_socket;
     Store *m_store;
     QString m_deviceName;
     QString m_deviceType;
@@ -95,6 +110,10 @@ private:
     int m_peerProtocol = 0;
     QStringList m_peerFeatures;
     QString m_peerFormFactor;
+    QStringList m_peerAddresses;
+    QJsonObject m_extras;
+    bool m_peerHasGanger = false;
+    bool m_overVpn = false;
     qint64 m_lastHeard = 0;
     class QTimer *m_keepAlive = nullptr;
     bool m_payload = false;

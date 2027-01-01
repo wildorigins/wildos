@@ -146,7 +146,7 @@ PlasmoidItem {
                 enabled: button.containsMouse
                 ColorAnimation { duration: UI.Style.hoverDuration }
             }
-            color: button.pressed ? UI.Style.surfacePressed : button.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+            color: button.pressed ? UI.BarStyle.surfacePressed : button.containsMouse ? UI.BarStyle.surfaceHover : UI.BarStyle.surfaceHoverClear
         }
 
         InstallRing {

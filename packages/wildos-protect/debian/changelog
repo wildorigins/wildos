@@ -1,3 +1,15 @@
+wildos-protect (0.2.0) trixie; urgency=medium
+
+  * Encryption can be turned on after installing: a password and a recovery
+    key are made in Settings, the next start begins it, and the rest of the
+    disk is encrypted in the background while the PC is used.
+  * Until it is done the disk counts as not encrypted, and the PC neither
+    hibernates nor sleeps with the disk's key wiped. The work pauses while
+    the PC sleeps.
+  * Built for each processor: the step at start-up is a small C program.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 15:20:00 +0000
+
 wildos-protect (0.1.10) trixie; urgency=medium
 
   * No failed service at every start where the disk isn't encrypted (#792).

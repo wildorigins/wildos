@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>Zadajte ho znova</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>Šifrovanie disku</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5244,6 +5248,14 @@
             <translation>Pri viacerých obrazovkách</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>Podržať ukazovateľ medzi obrazovkami</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>Zabráni tomu, aby omylom prešiel na vedľajšiu obrazovku</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>Viacero obrazoviek</translation>
         </message>
@@ -5555,6 +5567,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>Len farba témy</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>Wild OS je tu rozložený na viacerých diskoch a také usporiadanie možno zašifrovať iba novou inštaláciou.</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>Spúšťací oddiel je príliš plný. Odstráňte starú verziu v časti Systém &gt; Spúšťací disk a pozrite sa sem znova.</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>Disk je takmer plný. Uvoľnite trochu miesta a pozrite sa sem znova.</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>Tento disk je rozdelený tak, že ho možno zašifrovať iba novou inštaláciou Wild OS.</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>Šifruje sa tento disk, hotovo %1 %</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>Všetko je pripravené na začatie šifrovania</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>Zašifrovať tento disk</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>Počítač používajte ďalej a reštartujte ho alebo vypnite, kedykoľvek chcete. Šifrovanie bude pokračovať tam, kde sa zastavilo.</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>Šifrovanie sa začne pri ďalšom spustení, keď zadáte nové heslo disku.</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>Bez šifrovania môže vaše súbory prečítať každý, kto vezme tento počítač alebo jeho disk. Počas šifrovania môžete počítač ďalej používať.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Zapnúť</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Zrušiť</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Reštartovať teraz</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>Zašifrovať tento disk?</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>Zvoľte si heslo disku</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>Uložte si obnovovací kľúč</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>Najprv si zálohujte súbory. Všetko na disku sa prepíše do zašifrovanej podoby, a ak disk počas toho zlyhá, môžete prísť o to, čo je na ňom.</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>Heslo budete zadávať pri každom spustení počítača. Ak stratíte heslo aj obnovovací kľúč, vaše súbory už nikto nezíska späť, ani my.</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>Budete ho zadávať pri spustení počítača, ešte pred prihlásením. Použite aspoň 8 znakov.</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>Kľúč otvorí disk, ak zabudnete heslo. Zobrazí sa iba teraz, preto si ho zapíšte alebo vytlačte a uschovajte ho mimo počítača.</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>Reštartujte, keď vám to bude vyhovovať. Pri ďalšom spustení sa vyžiada nové heslo disku.</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>Šifrovanie je vypnuté</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>Na disku sa nič nezmenilo.</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>Nič sa nezmenilo</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>Moje súbory sú zálohované</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>Najprv pripojte nabíjačku.</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>Nové heslo disku</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>Zadajte ho znova</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>Zadajte skupiny 3 a 6 zo svojej kópie, nie z obrazovky.</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>Skupina 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>Skupina 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Tlačiť</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Obnovovací kľúč Wild OS</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>Vytvorený %1.</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>Tento kľúč sám otvorí zašifrovaný disk. Uchovávajte ho ďaleko od počítača, ideálne na dvoch miestach, a nefoťte ho.</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>Pripravuje sa. Potrvá to asi minútu.</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>Dokončiť</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Ďalej</translation>
         </message>
     </context>
     <context>
@@ -15567,6 +15734,22 @@
             <source>Get the Android app</source>
             <translation>Získať aplikáciu pre Android</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>Pripojené cez vašu VPN, batéria %1 %</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>Pripojené cez vašu VPN</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>Sledujte a používajte agentov na jednom počítači z druhého</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>Sledujte agentov tohto počítača a odpovedajte im z telefónu. Zapnite to aj v aplikácii v telefóne</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17871,14 +18054,6 @@
             <translation>Tu nie je čo robiť</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Šifrovanie disku na mieste zatiaľ nie je k dispozícii</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>Ktokoľvek, kto vezme tento počítač, si môže prečítať, čo je na ňom. Nasledujúce kroky stále pomáhajú, kým je zapnutý, a preinštalovanie Wild OS so zapnutým šifrovaním ho ochráni úplne.</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>Stav</translation>
         </message>
@@ -17933,6 +18108,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>Šifrovanie chráni studený počítač. Keď spí alebo je uzamknutý, kľúč je stále v pamäti, a to neskôr riešia núdzové uzamknutie a studený spánok.</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Šifrovanie môžete zapnúť v časti Rozšírená ochrana</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>Každý, kto vezme tento počítač, môže prečítať, čo je v ňom. Nasledujúce kroky aj tak pomáhajú, kým je počítač zapnutý. Ak ho chcete chrániť úplne, zatvorte toto okno a vyberte „Zašifrovať tento disk“.</translation>
         </message>
     </context>
     <context>
@@ -19508,10 +19691,6 @@
             <translation>Wild OS spúšťate z inštalačného média, takže na tomto počítači zatiaľ nie je nič uložené. Šifrovanie sa ponúka pri inštalácii.</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>Vaše súbory nie sú šifrované, takže ich môže čítať každý, kto má disk tohto počítača. Šifrovanie sa dá nastaviť iba počas inštalácie Wild OS: ak ho chcete zapnúť, zálohujte svoje súbory a nainštalujte Wild OS znova so začiarknutým políčkom „Šifrovať Wild OS“.</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>Všetky dostupné aktualizácie zabezpečenia pre tento počítač sú nainštalované.</translation>
         </message>
@@ -19646,6 +19825,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Všetko, čo Wild OS kontroluje, je v poriadku.</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>Vaše súbory nie sú zašifrované, takže ich môže prečítať každý, kto má disk tohto počítača. Šifrovanie môžete zapnúť v časti Ochrana osobných údajov a zabezpečenie &gt; Rozšírená ochrana a počítač môžete počas neho ďalej používať.</translation>
         </message>
     </context>
     <context>
@@ -23619,10 +23802,6 @@
             <translation>Koľko z pracovnej plochy presvitá cez panel úloh</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>Ak to chcete použiť, zapnite Efekty priehľadnosti v časti Nastavenia, Prispôsobenie.</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1 %</translation>
         </message>
@@ -23649,6 +23828,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>Na taký malý panel úloh sa zmestí iba čas</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>Pozadie panela úloh</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>Po vypnutí uvidíte len ikony a hodiny priamo na pracovnej ploche</translation>
         </message>
     </context>
     <context>

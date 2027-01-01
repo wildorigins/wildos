@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>ใช้เวลานานกว่าปกติ</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>ป้อนรหัสผ่านดิสก์ใหม่ของคุณเพื่อเริ่มเข้ารหัส</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>เว้นว่างไว้เพื่อเริ่มเครื่องโดยไม่เข้ารหัส</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

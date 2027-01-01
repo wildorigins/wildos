@@ -1,5 +1,6 @@
 #include "discovery.h"
 
+#include "addresses.h"
 #include "crypto.h"
 #include "packet.h"
 #include "store.h"
@@ -106,7 +107,8 @@ void Discovery::sendToAll(const QByteArray &datagram)
             || (flags & QNetworkInterface::IsLoopBack)) {
             continue;
         }
-        if (staysInside(interface.name())) {
+        // The people at the far end of a VPN are not on this network.
+        if (staysInside(interface.name()) || Addresses::isVpn(interface.name())) {
             continue;
         }
         for (const QNetworkAddressEntry &entry : interface.addressEntries()) {

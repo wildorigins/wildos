@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>Ini mengambil masa lebih lama daripada biasa</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>Masukkan kata laluan cakera baharu anda untuk mula menyulitkan</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>Biarkan kosong untuk memulakan PC tanpa menyulitkan</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

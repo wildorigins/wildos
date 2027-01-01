@@ -2,7 +2,7 @@
 
 // Twenty widgets, more than any edge has room for.
 function file(id) {
-    return "Widget.qml";
+    return id === "hidden" ? "Hidden.qml" : "Widget.qml";
 }
 
 function ids() {

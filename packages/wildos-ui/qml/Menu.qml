@@ -133,11 +133,35 @@ T.Menu {
     property bool submenuPointed: false
     readonly property bool pointed: overRows.hovered || overPanel.hovered || submenuPointed || (opener?.hovered ?? false)
     property bool wasPointed: false
+    // The window a submenu opens in takes the pointer from the row under it,
+    // though it hasn't moved (#900). The pointer counts as still there
+    // until it is seen somewhere else.
+    property bool lostToWindow: false
+    property point appearedAt
+    function moved(): bool {
+        const at = PressOrigin.pointer();
+        return Math.hypot(at.x - appearedAt.x, at.y - appearedAt.y) > 8;
+    }
+    readonly property Timer appearing: Timer {
+        interval: 250
+    }
+    readonly property Timer seeing: Timer {
+        interval: 100
+        repeat: true
+        running: control.visible && control.lostToWindow
+        onTriggered: control.lostToWindow = !control.moved()
+    }
     onPointedChanged: {
+        lostToWindow = !pointed && appearing.running && !moved();
         wasPointed = wasPointed || pointed;
         tellOpener();
     }
     onVisibleChanged: {
+        lostToWindow = false;
+        if (visible) {
+            appearedAt = PressOrigin.pointer();
+            appearing.restart();
+        }
         wasPointed = visible && pointed;
         tellOpener();
     }
@@ -148,7 +172,7 @@ T.Menu {
     }
     readonly property Timer leaving: Timer {
         interval: 400
-        running: control.visible && control.opener !== null && control.wasPointed && !control.pointed
+        running: control.visible && control.opener !== null && control.wasPointed && !control.pointed && !control.lostToWindow
         onTriggered: control.close()
     }
 
@@ -181,6 +205,7 @@ T.Menu {
     onAboutToShow: {
         buildWaiting();
         PressOrigin.settle();
+        PressOrigin.pointer();
     }
     Connections {
         target: control.waiting ? Style : null

@@ -452,7 +452,7 @@ FocusScope {
         if (session.canSuspend) {
             entries.push({ text: qsTr("Sleep"), icon: "moon", run: () => {
                 launcher.close();
-                session.suspend();
+                launcher.sleep();
             } });
         }
         entries.push(

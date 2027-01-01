@@ -389,22 +389,74 @@ PlasmoidItem {
         showExtensions = String(filesView.value("ShowExtensions", false)) === "true";
     }
 
-    // Plain Shut down and Restart stay Plasma's; with an update waiting the
-    // helper also tells an update prepared for start-up which to do.
-    function shutDown(): void {
-        if (updateWaiting) {
-            executable.connectSource(updatePower + " shutdown");
-        } else {
-            session.requestShutdown(Sessions.SessionManagement.ConfirmationMode.Skip);
+    // Ganger may first ask about unfinished jobs (before-leaving). It then
+    // does the action itself. Whatever goes wrong with asking, the action
+    // goes ahead within a second.
+    property var leaving: null
+
+    readonly property WildOS.CommandSource beforeLeaving: WildOS.CommandSource {
+        onNewData: (sourceName, data) => {
+            disconnectSource(sourceName);
+            start.leave(data["exit code"] === 0);
         }
     }
 
-    function restart(): void {
-        if (updateWaiting) {
-            executable.connectSource(updatePower + " restart");
-        } else {
-            session.requestReboot(Sessions.SessionManagement.ConfirmationMode.Skip);
+    Timer {
+        id: leavingLimit
+        interval: 1000
+        onTriggered: start.leave(false)
+    }
+
+    function askThenLeave(action: string, update: bool, go: var): void {
+        if (leaving) {
+            return;
         }
+        leaving = go;
+        leavingLimit.start();
+        beforeLeaving.connectSource("/usr/libexec/wildos/before-leaving " + action + (update ? " update" : ""));
+    }
+
+    function leave(asking: bool): void {
+        const go = leaving;
+        if (!go) {
+            return;
+        }
+        leaving = null;
+        leavingLimit.stop();
+        beforeLeaving.connectedSources = [];
+        if (asking) {
+            start.close();
+        } else {
+            go();
+        }
+    }
+
+    // Plain Shut down and Restart stay Plasma's; with an update waiting the
+    // helper also tells an update prepared for start-up which to do.
+    function shutDown(): void {
+        const update = updateWaiting;
+        askThenLeave("shutdown", update, () => {
+            if (update) {
+                executable.connectSource(updatePower + " shutdown");
+            } else {
+                session.requestShutdown(Sessions.SessionManagement.ConfirmationMode.Skip);
+            }
+        });
+    }
+
+    function restart(): void {
+        const update = updateWaiting;
+        askThenLeave("restart", update, () => {
+            if (update) {
+                executable.connectSource(updatePower + " restart");
+            } else {
+                session.requestReboot(Sessions.SessionManagement.ConfirmationMode.Skip);
+            }
+        });
+    }
+
+    function sleep(): void {
+        askThenLeave("sleep", false, () => session.suspend());
     }
 
     function close(): void {

@@ -24,7 +24,9 @@ UI.AppWindow {
     // taken back. -1 when the toast offers nothing.
     property real resumedFrom: -1
     property bool startedOver: false
-    readonly property bool panelShown: watching && settings.panelOpen && !fullscreen && !pip
+    // The copy the toast offers to play.
+    property string savedCopy
+    readonly property bool panelShown: watching && settings.panelOpen && !fullscreen && !pip && !Player.editing
 
     rememberSize: !pip
     width: 1384
@@ -72,7 +74,18 @@ UI.AppWindow {
         pip = true;
         VideosApp.enterPictureInPicture(size);
     }
+    function edit() {
+        if (fullscreen) {
+            leaveFullscreen();
+        }
+        toast.hide();
+        stage.edit();
+    }
     function closeVideo() {
+        if (Player.editing) {
+            stage.stopEditing();
+            return;
+        }
         if (!watching || fullscreen || pip) {
             return;
         }
@@ -119,16 +132,43 @@ UI.AppWindow {
         function onFileChanged() {
             window.errorText = "";
             window.resumedFrom = -1;
+            window.savedCopy = "";
         }
         function onResumed(position) {
             window.resumedFrom = position;
+            window.savedCopy = "";
             window.startedOver = false;
             toast.show(qsTr("Playing from %1, where you left off").arg(VideosStyle.time(position)), qsTr("Start over"));
         }
     }
     Connections {
+        target: Cutter
+        function onSaved(path) {
+            stopDialog.close();
+            stage.kept = null;
+            window.resumedFrom = -1;
+            window.savedCopy = path;
+            toast.show(qsTr("Saved as %1").arg(path.slice(path.lastIndexOf("/") + 1)), stage.playText);
+        }
+        function onFailed(message) {
+            stopDialog.close();
+            failedDialog.text = message;
+            failedDialog.open();
+        }
+    }
+    onClosing: close => {
+        if (Cutter.saving) {
+            close.accepted = false;
+            stopDialog.open();
+        }
+    }
+    Connections {
         target: toast
         function onActionClicked() {
+            if (window.savedCopy.length > 0) {
+                Player.open(window.savedCopy);
+                return;
+            }
             if (window.resumedFrom < 0) {
                 return;
             }
@@ -145,7 +185,7 @@ UI.AppWindow {
 
     Shortcut {
         sequence: "Space"
-        enabled: window.watching
+        enabled: window.watching && !Player.editing
         onActivated: {
             toast.hide();
             Player.playPause();
@@ -154,7 +194,7 @@ UI.AppWindow {
     }
     Shortcut {
         sequence: "Left"
-        enabled: window.watching
+        enabled: window.watching && !Player.editing
         onActivated: {
             Player.skip(-10);
             stage.wake();
@@ -162,15 +202,32 @@ UI.AppWindow {
     }
     Shortcut {
         sequence: "Right"
-        enabled: window.watching
+        enabled: window.watching && !Player.editing
         onActivated: {
             Player.skip(10);
             stage.wake();
         }
     }
+    // One frame at a time, the keys mpv and YouTube use.
+    Shortcut {
+        sequence: ","
+        enabled: window.watching && !Player.editing
+        onActivated: {
+            Player.stepFrame(-1);
+            stage.wake();
+        }
+    }
+    Shortcut {
+        sequence: "."
+        enabled: window.watching && !Player.editing
+        onActivated: {
+            Player.stepFrame(1);
+            stage.wake();
+        }
+    }
     Shortcut {
         sequence: "Up"
-        enabled: window.watching
+        enabled: window.watching && !Player.editing
         onActivated: {
             Player.stepVolume(1);
             window.flash(qsTr("Volume %1%").arg(Player.volume));
@@ -178,7 +235,7 @@ UI.AppWindow {
     }
     Shortcut {
         sequence: "Down"
-        enabled: window.watching
+        enabled: window.watching && !Player.editing
         onActivated: {
             Player.stepVolume(-1);
             window.flash(qsTr("Volume %1%").arg(Player.volume));
@@ -186,7 +243,7 @@ UI.AppWindow {
     }
     Shortcut {
         sequence: "M"
-        enabled: window.watching
+        enabled: window.watching && !Player.editing
         onActivated: {
             Player.muted = !Player.muted;
             window.flash(Player.muted ? qsTr("Muted") : qsTr("Sound on"));
@@ -194,12 +251,12 @@ UI.AppWindow {
     }
     Shortcut {
         sequences: ["F", "F11"]
-        enabled: window.watching
+        enabled: window.watching && !Player.editing
         onActivated: window.toggleFullscreen()
     }
     Shortcut {
         sequence: "Escape"
-        enabled: window.watching
+        enabled: window.watching && !Player.editing
         onActivated: {
             if (toast.shown) {
                 toast.hide();
@@ -216,7 +273,7 @@ UI.AppWindow {
     // Linux, and a key listed twice never fires.
     Shortcut {
         sequences: ["Alt+Left", "Back"]
-        enabled: !window.fullscreen && !window.pip
+        enabled: !window.fullscreen && !window.pip && !Player.editing
         onActivated: {
             if (window.watching) {
                 window.closeVideo();
@@ -227,7 +284,7 @@ UI.AppWindow {
     }
     Shortcut {
         sequence: "["
-        enabled: window.watching
+        enabled: window.watching && !Player.editing
         onActivated: {
             Player.stepSpeed(-1);
             window.flash(qsTr("Speed %1").arg(VideosStyle.speed(Player.speed)));
@@ -235,7 +292,7 @@ UI.AppWindow {
     }
     Shortcut {
         sequence: "]"
-        enabled: window.watching
+        enabled: window.watching && !Player.editing
         onActivated: {
             Player.stepSpeed(1);
             window.flash(qsTr("Speed %1").arg(VideosStyle.speed(Player.speed)));
@@ -243,7 +300,7 @@ UI.AppWindow {
     }
     Shortcut {
         sequence: "C"
-        enabled: window.watching
+        enabled: window.watching && !Player.editing
         onActivated: {
             if (Player.subtitleTracks.length === 0) {
                 window.flash(qsTr("No subtitles"));
@@ -261,7 +318,7 @@ UI.AppWindow {
     }
     Shortcut {
         sequence: "N"
-        enabled: window.watching && Player.canNext
+        enabled: window.watching && !Player.editing && Player.canNext
         onActivated: Player.next()
     }
     Shortcut {
@@ -369,6 +426,7 @@ UI.AppWindow {
                     panelHidden: !settings.panelOpen
                     menuOpen: pictureMenu.opened || itemMenu.opened
                     errorText: window.errorText
+                    onEditRequested: window.edit()
                     onFullscreenRequested: window.toggleFullscreen()
                     onPipRequested: window.togglePip()
                     onPanelRequested: settings.panelOpen = true
@@ -381,9 +439,10 @@ UI.AppWindow {
                     }
                     onMenuRequested: (x, y) => {
                         itemMenu.entries = [
-                            { text: Player.playing ? qsTr("Pause") : qsTr("Play"), icon: Player.playing ? "media-pause" : "play", enabled: Player.loaded, run: () => Player.playPause() },
+                            { text: Player.playing ? qsTr("Pause") : stage.playText, icon: Player.playing ? "media-pause" : "play", enabled: Player.loaded, run: () => Player.playPause() },
                             { text: window.fullscreen ? qsTr("Leave full screen") : qsTr("Full screen"), icon: "fullscreen", shortcut: "F11", run: () => window.toggleFullscreen() },
                             { text: qsTr("Picture in picture"), enabled: Player.loaded, run: () => window.togglePip() },
+                            { text: qsTr("Trim and crop"), enabled: Player.loaded && Player.hasVideo, run: () => window.edit() },
                             { separator: true },
                             { text: qsTr("Speed"), submenu: window.speedEntries() },
                             { text: qsTr("Audio"), icon: "sound", submenu: window.audioEntries() },
@@ -456,7 +515,7 @@ UI.AppWindow {
     function videoMenu(path, item, x, y) {
         const watched = Positions.watched(path);
         itemMenu.entries = [
-            { text: path === Player.path ? qsTr("Playing") : qsTr("Play"), icon: "play", enabled: path !== Player.path, run: () => Player.open(path) },
+            { text: path === Player.path ? qsTr("Playing") : stage.playText, icon: "play", enabled: path !== Player.path, run: () => Player.open(path) },
             { text: qsTr("Show in Files"), icon: "open-folder", run: () => Library.showInFiles(path) },
             { separator: true },
             watched || Positions.progress(path) > 0
@@ -471,7 +530,47 @@ UI.AppWindow {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.horizontalCenterOffset: window.panelShown ? -165 : 0
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: window.watching ? Math.max(stage.controlsReach + 12, window.pip ? 0 : 110) : 110
+        anchors.bottomMargin: saveNote.anchors.bottomMargin + (saveNote.visible ? saveNote.height + 8 : 0)
+    }
+    SaveNote {
+        id: saveNote
+        anchors.horizontalCenter: toast.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: Player.editing ? 140 : window.watching ? Math.max(stage.controlsReach + 12, window.pip ? 0 : 110) : 110
+    }
+
+    UI.Dialog {
+        id: failedDialog
+        title: qsTr("The copy wasn't saved")
+        severity: "error"
+        buttons: [
+            UI.Button {
+                kind: "primary"
+                text: qsTr("OK")
+                onClicked: failedDialog.close()
+            }
+        ]
+    }
+    UI.Dialog {
+        id: stopDialog
+        title: qsTr("Stop saving the copy?")
+        text: qsTr("It isn't finished, and closing Videos stops it. The original isn't changed.")
+        severity: "question"
+        buttons: [
+            UI.Button {
+                kind: "primary"
+                text: qsTr("Stop and close")
+                onClicked: {
+                    Cutter.cancel();
+                    stopDialog.close();
+                    window.close();
+                }
+            },
+            UI.Button {
+                text: qsTr("Keep saving")
+                onClicked: stopDialog.close()
+            }
+        ]
     }
 
     // The menus off the controls open above them, right-aligned to the

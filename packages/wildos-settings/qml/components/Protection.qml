@@ -239,7 +239,7 @@ QtObject {
             if (v === "na") {
                 return { text: qsTr("You are running Wild OS from the install media, so nothing is stored on this computer yet. Encryption is offered when you install."), action: "" };
             }
-            return { text: qsTr("Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with \"Encrypt Wild OS\" ticked."), action: "" };
+            return { text: qsTr("Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done."), action: "" };
         case "updates":
             if (v === "current") {
                 return { text: qsTr("Every security update available for this computer is installed."), action: "" };

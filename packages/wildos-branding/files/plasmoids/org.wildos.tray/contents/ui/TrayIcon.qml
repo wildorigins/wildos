@@ -22,6 +22,7 @@ MouseArea {
     // In the overflow popup rather than on the bar, which changes where its
     // hover label goes.
     property bool inOverflow: false
+    readonly property var tokens: inOverflow ? UI.Style : UI.BarStyle
     readonly property bool showFocus: activeFocus && Nav.keyboard
     readonly property string title: model.Title || model.ToolTipTitle || ""
     // Where an app is told its icon is when it opens something without a
@@ -143,7 +144,7 @@ MouseArea {
             enabled: icon.containsMouse
             ColorAnimation { duration: UI.Style.hoverDuration }
         }
-        color: icon.pressed ? UI.Style.surfacePressed : icon.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+        color: icon.pressed ? icon.tokens.surfacePressed : icon.containsMouse ? icon.tokens.surfaceHover : icon.tokens.surfaceHoverClear
 
         UI.FocusRing {
             visible: icon.showFocus

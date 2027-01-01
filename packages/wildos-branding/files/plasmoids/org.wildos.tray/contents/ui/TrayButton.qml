@@ -45,9 +45,9 @@ MouseArea {
         dockedAlong: Math.round(30 * button.s)
         dockedAcross: Math.round(40 * button.s)
         dockedRadius: UI.Style.radiusSm * button.s
-        color: button.pressed ? UI.Style.surfacePressed
-            : button.checked ? UI.Style.surfaceSelected
-            : button.containsMouse ? UI.Style.surfaceHover : UI.Style.surfaceHoverClear
+        color: button.pressed ? UI.BarStyle.surfacePressed
+            : button.checked ? UI.BarStyle.surfaceSelected
+            : button.containsMouse ? UI.BarStyle.surfaceHover : UI.BarStyle.surfaceHoverClear
         Behavior on color {
             ColorAnimation { duration: UI.Style.hoverDuration }
         }
@@ -64,7 +64,7 @@ MouseArea {
         name: button.iconName
         size: Math.round(16 * button.s)
         strokeWidth: 2
-        color: UI.Style.iconInk
+        color: UI.BarStyle.iconInk
     }
 
     UI.Glyph {
@@ -73,7 +73,7 @@ MouseArea {
         width: Math.round(16 * button.s)
         height: Math.round(16 * button.s)
         path: button.glyph
-        color: UI.Style.iconInk
+        color: UI.BarStyle.iconInk
     }
 
     // Not over the popup the button has just opened.

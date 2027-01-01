@@ -5,6 +5,7 @@ data/wildos-cold usr/libexec/wildos
 data/wildos-protectd.service usr/lib/systemd/system
 data/wildos-cold@.service usr/lib/systemd/system
 data/wildos-sleep-cold usr/lib/systemd/system-sleep
+data/wildos-sleep-encrypt usr/lib/systemd/system-sleep
 data/org.wildos.Protect.service usr/share/dbus-1/system-services
 data/org.wildos.Protect.conf usr/share/dbus-1/system.d
 data/org.wildos.protect.policy usr/share/polkit-1/actions
@@ -17,3 +18,6 @@ data/wildos-protect-reseal.service usr/lib/systemd/system
 data/wildos-protect-started.service usr/lib/systemd/system
 data/wildos-protect-shut.service usr/lib/systemd/system
 data/dracut/95wildos-protect usr/lib/dracut/modules.d
+data/dracut/96wildos-encrypt usr/lib/dracut/modules.d
+data/wildos-encrypt.service usr/lib/systemd/system
+src/wildos-encrypt-start usr/libexec/wildos

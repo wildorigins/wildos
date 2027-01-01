@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>এতে স্বাভাবিকের চেয়ে বেশি সময় লাগছে</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>এনক্রিপশন শুরু করতে আপনার নতুন ডিস্ক পাসওয়ার্ড লিখুন</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>এনক্রিপ্ট না করে চালু করতে এটি খালি রাখুন</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

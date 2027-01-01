@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="th">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>หยุดชั่วคราว</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>เล่น</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>ความยาว %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>รูปทรง</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>รูปทรงอิสระ</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>ต้นฉบับ</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ยกเลิก</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>บันทึกสำเนา</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>กรอบครอบตัด</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>ปุ่มลูกศรใช้เลื่อนกรอบ กดร่วมกับ Shift เพื่อเปลี่ยนขนาด</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>อ่าน %1 ไม่ได้ จึงไม่ได้บันทึกสำเนา ไฟล์อาจเสียหาย</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>ไม่มีที่บันทึกสำเนา เขียนลงในโฟลเดอร์ของวิดีโอนี้และโฟลเดอร์วิดีโอของคุณไม่ได้</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>พื้นที่ว่างใน %1 ไม่พอสำหรับสำเนา จึงไม่ได้บันทึกอะไร</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>บันทึกสำเนาไม่ได้ ต้นฉบับไม่เปลี่ยนแปลง</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (ครอบตัดแล้ว)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (ครอบตัดแล้ว %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (ตัดแล้ว)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (ตัดแล้ว %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>หยุดชั่วคราว</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>เล่น</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>ออกจากโหมดเต็มหน้าจอ</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>กลับไปที่ %1</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>บันทึกเป็น %1 แล้ว</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>ตัดและครอบตัด</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>ไม่ได้บันทึกสำเนา</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>ตกลง</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>หยุดบันทึกสำเนาไหม</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>ยังไม่เสร็จ และการปิดแอปจะหยุดการบันทึก ต้นฉบับไม่เปลี่ยนแปลง</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>หยุดและปิด</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>บันทึกต่อ</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>ไม่มี %1 อีกแล้ว อาจถูกย้ายหรือลบ</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>กำลังบันทึกสำเนา %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ยกเลิก</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>เต็มหน้าจอ</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>ตัดและครอบตัด</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>จุดเริ่มต้น %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>จุดสิ้นสุด %1</translation>
         </message>
     </context>
     <context>

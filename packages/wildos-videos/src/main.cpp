@@ -7,6 +7,7 @@
 //
 // One instance: a second start hands its arguments to the running one.
 
+#include "cutter.h"
 #include "inhibitor.h"
 #include "library.h"
 #include "mpris.h"
@@ -108,13 +109,15 @@ int main(int argc, char *argv[])
     QObject::connect(&mpris, &Mpris::raiseRequested, videos, &VideosApp::showMain);
 
     // The screen stays on while a video plays, not while one is paused or
-    // only sound is playing.
+    // only sound is playing. The PC also stays awake until a copy is saved.
+    Cutter *cutter = Cutter::instance();
     Inhibitor inhibitor(&app);
-    auto inhibit = [player, &inhibitor] {
-        inhibitor.setActive(player->playing() && player->hasVideo());
+    auto inhibit = [player, cutter, &inhibitor] {
+        inhibitor.setActive((player->playing() && player->hasVideo()) || cutter->saving());
     };
     QObject::connect(player, &Player::playingChanged, &inhibitor, inhibit);
     QObject::connect(player, &Player::tracksChanged, &inhibitor, inhibit);
+    QObject::connect(cutter, &Cutter::savingChanged, &inhibitor, inhibit);
 
     // Declared before the engine, which only borrows it.
     Incubation incubation;

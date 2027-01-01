@@ -2,6 +2,87 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ko">
     <context>
+        <name>CopyEditor</name>
+        <message>
+            <source>Pause</source>
+            <translation>일시 중지</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>재생</translation>
+        </message>
+        <message>
+            <source>Length %1</source>
+            <translation>길이 %1</translation>
+        </message>
+        <message>
+            <source>Shape</source>
+            <translation>모양</translation>
+        </message>
+        <message>
+            <source>Any shape</source>
+            <translation>자유 형태</translation>
+        </message>
+        <message>
+            <source>Original</source>
+            <translation>원본</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>취소</translation>
+        </message>
+        <message>
+            <source>Save a copy</source>
+            <translation>사본 저장</translation>
+        </message>
+    </context>
+    <context>
+        <name>CropFrame</name>
+        <message>
+            <source>Crop frame</source>
+            <translation>자르기 틀</translation>
+        </message>
+        <message>
+            <source>The arrow keys move it. With Shift they change its size.</source>
+            <translation>화살표 키로 옮깁니다. Shift와 함께 누르면 크기가 바뀝니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Cutter</name>
+        <message>
+            <source>%1 couldn't be read, so no copy was saved. The file may be damaged.</source>
+            <translation>%1을(를) 읽을 수 없어 사본을 저장하지 않았습니다. 파일이 손상되었을 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>There's nowhere to save the copy. Neither this video's folder nor your Videos folder can be written to.</source>
+            <translation>사본을 저장할 곳이 없습니다. 이 동영상의 폴더와 동영상 폴더 모두에 쓸 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space in %1 for the copy, so nothing was saved.</source>
+            <translation>%1에 사본을 저장할 여유 공간이 부족하여 아무것도 저장하지 않았습니다.</translation>
+        </message>
+        <message>
+            <source>The copy couldn't be saved. The original hasn't changed.</source>
+            <translation>사본을 저장할 수 없습니다. 원본은 바뀌지 않았습니다.</translation>
+        </message>
+        <message>
+            <source>%1 (cropped)</source>
+            <translation>%1 (화면 자름)</translation>
+        </message>
+        <message>
+            <source>%1 (cropped %2)</source>
+            <translation>%1 (화면 자름 %2)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed)</source>
+            <translation>%1 (길이 줄임)</translation>
+        </message>
+        <message>
+            <source>%1 (trimmed %2)</source>
+            <translation>%1 (길이 줄임 %2)</translation>
+        </message>
+    </context>
+    <context>
         <name>FolderPanel</name>
         <message>
             <source>Queue</source>
@@ -132,10 +213,6 @@
             <translation>일시 중지</translation>
         </message>
         <message>
-            <source>Play</source>
-            <translation>재생</translation>
-        </message>
-        <message>
             <source>Leave full screen</source>
             <translation>전체 화면 종료</translation>
         </message>
@@ -223,6 +300,38 @@
             <source>Back to %1</source>
             <translation>%1(으)로 돌아가기</translation>
         </message>
+        <message>
+            <source>Saved as %1</source>
+            <translation>%1(으)로 저장됨</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>길이와 화면 자르기</translation>
+        </message>
+        <message>
+            <source>The copy wasn't saved</source>
+            <translation>사본이 저장되지 않았습니다</translation>
+        </message>
+        <message>
+            <source>OK</source>
+            <translation>확인</translation>
+        </message>
+        <message>
+            <source>Stop saving the copy?</source>
+            <translation>사본 저장을 중지할까요?</translation>
+        </message>
+        <message>
+            <source>It isn't finished, and closing Videos stops it. The original isn't changed.</source>
+            <translation>아직 끝나지 않았으며 앱을 닫으면 중지됩니다. 원본은 바뀌지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Stop and close</source>
+            <translation>중지하고 닫기</translation>
+        </message>
+        <message>
+            <source>Keep saving</source>
+            <translation>계속 저장</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -253,6 +362,17 @@
         <message>
             <source>%1 isn't there any more. It may have been moved or deleted.</source>
             <translation>%1이(가) 더 이상 없습니다. 이동했거나 삭제되었을 수 있습니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SaveNote</name>
+        <message>
+            <source>Saving a copy, %1%</source>
+            <translation>사본 저장 중, %1%</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>취소</translation>
         </message>
     </context>
     <context>
@@ -327,6 +447,21 @@
         <message>
             <source>Full screen</source>
             <translation>전체 화면</translation>
+        </message>
+        <message>
+            <source>Trim and crop</source>
+            <translation>길이와 화면 자르기</translation>
+        </message>
+    </context>
+    <context>
+        <name>TrimBar</name>
+        <message>
+            <source>Start, %1</source>
+            <translation>시작, %1</translation>
+        </message>
+        <message>
+            <source>End, %1</source>
+            <translation>끝, %1</translation>
         </message>
     </context>
     <context>

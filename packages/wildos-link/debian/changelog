@@ -1,3 +1,15 @@
+wildos-link (0.1.12) trixie; urgency=medium
+
+  * Linked devices also find each other away from home, over your own
+    Tailscale or WireGuard VPN.
+  * Ganger on one PC can be used from a linked PC, and from a linked phone
+    once it is switched on there.
+  * A PC checks who it has reached before it shows its own key.
+  * A linked device's address is always kept the plain way, also when the
+    device was the one that called.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 31 Dec 2026 21:30:00 +0000
+
 wildos-link (0.1.11) trixie; urgency=medium
 
   * The phone's notifications from a messenger that is connected in Messages

@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>Torna-la a escriure</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>Xifratge del disc</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5241,6 +5245,14 @@
             <translation>Amb més d'una pantalla</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>Retén el punter entre pantalles</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>Evita que passi a la pantalla del costat sense voler</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>Diverses pantalles</translation>
         </message>
@@ -5552,6 +5564,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>Només el color del tema</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>Aquí Wild OS està repartit en més d'un disc, i això només es pot xifrar tornant-lo a instal·lar.</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>La partició d'inici és massa plena. Elimina una versió antiga a «Sistema», «Disc d'inici», i torna a mirar aquí.</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>El disc és gairebé ple. Allibera una mica d'espai i torna a mirar aquí.</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>Per la manera com està organitzat aquest disc, només es pot xifrar tornant a instal·lar Wild OS.</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>S'està xifrant aquest disc, %1 % fet</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>A punt per començar a xifrar</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>Xifra aquest disc</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>Continua fent servir el PC, i reinicia'l o apaga'l quan vulguis. El xifratge continuarà on s'havia aturat.</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>Comença al pròxim inici, després que hagis escrit la contrasenya nova del disc.</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>Sense el xifratge, qualsevol que s'endugui aquest PC o la seva unitat pot llegir els teus fitxers. Pots continuar fent servir el PC mentre es xifra.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Activa</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancel·la</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Reinicia ara</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>Vols xifrar aquest disc?</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>Tria una contrasenya del disc</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>Desa la clau de recuperació</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>Fes primer una còpia de seguretat dels teus fitxers. El xifratge reescriu tot el que hi ha al disc i, si la unitat falla mentrestant, se'n podria perdre el contingut.</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>Escriuràs una contrasenya cada vegada que s'iniciï el PC. Si perds tant la contrasenya com la clau de recuperació, ningú no podrà recuperar els teus fitxers, nosaltres tampoc.</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>L'escriuràs quan s'iniciï el PC, abans d'iniciar la sessió. Fes servir com a mínim 8 caràcters.</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>Obre el disc si oblides la contrasenya. Només es mostra ara, així que apunta-la o imprimeix-la, i guarda-la lluny del PC.</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>Reinicia quan et vagi bé. El pròxim inici demanarà la contrasenya nova del disc.</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>El xifratge està desactivat</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>No s'ha canviat res al disc.</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>No s'ha canviat res</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>Tinc una còpia de seguretat dels meus fitxers</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>Primer connecta el carregador.</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>Contrasenya nova del disc</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>Torna-la a escriure</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>Escriu els grups 3 i 6 de la teva còpia, no de la pantalla.</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>Grup 3</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>Grup 6</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>Imprimeix</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Clau de recuperació de Wild OS</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>Creada el %1.</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>Aquesta clau obre el disc xifrat per si sola. Guarda-la lluny del PC, idealment en dos llocs, i no hi facis fotos.</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>S'està preparant. Triga cosa d'un minut.</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>Acaba</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>Següent</translation>
         </message>
     </context>
     <context>
@@ -15559,6 +15726,22 @@
             <source>Get the Android app</source>
             <translation>Obtén l'aplicació per a Android</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>Connectat a través de la teva VPN, bateria al %1%</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>Connectat a través de la teva VPN</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>Mira i fes servir els agents d'un PC des de l'altre</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>Mira els agents d'aquest PC i respon-los des del telèfon. Activa-ho també a l'aplicació del telèfon</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17856,14 +18039,6 @@
             <translation>Aquí no hi ha res a fer</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Encara no es pot xifrar un disc sense reinstal·lar</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>Qualsevol que s'emporti aquest PC pot llegir-ne el contingut. Els passos següents ajuden igualment mentre està encès, i reinstal·lar Wild OS amb el xifratge activat el protegeix del tot.</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>Estat</translation>
         </message>
@@ -17918,6 +18093,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>El xifratge protegeix un PC que està en fred. Suspès o bloquejat, la clau encara és a la memòria, i això és el que el Bloqueig total i la suspensió en fred solucionen més endavant.</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Pots activar-lo a «Protecció avançada»</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>Qualsevol que s'endugui aquest PC pot llegir el que hi ha. Els passos següents ajuden igualment mentre el PC està engegat. Per protegir-lo del tot, tanca això i tria «Xifra aquest disc».</translation>
         </message>
     </context>
     <context>
@@ -19493,10 +19676,6 @@
             <translation>Estàs executant Wild OS des del suport d'instal·lació, de manera que encara no hi ha res emmagatzemat en aquest ordinador. El xifratge s'ofereix en instal·lar.</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>Els teus fitxers no estan xifrats, de manera que qualsevol amb la unitat d'aquest ordinador els podria llegir. El xifratge només es pot configurar mentre s'instal·la Wild OS: per activar-lo, fes una còpia de seguretat dels fitxers i torna a instal·lar Wild OS amb «Xifra Wild OS» marcat.</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>S'han instal·lat totes les actualitzacions de seguretat disponibles per a aquest ordinador.</translation>
         </message>
@@ -19631,6 +19810,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Tot el que Wild OS comprova està en ordre.</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>Els teus fitxers no estan xifrats, així que qualsevol que tingui la unitat d'aquest ordinador els podria llegir. Pots activar el xifratge a «Privadesa i seguretat», «Protecció avançada», i continuar fent servir el PC mentre es xifra.</translation>
         </message>
     </context>
     <context>
@@ -23604,10 +23787,6 @@
             <translation>Quant de l'escriptori es veu a través de la barra de tasques</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>Activa els efectes de transparència a Configuració, Personalització per utilitzar-ho.</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23634,6 +23813,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>En una barra de tasques tan petita només hi cap l'hora</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>Fons de la barra de tasques</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>Desactiveu-lo per veure només les icones i el rellotge, directament sobre l'escriptori</translation>
         </message>
     </context>
     <context>

@@ -131,6 +131,14 @@
             <source>This is taking longer than usual</source>
             <translation>இதற்கு வழக்கத்தைவிட அதிக நேரம் ஆகிறது</translation>
         </message>
+        <message>
+            <source>Enter your new disk password to start encrypting</source>
+            <translation>குறியாக்கத்தைத் தொடங்க புதிய வட்டுக் கடவுச்சொல்லை உள்ளிடவும்</translation>
+        </message>
+        <message>
+            <source>Leave it empty to start without encrypting</source>
+            <translation>குறியாக்காமல் தொடங்க இதைக் காலியாக விடவும்</translation>
+        </message>
     </context>
     <context>
         <name>ColourPickerDialog</name>

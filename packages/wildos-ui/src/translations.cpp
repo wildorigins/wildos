@@ -12,6 +12,7 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QLocale>
 #include <QSet>
 #include <QTranslator>
@@ -44,7 +45,19 @@ void install(QCoreApplication *app, const QStringList &languages)
         if (cut > 0)
             packages.insert(file.left(cut));
     }
-    for (const QString &package : std::as_const(packages)) {
+    // Qt asks the last one installed first, and two packages with a file of the
+    // same name share its words: "Play" in Videos came out as Games has it.
+    // So a program's own come last, after the ones for the shared parts.
+    QStringList order(packages.cbegin(), packages.cend());
+    order.sort();
+    // Start and the taskbar, which run in Plasma's process, are wildos-branding's.
+    const QString program = QFileInfo(QCoreApplication::applicationFilePath()).fileName();
+    for (const QString &last : {QStringLiteral("wildos-ui"), program == QLatin1String("plasmashell") ? QStringLiteral("wildos-branding") : program}) {
+        if (order.removeAll(last) > 0) {
+            order.append(last);
+        }
+    }
+    for (const QString &package : std::as_const(order)) {
         // Tries fr_CA, then fr, in the order the languages are listed. The
         // apps are written in English, so one listed there ends the search.
         for (QString language : languages) {

@@ -4,6 +4,8 @@
 #include <QString>
 #include <QUrl>
 
+#include <functional>
+
 // What the Ctrl+Alt+Del screen does. Every action goes straight to the
 // service that owns it (logind, the display manager, the session manager)
 // rather than through the desktop shell, so it still works while the shell
@@ -82,10 +84,12 @@ private:
     void refresh();
     void lockSession();
     void logindSleep(const QString &method);
+    void askThenLeave(const QString &action, const std::function<void()> &go);
     void shutdownCall(const QString &kdeMethod, const QString &logindMethod);
 
     bool m_open = false;
     bool m_quitOnClose = false;
+    bool m_leaving = false;
     bool m_canSwitchUser = false;
     bool m_canSignOut = false;
     bool m_canSleep = false;

@@ -221,6 +221,8 @@ def firmware() -> dict:
 
 
 def check(runner: Runner = run) -> dict:
+    from . import encrypt
+
     started = time.monotonic()
     state = {
         "disk": root_luks(runner),
@@ -239,5 +241,9 @@ def check(runner: Runner = run) -> dict:
         "tpm_policy": {
                        "warning": read("/var/lib/wildos-protect/relock-failed") or None},
     }
+    state["encrypt"] = encrypt.status(state["disk"]["encrypted"])
+    # Until the last block is done, part of the disk can still be read.
+    if encrypt.state():
+        state["disk"]["encrypted"] = False
     state["seconds"] = round(time.monotonic() - started, 2)
     return state

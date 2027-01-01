@@ -1302,6 +1302,10 @@
             <source>Type it again</source>
             <translation>再輸入一次</translation>
         </message>
+        <message>
+            <source>Disk encryption</source>
+            <translation>磁碟加密</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -5238,6 +5242,14 @@
             <translation>有多部顯示器時</translation>
         </message>
         <message>
+            <source>Hold the pointer between displays</source>
+            <translation>在顯示器之間攔住指標</translation>
+        </message>
+        <message>
+            <source>Stops it slipping onto the next display by accident</source>
+            <translation>避免指標不小心滑到旁邊的顯示器</translation>
+        </message>
+        <message>
             <source>Multiple displays</source>
             <translation>多部顯示器</translation>
         </message>
@@ -5549,6 +5561,161 @@
         <message>
             <source>Theme colour only</source>
             <translation>僅主題色彩</translation>
+        </message>
+    </context>
+    <context>
+        <name>EncryptDiskCard</name>
+        <message>
+            <source>Wild OS is spread over more than one disk here, and that can only be encrypted by installing again.</source>
+            <translation>這部電腦上的 Wild OS 分布在多個磁碟上，只有重新安裝才能加密。</translation>
+        </message>
+        <message>
+            <source>The start-up partition is too full. Remove an old version under System, Start-up disk, and look here again.</source>
+            <translation>開機分割區空間不足。請在「系統」、「開機磁碟」中移除一個舊版本，然後再回到這裡查看。</translation>
+        </message>
+        <message>
+            <source>The disk is almost full. Free some space and look here again.</source>
+            <translation>磁碟快滿了。請釋出一些空間，然後再回到這裡查看。</translation>
+        </message>
+        <message>
+            <source>The way this disk is laid out can only be encrypted by installing Wild OS again.</source>
+            <translation>依照此磁碟目前的分割方式，只有重新安裝 Wild OS 才能加密。</translation>
+        </message>
+        <message>
+            <source>Encrypting this disk, %1% done</source>
+            <translation>正在加密此磁碟，已完成 %1%</translation>
+        </message>
+        <message>
+            <source>Ready to start encrypting</source>
+            <translation>已準備好開始加密</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk</source>
+            <translation>加密此磁碟</translation>
+        </message>
+        <message>
+            <source>Carry on using the PC, and restart or shut down whenever you like. It continues where it stopped.</source>
+            <translation>您可以繼續使用電腦，也可以隨時重新啟動或關機。加密會從中斷的地方繼續。</translation>
+        </message>
+        <message>
+            <source>It begins at the next start, once you've typed your new disk password.</source>
+            <translation>下次開機時，輸入新的磁碟密碼後就會開始加密。</translation>
+        </message>
+        <message>
+            <source>Without it, anyone who takes this PC or its drive can read your files. You can keep using the PC while it's done.</source>
+            <translation>如果不加密，任何拿走這部電腦或其磁碟機的人都能讀取您的檔案。加密期間，您可以繼續使用電腦。</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>開啟</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>立即重新啟動</translation>
+        </message>
+        <message>
+            <source>Encrypt this disk?</source>
+            <translation>要加密此磁碟嗎？</translation>
+        </message>
+        <message>
+            <source>Choose a disk password</source>
+            <translation>設定磁碟密碼</translation>
+        </message>
+        <message>
+            <source>Save your recovery key</source>
+            <translation>儲存您的復原金鑰</translation>
+        </message>
+        <message>
+            <source>Back up your files first. This rewrites everything on the disk, and a drive that fails while it's being done could lose what's on it.</source>
+            <translation>請先備份您的檔案。加密會重寫磁碟上的所有內容，如果磁碟機在這段期間故障，上面的內容可能會遺失。</translation>
+        </message>
+        <message>
+            <source>You'll type a password every time the PC starts. If you lose both the password and the recovery key, nobody can get your files back, us included.</source>
+            <translation>每次電腦開機時，您都需要輸入密碼。如果密碼和復原金鑰都遺失了，任何人都無法救回您的檔案，我們也不例外。</translation>
+        </message>
+        <message>
+            <source>You'll type it when the PC starts, before you sign in. Use at least 8 characters.</source>
+            <translation>電腦開機時，您需要在登入之前輸入此密碼。請至少使用 8 個字元。</translation>
+        </message>
+        <message>
+            <source>It opens the disk if you forget the password. It's shown only now, so write it down or print it, and keep it away from the PC.</source>
+            <translation>如果忘記密碼，可以用它開啟磁碟。它只會在此時顯示，請把它寫下來或列印出來，並與電腦分開存放。</translation>
+        </message>
+        <message>
+            <source>Restart when it suits you. The next start asks for your new disk password.</source>
+            <translation>請在方便時重新啟動。下次開機時會要求輸入新的磁碟密碼。</translation>
+        </message>
+        <message>
+            <source>Encryption is off</source>
+            <translation>加密已關閉</translation>
+        </message>
+        <message>
+            <source>Nothing on the disk was changed.</source>
+            <translation>磁碟上的內容沒有任何變更。</translation>
+        </message>
+        <message>
+            <source>Nothing was changed</source>
+            <translation>沒有變更任何內容</translation>
+        </message>
+        <message>
+            <source>My files are backed up</source>
+            <translation>我的檔案已備份</translation>
+        </message>
+        <message>
+            <source>Plug the charger in first.</source>
+            <translation>請先接上充電器。</translation>
+        </message>
+        <message>
+            <source>New disk password</source>
+            <translation>新的磁碟密碼</translation>
+        </message>
+        <message>
+            <source>Type it again</source>
+            <translation>再輸入一次</translation>
+        </message>
+        <message>
+            <source>Type groups 3 and 6 from your copy, not from the screen.</source>
+            <translation>請從您的複本 (而非螢幕) 輸入第 3 組和第 6 組。</translation>
+        </message>
+        <message>
+            <source>Group 3</source>
+            <translation>第 3 組</translation>
+        </message>
+        <message>
+            <source>Group 6</source>
+            <translation>第 6 組</translation>
+        </message>
+        <message>
+            <source>Print</source>
+            <translation>列印</translation>
+        </message>
+        <message>
+            <source>Wild OS recovery key</source>
+            <translation>Wild OS 復原金鑰</translation>
+        </message>
+        <message>
+            <source>Made on %1.</source>
+            <translation>建立於 %1。</translation>
+        </message>
+        <message>
+            <source>This key opens the encrypted disk on its own. Keep it away from the PC, ideally in two places, and don't photograph it.</source>
+            <translation>此金鑰本身就能解鎖加密磁碟。請遠離電腦存放，最好存放在兩處，而且不要拍照。</translation>
+        </message>
+        <message>
+            <source>Getting ready. This takes about a minute.</source>
+            <translation>正在準備。大約需要一分鐘。</translation>
+        </message>
+        <message>
+            <source>Finish</source>
+            <translation>完成</translation>
+        </message>
+        <message>
+            <source>Next</source>
+            <translation>下一步</translation>
         </message>
     </context>
     <context>
@@ -15551,6 +15718,22 @@
             <source>Get the Android app</source>
             <translation>取得 Android 應用程式</translation>
         </message>
+        <message>
+            <source>Connected over your VPN, battery %1%</source>
+            <translation>已透過您的 VPN 連線，電池 %1%</translation>
+        </message>
+        <message>
+            <source>Connected over your VPN</source>
+            <translation>已透過您的 VPN 連線</translation>
+        </message>
+        <message>
+            <source>See and use the agents on one PC from the other</source>
+            <translation>從一部電腦查看和使用另一部電腦上的代理程式</translation>
+        </message>
+        <message>
+            <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
+            <translation>在手機上查看並回覆這部電腦的代理程式。也請在手機的應用程式中開啟</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -17841,14 +18024,6 @@
             <translation>這裡沒有需要做的事</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>尚無法就地加密磁碟</translation>
-        </message>
-        <message>
-            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on, and reinstalling Wild OS with encryption switched on protects it fully.</source>
-            <translation>任何拿走這部電腦的人都能讀取其中的內容。後續步驟在開機時仍有幫助，而在開啟加密的情況下重新安裝 Wild OS 才能完整保護。</translation>
-        </message>
-        <message>
             <source>Status</source>
             <translation>狀態</translation>
         </message>
@@ -17903,6 +18078,14 @@
         <message>
             <source>Encryption protects a PC that is cold. Asleep or locked, the key is still in memory, which is what Lockdown and cold sleep fix later.</source>
             <translation>加密保護的是處於冷狀態的電腦。睡眠或鎖定時，金鑰仍在記憶體中，這正是之後由鎖定和冷睡眠處理的部分。</translation>
+        </message>
+        <message>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>您可以在「進階保護」中開啟</translation>
+        </message>
+        <message>
+            <source>Anyone who takes this PC can read what's on it. The steps that follow still help while it's on. To protect it fully, close this and choose Encrypt this disk.</source>
+            <translation>任何拿走這部電腦的人都能讀取其中的內容。在電腦開機時，接下來的步驟仍然有用。若要完整保護電腦，請關閉此頁面，然後選擇「加密此磁碟」。</translation>
         </message>
     </context>
     <context>
@@ -19478,10 +19661,6 @@
             <translation>您正從安裝媒體執行 Wild OS，因此這部電腦上尚未儲存任何內容。安裝時可選擇加密。</translation>
         </message>
         <message>
-            <source>Your files are not encrypted, so anyone with this computer's drive could read them. Encryption can only be set up while Wild OS is installed: to turn it on, back up your files and install Wild OS again with "Encrypt Wild OS" ticked.</source>
-            <translation>您的檔案未加密，因此任何取得這部電腦磁碟機的人都能讀取。加密只能在安裝 Wild OS 時設定：若要開啟，請備份您的檔案，然後勾選「Encrypt Wild OS」並重新安裝 Wild OS。</translation>
-        </message>
-        <message>
             <source>Every security update available for this computer is installed.</source>
             <translation>這部電腦可用的所有安全性更新都已安裝。</translation>
         </message>
@@ -19616,6 +19795,10 @@
         <message>
             <source>Everything Wild OS checks is in order.</source>
             <translation>Wild OS 檢查的所有項目都正常。</translation>
+        </message>
+        <message>
+            <source>Your files are not encrypted, so anyone with this computer's drive could read them. You can turn it on under Privacy and security, Advanced protection, and keep using the PC while it's done.</source>
+            <translation>您的檔案未加密，任何拿到這部電腦磁碟機的人都能讀取這些檔案。您可以在「隱私權與安全性」、「進階保護」中開啟加密，加密期間可以繼續使用電腦。</translation>
         </message>
     </context>
     <context>
@@ -23589,10 +23772,6 @@
             <translation>工作列能透出多少桌面畫面</translation>
         </message>
         <message>
-            <source>Turn on Transparency effects in Settings, Personalisation to use this.</source>
-            <translation>若要使用，請在「設定」的「個人化」中開啟「透明效果」。</translation>
-        </message>
-        <message>
             <source>%1%</source>
             <translation>%1%</translation>
         </message>
@@ -23619,6 +23798,14 @@
         <message>
             <source>A taskbar this small only has room for the time</source>
             <translation>工作列這麼小時只能顯示時間</translation>
+        </message>
+        <message>
+            <source>Taskbar background</source>
+            <translation>工作列背景</translation>
+        </message>
+        <message>
+            <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
+            <translation>關閉後，只會在桌面上直接顯示圖示和時鐘</translation>
         </message>
     </context>
     <context>
