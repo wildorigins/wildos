@@ -1,3 +1,9 @@
+wildos-branding (0.1.402) trixie; urgency=medium
+
+  * Quick settings has the power mode on laptops too, as a button beside the battery.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 23:55:46 +0000
+
 wildos-branding (0.1.401) trixie; urgency=medium
 
   * On-screen keyboard in Start opens Wild OS's keyboard (#958).

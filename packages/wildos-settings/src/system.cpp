@@ -1608,7 +1608,7 @@ void System::setTaskbarSize(int size)
 
 bool System::taskbarEdgeResize() const
 {
-    return taskbarGroup().readEntry("EdgeResize", true);
+    return taskbarGroup().readEntry("EdgeResize", false);
 }
 
 void System::setTaskbarEdgeResize(bool on)

@@ -1,3 +1,10 @@
+wildos-settings (0.1.418) trixie; urgency=medium
+
+  * The Ethernet section of Network and internet is filled in again with Qt 6.12.
+  * Dragging the taskbar to another size is off until turned on, and the input indicator is on.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 23:55:46 +0000
+
 wildos-settings (0.1.417) trixie; urgency=medium
 
   * Duplicated screens stay in step when one of them is changed (#962).

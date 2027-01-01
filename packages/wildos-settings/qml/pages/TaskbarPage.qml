@@ -74,9 +74,9 @@ PageScroll {
             description: System.taskbarSize < 46 ? qsTr("A taskbar this small only has room for the time")
                                                  : qsTr("The day of the week and the month written out") },
         { key: "BatteryPercent", title: qsTr("Show battery percentage"), description: qsTr("Beside the battery icon, on computers with a battery") },
-        // Off unless turned on, and like on Windows 11 only there with more
+        // On unless turned off, and like on Windows 11 only there with more
         // than one keyboard or typing method.
-        { key: "InputIndicator", title: qsTr("Show the input indicator"), description: qsTr("The keyboard language beside Wi-Fi and sound, when you have more than one") }
+        { key: "InputIndicator", fallback: true, title: qsTr("Show the input indicator"), description: qsTr("The keyboard language beside Wi-Fi and sound, when you have more than one") }
     ]
 
     // Wild OS's own icons in the taskbar corner, each on unless turned off,
@@ -747,11 +747,11 @@ PageScroll {
                         required property var modelData
                         title: modelData.title
                         description: modelData.description ?? ""
-                        status: page.taskbarOption(modelData.key) ? qsTr("On") : qsTr("Off")
+                        status: page.taskbarOption(modelData.key, modelData.fallback) ? qsTr("On") : qsTr("Off")
 
                         UI.Toggle {
                             anchors.verticalCenter: parent.verticalCenter
-                            checked: page.taskbarOption(optionRow.modelData.key)
+                            checked: page.taskbarOption(optionRow.modelData.key, optionRow.modelData.fallback)
                             Accessible.name: optionRow.modelData.title
                             onToggled: page.setTaskbarOption(optionRow.modelData.key, checked)
                         }

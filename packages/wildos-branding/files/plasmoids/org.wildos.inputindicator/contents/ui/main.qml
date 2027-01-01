@@ -7,8 +7,8 @@ import org.wildos.shell as WildOS
 
 // Windows 11's input indicator, left of Wi-Fi, sound and battery: the
 // keyboard language in use as a short label ("ENG" over "UK"), and a
-// flyout listing every keyboard and typing method to switch to. It is an
-// option (Settings > Personalisation > Taskbar, wildosrc [Taskbar]
+// flyout listing every keyboard and typing method to switch to. It can
+// be turned off (Settings > Personalisation > Taskbar, wildosrc [Taskbar]
 // InputIndicator), and like on Windows it takes no room with only one
 // keyboard. Win+Space switches too, with its own pop-up.
 PlasmoidItem {

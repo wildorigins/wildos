@@ -1,3 +1,9 @@
+wildos-shell (0.1.169) trixie; urgency=medium
+
+  * Dragging the taskbar to another size is off until turned on, and the input indicator is on.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 23:55:46 +0000
+
 wildos-shell (0.1.168) trixie; urgency=medium
 
   * Arranged windows skip minimised ones when they swap places (#960, 6y6oH).
