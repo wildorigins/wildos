@@ -682,6 +682,7 @@ UI.AppWindow {
                 target: null
                 enabled: win.zoom > 1
                 acceptedButtons: Qt.MiddleButton
+                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                 property point from
                 onActiveChanged: {
                     if (active) {

@@ -113,7 +113,7 @@ FocusScope {
                 heading: qsTr("No VPN set up yet")
                 explanation: qsTr("Your VPN provider gives you the details to add one in Settings.")
                 actionText: qsTr("Add a VPN")
-                onAction: page.quick.openSettings("network")
+                onAction: page.quick.openSettings("networkadvanced")
             }
         }
 
@@ -125,7 +125,7 @@ FocusScope {
             Layout.leftMargin: -4
             visible: list.visible
             text: qsTr("VPN settings")
-            onClicked: page.quick.openSettings("network")
+            onClicked: page.quick.openSettings("networkadvanced")
         }
     }
 }

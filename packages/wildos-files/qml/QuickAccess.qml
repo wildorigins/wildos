@@ -172,6 +172,7 @@ Column {
 
                 TapHandler {
                     acceptedButtons: Qt.RightButton | Qt.MiddleButton
+                    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                     onTapped: (point, button) => {
                         if (button === Qt.MiddleButton) {
                             quick.view.newTab(tile.url, false);

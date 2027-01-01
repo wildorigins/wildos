@@ -746,6 +746,7 @@ Item {
     TapHandler {
         id: middleTap
         acceptedButtons: Qt.MiddleButton
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
         gesturePolicy: TapHandler.ReleaseWithinBounds
         onTapped: task.newInstance()
     }
@@ -753,6 +754,7 @@ Item {
     // Windows opens the jump list when the right button comes up.
     TapHandler {
         acceptedButtons: Qt.RightButton
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
         gesturePolicy: TapHandler.ReleaseWithinBounds
         onTapped: task.tasksRoot.showMenu(task, false)
     }

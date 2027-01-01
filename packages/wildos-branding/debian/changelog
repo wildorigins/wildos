@@ -1,3 +1,12 @@
+wildos-branding (0.1.400) trixie; urgency=medium
+
+  * A tap on a touch screen no longer counts as a click of the right, middle
+    or back mouse button as well. Holding a finger opens the menu.
+  * The lock screen opens with a tap or a swipe on a touch screen.
+  * VPN settings in quick settings opens the page with the VPNs.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 18:50:34 +0000
+
 wildos-branding (0.1.399) trixie; urgency=medium
 
   * The malware check has a bug for its icon in the security panel.

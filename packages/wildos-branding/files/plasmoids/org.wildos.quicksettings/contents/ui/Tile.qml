@@ -155,6 +155,7 @@ Item {
         TapHandler {
             enabled: !tile.editing
             acceptedButtons: Qt.RightButton
+            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
             onTapped: eventPoint => tile.menuRequested(eventPoint.position.x, eventPoint.position.y)
         }
 

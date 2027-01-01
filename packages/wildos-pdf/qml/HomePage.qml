@@ -170,8 +170,11 @@ FocusScope {
                 transform: UI.Press { pressed: card.pressed }
                 Accessible.name: qsTr("Carry on reading %1").arg(home.carryOn.title ?? "")
                 onClicked: home.chosen(home.carryOn.url)
+                // Holding a finger on it opens its menu too.
+                onPressAndHold: home.menuRequested(home.carryOn, card, pressX, pressY)
                 TapHandler {
                     acceptedButtons: Qt.RightButton
+                    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                     onTapped: point => home.menuRequested(home.carryOn, card, point.position.x, point.position.y)
                 }
 

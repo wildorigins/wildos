@@ -987,6 +987,7 @@ UI.AppWindow {
 
         TapHandler {
             acceptedButtons: Qt.BackButton
+            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
             onTapped: window.goBack()
         }
     }

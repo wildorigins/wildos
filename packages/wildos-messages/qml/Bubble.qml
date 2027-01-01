@@ -56,8 +56,14 @@ Item {
         NumberAnimation { target: body; property: "scale"; from: 0.96; to: 1; duration: entrance.length; easing: entrance.ease }
     }
 
+    // Holding a finger on it opens its menu too.
+    TapHandler {
+        acceptedDevices: PointerDevice.TouchScreen
+        onLongPressed: bubble.menuWanted(point.position.x, point.position.y)
+    }
     TapHandler {
         acceptedButtons: Qt.RightButton
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
         onTapped: point => bubble.menuWanted(point.position.x, point.position.y)
     }
 

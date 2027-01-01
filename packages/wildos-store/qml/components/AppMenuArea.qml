@@ -10,6 +10,7 @@ TapHandler {
     property string appKey
 
     acceptedButtons: Qt.RightButton
+    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
     onTapped: point => {
         const item = handler.parent;
         const window = item ? item.Window.window : null;

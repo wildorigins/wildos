@@ -1466,6 +1466,7 @@ Rectangle {
                     }
                     TapHandler {
                         acceptedButtons: Qt.RightButton
+                        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                         // The press also moves the caret; Cut and Paste
                         // act on the selection it had, as in Outlook.
                         onPressedChanged: if (pressed) editorMenu.keepSelection()

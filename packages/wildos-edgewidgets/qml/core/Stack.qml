@@ -326,6 +326,7 @@ Item {
     TapHandler {
         enabled: stack.controller !== null
         acceptedButtons: Qt.RightButton
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
         onTapped: (point) => stack.controller.openMenu(stack.hostAt(point.position), point.position)
     }
 }

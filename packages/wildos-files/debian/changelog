@@ -1,3 +1,10 @@
+wildos-files (0.1.123) trixie; urgency=medium
+
+  * A tap on a touch screen no longer counts as a click of the right, middle
+    or back mouse button as well.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 18:50:34 +0000
+
 wildos-files (0.1.122) trixie; urgency=medium
 
   * Properties fits its window in every language: the tabs, buttons and long

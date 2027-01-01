@@ -1065,6 +1065,7 @@ Rectangle {
 
                 TapHandler {
                     acceptedButtons: Qt.RightButton
+                    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                     enabled: details.mail.fromAddress.indexOf("@") > 0
                     onTapped: eventPoint => {
                         // The name and picture, not the space beside them or

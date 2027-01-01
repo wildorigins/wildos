@@ -1,3 +1,10 @@
+wildos-settings (0.1.414) trixie; urgency=medium
+
+  * A tap on a touch screen no longer counts as a click of the right, middle
+    or back mouse button as well.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 18:50:34 +0000
+
 wildos-settings (0.1.413) trixie; urgency=medium
 
   * The sign-in page of public Wi-Fi opens again: the link was handed to a

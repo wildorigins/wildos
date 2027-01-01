@@ -1,3 +1,10 @@
+wildos-taskmanager (0.1.27) trixie; urgency=medium
+
+  * A tap on a touch screen no longer counts as a click of the right, middle
+    or back mouse button as well. Holding a finger opens the menu.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 18:50:34 +0000
+
 wildos-taskmanager (0.1.26) trixie; urgency=medium
 
   * Show me, in Start's search and Help, points at End task.

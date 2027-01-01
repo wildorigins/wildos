@@ -236,6 +236,7 @@ CardButton {
 
     TapHandler {
         acceptedButtons: Qt.RightButton
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
         onTapped: eventPoint => item.menuRequested(eventPoint.position.x, eventPoint.position.y)
     }
 
