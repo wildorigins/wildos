@@ -1,4 +1,0 @@
-# Qt's other headers no longer bring QElapsedTimer along.
-grep -rlw QElapsedTimer --include=*.cpp --include=*.h --include=*.cc . | while read -r f; do grep -q 'include *<\(QtCore/\)\?QElapsedTimer>' "$f" || sed -i '0,/^#include/s//#include <QElapsedTimer>\n&/' "$f"; done
-# QChar no longer takes an enum. The message was one meaningless character, show the translator's own text.
-sed -i 's/QChar(trengine->error())/trengine->errorString()/' core/libs/widgets/text/localizeselector.cpp

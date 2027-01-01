@@ -19,6 +19,12 @@ QT_TRANSLATE_NOOP("install-job", "The installer found no encrypted partition to 
 QT_TRANSLATE_NOOP("install-job", "cryptsetup could not add it to {}: {}");
 
 //: A result on the "This PC" page, as a short title.
+QT_TRANSLATE_NOOP("check-computer", "This USB stick is damaged");
+
+//: A result on the "This PC" page, explained.
+QT_TRANSLATE_NOOP("check-computer", "Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.");
+
+//: A result on the "This PC" page, as a short title.
 QT_TRANSLATE_NOOP("check-computer", "Windows is using BitLocker");
 
 //: A result on the "This PC" page, explained.

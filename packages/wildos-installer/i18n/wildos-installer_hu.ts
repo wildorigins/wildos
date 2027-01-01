@@ -1100,6 +1100,10 @@ A parancsnak nem volt kimenete.</translation>
             <source>Start over</source>
             <translation>Újrakezdés</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>A folytatáshoz készítsen új USB-meghajtót.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1284,6 +1288,16 @@ A parancsnak nem volt kimenete.</translation>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>Ez a számítógép legacy BIOS módban indul</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>Ez az USB-meghajtó sérült</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Néhány fájl nem olvasható rajta, ezért a telepítés meghiúsulna. Töltse le újra a Wild OS-t, és készítsen új meghajtót.</translation>
         </message>
     </context>
     <context>

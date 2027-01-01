@@ -6,7 +6,6 @@
 #include <exiv2/exiv2.hpp>
 
 #include <QBuffer>
-#include <QElapsedTimer>
 #include <QImageReader>
 #include <QImageWriter>
 #include <QSignalSpy>

@@ -1,10 +1,3 @@
-wildos-desktop (0.1.100) trixie; urgency=medium
-
-  * Restarting while new Wild OS apps are still downloading no longer holds
-    the PC up. With no internet that could take minutes.
-
- -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 20:25:00 +0000
-
 wildos-desktop (0.1.99) trixie; urgency=medium
 
   * Brave tells the desktop which box you are in when codes are filled in.

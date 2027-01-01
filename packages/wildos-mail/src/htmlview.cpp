@@ -1166,7 +1166,7 @@ void HtmlView::updateFind()
         QString line;
         collectWords(m_document->root(), QRectF(-100000, 0, 200000, m_contentHeight + 1), line);
         for (qsizetype at = line.indexOf(wanted); at >= 0; at = line.indexOf(wanted, at + wanted.size())) {
-            m_finds.append(Find{int(at), int(at + wanted.size()), {}});
+            m_finds.append({int(at), int(at + wanted.size()), {}});
         }
     }
     if (m_finds.size() != before) {

@@ -1,9 +1,3 @@
-wildos-remote (0.1.35) trixie; urgency=medium
-
-  * Built for Qt 6.12.
-
- -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 16:20:00 +0000
-
 wildos-remote (0.1.34) trixie; urgency=medium
 
   * Typing and clicking in the snippet window no longer reach the terminal

@@ -1100,6 +1100,10 @@ Komut çıktısı yok.</translation>
             <source>Start over</source>
             <translation>Baştan başla</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>Devam etmek için yeni bir USB bellek hazırlayın.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1284,6 +1288,16 @@ Komut çıktısı yok.</translation>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>Bu bilgisayar eski BIOS modunda başlıyor</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>Bu USB bellek hasarlı</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Üzerindeki bazı dosyalar okunamıyor, bu yüzden kurulum başarısız olurdu. Wild OS'i yeniden indirin ve yeni bir bellek hazırlayın.</translation>
         </message>
     </context>
     <context>

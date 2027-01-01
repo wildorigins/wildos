@@ -1102,6 +1102,10 @@ Käsul polnud väljundit.</translation>
             <source>Start over</source>
             <translation>Alusta otsast</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>Jätkamiseks tee uus USB-pulk.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1286,6 +1290,16 @@ Käsul polnud väljundit.</translation>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>See arvuti käivitub vanas BIOS-režiimis</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>See USB-pulk on vigane</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Mõnda faili sellel ei saa lugeda ja paigaldus nurjuks. Laadi Wild OS uuesti alla ja tee uus pulk.</translation>
         </message>
     </context>
     <context>

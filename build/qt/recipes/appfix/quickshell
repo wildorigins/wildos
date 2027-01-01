@@ -1,3 +1,0 @@
-printf '\n#include "workspace.hpp"\n#include "monitor.hpp"\n' >> src/x11/i3/ipc/controller.hpp
-printf '\n#include "qml.hpp"\n' >> src/services/pipewire/peak.hpp
-printf '\n#include "workspace.hpp"\n#include "monitor.hpp"\n#include "hyprland_toplevel.hpp"\n' >> src/wayland/hyprland/ipc/connection.hpp

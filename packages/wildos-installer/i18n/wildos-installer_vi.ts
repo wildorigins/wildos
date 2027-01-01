@@ -1100,6 +1100,10 @@ Không có đầu ra từ lệnh.</translation>
             <source>Start over</source>
             <translation>Bắt đầu lại</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>Hãy tạo USB mới để tiếp tục.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1284,6 +1288,16 @@ Không có đầu ra từ lệnh.</translation>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>PC này khởi động ở chế độ BIOS cũ</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>USB này bị hỏng</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Không đọc được một số tệp trên đó nên việc cài đặt sẽ thất bại. Hãy tải lại Wild OS và tạo USB mới.</translation>
         </message>
     </context>
     <context>

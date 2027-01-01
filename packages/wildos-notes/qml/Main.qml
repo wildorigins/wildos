@@ -184,7 +184,7 @@ UI.AppWindow {
     Shortcut {
         sequence: StandardKey.Print
         enabled: doc.open
-        onActivated: editor.printDocument()
+        onActivated: editor.print()
     }
 
     ColumnLayout {

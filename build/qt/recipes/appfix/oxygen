@@ -1,1 +1,0 @@
-sed -i 's/\(find_package(Qt6 .*COMPONENTS Widgets DBus Quick\))/\1 GuiPrivate)/' CMakeLists.txt; grep -q 'Quick GuiPrivate' CMakeLists.txt

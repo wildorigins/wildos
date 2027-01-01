@@ -1105,6 +1105,10 @@ There was no output from the command.</source>
             <source>Start over</source>
             <translation>Začať odznova</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>Ak chcete pokračovať, vytvorte nový USB kľúč.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1289,6 +1293,16 @@ There was no output from the command.</source>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>Tento počítač sa spúšťa v režime legacy BIOS</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>Tento USB kľúč je poškodený</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Niektoré súbory na ňom sa nedajú prečítať, takže by inštalácia zlyhala. Stiahnite Wild OS znova a vytvorte nový kľúč.</translation>
         </message>
     </context>
     <context>

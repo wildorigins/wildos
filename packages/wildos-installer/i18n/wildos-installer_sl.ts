@@ -1106,6 +1106,10 @@ Ukaz ni vrnil nobenega izhoda.</translation>
             <source>Start over</source>
             <translation>Začni znova</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>Za nadaljevanje naredite nov ključ USB.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1290,6 +1294,16 @@ Ukaz ni vrnil nobenega izhoda.</translation>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>Ta računalnik se zažene v načinu legacy BIOS</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>Ta ključ USB je poškodovan</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Nekaterih datotek na njem ni mogoče prebrati, zato namestitev ne bi uspela. Znova prenesite Wild OS in naredite nov ključ.</translation>
         </message>
     </context>
     <context>

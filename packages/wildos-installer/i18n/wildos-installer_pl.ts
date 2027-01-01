@@ -1104,6 +1104,10 @@ W wyniku polecenia nie ma żadnego rezultatu.</translation>
             <source>Start over</source>
             <translation>Zacznij od początku</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>Aby kontynuować, przygotuj nową pamięć USB.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1288,6 +1292,16 @@ W wyniku polecenia nie ma żadnego rezultatu.</translation>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>Ten komputer uruchamia się w trybie legacy BIOS</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>Ta pamięć USB jest uszkodzona</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Niektórych plików nie da się odczytać, więc instalacja by się nie powiodła. Pobierz Wild OS ponownie i przygotuj nową pamięć.</translation>
         </message>
     </context>
     <context>

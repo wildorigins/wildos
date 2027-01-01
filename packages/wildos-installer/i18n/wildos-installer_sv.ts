@@ -1102,6 +1102,10 @@ Det kom ingen utdata från kommandot.</translation>
             <source>Start over</source>
             <translation>Börja om</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>Gör ett nytt USB-minne för att fortsätta.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1286,6 +1290,16 @@ Det kom ingen utdata från kommandot.</translation>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>Den här datorn startar i äldre BIOS-läge</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>Det här USB-minnet är skadat</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Några av filerna på det går inte att läsa, så installationen skulle misslyckas. Hämta Wild OS igen och gör ett nytt minne.</translation>
         </message>
     </context>
     <context>

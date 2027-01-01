@@ -30,10 +30,6 @@ set(OMAKADE_IDLE_INHIBIT_HEADER "${OMAKADE_PROTOCOL_DIR}/idle-inhibit-unstable-v
 set(OMAKADE_IDLE_INHIBIT_SOURCE "${OMAKADE_PROTOCOL_DIR}/idle-inhibit-unstable-v1-protocol.c")
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Concurrent Core DBus Gui Network Qml Quick QuickControls2 ShaderTools Sql Widgets)
-# From Qt 6.10 the private targets are asked for by name.
-if(Qt6_VERSION VERSION_GREATER_EQUAL 6.10)
-    find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)
-endif()
 qt_standard_project_setup(REQUIRES 6.8)
 
 include(CTest)

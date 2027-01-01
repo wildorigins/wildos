@@ -1102,6 +1102,10 @@ There was no output from the command.</source>
             <source>Start over</source>
             <translation>पुन्हा सुरुवातीपासून</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>पुढे जाण्यासाठी नवीन USB स्टिक तयार करा.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1286,6 +1290,16 @@ There was no output from the command.</source>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>हा PC लेगसी BIOS मोडमध्ये सुरू होतो</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>ही USB स्टिक खराब आहे</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>तिच्यावरील काही फाइल्स वाचता येत नाहीत, त्यामुळे इंस्टॉल अयशस्वी झाले असते. Wild OS पुन्हा डाउनलोड करा आणि नवीन स्टिक तयार करा.</translation>
         </message>
     </context>
     <context>

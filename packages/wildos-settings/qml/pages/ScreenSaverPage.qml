@@ -4,7 +4,7 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import WildOS.Settings
-import WildOS.ScreenSavers as ScreenSavers
+import WildOS.ScreenSavers as Savers
 import WildOS.UI as UI
 
 // Screen saver: which one, when it starts, whether it asks for the password
@@ -14,9 +14,9 @@ import WildOS.UI as UI
 PageScroll {
     id: page
 
-    readonly property var settings: ScreenSavers.ScreenSaverSettings
+    readonly property var settings: Savers.ScreenSaverSettings
     readonly property string chosen: settings.saver
-    readonly property var info: ScreenSavers.Savers.find(chosen)
+    readonly property var info: Savers.Savers.find(chosen)
     readonly property var options: (settings.revision, settings.options(chosen))
 
     function value(key: string, fallback: var): var {
@@ -129,7 +129,7 @@ PageScroll {
             border.color: UI.Style.borderGlass
             clip: true
 
-            ScreenSavers.Saver {
+            Savers.Saver {
                 anchors.fill: parent
                 anchors.margins: 1
                 saver: page.chosen
@@ -239,7 +239,7 @@ PageScroll {
                 spacing: grid.spacing
 
                 Repeater {
-                    model: ScreenSavers.Savers.list
+                    model: Savers.Savers.list
 
                     SaverTile {
                         required property var modelData

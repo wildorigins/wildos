@@ -1,3 +1,10 @@
+wildos-installer (0.1.29) trixie; urgency=medium
+
+  * A damaged USB stick is noticed before anything on the disk changes
+    (#953).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 20:06:54 +0000
+
 wildos-installer (0.1.28) trixie; urgency=medium
 
   * Installing over an existing partition names it wildos-root, as a whole

@@ -1100,6 +1100,10 @@ Tiada output daripada arahan.</translation>
             <source>Start over</source>
             <translation>Mula semula</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>Buat pemacu USB baharu untuk meneruskan.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1284,6 +1288,16 @@ Tiada output daripada arahan.</translation>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>PC ini bermula dalam mod BIOS lama</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>Pemacu USB ini rosak</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Sebahagian fail di dalamnya tidak dapat dibaca, jadi pemasangan akan gagal. Muat turun Wild OS semula dan buat pemacu baharu.</translation>
         </message>
     </context>
     <context>

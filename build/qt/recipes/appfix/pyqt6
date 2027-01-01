@@ -1,7 +1,0 @@
-sed -i '/^ *\(Enter\|Leave\)EditFocus,$/d' sip/QtCore/qcoreevent.sip
-# Built without documents, so there are no examples to change or pack. Debian's own examples package stays as it is.
-python3 - <<'P'
-import re
-p='debian/rules'; s=open(p).read(); i=s.index('execute_after_dh_installexamples-indep:'); open(p,'w').write(s[:i].rstrip()+'\n')
-p='debian/control'; s=open(p).read(); n=re.sub(r'(?m)^Package: pyqt6-examples\n(?:.+\n)*\n?','',s); assert n!=s; open(p,'w').write(n.rstrip()+'\n')
-P

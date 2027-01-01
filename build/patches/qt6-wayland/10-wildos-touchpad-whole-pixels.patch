@@ -14,11 +14,11 @@ Description: Hold back touchpad scrolling of less than a pixel
 Author: Wild OS Developers <dev@wildos.io>
 Bug: https://github.com/wildorigins/wildos/issues/246
 Forwarded: no
-Last-Update: 2026-12-31
+Last-Update: 2026-12-18
 
---- a/src/plugins/platforms/wayland/qwaylandinputdevice.cpp
-+++ b/src/plugins/platforms/wayland/qwaylandinputdevice.cpp
-@@ -897,6 +897,7 @@ void QWaylandInputDevice::Pointer::invalidateFocus()
+--- a/src/client/qwaylandinputdevice.cpp
++++ b/src/client/qwaylandinputdevice.cpp
+@@ -822,6 +822,7 @@ void QWaylandInputDevice::Pointer::invalidateFocus()
          mFocus = nullptr;
      }
      mEnterSerial = 0;
@@ -26,7 +26,15 @@ Last-Update: 2026-12-31
  }
  
  void QWaylandInputDevice::Pointer::releaseButtons()
-@@ -1141,7 +1142,33 @@ Qt::MouseEventSource QWaylandInputDevice::Pointer::FrameData::wheelEventSource()
+@@ -946,6 +947,7 @@ void QWaylandInputDevice::Pointer::pointer_axis_stop(uint32_t time, uint32_t axi
+     target->handleMouse(mParent, wheelEvent);
+     mScrollBeginSent = false;
+     mScrollDeltaRemainder = QPointF();
++    mScrollAngleCarry = QPointF();
+ }
+ 
+ void QWaylandInputDevice::Pointer::pointer_axis_discrete(uint32_t axis, int32_t value)
+@@ -1097,13 +1099,43 @@ Qt::MouseEventSource QWaylandInputDevice::Pointer::FrameData::wheelEventSource()
  
  void QWaylandInputDevice::Pointer::flushScrollEvent()
  {
@@ -43,9 +51,7 @@ Last-Update: 2026-12-31
 +            mScrollDeltaRemainder = moved;
 +            mScrollAngleCarry += mFrameData.delta;
 +            mFrameData.resetScrollData();
-+            // The fingers can lift in the same frame, and that is still said.
-+            if (!mScrollEnd)
-+                return;
++            return;
 +        }
 +    }
      QPoint angleDelta = mFrameData.angleDelta();
@@ -58,37 +64,41 @@ Last-Update: 2026-12-31
 +    }
 +    mScrollAngleCarry = QPointF();
  
-     // The wayland protocol has separate horizontal and vertical axes, Qt has just the one inverted flag
-     // Pragmatically it should't come up
-@@ -1170,7 +1197,6 @@ void QWaylandInputDevice::Pointer::flushScrollEvent()
+     // Angle delta is required for Qt wheel events, so don't try to send events if it's zero
+     if (!angleDelta.isNull()) {
+         QWaylandWindow *target = QWaylandWindow::mouseGrab();
+         if (!target)
+             target = focusWindow();
++        // The window under the pointer went away between the scroll and
++        // the end of its frame.
++        if (!target) {
++            mFrameData.resetScrollData();
++            return;
++        }
+ 
+         if (isDefinitelyTerminated(mFrameData.axisSource) && !mScrollBeginSent) {
+             qCDebug(lcQpaWaylandInput) << "Flushing scroll event sending ScrollBegin";
+@@ -1112,7 +1144,6 @@ void QWaylandInputDevice::Pointer::flushScrollEvent()
                                                      Qt::MouseEventNotSynthesized,
                                                      mParent->modifiers(), false));
              mScrollBeginSent = true;
 -            mScrollDeltaRemainder = QPointF();
-             mScrollTarget = target;
          }
  
-@@ -1193,6 +1219,7 @@ void QWaylandInputDevice::Pointer::flushScrollEvent()
-             }
-             mScrollBeginSent = false;
-             mScrollDeltaRemainder = QPointF();
-+            mScrollAngleCarry = QPointF();
-         } else {
-             // May receive axis_stop for events we haven't sent a ScrollBegin for because
-             // most axis_sources do not mandate an axis_stop event to be sent.
---- a/src/plugins/platforms/wayland/qwaylandinputdevice_p.h
-+++ b/src/plugins/platforms/wayland/qwaylandinputdevice_p.h
-@@ -390,6 +390,8 @@ public:
+         Qt::ScrollPhase phase = mScrollBeginSent ? Qt::ScrollUpdate : Qt::NoScrollPhase;
+--- a/src/client/qwaylandinputdevice_p.h
++++ b/src/client/qwaylandinputdevice_p.h
+@@ -365,6 +365,8 @@ public:
+ 
      bool mScrollBeginSent = false;
-     bool mScrollEnd = false;
      QPointF mScrollDeltaRemainder;
 +    // Movement held back while it is less than a pixel, for the angle.
 +    QPointF mScrollAngleCarry;
-     QPointer<QWaylandSurface> mScrollTarget;
  
-     QWaylandEventCompressionPrivate mEventCompression;
---- a/tests/auto/wayland/seat/tst_seat.cpp
-+++ b/tests/auto/wayland/seat/tst_seat.cpp
+     void setFrameEvent(QWaylandPointerEvent *event);
+     void flushScrollEvent();
+--- a/tests/auto/client/seat/tst_seat.cpp
++++ b/tests/auto/client/seat/tst_seat.cpp
 @@ -38,6 +38,8 @@ private slots:
      void simpleAxis();
      void fingerScroll();
@@ -98,7 +108,7 @@ Last-Update: 2026-12-31
      void continuousScroll();
      void highResolutionScroll();
  
-@@ -328,6 +330,101 @@ void tst_seat::fingerScrollSlow()
+@@ -329,6 +331,101 @@ void tst_seat::fingerScrollSlow()
      QCOMPARE(accumulated.y(), -1);
  }
  

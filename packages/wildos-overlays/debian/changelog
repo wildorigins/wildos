@@ -1,9 +1,3 @@
-wildos-overlays (0.1.33) trixie; urgency=medium
-
-  * Built for Qt 6.12.
-
- -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 16:20:00 +0000
-
 wildos-overlays (0.1.32) trixie; urgency=medium
 
   * Says which display holds the password box, for the sign-in and lock

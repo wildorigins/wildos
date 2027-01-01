@@ -16,12 +16,14 @@ together from parts.
 
 status is "ok", "info" or "warn". A warning about a Windows setting (BitLocker,
 Fast Startup or hibernation, too little free space in Windows) blocks only
-"Keep Windows and add Wild OS"; replacing Windows stays possible. Nothing here
+"Keep Windows and add Wild OS"; replacing Windows stays possible. Damaged files on
+the USB stick ("medium") block the install. Nothing here
 writes to a disk: NTFS volumes are only probed and read.
 
 Runs as root, from the installer, which reruns it for "Check again".
 """
 
+import glob
 import json
 import os
 import re
@@ -200,6 +202,23 @@ def has_firmware_key():
     return os.path.exists("/sys/firmware/acpi/tables/MSDM")
 
 
+def damaged_medium():
+    """True when a start-up package on the install medium can't be read. They
+    go in near the end, after the disk has changed, so a bad download or a bad
+    USB stick has to show here. Unpacking one checks all of it."""
+    pool = os.environ.get("WILDOS_CHECK_POOL", "/run/initramfs/live/pool")
+    folder = os.path.join(pool, "efi" if os.path.isdir("/sys/firmware/efi") else "bios")
+    for deb in sorted(glob.glob(os.path.join(folder, "*.deb"))):
+        for part in ("--ctrl-tarfile", "--fsys-tarfile"):
+            try:
+                if subprocess.run(["dpkg-deb", part, deb], stdout=subprocess.DEVNULL,
+                                  stderr=subprocess.DEVNULL, timeout=60).returncode != 0:
+                    return True
+            except (OSError, subprocess.TimeoutExpired):
+                return True
+    return False
+
+
 def power():
     """"mains", "battery" or "unknown"."""
     base = "/sys/class/power_supply"
@@ -230,6 +249,11 @@ def main():
     disks, parts = partitions()
     checks = []
     blocked = ""
+
+    if damaged_medium():
+        checks.append({"id": "medium", "status": "warn", "title": "This USB stick is damaged",
+                       "detail": "Some of the files on it can't be read, so the install would fail. "
+                                 "Download Wild OS again and make a new stick.", "help": ""})
 
     bitlocker = [p for p in parts if is_bitlocker(p)]
     ntfs = [p for p in parts if fstype(p) == "ntfs" and not is_recovery(p)]

@@ -1102,6 +1102,10 @@ There was no output from the command.</source>
             <source>Start over</source>
             <translation>மீண்டும் தொடங்கு</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>தொடர புதிய USB ஸ்டிக்கை உருவாக்குங்கள்.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1286,6 +1290,16 @@ There was no output from the command.</source>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>இந்தக் கணினி பழைய BIOS பயன்முறையில் தொடங்குகிறது</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>இந்த USB ஸ்டிக் சேதமடைந்துள்ளது</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>அதிலுள்ள சில கோப்புகளைப் படிக்க முடியவில்லை, எனவே நிறுவல் தோல்வியடையும். Wild OS ஐ மீண்டும் பதிவிறக்கி புதிய ஸ்டிக்கை உருவாக்குங்கள்.</translation>
         </message>
     </context>
     <context>

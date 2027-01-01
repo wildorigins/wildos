@@ -203,6 +203,18 @@ def main(language, out):
         app.process.terminate()
         return
 
+    # With WILDOS_CHECK_POOL a folder whose bios/ has a damaged package in it.
+    if os.environ.get('WILDOS_CHECK_ONLY') == 'stick':
+        app.js(nav, 'ViewManager.next()')
+        app.js('licence', 'Installer.licenceAccepted = true')
+        advance(2)
+        time.sleep(3)
+        look('3-stick')
+        held('Damaged USB stick')
+        print('says:', app.js(nav, 'note'))
+        app.process.terminate()
+        return
+
     look('1-language')
     tab('1-language')
     lang = 'Global.value("localeConf")'

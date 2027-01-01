@@ -4,11 +4,11 @@
 # Vulkan for games). Same priority as trixie, so the newer version wins.
 # ddcutil, which sets a monitor's brightness, is there because 2.2.0 could
 # freeze powerdevil for good when a screen went off or was unplugged.
-# The web engine that apps show pages with comes from Wild OS's own Qt instead
-# (build/qt): the backport only works with trixie's.
+# The web engine that apps show pages with (qt6-webengine) is there for its
+# security fixes; the backport is built for the Qt that trixie has.
 # A src: name covers only 64-bit packages; the :i386 form adds the 32-bit
 # ones Steam uses, which must match their 64-bit versions.
-Package: src:linux src:linux-signed-amd64 src:linux-base src:firmware-nonfree src:mesa src:mesa:i386 src:ddcutil
+Package: src:linux src:linux-signed-amd64 src:linux-base src:firmware-nonfree src:mesa src:mesa:i386 src:ddcutil src:qt6-webengine
 Pin: release n=trixie-backports
 Pin-Priority: 500
 

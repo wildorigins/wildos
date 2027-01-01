@@ -1102,6 +1102,10 @@ Il y a eu aucune sortie de la commande</translation>
             <source>Start over</source>
             <translation>Recommencer</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>Créez une nouvelle clé USB pour continuer.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1286,6 +1290,16 @@ Il y a eu aucune sortie de la commande</translation>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>Ce PC démarre en mode BIOS hérité</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>Cette clé USB est endommagée</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Certains de ses fichiers sont illisibles et l'installation échouerait. Téléchargez à nouveau Wild OS et créez une nouvelle clé.</translation>
         </message>
     </context>
     <context>

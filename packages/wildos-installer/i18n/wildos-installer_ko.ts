@@ -1100,6 +1100,10 @@ There was no output from the command.</source>
             <source>Start over</source>
             <translation>처음부터 다시 시작</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>계속하려면 USB 스틱을 새로 만드세요.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1284,6 +1288,16 @@ There was no output from the command.</source>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>이 PC는 레거시 BIOS 모드로 시작됩니다</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>이 USB 스틱은 손상되었습니다</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>일부 파일을 읽을 수 없어 설치가 실패하게 됩니다. Wild OS를 다시 다운로드하고 스틱을 새로 만드세요.</translation>
         </message>
     </context>
     <context>

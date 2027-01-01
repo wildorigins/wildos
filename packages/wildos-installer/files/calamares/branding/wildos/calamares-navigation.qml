@@ -80,11 +80,14 @@ Item {
         }
     }
 
+    // Nothing may change on the disk when the install can't finish.
+    readonly property bool damagedStick: Installer.checks.some(c => c.id === "medium")
+
     // Whether Continue is allowed on this page.
     readonly property bool ready: ViewManager.nextEnabled
         && (current !== licenceStep || Installer.licenceAccepted)
         && (current !== encryptionStep || Installer.encryptionReady)
-        && (current !== checksStep || !Installer.checking)
+        && (current !== checksStep || (!Installer.checking && !damagedStick))
         && (current !== setupStep || Installer.setupPage !== "win" || !Installer.setupBlocked)
 
     readonly property string note: {
@@ -93,6 +96,8 @@ Item {
         case licenceStep:
             return qsTr("Nothing on this PC has changed yet.");
         case checksStep:
+            if (damagedStick)
+                return qsTr("Make a new USB stick to carry on.");
             return Installer.alongsideBlocked !== "" ? qsTr("You can still replace Windows without changing these.") : "";
         case setupStep:
             switch (Installer.setupPage) {

@@ -1104,6 +1104,10 @@ Nebuvo jokios išvesties iš komandos.</translation>
             <source>Start over</source>
             <translation>Pradėti iš pradžių</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>Norėdami tęsti, sukurkite naują USB atmintinę.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1288,6 +1292,16 @@ Nebuvo jokios išvesties iš komandos.</translation>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>Šis kompiuteris paleidžiamas legacy BIOS režimu</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>Ši USB atmintinė sugadinta</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Kai kurių joje esančių failų nepavyksta perskaityti, todėl diegimas nepavyktų. Atsisiųskite „Wild OS“ iš naujo ir sukurkite naują atmintinę.</translation>
         </message>
     </context>
     <context>

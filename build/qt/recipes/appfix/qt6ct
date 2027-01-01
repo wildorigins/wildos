@@ -1,2 +1,0 @@
-sed -i 's/^if(NOT PLUGINDIR)/set(PLUGINDIR \/usr\/lib\/${CMAKE_LIBRARY_ARCHITECTURE}\/qt6\/plugins)\n&/' CMakeLists.txt
-sed -i 's/qgenericunixthemes_p\.h/qgenericunixtheme_p.h/' src/qt6ct-qtplugin/qt6ctplatformtheme.*

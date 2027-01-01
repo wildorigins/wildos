@@ -1102,6 +1102,10 @@ No hi ha hagut sortida de l'ordre.</translation>
             <source>Start over</source>
             <translation>Comença de nou</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>Crea una memòria USB nova per continuar.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1286,6 +1290,16 @@ No hi ha hagut sortida de l'ordre.</translation>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>Aquest PC s'inicia en mode BIOS heretat</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>Aquesta memòria USB està malmesa</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Alguns fitxers no es poden llegir i la instal·lació fallaria. Torna a baixar Wild OS i crea una memòria nova.</translation>
         </message>
     </context>
     <context>

@@ -1102,6 +1102,10 @@ Komento ei tuottanut tulostetta.</translation>
             <source>Start over</source>
             <translation>Aloita alusta</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>Jatka tekemällä uusi USB-tikku.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1286,6 +1290,16 @@ Komento ei tuottanut tulostetta.</translation>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>Tämä tietokone käynnistyy vanhassa BIOS-tilassa</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>Tämä USB-tikku on vioittunut</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Joitakin sen tiedostoja ei voi lukea, joten asennus epäonnistuisi. Lataa Wild OS uudelleen ja tee uusi tikku.</translation>
         </message>
     </context>
     <context>

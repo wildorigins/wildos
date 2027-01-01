@@ -1102,6 +1102,10 @@ Er was geen uitvoer van de opdracht.</translation>
             <source>Start over</source>
             <translation>Opnieuw beginnen</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>Maak een nieuwe USB-stick om door te gaan.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1286,6 +1290,16 @@ Er was geen uitvoer van de opdracht.</translation>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>Deze pc start op in de oude BIOS-modus</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>Deze USB-stick is beschadigd</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Sommige bestanden erop zijn niet leesbaar, dus de installatie zou mislukken. Download Wild OS opnieuw en maak een nieuwe stick.</translation>
         </message>
     </context>
     <context>

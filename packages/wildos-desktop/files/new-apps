@@ -49,38 +49,16 @@ take_away() {
     echo "$1" >> "$REPLACED"
 }
 
-# Downloads can be dropped at any moment, so a restart does not wait for
-# them. Only the install itself has to finish. The service sends SIGCONT when
-# the PC shuts down, and wait returns as soon as it arrives.
-stopping=
-trap 'stopping=1' CONT
-download() {
-    apt-get -y -q -d --no-install-recommends --no-remove \
-        -o DPkg::Lock::Timeout=1800 -o Acquire::Retries=1 install "$1" &
-    fetch=$!
-    wait "$fetch" && fetched=0 || fetched=$?
-    [ -n "$stopping" ] || return "$fetched"
-    kill "$fetch" 2>/dev/null || true
-    wait "$fetch" 2>/dev/null || true
-    return 1
-}
-
 status=0
 # apt reads standard input, so the list has a descriptor of its own.
 while read -r app old <&3; do
     case $app in ''|'#'*) continue ;; esac
-    [ -z "$stopping" ] || break
     if [ -n "$old" ] && installed "$app"; then
         take_away "$old" || status=1
     fi
     grep -qsxF "$app" "$GIVEN" && continue
     if [ "${1:-}" = --mark ] || installed "$app" || removed_before "$app"; then
         mark "$app"
-        continue
-    fi
-    # No internet, or shutting down: the rest can wait for the next time.
-    if ! download "$app"; then
-        status=1
         continue
     fi
     # install also marks it as chosen, so it is never swept up as unneeded.

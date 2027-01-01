@@ -1102,6 +1102,10 @@ Non c'era output dal comando.</translation>
             <source>Start over</source>
             <translation>Ricomincia</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>Crea una nuova chiavetta USB per continuare.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1286,6 +1290,16 @@ Non c'era output dal comando.</translation>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>Questo PC si avvia in modalità BIOS legacy</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>Questa chiavetta USB è danneggiata</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Alcuni dei suoi file non si possono leggere e l'installazione fallirebbe. Scarica di nuovo Wild OS e crea una nuova chiavetta.</translation>
         </message>
     </context>
     <context>

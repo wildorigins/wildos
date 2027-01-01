@@ -1104,6 +1104,10 @@ Comanda nu a afișat niciun rezultat.</translation>
             <source>Start over</source>
             <translation>Reluare de la început</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>Creați un stick USB nou pentru a continua.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1288,6 +1292,16 @@ Comanda nu a afișat niciun rezultat.</translation>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>Acest PC pornește în modul BIOS legacy</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>Acest stick USB este deteriorat</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Unele fișiere de pe el nu pot fi citite, deci instalarea ar eșua. Descărcați din nou Wild OS și creați un stick nou.</translation>
         </message>
     </context>
     <context>

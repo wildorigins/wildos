@@ -1100,6 +1100,10 @@ There was no output from the command.</source>
             <source>Start over</source>
             <translation>重新開始</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>請製作新的 USB 隨身碟以繼續。</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1284,6 +1288,16 @@ There was no output from the command.</source>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>這部電腦以傳統 BIOS 模式啟動</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>此 USB 隨身碟已損壞</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>其中有些檔案無法讀取，安裝將會失敗。請重新下載 Wild OS 並製作新的隨身碟。</translation>
         </message>
     </context>
     <context>

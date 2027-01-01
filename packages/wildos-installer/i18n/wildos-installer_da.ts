@@ -1102,6 +1102,10 @@ Kommandoen gav ingen uddata.</translation>
             <source>Start over</source>
             <translation>Start forfra</translation>
         </message>
+        <message>
+            <source>Make a new USB stick to carry on.</source>
+            <translation>Lav et nyt USB-stik for at fortsætte.</translation>
+        </message>
     </context>
     <context>
         <name>calamares-sidebar</name>
@@ -1286,6 +1290,16 @@ Kommandoen gav ingen uddata.</translation>
             <source>This PC starts in legacy BIOS mode</source>
             <extracomment>A result on the "This PC" page, as a short title.</extracomment>
             <translation>Denne pc starter i ældre BIOS-tilstand</translation>
+        </message>
+        <message>
+            <source>This USB stick is damaged</source>
+            <extracomment>A result on the "This PC" page, as a short title.</extracomment>
+            <translation>Dette USB-stik er beskadiget</translation>
+        </message>
+        <message>
+            <source>Some of the files on it can't be read, so the install would fail. Download Wild OS again and make a new stick.</source>
+            <extracomment>A result on the "This PC" page, explained.</extracomment>
+            <translation>Nogle af filerne på det kan ikke læses, så installationen ville mislykkes. Hent Wild OS igen, og lav et nyt stik.</translation>
         </message>
     </context>
     <context>
