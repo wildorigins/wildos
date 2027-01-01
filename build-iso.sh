@@ -104,6 +104,7 @@ rights=()
 if [ "${1:-}" != --packages ]; then
     rights=(--cap-add SYS_ADMIN --security-opt apparmor=unconfined)
 fi
+# When memory runs out the build goes first, never the desktop.
 # A game started while this builds gets the processor: nice doesn't reach a
 # container, so the build is held to a few cores until the game closes.
 name=wildos-build-$$
@@ -127,6 +128,7 @@ if [ -z "${WILD_CHAT_API_ID:-}" ] && [ -r "$HOME/.secrets/wildos-telegram.env" ]
 fi
 export WILD_CHAT_API_ID WILD_CHAT_API_HASH
 docker run --rm --name "$name" ${rights[@]+"${rights[@]}"} \
+    --oom-score-adj 1000 \
     --memory "${WILDOS_BUILD_MEMORY:-10g}" --memory-swap "${WILDOS_BUILD_MEMORY:-10g}" \
     -e WILDOS_REVISION="${WILDOS_REVISION:-}" \
     -e WILDOS_PATCH_COUNTS="$patch_counts" \
