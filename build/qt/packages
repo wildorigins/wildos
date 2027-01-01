@@ -1,5 +1,7 @@
 accounts-qml-module-doc 0.7+git20231028.05e79eb-6+qt612
 actiona 3.11.1-3+qt612
+adwaita-qt 1.4.2-3+qt612
+adwaita-qt6 1.4.2-3+qt612
 appstream 1.0.5-1+qt612
 appstream-compose 1.0.5-1+qt612
 apt-config-icons 1.0.5-1+qt612
@@ -199,6 +201,12 @@ kwrite 4:25.04.3-2+qt612
 labplot 2.12.0-1+qt612
 labplot-data 2.12.0-1+qt612
 layer-shell-qt 6.3.4-1+qt612
+libadwaitaqt-dev 1.4.2-3+qt612
+libadwaitaqt1 1.4.2-3+qt612
+libadwaitaqt6-1 1.4.2-3+qt612
+libadwaitaqt6-dev 1.4.2-3+qt612
+libadwaitaqt6priv1 1.4.2-3+qt612
+libadwaitaqtpriv1 1.4.2-3+qt612
 libappstream-compose-dev 1.0.5-1+qt612
 libappstream-compose0 1.0.5-1+qt612
 libappstream-dev 1.0.5-1+qt612
@@ -488,6 +496,12 @@ libqt6xdg4 4.1.0-1+qt612
 libqt6xdgiconloader-dev 4.1.0-1+qt612
 libqt6xdgiconloader4 4.1.0-1+qt612
 libqt6xml6 6.12.1-0+wildos4
+libquotient-dev 0.8.2-1.3+qt612
+libquotientqt6-0.8 0.8.2-1.3+qt612
+libqxmpp-doc 1.10.3-1+qt612
+libqxmppomemoqt6-5 1.10.3-1+qt612
+libqxmppqt6-5 1.10.3-1+qt612
+libqxmppqt6-dev 1.10.3-1+qt612
 libreoffice 4:26.8.3.1-0+deb13u1+wildos24+qt612
 libreoffice-base 4:26.8.3.1-0+deb13u1+wildos24+qt612
 libreoffice-base-core 4:26.8.3.1-0+deb13u1+wildos24+qt612
