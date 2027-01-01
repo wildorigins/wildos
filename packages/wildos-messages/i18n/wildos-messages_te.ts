@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>కనెక్ట్ కాలేదు</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>మీ ఫోన్ మీ మరో PCకి లింక్ అయి ఉందా? అక్కడ సందేశాలు తెరిచి, ఆపై సెట్టింగ్‌లలో, ఈ PC కోసం దాని సందేశాలను ఆన్ చేయండి.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1235,6 +1239,38 @@
         <message>
             <source>In its own tab</source>
             <translation>దాని సొంత ట్యాబ్‌లో</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>%1 కు లింక్ అయింది</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>మీ ఇతర PCలు</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>%1 లో కూడా సందేశాలు</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>అక్కడ చదివి సమాధానం ఇవ్వండి. ఒకదానిలో చదివింది మరొకదానిలోనూ చదివినట్లే</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>ఈ సందేశాలు %1 నుండి వస్తాయి. అక్కడ సందేశాలు సెట్టింగ్‌లలో వాటిని ఆపవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>మీ ఫోన్ మీ మరో PCకి లింక్ అయి ఉందా? అక్కడ సందేశాలు తెరిచి, ఆపై సెట్టింగ్‌లలో, ఈ PC కోసం దాని సందేశాలను ఆన్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>సైన్-ఇన్ కోడ్‌లను నింపు</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>వచ్చిన కోడ్ మీరు ఉన్న ఖాళీ పెట్టెలోకి నేరుగా వెళ్తుంది. దీన్ని ఆన్ చేసిన తర్వాత Brave ను ఒకసారి మూసి తెరవాలి</translation>
         </message>
     </context>
     <context>

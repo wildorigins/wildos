@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>कनेक्ट नहीं है</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>क्या आपका फ़ोन आपके किसी दूसरे PC से जुड़ा है? वहाँ संदेश खोलें, फिर सेटिंग, और इस PC के लिए उसके संदेश चालू करें।</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1235,6 +1239,38 @@
         <message>
             <source>In its own tab</source>
             <translation>अपने अलग टैब में</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>%1 से जुड़ा है</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>आपके दूसरे PC</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>%1 पर भी संदेश</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>वहाँ पढ़ें और जवाब दें। एक पर पढ़ा हुआ दूसरे पर भी पढ़ा हुआ रहता है</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>ये संदेश %1 से आते हैं। इन्हें वहाँ संदेश की सेटिंग में रोका जा सकता है।</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>क्या आपका फ़ोन आपके किसी दूसरे PC से जुड़ा है? वहाँ संदेश खोलें, फिर सेटिंग, और इस PC के लिए उसके संदेश चालू करें।</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>साइन-इन कोड अपने आप भरें</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>आने वाला कोड सीधे उस खाली बॉक्स में जाता है जिसमें आप हैं। इसे चालू करने के बाद Brave को एक बार बंद करके खोलना होगा</translation>
         </message>
     </context>
     <context>

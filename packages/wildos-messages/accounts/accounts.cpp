@@ -109,6 +109,7 @@ void Accounts::loadSettings()
         if (const QDBusPendingReply<QVariantMap> reply = *done; reply.isValid()) {
             m_show = reply.value().value(u"show"_s, m_show).toString();
             m_hideCodes = reply.value().value(u"hide"_s, m_hideCodes).toBool();
+            m_fill = reply.value().value(u"fill"_s, m_fill).toBool();
         }
         done->deleteLater();
     });
@@ -316,6 +317,9 @@ void Accounts::onEvent(Messenger *messenger, const QJsonObject &event)
         const bool open = std::any_of(m_open.cbegin(), m_open.cend(), [&conversation](const QString &one) { return one == conversation; });
         if (!event.value("quiet"_L1).toBool() && !text(message, "kind").startsWith("note-"_L1) && m_show != "none"_L1 && !open && age < Recent) {
             popUp(conversation, message);
+        }
+        if (m_fill && age < Recent && !text(message, "code").isEmpty()) {
+            fillIn(conversation, text(message, "code"));
         }
     } else if (type == "failed"_L1) {
         const bool open = std::any_of(m_open.cbegin(), m_open.cend(), [&conversation](const QString &one) { return one == conversation; });
@@ -786,6 +790,22 @@ void Accounts::popUpFailed(const QString &conversation, const QJsonObject &messa
     if (reply.isValid() && reply.value()) {
         m_shown.insert(reply.value(), {conversation, message, u"failed"_s, {}});
     }
+}
+
+// Into the box that waits for it (wildos-shell's codefill). The message
+// counts as read once it is there.
+void Accounts::fillIn(const QString &conversation, const QString &code)
+{
+    QDBusMessage call = QDBusMessage::createMethodCall(u"org.wildos.CodeFill"_s, u"/org/wildos/CodeFill"_s, u"org.wildos.CodeFill"_s, u"Fill"_s);
+    call.setArguments({code});
+    call.setAutoStartService(false);
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call, 90 * 1000), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, conversation](QDBusPendingCallWatcher *done) {
+        if (const QDBusPendingReply<bool> reply = *done; reply.isValid() && reply.value()) {
+            MarkRead(conversation, true);
+        }
+        done->deleteLater();
+    });
 }
 
 void Accounts::closePopUps(const QString &conversation)

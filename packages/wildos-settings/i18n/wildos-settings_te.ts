@@ -15770,6 +15770,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>ఈ PC ఏజెంట్‌లను మీ ఫోన్ నుండి చూసి వాటికి సమాధానం ఇవ్వండి. దీన్ని ఫోన్ యాప్‌లో కూడా ఆన్ చేయండి</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>%1 లో కూడా సందేశాలు</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>అక్కడ చదివి సమాధానం ఇవ్వండి. ఒకదానిలో చదివింది మరొకదానిలోనూ చదివినట్లే</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20862,6 +20870,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>ఈ PC చివరిసారి ఆన్‌లో ఉన్నప్పుడు మీ గ్రాఫిక్స్ కార్డ్ ప్రతిస్పందించడం ఆగిపోయింది. దీనికి కారణం కాగల ఒక సెట్టింగ్‌ను Wild OS మార్చింది. కొత్త సెట్టింగ్‌ను ఉపయోగించడానికి పునఃప్రారంభించండి.</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>అనుమతించు</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>అనుమతించవద్దు</translation>
         </message>
     </context>
     <context>

@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Nepřipojeno</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Je váš telefon propojený s jiným vaším počítačem? Otevřete tam Zprávy, pak Nastavení, a zapněte jeho zprávy pro tento počítač.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1239,6 +1243,38 @@
         <message>
             <source>In its own tab</source>
             <translation>Na vlastní kartě</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Propojeno s %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>Vaše další počítače</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Zprávy i na %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Čtěte je a odpovídejte tam. Co přečtete na jednom, je přečtené i na druhém</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Tyto zprávy přicházejí z %1. Vypnout je můžete tam, v nastavení aplikace Zprávy.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Je váš telefon propojený s jiným vaším počítačem? Otevřete tam Zprávy, pak Nastavení, a zapněte jeho zprávy pro tento počítač.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Vyplňovat přihlašovací kódy</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Příchozí kód se zapíše rovnou do prázdného pole, ve kterém jste. Po zapnutí je potřeba Brave jednou zavřít a otevřít</translation>
         </message>
     </context>
     <context>

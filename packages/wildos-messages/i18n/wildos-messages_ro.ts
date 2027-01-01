@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Neconectat</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Telefonul este conectat la alt PC al dvs.? Deschideți acolo Mesaje, apoi Setări, și activați mesajele lui pentru acest PC.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1239,6 +1243,38 @@
         <message>
             <source>In its own tab</source>
             <translation>În propria filă</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Conectat la %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>Celelalte PC-uri ale dvs.</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Mesaje și pe %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Citiți-le și răspundeți acolo. Ce citiți pe unul este citit și pe celălalt</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Aceste mesaje vin de la %1. Le puteți opri acolo, în setările aplicației Mesaje.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Telefonul este conectat la alt PC al dvs.? Deschideți acolo Mesaje, apoi Setări, și activați mesajele lui pentru acest PC.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Completează codurile de conectare</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Un cod primit ajunge direct în caseta goală în care vă aflați. Brave trebuie închis și deschis o dată după activare</translation>
         </message>
     </context>
     <context>

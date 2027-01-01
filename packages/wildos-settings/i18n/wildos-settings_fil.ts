@@ -15770,6 +15770,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>Tingnan at sagutin ang mga agent ng PC na ito mula sa telepono mo. I-on din ito sa app ng telepono</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Mga text din sa %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Basahin at sagutin doon. Ang nabasa mo sa isa ay nabasa na rin sa kabila</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20862,6 +20870,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Tumigil sa pagtugon ang graphics card mo noong huling naka-on ang PC na ito. Binago ng Wild OS ang isang setting na maaaring maging sanhi nito. Mag-restart para magamit ang bagong setting.</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>Payagan</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>Huwag payagan</translation>
         </message>
     </context>
     <context>

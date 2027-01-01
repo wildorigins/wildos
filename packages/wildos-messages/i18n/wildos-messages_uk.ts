@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Не підключено</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Телефон пов'язано з іншим вашим комп'ютером? Відкрийте там Повідомлення, потім Параметри, й увімкніть його повідомлення для цього комп'ютера.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1239,6 +1243,38 @@
         <message>
             <source>In its own tab</source>
             <translation>В окремій вкладці</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Пов'язано з %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>Інші ваші комп'ютери</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Повідомлення й на %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Читайте й відповідайте там. Прочитане на одному прочитане й на іншому</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Ці повідомлення надходять із %1. Вимкнути їх можна там, у параметрах застосунку Повідомлення.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Телефон пов'язано з іншим вашим комп'ютером? Відкрийте там Повідомлення, потім Параметри, й увімкніть його повідомлення для цього комп'ютера.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Вводити коди входу</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Код, що надійшов, одразу потрапляє в порожнє поле, де ви перебуваєте. Після ввімкнення Brave треба один раз закрити й відкрити</translation>
         </message>
     </context>
     <context>

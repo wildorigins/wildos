@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Hindi nakakonekta</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Naka-link ba ang telepono mo sa iba mong PC? Buksan doon ang Mga Mensahe, saka Mga Setting, at i-on ang mga text nito para sa PC na ito.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1235,6 +1239,38 @@
         <message>
             <source>In its own tab</source>
             <translation>Sa sarili nitong tab</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Naka-link sa %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>Ang iba mong PC</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Mga text din sa %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Basahin at sagutin doon. Ang nabasa mo sa isa ay nabasa na rin sa kabila</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Galing sa %1 ang mga text na ito. Maaari mong ihinto doon, sa mga setting ng Mga Mensahe.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Naka-link ba ang telepono mo sa iba mong PC? Buksan doon ang Mga Mensahe, saka Mga Setting, at i-on ang mga text nito para sa PC na ito.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Ilagay ang mga sign-in code</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Ang dumating na code ay diretso sa walang lamang kahon kung nasaan ka. Kailangang isara at buksan nang isang beses ang Brave pagka-on nito</translation>
         </message>
     </context>
     <context>

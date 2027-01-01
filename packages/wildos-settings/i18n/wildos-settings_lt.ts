@@ -15778,6 +15778,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>Matykite šio kompiuterio agentus ir atsakykite jiems iš telefono. Įjunkite tai ir telefono programėlėje</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Žinutės ir %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Skaitykite ir atsakykite ten. Ką perskaitote viename, bus perskaityta ir kitame</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20877,6 +20885,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Kai šis kompiuteris paskutinį kartą buvo įjungtas, jūsų vaizdo plokštė nustojo reaguoti. Wild OS pakeitė nustatymą, kuris gali būti to priežastis. Paleiskite iš naujo, kad naudotumėte naują nustatymą.</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>Leisti</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>Neleisti</translation>
         </message>
     </context>
     <context>

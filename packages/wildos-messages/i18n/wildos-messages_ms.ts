@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Tidak disambungkan</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Adakah telefon anda dipautkan ke PC anda yang lain? Buka Mesej di sana, kemudian Tetapan, dan hidupkan mesejnya untuk PC ini.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1231,6 +1235,38 @@
         <message>
             <source>In its own tab</source>
             <translation>Dalam tabnya sendiri</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Dipautkan ke %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>PC anda yang lain</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Mesej di %1 juga</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Baca dan balas di sana. Yang anda baca di satu PC turut dibaca di PC yang lain</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Mesej ini datang dari %1. Anda boleh menghentikannya di sana, dalam tetapan Mesej.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Adakah telefon anda dipautkan ke PC anda yang lain? Buka Mesej di sana, kemudian Tetapan, dan hidupkan mesejnya untuk PC ini.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Isi kod daftar masuk</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Kod yang tiba terus masuk ke kotak kosong tempat anda berada. Brave perlu ditutup dan dibuka sekali selepas ini dihidupkan</translation>
         </message>
     </context>
     <context>

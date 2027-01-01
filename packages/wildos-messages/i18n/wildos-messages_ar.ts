@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>غير متصل</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>هل هاتفك مرتبط بجهاز آخر من أجهزتك؟ افتح الرسائل هناك ثم الإعدادات، وشغّل رسائله لهذا الجهاز.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1251,6 +1255,38 @@
         <message>
             <source>In its own tab</source>
             <translation>في علامة تبويب خاصة به</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>مرتبط بـ %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>أجهزتك الأخرى</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>الرسائل على %1 أيضًا</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>اقرأها وردّ عليها هناك. ما تقرؤه على جهاز يُعدّ مقروءًا على الآخر</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>تأتي هذه الرسائل من %1. يمكنك إيقافها هناك من إعدادات الرسائل.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>هل هاتفك مرتبط بجهاز آخر من أجهزتك؟ افتح الرسائل هناك ثم الإعدادات، وشغّل رسائله لهذا الجهاز.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>ملء رموز تسجيل الدخول</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>الرمز الذي يصل يُكتب مباشرة في الخانة الفارغة التي تقف عندها. يجب إغلاق Brave وفتحه مرة واحدة بعد تشغيل هذا الخيار</translation>
         </message>
     </context>
     <context>

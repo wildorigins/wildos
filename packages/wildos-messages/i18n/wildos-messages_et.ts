@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Ühendamata</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Kas su telefon on seotud mõne teise sinu arvutiga? Ava seal Sõnumid, siis Sätted, ja lülita selle arvuti jaoks sõnumid sisse.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1235,6 +1239,38 @@
         <message>
             <source>In its own tab</source>
             <translation>Omaette kaardil</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Seotud arvutiga %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>Sinu teised arvutid</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Sõnumid ka arvutis %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Loe ja vasta neile seal. Mida loed ühes, on loetud ka teises</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Need sõnumid tulevad arvutist %1. Saad need seal Sõnumite sätetes peatada.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Kas su telefon on seotud mõne teise sinu arvutiga? Ava seal Sõnumid, siis Sätted, ja lülita selle arvuti jaoks sõnumid sisse.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Täida sisselogimiskoodid</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Saabuv kood läheb otse tühja lahtrisse, milles oled. Pärast sisselülitamist tuleb Brave korra sulgeda ja avada</translation>
         </message>
     </context>
     <context>

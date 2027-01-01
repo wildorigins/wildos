@@ -44,6 +44,12 @@ constexpr int MaxLookSeconds = 120;
 constexpr int MaxApprovalSeconds = 60;
 const QString ErrorPrefix = QStringLiteral("org.wildos.Link.Error.");
 
+// Between two PCs these have a switch at each end, for what goes from there.
+bool ownWay(const DeviceRecord &record, const QString &feature)
+{
+    return record.type == QLatin1String("desktop") && (feature == QLatin1String("notifications") || feature == QLatin1String("messages"));
+}
+
 QString defaultName(const QString &type)
 {
     const QString host = QHostInfo::localHostName();
@@ -212,6 +218,7 @@ QString Service::featureOf(const QString &type)
         // A small picture of the phone's screen for the Phone widget.
         {QStringLiteral("wildos.screen"), QStringLiteral("screen")},
         {QStringLiteral("wildos.ganger."), QStringLiteral("ganger")},
+        {QStringLiteral("wildos.messages."), QStringLiteral("messages")},
     };
     for (const auto &[prefix, feature] : prefixes) {
         if (type.startsWith(prefix)) {
@@ -282,10 +289,21 @@ bool Service::usable(const QString &id, const QString &feature) const
     if (!record || !connection || !connection->ready()) {
         return false;
     }
-    if (record->type == QLatin1String("desktop") && feature == QLatin1String("notifications")) {
+    if (ownWay(*record, feature)) {
         return accepts(id, feature, connection->peerFeatures());
     }
     return record->enabled.value(feature) && connection->peerFeatures().contains(feature);
+}
+
+bool Service::reachable(const QString &id) const
+{
+    Connection *connection = connectionFor(id);
+    return m_store->device(id) && connection && connection->ready();
+}
+
+bool Service::offers(const QString &id, const QString &feature) const
+{
+    return reachable(id) && connectionFor(id)->peerFeatures().contains(feature);
 }
 
 bool Service::accepts(const QString &id, const QString &feature, const QStringList &peerFeatures) const
@@ -294,7 +312,7 @@ bool Service::accepts(const QString &id, const QString &feature, const QStringLi
     if (!record) {
         return false;
     }
-    if (record->type == QLatin1String("desktop") && feature == QLatin1String("notifications")) {
+    if (ownWay(*record, feature)) {
         return record->enabled.value(feature) || peerFeatures.contains(feature);
     }
     return record->enabled.value(feature);

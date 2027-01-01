@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Χωρίς σύνδεση</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Είναι το τηλέφωνό σας συνδεδεμένο με άλλον υπολογιστή σας; Ανοίξτε εκεί τα Μηνύματα, μετά τις Ρυθμίσεις, και ενεργοποιήστε τα μηνύματά του για αυτόν τον υπολογιστή.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1235,6 +1239,38 @@
         <message>
             <source>In its own tab</source>
             <translation>Σε δική του καρτέλα</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Συνδεδεμένο με %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>Οι άλλοι υπολογιστές σας</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Μηνύματα και στον %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Διαβάστε και απαντήστε εκεί. Ό,τι διαβάζετε στον έναν είναι διαβασμένο και στον άλλον</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Αυτά τα μηνύματα έρχονται από τον %1. Μπορείτε να τα σταματήσετε εκεί, στις ρυθμίσεις των Μηνυμάτων.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Είναι το τηλέφωνό σας συνδεδεμένο με άλλον υπολογιστή σας; Ανοίξτε εκεί τα Μηνύματα, μετά τις Ρυθμίσεις, και ενεργοποιήστε τα μηνύματά του για αυτόν τον υπολογιστή.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Συμπλήρωση κωδικών σύνδεσης</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Ο κωδικός που έρχεται μπαίνει κατευθείαν στο κενό πεδίο όπου βρίσκεστε. Το Brave πρέπει να κλείσει και να ανοίξει μία φορά αφού το ενεργοποιήσετε</translation>
         </message>
     </context>
     <context>

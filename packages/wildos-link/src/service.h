@@ -71,6 +71,9 @@ public:
     // Whether a feature works with that device now: it is connected and has
     // the feature on, and so do we.
     bool usable(const QString &id, const QString &feature) const;
+    bool reachable(const QString &id) const;
+    // Whether that device has its own switch for the feature on.
+    bool offers(const QString &id, const QString &feature) const;
     // For the daemon's own feature modules: sends when the device is
     // connected and the packet's feature is on at both ends.
     bool sendPacket(const QString &id, const Packet &packet);
@@ -173,8 +176,8 @@ private:
     QVariantMap describe(const DeviceRecord &record) const;
     Connection *connectionFor(const QString &id) const;
     // Whether packets of a feature may flow with that device: this side's
-    // switch, except for notifications between two PCs, where each side's
-    // switch only says whether its own go to the other.
+    // switch, except for notifications and a phone's texts between two PCs,
+    // where each side's switch only says whether its own go to the other.
     bool accepts(const QString &id, const QString &feature, const QStringList &peerFeatures) const;
     bool looking() const;
     void lookNearby();

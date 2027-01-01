@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Niet verbonden</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Is je telefoon gekoppeld aan een andere pc van je? Open daar Berichten, dan Instellingen, en zet de berichten aan voor deze pc.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1235,6 +1239,38 @@
         <message>
             <source>In its own tab</source>
             <translation>Op een eigen tabblad</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Gekoppeld aan %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>Je andere pc's</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Berichten ook op %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Lees en beantwoord ze daar. Wat je op de ene leest, is op de andere gelezen</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Deze berichten komen van %1. Je kunt ze daar stoppen in de instellingen van Berichten.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Is je telefoon gekoppeld aan een andere pc van je? Open daar Berichten, dan Instellingen, en zet de berichten aan voor deze pc.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Aanmeldcodes invullen</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Een code die binnenkomt, gaat meteen in het lege vak waar je in staat. Brave moet na het inschakelen één keer worden gesloten en geopend</translation>
         </message>
     </context>
     <context>

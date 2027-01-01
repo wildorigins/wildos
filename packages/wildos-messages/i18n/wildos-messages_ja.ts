@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>未接続</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>スマートフォンは別の PC にリンクされていますか？その PC でメッセージを開き、設定でこの PC へのメッセージをオンにしてください。</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1231,6 +1235,38 @@
         <message>
             <source>In its own tab</source>
             <translation>専用のタブに表示</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>%1 にリンク済み</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>ほかの PC</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>%1 でもメッセージを表示</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>そちらで読んだり返信したりできます。一方で読むともう一方でも既読になります</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>これらのメッセージは %1 から届いています。そちらのメッセージの設定で停止できます。</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>スマートフォンは別の PC にリンクされていますか？その PC でメッセージを開き、設定でこの PC へのメッセージをオンにしてください。</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>サインイン コードを入力する</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>届いたコードは、今カーソルがある空欄にそのまま入ります。オンにした後、Brave を一度閉じて開き直す必要があります</translation>
         </message>
     </context>
     <context>

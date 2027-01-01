@@ -1,3 +1,10 @@
+wildos-settings (0.1.415) trixie; urgency=medium
+
+  * A linked PC's page can turn on your texts for that PC.
+  * The wallpaper question is translated.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 20:01:41 +0000
+
 wildos-settings (0.1.414) trixie; urgency=medium
 
   * A tap on a touch screen no longer counts as a click of the right, middle

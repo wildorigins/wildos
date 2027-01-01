@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Nav savienots</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Vai tālrunis ir saistīts ar citu jūsu datoru? Atveriet tur Ziņojumus, tad Iestatījumus, un ieslēdziet tā ziņas šim datoram.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1239,6 +1243,38 @@
         <message>
             <source>In its own tab</source>
             <translation>Savā cilnē</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Saistīts ar %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>Jūsu pārējie datori</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Ziņas arī datorā %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Lasiet un atbildiet tur. Vienā izlasītais ir izlasīts arī otrā</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Šīs ziņas nāk no %1. Varat tās apturēt tur, Ziņojumu iestatījumos.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Vai tālrunis ir saistīts ar citu jūsu datoru? Atveriet tur Ziņojumus, tad Iestatījumus, un ieslēdziet tā ziņas šim datoram.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Ierakstīt pierakstīšanās kodus</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Saņemtais kods nonāk tieši tukšajā lodziņā, kurā esat. Pēc ieslēgšanas Brave vienreiz jāaizver un jāatver</translation>
         </message>
     </context>
     <context>

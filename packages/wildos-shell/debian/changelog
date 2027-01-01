@@ -1,3 +1,9 @@
+wildos-shell (0.1.166) trixie; urgency=medium
+
+  * Sign-in codes from Messages can be typed into the box waiting for one.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 20:01:41 +0000
+
 wildos-shell (0.1.165) trixie; urgency=medium
 
   * Moving a window past the edge of the scrolling strip slides the strip

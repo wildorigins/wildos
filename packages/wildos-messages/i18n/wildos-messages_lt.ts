@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Neprijungta</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Ar telefonas susietas su kitu jūsų kompiuteriu? Atverkite ten Žinutes, tada Nustatymus, ir įjunkite jo žinutes šiam kompiuteriui.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1239,6 +1243,38 @@
         <message>
             <source>In its own tab</source>
             <translation>Atskiroje kortelėje</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Susieta su %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>Kiti jūsų kompiuteriai</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Žinutės ir %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Skaitykite ir atsakykite ten. Ką perskaitote viename, bus perskaityta ir kitame</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Šios žinutės ateina iš %1. Jas galite sustabdyti ten, Žinučių nustatymuose.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Ar telefonas susietas su kitu jūsų kompiuteriu? Atverkite ten Žinutes, tada Nustatymus, ir įjunkite jo žinutes šiam kompiuteriui.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Įrašyti prisijungimo kodus</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Gautas kodas iškart įrašomas į tuščią laukelį, kuriame esate. Įjungus reikia vieną kartą uždaryti ir atverti „Brave“</translation>
         </message>
     </context>
     <context>

@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Није повезано</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Да ли је телефон повезан са другим вашим рачунаром? Отворите тамо Поруке, затим Подешавања, и укључите његове поруке за овај рачунар.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1239,6 +1243,38 @@
         <message>
             <source>In its own tab</source>
             <translation>На сопственој картици</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Повезано са %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>Ваши други рачунари</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Поруке и на %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Читајте их и одговарајте тамо. Што прочитате на једном, прочитано је и на другом</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Ове поруке долазе са %1. Можете их зауставити тамо, у подешавањима апликације Поруке.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Да ли је телефон повезан са другим вашим рачунаром? Отворите тамо Поруке, затим Подешавања, и укључите његове поруке за овај рачунар.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Упиши кодове за пријаву</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Код који стигне иде право у празно поље у којем сте. Brave треба једном затворити и отворити након укључивања</translation>
         </message>
     </context>
     <context>

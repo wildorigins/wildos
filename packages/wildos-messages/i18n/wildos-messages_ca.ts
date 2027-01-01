@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>No connectat</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Tens el telèfon enllaçat amb un altre dels teus PC? Obre-hi Missatges, després Configuració, i activa'n els missatges per a aquest PC.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1235,6 +1239,38 @@
         <message>
             <source>In its own tab</source>
             <translation>A la seva pròpia pestanya</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Enllaçat amb %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>Els teus altres PC</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Els missatges també a %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Llegeix-los i respon-los allà. El que llegeixes en un queda llegit a l'altre</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Aquests missatges venen de %1. Els pots aturar allà, a la configuració de Missatges.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Tens el telèfon enllaçat amb un altre dels teus PC? Obre-hi Missatges, després Configuració, i activa'n els missatges per a aquest PC.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Omple els codis d'inici de sessió</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Un codi que arriba va directament al quadre buit on ets. Cal tancar i obrir Brave una vegada després d'activar-ho</translation>
         </message>
     </context>
     <context>

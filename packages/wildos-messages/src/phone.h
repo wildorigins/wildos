@@ -34,6 +34,8 @@ class Phone : public QObject
     Q_PROPERTY(QVariantList phones READ phones NOTIFY phonesChanged)
     // The phone of the open conversation, else the one that is here.
     Q_PROPERTY(QVariantMap phone READ phone NOTIFY phonesChanged)
+    // The person's other linked PCs: {id, name, connected, shared, offers}.
+    Q_PROPERTY(QVariantList computers READ computers NOTIFY phonesChanged)
     Q_PROPERTY(Items *conversations READ conversations CONSTANT)
     // "all", "sms" or a messenger: which of them the list shows.
     Q_PROPERTY(QString filter READ filter WRITE setFilter NOTIFY filterChanged)
@@ -58,6 +60,7 @@ class Phone : public QObject
     Q_PROPERTY(QVariantList contacts READ contacts NOTIFY contactsChanged)
     Q_PROPERTY(QString show READ show NOTIFY settingsChanged)
     Q_PROPERTY(bool hideCodes READ hideCodes NOTIFY settingsChanged)
+    Q_PROPERTY(bool fillCodes READ fillCodes NOTIFY settingsChanged)
     Q_PROPERTY(bool keep READ keep NOTIFY settingsChanged)
     // "slide", "window" or "last".
     Q_PROPERTY(QString opens READ opens WRITE setOpens NOTIFY opensChanged)
@@ -71,6 +74,7 @@ public:
     bool ready() const { return m_ready; }
     QVariantList phones() const { return m_phones; }
     QVariantMap phone() const;
+    QVariantList computers() const { return m_computers; }
     Items *conversations() { return &m_conversations; }
     QString filter() const { return m_filter; }
     void setFilter(const QString &filter);
@@ -90,6 +94,7 @@ public:
     QVariantList contacts() const { return m_contacts; }
     QString show() const { return m_settings.value(QStringLiteral("show"), QStringLiteral("all")).toString(); }
     bool hideCodes() const { return m_settings.value(QStringLiteral("hide"), true).toBool(); }
+    bool fillCodes() const { return m_settings.value(QStringLiteral("fill"), false).toBool(); }
     bool keep() const { return m_settings.value(QStringLiteral("keep"), true).toBool(); }
     QString opens() const { return m_opens; }
     void setOpens(const QString &opens);
@@ -155,6 +160,8 @@ public:
     Q_INVOKABLE QString pastedPicture() const;
     Q_INVOKABLE void addToCalendar(const QVariantMap &message);
     Q_INVOKABLE void openPhoneSettings() const;
+    // Whether the texts of the phone linked here show on that PC too.
+    Q_INVOKABLE void shareWith(const QString &computer, bool on);
     // The letters in a round picture: M, or MR for Maya Rossi.
     Q_INVOKABLE static QString initials(const QString &name);
     // One of eight colours, the same for a name every time.
@@ -183,6 +190,7 @@ Q_SIGNALS:
 
 private Q_SLOTS:
     void loadPhones();
+    void loadComputers();
     void loadAll();
     void linkMissing(const QDBusError &error);
     void loadConversations();
@@ -209,6 +217,7 @@ private:
 
     bool m_ready = false;
     QVariantList m_phones;
+    QVariantList m_computers;
     QList<QVariantMap> m_texts;
     QList<QVariantMap> m_chats;
     Items m_conversations;

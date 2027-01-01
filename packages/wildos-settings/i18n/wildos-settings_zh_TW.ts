@@ -15762,6 +15762,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>在手機上查看並回覆這部電腦的代理程式。也請在手機的應用程式中開啟</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>在 %1 上也顯示訊息</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>可在那裡閱讀和回覆。在一台上讀過，另一台也會標為已讀</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20847,6 +20855,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>這部電腦上次開機期間，您的顯示卡停止回應。Wild OS 已變更一項可能造成此問題的設定。重新啟動即可使用新設定。</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>允許</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>不允許</translation>
         </message>
     </context>
     <context>

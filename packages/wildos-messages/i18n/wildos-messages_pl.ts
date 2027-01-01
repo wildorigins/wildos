@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Brak połączenia</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Czy telefon jest połączony z innym Twoim komputerem? Otwórz tam Wiadomości, potem Ustawienia, i włącz jego wiadomości dla tego komputera.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1239,6 +1243,38 @@
         <message>
             <source>In its own tab</source>
             <translation>We własnej karcie</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Połączono z %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>Twoje inne komputery</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Wiadomości także na %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Czytaj je i odpowiadaj tam. Co przeczytasz na jednym, jest przeczytane na drugim</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Te wiadomości pochodzą z %1. Możesz je wyłączyć tam, w ustawieniach Wiadomości.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Czy telefon jest połączony z innym Twoim komputerem? Otwórz tam Wiadomości, potem Ustawienia, i włącz jego wiadomości dla tego komputera.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Wpisuj kody logowania</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Kod, który nadejdzie, trafia od razu w puste pole, w którym jesteś. Po włączeniu trzeba raz zamknąć i otworzyć Brave</translation>
         </message>
     </context>
     <context>

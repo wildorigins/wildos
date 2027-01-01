@@ -15770,6 +15770,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>আপনার ফোন থেকে এই পিসির এজেন্টগুলো দেখুন ও উত্তর দিন। ফোনের অ্যাপেও এটি চালু করুন</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>%1-এও বার্তা</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>সেখানে পড়ুন ও উত্তর দিন। একটিতে যা পড়েন তা অন্যটিতেও পড়া হয়ে যায়</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20862,6 +20870,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>এই পিসি শেষবার চালু থাকার সময় আপনার গ্রাফিক্স কার্ড সাড়া দেওয়া বন্ধ করেছিল। এর কারণ হতে পারে এমন একটি সেটিং Wild OS বদলে দিয়েছে। নতুন সেটিং ব্যবহার করতে রিস্টার্ট করুন।</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>অনুমতি দিন</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>অনুমতি দেবেন না</translation>
         </message>
     </context>
     <context>

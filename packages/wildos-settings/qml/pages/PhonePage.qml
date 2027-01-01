@@ -325,10 +325,12 @@ PageScroll {
                           description: qsTr("No prompt between your own devices") },
                         { feature: "notifications", icon: "bell", title: qsTr("Notifications"),
                           description: qsTr("Show this PC's notifications on %1").arg(page.selected.name || "") },
+                        { feature: "messages", icon: "chat", title: qsTr("Texts on %1 too").arg(page.selected.name || ""),
+                          description: qsTr("Read and answer them there. What you read on one is read on the other") },
                         { feature: "ganger", icon: "terminal", title: "Ganger",
                           description: qsTr("See and use the agents on one PC from the other") }
-                    // A daemon from before Ganger does not know it.
-                    ].filter(row => row.feature !== "ganger" || "ganger" in (page.selected.enabled || {}))
+                    // A daemon from before either does not know it.
+                    ].filter(row => !["ganger", "messages"].includes(row.feature) || row.feature in (page.selected.enabled || {}))
 
                     delegate: UI.SettingRow {
                         id: pcRow

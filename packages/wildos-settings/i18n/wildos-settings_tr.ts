@@ -15762,6 +15762,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>Bu bilgisayarın aracılarını telefonunuzdan görün ve yanıtlayın. Telefondaki uygulamada da açın</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Mesajlar %1 üzerinde de</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Orada okuyup yanıtlayın. Birinde okuduğunuz diğerinde de okunmuş olur</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20847,6 +20855,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Bu bilgisayar son açık olduğunda grafik kartınız yanıt vermeyi durdurdu. Wild OS, buna neden olabilecek bir ayarı değiştirdi. Yeni ayarı kullanmak için yeniden başlatın.</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>İzin ver</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>İzin verme</translation>
         </message>
     </context>
     <context>

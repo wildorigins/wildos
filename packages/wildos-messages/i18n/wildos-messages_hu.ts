@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Nincs csatlakoztatva</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>A telefonja egy másik számítógépével van összekapcsolva? Nyissa meg ott az Üzeneteket, majd a Beállításokat, és kapcsolja be az üzeneteit ehhez a géphez.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1231,6 +1235,38 @@
         <message>
             <source>In its own tab</source>
             <translation>Saját lapon</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Összekapcsolva: %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>A többi számítógépe</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Üzenetek itt is: %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Ott is olvashatja és megválaszolhatja őket. Amit az egyiken elolvas, a másikon is olvasott</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Ezek az üzenetek innen jönnek: %1. Ott, az Üzenetek beállításaiban állíthatja le őket.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>A telefonja egy másik számítógépével van összekapcsolva? Nyissa meg ott az Üzeneteket, majd a Beállításokat, és kapcsolja be az üzeneteit ehhez a géphez.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Bejelentkezési kódok beírása</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Az érkező kód egyenesen abba az üres mezőbe kerül, amelyben éppen van. Bekapcsolás után a Brave-et egyszer be kell zárni és újra megnyitni</translation>
         </message>
     </context>
     <context>

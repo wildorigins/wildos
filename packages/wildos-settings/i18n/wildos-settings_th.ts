@@ -15762,6 +15762,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>ดูและตอบเอเจนต์ของพีซีเครื่องนี้จากโทรศัพท์ของคุณ เปิดในแอปบนโทรศัพท์ด้วย</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>ข้อความบน %1 ด้วย</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>อ่านและตอบได้ที่นั่น ข้อความที่อ่านบนเครื่องหนึ่งจะถือว่าอ่านแล้วบนอีกเครื่อง</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20847,6 +20855,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>การ์ดจอของคุณหยุดตอบสนองเมื่อครั้งล่าสุดที่เปิดพีซีเครื่องนี้ Wild OS เปลี่ยนการตั้งค่าที่อาจเป็นสาเหตุแล้ว เริ่มระบบใหม่เพื่อใช้การตั้งค่าใหม่</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>อนุญาต</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>ไม่อนุญาต</translation>
         </message>
     </context>
     <context>

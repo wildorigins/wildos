@@ -15770,6 +15770,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>Se og svar denne pc's agenter fra din telefon. Slå det også til i telefonens app</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Beskeder også på %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Læs og besvar dem dér. Det, du læser på den ene, er læst på den anden</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20862,6 +20870,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Dit grafikkort holdt op med at svare, sidst denne pc var tændt. Wild OS ændrede en indstilling, som kan være årsagen. Genstart for at bruge den nye indstilling.</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>Tillad</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>Tillad ikke</translation>
         </message>
     </context>
     <context>

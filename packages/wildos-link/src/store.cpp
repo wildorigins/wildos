@@ -36,7 +36,7 @@ const QStringList &Store::features()
         QStringLiteral("mpris"),         QStringLiteral("battery"),  QStringLiteral("approve"),   QStringLiteral("lock"),
         QStringLiteral("presence"),      QStringLiteral("live"),     QStringLiteral("handoff"),   QStringLiteral("appstream"),
         QStringLiteral("sync"),          QStringLiteral("backup"),   QStringLiteral("manage"),    QStringLiteral("automations"),
-        QStringLiteral("screen"),        QStringLiteral("ganger"),
+        QStringLiteral("screen"),        QStringLiteral("ganger"),   QStringLiteral("messages"),
     };
     return all;
 }
@@ -48,7 +48,7 @@ bool Store::defaultEnabled(const QString &feature, const QString &peerType)
                                            QStringLiteral("sync"), QStringLiteral("ganger")};
         return shared.contains(feature);
     }
-    return feature != QLatin1String("camera");
+    return feature != QLatin1String("camera") && feature != QLatin1String("messages");
 }
 
 // Ganger on a phone is the phone's to switch on, so a PC never shows its

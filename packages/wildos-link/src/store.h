@@ -67,7 +67,8 @@ public:
     // Every feature module and its default. With a phone everything is on
     // except the camera (phone as webcam), as drawn on the canvas. With
     // another PC only what two PCs share is on: the clipboard, files,
-    // presence, mirrored folders (sync) and Ganger; notifications start off.
+    // presence, mirrored folders (sync) and Ganger; notifications and the
+    // texts of a phone linked here (messages) start off.
     static const QStringList &features();
     static bool defaultEnabled(const QString &feature, const QString &peerType = QStringLiteral("phone"));
 

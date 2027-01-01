@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>未連線</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>你的手機是否連結到你的另一台電腦？在那台電腦上開啟「訊息」，進入「設定」，為這台電腦開啟訊息。</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1231,6 +1235,38 @@
         <message>
             <source>In its own tab</source>
             <translation>在獨立的分頁中</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>已連結到 %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>你的其他電腦</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>在 %1 上也顯示訊息</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>可在那裡閱讀和回覆。在一台上讀過，另一台也會標為已讀</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>這些訊息來自 %1。你可以在那台電腦的「訊息」設定中停用。</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>你的手機是否連結到你的另一台電腦？在那台電腦上開啟「訊息」，進入「設定」，為這台電腦開啟訊息。</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>自動填寫登入驗證碼</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>收到的驗證碼會直接填入你所在的空白欄位。開啟後需要關閉並重新開啟一次 Brave</translation>
         </message>
     </context>
     <context>

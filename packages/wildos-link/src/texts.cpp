@@ -7,6 +7,8 @@
 
 #include <QBuffer>
 #include <QDBusInterface>
+#include <QDBusPendingCallWatcher>
+#include <QDBusPendingReply>
 #include <QDBusReply>
 #include <QDateTime>
 #include <QDir>
@@ -116,6 +118,7 @@ Texts::Texts(Service *service, Clipboard *clipboard, const QString &directory, c
     m_show = settings.value("show"_L1, u"all"_s).toString();
     m_hideCodes = settings.value("hide"_L1, true).toBool();
     m_keep = settings.value("keep"_L1, true).toBool();
+    m_fill = settings.value("fill"_L1, false).toBool();
 
     m_saveTimer = new QTimer(this);
     m_saveTimer->setSingleShot(true);
@@ -151,6 +154,7 @@ Texts::Texts(Service *service, Clipboard *clipboard, const QString &directory, c
             loadPhone(record.id);
         }
     }
+    loadRelayed();
     if (!m_onBus) {
         return;
     }
@@ -186,27 +190,41 @@ QString Texts::conversationId(const QString &deviceId, const QStringList &addres
 QString Texts::phoneName(const QString &deviceId) const
 {
     const DeviceRecord *device = m_service->store()->device(deviceId);
-    return device ? device->name : tr("your phone");
+    const QString name = device ? device->name : m_phones.value(deviceId).name;
+    return name.isEmpty() ? tr("your phone") : name;
 }
 
 void Texts::onDevice(const QString &deviceId)
 {
     const DeviceRecord *record = m_service->store()->device(deviceId);
+    if (record && record->type == "desktop"_L1) {
+        onPc(deviceId);
+    }
     if (!record || record->type != "phone"_L1) {
         return;
+    }
+    if (!m_phones.value(deviceId).through.isEmpty()) {
+        // Linked here as well now, and read from itself.
+        forgetPhone(deviceId);
+        saveRelayed();
     }
     if (!m_phones.value(deviceId).loaded) {
         loadPhone(deviceId);
     }
+    setConnected(deviceId, m_service->usable(deviceId, u"sms"_s));
+    tellPhones();
+}
+
+void Texts::setConnected(const QString &deviceId, bool usable)
+{
     Phone &phone = m_phones[deviceId];
-    const bool usable = m_service->usable(deviceId, u"sms"_s);
     if (usable == phone.connected) {
         return;
     }
     phone.connected = usable;
     if (usable) {
-        m_service->sendPacket(deviceId, Packet::make(u"kdeconnect.sms.request_conversations"_s));
-        m_service->sendPacket(deviceId, Packet::make(u"wildos.sms.contacts.request"_s));
+        tell(deviceId, u"kdeconnect.sms.request_conversations"_s);
+        tell(deviceId, u"wildos.sms.contacts.request"_s);
         // A phone that says what it can do says it first. One that does not
         // is an older app or Wild OS Mobile, and gets what waited anyway.
         QTimer::singleShot(3000, this, [this, deviceId] {
@@ -235,6 +253,29 @@ void Texts::onDevice(const QString &deviceId)
 
 void Texts::onRemoved(const QString &deviceId)
 {
+    const bool phone = m_phones.contains(deviceId);
+    for (const QString &through : phonesThrough(deviceId)) {
+        forgetPhone(through);
+    }
+    forgetPhone(deviceId);
+    m_told.remove(deviceId);
+    m_offering.remove(deviceId);
+    m_arrived.remove(deviceId);
+    saveRelayed();
+    if (phone) {
+        tellPhones();
+        // It may still be linked to a PC that shares it.
+        for (const QString &pc : std::as_const(m_offering)) {
+            m_service->sendPacket(pc, Packet::make(u"wildos.messages.ask"_s));
+        }
+    }
+    Q_EMIT PhonesChanged();
+    Q_EMIT ConversationsChanged();
+    sendCount();
+}
+
+void Texts::forgetPhone(const QString &deviceId)
+{
     m_phones.remove(deviceId);
     for (auto it = m_conversations.begin(); it != m_conversations.end();) {
         if (it->deviceId == deviceId) {
@@ -247,13 +288,14 @@ void Texts::onRemoved(const QString &deviceId)
     }
     m_dirtyPhones.remove(deviceId);
     QDir(folder(deviceId)).removeRecursively();
-    Q_EMIT PhonesChanged();
-    Q_EMIT ConversationsChanged();
-    sendCount();
 }
 
 void Texts::onPacket(const QString &type, const QString &deviceId, const QString &body, qint64 packetId, bool hasPayload)
 {
+    if (type.startsWith("wildos.messages."_L1)) {
+        onRelay(deviceId, type, QJsonDocument::fromJson(body.toUtf8()).object(), packetId, hasPayload);
+        return;
+    }
     if (!type.startsWith("kdeconnect.sms."_L1) && !type.startsWith("wildos.sms."_L1)) {
         return;
     }
@@ -265,7 +307,12 @@ void Texts::onPacket(const QString &type, const QString &deviceId, const QString
     }
     const QJsonObject object = QJsonDocument::fromJson(body.toUtf8()).object();
     if (type == "kdeconnect.sms.messages"_L1) {
+        const bool answered = m_phones.value(deviceId).answered;
+        handOn(deviceId, type, object);
         onMessages(deviceId, object);
+        if (!answered) {
+            tellPhones();
+        }
     } else if (type == "wildos.sms.status"_L1) {
         Phone &phone = m_phones[deviceId];
         const bool couldRead = phone.history;
@@ -273,32 +320,48 @@ void Texts::onPacket(const QString &type, const QString &deviceId, const QString
         phone.pictures = object.value("pictures"_L1).toBool();
         phone.history = object.value("history"_L1).toBool();
         if (phone.history && !couldRead) {
-            m_service->sendPacket(deviceId, Packet::make(u"kdeconnect.sms.request_conversations"_s));
+            tell(deviceId, u"kdeconnect.sms.request_conversations"_s);
         }
         Q_EMIT PhonesChanged();
+        tellPhones();
         flush(deviceId);
     } else if (type == "wildos.sms.result"_L1) {
+        handOn(deviceId, type, object);
         onResult(deviceId, object);
     } else if (type == "wildos.sms.contacts"_L1) {
+        handOn(deviceId, type, object);
         onContacts(deviceId, object);
     } else if (type == "kdeconnect.sms.attachment_file"_L1 && hasPayload) {
-        const QString key = deviceId + u':' + text(object, "filename");
-        if (!m_waiting.contains(key)) {
+        const QString part = text(object, "filename");
+        const QString key = deviceId + u':' + part;
+        if (!m_waiting.contains(key) && !m_wanted.contains(key)) {
             return;
         }
         auto *buffer = new QBuffer(this);
         buffer->open(QIODevice::WriteOnly);
-        m_service->fetchPayload(deviceId, packetId, buffer, [this, key, buffer](bool ok, const QString &message) {
-            const Waiting waiting = m_waiting.take(key);
-            if (waiting.call.type() == QDBusMessage::MethodCallMessage) {
-                if (ok && m_keep) {
-                    writeSealed(waiting.file, waiting.key, buffer->data());
-                }
-                waiting.bus.send(ok ? waiting.call.createReply(buffer->data())
-                                    : waiting.call.createErrorReply(u"org.wildos.Link.Error.NotReachable"_s, message));
-            }
+        m_service->fetchPayload(deviceId, packetId, buffer, [this, deviceId, part, buffer](bool ok, const QString &message) {
+            gotPart(deviceId, part, ok, buffer->data(), message);
             buffer->deleteLater();
         });
+    }
+}
+
+// A picture or file came from the phone, or did not.
+void Texts::gotPart(const QString &deviceId, const QString &part, bool ok, const QByteArray &data, const QString &error)
+{
+    const QString key = deviceId + u':' + part;
+    const Waiting waiting = m_waiting.take(key);
+    const QSet<QString> pcs = m_wanted.take(key);
+    if (waiting.call.type() == QDBusMessage::MethodCallMessage) {
+        if (ok && m_keep) {
+            writeSealed(waiting.file, waiting.key, data);
+        }
+        waiting.bus.send(ok ? waiting.call.createReply(data) : waiting.call.createErrorReply(u"org.wildos.Link.Error.NotReachable"_s, error));
+    }
+    for (const QString &pc : pcs) {
+        if (ok && sharesWith(pc)) {
+            givePart(pc, deviceId, part, data);
+        }
     }
 }
 
@@ -380,6 +443,9 @@ void Texts::onMessages(const QString &deviceId, const QJsonObject &body)
         if (!c.muted && m_show != "none"_L1 && !m_open.values().contains(c.id)) {
             popUp(c, merged);
         }
+        if (m_fill && !text(merged, "code").isEmpty()) {
+            fillIn(c.id, text(merged, "code"));
+        }
     }
     // The end of what was asked for, said by the phone or told by it having
     // nothing older.
@@ -451,7 +517,7 @@ void Texts::requestThread(const Conversation &conversation, qint64 before, int c
     if (before > 0) {
         body.insert(u"rangeStartTimestamp"_s, before);
     }
-    m_service->sendPacket(conversation.deviceId, Packet::make(u"kdeconnect.sms.request_conversation"_s, body));
+    tell(conversation.deviceId, u"kdeconnect.sms.request_conversation"_s, body);
 }
 
 // The conversations
@@ -756,6 +822,24 @@ QString Texts::Phones()
             {u"known"_s, known},
         });
     }
+    for (auto it = m_phones.cbegin(); it != m_phones.cend(); ++it) {
+        if (it->through.isEmpty()) {
+            continue;
+        }
+        const DeviceRecord *pc = m_service->store()->device(it->through);
+        list.append(QJsonObject{
+            {u"id"_s, it.key()},
+            {u"name"_s, it->name},
+            {u"android"_s, it->android},
+            {u"connected"_s, it->connected},
+            {u"on"_s, it->connected},
+            {u"enabled"_s, true},
+            {u"history"_s, it->history || it->answered},
+            {u"pictures"_s, it->pictures},
+            {u"known"_s, true},
+            {u"through"_s, pc ? pc->name : QString()},
+        });
+    }
     return compact(list);
 }
 
@@ -883,7 +967,7 @@ QString Texts::Send(const QString &conversation, const QString &words, const QSt
         // A copy, sealed like the rest: the file may be gone or changed by
         // the time the phone is back.
         QFile file(path);
-        const QString sealed = folder(c->deviceId) + u"/parts/"_s + QString::fromLatin1(Crypto::sha256(part.toUtf8()).toHex());
+        const QString sealed = partFile(c->deviceId, part);
         if (error.isEmpty() && (!file.open(QIODevice::ReadOnly) || !writeSealed(sealed, keyFor(c->deviceId), file.readAll()))) {
             error = u"file"_s;
         }
@@ -910,7 +994,10 @@ QString Texts::Send(const QString &conversation, const QString &words, const QSt
     c->readUpTo = std::max(c->readUpTo, time);
     c->markedUnread = false;
     recount(*c);
+    shareState(*c);
     changed(c->id);
+    // At once, as the PC may be going off and nobody else has it yet.
+    saveNow();
     return id;
 }
 
@@ -933,13 +1020,9 @@ bool Texts::transmit(Conversation &c, QJsonObject &message)
     QJsonArray listed;
     for (const QJsonValue &value : parts) {
         const QJsonObject part = value.toObject();
-        const QByteArray data = readSealed(folder(c.deviceId) + u"/parts/"_s + QString::fromLatin1(Crypto::sha256(text(part, "id").toUtf8()).toHex()),
-                                           keyFor(c.deviceId));
-        auto *source = new QBuffer;
-        source->setData(data);
-        source->open(QIODevice::ReadOnly);
+        const QByteArray data = readSealed(partFile(c.deviceId, text(part, "id")), keyFor(c.deviceId));
         const QJsonObject about{{u"id"_s, part.value("id"_L1)}, {u"mime"_s, part.value("mime"_L1)}, {u"name"_s, part.value("name"_L1)}};
-        if (data.isEmpty() || m_service->sendWithPayload(c.deviceId, Packet::make(u"wildos.sms.file"_s, about), source, data.size()) == 0) {
+        if (data.isEmpty() || !tellWithPayload(c.deviceId, u"wildos.sms.file"_s, about, data)) {
             message.insert(u"state"_s, u"failed"_s);
             message.insert(u"error"_s, u"file"_s);
             return false;
@@ -954,9 +1037,12 @@ bool Texts::transmit(Conversation &c, QJsonObject &message)
     if (!listed.isEmpty()) {
         body.insert(u"files"_s, listed);
     }
-    if (!m_service->sendPacket(c.deviceId, Packet::make(u"kdeconnect.sms.request"_s, body))) {
+    if (!tell(c.deviceId, u"kdeconnect.sms.request"_s, body)) {
         message.insert(u"state"_s, u"waiting"_s);
         return false;
+    }
+    if (!message.value("elsewhere"_L1).toBool()) {
+        handOn(c.deviceId, u"kdeconnect.sms.request"_s, body);
     }
     message.insert(u"handed"_s, now());
     // "passed": the phone has it, and is one that does not say how it went.
@@ -1022,7 +1108,7 @@ void Texts::setState(Conversation &c, int index, const QString &state, const QSt
     c.messages[index] = message;
     recount(c);
     changed(c.id);
-    if (state == "failed"_L1 && !m_open.values().contains(c.id)) {
+    if (state == "failed"_L1 && !message.value("elsewhere"_L1).toBool() && !m_open.values().contains(c.id)) {
         popUpFailed(c, message);
     }
 }
@@ -1040,6 +1126,7 @@ void Texts::Retry(const QString &conversation, const QString &id)
     }
     QJsonObject message = c->messages.at(at);
     message.insert(u"seen"_s, now());
+    message.remove(u"elsewhere"_s);
     transmit(*c, message);
     c->messages[at] = message;
     recount(*c);
@@ -1054,6 +1141,10 @@ void Texts::MarkRead(const QString &conversation, bool read)
     }
     loadMessages(*c);
     const bool was = c->unread > 0;
+    if (c->markedUnread == read) {
+        // Newer than what it changes, also when the clock of the other PC is ahead.
+        c->stateAt = std::max(now(), c->stateAt + 1);
+    }
     c->markedUnread = !read;
     if (read) {
         c->readUpTo = std::max(c->readUpTo, number(c->last, "time"));
@@ -1066,19 +1157,22 @@ void Texts::MarkRead(const QString &conversation, bool read)
     if (read) {
         tellRead(*c);
     }
+    shareState(*c);
     changed(conversation);
 }
 
 // The phone clears its own notification for it.
 void Texts::tellRead(const Conversation &c)
 {
-    m_service->sendPacket(c.deviceId, Packet::make(u"wildos.sms.read"_s, {{u"addresses"_s, c.people}, {u"name"_s, nameOf(c)}}));
+    tell(c.deviceId, u"wildos.sms.read"_s, {{u"addresses"_s, c.people}, {u"name"_s, nameOf(c)}});
 }
 
 void Texts::SetPinned(const QString &conversation, bool on)
 {
     if (Conversation *c = find(conversation); c && c->pinned != on) {
         c->pinned = on;
+        c->stateAt = std::max(now(), c->stateAt + 1);
+        shareState(*c);
         changed(conversation);
     }
 }
@@ -1087,6 +1181,8 @@ void Texts::SetMuted(const QString &conversation, bool on)
 {
     if (Conversation *c = find(conversation); c && c->muted != on) {
         c->muted = on;
+        c->stateAt = std::max(now(), c->stateAt + 1);
+        shareState(*c);
         if (on) {
             closePopUps(conversation);
         }
@@ -1114,7 +1210,7 @@ void Texts::DeleteConversation(const QString &conversation)
     c->hiddenUpTo = std::max(c->hiddenUpTo, number(c->last, "time"));
     for (const QJsonObject &message : std::as_const(c->messages)) {
         for (const QJsonValue &part : message.value("parts"_L1).toArray()) {
-            QFile::remove(folder(c->deviceId) + u"/parts/"_s + QString::fromLatin1(Crypto::sha256(text(part.toObject(), "id").toUtf8()).toHex()));
+            QFile::remove(partFile(c->deviceId, text(part.toObject(), "id")));
         }
     }
     c->messages.clear();
@@ -1142,7 +1238,7 @@ void Texts::DeleteMessage(const QString &conversation, const QString &message)
         c->hidden.append(text(gone, "phone"));
     }
     for (const QJsonValue &part : gone.value("parts"_L1).toArray()) {
-        QFile::remove(folder(c->deviceId) + u"/parts/"_s + QString::fromLatin1(Crypto::sha256(text(part.toObject(), "id").toUtf8()).toHex()));
+        QFile::remove(partFile(c->deviceId, text(part.toObject(), "id")));
     }
     recount(*c);
     changed(conversation);
@@ -1171,32 +1267,36 @@ QByteArray Texts::Attachment(const QString &conversation, const QString &message
     if (wanted.isEmpty()) {
         return fail(u"InvalidArgument"_s);
     }
-    const QString file = folder(c->deviceId) + u"/parts/"_s + QString::fromLatin1(Crypto::sha256(part.toUtf8()).toHex());
-    const QByteArray key = keyFor(c->deviceId);
-    if (const QByteArray here = readSealed(file, key); !here.isEmpty()) {
+    const QString file = partFile(c->deviceId, part);
+    const QByteArray sealedWith = keyFor(c->deviceId);
+    if (const QByteArray here = readSealed(file, sealedWith); !here.isEmpty()) {
         return here;
     }
-    if (!wanted.contains("part"_L1) || !calledFromDBus()
-        || !m_service->sendPacket(c->deviceId, Packet::make(u"kdeconnect.sms.request_attachment"_s,
-                                                             {{u"part_id"_s, wanted.value("part"_L1)}, {u"unique_identifier"_s, part}}))) {
+    // One sent from another PC is not on the phone to fetch, but that PC or
+    // the one with the phone has it.
+    QJsonObject ask{{u"unique_identifier"_s, part}};
+    if (wanted.contains("part"_L1)) {
+        ask.insert(u"part_id"_s, wanted.value("part"_L1));
+    }
+    if ((!wanted.contains("part"_L1) && direct(c->deviceId)) || !calledFromDBus() || !tell(c->deviceId, u"kdeconnect.sms.request_attachment"_s, ask)) {
         return fail(u"NotReachable"_s);
     }
     setDelayedReply(true);
-    const QString ask = c->deviceId + u':' + part;
-    if (m_waiting.contains(ask)) {
-        const Waiting earlier = m_waiting.take(ask);
+    const QString key = c->deviceId + u':' + part;
+    if (m_waiting.contains(key)) {
+        const Waiting earlier = m_waiting.take(key);
         earlier.bus.send(earlier.call.createErrorReply(u"org.wildos.Link.Error.Busy"_s, u"Asked for again"_s));
     }
     Waiting waiting;
     waiting.call = this->message();
     waiting.bus = connection();
     waiting.file = file;
-    waiting.key = key;
-    m_waiting.insert(ask, waiting);
-    QTimer::singleShot(60 * 1000, this, [this, ask, call = waiting.call] {
-        const auto it = m_waiting.constFind(ask);
+    waiting.key = sealedWith;
+    m_waiting.insert(key, waiting);
+    QTimer::singleShot(60 * 1000, this, [this, key, call = waiting.call] {
+        const auto it = m_waiting.constFind(key);
         if (it != m_waiting.cend() && it->call.service() == call.service() && it->call.arguments() == call.arguments()) {
-            const Waiting late = m_waiting.take(ask);
+            const Waiting late = m_waiting.take(key);
             late.bus.send(late.call.createErrorReply(u"org.wildos.Link.Error.NotReachable"_s, u"The phone did not send it"_s));
         }
     });
@@ -1245,7 +1345,7 @@ void Texts::SetOpen(const QString &conversation)
 
 QVariantMap Texts::Settings()
 {
-    return {{u"show"_s, m_show}, {u"hide"_s, m_hideCodes}, {u"keep"_s, m_keep}};
+    return {{u"show"_s, m_show}, {u"hide"_s, m_hideCodes}, {u"keep"_s, m_keep}, {u"fill"_s, m_fill}};
 }
 
 void Texts::SetSetting(const QString &name, const QString &value)
@@ -1254,6 +1354,8 @@ void Texts::SetSetting(const QString &name, const QString &value)
         m_show = value;
     } else if (name == "hide"_L1) {
         m_hideCodes = value == "true"_L1;
+    } else if (name == "fill"_L1) {
+        m_fill = value == "true"_L1;
     } else if (name == "keep"_L1) {
         // Off wipes what is on the disk; on writes what is known again.
         for (Conversation &c : m_conversations) {
@@ -1271,6 +1373,7 @@ void Texts::SetSetting(const QString &name, const QString &value)
     settings.setValue("show"_L1, m_show);
     settings.setValue("hide"_L1, m_hideCodes);
     settings.setValue("keep"_L1, m_keep);
+    settings.setValue("fill"_L1, m_fill);
     Q_EMIT SettingsChanged();
 }
 
@@ -1279,7 +1382,16 @@ void Texts::SetSetting(const QString &name, const QString &value)
 QByteArray Texts::keyFor(const QString &deviceId) const
 {
     const DeviceRecord *record = m_service->store()->device(deviceId);
-    return record ? Crypto::hkdfSha256(record->pairSecret, {}, "wildos-messages-v1", 32) : QByteArray();
+    if (record) {
+        return Crypto::hkdfSha256(record->pairSecret, {}, "wildos-messages-v1", 32);
+    }
+    const DeviceRecord *pc = m_service->store()->device(m_phones.value(deviceId).through);
+    return pc ? Crypto::hkdfSha256(pc->pairSecret, deviceId.toUtf8(), "wildos-messages-through-v1", 32) : QByteArray();
+}
+
+QString Texts::partFile(const QString &deviceId, const QString &part) const
+{
+    return folder(deviceId) + u"/parts/"_s + QString::fromLatin1(Crypto::sha256(part.toUtf8()).toHex());
 }
 
 QString Texts::folder(const QString &deviceId) const
@@ -1341,6 +1453,7 @@ void Texts::loadPhone(const QString &deviceId)
         c.complete = o.value("complete"_L1).toBool();
         c.unread = o.value("unread"_L1).toInt();
         c.markedUnread = o.value("markedUnread"_L1).toBool();
+        c.stateAt = number(o, "stateAt");
         waiting = o.value("waiting"_L1).toBool();
         if (!c.id.isEmpty()) {
             m_conversations.insert(c.id, c);
@@ -1424,7 +1537,7 @@ void Texts::saveNow()
                 {u"pinned"_s, c.pinned}, {u"muted"_s, c.muted}, {u"draft"_s, c.draft}, {u"readUpTo"_s, c.readUpTo},
                 {u"hiddenUpTo"_s, c.hiddenUpTo}, {u"hidden"_s, QJsonArray::fromStringList(c.hidden)},
                 {u"complete"_s, m_keep && c.complete}, {u"unread"_s, m_keep ? c.unread : 0}, {u"markedUnread"_s, c.markedUnread},
-                {u"waiting"_s, waiting},
+                {u"waiting"_s, waiting}, {u"stateAt"_s, c.stateAt},
             });
         }
         writeSealed(folder(deviceId) + u"/index"_s, keyFor(deviceId),
@@ -1534,6 +1647,24 @@ void Texts::closePopUps(const QString &conversation)
             ++it;
         }
     }
+}
+
+void Texts::fillIn(const QString &conversation, const QString &code)
+{
+    if (!m_onBus) {
+        return;
+    }
+    QDBusMessage call = QDBusMessage::createMethodCall(u"org.wildos.CodeFill"_s, u"/org/wildos/CodeFill"_s, u"org.wildos.CodeFill"_s, u"Fill"_s);
+    call.setArguments({code});
+    call.setAutoStartService(false);
+    // It waits a while for the page that asks for the code.
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call, 90 * 1000), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, conversation](QDBusPendingCallWatcher *done) {
+        if (const QDBusPendingReply<bool> reply = *done; reply.isValid() && reply.value()) {
+            MarkRead(conversation, true);
+        }
+        done->deleteLater();
+    });
 }
 
 void Texts::onActivationToken(uint id, const QString &token)

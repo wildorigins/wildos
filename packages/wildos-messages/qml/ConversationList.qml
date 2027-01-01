@@ -342,7 +342,7 @@ Item {
             readonly property bool linked: Phone.phones.length > 0
             readonly property bool off: linked && Phone.phone.on !== true
             title: Phone.mixed ? qsTr("No messages yet") : !linked ? qsTr("Link your phone to see its texts here") : off ? qsTr("Texts are off for %1").arg(Phone.phone.name ?? "") : qsTr("No messages yet")
-            words: Phone.mixed ? qsTr("They show up here as they come.") : !linked ? qsTr("You can read and answer them from this PC.") : off ? qsTr("Turn on Texts for it here and in Wild OS Link on the phone.")
+            words: Phone.mixed ? qsTr("They show up here as they come.") : !linked ? (Phone.computers.length > 0 ? qsTr("Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.") : qsTr("You can read and answer them from this PC.")) : off ? qsTr("Turn on Texts for it here and in Wild OS Link on the phone.")
                  : Phone.phone.connected ? qsTr("Texts on your phone show up here.") : qsTr("They come when your phone is in reach.")
             button: !Phone.mixed && (!linked || off)
         }

@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Description": "Types a sign-in code from Messages into the box that waits for it",
+        "EnabledByDefault": true,
+        "License": "GPL",
+        "Name": "Wild OS sign-in codes"
+    }
+}

@@ -15770,6 +15770,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>या PC चे एजंट तुमच्या फोनवरून पहा आणि त्यांना उत्तर द्या. हे फोनच्या अ‍ॅपमध्येही चालू करा</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>%1 वरही संदेश</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>तिथे वाचा आणि उत्तर द्या. एकावर वाचलेले दुसऱ्यावरही वाचलेले दिसते</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20862,6 +20870,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>हा PC मागील वेळी चालू असताना तुमच्या ग्राफिक्स कार्डने प्रतिसाद देणे थांबवले. Wild OS ने याचे कारण असू शकणारे एक सेटिंग बदलले आहे. नवीन सेटिंग वापरण्यासाठी रीस्टार्ट करा.</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>परवानगी द्या</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>परवानगी देऊ नका</translation>
         </message>
     </context>
     <context>

@@ -15,6 +15,11 @@ ime=
 if grep -qs '^InputMethod=.*org\.fcitx\.Fcitx5\.desktop' "${XDG_CONFIG_HOME:-$HOME/.config}/kwinrc"; then
     ime="--enable-wayland-ime --wayland-text-input-version=3"
 fi
+# So does filling in sign-in codes (Messages' settings): with them KWin hears
+# which box has the cursor and can write in it.
+if grep -qs '^fill=true' "${XDG_CONFIG_HOME:-$HOME/.config}/wildos/messages.conf"; then
+    ime="--enable-wayland-ime --wayland-text-input-version=3"
+fi
 
 # Pressing the wheel down scrolls the page as the mouse moves, as on Windows.
 # Chromium has it on Linux too, but off unless asked for.

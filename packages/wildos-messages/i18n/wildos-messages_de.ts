@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Nicht verbunden</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Ist Ihr Telefon mit einem anderen Ihrer PCs verknüpft? Öffnen Sie dort Nachrichten, dann Einstellungen, und schalten Sie seine Nachrichten für diesen PC ein.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1235,6 +1239,38 @@
         <message>
             <source>In its own tab</source>
             <translation>In einem eigenen Tab</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Verknüpft mit %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>Ihre anderen PCs</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Nachrichten auch auf %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Lesen und beantworten Sie sie dort. Was Sie auf einem lesen, ist auf dem anderen gelesen</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Diese Nachrichten kommen von %1. Sie können sie dort in den Einstellungen von Nachrichten abschalten.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Ist Ihr Telefon mit einem anderen Ihrer PCs verknüpft? Öffnen Sie dort Nachrichten, dann Einstellungen, und schalten Sie seine Nachrichten für diesen PC ein.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Anmeldecodes eintragen</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Ein eintreffender Code kommt direkt in das leere Feld, in dem Sie gerade sind. Brave muss nach dem Einschalten einmal geschlossen und geöffnet werden</translation>
         </message>
     </context>
     <context>

@@ -181,8 +181,25 @@ QDBusPendingCall Phone::askLink(const QString &method, const QVariantList &argum
     return ask(TextSource, method, arguments, true);
 }
 
+void Phone::loadComputers()
+{
+    when(askLink(u"Computers"_s), this, [this](QDBusPendingCall *call) {
+        const QDBusPendingReply<QString> reply = *call;
+        if (reply.isValid()) {
+            m_computers = listOf(reply.value());
+            Q_EMIT phonesChanged();
+        }
+    });
+}
+
+void Phone::shareWith(const QString &computer, bool on)
+{
+    askLink(u"ShareWith"_s, {computer, on});
+}
+
 void Phone::loadPhones()
 {
+    loadComputers();
     when(askLink(u"Phones"_s), this, [this](QDBusPendingCall *call) {
         const QDBusPendingReply<QString> reply = *call;
         if (!reply.isValid()) {

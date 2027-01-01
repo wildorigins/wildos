@@ -8452,6 +8452,27 @@ essentials after installing
 get zoom for a meeting
 favourite apps people add
 
+[apps/messages#fill-in-sign-in-codes-by-themselves]
+fill in sign-in codes automatically
+type the code from my texts for me
+autofill 2fa codes
+enter the verification code by itself
+put the code from my phone into the website
+stop copying codes from messages
+one time code autofill
+the sign-in code doesn't fill in
+turn off filling in codes
+
+[apps/messages#your-texts-on-another-pc]
+messages on my laptop and my pc
+sync messages between my computers
+see my texts on both pcs
+text from my laptop when the phone is linked to the pc
+same messages on two computers
+share my texts with another pc
+link my phone to two pcs
+stop my texts showing on the other pc
+
 [apps/messages#answer-a-message]
 reply to a message from the pop-up
 quote a message when I answer

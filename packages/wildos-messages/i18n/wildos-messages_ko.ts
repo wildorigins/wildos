@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>연결되지 않음</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>휴대폰이 다른 PC에 연결되어 있나요? 그 PC에서 메시지를 열고 설정으로 가서 이 PC에 대해 메시지를 켜세요.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1231,6 +1235,38 @@
         <message>
             <source>In its own tab</source>
             <translation>별도의 탭에 표시</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>%1에 연결됨</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>내 다른 PC</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>%1에서도 메시지 보기</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>그곳에서 읽고 답장하세요. 한쪽에서 읽으면 다른 쪽에서도 읽음으로 표시됩니다</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>이 메시지는 %1에서 옵니다. 그곳의 메시지 설정에서 중지할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>휴대폰이 다른 PC에 연결되어 있나요? 그 PC에서 메시지를 열고 설정으로 가서 이 PC에 대해 메시지를 켜세요.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>로그인 코드 자동 입력</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>도착한 코드가 커서가 있는 빈 칸에 바로 들어갑니다. 켠 뒤에 Brave를 한 번 닫았다가 열어야 합니다</translation>
         </message>
     </context>
     <context>

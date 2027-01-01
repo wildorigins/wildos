@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>ไม่ได้เชื่อมต่อ</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>โทรศัพท์ของคุณลิงก์กับพีซีเครื่องอื่นของคุณหรือไม่ เปิดข้อความที่เครื่องนั้น ไปที่การตั้งค่า แล้วเปิดข้อความสำหรับพีซีเครื่องนี้</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1231,6 +1235,38 @@
         <message>
             <source>In its own tab</source>
             <translation>ในแท็บของตัวเอง</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>ลิงก์กับ %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>พีซีเครื่องอื่นของคุณ</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>ข้อความบน %1 ด้วย</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>อ่านและตอบได้ที่นั่น ข้อความที่อ่านบนเครื่องหนึ่งจะถือว่าอ่านแล้วบนอีกเครื่อง</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>ข้อความเหล่านี้มาจาก %1 คุณหยุดได้ที่เครื่องนั้นในการตั้งค่าของข้อความ</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>โทรศัพท์ของคุณลิงก์กับพีซีเครื่องอื่นของคุณหรือไม่ เปิดข้อความที่เครื่องนั้น ไปที่การตั้งค่า แล้วเปิดข้อความสำหรับพีซีเครื่องนี้</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>กรอกรหัสลงชื่อเข้าใช้</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>รหัสที่เข้ามาจะลงในช่องว่างที่คุณอยู่ทันที ต้องปิดแล้วเปิด Brave หนึ่งครั้งหลังเปิดใช้</translation>
         </message>
     </context>
     <context>

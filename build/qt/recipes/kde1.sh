@@ -27,7 +27,7 @@ q=$(sed -n '/^Build-Depends/,/^\(Standards\|Rules\|Vcs\|Homepage\|$\)/p' debian/
 dpkg-query -W -f '${source:Package} ${Package} ${Version}\n' | grep -E '^qt6-' | grep -vE ' 6\.(12\.1|140)' && { echo "$p would mix old and new Qt"; exit 9; }
 # Qt 6.12 kept the names of its list functions but changed how they are called. A library that
 # shows them would swap copies with a program built on the other Qt, so it keeps to its own.
-case $p in appstream|accounts-qml-module|kcolorpicker) export DEB_LDFLAGS_APPEND=-Wl,-Bsymbolic-functions ;; esac
+case $p in appstream|accounts-qml-module|kcolorpicker|qxmpp|libquotient|adwaita-qt) export DEB_LDFLAGS_APPEND=-Wl,-Bsymbolic-functions ;; esac
 # From 6.10 Qt shows its private headers only to builds that name them. Debian's apps don't yet.
 if [ -n "${PRIV:-}" ]; then
  f=; for h in /usr/include/x86_64-linux-gnu/qt6/Qt*/6.12.1; do [ -d "$h" ] || continue; m=$(basename $(dirname $h)); f="$f -isystem $h -isystem $h/$m"; done

@@ -136,8 +136,10 @@ Item {
                 readonly property bool linked: Phone.phones.length > 0
                 iconName: "phone"
                 title: linked ? Phone.phone.name ?? "" : qsTr("No phone linked")
-                detail: !linked ? "" : Phone.phone.connected ? qsTr("Linked") : qsTr("Out of reach")
+                detail: !linked ? "" : Phone.phone.through ? qsTr("Linked to %1").arg(Phone.phone.through)
+                    : Phone.phone.connected ? qsTr("Linked") : qsTr("Out of reach")
                 UI.Button {
+                    visible: !Phone.phone.through
                     size: "small"
                     text: qsTr("Phone settings")
                     onClicked: Phone.openPhoneSettings()
@@ -173,6 +175,36 @@ Item {
                 }
             }
 
+            Heading {
+                visible: Phone.computers.length > 0
+                text: qsTr("Your other PCs")
+            }
+            Repeater {
+                // Only the PC a phone is linked to has its texts to give.
+                model: Phone.phones.some(p => !p.through) ? Phone.computers : []
+                delegate: Card {
+                    required property var modelData
+                    iconName: "monitor"
+                    title: qsTr("Texts on %1 too").arg(modelData.name)
+                    detail: qsTr("Read and answer them there. What you read on one is read on the other")
+                    UI.Toggle {
+                        accessibleName: parent.parent.title
+                        checked: modelData.shared === true
+                        onToggled: Phone.shareWith(modelData.id, checked)
+                    }
+                }
+            }
+            UI.Label {
+                visible: Phone.computers.length > 0 && !Phone.phones.some(p => !p.through)
+                width: parent.width
+                leftPadding: 2
+                wrapMode: Text.Wrap
+                size: 12.5
+                color: Look.sub
+                text: Phone.phones.length > 0 ? qsTr("These texts come from %1. You can stop them there, in the settings of Messages.").arg(Phone.phone.through ?? "")
+                    : qsTr("Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.")
+            }
+
             Heading { text: qsTr("Notifications") }
             Card {
                 title: qsTr("Pop-ups show")
@@ -190,6 +222,16 @@ Item {
                     accessibleName: qsTr("Hide sign-in codes")
                     checked: Phone.hideCodes
                     onToggled: Phone.setSetting("hide", checked ? "true" : "false")
+                }
+            }
+
+            Card {
+                title: qsTr("Fill in sign-in codes")
+                detail: qsTr("A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on")
+                UI.Toggle {
+                    accessibleName: qsTr("Fill in sign-in codes")
+                    checked: Phone.fillCodes
+                    onToggled: Phone.setSetting("fill", checked ? "true" : "false")
                 }
             }
 

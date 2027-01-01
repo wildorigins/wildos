@@ -15770,6 +15770,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>Преглеждайте агентите на този компютър и им отговаряйте от телефона си. Включете го и в приложението на телефона</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Съобщенията и на %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Четете и отговаряйте там. Прочетеното на единия е прочетено и на другия</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20862,6 +20870,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Графичната ви карта спря да отговаря при последното използване на този компютър. Wild OS промени настройка, която може да е причината. Рестартирайте, за да се използва новата настройка.</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>Разрешаване</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>Без разрешение</translation>
         </message>
     </context>
     <context>

@@ -15762,6 +15762,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>この PC のエージェントをスマートフォンから確認して返答できます。スマートフォンのアプリでもオンにしてください</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>%1 でもメッセージを表示</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>そちらで読んだり返信したりできます。一方で読むともう一方でも既読になります</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20847,6 +20855,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>前回この PC の電源が入っていたときに、グラフィックス カードが応答しなくなりました。Wild OS が原因となる可能性のある設定を変更しました。新しい設定を使用するには再起動してください。</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>許可</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>許可しない</translation>
         </message>
     </context>
     <context>

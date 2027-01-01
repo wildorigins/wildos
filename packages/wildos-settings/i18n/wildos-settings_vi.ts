@@ -15762,6 +15762,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>Xem và trả lời các tác nhân của PC này từ điện thoại. Hãy bật cả trong ứng dụng trên điện thoại</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Tin nhắn trên cả %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Đọc và trả lời ở đó. Tin đã đọc trên máy này cũng là đã đọc trên máy kia</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20847,6 +20855,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Card đồ họa của bạn đã ngừng phản hồi trong lần gần nhất PC này được bật. Wild OS đã thay đổi một cài đặt có thể gây ra điều này. Khởi động lại để sử dụng cài đặt mới.</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>Cho phép</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>Không cho phép</translation>
         </message>
     </context>
     <context>

@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Bağlı değil</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Telefonunuz başka bir bilgisayarınıza mı bağlı? Orada Mesajlar'ı, ardından Ayarlar'ı açın ve bu bilgisayar için mesajlarını etkinleştirin.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1231,6 +1235,38 @@
         <message>
             <source>In its own tab</source>
             <translation>Kendi sekmesinde</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>%1 ile bağlantılı</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>Diğer bilgisayarlarınız</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Mesajlar %1 üzerinde de</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Orada okuyup yanıtlayın. Birinde okuduğunuz diğerinde de okunmuş olur</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Bu mesajlar %1 bilgisayarından geliyor. Orada, Mesajlar ayarlarından durdurabilirsiniz.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Telefonunuz başka bir bilgisayarınıza mı bağlı? Orada Mesajlar'ı, ardından Ayarlar'ı açın ve bu bilgisayar için mesajlarını etkinleştirin.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Oturum açma kodlarını doldur</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Gelen kod doğrudan bulunduğunuz boş kutuya yazılır. Bunu açtıktan sonra Brave'i bir kez kapatıp açmanız gerekir</translation>
         </message>
     </context>
     <context>

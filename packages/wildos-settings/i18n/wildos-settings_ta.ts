@@ -15770,6 +15770,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>இந்தக் கணினியின் ஏஜென்ட்களை உங்கள் ஃபோனிலிருந்து பார்த்துப் பதிலளியுங்கள். ஃபோனின் பயன்பாட்டிலும் இதை இயக்குங்கள்</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>%1 இலும் செய்திகள்</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>அங்கே படித்து பதிலளிக்கலாம். ஒன்றில் படித்தது மற்றொன்றிலும் படித்ததாகும்</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20862,6 +20870,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>இந்தக் கணினி கடைசியாக இயக்கத்தில் இருந்தபோது உங்கள் வரைகலை அட்டை பதிலளிப்பதை நிறுத்தியது. இதற்குக் காரணமாக இருக்கக்கூடிய ஓர் அமைப்பை Wild OS மாற்றியுள்ளது. புதிய அமைப்பைப் பயன்படுத்த மறுதொடக்கம் செய்யவும்.</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>அனுமதி</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>அனுமதிக்காதே</translation>
         </message>
     </context>
     <context>

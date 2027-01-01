@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Ei yhdistetty</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Onko puhelimesi linkitetty toiseen tietokoneeseesi? Avaa siellä Viestit, sitten Asetukset, ja ota sen viestit käyttöön tälle koneelle.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1235,6 +1239,38 @@
         <message>
             <source>In its own tab</source>
             <translation>Omassa välilehdessään</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Linkitetty: %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>Muut tietokoneesi</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Viestit myös koneella %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Lue ja vastaa siellä. Yhdellä luettu on luettu toisellakin</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>Nämä viestit tulevat koneelta %1. Voit lopettaa ne siellä Viestien asetuksista.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Onko puhelimesi linkitetty toiseen tietokoneeseesi? Avaa siellä Viestit, sitten Asetukset, ja ota sen viestit käyttöön tälle koneelle.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Täytä kirjautumiskoodit</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>Saapuva koodi menee suoraan tyhjään kenttään, jossa olet. Brave on suljettava ja avattava kerran tämän käyttöönoton jälkeen</translation>
         </message>
     </context>
     <context>

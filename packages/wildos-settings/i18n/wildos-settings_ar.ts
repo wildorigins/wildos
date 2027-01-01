@@ -15802,6 +15802,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>اعرض وكلاء هذا الكمبيوتر وأجب عنهم من هاتفك. شغّل هذا الخيار في تطبيق الهاتف أيضًا</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>الرسائل على %1 أيضًا</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>اقرأها وردّ عليها هناك. ما تقرؤه على جهاز يُعدّ مقروءًا على الآخر</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20922,6 +20930,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>توقفت بطاقة الرسومات عن الاستجابة في آخر مرة كان فيها هذا الكمبيوتر قيد التشغيل. غيّر Wild OS إعدادًا قد يتسبب في ذلك. أعد التشغيل لاستخدام الإعداد الجديد.</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>سماح</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>عدم السماح</translation>
         </message>
     </context>
     <context>

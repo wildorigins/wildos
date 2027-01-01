@@ -28,6 +28,9 @@ class Service;
 // Packets are KDE Connect's kdeconnect.sms family, with a few of our own a
 // phone may or may not have: wildos.sms.status says what it can do,
 // wildos.sms.result how a message sent from here went.
+//
+// A phone that is linked to another of the person's PCs is here as well when
+// that PC shares it (textsrelay.cpp).
 class Texts : public QObject, protected QDBusContext
 {
     Q_OBJECT
@@ -71,6 +74,9 @@ public Q_SLOTS:
     void SetOpen(const QString &conversation);
     QVariantMap Settings();
     void SetSetting(const QString &name, const QString &value);
+    // The linked PCs, and whether the texts of the phones here go to them.
+    QString Computers();
+    void ShareWith(const QString &computer, bool on);
 
 Q_SIGNALS:
     void PhonesChanged();
@@ -106,6 +112,7 @@ private:
         bool complete = false; // nothing older on the phone
         int unread = 0;
         bool markedUnread = false;
+        qint64 stateAt = 0; // when pinned, muted or markedUnread last changed
     };
     struct Phone {
         bool connected = false;
@@ -119,6 +126,10 @@ private:
         QJsonArray contacts;
         QHash<QString, QString> names;
         QStringList toFetch;
+        // Linked to that PC and not to this one.
+        QString through;
+        QString name;
+        bool android = false;
     };
     struct Shown {
         QString conversation;
@@ -131,6 +142,11 @@ private:
         QDBusConnection bus = QDBusConnection(QString());
         QString file;
         QByteArray key;
+    };
+    struct Arrived {
+        QJsonObject body;
+        qint64 packetId = 0;
+        bool payload = false;
     };
 
     // Phones
@@ -146,6 +162,34 @@ private:
     bool transmit(Conversation &conversation, QJsonObject &message);
     void requestThread(const Conversation &conversation, qint64 before, int count);
     QString phoneName(const QString &deviceId) const;
+    void setConnected(const QString &deviceId, bool on);
+    void forgetPhone(const QString &deviceId);
+    void gotPart(const QString &deviceId, const QString &part, bool ok, const QByteArray &data, const QString &error);
+    QString partFile(const QString &deviceId, const QString &part) const;
+
+    // Phones linked to another PC (textsrelay.cpp)
+    bool direct(const QString &phone) const;
+    bool sharesWith(const QString &pc) const;
+    QStringList sharing(const QString &except = {}) const;
+    bool tell(const QString &phone, const QString &type, const QJsonObject &body = {});
+    bool tellWithPayload(const QString &phone, const QString &type, const QJsonObject &body, const QByteArray &data);
+    void handOn(const QString &phone, const QString &type, const QJsonObject &body, const QString &except = {});
+    void tellPhones();
+    void onPc(const QString &pc);
+    QStringList phonesThrough(const QString &pc) const;
+    void onRelay(const QString &pc, const QString &type, const QJsonObject &body, qint64 packetId, bool hasPayload);
+    void nextArrived(const QString &pc);
+    void forPhone(const QString &pc, const QString &phone, const QString &type, const QJsonObject &body);
+    void fromPhone(const QString &phone, const QString &type, const QJsonObject &body);
+    Conversation *adopt(const QString &phone, const QJsonObject &body);
+    void givePart(const QString &pc, const QString &phone, const QString &part, const QByteArray &data);
+    void onPhones(const QString &pc, const QJsonArray &list);
+    void saveRelayed() const;
+    void loadRelayed();
+    QJsonObject stateOf(const Conversation &conversation) const;
+    void sendStates(const QString &pc, const QString &phone);
+    void shareState(const Conversation &conversation, const QString &except = {});
+    void onStates(const QString &pc, const QString &phone, const QJsonArray &list);
 
     // Conversations
     Conversation *find(const QString &id);
@@ -175,6 +219,9 @@ private:
     void popUp(const Conversation &conversation, const QJsonObject &message, bool reveal = false, uint replaces = 0);
     void popUpFailed(const Conversation &conversation, const QJsonObject &message);
     void closePopUps(const QString &conversation);
+    // A code that just came, into the box that waits for it (wildos-shell's
+    // codefill). The message counts as read once it is there.
+    void fillIn(const QString &conversation, const QString &code);
     void openApp(const QString &conversation, const QString &token);
     void changed(const QString &conversation);
     void sendCount(bool always = false);
@@ -189,6 +236,10 @@ private:
     QHash<QString, Phone> m_phones;
     QHash<uint, Shown> m_shown;
     QHash<QString, Waiting> m_waiting;
+    QHash<QString, QSet<QString>> m_wanted; // phone:part -> PCs that asked
+    QHash<QString, QJsonArray> m_told; // PC -> the phones it was told of
+    QSet<QString> m_offering; // PCs that share their phones
+    QHash<QString, QList<Arrived>> m_arrived;
     QHash<QString, QString> m_open; // bus name -> conversation
     QSet<QString> m_dirty;
     QSet<QString> m_dirtyPhones;
@@ -199,4 +250,5 @@ private:
     QString m_show;
     bool m_hideCodes = true;
     bool m_keep = true;
+    bool m_fill = false;
 };

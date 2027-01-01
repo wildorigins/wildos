@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>Inte ansluten</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Är telefonen länkad till en annan av dina datorer? Öppna Meddelanden där, sedan Inställningar, och slå på dess meddelanden för den här datorn.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1235,6 +1239,38 @@
         <message>
             <source>In its own tab</source>
             <translation>På en egen flik</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>Länkad till %1</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>Dina andra datorer</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Meddelanden även på %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Läs och svara på dem där. Det du läser på den ena är läst på den andra</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>De här meddelandena kommer från %1. Du kan stoppa dem där, i inställningarna för Meddelanden.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>Är telefonen länkad till en annan av dina datorer? Öppna Meddelanden där, sedan Inställningar, och slå på dess meddelanden för den här datorn.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>Fyll i inloggningskoder</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>En kod som kommer hamnar direkt i den tomma rutan du står i. Brave behöver stängas och öppnas en gång när du har slagit på det här</translation>
         </message>
     </context>
     <context>

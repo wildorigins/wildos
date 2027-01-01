@@ -43,7 +43,7 @@ add_library(linkcore STATIC
     src/store.cpp src/store.h
     src/syncthing.cpp src/syncthing.h
     src/telephony.cpp src/telephony.h
-    src/texts.cpp src/texts.h
+    src/texts.cpp src/texts.h src/textsrelay.cpp
     src/tlssocket.cpp src/tlssocket.h
 )
 target_link_libraries(linkcore PUBLIC Qt6::Core Qt6::DBus Qt6::Network qt6keychain OpenSSL::Crypto OpenSSL::SSL PkgConfig::OPUS)

@@ -9,9 +9,17 @@
     <!--
       Linked phones: id, name, connected, on (texts are switched on at both
       ends), history (its conversations can be read), pictures (it can send
-      them), known (something was read from it before).
+      them), known (something was read from it before), and through: the name of
+      the PC it is linked to, when that is not this one.
     -->
     <method name="Phones"><arg name="phones" type="s" direction="out"/></method>
+    <!--
+      Linked PCs: id, name, connected, shared (the texts of the phones linked
+      here go there) and offers (it shares those of its own). PhonesChanged
+      follows a change.
+    -->
+    <method name="Computers"><arg name="computers" type="s" direction="out"/></method>
+    <method name="ShareWith"><arg name="computer" type="s" direction="in"/><arg name="on" type="b" direction="in"/></method>
     <!--
       Newest first, pinned ones on top: id, device, name, detail, group,
       unread, pinned, muted, draft, time, last {out, by, text, picture, code}.

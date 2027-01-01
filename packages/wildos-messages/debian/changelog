@@ -1,3 +1,10 @@
+wildos-messages (0.1.15) trixie; urgency=medium
+
+  * Settings has your other PCs, to show and answer your texts there.
+  * Settings has Fill in sign-in codes, off to begin with.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 20:01:41 +0000
+
 wildos-messages (0.1.14) trixie; urgency=medium
 
   * A tap on a touch screen no longer counts as a click of the right, middle

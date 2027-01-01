@@ -15770,6 +15770,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>Δείτε τους πράκτορες αυτού του υπολογιστή και απαντήστε τους από το τηλέφωνό σας. Ενεργοποιήστε το και στην εφαρμογή του τηλεφώνου</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Μηνύματα και στον %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Διαβάστε και απαντήστε εκεί. Ό,τι διαβάζετε στον έναν είναι διαβασμένο και στον άλλον</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20862,6 +20870,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Η κάρτα γραφικών σας σταμάτησε να αποκρίνεται την τελευταία φορά που ήταν ανοιχτός αυτός ο υπολογιστής. Το Wild OS άλλαξε μια ρύθμιση που μπορεί να το προκαλεί. Κάντε επανεκκίνηση για να χρησιμοποιηθεί η νέα ρύθμιση.</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>Να επιτρέπεται</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>Να μην επιτραπεί</translation>
         </message>
     </context>
     <context>

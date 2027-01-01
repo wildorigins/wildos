@@ -492,6 +492,10 @@
             <source>Not connected</source>
             <translation>இணைக்கப்படவில்லை</translation>
         </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>உங்கள் ஃபோன் உங்கள் வேறொரு கணினியுடன் இணைக்கப்பட்டுள்ளதா? அங்கே செய்திகளைத் திறந்து, பிறகு அமைப்புகளில், இந்தக் கணினிக்கு அதன் செய்திகளை இயக்குங்கள்.</translation>
+        </message>
     </context>
     <context>
         <name>ConversationRow</name>
@@ -1235,6 +1239,38 @@
         <message>
             <source>In its own tab</source>
             <translation>அதன் சொந்தத் தாவலில்</translation>
+        </message>
+        <message>
+            <source>Linked to %1</source>
+            <translation>%1 உடன் இணைக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>Your other PCs</source>
+            <translation>உங்கள் மற்ற கணினிகள்</translation>
+        </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>%1 இலும் செய்திகள்</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>அங்கே படித்து பதிலளிக்கலாம். ஒன்றில் படித்தது மற்றொன்றிலும் படித்ததாகும்</translation>
+        </message>
+        <message>
+            <source>These texts come from %1. You can stop them there, in the settings of Messages.</source>
+            <translation>இந்தச் செய்திகள் %1 இலிருந்து வருகின்றன. அங்கே செய்திகள் செயலியின் அமைப்புகளில் நிறுத்தலாம்.</translation>
+        </message>
+        <message>
+            <source>Is your phone linked to another of your PCs? Open Messages there, then Settings, and turn on its texts for this PC.</source>
+            <translation>உங்கள் ஃபோன் உங்கள் வேறொரு கணினியுடன் இணைக்கப்பட்டுள்ளதா? அங்கே செய்திகளைத் திறந்து, பிறகு அமைப்புகளில், இந்தக் கணினிக்கு அதன் செய்திகளை இயக்குங்கள்.</translation>
+        </message>
+        <message>
+            <source>Fill in sign-in codes</source>
+            <translation>உள்நுழைவுக் குறியீடுகளை நிரப்பு</translation>
+        </message>
+        <message>
+            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
+            <translation>வரும் குறியீடு நீங்கள் இருக்கும் காலிப் பெட்டியில் நேரடியாகச் சேரும். இதை இயக்கிய பின் Brave ஐ ஒருமுறை மூடித் திறக்க வேண்டும்</translation>
         </message>
     </context>
     <context>

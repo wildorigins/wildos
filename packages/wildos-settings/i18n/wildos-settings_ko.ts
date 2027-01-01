@@ -15762,6 +15762,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>휴대폰에서 이 PC의 에이전트를 보고 답합니다. 휴대폰 앱에서도 켜세요</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>%1에서도 메시지 보기</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>그곳에서 읽고 답장하세요. 한쪽에서 읽으면 다른 쪽에서도 읽음으로 표시됩니다</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20847,6 +20855,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>이 PC가 마지막으로 켜져 있을 때 그래픽 카드가 응답하지 않았습니다. Wild OS에서 원인이 될 수 있는 설정을 변경했습니다. 새 설정을 사용하려면 다시 시작하세요.</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>허용</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>허용 안 함</translation>
         </message>
     </context>
     <context>

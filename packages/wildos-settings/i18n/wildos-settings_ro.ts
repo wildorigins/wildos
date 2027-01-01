@@ -15778,6 +15778,14 @@
             <source>See and answer this PC's agents from your phone. Turn it on in the phone's app too</source>
             <translation>Vedeți agenții acestui PC și răspundeți-le de pe telefon. Activați opțiunea și în aplicația de pe telefon</translation>
         </message>
+        <message>
+            <source>Texts on %1 too</source>
+            <translation>Mesaje și pe %1</translation>
+        </message>
+        <message>
+            <source>Read and answer them there. What you read on one is read on the other</source>
+            <translation>Citiți-le și răspundeți acolo. Ce citiți pe unul este citit și pe celălalt</translation>
+        </message>
     </context>
     <context>
         <name>PictureDialog</name>
@@ -20877,6 +20885,14 @@
         <message>
             <source>Your graphics card stopped responding the last time this PC was on. Wild OS changed a setting that can cause this. Restart to use the new setting.</source>
             <translation>Placa dvs. grafică nu a mai răspuns ultima dată când acest PC a fost pornit. Wild OS a modificat o setare care poate cauza acest lucru. Reporniți pentru a folosi noua setare.</translation>
+        </message>
+        <message>
+            <source>Allow</source>
+            <translation>Permitere</translation>
+        </message>
+        <message>
+            <source>Don't allow</source>
+            <translation>Nu permite</translation>
         </message>
     </context>
     <context>
