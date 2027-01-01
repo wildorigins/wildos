@@ -4001,6 +4001,13 @@
         </message>
     </context>
     <context>
+        <name>ShortcutMark</name>
+        <message>
+            <source>Shortcut</source>
+            <translation>Genväg</translation>
+        </message>
+    </context>
+    <context>
         <name>Sidebar</name>
         <message>
             <source>Places</source>

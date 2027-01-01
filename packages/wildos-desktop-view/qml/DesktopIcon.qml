@@ -23,6 +23,7 @@ Item {
     required property bool selected
     required property bool cut
     required property bool preview
+    required property bool shortcut
     required property var stamp
     required property real posX
     required property real posY
@@ -95,6 +96,7 @@ Item {
             stamp: tile.stamp
             binFull: tile.view.binFull
             faded: tile.cut
+            shortcut: tile.shortcut
         }
 
         Item {

@@ -871,6 +871,13 @@
         </message>
     </context>
     <context>
+        <name>ShortcutMark</name>
+        <message>
+            <source>Shortcut</source>
+            <translation>اختصار</translation>
+        </message>
+    </context>
+    <context>
         <name>main</name>
         <message>
             <source>Personalise</source>

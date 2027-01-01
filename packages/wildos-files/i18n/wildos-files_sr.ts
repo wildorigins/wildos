@@ -4013,6 +4013,13 @@
         </message>
     </context>
     <context>
+        <name>ShortcutMark</name>
+        <message>
+            <source>Shortcut</source>
+            <translation>Пречица</translation>
+        </message>
+    </context>
+    <context>
         <name>Sidebar</name>
         <message>
             <source>Places</source>

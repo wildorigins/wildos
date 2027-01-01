@@ -865,6 +865,13 @@
         </message>
     </context>
     <context>
+        <name>ShortcutMark</name>
+        <message>
+            <source>Shortcut</source>
+            <translation>Bližnjica</translation>
+        </message>
+    </context>
+    <context>
         <name>main</name>
         <message>
             <source>Personalise</source>

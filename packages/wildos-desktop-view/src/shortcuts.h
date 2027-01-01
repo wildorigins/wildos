@@ -12,6 +12,7 @@
 #include <QFileInfo>
 #include <QMimeData>
 #include <QMimeDatabase>
+#include <QMimeType>
 #include <QRegularExpression>
 #include <QStandardPaths>
 
@@ -146,6 +147,20 @@ inline QString fileBase(const QString &name)
 inline bool isDesktopFile(const QString &path)
 {
     return QFileInfo(path).isFile() && QMimeDatabase().mimeTypeForFile(path).name() == QLatin1String("application/x-desktop");
+}
+
+// A shortcut to a file or folder, which its icon is marked as. One to an app
+// or a web page isn't: what it opens is already plain from its icon.
+inline bool pointsElsewhere(const QString &path, bool link, const QMimeType &mime)
+{
+    if (link) {
+        return !path.endsWith(QLatin1String(".desktop"));
+    }
+    if (path.isEmpty() || mime.name() != QLatin1String("application/x-desktop")) {
+        return false;
+    }
+    const KDesktopFile desktop(path);
+    return desktop.hasLinkType() && QUrl::fromUserInput(desktop.readUrl()).isLocalFile();
 }
 
 inline bool installedProgram(const QString &path)

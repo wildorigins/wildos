@@ -91,6 +91,7 @@ public:
         SizeRole,
         SelectedRole,
         PreviewRole,
+        ShortcutRole,
         ModifiedRole,
         FadedRole,
         SubtitleRole,
@@ -279,6 +280,7 @@ private:
         bool isDrive = false;
         bool hidden = false;
         bool preview = false;
+        bool shortcut = false;
         bool selected = false;
     };
 

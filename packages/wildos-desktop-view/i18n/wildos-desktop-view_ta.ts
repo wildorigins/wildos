@@ -859,6 +859,13 @@
         </message>
     </context>
     <context>
+        <name>ShortcutMark</name>
+        <message>
+            <source>Shortcut</source>
+            <translation>சுருக்குவழி</translation>
+        </message>
+    </context>
+    <context>
         <name>main</name>
         <message>
             <source>Personalise</source>

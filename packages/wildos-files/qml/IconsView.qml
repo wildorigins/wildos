@@ -223,6 +223,7 @@ FocusScope {
                     preview: tile.preview && icons.vertical
                     stamp: tile.modified
                     faded: tile.faded
+                    shortcut: tile.shortcut
                 }
 
                 UI.Label {
@@ -274,6 +275,7 @@ FocusScope {
                     preview: tile.preview && icons.mode === "tiles"
                     stamp: tile.modified
                     faded: tile.faded
+                    shortcut: tile.shortcut
                 }
 
                 Column {

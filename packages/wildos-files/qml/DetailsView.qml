@@ -456,6 +456,7 @@ FocusScope {
                     iconName: row.iconName
                     url: row.url
                     faded: row.faded
+                    shortcut: row.shortcut
                 }
 
                 UI.Label {

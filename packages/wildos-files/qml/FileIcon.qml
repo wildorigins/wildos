@@ -12,6 +12,7 @@ Item {
     property var stamp: 0
     property real size: 20
     property bool faded: false
+    property bool shortcut: false
 
     implicitWidth: size
     implicitHeight: size
@@ -37,6 +38,15 @@ Item {
         source: icon.preview ? "image://thumb/" + icon.stamp + "/" + encodeURIComponent(icon.url.toString()) : ""
         smooth: true
         mipmap: true
+    }
+
+    Loader {
+        x: -Math.round(icon.size / 24)
+        y: icon.size - height + Math.round(icon.size / 24)
+        active: icon.shortcut
+        sourceComponent: ShortcutMark {
+            iconSize: icon.size
+        }
     }
 
     CloudBadge {

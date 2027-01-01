@@ -17,6 +17,7 @@ Item {
     property real size: 48
     property bool binFull: false
     property bool faded: false
+    property bool shortcut: false
 
     readonly property string systemIcon: kind === "computer" ? "computer"
         : kind === "home" ? "user-home"
@@ -40,5 +41,14 @@ Item {
         visible: ready
         url: icon.preview && icon.systemIcon.length === 0 ? icon.url : ""
         stamp: icon.stamp
+    }
+
+    Loader {
+        x: -Math.round(icon.size / 24)
+        y: icon.size - height + Math.round(icon.size / 24)
+        active: icon.shortcut
+        sourceComponent: ShortcutMark {
+            iconSize: icon.size
+        }
     }
 }

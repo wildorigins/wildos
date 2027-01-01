@@ -429,6 +429,7 @@ QHash<int, QByteArray> FolderModel::roleNames() const
         {SizeRole, "sizeText"},
         {SelectedRole, "selected"},
         {PreviewRole, "preview"},
+        {ShortcutRole, "shortcut"},
         {ModifiedRole, "modified"},
         {FadedRole, "faded"},
         {SubtitleRole, "subtitle"},
@@ -473,6 +474,8 @@ QVariant FolderModel::data(const QModelIndex &index, int role) const
         return e.selected;
     case PreviewRole:
         return e.preview;
+    case ShortcutRole:
+        return e.shortcut;
     case ModifiedRole:
         return e.modified;
     case FadedRole:
@@ -1726,6 +1729,7 @@ FolderModel::Entry FolderModel::makeEntry(const KFileItem &item, const QString &
     if (e.isDir && item.isLocalFile()) {
         e.preview = !FolderLook::pictureFor(item.localPath()).isEmpty();
     }
+    e.shortcut = Shortcuts::pointsElsewhere(item.localPath(), item.isLink(), mime);
 
     if (isBin(m_url)) {
         const KIO::UDSEntry uds = item.entry();

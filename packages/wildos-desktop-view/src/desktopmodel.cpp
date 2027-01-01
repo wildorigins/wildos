@@ -284,6 +284,7 @@ DesktopModel::Entry DesktopModel::entryFor(const KFileItem &item) const
         e.name = Format::visibleName(e.fileName, e.isDir, DeskOps::instance()->showExtensions());
     }
     e.iconName = item.iconName();
+    e.shortcut = Shortcuts::pointsElsewhere(item.localPath(), item.isLink(), mime);
     e.size = e.isDir ? -1 : qint64(item.size());
     e.modified = item.time(KFileItem::ModificationTime);
     static const QStringList previewTypes = KIO::PreviewJob::supportedMimeTypes();
@@ -619,6 +620,8 @@ QVariant DesktopModel::data(const QModelIndex &index, int role) const
         return e.kind == QLatin1String("item") && DeskOps::instance()->isCut(e.url);
     case PreviewRole:
         return e.preview;
+    case ShortcutRole:
+        return e.shortcut;
     case StampRole:
         return e.modified.isValid() ? e.modified.toSecsSinceEpoch() : 0;
     case PosXRole:
@@ -645,6 +648,7 @@ QHash<int, QByteArray> DesktopModel::roleNames() const
         {SelectedRole, "selected"},
         {CutRole, "cut"},
         {PreviewRole, "preview"},
+        {ShortcutRole, "shortcut"},
         {StampRole, "stamp"},
         {PosXRole, "posX"},
         {PosYRole, "posY"},

@@ -173,6 +173,7 @@ FocusScope {
                 preview: row.preview
                 stamp: row.modified
                 faded: row.faded
+                shortcut: row.shortcut
             }
 
             Column {

@@ -1,3 +1,9 @@
+wildos-desktop-view (0.1.55) trixie; urgency=medium
+
+  * Shortcuts to files and folders have a small arrow.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 23:55:46 +0000
+
 wildos-desktop-view (0.1.54) trixie; urgency=medium
 
   * Tells the taskbar whether the wallpaper behind it is pale.

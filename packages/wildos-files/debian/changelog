@@ -1,3 +1,9 @@
+wildos-files (0.1.125) trixie; urgency=medium
+
+  * Shortcuts to files and folders have a small arrow.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 23:55:46 +0000
+
 wildos-files (0.1.124) trixie; urgency=medium
 
   * A cloud drive that has stopped answering no longer keeps the PC awake (#955).

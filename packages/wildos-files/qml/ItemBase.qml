@@ -23,6 +23,7 @@ Item {
     required property string sizeText
     required property bool selected
     required property bool preview
+    required property bool shortcut
     required property var modified
     required property bool faded
     required property string subtitle

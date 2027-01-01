@@ -61,6 +61,7 @@ public:
         SelectedRole,
         CutRole,
         PreviewRole,
+        ShortcutRole,
         StampRole,
         PosXRole,
         PosYRole,
@@ -176,6 +177,7 @@ private:
         QString type;
         bool isDir = false;
         bool preview = false;
+        bool shortcut = false;
         qint64 size = -1;
         QDateTime modified;
         QPointF cell;
