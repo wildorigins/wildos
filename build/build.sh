@@ -2128,7 +2128,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 )
 # The lock screen's greeter with the patch from build/patches/kscreenlocker:
 # Escape goes back to the lock screen's clock instead of turning the monitors
-# off.
+# off, and an update no longer unlocks the PC.
 (
     cd "$WORK"
     version=$(apt-cache policy libkscreenlocker6 | sed -n 's/^  Candidate: //p')
@@ -2151,6 +2151,12 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             # dpkg-source leaves out a patch that no longer fits Debian's
             # source without a word; this stops the build instead.
             patch -p1 --dry-run --quiet < "$patch"
+            # A patch to the packaging goes straight in: dpkg-source takes
+            # none that touch debian/.
+            if grep -q '^+++ b/debian/' "$patch"; then
+                patch -p1 --quiet < "$patch"
+                continue
+            fi
             cp "$patch" debian/patches/
             basename "$patch" >> debian/patches/series
         done
