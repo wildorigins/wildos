@@ -1,3 +1,7 @@
+// Bound, because Qt 6.12 makes the Ethernet rows before they can find the ids
+// around them, and they stay empty.
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.networkmanagement as PlasmaNM
