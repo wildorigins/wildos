@@ -1,10 +1,14 @@
 #include "dnsroad.h"
 #include "netshared.h"
 
+#include <QDBusArgument>
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusObjectPath>
+#include <QDBusPendingCallWatcher>
+#include <QDBusPendingReply>
 #include <QDBusReply>
+#include <QDBusVariant>
 #include <QFile>
 #include <QProcess>
 #include <QSslSocket>
@@ -26,7 +30,14 @@ constexpr int later = 60000;
 constexpr int backAfter = 10 * 60 * 1000;
 // How often the usual road is looked at while it is open, as a provider can
 // go away in the middle of the day.
-constexpr int lookAfter = 2 * 60 * 1000;
+constexpr int lookAfter = 60 * 1000;
+// Lookups that hang say so sooner. Asking systemd-resolved how many are
+// under way costs nothing on the network, and a healthy one is over in far
+// less than the time between two looks.
+constexpr int listenEvery = 3000;
+constexpr int hangingFor = 2;
+// A slow line has lookups under way all the time and nothing wrong with it.
+constexpr int lookAtMost = 15 * 1000;
 
 QVariant nmValue(const QString &path, const QString &interface, const QString &name)
 {
@@ -84,6 +95,8 @@ DnsRoad::DnsRoad(QObject *parent)
     connect(&m_soon, &QTimer::timeout, this, &DnsRoad::look);
     m_again.setSingleShot(true);
     connect(&m_again, &QTimer::timeout, this, &DnsRoad::tryDirect);
+    m_listen.setInterval(listenEvery);
+    connect(&m_listen, &QTimer::timeout, this, &DnsRoad::listen);
     QDBusConnection::systemBus().connect(NetShared::nmService, managerPath, QStringLiteral("org.freedesktop.DBus.Properties"),
                                          QStringLiteral("PropertiesChanged"), this, SLOT(managerChanged(QString, QVariantMap, QStringList)));
     m_soon.start();
@@ -100,6 +113,7 @@ void DnsRoad::look()
 {
     ++m_round;
     m_again.stop();
+    m_listen.stop();
     giveBack();
     m_tries = 0;
     m_provider.clear();
@@ -151,8 +165,37 @@ void DnsRoad::look()
     tryDirect();
 }
 
+void DnsRoad::listen()
+{
+    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.resolve1"), QStringLiteral("/org/freedesktop/resolve1"),
+                                                       QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Get"));
+    call << QStringLiteral("org.freedesktop.resolve1.Manager") << QStringLiteral("TransactionStatistics");
+    auto watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(call, listenEvery), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
+        watcher->deleteLater();
+        const QDBusPendingReply<QDBusVariant> reply = *watcher;
+        if (!m_listen.isActive() || reply.isError()) {
+            return;
+        }
+        quint64 now = 0;
+        quint64 ever = 0;
+        const QDBusArgument counts = reply.value().variant().value<QDBusArgument>();
+        counts.beginStructure();
+        counts >> now >> ever;
+        counts.endStructure();
+        m_hanging = now > 0 ? m_hanging + 1 : 0;
+        if (m_hanging >= hangingFor && m_looked.elapsed() >= lookAtMost) {
+            m_again.stop();
+            tryDirect();
+        }
+    });
+}
+
 void DnsRoad::tryDirect()
 {
+    m_listen.stop();
+    m_hanging = 0;
+    m_looked.start();
     if (m_provider.isEmpty() || m_device.isEmpty()) {
         return;
     }
@@ -176,6 +219,7 @@ void DnsRoad::tryDirect()
             giveBack();
             m_tries = 0;
             m_again.start(lookAfter);
+            m_listen.start();
         } else {
             tryWeb(m_provider);
         }
@@ -206,6 +250,7 @@ void DnsRoad::tryWeb(const QString &provider)
         if (code == 0) {
             if (takeWeb(provider)) {
                 m_again.start(backAfter);
+                m_listen.start();
             } else {
                 failed();
             }

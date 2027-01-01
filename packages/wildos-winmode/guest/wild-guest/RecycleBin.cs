@@ -73,6 +73,7 @@ namespace WildOS.Guest
         {
             if (string.IsNullOrEmpty(path)) return false;
             return path.StartsWith(Elevation.Share + "\\", StringComparison.OrdinalIgnoreCase)
+                || path.StartsWith(Elevation.Links + "\\", StringComparison.OrdinalIgnoreCase)
                 || path.StartsWith(drive + "\\", StringComparison.OrdinalIgnoreCase);
         }
     }

@@ -60,6 +60,8 @@ namespace WildOS.Guest
             {
                 var settings = Json.ParseObject(File.ReadAllText(SettingsFile));
                 account = Json.Str(settings, "account") ?? account;
+                // A PC's own Windows keeps its folders where they are.
+                if (!Json.Bool(settings, "existing", false)) Elevation.LinkFolders();
             }
             catch (Exception)
             {

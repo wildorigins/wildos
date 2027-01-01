@@ -1,3 +1,12 @@
+wildos-winmode (0.3.98) trixie; urgency=medium
+
+  * Installers made with Windows Installer no longer stop with "Could not
+    access network location": the Desktop, Documents, Downloads and Pictures
+    folders in Windows are links on C: that lead to the ones in Wild OS
+    (#914, #670).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 13:36:36 +0000
+
 wildos-winmode (0.3.97) trixie; urgency=medium
 
   * The answer for Acrobat and Foxit names Reader, not Okular.

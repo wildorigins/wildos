@@ -115,11 +115,57 @@ namespace WildOS.Guest
             }
         }
 
+        // Windows Installer does its work in a service outside the session,
+        // where \\tsclient can't be reached. It looks up every one of the
+        // account's folders before it installs anything, and stopped with
+        // "Could not access network location \\tsclient\wildos\Desktop"
+        // (issues 670 and 914). It is content with a folder on C: that
+        // links to the share, and so is everything else.
+        public const string Links = @"C:\Wild OS";
+
+        // Made by the service, as links take administrator rights. A link
+        // can be made with nothing connected: where it leads isn't looked at.
+        public static void LinkFolders()
+        {
+            foreach (string folder in new[] { "Desktop", "Documents", "Downloads", "Pictures" })
+            {
+                string link = Links + "\\" + folder;
+                try
+                {
+                    if (IsLink(link)) continue;
+                    Directory.CreateDirectory(Links);
+                    if (Native.CreateSymbolicLink(link, Share + "\\" + folder, Native.SYMBOLIC_LINK_FLAG_DIRECTORY))
+                        Log.Write("folders: " + link + " leads to " + Share + "\\" + folder);
+                    else
+                        Log.Write("folders: couldn't make " + link + ": error " + System.Runtime.InteropServices.Marshal.GetLastWin32Error());
+                }
+                catch (Exception e)
+                {
+                    Log.Write("folders: couldn't make " + link + ": " + e.Message);
+                }
+            }
+        }
+
+        static bool IsLink(string path)
+        {
+            try { return (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0; }
+            catch (Exception) { return false; }
+        }
+
+        // Where one of the account's folders should point: its link, or the
+        // share by name while there is no link.
+        static string FolderPath(string path, string drive)
+        {
+            string shared = ByShare(path, drive);
+            if (shared == null || !shared.StartsWith(Share + "\\", StringComparison.OrdinalIgnoreCase)) return path;
+            string link = Links + shared.Substring(Share.Length);
+            return IsLink(link) ? link : shared;
+        }
+
         // The account's Desktop, Documents, Downloads and Pictures, which
-        // setup pointed at the shared drive, point at its share name
-        // instead, so an installer run as administrator finds them too.
-        // Only values on the shared drive change; a PC's own Windows keeps
-        // its folders where they are.
+        // setup pointed at the shared drive, point at their links instead,
+        // so an installer run as administrator finds them too. Only values
+        // on the shared drive change.
         static readonly string[] Folders =
         {
             "Desktop", "{754AC886-DF64-4CBA-86B5-F7FBF4FBCEF5}",
@@ -128,7 +174,7 @@ namespace WildOS.Guest
             "My Pictures", "{0DDD015D-B06C-45D5-8C4C-F59713854639}",
         };
 
-        public static void FoldersByShare(string drive)
+        public static void PointFolders(string drive)
         {
             const string explorer = @"Software\Microsoft\Windows\CurrentVersion\Explorer\";
             int moved = 0;
@@ -141,7 +187,7 @@ namespace WildOS.Guest
                         foreach (string value in Folders)
                         {
                             var current = key.GetValue(value) as string;
-                            string next = ByShare(current, drive);
+                            string next = FolderPath(current, drive);
                             if (current == null || next == current) continue;
                             // User Shell Folders holds expandable paths;
                             // Shell Folders is Windows' plain copy of them.
@@ -155,7 +201,7 @@ namespace WildOS.Guest
                     Log.Write("folders: " + e.Message);
                 }
             }
-            if (moved > 0) Log.Write("folders: Desktop, Documents, Downloads and Pictures point at " + Share);
+            if (moved > 0) Log.Write("folders: Desktop, Documents, Downloads and Pictures point at the shared ones");
             TrustShare();
         }
 

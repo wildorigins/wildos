@@ -258,7 +258,8 @@ Step 'updates' $false {
 # 6. Known folders point at the shared folders, so Save in any Windows app
 # lands on Wild OS. These are the values Explorer's own Location tab writes,
 # by the folders' share name rather than the drive letter: a program run as
-# administrator (an installer) doesn't see the letter. The share only exists
+# administrator (an installer) doesn't see the letter. wild-guest then points
+# them at its links to the share (Elevation.cs). The share only exists
 # while a RemoteApp connection is open, and none is open during setup, so
 # nothing here may touch it.
 Step 'known-folders' $true {

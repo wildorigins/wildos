@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QElapsedTimer>
 #include <QObject>
 #include <QStringList>
 #include <QTimer>
@@ -30,6 +31,7 @@ private Q_SLOTS:
 
 private:
     void tryDirect();
+    void listen();
     void tryWeb(const QString &provider);
     bool takeWeb(const QString &provider);
     void putBack();
@@ -51,4 +53,8 @@ private:
     int m_round = 0;
     QTimer m_soon;
     QTimer m_again;
+    // Notices lookups that hang, long before m_again comes round.
+    QTimer m_listen;
+    int m_hanging = 0;
+    QElapsedTimer m_looked;
 };

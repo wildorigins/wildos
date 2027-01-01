@@ -225,8 +225,12 @@ UI.AppWindow {
             color: UI.Style.divider
         }
 
-        Row {
+        // A second line rather than a tab cut off, in a narrow window or a
+        // language with longer words.
+        Flow {
+            Layout.fillWidth: true
             Layout.leftMargin: 16
+            Layout.rightMargin: 16
             Layout.topMargin: 12
             spacing: 4
 
@@ -353,6 +357,9 @@ UI.AppWindow {
                                 Layout.fillWidth: true
                                 spacing: 4
                                 UI.Label {
+                                    width: Math.min(Math.ceil(implicitWidth), parent.width)
+                                    wrapMode: Text.Wrap
+                                    elide: Text.ElideNone
                                     size: 12
                                     color: UI.Style.inkMuted
                                     text: !info.ownedByMe ? (info.isDir ? qsTr("%1 owns this folder.") : qsTr("%1 owns this file.")).arg(info.owner)

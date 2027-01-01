@@ -18,6 +18,13 @@ namespace WildOS.Guest
         [DllImport("kernel32.dll", SetLastError = true)]
         public static extern bool CloseHandle(IntPtr handle);
 
+        public const uint SYMBOLIC_LINK_FLAG_DIRECTORY = 1;
+
+        // A BOOLEAN, one byte: the other three of the result are noise.
+        [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+        [return: MarshalAs(UnmanagedType.U1)]
+        public static extern bool CreateSymbolicLink(string link, string target, uint flags);
+
         [DllImport("kernel32.dll", SetLastError = true)]
         public static extern bool CancelIoEx(Microsoft.Win32.SafeHandles.SafeFileHandle handle, IntPtr overlapped);
 

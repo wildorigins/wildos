@@ -57,10 +57,15 @@ ColumnLayout {
         spacing: 12
 
         UI.Label {
+            Layout.fillWidth: true
+            Layout.maximumWidth: Math.ceil(implicitWidth)
             text: qsTr("Optimise this folder for")
+            wrapMode: Text.Wrap
+            elide: Text.ElideNone
         }
         UI.ComboBox {
             Layout.fillWidth: true
+            Layout.minimumWidth: 140
             accessibleName: qsTr("Optimise this folder for")
             model: page.kinds
             currentIndex: page.kinds.findIndex(k => k.value === look.kind)
@@ -102,7 +107,8 @@ ColumnLayout {
             Note {
                 text: qsTr("Choose a picture to show on this folder's icon in large icon views.")
             }
-            RowLayout {
+            Flow {
+                Layout.fillWidth: true
                 spacing: 8
 
                 UI.Button {
@@ -164,7 +170,8 @@ ColumnLayout {
             Note {
                 text: qsTr("Change the icon the folder shows in every view. Other apps that follow KDE's folder settings show it too.")
             }
-            RowLayout {
+            Flow {
+                Layout.fillWidth: true
                 spacing: 8
 
                 UI.Button {

@@ -1,3 +1,10 @@
+wildos-files (0.1.122) trixie; urgency=medium
+
+  * Properties fits its window in every language: the tabs, buttons and long
+    lines wrap instead of running off the side (#941).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 13:19:27 +0000
+
 wildos-files (0.1.121) trixie; urgency=medium
 
   * More options has Ask before deleting, which is off unless chosen. Files

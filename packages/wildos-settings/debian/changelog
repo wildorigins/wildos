@@ -1,3 +1,11 @@
+wildos-settings (0.1.406) trixie; urgency=medium
+
+  * When a provider's encrypted DNS stops answering, lookups move to
+    encrypted HTTPS in about 12 seconds, where it could take two minutes
+    (#936).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 12:47:15 +0000
+
 wildos-settings (0.1.405) trixie; urgency=medium
 
   * Personalisation has Show an app's icon while it opens, for every app. It

@@ -55,7 +55,7 @@ namespace WildOS.Guest
             Send(Message("session-hello", "pid", (long)Process.GetCurrentProcess().Id));
             try { Theme.Apply(Theme.Load()); } catch (Exception e) { Log.Write("theme: " + e.Message); }
             ConsoleDefault();
-            Elevation.FoldersByShare(SharedDrive());
+            Elevation.PointFolders(SharedDrive());
             RecycleBin.OffForShare(SharedDrive());
             pool = new WarmPool();
             new Thread(Watch) { IsBackground = true, Name = "windows" }.Start();
