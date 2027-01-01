@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Padėtis dainoje</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Kartojama ši daina</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Kartojama viskas</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Kartoti</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

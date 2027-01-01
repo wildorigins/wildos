@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Ukládat dál</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Opakování je vypnuto</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Náhodné přehrávání je vypnuto</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Opakovat</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Náhodně</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Všechna videa v seznamu</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Toto video</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Zkrátit a oříznout</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Opakuje se toto video</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Opakuje se vše</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Opakovat</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Náhodné přehrávání je zapnuto</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Náhodně</translation>
         </message>
     </context>
     <context>

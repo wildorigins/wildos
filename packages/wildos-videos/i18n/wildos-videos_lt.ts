@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Įrašyti toliau</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Kartojimas išjungtas</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Maišymas išjungtas</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Kartoti</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Maišyti</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Visi sąrašo vaizdo įrašai</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Šis vaizdo įrašas</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Trumpinti ir apkirpti</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Kartojamas šis vaizdo įrašas</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Kartojama viskas</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Kartoti</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Maišymas įjungtas</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Maišyti</translation>
         </message>
     </context>
     <context>

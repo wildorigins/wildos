@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Продължаване</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Повтарянето е изключено</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Разбъркването е изключено</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Повтаряне</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Разбъркване</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Всички видеоклипове в списъка</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Това видео</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Скъсяване и изрязване</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Повтаряне на това видео</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Повтаряне на всички</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Повтаряне</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Разбъркването е включено</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Разбъркване</translation>
         </message>
     </context>
     <context>

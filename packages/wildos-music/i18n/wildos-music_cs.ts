@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Pozice ve skladbě</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Opakuje se tato skladba</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Opakuje se vše</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Opakovat</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

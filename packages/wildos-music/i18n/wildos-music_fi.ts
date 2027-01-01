@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Sijainti kappaleessa</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Toistetaan tätä kappaletta uudelleen</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Toistetaan kaikki uudelleen</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Toista</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

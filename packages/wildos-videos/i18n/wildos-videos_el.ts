@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Συνέχεια αποθήκευσης</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Η επανάληψη είναι ανενεργή</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Η τυχαία σειρά είναι ανενεργή</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Επανάληψη</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Τυχαία σειρά</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Όλα τα βίντεο της λίστας</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Αυτό το βίντεο</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Συντόμευση και περικοπή</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Επανάληψη αυτού του βίντεο</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Επανάληψη όλων</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Επανάληψη</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Η τυχαία σειρά είναι ενεργή</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Τυχαία σειρά</translation>
         </message>
     </context>
     <context>

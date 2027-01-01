@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Şarkıdaki konum</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Bu şarkı tekrarlanıyor</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Tümü tekrarlanıyor</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Yinele</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

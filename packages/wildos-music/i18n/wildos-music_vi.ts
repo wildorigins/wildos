@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Vị trí trong bài hát</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Đang lặp lại bài hát này</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Đang lặp lại tất cả</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Lặp lại</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

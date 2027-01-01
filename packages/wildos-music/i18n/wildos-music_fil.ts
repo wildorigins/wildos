@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Posisyon sa kanta</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Inuulit ang kantang ito</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Inuulit lahat</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Ulitin</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

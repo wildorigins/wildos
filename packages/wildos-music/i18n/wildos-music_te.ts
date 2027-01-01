@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>పాటలో స్థానం</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>ఈ పాటను పునరావృతం చేస్తోంది</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>అన్నింటినీ పునరావృతం చేస్తోంది</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>పునరావృతం</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

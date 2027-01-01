@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Continuă salvarea</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Repetarea este dezactivată</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Amestecarea este dezactivată</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Repetare</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Amestecare</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Toate videoclipurile din listă</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Acest videoclip</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Scurtează și decupează</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Se repetă acest videoclip</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Se repetă toate</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Repetare</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Amestecarea este activată</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Amestecare</translation>
         </message>
     </context>
     <context>

@@ -187,7 +187,7 @@ FocusScope {
         cardShown = popupShown;
     }
 
-    function placeCard(): void {
+    function placeCard(fit = false): void {
         if (!popup) {
             return;
         }
@@ -201,31 +201,42 @@ FocusScope {
         // clock, so the card goes above it as it does for a bottom bar.
         const screenTop = flyout.Screen.virtualY;
         const screenBottom = screenTop + flyout.Screen.height;
-        const barAtTop = Plasmoid.location === PlasmaCore.Types.TopEdge;
         const room = barAtTop ? screenBottom - 16 - (popup.y + popup.height + Metrics.cardGap)
                               : popup.y - Metrics.cardGap - (screenTop + 16);
         notifications.maxHeight = Math.max(160, room - 2 * (Metrics.glassBorder + 16));
-        const height = Math.round(cardHeight);
+        const shown = flyout.shownHeight;
+        // Every resize costs the window three frames, so a card that changes
+        // height a little at a time crawls. While it does, the window stays
+        // as it is, or goes straight to all the room there is, and the glass
+        // moves inside it. Once it has settled the window fits it again.
+        const fits = !card.visible || fit;
+        const height = fits ? shown : shown > card.height ? Math.max(shown, Math.floor(room)) : card.height;
         const x = popup.x + Math.round((popup.width - card.width) / 2);
         const y = barAtTop ? popup.y + popup.height + Metrics.cardGap : popup.y - Metrics.cardGap - height;
         if (!card.visible) {
-            cardBody.height = height - edgeTop - edgeBottom;
+            cardBody.height = height;
             card.x = x;
             card.y = y;
             return;
         }
-        // Size and place in one request, so the window's new size and its new
-        // place reach KWin with the same frame. Resizing first and moving
-        // once the resize came back showed a frame at the new size in the
-        // old place, and the card juddered at every step of an animation.
-        card.setGeometry(x, y, card.width, height);
+        if (!fits) {
+            settle.restart();
+        }
+        if (x !== card.x || y !== card.y || height !== card.height) {
+            // Size and place in one request, so the window's new size and its
+            // new place reach KWin with the same frame. Resizing first and
+            // moving once the resize came back showed a frame at the new size
+            // in the old place.
+            card.setGeometry(x, y, card.width, height);
+        }
     }
 
-    // The card's whole window. The list eases itself from one size to the
-    // next (a notification closing up, Clear all, the empty state), and
-    // the window follows it frame by frame.
+    // The glass's whole height. The list eases itself from one size to the
+    // next (a notification closing up, Clear all, the empty state).
     readonly property real cardHeight: notifications.implicitHeight + 2 * (Metrics.glassBorder + 16)
-    onCardHeightChanged: placeCard()
+    readonly property int shownHeight: Math.round(cardHeight)
+    readonly property bool barAtTop: Plasmoid.location === PlasmaCore.Types.TopEdge
+    onShownHeightChanged: placeCard()
 
     Connections {
         target: flyout.popup
@@ -245,23 +256,37 @@ FocusScope {
         flags: Qt.WindowStaysOnTopHint | Qt.WindowDoesNotAcceptFocus
         location: PlasmaCore.Types.Floating
         hideOnWindowDeactivate: false
+        // The glass is drawn here, as it doesn't always fill the window.
+        backgroundHints: PlasmaCore.Dialog.NoBackground
         // The card belongs to the popup: the taskbar closes a pop-up on a
         // press in any window that is not the pop-up's own or one of its
         // children, and a press on this card would otherwise close the
         // flyout before the click arrived.
         transientParent: flyout.popup
         visible: flyout.cardShown
-        onHeightChanged: flyout.placeCard()
         onVisibleChanged: {
             if (visible) {
                 settle.restart();
             }
         }
 
-        // Plasma can still be moving the popup into place as it appears.
         property Timer settle: Timer {
+            id: settle
             interval: 120
-            onTriggered: flyout.placeCard()
+            onTriggered: {
+                if (notifications.easing) {
+                    restart();
+                } else {
+                    flyout.placeCard(true);
+                }
+            }
+        }
+        property UI.WindowFrame glassFrame: UI.WindowFrame {
+            window: card
+            radius: Metrics.frameRadius
+            shadowColor: UI.Style.shadowWindow
+            insetTop: flyout.barAtTop ? 0 : Math.max(0, card.height - flyout.shownHeight)
+            insetBottom: flyout.barAtTop ? Math.max(0, card.height - flyout.shownHeight) : 0
         }
 
         // Its height is set by placeCard while the card is hidden and by
@@ -271,19 +296,39 @@ FocusScope {
             id: cardBody
             // The design pads the card 16 px inside its 1px border.
             readonly property real pad: Metrics.glassBorder + 16
-            width: Metrics.cardWidth - flyout.edgeLeft - flyout.edgeRight
-            Component.onCompleted: height = flyout.cardHeight - flyout.edgeTop - flyout.edgeBottom
+            width: Metrics.cardWidth
+            Component.onCompleted: height = flyout.shownHeight
 
             HoverHandler {
                 onPointChanged: Nav.keyboard = false
             }
 
-            NotificationsCard {
-                id: notifications
-                x: parent.pad - flyout.edgeLeft
-                y: parent.pad - flyout.edgeTop
-                width: Metrics.cardWidth - 2 * parent.pad
-                clock: flyout.clock
+            Rectangle {
+                id: glass
+                width: parent.width
+                height: flyout.shownHeight
+                // On the side of the calendar, whatever the window's size.
+                y: flyout.barAtTop ? 0 : card.height - height
+                radius: Metrics.frameRadius
+                color: UI.Style.glassPanel
+
+                // Over the glass rather than in place of its edge, as
+                // Plasma draws the calendar's below.
+                Rectangle {
+                    anchors.fill: parent
+                    radius: parent.radius
+                    color: "transparent"
+                    border.width: Metrics.glassBorder
+                    border.color: UI.Style.borderGlass
+                }
+
+                NotificationsCard {
+                    id: notifications
+                    x: cardBody.pad
+                    y: cardBody.pad
+                    width: Metrics.cardWidth - 2 * cardBody.pad
+                    clock: flyout.clock
+                }
             }
 
             // "2 min" ago labels move on while the card is open.

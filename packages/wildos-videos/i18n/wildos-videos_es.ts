@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Seguir guardando</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Repetición desactivada</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Aleatorio desactivado</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Repetir</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Aleatorio</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Todos los vídeos de la lista</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Este vídeo</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Recortar y encuadrar</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Repitiendo este vídeo</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Repitiendo todo</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Repetir</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Aleatorio activado</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Aleatorio</translation>
         </message>
     </context>
     <context>

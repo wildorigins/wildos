@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Mentés folytatása</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Az ismétlés ki van kapcsolva</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>A keverés ki van kapcsolva</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Ismétlés</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Keverés</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>A lista összes videója</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Ez a videó</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Rövidítés és körbevágás</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>A videó ismétlése</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Az összes ismétlése</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Ismétlés</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>A keverés be van kapcsolva</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Keverés</translation>
         </message>
     </context>
     <context>

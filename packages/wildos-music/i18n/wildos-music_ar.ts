@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>الموضع في الأغنية</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>تكرار هذه الأغنية</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>تكرار الكل</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>تكرار</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

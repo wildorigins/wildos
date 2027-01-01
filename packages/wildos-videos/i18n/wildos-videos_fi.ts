@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Jatka tallennusta</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Uudelleentoisto on pois käytöstä</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Satunnaistoisto on pois käytöstä</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Toista</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Sekoita</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Kaikki luettelon videot</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Tämä video</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Lyhennä ja rajaa</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Toistetaan tätä videota uudelleen</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Toistetaan kaikki uudelleen</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Toista</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Satunnaistoisto on käytössä</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Sekoita</translation>
         </message>
     </context>
     <context>

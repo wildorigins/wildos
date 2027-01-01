@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Posició a la cançó</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Repetint aquesta cançó</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Repetint-ho tot</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Repeteix</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

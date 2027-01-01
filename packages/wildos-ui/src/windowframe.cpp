@@ -203,11 +203,32 @@ void WindowFrame::setAmbientColor(const QColor &colour)
     }
 }
 
+void WindowFrame::setInsetTop(int inset)
+{
+    inset = std::max(0, inset);
+    if (m_insetTop != inset) {
+        m_insetTop = inset;
+        Q_EMIT changed();
+        // At once: it goes out with the frame that draws the glass there.
+        apply();
+    }
+}
+
+void WindowFrame::setInsetBottom(int inset)
+{
+    inset = std::max(0, inset);
+    if (m_insetBottom != inset) {
+        m_insetBottom = inset;
+        Q_EMIT changed();
+        apply();
+    }
+}
+
 void WindowFrame::setBlur(bool on)
 {
     if (m_blurOn != on) {
         m_blurOn = on;
-        m_blurSize = {};
+        m_blurRect = {};
         Q_EMIT changed();
         schedule();
     }
@@ -218,7 +239,7 @@ void WindowFrame::recheck()
     const bool available = KWindowEffects::isEffectAvailable(KWindowEffects::BlurBehind);
     if (available != m_blurAvailable) {
         m_blurAvailable = available;
-        m_blurSize = {};
+        m_blurRect = {};
         Q_EMIT blurAvailableChanged();
         schedule();
     }
@@ -242,7 +263,7 @@ bool WindowFrame::eventFilter(QObject *watched, QEvent *event)
     // and shown again, moved to another screen) starts without them.
     if (watched == m_window && event->type() == QEvent::PlatformSurface) {
         dropShadow();
-        m_blurSize = {};
+        m_blurRect = {};
         schedule();
     }
     return QObject::eventFilter(watched, event);
@@ -295,6 +316,12 @@ void WindowFrame::applyShadow(bool full)
         return;
     }
     if (m_shadow && m_shadow->window() == m_window && m_shadow->isCreated() && !m_shadowStale) {
+        const QMargins padding = shadowPadding();
+        if (m_shadow->padding() != padding) {
+            m_shadow->destroy();
+            m_shadow->setPadding(padding);
+            m_shadow->create();
+        }
         return;
     }
     m_shadowStale = false;
@@ -375,20 +402,31 @@ void WindowFrame::applyShadow(bool full)
     m_shadow->setBottomTile(tile(image, QRect(midX, bottom, 1, padBottom)));
     m_shadow->setBottomLeftTile(tile(image, QRect(0, bottom - c, padLeft + c, padBottom + c)));
     m_shadow->setLeftTile(tile(image, QRect(0, midY, padLeft, 1)));
-    m_shadow->setPadding(QMargins(padLeft, padTop, padRight, padBottom));
+    m_shadowPadding = QMargins(padLeft, padTop, padRight, padBottom);
+    m_shadow->setPadding(shadowPadding());
     m_shadow->setWindow(m_window);
     m_shadow->create();
+}
+
+// The shadow is placed from the window's edges, so glass inside the window
+// pulls it in, past the edge if need be.
+QMargins WindowFrame::shadowPadding() const
+{
+    return m_shadowPadding - QMargins(0, m_insetTop, 0, m_insetBottom);
 }
 
 void WindowFrame::applyBlur(bool full)
 {
     const bool on = m_blurOn && m_blurAvailable;
-    const QSize size = m_window->size();
+    QRect glass(QPoint(0, 0), m_window->size());
+    if (!full) {
+        glass.adjust(0, m_insetTop, 0, -m_insetBottom);
+    }
     const int radius = full ? 0 : m_radius;
-    if (on && size == m_blurSize && radius == m_blurRadius) {
+    if (on && glass == m_blurRect && radius == m_blurRadius) {
         return;
     }
-    KWindowEffects::enableBlurBehind(m_window, on, on ? roundedRegion(size, radius) : QRegion());
-    m_blurSize = on ? size : QSize();
+    KWindowEffects::enableBlurBehind(m_window, on, on ? roundedRegion(glass.size(), radius).translated(glass.topLeft()) : QRegion());
+    m_blurRect = on ? glass : QRect();
     m_blurRadius = radius;
 }

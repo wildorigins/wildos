@@ -30,6 +30,8 @@ ColumnLayout {
     // go. Waiting for them left a bare card in between (#894).
     property bool emptying: false
     readonly property bool emptyShown: empty || emptying
+    // On the way from one height to another.
+    readonly property bool easing: swap.running
     onEmptyChanged: if (empty) emptying = false
     Timer {
         id: emptyingTimer

@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>曲の再生位置</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>この曲をリピート中</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>すべてをリピート中</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>繰り返し</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

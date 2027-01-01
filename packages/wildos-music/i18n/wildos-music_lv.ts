@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Pozīcija dziesmā</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Atkārto šo dziesmu</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Atkārto visu</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Atkārtot</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

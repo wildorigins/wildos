@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Position i låten</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Upprepar den här låten</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Upprepar alla</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Upprepa</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

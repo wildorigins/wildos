@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Θέση στο τραγούδι</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Επανάληψη αυτού του τραγουδιού</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Επανάληψη όλων</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Επανάληψη</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

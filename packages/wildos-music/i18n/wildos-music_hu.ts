@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Pozíció a dalban</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>A dal ismétlése</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Az összes ismétlése</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Ismétlés</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

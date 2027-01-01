@@ -86,15 +86,14 @@ public:
     explicit MprisPlayer(Mpris *parent);
 
     QString playbackStatus() const;
-    QString loopStatus() const { return QStringLiteral("None"); }
-    // Videos does not repeat or shuffle; MPRIS still wants these writable.
-    void setLoopStatus(const QString &) {}
+    QString loopStatus() const;
+    void setLoopStatus(const QString &status);
     double rate() const;
     void setRate(double rate);
     double minimumRate() const { return 0.5; }
     double maximumRate() const { return 2.0; }
-    bool shuffle() const { return false; }
-    void setShuffle(bool) {}
+    bool shuffle() const;
+    void setShuffle(bool shuffle);
     QVariantMap metadata() const;
     double volume() const;
     void setVolume(double volume);

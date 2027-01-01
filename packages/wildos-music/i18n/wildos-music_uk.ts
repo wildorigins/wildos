@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Позиція в пісні</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Повтор цієї пісні</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Повтор усього</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Повторювати</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

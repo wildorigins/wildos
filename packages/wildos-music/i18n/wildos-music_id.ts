@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Posisi dalam lagu</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Mengulang lagu ini</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Mengulang semua</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Ulangi</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

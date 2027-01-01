@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>保存を続ける</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>リピートはオフです</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>シャッフルはオフです</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>繰り返し</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>シャッフル</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>一覧のすべての動画</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>この動画</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>トリミングと切り抜き</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>この動画をリピート中</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>すべてをリピート中</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>繰り返し</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>シャッフルはオンです</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>シャッフル</translation>
         </message>
     </context>
     <context>

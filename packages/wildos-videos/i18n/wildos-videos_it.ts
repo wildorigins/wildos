@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Continua a salvare</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Ripetizione disattivata</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Riproduzione casuale disattivata</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Ripeti</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Casuale</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Tutti i video nell'elenco</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Questo video</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Accorcia e ritaglia</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Ripetizione del video</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Ripetizione di tutto</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Ripeti</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Riproduzione casuale attiva</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Casuale</translation>
         </message>
     </context>
     <context>

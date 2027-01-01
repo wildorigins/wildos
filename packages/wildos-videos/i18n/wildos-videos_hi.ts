@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>सहेजना जारी रखें</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>दोहराना बंद है</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>शफ़ल बंद है</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>दोहराएँ</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>शफ़ल करें</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>सूची के सभी वीडियो</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>यह वीडियो</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>छोटा और क्रॉप करें</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>इस वीडियो को दोहराया जा रहा है</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>सभी को दोहराया जा रहा है</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>दोहराएँ</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>शफ़ल चालू है</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>शफ़ल करें</translation>
         </message>
     </context>
     <context>

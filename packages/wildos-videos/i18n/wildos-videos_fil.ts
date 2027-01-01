@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Ituloy ang pag-save</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Naka-off ang pag-uulit</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Naka-off ang shuffle</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Ulitin</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>I-shuffle</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Lahat ng video sa listahan</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Ang video na ito</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Paikliin at i-crop</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Inuulit ang video na ito</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Inuulit lahat</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Ulitin</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Naka-on ang shuffle</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>I-shuffle</translation>
         </message>
     </context>
     <context>

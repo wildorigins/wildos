@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>సేవ్ చేయడం కొనసాగించు</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>పునరావృతం ఆఫ్‌లో ఉంది</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>షఫుల్ ఆఫ్‌లో ఉంది</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>పునరావృతం</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>షఫుల్</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>జాబితాలోని అన్ని వీడియోలు</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>ఈ వీడియో</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>కుదించి క్రాప్ చేయి</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>ఈ వీడియోను పునరావృతం చేస్తోంది</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>అన్నింటినీ పునరావృతం చేస్తోంది</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>పునరావృతం</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>షఫుల్ ఆన్‌లో ఉంది</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>షఫుల్</translation>
         </message>
     </context>
     <context>

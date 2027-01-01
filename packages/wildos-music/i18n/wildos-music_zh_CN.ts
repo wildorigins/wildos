@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>歌曲中的位置</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>正在重复播放此歌曲</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>正在重复播放全部</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>重复</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

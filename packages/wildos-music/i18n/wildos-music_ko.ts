@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>노래의 재생 위치</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>이 노래 반복 중</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>전체 반복 중</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>반복</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

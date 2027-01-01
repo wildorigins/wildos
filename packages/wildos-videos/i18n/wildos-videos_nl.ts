@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Doorgaan met opslaan</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Herhalen staat uit</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Willekeurig staat uit</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Herhalen</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Willekeurig</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Alle video's in de lijst</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Deze video</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Inkorten en bijsnijden</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Deze video wordt herhaald</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Alles herhalen</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Herhalen</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Willekeurig staat aan</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Willekeurig</translation>
         </message>
     </context>
     <context>

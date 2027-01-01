@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>متابعة الحفظ</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>التكرار متوقف</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>الترتيب العشوائي متوقف</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>تكرار</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>ترتيب عشوائي</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>كل الفيديوهات في القائمة</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>هذا الفيديو</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>تقصير واقتصاص</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>تكرار هذا الفيديو</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>تكرار الكل</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>تكرار</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>الترتيب العشوائي قيد التشغيل</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>ترتيب عشوائي</translation>
         </message>
     </context>
     <context>

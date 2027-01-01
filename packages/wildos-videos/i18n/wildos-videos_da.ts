@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Fortsæt med at gemme</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Gentagelse er slået fra</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Bland er slået fra</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Gentag</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Bland</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Alle videoer på listen</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Denne video</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Forkort og beskær</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Gentager denne video</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Gentager alle</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Gentag</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Bland er slået til</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Bland</translation>
         </message>
     </context>
     <context>

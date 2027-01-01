@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Продолжить сохранение</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Повтор отключён</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Перемешивание отключено</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Повтор</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Перемешать</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Все видео в списке</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Это видео</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Обрезка и кадрирование</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Повтор этого видео</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Повтор всех</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Повтор</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Перемешивание включено</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Перемешать</translation>
         </message>
     </context>
     <context>

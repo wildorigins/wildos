@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Позиция в песента</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Повтаряне на тази песен</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Повтаряне на всички</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Повтаряне</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Posizione nel brano</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Ripetizione del brano</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Ripetizione di tutto</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Ripeti</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Terus simpan</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Ulang dimatikan</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Kocok dimatikan</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Ulang</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Kocok</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Semua video dalam senarai</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Video ini</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Pendekkan dan pangkas</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Mengulang video ini</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Mengulang semua</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Ulang</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Kocok dihidupkan</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Kocok</translation>
         </message>
     </context>
     <context>

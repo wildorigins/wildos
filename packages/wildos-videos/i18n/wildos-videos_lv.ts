@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Turpināt saglabāt</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Atkārtošana ir izslēgta</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Jaukšana ir izslēgta</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Atkārtot</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Jaukt</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Visi saraksta video</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Šis video</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Saīsināt un apgriezt</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Atkārto šo video</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Atkārto visu</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Atkārtot</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Jaukšana ieslēgta</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Jaukt</translation>
         </message>
     </context>
     <context>

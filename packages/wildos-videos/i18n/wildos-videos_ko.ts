@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>계속 저장</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>반복 꺼짐</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>셔플 꺼짐</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>반복</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>셔플</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>목록의 모든 동영상</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>이 동영상</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>길이와 화면 자르기</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>이 동영상 반복 중</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>전체 반복 중</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>반복</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>셔플 켜짐</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>셔플</translation>
         </message>
     </context>
     <context>

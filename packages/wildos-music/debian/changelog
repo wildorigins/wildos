@@ -1,3 +1,10 @@
+wildos-music (0.1.30) trixie; urgency=medium
+
+  * Shuffle and repeat stay in a small window, and the mini player has
+    repeat.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 16:42:56 +0000
+
 wildos-music (0.1.29) trixie; urgency=medium
 
   * Music plays through the speakers or headset you pick,

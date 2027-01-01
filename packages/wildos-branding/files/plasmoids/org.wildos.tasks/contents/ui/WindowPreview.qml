@@ -352,10 +352,6 @@ PlasmaCore.Dialog {
                         preview.revision;
                         return String(preview.windowData(index, Qt.DisplayRole) ?? "");
                     }
-                    readonly property bool minimized: {
-                        preview.revision;
-                        return preview.windowData(index, preview.atm.IsMinimized) === true;
-                    }
                     readonly property var icon: {
                         preview.revision;
                         return preview.windowData(index, Qt.DecorationRole);
@@ -491,8 +487,8 @@ PlasmaCore.Dialog {
                                 maskSource: corners
                             }
 
-                            // A minimised window has nothing to stream; its
-                            // icon stands in, as for an app KWin cannot capture.
+                            // A minimised window streams too, as it last looked.
+                            // The icon stands in for a window KWin cannot capture.
                             // The stream stops while the preview is hidden:
                             // frames arriving for a hidden window crashed
                             // plasmashell's render thread after a screen was
@@ -500,7 +496,7 @@ PlasmaCore.Dialog {
                             Loader {
                                 id: stream
                                 anchors.fill: parent
-                                active: preview.visible && !tile.minimized && tile.winId.length > 0
+                                active: preview.visible && tile.winId.length > 0
                                 source: "PipeWireThumbnail.qml"
                                 onLoaded: item.winId = Qt.binding(() => tile.winId)
                             }
@@ -536,7 +532,7 @@ PlasmaCore.Dialog {
                             width: 48
                             height: 48
                             source: tile.icon ?? ""
-                            visible: !picture.live && (tile.minimized || !stream.active || !patience.running)
+                            visible: !picture.live && (!stream.active || !patience.running)
                         }
                     }
                 }

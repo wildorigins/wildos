@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Tiếp tục lưu</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Lặp lại đang tắt</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Phát ngẫu nhiên đang tắt</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Lặp lại</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Phát ngẫu nhiên</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Tất cả video trong danh sách</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Video này</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Cắt ngắn và cắt khung</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Đang lặp lại video này</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Đang lặp lại tất cả</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Lặp lại</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Phát ngẫu nhiên đang bật</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Phát ngẫu nhiên</translation>
         </message>
     </context>
     <context>

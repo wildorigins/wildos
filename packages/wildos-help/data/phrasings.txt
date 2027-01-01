@@ -8548,6 +8548,11 @@ organise ideas and study notes
 notepad with headings
 
 [apps/notes-music-videos-and-archive#music]
+repeat a song
+loop one song
+repeat all songs
+shuffle my music
+play songs in random order
 play my mp3s
 music player
 where do i put songs so they show up
@@ -8570,6 +8575,12 @@ windows media player for songs
 favourite tracks
 
 [apps/notes-music-videos-and-archive#videos]
+loop a video
+repeat a video
+play a video again and again
+repeat all videos in a folder
+shuffle videos
+play the next video by itself
 go one frame at a time in a video
 step through a video frame by frame
 next frame key

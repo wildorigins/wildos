@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Poziția în melodie</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Se repetă această melodie</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Se repetă toate</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Repetare</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

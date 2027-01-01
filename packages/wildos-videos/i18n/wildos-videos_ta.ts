@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>தொடர்ந்து சேமி</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>மீண்டும் இயக்குதல் முடக்கத்தில் உள்ளது</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>கலக்குதல் முடக்கத்தில் உள்ளது</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>மீண்டும் செய்</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>கலக்கு</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>பட்டியலில் உள்ள அனைத்து வீடியோக்கள்</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>இந்த வீடியோ</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>சுருக்கி செதுக்கு</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>இந்த வீடியோவை மீண்டும் இயக்குகிறது</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>அனைத்தையும் மீண்டும் இயக்குகிறது</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>மீண்டும் செய்</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>கலக்குதல் இயக்கத்தில் உள்ளது</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>கலக்கு</translation>
         </message>
     </context>
     <context>

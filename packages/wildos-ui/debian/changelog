@@ -1,3 +1,10 @@
+wildos-ui (0.1.146) trixie; urgency=medium
+
+  * WindowFrame can hold glass that is smaller than its window, so a card
+    can change height smoothly without resizing the window.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 17:02:23 +0000
+
 wildos-ui (0.1.145) trixie; urgency=medium
 
   * Icons for the phone drawer: a camera, recent apps and putting a window

@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Asukoht loos</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Selle loo kordamine</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Kõige kordamine</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Kordus</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Fortsätt spara</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Upprepning är av</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Blandning är av</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Upprepa</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Blanda</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Alla videor i listan</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Den här videon</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Korta och beskär</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Upprepar den här videon</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Upprepar alla</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Upprepa</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Blandning är på</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Blanda</translation>
         </message>
     </context>
     <context>

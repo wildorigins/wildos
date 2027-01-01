@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>บันทึกต่อ</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>ปิดการเล่นซ้ำอยู่</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>ปิดการสุ่มอยู่</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>ทำซ้ำ</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>สุ่ม</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>วิดีโอทั้งหมดในรายการ</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>วิดีโอนี้</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>ตัดและครอบตัด</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>กำลังเล่นวิดีโอนี้ซ้ำ</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>กำลังเล่นซ้ำทั้งหมด</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>ทำซ้ำ</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>เปิดการสุ่มอยู่</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>สุ่ม</translation>
         </message>
     </context>
     <context>

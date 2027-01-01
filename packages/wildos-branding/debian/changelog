@@ -1,3 +1,17 @@
+wildos-branding (0.1.397) trixie; urgency=medium
+
+  * The notifications list closes up smoothly after Clear all, and when one
+    notification goes (#909).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 17:02:23 +0000
+
+wildos-branding (0.1.396) trixie; urgency=medium
+
+  * Pointing at a minimised app on the taskbar shows its window, not only
+    its icon (#947).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 16:42:56 +0000
+
 wildos-branding (0.1.395) trixie; urgency=medium
 
   * Each window can have its own button on the taskbar, with its name beside

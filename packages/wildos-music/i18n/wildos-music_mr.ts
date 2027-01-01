@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>गाण्यातील स्थान</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>हे गाणे पुन्हा पुन्हा वाजवत आहे</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>सर्व पुन्हा पुन्हा वाजवत आहे</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>पुनरावृत्ती</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

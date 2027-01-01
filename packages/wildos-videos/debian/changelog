@@ -1,8 +1,16 @@
-wildos-videos (0.1.26) trixie; urgency=medium
+wildos-videos (0.1.27) trixie; urgency=medium
 
   * Built for Qt 6.12.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 16:20:00 +0000
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 17:20:00 +0000
+
+wildos-videos (0.1.26) trixie; urgency=medium
+
+  * Repeat one video or all of them, and shuffle the list: buttons under the
+    picture, R and S, the menu of the picture and the media controls.
+  * The controls fit in a small window.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 16:42:56 +0000
 
 wildos-videos (0.1.25) trixie; urgency=medium
 

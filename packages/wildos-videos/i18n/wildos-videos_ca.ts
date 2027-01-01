@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Continua desant</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>La repetició està desactivada</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>La reproducció aleatòria està desactivada</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Repeteix</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Reproducció aleatòria</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Tots els vídeos de la llista</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Aquest vídeo</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Retalla i enquadra</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Repetint aquest vídeo</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Repetint-ho tot</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Repeteix</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>La reproducció aleatòria està activada</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Reproducció aleatòria</translation>
         </message>
     </context>
     <context>

@@ -1,11 +1,12 @@
 #pragma once
 
 #include <QColor>
+#include <QMargins>
 #include <QObject>
 #include <QPointer>
 #include <QQmlEngine>
 #include <QQuickWindow>
-#include <QSize>
+#include <QRect>
 
 class KWindowShadow;
 
@@ -36,6 +37,12 @@ class WindowFrame : public QObject
     // Fluent's tight ambient shadow all round the window, under the drop
     // shadow; clear by default.
     Q_PROPERTY(QColor ambientColor READ ambientColor WRITE setAmbientColor NOTIFY changed)
+    // The glass starts this far down the window, or ends this far above its
+    // foot; the rest of the window is clear. Each resize of a window costs
+    // it several frames, so glass that changes height smoothly moves inside
+    // a still window instead. Blur and shadow follow in the same frame.
+    Q_PROPERTY(int insetTop READ insetTop WRITE setInsetTop NOTIFY changed)
+    Q_PROPERTY(int insetBottom READ insetBottom WRITE setInsetBottom NOTIFY changed)
     Q_PROPERTY(bool blur READ blur WRITE setBlur NOTIFY changed)
     Q_PROPERTY(bool blurAvailable READ blurAvailable NOTIFY blurAvailableChanged)
     Q_PROPERTY(bool maximised READ maximised NOTIFY maximisedChanged)
@@ -58,6 +65,10 @@ public:
     void setShadowSoftness(qreal sigma);
     QColor ambientColor() const { return m_ambientColour; }
     void setAmbientColor(const QColor &colour);
+    int insetTop() const { return m_insetTop; }
+    void setInsetTop(int inset);
+    int insetBottom() const { return m_insetBottom; }
+    void setInsetBottom(int inset);
     bool blur() const { return m_blurOn; }
     void setBlur(bool on);
     bool blurAvailable() const { return m_blurAvailable; }
@@ -83,6 +94,7 @@ private:
     void applyShadow(bool full);
     void applyBlur(bool full);
     void dropShadow();
+    QMargins shadowPadding() const;
 
     QPointer<QQuickWindow> m_window;
     int m_radius = 14;
@@ -95,11 +107,14 @@ private:
     // The shadow's look changed: rebuilt at the next update, in one go with
     // taking the old one off, so the window is never seen without one.
     bool m_shadowStale = false;
+    int m_insetTop = 0;
+    int m_insetBottom = 0;
     bool m_blurOn = true;
     bool m_blurAvailable = false;
     bool m_pending = false;
     bool m_maximised = false;
     KWindowShadow *m_shadow = nullptr;
-    QSize m_blurSize;
+    QMargins m_shadowPadding;
+    QRect m_blurRect;
     int m_blurRadius = -1;
 };

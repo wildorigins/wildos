@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>গানের অবস্থান</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>এই গান বারবার চলছে</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>সব বারবার চলছে</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>পুনরাবৃত্তি</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

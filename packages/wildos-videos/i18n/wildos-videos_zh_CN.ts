@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>继续保存</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>重复播放已关闭</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>随机播放已关闭</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>重复</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>随机播放</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>列表中的所有视频</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>此视频</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>剪短和裁剪</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>正在重复播放此视频</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>正在重复播放全部</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>重复</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>随机播放已打开</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>随机播放</translation>
         </message>
     </context>
     <context>

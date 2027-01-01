@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Položaj u pjesmi</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Ponavlja se ova pjesma</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Ponavlja se sve</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Ponavljanje</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>

@@ -108,6 +108,12 @@ MprisPlayer::MprisPlayer(Mpris *parent)
     connect(player, &Player::folderVideosChanged, this, [this] {
         changed({QStringLiteral("CanGoNext"), QStringLiteral("CanGoPrevious")});
     });
+    connect(player, &Player::repeatChanged, this, [this] {
+        changed({QStringLiteral("LoopStatus")});
+    });
+    connect(player, &Player::shuffleChanged, this, [this] {
+        changed({QStringLiteral("Shuffle")});
+    });
     connect(player, &Player::speedChanged, this, [this] {
         changed({QStringLiteral("Rate")});
     });
@@ -149,6 +155,27 @@ QString MprisPlayer::playbackStatus() const
         return QStringLiteral("Playing");
     }
     return player->loaded() ? QStringLiteral("Paused") : QStringLiteral("Stopped");
+}
+
+QString MprisPlayer::loopStatus() const
+{
+    const QString repeat = Player::instance()->repeat();
+    return repeat == QLatin1String("one") ? QStringLiteral("Track") : repeat == QLatin1String("all") ? QStringLiteral("Playlist") : QStringLiteral("None");
+}
+
+void MprisPlayer::setLoopStatus(const QString &status)
+{
+    Player::instance()->setRepeat(status == QLatin1String("Track") ? QStringLiteral("one") : status == QLatin1String("Playlist") ? QStringLiteral("all") : QStringLiteral("off"));
+}
+
+bool MprisPlayer::shuffle() const
+{
+    return Player::instance()->shuffle();
+}
+
+void MprisPlayer::setShuffle(bool shuffle)
+{
+    Player::instance()->setShuffle(shuffle);
 }
 
 double MprisPlayer::rate() const

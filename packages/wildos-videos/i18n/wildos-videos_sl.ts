@@ -332,6 +332,30 @@
             <source>Keep saving</source>
             <translation>Shranjuj naprej</translation>
         </message>
+        <message>
+            <source>Repeat is off</source>
+            <translation>Ponavljanje je izklopljeno</translation>
+        </message>
+        <message>
+            <source>Shuffle is off</source>
+            <translation>Naključno predvajanje je izklopljeno</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Ponovi</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Naključno</translation>
+        </message>
+        <message>
+            <source>All videos in the list</source>
+            <translation>Vsi videoposnetki na seznamu</translation>
+        </message>
+        <message>
+            <source>This video</source>
+            <translation>Ta videoposnetek</translation>
+        </message>
     </context>
     <context>
         <name>Player</name>
@@ -451,6 +475,26 @@
         <message>
             <source>Trim and crop</source>
             <translation>Skrajšaj in obreži</translation>
+        </message>
+        <message>
+            <source>Repeating this video</source>
+            <translation>Ponavljanje tega videoposnetka</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Ponavljanje vseh</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Ponovi</translation>
+        </message>
+        <message>
+            <source>Shuffle is on</source>
+            <translation>Naključno predvajanje je vklopljeno</translation>
+        </message>
+        <message>
+            <source>Shuffle</source>
+            <translation>Naključno</translation>
         </message>
     </context>
     <context>

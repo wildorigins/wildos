@@ -322,6 +322,22 @@ UI.AppWindow {
         onActivated: Player.next()
     }
     Shortcut {
+        sequence: "R"
+        enabled: window.watching && !Player.editing
+        onActivated: {
+            Player.cycleRepeat();
+            window.flash(Player.repeat === "off" ? qsTr("Repeat is off") : stage.repeatText);
+        }
+    }
+    Shortcut {
+        sequence: "S"
+        enabled: window.watching && !Player.editing && Player.folderVideos.length > 1
+        onActivated: {
+            Player.shuffle = !Player.shuffle;
+            window.flash(Player.shuffle ? stage.shuffleText : qsTr("Shuffle is off"));
+        }
+    }
+    Shortcut {
         sequences: [StandardKey.Open]
         onActivated: openDialog.open()
     }
@@ -444,6 +460,8 @@ UI.AppWindow {
                             { text: qsTr("Picture in picture"), enabled: Player.loaded, run: () => window.togglePip() },
                             { text: qsTr("Trim and crop"), enabled: Player.loaded && Player.hasVideo, run: () => window.edit() },
                             { separator: true },
+                            { text: qsTr("Repeat"), submenu: window.repeatEntries() },
+                            { text: qsTr("Shuffle"), checked: Player.shuffle, enabled: Player.folderVideos.length > 1, run: () => Player.shuffle = !Player.shuffle },
                             { text: qsTr("Speed"), submenu: window.speedEntries() },
                             { text: qsTr("Audio"), icon: "sound", submenu: window.audioEntries() },
                             { text: qsTr("Subtitles"), icon: "list", submenu: window.subtitleEntries() },
@@ -496,6 +514,10 @@ UI.AppWindow {
             return [{ text: qsTr("No sound in this video"), enabled: false }];
         }
         return Player.audioTracks.map(t => ({ text: t.label, radio: true, checked: t.id === Player.audioTrack, run: () => Player.setAudioTrack(t.id) }));
+    }
+    function repeatEntries() {
+        const modes = [["off", qsTr("Off")], ["all", qsTr("All videos in the list")], ["one", qsTr("This video")]];
+        return modes.map(m => ({ text: m[1], radio: true, checked: Player.repeat === m[0], run: () => Player.repeat = m[0] }));
     }
     function subtitleEntries() {
         const entries = [{ text: qsTr("Off"), radio: true, checked: Player.subtitleTrack === 0, run: () => Player.setSubtitleTrack(0) }];

@@ -68,6 +68,10 @@ Item {
     // of them.
     readonly property real controlsReach: controls.height + controls.anchors.bottomMargin
 
+    // What the buttons and the menus say of them.
+    readonly property string repeatText: Player.repeat === "one" ? qsTr("Repeating this video") : Player.repeat === "all" ? qsTr("Repeating all") : qsTr("Repeat")
+    readonly property string shuffleText: Player.shuffle ? qsTr("Shuffle is on") : qsTr("Shuffle")
+
     signal editRequested()
     signal fullscreenRequested()
     signal pipRequested()
@@ -345,6 +349,8 @@ Item {
             id: controlsHovered
         }
 
+        // In a small window some of these step aside, one after the other.
+        // All of them are in the menu of the picture too, or on a key.
         SeekBar {
             Layout.fillWidth: true
             position: Player.position
@@ -364,11 +370,13 @@ Item {
                 onClicked: Player.playPause()
             }
             PictureButton {
+                visible: stage.pip || controls.width >= 430
                 iconName: "back-10"
                 tip: qsTr("Back 10 seconds")
                 onClicked: Player.skip(-10)
             }
             PictureButton {
+                visible: stage.pip || controls.width >= 430
                 iconName: "forward-10"
                 tip: qsTr("Forward 10 seconds")
                 onClicked: Player.skip(10)
@@ -380,7 +388,7 @@ Item {
                 onClicked: Player.muted = !Player.muted
             }
             VolumeBar {
-                visible: !stage.pip
+                visible: !stage.pip && controls.width >= 700
                 value: Player.volume
                 onMoved: {
                     Player.muted = false;
@@ -398,6 +406,7 @@ Item {
                     text: VideosStyle.time(Player.position)
                 }
                 UI.Label {
+                    visible: controls.width >= 570
                     size: 13
                     color: VideosStyle.overPictureFaint
                     text: "/ " + VideosStyle.time(Player.duration)
@@ -408,6 +417,23 @@ Item {
                 Layout.fillWidth: true
             }
 
+            PictureButton {
+                visible: !stage.pip && controls.width >= 510
+                enabled: Player.folderVideos.length > 1
+                iconName: "shuffle"
+                lit: Player.shuffle
+                tip: stage.shuffleText
+                onClicked: Player.shuffle = !Player.shuffle
+                Accessible.checkable: true
+                Accessible.checked: Player.shuffle
+            }
+            PictureButton {
+                visible: !stage.pip && controls.width >= 510
+                iconName: Player.repeat === "one" ? "repeat-one" : "repeat"
+                lit: Player.repeat !== "off"
+                tip: stage.repeatText
+                onClicked: Player.cycleRepeat()
+            }
             Rectangle {
                 id: speedChip
                 visible: !stage.pip
@@ -449,7 +475,7 @@ Item {
                 onClicked: stage.subtitlesMenuRequested(subtitlesButton)
             }
             PictureButton {
-                visible: !stage.pip && Player.hasVideo
+                visible: !stage.pip && Player.hasVideo && controls.width >= 610
                 iconName: "cut"
                 tip: qsTr("Trim and crop")
                 onClicked: stage.editRequested()

@@ -381,6 +381,18 @@
             <source>Position in the song</source>
             <translation>Positie in het nummer</translation>
         </message>
+        <message>
+            <source>Repeating this song</source>
+            <translation>Dit nummer wordt herhaald</translation>
+        </message>
+        <message>
+            <source>Repeating all</source>
+            <translation>Alles herhalen</translation>
+        </message>
+        <message>
+            <source>Repeat</source>
+            <translation>Herhalen</translation>
+        </message>
     </context>
     <context>
         <name>MusicStyle</name>
