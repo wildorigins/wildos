@@ -1,0 +1,2 @@
+sed -i 's/waylandWindow()->setMouseCursor(/waylandWindow()->applyCursor(/' src/decoration/*.cpp
+sed -i 's/qgenericunixthemes_p\.h/qgenericunixtheme_p.h/' src/theme/*.cpp

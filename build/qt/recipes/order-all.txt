@@ -1,0 +1,9 @@
+actiona dtk6log fcitx-qt5 fcitx5-qt gammaray gst-plugins-good1.0 kf6-kcolorscheme kf6-kdbusaddons kf6-kglobalaccel kf6-kirigami kf6-kjobwidgets kf6-kwindowsystem kwayland layer-shell-qt libkscreen libqtxdg nheko pyqt6 pyside6 qcoro qgnomeplatform qt6ct qtcreator zeal
+calibre copyq gambas3 kf6-kconfigwidgets kquickimageeditor libfm-qt xwaylandvideobridge
+kf6-kiconthemes lxqt-qtplugin xdg-desktop-portal-lxqt
+kf6-kio kf6-kxmlgui kf6-qqc2-desktop-style
+digikam haruna kaidan kasts kf6-kcmutils kglobalacceld kontactinterface kosmindoormap krfb kruler plasma5support xdg-desktop-portal-kde
+dolphin gwenview itinerary kate kde-cli-tools kde-spectacle kdeconnect kinfocenter koko konqueror kscreen kscreenlocker labplot okular oxygen plasma-integration skrooge tokodon uim wacomtablet yakuake
+kwin
+plasma-workspace
+plasma-desktop plasma-mobile powerdevil

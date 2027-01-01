@@ -1,0 +1,23 @@
+# From Qt 6.10 the private targets are asked for by name; whichever are installed get found here.
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR AND NOT QT_MAJOR_VERSION STREQUAL "5" AND NOT BUILD_WITH_QT6 STREQUAL "OFF" AND NOT BUILD_QT5 STREQUAL "ON")
+    # Finding Qt sets the standard folders, which KDE's own choice of folders
+    # then takes for the packager's wish. Those are put back afterwards.
+    get_cmake_property(before CACHE_VARIABLES)
+    find_package(Qt6 QUIET COMPONENTS Core)
+    if(Qt6_FOUND)
+        foreach(part Core Gui Widgets DBus Network Qml Quick QuickControls2 QuickTemplates2 QuickWidgets QuickShapes WaylandClient PrintSupport Svg Multimedia ShaderTools Quick3D Quick3DParticles Quick3DAssetUtils Quick3DUtils Designer DesignerComponents QmlDom QmlCompiler QmlModels QmlLocalStorage Test 3DCore 3DRender 3DQuick)
+            find_package(Qt6 QUIET OPTIONAL_COMPONENTS ${part})
+            if(TARGET Qt6::${part})
+                find_package(Qt6 QUIET OPTIONAL_COMPONENTS ${part}Private)
+            endif()
+        endforeach()
+    endif()
+    get_cmake_property(after CACHE_VARIABLES)
+    list(REMOVE_ITEM after ${before})
+    foreach(one ${after})
+        if(one MATCHES "^CMAKE_INSTALL_")
+            unset(${one} CACHE)
+            unset(${one})
+        endif()
+    endforeach()
+endif()

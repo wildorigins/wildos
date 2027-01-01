@@ -1,0 +1,1 @@
+sed -i 's/arg(c.unicode(), 2, 16/arg(cc, 2, 16/' plugins/itemfakevim/fakevim/fakevimhandler.cpp; sed -i -E 's/QChar\((Icon[A-Za-z]+)\)/QChar(static_cast<int>(\1))/' plugins/itemencrypted/itemencrypted.cpp
