@@ -110,6 +110,9 @@ public:
 
     // Opens the backups on the person's drive (the default if plugged in).
     Q_INVOKABLE void open();
+    // The same, showing one backup from the history once they are open. Its
+    // files may be gone, as old backups are cleared; then the newest shows.
+    Q_INVOKABLE void openAt(const QString &id);
     Q_INVOKABLE void givePassword(const QString &password);
     Q_INVOKABLE void chooseSnapshot(const QString &id);
     Q_INVOKABLE void openFolder(const QString &path);
@@ -154,6 +157,7 @@ private:
     QDateTime m_snapshotTime;
     QString m_root;
     QString m_folder;
+    QString m_wanted;
     QVariantList m_entries;
     bool m_listing = false;
     QString m_searchText;

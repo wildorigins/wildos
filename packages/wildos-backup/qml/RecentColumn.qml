@@ -11,6 +11,13 @@ Item {
     readonly property var recent: Backup.history.slice(0, 6)
     // Under the Overview's cards in a narrow window rather than beside them.
     property bool stacked: false
+    property var app
+
+    function show(entry) {
+        historyDialog.close();
+        Restore.openAt(entry.snapshot);
+        app.navigate("restore");
+    }
 
     implicitHeight: runs.implicitHeight + 44
 
@@ -58,6 +65,7 @@ Item {
                 required property var modelData
                 Layout.fillWidth: true
                 entry: modelData
+                onOpened: column.show(modelData)
             }
         }
 
@@ -76,5 +84,6 @@ Item {
 
     HistoryDialog {
         id: historyDialog
+        onChosen: entry => column.show(entry)
     }
 }

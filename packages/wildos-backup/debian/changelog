@@ -1,3 +1,9 @@
+wildos-backup (0.1.31) trixie; urgency=medium
+
+  * A backup under Recent backups opens in Restore files.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 23:55:46 +0000
+
 wildos-backup (0.1.30) trixie; urgency=medium
 
   * A backup missed while the PC was off waits for the desktop, so the

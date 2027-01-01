@@ -117,6 +117,7 @@ Item {
                 }
 
                 RecentColumn {
+                    app: page.app
                     visible: page.narrow
                     Layout.fillWidth: true
                     Layout.preferredHeight: implicitHeight
@@ -126,6 +127,7 @@ Item {
         }
 
         RecentColumn {
+            app: page.app
             visible: !page.narrow
             Layout.preferredWidth: 280
             Layout.fillHeight: true

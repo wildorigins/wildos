@@ -8,6 +8,8 @@ import WildOS.UI as UI
 UI.Dialog {
     id: dialog
 
+    signal chosen(var entry)
+
     title: qsTr("All backups")
     text: Backup.history.length === 1 ? qsTr("1 backup run on this PC.") : qsTr("%1 backup runs on this PC.").arg(Backup.history.length)
 
@@ -22,6 +24,7 @@ UI.Dialog {
             required property var modelData
             width: ListView.view.width
             entry: modelData
+            onOpened: dialog.chosen(modelData)
         }
     }
 

@@ -21,6 +21,7 @@
 #include <QUrl>
 
 #include <algorithm>
+#include <utility>
 
 namespace
 {
@@ -235,6 +236,12 @@ void Restore::open()
     });
 }
 
+void Restore::openAt(const QString &id)
+{
+    m_wanted = id;
+    open();
+}
+
 void Restore::givePassword(const QString &password)
 {
     const QByteArray typed = password.trimmed().toUtf8();
@@ -281,7 +288,11 @@ void Restore::loadSnapshots()
         Q_EMIT snapshotsChanged();
         setState(QStringLiteral("ready"));
         if (!m_snapshots.isEmpty()) {
-            chooseSnapshot(m_snapshots.first().toMap().value(QStringLiteral("id")).toString());
+            const QString wanted = std::exchange(m_wanted, QString());
+            const bool kept = !wanted.isEmpty() && std::any_of(m_snapshots.cbegin(), m_snapshots.cend(), [&wanted](const QVariant &s) {
+                return s.toMap().value(QStringLiteral("id")).toString() == wanted;
+            });
+            chooseSnapshot(kept ? wanted : m_snapshots.first().toMap().value(QStringLiteral("id")).toString());
         }
     });
     restic->start({QStringLiteral("snapshots"), QStringLiteral("--json"), QStringLiteral("--tag"), QStringLiteral("wildos-files")});

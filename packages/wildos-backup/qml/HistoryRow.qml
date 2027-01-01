@@ -10,6 +10,10 @@ Rectangle {
 
     property var entry: ({})
 
+    // A finished run opens in Restore files.
+    readonly property bool opens: done && (entry.snapshot || "").length > 0
+    signal opened()
+
     readonly property bool done: entry.result === "done"
     readonly property bool caughtUp: done && entry.missedAt !== undefined
     readonly property date at: new Date(caughtUp ? entry.missedAt : entry.at)
@@ -34,7 +38,11 @@ Rectangle {
     implicitHeight: layout.implicitHeight + 20
     radius: 8
     color: over.hovered ? BackupStyle.rowHover : "transparent"
-    Accessible.role: Accessible.ListItem
+    Accessible.role: opens ? Accessible.Button : Accessible.ListItem
+    Accessible.onPressAction: if (opens) opened()
+    activeFocusOnTab: opens
+    Keys.onReturnPressed: if (opens) opened()
+    Keys.onSpacePressed: if (opens) opened()
     Accessible.name: when.text + ". " + what.text
 
     // A label cut short takes the pointer from the area below for its tooltip.
@@ -46,6 +54,12 @@ Rectangle {
         id: mouse
         anchors.fill: parent
         hoverEnabled: true
+        cursorShape: row.opens ? Qt.PointingHandCursor : Qt.ArrowCursor
+        onClicked: if (row.opens) row.opened()
+    }
+    UI.FocusRing {
+        visible: row.activeFocus
+        targetRadius: row.radius
     }
 
     RowLayout {
