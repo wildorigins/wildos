@@ -1,3 +1,10 @@
+wildos-desktop (0.1.98) trixie; urgency=medium
+
+  * Restarting while new Wild OS apps are still downloading no longer holds
+    the PC up. With no internet that could take minutes.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 11:20:00 +0000
+
 wildos-desktop (0.1.97) trixie; urgency=medium
 
   * Pictures takes over from Gwenview: pins and default apps move over, and
