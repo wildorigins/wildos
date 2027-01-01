@@ -15452,6 +15452,14 @@
             <source>App windows</source>
             <translation>ऐप विंडो</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>ऐप खुलते समय उसका आइकन दिखाएँ</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>स्क्रीन के बीच में, हर उस ऐप के लिए जिसे खुलने में समय लगता है। Wild OS के कुछ ऐप इसे हमेशा दिखाते हैं।</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

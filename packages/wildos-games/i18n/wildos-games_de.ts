@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Die Steam-Einstellungen für dieses Spiel konnten nicht gelesen werden. Öffnen Sie Steam einmal, melden Sie sich an und versuchen Sie es erneut.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Steam entscheidet</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Automatisch</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Gespeichert</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Die Einstellungen des Spiels konnten nicht gespeichert werden</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Proton-Version</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton führt Windows-Spiele aus. Wenn ein Spiel nicht startet oder schlecht läuft, probieren Sie eine andere Version.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Startoptionen</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Dieselben wie in Steam. %command% steht für das Spiel.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Grafikkarte</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam ist geöffnet, deshalb gilt eine Änderung erst, wenn Sie es geschlossen haben.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Abbrechen</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Schließen</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Speichern</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Deinstallieren</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Spieleinstellungen</translation>
         </message>
     </context>
     <context>

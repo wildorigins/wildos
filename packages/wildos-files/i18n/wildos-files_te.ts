@@ -1440,6 +1440,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>చిత్రం</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>%1ను తొలగించాలా?</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>%1 అంశాలను తొలగించాలా?</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>దాన్ని రీసైకిల్ బిన్ నుండి తిరిగి పొందవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>తొలగించు</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2210,6 +2226,10 @@
         <message>
             <source>Later</source>
             <translation>తర్వాత</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>తొలగించే ముందు అడగండి</translation>
         </message>
     </context>
     <context>

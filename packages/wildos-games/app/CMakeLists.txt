@@ -5,6 +5,7 @@
 add_library(games_interface STATIC
   "${CMAKE_CURRENT_LIST_DIR}/src/artcolour.cpp" "${CMAKE_CURRENT_LIST_DIR}/src/artcolour.h"
   "${CMAKE_CURRENT_LIST_DIR}/src/enginewords.h"
+  "${CMAKE_CURRENT_LIST_DIR}/src/gameoptions.cpp" "${CMAKE_CURRENT_LIST_DIR}/src/gameoptions.h"
   "${CMAKE_CURRENT_LIST_DIR}/src/gameshelves.cpp" "${CMAKE_CURRENT_LIST_DIR}/src/gameshelves.h"
   "${CMAKE_CURRENT_LIST_DIR}/src/logoart.cpp" "${CMAKE_CURRENT_LIST_DIR}/src/logoart.h"
   "${CMAKE_CURRENT_LIST_DIR}/src/openingplan.cpp" "${CMAKE_CURRENT_LIST_DIR}/src/openingplan.h"

@@ -15444,6 +15444,14 @@
             <source>App windows</source>
             <translation>หน้าต่างแอป</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>แสดงไอคอนของแอปขณะเปิด</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>กลางหน้าจอ สำหรับทุกแอปที่ใช้เวลาเปิดสักครู่ แอปบางตัวของ Wild OS แสดงเสมอ</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

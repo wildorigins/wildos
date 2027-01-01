@@ -15460,6 +15460,14 @@
             <source>App windows</source>
             <translation>Окна приложений</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>Показывать значок приложения при открытии</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>В центре экрана, для любого приложения, которому нужно время. Некоторые приложения Wild OS показывают его всегда.</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

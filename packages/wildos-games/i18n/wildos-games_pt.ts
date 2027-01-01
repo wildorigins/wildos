@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Não foi possível ler as definições do Steam para este jogo. Abra o Steam uma vez, inicie sessão e tente novamente.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>O Steam decide</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Automático</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Guardado</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Não foi possível guardar as definições do jogo</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Versão do Proton</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>O Proton executa jogos do Windows. Se um jogo não iniciar ou funcionar mal, experimente outra versão.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Opções de arranque</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>As mesmas do Steam. %command% representa o jogo.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Placa gráfica</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>O Steam está aberto, por isso a alteração aplica-se depois de o fechar.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancelar</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Fechar</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Guardar</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Desinstalar</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Definições do jogo</translation>
         </message>
     </context>
     <context>

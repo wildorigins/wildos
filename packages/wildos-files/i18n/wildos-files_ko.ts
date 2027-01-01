@@ -1438,6 +1438,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>그림</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>%1을(를) 삭제할까요?</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>항목 %1개를 삭제할까요?</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>휴지통에서 되돌릴 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>삭제</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2208,6 +2224,10 @@
         <message>
             <source>Later</source>
             <translation>나중에</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>삭제하기 전에 확인</translation>
         </message>
     </context>
     <context>

@@ -1438,6 +1438,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>Resim</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>%1 silinsin mi?</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>%1 öğe silinsin mi?</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>Geri Dönüşüm Kutusu'ndan geri alabilirsiniz.</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Sil</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2208,6 +2224,10 @@
         <message>
             <source>Later</source>
             <translation>Daha sonra</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>Silmeden önce sor</translation>
         </message>
     </context>
     <context>

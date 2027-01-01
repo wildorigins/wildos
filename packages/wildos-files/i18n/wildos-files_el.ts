@@ -1440,6 +1440,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>Εικόνα</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Διαγραφή του %1;</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>Διαγραφή %1 στοιχείων;</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>Μπορείτε να το επαναφέρετε από τον Κάδο ανακύκλωσης.</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Διαγραφή</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2210,6 +2226,10 @@
         <message>
             <source>Later</source>
             <translation>Αργότερα</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>Ερώτηση πριν από τη διαγραφή</translation>
         </message>
     </context>
     <context>

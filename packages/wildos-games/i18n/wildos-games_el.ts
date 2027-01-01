@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Δεν ήταν δυνατή η ανάγνωση των ρυθμίσεων του Steam για αυτό το παιχνίδι. Ανοίξτε μία φορά το Steam, συνδεθείτε και δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Αποφασίζει το Steam</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Αυτόματο</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Αποθηκευμένο</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων του παιχνιδιού</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Έκδοση Proton</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Το Proton εκτελεί παιχνίδια των Windows. Αν ένα παιχνίδι δεν ξεκινά ή δεν τρέχει καλά, δοκιμάστε άλλη έκδοση.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Επιλογές εκκίνησης</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Ίδιες με του Steam. Το %command% αντιπροσωπεύει το παιχνίδι.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Κάρτα γραφικών</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Το Steam είναι ανοιχτό, οπότε η αλλαγή ισχύει αφού το κλείσετε.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Άκυρο</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Κλείσιμο</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Αποθήκευση</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Κατάργηση εγκατάστασης</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Ρυθμίσεις παιχνιδιού</translation>
         </message>
     </context>
     <context>

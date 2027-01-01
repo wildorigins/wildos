@@ -15444,6 +15444,14 @@
             <source>App windows</source>
             <translation>アプリのウィンドウ</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>アプリが開くまでアイコンを表示</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>開くのに時間がかかるアプリで、画面の中央に表示します。Wild OS の一部のアプリは常に表示します。</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

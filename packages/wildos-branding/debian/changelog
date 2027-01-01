@@ -1,3 +1,10 @@
+wildos-branding (0.1.390) trixie; urgency=medium
+
+  * Brave's maximise button shows the snap layouts, like every other
+    window's.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 10:22:38 +0000
+
 wildos-branding (0.1.389) trixie; urgency=medium
 
   * Shut down, Restart and Sleep in Start and on the sign-out screen let

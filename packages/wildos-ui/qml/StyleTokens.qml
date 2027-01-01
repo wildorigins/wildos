@@ -165,6 +165,16 @@ QtObject {
             Math.max(0, Math.min(1, a + t.a - ref.a)));
     }
 
+    // A shadow takes the theme's tint too, but is never lighter than the
+    // designed one: under a light tint it came out brighter than the page
+    // it fell on, a glow with a visible edge (#922).
+    function shaded(a) {
+        const t = glassTint;
+        const ref = glassReference;
+        return Qt.rgba(10 / 255 * Math.min(1, t.r / ref.r), 12 / 255 * Math.min(1, t.g / ref.g), 16 / 255 * Math.min(1, t.b / ref.b),
+            Math.max(0, Math.min(1, a + t.a - ref.a)));
+    }
+
     readonly property color ink: contrast || dark ? "#ffffff" : stronger ? "#121418" : Qt.rgba(0, 0, 0, 0.896)
     readonly property color inkStrong: dark ? "#ffffff" : "#121418"
     readonly property color inkField: contrast ? "#ffffff" : dark ? "#f3f5fb" : "#1d1f23"
@@ -350,7 +360,7 @@ QtObject {
     // and 7px row corners.
     readonly property color glassContextMenu: panel(35, 37, 41, 0.96, 240, 240, 240, 0.96)
     readonly property color borderContextMenu: contrast ? contrastEdge : tone(0.12)
-    readonly property color shadowContextMenu: contrast ? "transparent" : dark ? tinted(10, 12, 16, 0.45) : Qt.rgba(36 / 255, 38 / 255, 42 / 255, 0.18)
+    readonly property color shadowContextMenu: contrast ? "transparent" : dark ? shaded(0.45) : Qt.rgba(36 / 255, 38 / 255, 42 / 255, 0.18)
     // Behind a window when transparency effects are off or blur is missing.
     readonly property color windowOpaque: contrast ? "#000000" : dark ? tinted(24, 26, 34, 1) : "#f3f3f3"
     readonly property color ground: contrast ? "#000000" : dark ? tinted(22, 24, 28, 1) : "#eef1f7"
@@ -418,9 +428,9 @@ QtObject {
 
     // Shadows keep their shape and drop to about 40% strength in light mode.
     // High contrast has none, as on Windows.
-    readonly property color shadowWindow: contrast ? "transparent" : dark ? tinted(10, 12, 16, 0.45) : Qt.rgba(36 / 255, 38 / 255, 42 / 255, 0.18)
-    readonly property color shadowFlyout: contrast ? "transparent" : dark ? tinted(10, 12, 16, 0.55) : Qt.rgba(36 / 255, 38 / 255, 42 / 255, 0.22)
-    readonly property color shadowMenu: contrast ? "transparent" : dark ? tinted(10, 12, 16, 0.60) : Qt.rgba(36 / 255, 38 / 255, 42 / 255, 0.24)
+    readonly property color shadowWindow: contrast ? "transparent" : dark ? shaded(0.45) : Qt.rgba(36 / 255, 38 / 255, 42 / 255, 0.18)
+    readonly property color shadowFlyout: contrast ? "transparent" : dark ? shaded(0.55) : Qt.rgba(36 / 255, 38 / 255, 42 / 255, 0.22)
+    readonly property color shadowMenu: contrast ? "transparent" : dark ? shaded(0.60) : Qt.rgba(36 / 255, 38 / 255, 42 / 255, 0.24)
 
     // Fluent's depth: a soft key shadow below the surface and a tight 2px
     // ambient one all round, which makes it sit on the page instead of
@@ -429,19 +439,19 @@ QtObject {
     readonly property color shadowAmbient: contrast ? "transparent" : dark ? Qt.rgba(0, 0, 0, 0.24) : Qt.rgba(0, 0, 0, 0.12)
     readonly property int shadowAmbientBlur: 2
     // Menus, drop-down lists and other pop-ups.
-    readonly property color shadowPopup: contrast ? "transparent" : dark ? tinted(10, 12, 16, 0.28) : Qt.rgba(0, 0, 0, 0.14)
+    readonly property color shadowPopup: contrast ? "transparent" : dark ? shaded(0.28) : Qt.rgba(0, 0, 0, 0.14)
     readonly property int shadowPopupOffset: 8
     readonly property int shadowPopupBlur: 16
-    readonly property color shadowDialog: contrast ? "transparent" : dark ? tinted(10, 12, 16, 0.37) : Qt.rgba(0, 0, 0, 0.19)
+    readonly property color shadowDialog: contrast ? "transparent" : dark ? shaded(0.37) : Qt.rgba(0, 0, 0, 0.19)
     readonly property int shadowDialogOffset: 32
     readonly property int shadowDialogBlur: 64
-    readonly property color shadowTooltip: contrast ? "transparent" : dark ? tinted(10, 12, 16, 0.26) : Qt.rgba(0, 0, 0, 0.14)
+    readonly property color shadowTooltip: contrast ? "transparent" : dark ? shaded(0.26) : Qt.rgba(0, 0, 0, 0.14)
     readonly property int shadowTooltipOffset: 4
     readonly property int shadowTooltipBlur: 8
     // An app window (AppWindow): smaller and lighter while another window
     // has the focus, so the active one stands out.
-    readonly property color shadowAppWindow: contrast ? "transparent" : dark ? tinted(10, 12, 16, 0.37) : Qt.rgba(0, 0, 0, 0.16)
-    readonly property color shadowAppWindowInactive: contrast ? "transparent" : dark ? tinted(10, 12, 16, 0.20) : Qt.rgba(0, 0, 0, 0.08)
+    readonly property color shadowAppWindow: contrast ? "transparent" : dark ? shaded(0.37) : Qt.rgba(0, 0, 0, 0.16)
+    readonly property color shadowAppWindowInactive: contrast ? "transparent" : dark ? shaded(0.20) : Qt.rgba(0, 0, 0, 0.08)
 
     readonly property color closeHover: "#c4463f"
     readonly property color closePressed: "#a63a34"

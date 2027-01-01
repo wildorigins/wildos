@@ -135,10 +135,14 @@ int run(int argc, char *argv[])
     const int result = app.exec();
     // Told to quit with windows open: they go before the engine does. A
     // menu taken apart along with it works out its width again, in an
-    // engine that is half gone, and crashes.
+    // engine that is half gone, and crashes. Only Files' own: after a drag
+    // the list also has the window that carried its picture, which Qt deletes
+    // itself (#923).
     QList<QPointer<QWindow>> windows;
     for (QWindow *window : QGuiApplication::topLevelWindows()) {
-        windows.append(window);
+        if (qobject_cast<QQuickWindow *>(window)) {
+            windows.append(window);
+        }
     }
     for (const QPointer<QWindow> &window : std::as_const(windows)) {
         delete window.data();

@@ -15460,6 +15460,14 @@
             <source>App windows</source>
             <translation>Programų langai</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>Rodyti atidaromos programos piktogramą</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>Ekrano viduryje, kiekvienai programai, kuriai reikia akimirkos. Kai kurios „Wild OS“ programos ją rodo visada.</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

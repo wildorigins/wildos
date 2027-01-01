@@ -15452,6 +15452,14 @@
             <source>App windows</source>
             <translation>Sovellusikkunat</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>Näytä sovelluksen kuvake avaamisen aikana</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>Näytön keskellä kaikille sovelluksille, joilla kestää hetki. Jotkin Wild OS:n omat sovellukset näyttävät sen aina.</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

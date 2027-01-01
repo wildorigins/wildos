@@ -21,6 +21,8 @@ override_dh_auto_build:
 
 override_dh_auto_test:
 ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	python3 -B tests/game_settings_test.py
+	python3 -B tests/cpu_power_test.py
 	cargo test --manifest-path game-performance/Cargo.toml $(if $(JOBS),-j $(JOBS))
 endif
 
@@ -35,6 +37,7 @@ override_dh_auto_clean:
 execute_after_dh_fixperms:
 	chmod 0755 debian/wildos-proton/usr/bin/wildos-proton
 	chmod 0755 debian/wildos-proton/usr/libexec/wildos/settings-windows-drives
+	chmod 0755 debian/wildos-proton/usr/libexec/wildos/cpu-power
 	chmod 0755 debian/wildos-proton/usr/share/wildos-proton/wildos-run
 
 override_dh_installsystemduser:
@@ -44,4 +47,5 @@ override_dh_installsystemduser:
 # Only game mode starts the scheduler; installing an update must not, nor
 # stop it under a game.
 override_dh_installsystemd:
-	dh_installsystemd --no-start --no-stop-on-upgrade
+	dh_installsystemd --no-start --no-stop-on-upgrade wildos-game-scheduler.service wildos-game-memory.service
+	dh_installsystemd --name=wildos-cpu-power wildos-cpu-power.socket

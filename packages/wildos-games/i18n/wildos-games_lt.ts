@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Nepavyko perskaityti šio žaidimo „Steam“ nustatymų. Kartą atidarykite „Steam“, prisijunkite ir bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Sprendžia „Steam“</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Automatinis</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Įrašyta</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Nepavyko įrašyti žaidimo nustatymų</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>„Proton“ versija</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>„Proton“ paleidžia „Windows“ žaidimus. Jei žaidimas nepasileidžia arba veikia prastai, išbandykite kitą versiją.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Paleidimo parinktys</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Tos pačios kaip „Steam“. %command% reiškia žaidimą.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Vaizdo plokštė</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>„Steam“ atidaryta, todėl pakeitimas įsigalios ją uždarius.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atšaukti</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Uždaryti</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Įrašyti</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Pašalinti</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Žaidimo nustatymai</translation>
         </message>
     </context>
     <context>

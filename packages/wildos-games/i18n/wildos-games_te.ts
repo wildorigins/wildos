@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>ఈ గేమ్ కోసం Steam సెట్టింగ్‌లను చదవలేకపోయాము. Steamను ఒకసారి తెరిచి సైన్ ఇన్ చేసి, మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Steam నిర్ణయిస్తుంది</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>ఆటోమేటిక్</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>సేవ్ చేయబడింది</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>గేమ్ సెట్టింగ్‌లను సేవ్ చేయలేకపోయాము</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Proton వెర్షన్</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton Windows గేమ్‌లను నడుపుతుంది. గేమ్ ప్రారంభం కాకపోతే లేదా సరిగా నడవకపోతే మరో వెర్షన్ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>లాంచ్ ఎంపికలు</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Steamలో ఉన్నట్లే. %command% అంటే గేమ్.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>గ్రాఫిక్స్ కార్డ్</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam తెరిచి ఉంది, కాబట్టి దాన్ని మూసిన తర్వాత మార్పు అమలవుతుంది.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>మూసివేయి</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>సేవ్ చేయి</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>అన్‌ఇన్‌స్టాల్ చేయి</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>గేమ్ సెట్టింగ్‌లు</translation>
         </message>
     </context>
     <context>

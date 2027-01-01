@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Setelan Steam untuk game ini tidak dapat dibaca. Buka Steam sekali dan masuk, lalu coba lagi.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Steam yang menentukan</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Otomatis</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Tersimpan</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Setelan game tidak dapat disimpan</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Versi Proton</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton menjalankan game Windows. Jika game tidak mulai atau berjalan buruk, coba versi lain.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Opsi peluncuran</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Sama seperti di Steam. %command% mewakili game.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Kartu grafis</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam sedang terbuka, jadi perubahan berlaku setelah Anda menutupnya.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Batal</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Tutup</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Simpan</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Hapus instalasi</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Setelan game</translation>
         </message>
     </context>
     <context>

@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Setările Steam pentru acest joc nu au putut fi citite. Deschideți Steam o dată, conectați-vă și încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Decide Steam</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Automat</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Salvat</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Setările jocului nu au putut fi salvate</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Versiunea Proton</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton rulează jocuri de Windows. Dacă un joc nu pornește sau merge prost, încercați altă versiune.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Opțiuni de lansare</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Aceleași ca în Steam. %command% reprezintă jocul.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Placă video</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam este deschis, așa că modificarea contează după ce îl închideți.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anulare</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Închidere</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvare</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Dezinstalare</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Setările jocului</translation>
         </message>
     </context>
     <context>

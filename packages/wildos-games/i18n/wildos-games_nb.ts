@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Steams innstillinger for dette spillet kunne ikke leses. Åpne Steam én gang, logg på og prøv igjen.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Steam bestemmer</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Automatisk</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Lagret</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Spillets innstillinger kunne ikke lagres</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Proton-versjon</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton kjører Windows-spill. Hvis et spill ikke starter eller går dårlig, prøv en annen versjon.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Startalternativer</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>De samme som i Steam. %command% står for spillet.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Grafikkort</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam er åpent, så en endring gjelder når du har lukket det.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Avbryt</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Lukk</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Lagre</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Avinstaller</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Spillinnstillinger</translation>
         </message>
     </context>
     <context>

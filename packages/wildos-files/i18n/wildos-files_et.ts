@@ -1440,6 +1440,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>Pilt</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Kas kustutada %1?</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>Kas kustutada %1 üksust?</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>Saad selle Prügikastist tagasi.</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Kustuta</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2210,6 +2226,10 @@
         <message>
             <source>Later</source>
             <translation>Hiljem</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>Küsi enne kustutamist</translation>
         </message>
     </context>
     <context>

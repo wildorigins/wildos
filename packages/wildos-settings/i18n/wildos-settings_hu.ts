@@ -15444,6 +15444,14 @@
             <source>App windows</source>
             <translation>Alkalmazásablakok</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>Az alkalmazás ikonja megnyitás közben</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>A képernyő közepén, minden alkalmazásnál, amelyhez kell egy pillanat. A Wild OS néhány saját alkalmazása mindig mutatja.</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

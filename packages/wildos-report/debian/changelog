@@ -1,3 +1,9 @@
+wildos-report (0.1.49) trixie; urgency=medium
+
+  * Next in Chinese is the next step, not the next song (#916).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 10:22:39 +0000
+
 wildos-report (0.1.48) trixie; urgency=medium
 
   * Pictures and Disks are in the list of apps, and PDF is called Reader.

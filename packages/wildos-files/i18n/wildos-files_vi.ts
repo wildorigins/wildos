@@ -1438,6 +1438,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>Hình ảnh</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Xóa %1?</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>Xóa %1 mục?</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>Bạn có thể lấy lại từ Thùng rác.</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Xóa</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2208,6 +2224,10 @@
         <message>
             <source>Later</source>
             <translation>Để sau</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>Hỏi trước khi xóa</translation>
         </message>
     </context>
     <context>

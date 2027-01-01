@@ -15484,6 +15484,14 @@
             <source>App windows</source>
             <translation>نوافذ التطبيقات</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>إظهار أيقونة التطبيق أثناء فتحه</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>في منتصف الشاشة، لأي تطبيق يستغرق لحظة. تظهرها بعض تطبيقات Wild OS دائمًا.</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

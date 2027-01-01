@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Nastavenia tejto hry v Steame sa nepodarilo prečítať. Raz otvorte Steam, prihláste sa a skúste to znova.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Rozhodne Steam</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Automaticky</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Uložené</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Nastavenia hry sa nepodarilo uložiť</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Verzia Protonu</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton spúšťa hry pre Windows. Ak sa hra nespustí alebo beží zle, skúste inú verziu.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Možnosti spustenia</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Rovnaké ako v Steame. %command% zastupuje hru.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Grafická karta</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam je otvorený, takže zmena začne platiť, keď ho zatvoríte.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Zrušiť</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Zavrieť</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Uložiť</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Odinštalovať</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Nastavenia hry</translation>
         </message>
     </context>
     <context>

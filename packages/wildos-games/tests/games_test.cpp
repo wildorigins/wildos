@@ -1,6 +1,7 @@
 #include "artcolour.h"
 #include "enginewords.h"
 #include "input/ControllerInput.h"
+#include "gameoptions.h"
 #include "gameshelves.h"
 #include "library/GameRoles.h"
 #include "library/SteamArtwork.h"
@@ -13,6 +14,8 @@
 #include "storetext.h"
 
 #include <QDirIterator>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QPainter>
 #include <QRegularExpression>
 #include <QSignalSpy>
@@ -440,6 +443,43 @@ private Q_SLOTS:
         for (const char *words : engineWords) {
             QVERIFY2(joined.contains(QLatin1Char('"') + QString::fromUtf8(words) + QLatin1Char('"')), words);
         }
+    }
+
+    void gameOptionsAreReadAndSaved()
+    {
+        QTemporaryDir folder;
+        const QString tool = folder.filePath(QStringLiteral("tool"));
+        QFile file(tool);
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write("#!/bin/sh\n"
+                   "[ \"$2\" = 99 ] && exit 3\n"
+                   "if [ \"$1\" = game ]; then echo '{\"supported\": true, \"steamRunning\": true, \"options\": \"-a\"}'\n"
+                   "else cat > \"$0.$2\"; fi\n");
+        file.close();
+        file.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+
+        GameOptions options(tool);
+        QVERIFY(options.available());
+        QSignalSpy changed(&options, &GameOptions::currentChanged);
+        QSignalSpy saved(&options, &GameOptions::saved);
+        QSignalSpy failed(&options, &GameOptions::failed);
+        options.read(QStringLiteral("620"));
+        QTRY_COMPARE(changed.count(), 2);
+        QCOMPARE(options.current().value(QStringLiteral("options")).toString(), QStringLiteral("-a"));
+        options.save(QStringLiteral("620"), QStringLiteral("proton_9"), QStringLiteral("-b \"c d\""), QString());
+        QTRY_COMPARE(saved.count(), 1);
+        QFile written(tool + QStringLiteral(".620"));
+        QVERIFY(written.open(QIODevice::ReadOnly));
+        QCOMPARE(QJsonDocument::fromJson(written.readAll()).object().value(QStringLiteral("options")).toString(),
+                 QStringLiteral("-b \"c d\""));
+        options.save(QStringLiteral("99"), QString(), QString(), QString());
+        QTRY_COMPARE(failed.count(), 1);
+        options.read(QStringLiteral("99"));
+        QTRY_VERIFY(!options.busy());
+        QCOMPARE(options.current().value(QStringLiteral("supported")).toBool(), false);
+
+        GameOptions missing(folder.filePath(QStringLiteral("none")));
+        QVERIFY(!missing.available());
     }
 
     // Titles and descriptions come from shops and files, so none may be read as markup.

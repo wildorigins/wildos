@@ -19,6 +19,7 @@ UI.AppWindow {
     // Which question or topic the search still owes an answer to.
     property int asked: -1
     property string question
+    property bool answering: false
     property int looking: -1
     property string lookingFor
 
@@ -54,7 +55,7 @@ UI.AppWindow {
             looking = -1;
             typing.stop();
             search.quietly(kind === "answer" ? search.text : "");
-        } else {
+        } else if (!answering) {
             search.quietly(view.question);
         }
         if (kind === "guide") {
@@ -175,7 +176,11 @@ UI.AppWindow {
         function onAnswered(number: int, answer: var): void {
             if (number === window.asked) {
                 window.asked = -1;
+                // The box may already hold more than what was asked, if only
+                // the space before the next word (#919).
+                window.answering = true;
                 window.go({ kind: "search", question: window.question, answer: answer }, window.view.kind === "search");
+                window.answering = false;
             }
         }
         function onTopicFound(number: int, result: var): void {

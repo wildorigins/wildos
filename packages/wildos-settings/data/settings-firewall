@@ -72,7 +72,8 @@ The devices on this PC's mobile hotspot get an address and name lookups
 from it and nothing else, whatever is switched on for Home networks. They
 are passed on to the internet, but not into what this PC runs for itself:
 containers and virtual machines. All of it is there only while the hotspot
-is on.
+is on. Those containers and virtual machines, Waydroid's among them, get
+the same two from this PC and nothing else of it.
 
 Files in /etc/wildos/firewall.d/*.rules add rule lines of their own to the
 input chain on every network but the hotspot (dev access lets one PC's SSH
@@ -471,6 +472,13 @@ def collapse(cidrs):
     return [str(n) for n in ipaddress.collapse_addresses(ipaddress.ip_network(c) for c in set(cidrs))]
 
 
+# The bridges of Waydroid, containers and virtual machines on this PC. What
+# runs there gets its address and its name lookups from this PC, and had no
+# internet without them (#918). Nothing else here opens to it. Docker isn't
+# listed: it gives both out itself.
+GUEST_BRIDGES = ("waydroid*", "lxcbr*", "lxdbr*", "incusbr*", "virbr*")
+
+
 # This PC's own networks, which its hotspot must not lead into.
 INSIDE = ("virbr*", "vnet*", "wildos-win*", "docker*", "br-*", "podman*", "lxc*", "lxd*", "incus*", "waydroid*", "ve-*", "vb-*")
 DOCKER_MARK = "wildos-hotspot"
@@ -576,6 +584,9 @@ def ruleset(cfg, level, nets, session, extras, vpns=()):
         # minutes later. IPv6 asks the same through ICMPv6, above.
         "ip protocol igmp accept",
     ]
+    bridges = ", ".join('"%s"' % b for b in GUEST_BRIDGES)
+    body.append("iifname { %s } udp dport { 53, 67 } accept" % bridges)
+    body.append("iifname { %s } tcp dport 53 accept" % bridges)
     for dev in hotspots(nets):
         body.append('iifname "%s" udp dport { 53, 67 } accept' % dev)
         body.append('iifname "%s" tcp dport 53 accept' % dev)

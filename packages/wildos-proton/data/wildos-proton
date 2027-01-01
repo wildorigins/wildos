@@ -12,6 +12,8 @@
 #   hdr auto|off      HDR in games when the desktop is in HDR
 #   sync              link games from Windows drives into Steam
 #   apply [--wait]    write what Steam's config needs (waits for Steam to close)
+#   game ID           JSON of one Steam game's Proton, launch options and graphics card
+#   set-game ID       change them, from JSON on standard input
 
 import hashlib
 import json
@@ -47,8 +49,23 @@ def pinned():
 # Valve's KeyValues text format, as Steam writes it: quoted keys, quoted
 # values or braced blocks. Order is kept so a rewrite changes only our keys.
 
+# A quoted string is taken whole before a comment is looked for: values hold
+# web addresses.
+VDF_TOKEN = re.compile(r'"((?:[^"\\]|\\.)*)"|([{}])|//[^\n]*', re.S)
+VDF_ESCAPES = {"n": "\n", "t": "\t", "\\": "\\", '"': '"'}
+
+
+def vdf_unescape(text):
+    return re.sub(r"\\(.)", lambda m: VDF_ESCAPES.get(m[1], m[0]), text, flags=re.S)
+
+
+def vdf_escape(text):
+    # Line breaks stay as they are: Steam writes them that way in its controller list.
+    return text.replace("\\", "\\\\").replace('"', '\\"')
+
+
 def vdf_load(text):
-    tokens = re.findall(r'"((?:[^"\\]|\\.)*)"|([{}])', re.sub(r"//[^\n]*", "", text))
+    tokens = [(m[1], m[2]) for m in VDF_TOKEN.finditer(text) if m[1] is not None or m[2]]
     stack = [{}]
     key = None
     for quoted, brace in tokens:
@@ -62,7 +79,7 @@ def vdf_load(text):
         elif key is None:
             key = quoted
         else:
-            stack[-1][key] = quoted.replace('\\"', '"').replace("\\\\", "\\")
+            stack[-1][key] = vdf_unescape(quoted)
             key = None
     return stack[0]
 
@@ -74,13 +91,94 @@ def vdf_dump(data, depth=0):
         if isinstance(value, dict):
             out.append('%s"%s"\n%s{\n%s%s}\n' % (pad, key, pad, vdf_dump(value, depth + 1), pad))
         else:
-            out.append('%s"%s"\t\t"%s"\n' % (pad, key, value.replace("\\", "\\\\").replace('"', '\\"')))
+            out.append('%s"%s"\t\t"%s"\n' % (pad, key, vdf_escape(value)))
     return "".join(out)
+
+
+def vdf_spans(text):
+    """The file as a tree that knows where everything is in it:
+    {lowercase key: (start, end, value)}, a block's value being (inside, tree)
+    with where its closing brace is."""
+    top = (0, {})
+    stack = [top]
+    key = None
+    for m in VDF_TOKEN.finditer(text):
+        if m[2] == "{":
+            if key is None:
+                raise ValueError("a block without a name")
+            stack.append((key, {}))
+            key = None
+        elif m[2] == "}":
+            if len(stack) < 2 or key is not None:
+                raise ValueError("a brace too many")
+            (name, start), tree = stack.pop()
+            stack[-1][1][name.lower()] = (start, m.end(), (m.start(), tree))
+        elif m[1] is not None:
+            if key is None:
+                key = (m[1], m.start())
+            else:
+                stack[-1][1][key[0].lower()] = (key[1], m.end(), vdf_unescape(m[1]))
+                key = None
+    if len(stack) != 1 or key is not None:
+        raise ValueError("the file ends too early")
+    return top[1]
+
+
+def vdf_get(text, path):
+    tree = vdf_spans(text)
+    for i, name in enumerate(path):
+        found = tree.get(name.lower())
+        if found is None:
+            return None
+        if i == len(path) - 1:
+            return found[2] if isinstance(found[2], str) else None
+        if isinstance(found[2], str):
+            return None
+        tree = found[2][1]
+
+
+def vdf_set(text, path, value):
+    """Changes one value, a string or a block of strings, and nothing else in
+    the file: not its order, spacing or anything we don't know. None takes it
+    out. Names match whatever their case, as they do for Steam."""
+    def block(names, depth):
+        pad = "\t" * depth
+        if len(names) > 1:
+            return '%s"%s"\n%s{\n%s%s}\n' % (pad, names[0], pad, block(names[1:], depth + 1), pad)
+        if isinstance(value, dict):
+            return '%s"%s"\n%s{\n%s%s}\n' % (pad, names[0], pad, vdf_dump(value, depth + 1), pad)
+        return '%s"%s"\t\t"%s"\n' % (pad, names[0], vdf_escape(value))
+
+    tree = vdf_spans(text)
+    for depth, name in enumerate(path):
+        found = tree.get(name.lower())
+        last = depth == len(path) - 1
+        if found is None:
+            if value is None:
+                return text
+            if depth == 0:
+                raise ValueError("not the file it should be")
+            # Just before the line of the closing brace of the block it goes in.
+            at = text.rfind("\n", 0, inside) + 1
+            if text[at:inside].strip():
+                at = inside
+            return text[:at] + block(path[depth:], depth) + text[at:]
+        start, end, held = found
+        if last:
+            at = text.rfind("\n", 0, start) + 1
+            if text[at:start].strip():
+                at = start
+            after = end + 1 if text[end:end + 1] == "\n" else end
+            new = "" if value is None else block(path[depth:], depth)
+            return text[:at] + new + text[after:]
+        if isinstance(held, str):
+            raise ValueError("%s is not a block" % name)
+        inside, tree = held
 
 
 def vdf_read(path):
     try:
-        with open(path, encoding="utf-8", errors="replace") as f:
+        with open(path, encoding="utf-8", errors="surrogateescape") as f:
             return vdf_load(f.read())
     except OSError:
         return None
@@ -89,8 +187,17 @@ def vdf_read(path):
 def write_file(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     part = path + ".wildos-new"
-    with open(part, "w", encoding="utf-8") as f:
+    # Steam's own files hold sign-in details: a new copy is no easier to read
+    # than the one it replaces.
+    with open(os.open(part, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8",
+              errors="surrogateescape") as f:
         f.write(text)
+    try:
+        os.chmod(part, os.stat(path).st_mode & 0o777)
+    except FileNotFoundError:
+        umask = os.umask(0)
+        os.umask(umask)
+        os.chmod(part, 0o666 & ~umask)
     os.replace(part, path)
 
 
@@ -114,7 +221,28 @@ def steam_root():
     return None
 
 
+def flatpak_root():
+    path = os.path.join(HOME, ".var", "app", "com.valvesoftware.Steam", ".local", "share", "Steam")
+    return path if os.path.isdir(os.path.join(path, "steamapps")) else None
+
+
+def flatpak_running():
+    """Its own pid file counts from inside its sandbox, so it is looked for by name."""
+    for pid in filter(str.isdigit, os.listdir("/proc")):
+        try:
+            if os.stat("/proc/" + pid).st_uid != os.getuid():
+                continue
+            with open("/proc/%s/comm" % pid) as f:
+                if f.read().strip() in ("steam", "steamwebhelper"):
+                    return True
+        except OSError:
+            pass
+    return False
+
+
 def steam_running():
+    if flatpak_root() and flatpak_running():
+        return True
     try:
         with open(os.path.join(HOME, ".steam", "steam.pid")) as f:
             pid = int(f.read().strip())
@@ -365,6 +493,229 @@ def sync():
     return 0
 
 
+# One game's settings
+
+GAMES_WAITING = os.path.join(STATE, "games-waiting.json")
+COMPAT = ["InstallConfigStore", "Software", "Valve", "Steam", "CompatToolMapping"]
+LOCAL = ["UserLocalConfigStore", "Software", "Valve", "Steam", "apps"]
+# What picks a graphics card, at the front of a game's launch options.
+GPU_KEYS = ("__NV_PRIME_RENDER_OFFLOAD", "__GLX_VENDOR_LIBRARY_NAME", "__VK_LAYER_NV_optimus", "DRI_PRIME",
+            "MESA_VK_DEVICE_SELECT", "MESA_VK_DEVICE_SELECT_FORCE_DEFAULT_DEVICE")
+
+
+def read_text(path):
+    with open(path, encoding="utf-8", errors="surrogateescape", newline="") as f:
+        return f.read()
+
+
+def game_root(appid):
+    for root in (steam_root(), flatpak_root()):
+        if root and any(os.path.exists(os.path.join(lib, "appmanifest_%s.acf" % appid))
+                        for lib in linux_libraries(root)):
+            return root
+    return None
+
+
+def local_config(root):
+    """localconfig.vdf of the account that signed in last, which has each game's launch options."""
+    users = (vdf_read(os.path.join(root, "config", "loginusers.vdf")) or {}).get("users") or {}
+    best = None
+    for steamid, user in users.items():
+        if not steamid.isdigit() or not isinstance(user, dict):
+            continue
+        user = {k.lower(): v for k, v in user.items()}
+        path = os.path.join(root, "userdata", str(int(steamid) - 76561197960265728), "config", "localconfig.vdf")
+        stamp = user.get("timestamp", "0")
+        order = (user.get("mostrecent") == "1", int(stamp) if stamp.isdigit() else 0)
+        if os.path.isfile(path) and (best is None or order > best[0]):
+            best = (order, path)
+    return best[1] if best else None
+
+
+def proton_tools(root):
+    found = []
+    if installed_version(root):
+        found.append({"id": TOOL_NAME, "name": DISPLAY_NAME})
+    valve = {"proton_experimental": "Proton Experimental"}
+    for library in linux_libraries(root):
+        try:
+            names = os.listdir(os.path.join(library, "common"))
+        except OSError:
+            continue
+        for name in names:
+            if not os.path.isfile(os.path.join(library, "common", name, "proton")):
+                continue
+            number = re.match(r"Proton (\d+)\.(\d+)", name)
+            if name == "Proton Hotfix":
+                valve["proton_hotfix"] = name
+            elif number:
+                # proton_9 for 9.0, but proton_513 for 5.13 and proton_63 for 6.3.
+                minor = "" if number[2] == "0" else number[2]
+                valve["proton_" + number[1] + minor] = "Proton %s.%s" % (number[1], number[2])
+    others = {}
+    for base in (os.path.join(root, "compatibilitytools.d"), "/usr/share/steam/compatibilitytools.d",
+                 "/usr/local/share/steam/compatibilitytools.d"):
+        try:
+            names = os.listdir(base)
+        except OSError:
+            continue
+        for name in names:
+            tools = ((vdf_read(os.path.join(base, name, "compatibilitytool.vdf")) or {}).get("compatibilitytools")
+                     or {}).get("compat_tools") or {}
+            for tool, about in tools.items():
+                if tool != TOOL_NAME and isinstance(about, dict) and about.get("from_oslist", "windows") == "windows":
+                    others[tool] = about.get("display_name") or tool
+
+    def newest_first(item):
+        return [-int(n) for n in re.findall(r"\d+", item[1])] or [-10 ** 6]
+    for group in (valve, others):
+        found += [{"id": i, "name": n} for i, n in sorted(group.items(), key=newest_first)]
+    return found
+
+
+def graphics_cards():
+    """The PC's graphics cards, with what makes a game use each one."""
+    cards = []
+    base = "/sys/class/drm"
+    try:
+        names = sorted(n for n in os.listdir(base) if re.fullmatch(r"card\d+", n))
+    except OSError:
+        return []
+    for name in names:
+        device = os.path.realpath(os.path.join(base, name, "device"))
+        slot = os.path.basename(device)
+        if not re.fullmatch(r"[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.\d", slot):
+            continue
+        try:
+            with open(os.path.join(device, "vendor")) as f:
+                vendor = f.read().strip()[2:]
+            with open(os.path.join(device, "device")) as f:
+                model = f.read().strip()[2:]
+        except OSError:
+            continue
+        driver = os.path.basename(os.path.realpath(os.path.join(device, "driver")))
+        cards.append({"id": slot, "name": card_name(slot, vendor), "driver": driver, "ids": vendor + ":" + model})
+    nvidia = [c for c in cards if c["driver"] == "nvidia"]
+    for card in cards:
+        if card["driver"] == "nvidia":
+            card["env"] = ["__NV_PRIME_RENDER_OFFLOAD=1", "__GLX_VENDOR_LIBRARY_NAME=nvidia",
+                           "__VK_LAYER_NV_optimus=NVIDIA_only"]
+        else:
+            card["env"] = ["DRI_PRIME=pci-" + re.sub("[:.]", "_", card["id"]), "MESA_VK_DEVICE_SELECT=" + card["ids"],
+                           "MESA_VK_DEVICE_SELECT_FORCE_DEFAULT_DEVICE=1"]
+            if nvidia:
+                card["env"].append("__GLX_VENDOR_LIBRARY_NAME=mesa")
+    # NVIDIA's driver is told to take its own card, not which of two.
+    return [c for c in cards if c not in nvidia[1:]]
+
+
+def card_name(slot, vendor):
+    maker = {"10de": "NVIDIA", "1002": "AMD", "8086": "Intel"}.get(vendor, "")
+    try:
+        out = subprocess.run(["lspci", "-mm", "-s", slot], capture_output=True, text=True, timeout=5).stdout
+        model = re.findall(r'"([^"]*)"', out)[2]
+    except (OSError, IndexError, subprocess.TimeoutExpired):
+        return maker or slot
+    model = re.findall(r"\[([^\]]+)\]", model)[-1:] or [model]
+    return model[0] if model[0].startswith(maker) else (maker + " " + model[0]).strip()
+
+
+def split_options(line):
+    """Steam's launch options without the part that picks a graphics card, and that part."""
+    words = line.split()
+    picked = {}
+    while words and words[0].split("=", 1)[0] in GPU_KEYS and "=" in words[0]:
+        name, value = words.pop(0).split("=", 1)
+        picked[name] = value
+        line = line.lstrip()[len(name) + 1 + len(value):].lstrip()
+    # Only there so the card could be picked.
+    if picked and (line == "%command%" or line.startswith("%command% ")):
+        line = line[len("%command%"):].strip()
+    return line, picked
+
+
+def join_options(line, env):
+    line = " ".join(line.split("\n")).strip()
+    if not env:
+        return line
+    if "%command%" not in line:
+        line = ("%command% " + line).strip()
+    return " ".join(env) + " " + line
+
+
+def game_settings(appid):
+    root = game_root(appid)
+    path = local_config(root) if root else None
+    tool = options = None
+    if path:
+        try:
+            tool = vdf_get(read_text(os.path.join(root, "config", "config.vdf")), COMPAT + [appid, "name"])
+            options = vdf_get(read_text(path), LOCAL + [appid, "LaunchOptions"])
+        except (OSError, ValueError):
+            path = None
+    waiting = read_json(GAMES_WAITING, {}).get(appid)
+    if waiting:
+        tool, options = waiting["tool"], waiting["options"]
+    line, picked = split_options(options or "")
+    cards = graphics_cards()
+    card = ""
+    for entry in cards:
+        env = dict(e.split("=", 1) for e in entry["env"])
+        if picked and all(picked.get(k) == v for k, v in env.items()):
+            card = entry["id"]
+    if picked and not card:
+        # Set some other way, or for a card that has gone: shown as it is.
+        line = options
+    return {"supported": bool(path), "waiting": bool(waiting), "steamRunning": steam_running(), "tool": tool or "",
+            "options": line, "card": card, "tools": proton_tools(root) if root else [],
+            "cards": [{"id": c["id"], "name": c["name"]} for c in cards] if len(cards) > 1 else []}
+
+
+def set_game(appid, wanted):
+    now = game_settings(appid)
+    if not now["supported"]:
+        return 3
+    tool, options = str(wanted.get("tool", "")), str(wanted.get("options", ""))
+    env = next((c["env"] for c in graphics_cards() if c["id"] == wanted.get("card")), [])
+    if not re.fullmatch(r"[^\x00-\x1f\"]*", tool):
+        return 1
+    chosen = [a for a in prefs().get("games", []) if a != appid]
+    if tool == TOOL_NAME:
+        chosen.append(appid)
+    set_pref("games", chosen)
+    waiting = read_json(GAMES_WAITING, {})
+    waiting[appid] = {"tool": tool, "options": join_options(options, env)}
+    write_json(GAMES_WAITING, waiting)
+    apply_later()
+    return 0
+
+
+def apply_games():
+    """Called only while Steam is closed."""
+    waiting = read_json(GAMES_WAITING, {})
+    for appid in list(waiting):
+        root = game_root(appid)
+        local = local_config(root) if root else None
+        if local:
+            tool, options = waiting[appid]["tool"], waiting[appid]["options"]
+            block = {"name": tool, "config": "", "priority": "250"} if tool else None
+            try:
+                edits = []
+                for path, where, value in ((os.path.join(root, "config", "config.vdf"), COMPAT + [appid], block),
+                                           (local, LOCAL + [appid, "LaunchOptions"], options or None)):
+                    text = read_text(path)
+                    edits.append((path, text, vdf_set(text, where, value)))
+            except (OSError, ValueError) as error:
+                print("game %s: %s" % (appid, error), file=sys.stderr)
+            else:
+                for path, text, new in edits:
+                    if new != text:
+                        shutil.copy2(path, path + ".wildos-backup")
+                        write_file(path, new)
+        del waiting[appid]
+    write_json(GAMES_WAITING, waiting)
+
+
 # Steam's config
 
 def apply(wait):
@@ -374,12 +725,15 @@ def apply(wait):
     this file in memory and writes it back as it closes, so it is changed
     only while Steam is closed."""
     root = steam_root()
-    if not root:
+    if not root and not read_json(GAMES_WAITING, {}):
         return 3
     while steam_running():
         if not wait:
             return 2
         time.sleep(5)
+    apply_games()
+    if not root:
+        return 0
     path = os.path.join(root, "config", "config.vdf")
     config = vdf_read(path)
     if config is None:
@@ -407,7 +761,7 @@ def apply(wait):
         if tool_ready and appid not in mapping:
             mapping[appid] = {"name": TOOL_NAME, "config": "", "priority": "250"}
     for appid in [a for a, v in mapping.items() if a != "0" and isinstance(v, dict) and v.get("name") == TOOL_NAME]:
-        if appid not in linked:
+        if appid not in linked and appid not in data.get("games", []):
             del mapping[appid]
     if json.dumps(mapping, sort_keys=True) != before:
         shutil.copy2(path, path + ".wildos-backup")
@@ -480,9 +834,14 @@ def main(argv):
         code = sync()
         apply_later()
         return code
+    if command in ("game", "set-game") and len(argv) > 2 and re.fullmatch(r"\d{1,10}", argv[2]):
+        if command == "game":
+            print(json.dumps(game_settings(argv[2])))
+            return 0
+        return set_game(argv[2], json.load(sys.stdin))
     if command == "apply":
         return apply("--wait" in argv)
-    sys.stderr.write(__doc__ if __doc__ else "usage: wildos-proton status|install|ensure|default|hdr|sync|apply\n")
+    sys.stderr.write(__doc__ if __doc__ else "usage: wildos-proton status|install|ensure|default|hdr|sync|apply|game|set-game\n")
     return 1
 
 

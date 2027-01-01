@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>อ่านการตั้งค่า Steam ของเกมนี้ไม่ได้ เปิด Steam หนึ่งครั้งแล้วลงชื่อเข้าใช้ จากนั้นลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>ให้ Steam เลือก</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>อัตโนมัติ</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>บันทึกแล้ว</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>บันทึกการตั้งค่าของเกมไม่ได้</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>เวอร์ชัน Proton</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton ใช้เล่นเกม Windows หากเกมไม่เริ่มหรือทำงานไม่ดี ให้ลองเวอร์ชันอื่น</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>ตัวเลือกการเปิดเกม</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>เหมือนกับใน Steam %command% หมายถึงตัวเกม</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>การ์ดจอ</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam เปิดอยู่ การเปลี่ยนแปลงจึงมีผลหลังจากคุณปิด Steam</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ยกเลิก</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>ปิด</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>บันทึก</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>ถอนการติดตั้ง</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>การตั้งค่าเกม</translation>
         </message>
     </context>
     <context>

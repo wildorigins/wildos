@@ -1438,6 +1438,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>Kép</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Törli: %1?</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>Töröl %1 elemet?</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>Visszaállíthatja a Lomtárból.</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Törlés</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2208,6 +2224,10 @@
         <message>
             <source>Later</source>
             <translation>Később</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>Kérdés törlés előtt</translation>
         </message>
     </context>
     <context>

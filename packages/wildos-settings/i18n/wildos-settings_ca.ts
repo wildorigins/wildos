@@ -15452,6 +15452,14 @@
             <source>App windows</source>
             <translation>Finestres de les aplicacions</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>Mostra la icona d'una app mentre s'obre</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>Al mig de la pantalla, per a qualsevol app que trigui un moment. Algunes apps de Wild OS sempre la mostren.</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

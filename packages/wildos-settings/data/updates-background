@@ -61,6 +61,7 @@ RESTART = "/etc/apt/apt.conf.d/52wildos-restart"
 RUN_DIR = "/run/wildos-updates"
 REBOOT_REQUIRED = "/run/reboot-required"
 LAST_INSTALL = "/var/lib/wildos/updates-last-install"
+HISTORY = "/usr/libexec/wildos/settings-history"
 REPAIR = "/usr/libexec/wildos/settings-update-repair"
 BLOCKERS = "/usr/libexec/wildos/settings-update-blockers"
 UPGRADE_LOG = "/var/log/unattended-upgrades/unattended-upgrades.log"
@@ -461,6 +462,12 @@ def install():
     changed = sorted(name for name, version in after.items() if before.get(name) != version)
     restart = [name for name in changed if name.startswith(RESTART_PREFIXES)]
     if restart:
+        # Settings lists what the restart finishes from this record, which is
+        # otherwise an hour behind (#725).
+        try:
+            subprocess.run([HISTORY, "collect"], timeout=120)
+        except (OSError, subprocess.SubprocessError):
+            pass
         # The restart prompt (wildos-dialogs) and Settings both read this,
         # as they do Debian's own.
         try:

@@ -15444,6 +15444,14 @@
             <source>App windows</source>
             <translation>應用程式視窗</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>應用程式開啟時顯示其圖示</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>對於開啟需要片刻的應用程式，顯示在螢幕中央。Wild OS 的部分應用程式一律顯示。</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>
@@ -20178,7 +20186,7 @@
         </message>
         <message>
             <source>Next</source>
-            <translation>下一首</translation>
+            <translation>下一步</translation>
         </message>
         <message>
             <source>Reset</source>

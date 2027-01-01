@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Nevarēja nolasīt šīs spēles Steam iestatījumus. Vienreiz atveriet Steam, pierakstieties un mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Izlemj Steam</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Automātiski</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Saglabāts</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Nevarēja saglabāt spēles iestatījumus</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Proton versija</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton palaiž Windows spēles. Ja spēle nesākas vai darbojas slikti, izmēģiniet citu versiju.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Palaišanas opcijas</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Tādas pašas kā Steam. %command% apzīmē spēli.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Grafikas karte</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam ir atvērts, tāpēc izmaiņas stāsies spēkā, kad to aizvērsiet.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atcelt</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Aizvērt</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Saglabāt</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Atinstalēt</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Spēles iestatījumi</translation>
         </message>
     </context>
     <context>

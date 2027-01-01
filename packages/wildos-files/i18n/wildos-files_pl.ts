@@ -1442,6 +1442,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>Obraz</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Usunąć %1?</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>Usunąć elementy (%1)?</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>Możesz to odzyskać z Kosza.</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Usuń</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2212,6 +2228,10 @@
         <message>
             <source>Later</source>
             <translation>Później</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>Pytaj przed usunięciem</translation>
         </message>
     </context>
     <context>

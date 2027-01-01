@@ -15452,6 +15452,14 @@
             <source>App windows</source>
             <translation>பயன்பாட்டுச் சாளரங்கள்</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>செயலி திறக்கும்போது அதன் ஐகானைக் காட்டு</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>திறக்கச் சற்று நேரமாகும் எந்தச் செயலிக்கும் திரையின் நடுவில். சில Wild OS செயலிகள் இதை எப்போதும் காட்டும்.</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

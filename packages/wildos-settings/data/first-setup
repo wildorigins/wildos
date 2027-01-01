@@ -217,7 +217,10 @@ def candidate(package):
 
 
 def system_steam():
-    if installed("steam-launcher") and (installed("steam-libs-i386:i386") or installed("libgl1:i386")):
+    # Valve's package, or Debian's from a terminal. That one takes Valve's out
+    # with its signing key but not its repository, so apt refused to refresh
+    # and this failed at every sign-in (#926).
+    if (installed("steam-launcher") or installed("steam-installer")) and (installed("steam-libs-i386:i386") or installed("libgl1:i386")):
         return {"state": "done"}
     rc, out = run(["dpkg", "--print-foreign-architectures"], "steam")
     if DRY or "i386" not in out.split():

@@ -15444,6 +15444,14 @@
             <source>App windows</source>
             <translation>Tetingkap apl</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>Tunjukkan ikon apl semasa dibuka</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>Di tengah skrin, untuk mana-mana apl yang mengambil sedikit masa. Sesetengah apl Wild OS sentiasa menunjukkannya.</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

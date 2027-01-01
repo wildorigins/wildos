@@ -339,7 +339,7 @@ UI.AppWindow {
         userMenu.popup(userChip, 0, userChip.height + 4);
     }
 
-    readonly property var openPopup: settings.opened ? settings : about.opened ? about : stopDialog.opened ? stopDialog : uninstallDialog.opened ? uninstallDialog : gameMenu.opened ? gameMenu : userMenu.opened ? userMenu : null
+    readonly property var openPopup: settings.opened ? settings : gameDialog.opened ? gameDialog : about.opened ? about : stopDialog.opened ? stopDialog : uninstallDialog.opened ? uninstallDialog : gameMenu.opened ? gameMenu : userMenu.opened ? userMenu : null
 
     // To the next row that can be chosen, past the lines between them and the rows left out.
     function stepInMenu(menu, by) {
@@ -383,6 +383,10 @@ UI.AppWindow {
             item?.nextItemInFocusChain(true)?.forceActiveFocus(Qt.TabFocusReason);
         } else if (what === "play" && typeof item?.click === "function") {
             item.click();
+        } else if (what === "play" && item instanceof UI.ComboBox) {
+            // Each press takes the next choice, as the list needs a pointer or keys.
+            item.currentIndex = (item.currentIndex + 1) % item.count;
+            item.activated(item.currentIndex);
         }
     }
 
@@ -1037,6 +1041,7 @@ UI.AppWindow {
         onFavouriteChosen: Shelves.toggleFavourite(key)
         onHideChosen: window.setHidden(key)
         onSourceChosen: window.openInSource(key)
+        onSettingsChosen: gameDialog.show(game)
         onUninstallChosen: {
             uninstallDialog.appId = game.appId;
             uninstallDialog.name = game.title;
@@ -1074,6 +1079,12 @@ UI.AppWindow {
 
     SettingsDialog {
         id: settings
+        onClosed: rest.forceActiveFocus()
+        onMessage: text => window.showToast(text)
+    }
+
+    GameDialog {
+        id: gameDialog
         onClosed: rest.forceActiveFocus()
         onMessage: text => window.showToast(text)
     }

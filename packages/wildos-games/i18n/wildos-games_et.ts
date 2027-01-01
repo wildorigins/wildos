@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Steami sätteid selle mängu jaoks ei saanud lugeda. Ava Steam korra, logi sisse ja proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Steam otsustab</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Automaatne</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Salvestatud</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Mängu sätteid ei saanud salvestada</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Protoni versioon</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton käitab Windowsi mänge. Kui mäng ei käivitu või töötab halvasti, proovi teist versiooni.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Käivitusvalikud</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Samad mis Steamis. %command% tähistab mängu.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Graafikakaart</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam on avatud, seega hakkab muudatus kehtima pärast selle sulgemist.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Loobu</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Sule</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvesta</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Desinstalli</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Mängu sätted</translation>
         </message>
     </context>
     <context>

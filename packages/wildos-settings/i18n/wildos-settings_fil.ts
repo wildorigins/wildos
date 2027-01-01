@@ -15452,6 +15452,14 @@
             <source>App windows</source>
             <translation>Mga window ng app</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>Ipakita ang icon ng app habang nagbubukas</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>Sa gitna ng screen, para sa anumang app na nangangailangan ng sandali. Palagi itong ipinapakita ng ilang app ng Wild OS.</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

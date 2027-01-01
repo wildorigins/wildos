@@ -1448,6 +1448,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>صورة</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>حذف %1؟</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>حذف %1 من العناصر؟</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>يمكنك استعادته من سلة المحذوفات.</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>حذف</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2218,6 +2234,10 @@
         <message>
             <source>Later</source>
             <translation>لاحقًا</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>السؤال قبل الحذف</translation>
         </message>
     </context>
     <context>

@@ -1,3 +1,11 @@
+wildos-ui (0.1.143) trixie; urgency=medium
+
+  * A quick click on an open menu's button closes the menu instead of
+    opening it again (#897).
+  * Shadows stay dark in themes with a light tint (#922).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 10:22:38 +0000
+
 wildos-ui (0.1.142) trixie; urgency=medium
 
   * BarStyle: the design tokens for what sits on the taskbar, which without a

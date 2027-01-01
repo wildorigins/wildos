@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Nastavitev Steama za to igro ni bilo mogoče prebrati. Enkrat odprite Steam, se prijavite in poskusite znova.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Odloči Steam</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Samodejno</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Shranjeno</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Nastavitev igre ni bilo mogoče shraniti</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Različica Protona</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton poganja igre za Windows. Če se igra ne zažene ali deluje slabo, poskusite drugo različico.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Možnosti zagona</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Enake kot v Steamu. %command% pomeni igro.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Grafična kartica</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam je odprt, zato sprememba velja, ko ga zaprete.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Prekliči</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Zapri</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Shrani</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Odstrani</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Nastavitve igre</translation>
         </message>
     </context>
     <context>

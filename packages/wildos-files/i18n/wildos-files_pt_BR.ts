@@ -1440,6 +1440,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>Imagem</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Excluir %1?</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>Excluir %1 itens?</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>Você pode recuperá-lo da Lixeira.</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Excluir</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2210,6 +2226,10 @@
         <message>
             <source>Later</source>
             <translation>Mais tarde</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>Perguntar antes de excluir</translation>
         </message>
     </context>
     <context>

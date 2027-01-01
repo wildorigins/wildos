@@ -1,3 +1,11 @@
+wildos-launch (0.2.10) trixie; urgency=medium
+
+  * With Show an app's icon while it opens in Settings, every app that takes
+    a moment to open shows its icon, not only Mail, Write, Tables, Slides
+    and Ganger.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 12:17:20 +0000
+
 wildos-launch (0.2.9) trixie; urgency=medium
 
   * Write, Tables, Slides, Mail and Ganger show the opening screen Windows apps

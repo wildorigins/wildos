@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>このゲームの Steam の設定を読み取れませんでした。Steam を一度開いてサインインしてから、もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Steam に任せる</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>自動</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>保存済み</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>ゲームの設定を保存できませんでした</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Proton のバージョン</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton は Windows のゲームを動かします。ゲームが起動しない、または動作が悪い場合は、別のバージョンをお試しください。</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>起動オプション</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Steam と同じです。%command% はゲームを表します。</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>グラフィックス カード</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam が開いているため、変更は Steam を閉じた後に反映されます。</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>キャンセル</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>閉じる</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>アンインストール</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>ゲームの設定</translation>
         </message>
     </context>
     <context>

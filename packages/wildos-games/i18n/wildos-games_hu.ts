@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>A Steam ehhez a játékhoz tartozó beállításai nem olvashatók. Nyissa meg egyszer a Steamet, jelentkezzen be, majd próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>A Steam dönt</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Automatikus</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Mentve</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>A játék beállításait nem sikerült menteni</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Proton-verzió</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>A Proton windowsos játékokat futtat. Ha egy játék nem indul vagy rosszul fut, próbáljon másik verziót.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Indítási beállítások</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Ugyanaz, mint a Steamben. A %command% a játékot jelöli.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Videokártya</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>A Steam nyitva van, ezért a változás a bezárása után lép életbe.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Bezárás</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Mentés</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Eltávolítás</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Játék beállításai</translation>
         </message>
     </context>
     <context>

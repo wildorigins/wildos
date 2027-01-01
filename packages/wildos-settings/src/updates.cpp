@@ -29,6 +29,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QLocalSocket>
 #include <QLocale>
 #include <QMetaEnum>
 #include <QNetworkAccessManager>
@@ -541,6 +542,9 @@ Updates::Updates(QObject *parent)
         m_recordWatch = new QFileSystemWatcher({QStringLiteral("/var/lib/wildos/history")}, this);
         connect(m_recordWatch, &QFileSystemWatcher::directoryChanged, m_recordSettle, qOverload<>(&QTimer::start));
         loadHistory();
+        if (m_restartNeeded) {
+            freshenRecord();
+        }
         // After the window has been drawn: the first secure connection reads
         // every certificate on the PC, and the last notes are shown until then.
         QTimer::singleShot(1000, this, &Updates::fetchNotes);
@@ -610,7 +614,19 @@ void Updates::readRestartNeeded()
     if (!m_restartNeeded && (QFileInfo::exists(QStringLiteral("/run/reboot-required")) || QFileInfo::exists(restartMarker()))) {
         m_restartNeeded = true;
         Q_EMIT restartNeededChanged();
+        freshenRecord();
     }
+}
+
+// The record is brought up to date every hour, and a restart is asked for as
+// soon as an update ends: without this the page said nothing about what the
+// restart was for until the next hour (#725). m_recordWatch sees it written.
+void Updates::freshenRecord()
+{
+    auto socket = new QLocalSocket(this);
+    connect(socket, &QLocalSocket::disconnected, socket, &QObject::deleteLater);
+    connect(socket, &QLocalSocket::errorOccurred, socket, &QObject::deleteLater);
+    socket->connectToServer(QStringLiteral("/run/wildos-history.sock"));
 }
 
 void Updates::readLastChecked()
@@ -1818,7 +1834,9 @@ void Updates::mergeHistory()
         return a.toMap().value(QStringLiteral("when")).toDateTime() > b.toMap().value(QStringLiteral("when")).toDateTime();
     });
     // The automatic updates install each package in a run of its own, a few
-    // seconds apart; runs minutes apart are one update to a person.
+    // seconds apart; runs minutes apart are one update to a person. Not with
+    // a start-up between them: what came after it waits for the next one.
+    const QDateTime started = startedAt();
     QVariantList merged;
     for (const QVariant &v : std::as_const(all)) {
         const QVariantMap entry = v.toMap();
@@ -1826,6 +1844,7 @@ void Updates::mergeHistory()
             QVariantMap last = merged.constLast().toMap();
             const qint64 gap = entry.value(QStringLiteral("when")).toDateTime().secsTo(last.value(QStringLiteral("when")).toDateTime());
             if (last.value(QStringLiteral("source")) == QLatin1String("apt") && gap >= 0 && gap < 10 * 60
+                && (entry.value(QStringLiteral("when")).toDateTime() > started) == (last.value(QStringLiteral("when")).toDateTime() > started)
                 && last.value(QStringLiteral("succeeded")) == entry.value(QStringLiteral("succeeded"))) {
                 QStringList packages = last.value(QStringLiteral("packages")).toStringList();
                 for (const QString &p : entry.value(QStringLiteral("packages")).toStringList()) {

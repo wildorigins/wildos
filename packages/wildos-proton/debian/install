@@ -6,3 +6,4 @@ data/org.wildos.windows-drives.policy usr/share/polkit-1/actions
 data/wildos-game-scheduler.service usr/lib/systemd/system
 data/wildos-game-memory.service usr/lib/systemd/system
 data/50-wildos-game-scheduler.rules usr/share/polkit-1/rules.d
+data/cpu-power usr/libexec/wildos

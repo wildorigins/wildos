@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Hindi mabasa ang mga setting ng Steam para sa larong ito. Buksan ang Steam nang isang beses at mag-sign in, saka subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Steam ang magpapasya</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Awtomatiko</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Na-save</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Hindi na-save ang mga setting ng laro</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Bersyon ng Proton</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Pinapatakbo ng Proton ang mga laro sa Windows. Kung hindi magsimula o hindi maayos ang isang laro, subukan ang ibang bersyon.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Mga opsyon sa pag-launch</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Kapareho ng sa Steam. Ang %command% ay ang laro.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Graphics card</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Bukas ang Steam, kaya magkakabisa ang pagbabago kapag naisara mo na ito.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Kanselahin</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Isara</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>I-save</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>I-uninstall</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Mga setting ng laro</translation>
         </message>
     </context>
     <context>

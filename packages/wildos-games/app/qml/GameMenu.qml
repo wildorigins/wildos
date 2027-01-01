@@ -13,11 +13,13 @@ UI.Menu {
     readonly property string source: game?.source ?? ""
     // Steam takes its own games off the PC. The top bit marks games added to it by hand.
     readonly property bool removable: installed && source === "Steam" && Number(game?.appId) < 0x80000000
+    readonly property bool adjustable: removable && GameOptions.available
     signal playChosen()
     signal detailsChosen()
     signal favouriteChosen()
     signal hideChosen()
     signal sourceChosen()
+    signal settingsChosen()
     signal uninstallChosen()
 
     component Row: UI.MenuItem {
@@ -49,6 +51,12 @@ UI.Menu {
         iconName: menu.game?.hidden ? "eye" : "eye-off"
         text: menu.game?.hidden ? qsTr("Show in library") : qsTr("Hide from library")
         onTriggered: menu.hideChosen()
+    }
+    Row {
+        visible: menu.adjustable
+        iconName: "options"
+        text: qsTr("Game settings")
+        onTriggered: menu.settingsChosen()
     }
     Row {
         iconName: "external"

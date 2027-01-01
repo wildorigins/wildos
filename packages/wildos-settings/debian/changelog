@@ -1,3 +1,27 @@
+wildos-settings (0.1.405) trixie; urgency=medium
+
+  * Personalisation has Show an app's icon while it opens, for every app. It
+    is off unless chosen.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 12:17:20 +0000
+
+wildos-settings (0.1.404) trixie; urgency=medium
+
+  * Updates lists what a restart is going to finish as soon as the restart
+    is asked for, not up to an hour later (#725).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 10:44:24 +0000
+
+wildos-settings (0.1.403) trixie; urgency=medium
+
+  * The firewall lets Waydroid, containers and virtual machines get an
+    address and look up names from this PC (#918).
+  * Next in Chinese is the next step, not the next song (#916).
+  * Finishing your setup sees that Steam is installed when it came from a
+    terminal (#926).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 10:22:39 +0000
+
 wildos-settings (0.1.402) trixie; urgency=medium
 
   * System, Display: with more than one display, choose whether the pointer is

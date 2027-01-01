@@ -66,6 +66,30 @@ Item {
             }
         }
 
+        // Clicks that come before the menu has finished opening or closing.
+        function test_quick_data() {
+            const rows = [];
+            for (const pause of [20, 100, 200]) {
+                for (const hold of [5, 60, 120]) {
+                    rows.push({ tag: "below " + pause + " " + hold, from: button, pause: pause, hold: hold },
+                              { tag: "above " + pause + " " + hold, from: low, pause: pause, hold: hold });
+                }
+            }
+            return rows;
+        }
+
+        function test_quick(d) {
+            mouseClick(d.from);
+            wait(d.pause);
+            verify(menu.visible, "opens");
+            mousePress(d.from);
+            wait(d.hold);
+            mouseRelease(d.from);
+            wait(400);
+            verify(!menu.visible, "closes");
+            wait(600);
+        }
+
         function test_elsewhere() {
             mouseClick(button);
             tryCompare(menu, "opened", true);

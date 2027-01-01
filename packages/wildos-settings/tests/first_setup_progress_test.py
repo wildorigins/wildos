@@ -44,5 +44,14 @@ class Progress(unittest.TestCase):
         self.assertNotEqual(setup.run_heard(["/nonexistent/flatpak"], lambda p: None, 5), 0)
 
 
+class Steam(unittest.TestCase):
+    def test_debians_steam_counts(self):
+        was = setup.installed, setup.apt, setup.run
+        self.addCleanup(lambda: [setattr(setup, n, f) for n, f in zip(("installed", "apt", "run"), was)])
+        setup.installed = lambda package: package in ("steam-installer", "steam-libs-i386:i386")
+        setup.apt = setup.run = lambda *a, **k: self.fail("nothing is left to install")
+        self.assertEqual(setup.system_steam(), {"state": "done"})
+
+
 if __name__ == "__main__":
     unittest.main()

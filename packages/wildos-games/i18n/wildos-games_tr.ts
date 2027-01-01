@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Bu oyunun Steam ayarları okunamadı. Steam'i bir kez açıp oturum açın, ardından yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Steam karar versin</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Otomatik</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Kaydedildi</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Oyunun ayarları kaydedilemedi</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Proton sürümü</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton, Windows oyunlarını çalıştırır. Bir oyun başlamazsa veya kötü çalışırsa başka bir sürüm deneyin.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Başlatma seçenekleri</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Steam'dekiyle aynı. %command% oyunu temsil eder.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Ekran kartı</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam açık, bu yüzden değişiklik Steam'i kapattıktan sonra geçerli olur.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>İptal</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Kapat</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Kaydet</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Kaldır</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Oyun ayarları</translation>
         </message>
     </context>
     <context>

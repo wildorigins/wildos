@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>இந்த விளையாட்டுக்கான Steam அமைப்புகளைப் படிக்க முடியவில்லை. Steam-ஐ ஒருமுறை திறந்து உள்நுழைந்து, மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Steam முடிவு செய்யும்</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>தானியங்கி</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>சேமிக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>விளையாட்டின் அமைப்புகளைச் சேமிக்க முடியவில்லை</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Proton பதிப்பு</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton Windows விளையாட்டுகளை இயக்குகிறது. ஒரு விளையாட்டு தொடங்காவிட்டால் அல்லது சரியாக இயங்காவிட்டால் வேறு பதிப்பை முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>தொடக்க விருப்பங்கள்</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Steam-இல் உள்ளது போலவே. %command% என்பது விளையாட்டைக் குறிக்கும்.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>வரைகலை அட்டை</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam திறந்துள்ளது, எனவே அதை மூடிய பிறகு மாற்றம் நடைமுறைக்கு வரும்.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ரத்துசெய்</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>மூடு</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>சேமி</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>நிறுவல் நீக்கு</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>விளையாட்டு அமைப்புகள்</translation>
         </message>
     </context>
     <context>

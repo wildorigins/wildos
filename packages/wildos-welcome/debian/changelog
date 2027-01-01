@@ -1,3 +1,9 @@
+wildos-welcome (0.1.22) trixie; urgency=medium
+
+  * Next in Chinese is the next step, not the next song (#916).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 10:22:39 +0000
+
 wildos-welcome (0.1.21) trixie; urgency=medium
 
   * First start no longer offers to send crash reports: the switch did

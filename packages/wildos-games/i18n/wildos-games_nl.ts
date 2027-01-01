@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>De Steam-instellingen voor dit spel konden niet worden gelezen. Open Steam één keer, meld je aan en probeer het opnieuw.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Steam beslist</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Automatisch</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Opgeslagen</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>De instellingen van het spel konden niet worden opgeslagen</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Proton-versie</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton voert Windows-spellen uit. Als een spel niet start of slecht draait, probeer dan een andere versie.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Startopties</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Dezelfde als in Steam. %command% staat voor het spel.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Videokaart</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam is open, dus een wijziging geldt zodra je het hebt gesloten.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuleren</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Sluiten</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Opslaan</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Verwijderen</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Spelinstellingen</translation>
         </message>
     </context>
     <context>

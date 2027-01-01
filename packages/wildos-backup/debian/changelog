@@ -1,3 +1,10 @@
+wildos-backup (0.1.30) trixie; urgency=medium
+
+  * A backup missed while the PC was off waits for the desktop, so the
+    password it needs is unlocked by then (#928).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 10:22:39 +0000
+
 wildos-backup (0.1.29) trixie; urgency=medium
 
   * Show me, in Start's search and Help, points at setting up a backup.

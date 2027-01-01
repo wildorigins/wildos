@@ -1438,6 +1438,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>圖片</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>刪除 %1?</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>刪除 %1 個項目?</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>你可以從資源回收筒復原。</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>刪除</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2208,6 +2224,10 @@
         <message>
             <source>Later</source>
             <translation>稍後再說</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>刪除前詢問</translation>
         </message>
     </context>
     <context>

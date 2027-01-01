@@ -1438,6 +1438,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>Gambar</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Hapus %1?</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>Hapus %1 item?</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>Anda dapat memulihkannya dari Keranjang Sampah.</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Hapus</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2208,6 +2224,10 @@
         <message>
             <source>Later</source>
             <translation>Nanti</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>Tanya sebelum menghapus</translation>
         </message>
     </context>
     <context>

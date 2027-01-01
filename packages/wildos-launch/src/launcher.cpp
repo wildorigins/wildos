@@ -42,18 +42,28 @@ constexpr int feedbackSettleMs = 300;
 constexpr int sampleAfterMs = 20000;
 // The only apps whose icon comes up in the middle of the screen while they
 // start: Write, Tables, Slides, Mail and Ganger. A Windows app has the same
-// screen, which its own client asks for. No other app has one.
+// screen, which its own client asks for. Any other app has one only with the
+// switch in Settings > Personalisation, which is off unless chosen.
 const QStringList hasOpening{QStringLiteral("libreoffice-writer"), QStringLiteral("libreoffice-calc"), QStringLiteral("libreoffice-impress"),
                              QStringLiteral("org.wildos.mail"), QStringLiteral("Ganger")};
 // An app with its window up by now opens straight into it; after this its
 // icon shows while it starts. At 400 ms it came up for ordinary openings
 // (Settings takes 400 to 700 on a fast PC), which was tiring to look at.
 constexpr int quickMs = 1000;
+// With the switch on for every app, somebody asked to see it.
+constexpr int quickForAllMs = 400;
+constexpr int iconAfterForAllMs = 200;
 // Most apps are up before this, so their icon is never drawn for nothing.
 constexpr int iconAfterMs = 700;
 // A process can be this much older than its launch: the click is heard of a
 // moment after it, and the kernel counts in hundredths of a second.
 constexpr double startedBeforeMs = 200;
+
+bool openingForAll()
+{
+    const KConfig config(QStringLiteral("wildosrc"), KConfig::NoGlobals);
+    return KConfigGroup(&config, QStringLiteral("Desktop")).readEntry("OpeningIcon", false);
+}
 
 void tellOpening(const QString &method, const QVariantList &arguments)
 {
@@ -252,10 +262,13 @@ void Launcher::activationStarted(Activation *activation, const QString &appId)
         finish(id, false);
     });
     launch.giveUpTimer->start();
+    // A program in a terminal has the terminal's window, which says nothing of it.
+    const bool all = openingForAll() && !launch.windowsMode && !group.readEntry("Terminal", false);
+    launch.opening = all || hasOpening.contains(desktopId);
     m_launches.insert(id, launch);
     Q_EMIT LaunchWaiting(desktopId);
-    if (hasOpening.contains(desktopId)) {
-        showOpening(launch, desktop.readName(), desktop.readIcon());
+    if (launch.opening) {
+        showOpening(launch, desktop.readName(), desktop.readIcon(), all);
     }
 
     connect(activation, &Activation::finished, this, [this, id] {
@@ -268,16 +281,16 @@ void Launcher::activationStarted(Activation *activation, const QString &appId)
     });
 }
 
-void Launcher::showOpening(const Launch &launch, const QString &title, const QString &icon)
+void Launcher::showOpening(const Launch &launch, const QString &title, const QString &icon, bool soon)
 {
     const QJsonObject state{{QStringLiteral("app"), launch.desktopId},
                             {QStringLiteral("title"), title},
-                            {QStringLiteral("after"), quickMs},
+                            {QStringLiteral("after"), soon ? quickForAllMs : quickMs},
                             {QStringLiteral("keys"), QJsonArray::fromStringList(launch.keys)},
                             {QStringLiteral("unit"), QString(QStringLiteral("app-") + escapeUnitName(launch.desktopId))}};
     const QString id = launch.id;
     tellOpening(QStringLiteral("Launch"), {openingId(id), QString::fromUtf8(QJsonDocument(state).toJson(QJsonDocument::Compact))});
-    QTimer::singleShot(iconAfterMs, this, [this, id, icon] {
+    QTimer::singleShot(soon ? iconAfterForAllMs : iconAfterMs, this, [this, id, icon] {
         if (!m_launches.contains(id)) {
             return;
         }
@@ -302,7 +315,7 @@ void Launcher::finish(const QString &id, bool opened)
         return;
     }
     const QString desktopId = it->desktopId;
-    if (hasOpening.contains(desktopId)) {
+    if (it->opening) {
         tellOpening(QStringLiteral("Finish"), {openingId(id), opened ? QStringLiteral("fade") : QStringLiteral("back")});
     }
     delete it->giveUpTimer;

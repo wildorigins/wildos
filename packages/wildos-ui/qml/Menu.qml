@@ -204,6 +204,9 @@ T.Menu {
     }
     onAboutToShow: {
         buildWaiting();
+        leavingNow = false;
+        pressedOpen = false;
+        noteButton();
         PressOrigin.settle();
         PressOrigin.pointer();
     }
@@ -621,13 +624,16 @@ T.Menu {
     function noteButton(): void {
         const from = opener === null && parent instanceof T.AbstractButton ? parent : null;
         dropsFrom = from && (y >= from.height - 1 || y + height <= 1) ? from : null;
-        pressedOpen = false;
     }
+    // Noted as the menu starts to open as well as once it has: a second click
+    // can come while it is still fading in.
+    property bool leavingNow: false
+    onAboutToHide: leavingNow = true
     readonly property Connections fromButton: Connections {
         target: control.dropsFrom
         function onPressedChanged() {
             if (control.dropsFrom.pressed) {
-                control.pressedOpen = control.opened;
+                control.pressedOpen = control.visible && !control.leavingNow;
             }
         }
         // After the button's own handler, which asks for the menu again.

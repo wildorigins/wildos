@@ -2307,6 +2307,16 @@ void FolderModel::onRefreshItems(const QList<QPair<KFileItem, KFileItem>> &items
         const bool selected = m_rows.at(row).selected;
         const bool current = m_current == row;
         e.selected = selected;
+        // Where it stays in its place the row stays too. Taken out and put
+        // back, it lost the name being typed in it, on drives that settle a
+        // new file's time or size a moment after it is made (#925).
+        assignGroup(e);
+        if (e.url == m_rows.at(row).url && e.name == m_rows.at(row).name && e.group == m_rows.at(row).group
+            && (row == 0 || !lessThan(e, m_rows.at(row - 1))) && (row == m_rows.size() - 1 || !lessThan(m_rows.at(row + 1), e))) {
+            m_rows[row] = e;
+            Q_EMIT dataChanged(index(row), index(row));
+            continue;
+        }
         removeUrl(pair.first.url());
         insertEntry(e);
         if (current) {

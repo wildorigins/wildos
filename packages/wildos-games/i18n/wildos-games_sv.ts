@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Steams inställningar för spelet kunde inte läsas. Öppna Steam en gång, logga in och försök igen.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Steam bestämmer</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Automatiskt</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Sparad</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Spelets inställningar kunde inte sparas</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Proton-version</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton kör Windows-spel. Om ett spel inte startar eller går dåligt, prova en annan version.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Startalternativ</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Samma som i Steam. %command% står för spelet.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Grafikkort</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam är öppet, så en ändring gäller när du har stängt det.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Avbryt</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Stäng</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Spara</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Avinstallera</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Spelinställningar</translation>
         </message>
     </context>
     <context>

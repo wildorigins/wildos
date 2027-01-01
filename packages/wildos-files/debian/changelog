@@ -1,3 +1,18 @@
+wildos-files (0.1.121) trixie; urgency=medium
+
+  * More options has Ask before deleting, which is off unless chosen. Files
+    and the desktop then ask before something goes to the Recycle Bin.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 12:17:20 +0000
+
+wildos-files (0.1.120) trixie; urgency=medium
+
+  * Closing Files after dragging something no longer crashes it (#923).
+  * A name being typed stays when the file changes on the drive meanwhile,
+    as it does on USB and network drives (#925).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 10:22:38 +0000
+
 wildos-files (0.1.119) trixie; urgency=medium
 
   * New tabs open at the right-hand end. Duplicated tabs, and folders opened

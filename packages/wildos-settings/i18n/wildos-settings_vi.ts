@@ -15444,6 +15444,14 @@
             <source>App windows</source>
             <translation>Cửa sổ ứng dụng</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>Hiện biểu tượng ứng dụng khi đang mở</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>Ở giữa màn hình, cho mọi ứng dụng cần một chút thời gian. Một số ứng dụng của Wild OS luôn hiện biểu tượng này.</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

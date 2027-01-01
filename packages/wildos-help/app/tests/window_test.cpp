@@ -226,6 +226,12 @@ private Q_SLOTS:
         QCOMPARE(level(), QStringLiteral("maybe"));
         QCOMPARE(list(page(), "others").size(), 3);
         QVERIFY(named(QStringLiteral("These might help"), QAccessible::Heading));
+        // The answer to the first word leaves the space before the next one.
+        QTest::keyClick(m_window, Qt::Key_A, Qt::ControlModifier);
+        type(QStringLiteral("hot "));
+        QTRY_COMPARE(view().value(QStringLiteral("question")).toString(), QStringLiteral("hot"));
+        type(QStringLiteral("corners"));
+        QTRY_COMPARE(view().value(QStringLiteral("question")).toString(), QStringLiteral("hot corners"));
         // Emptied, it is the front page again.
         QTest::keyClick(m_window, Qt::Key_A, Qt::ControlModifier);
         QTest::keyClick(m_window, Qt::Key_Backspace);

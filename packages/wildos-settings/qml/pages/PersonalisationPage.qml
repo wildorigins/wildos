@@ -317,6 +317,24 @@ PageScroll {
                 }
 
                 UI.SettingRow {
+                    id: openingRow
+                    property bool on: System.config("wildosrc", "Desktop", "OpeningIcon", false)
+                    title: qsTr("Show an app's icon while it opens")
+                    description: qsTr("In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.")
+                    status: on ? qsTr("On") : qsTr("Off")
+
+                    UI.Toggle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        checked: openingRow.on
+                        Accessible.name: qsTr("Show an app's icon while it opens")
+                        onToggled: {
+                            System.setConfig("wildosrc", "Desktop", "OpeningIcon", checked);
+                            openingRow.on = checked;
+                        }
+                    }
+                }
+
+                UI.SettingRow {
                     title: qsTr("Font")
                     description: qsTr("The font for menus, windows and text in every app")
 

@@ -15460,6 +15460,14 @@
             <source>App windows</source>
             <translation>Ferestrele aplicațiilor</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>Arată pictograma unei aplicații cât timp se deschide</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>În mijlocul ecranului, pentru orice aplicație care durează puțin. Unele aplicații Wild OS o arată mereu.</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

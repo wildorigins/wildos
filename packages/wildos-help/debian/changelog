@@ -1,3 +1,36 @@
+wildos-help (0.1.22) trixie; urgency=medium
+
+  * The newest guides.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 12:36:35 +0000
+
+wildos-help (0.1.21) trixie; urgency=medium
+
+  * Finds the guides for asking before deleting, an app's icon while it
+    opens and the settings of one game.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 12:17:20 +0000
+
+wildos-help (0.1.20) trixie; urgency=medium
+
+  * The newest guides.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 11:34:31 +0000
+
+wildos-help (0.1.19) trixie; urgency=medium
+
+  * Help has the guide for using Ganger from your phone, and finds it from
+    the questions people ask.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 11:30:25 +0000
+
+wildos-help (0.1.18) trixie; urgency=medium
+
+  * The search box keeps the space before the next word while answers come
+    in (#919).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 10:22:38 +0000
+
 wildos-help (0.1.17) trixie; urgency=medium
 
   * The newest guides.

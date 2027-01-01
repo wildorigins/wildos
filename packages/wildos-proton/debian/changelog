@@ -1,3 +1,16 @@
+wildos-proton (0.1.13) trixie; urgency=medium
+
+  * Reads and sets one Steam game's Proton version, launch options and
+    graphics card, for Games. Waits for Steam to close, and changes nothing
+    else in Steam's files.
+  * A choice of Wild OS Proton for one game is kept.
+  * Web addresses in Steam's settings are no longer damaged when they are
+    saved.
+  * The performance overlay can show how much power an Intel processor uses.
+    A small service reads it once a second, and runs only while a game asks.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 12:17:20 +0000
+
 wildos-proton (0.1.12) trixie; urgency=medium
 
   * Steam no longer forgets the shaders it has downloaded and prepares them

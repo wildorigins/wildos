@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Nie udało się odczytać ustawień Steam dla tej gry. Otwórz raz Steam, zaloguj się i spróbuj ponownie.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Decyduje Steam</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Automatycznie</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Zapisano</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Nie udało się zapisać ustawień gry</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Wersja Protona</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton uruchamia gry z Windows. Jeśli gra się nie uruchamia lub działa źle, wypróbuj inną wersję.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Opcje uruchamiania</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Takie same jak w Steam. %command% oznacza grę.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Karta graficzna</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam jest otwarty, więc zmiana zadziała po jego zamknięciu.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anuluj</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Zamknij</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Zapisz</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Odinstaluj</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Ustawienia gry</translation>
         </message>
     </context>
     <context>

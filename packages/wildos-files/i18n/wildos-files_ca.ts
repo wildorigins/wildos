@@ -1440,6 +1440,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>Imatge</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Vols suprimir %1?</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>Vols suprimir %1 elements?</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>El pots recuperar de la Paperera de reciclatge.</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Suprimeix</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2210,6 +2226,10 @@
         <message>
             <source>Later</source>
             <translation>Més tard</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>Demana-ho abans de suprimir</translation>
         </message>
     </context>
     <context>

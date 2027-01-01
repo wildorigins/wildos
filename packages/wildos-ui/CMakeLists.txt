@@ -244,6 +244,11 @@ if(WILDOS_UI_TESTS)
     set_tests_properties(submenus PROPERTIES ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;QML_IMPORT_PATH=${CMAKE_CURRENT_BINARY_DIR}/qml;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/motion-0.75")
 
+    # The button a menu drops from closes it again.
+    add_test(NAME menu-toggle COMMAND ${QMLTESTRUNNER} -input ${CMAKE_CURRENT_SOURCE_DIR}/tests/menu/tst_toggle.qml)
+    set_tests_properties(menu-toggle PROPERTIES ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;QML_IMPORT_PATH=${CMAKE_CURRENT_BINARY_DIR}/qml;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/motion-0.75")
+
     # A menu's place while it opens, at a zoom with part pixels.
     add_test(NAME menu-settles COMMAND ${QMLTESTRUNNER} -input ${CMAKE_CURRENT_SOURCE_DIR}/tests/menu/tst_settles.qml)
     set_tests_properties(menu-settles PROPERTIES ENVIRONMENT

@@ -847,6 +847,7 @@ Item {
         entries.push({ separator: true });
         entries.push({ text: qsTr("Reopen closed tab"), icon: "restore", shortcut: "Ctrl+Shift+T", enabled: closedTabs.length > 0, run: () => root.reopenTab() });
         entries.push({ text: qsTr("Reopen tabs next time"), icon: "new-tab", checked: Settings.restoreTabs, run: () => Settings.restoreTabs = !Settings.restoreTabs });
+        entries.push({ text: qsTr("Ask before deleting"), icon: "delete", checked: Settings.confirmDelete, run: () => Settings.confirmDelete = !Settings.confirmDelete });
         // Folder Options' Open File Explorer to, Click items as follows and
         // Privacy on Windows.
         entries.push({ text: qsTr("Open Files on"), icon: "folder", submenu: startEntries(), submenuWidth: 280 });

@@ -15460,6 +15460,14 @@
             <source>App windows</source>
             <translation>Вікна програм</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>Показувати піктограму програми під час відкриття</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>Посередині екрана, для будь-якої програми, якій потрібна хвилинка. Деякі програми Wild OS показують її завжди.</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

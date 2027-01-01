@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>इस गेम के लिए Steam की सेटिंग पढ़ी नहीं जा सकीं। एक बार Steam खोलकर साइन इन करें, फिर दोबारा कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Steam तय करे</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>स्वचालित</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>सहेजा गया</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>गेम की सेटिंग सहेजी नहीं जा सकीं</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Proton संस्करण</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton Windows गेम चलाता है। अगर कोई गेम शुरू न हो या ठीक से न चले, तो दूसरा संस्करण आज़माएँ।</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>लॉन्च विकल्प</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Steam जैसे ही। %command% का मतलब गेम है।</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>ग्राफ़िक्स कार्ड</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam खुला है, इसलिए बदलाव उसे बंद करने के बाद लागू होगा।</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>रद्द करें</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>बंद करें</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>सहेजें</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>अनइंस्टॉल करें</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>गेम की सेटिंग</translation>
         </message>
     </context>
     <context>

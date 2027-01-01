@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Не вдалося прочитати параметри Steam для цієї гри. Відкрийте Steam один раз, увійдіть і спробуйте ще раз.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Вирішує Steam</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Автоматично</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Збережено</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Не вдалося зберегти параметри гри</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Версія Proton</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton запускає ігри для Windows. Якщо гра не запускається або погано працює, спробуйте іншу версію.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Параметри запуску</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Ті самі, що й у Steam. %command% позначає гру.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Відеокарта</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam відкрито, тому зміна подіє після його закриття.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Скасувати</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Закрити</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Зберегти</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Видалити</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Параметри гри</translation>
         </message>
     </context>
     <context>

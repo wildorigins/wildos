@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Không đọc được cài đặt Steam của trò chơi này. Hãy mở Steam một lần và đăng nhập, rồi thử lại.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Để Steam quyết định</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Tự động</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Đã lưu</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Không lưu được cài đặt của trò chơi</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Phiên bản Proton</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton chạy trò chơi Windows. Nếu trò chơi không khởi động hoặc chạy kém, hãy thử phiên bản khác.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Tùy chọn khởi chạy</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Giống như trong Steam. %command% là trò chơi.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Card đồ họa</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam đang mở, nên thay đổi có hiệu lực sau khi bạn đóng Steam.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Hủy</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Đóng</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Lưu</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Gỡ cài đặt</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Cài đặt trò chơi</translation>
         </message>
     </context>
     <context>

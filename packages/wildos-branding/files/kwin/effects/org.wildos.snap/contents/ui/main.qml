@@ -99,6 +99,14 @@ KWin.SceneEffect {
         "org.wildos.voice": 44
     })
 
+    // Browsers on the Wild OS GTK theme draw their buttons in the strip of
+    // tabs instead: 44 px each, close at the right edge. The value is the
+    // strip's height.
+    readonly property var browserTitleBars: ({
+        "brave-browser": 40,
+        "com.brave.Browser": 40
+    })
+
     // The maximise button of a window with a server-drawn title bar or a
     // known Wild OS one, or an empty rect for other windows that draw their
     // own (their buttons are unknown).
@@ -112,6 +120,10 @@ KWin.SceneEffect {
         // so those are matched by app id. The small ones (Properties, a quick
         // note) have no maximise button.
         if (titleHeight < 16) {
+            const tabStrip = browserTitleBars[window.resourceClass];
+            if (tabStrip !== undefined && !window.modal && frame.width >= 500) {
+                return Qt.rect(frame.x + frame.width - 88, frame.y, 44, tabStrip);
+            }
             const ownTitle = wildosTitleBars[window.resourceClass];
             if (ownTitle === undefined || window.modal || frame.width < 500) {
                 return Qt.rect(0, 0, 0, 0);

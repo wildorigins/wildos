@@ -7,6 +7,7 @@
 
 #include "drives.h"
 
+#include <algorithm>
 #include <memory>
 #include "format.h"
 #include "programs.h"
@@ -1067,8 +1068,28 @@ QList<KIO::CopyJob *> FileOps::moveJobs(const QList<QUrl> &urls, const QUrl &des
 
 void FileOps::trash(const QList<QUrl> &urls)
 {
-    bin(urls, [this](const QList<QPair<QUrl, QUrl>> &binned) {
-        remember(UndoStep::Trash, binned);
+    const auto go = [this, urls] {
+        bin(urls, [this](const QList<QPair<QUrl, QUrl>> &binned) {
+            remember(UndoStep::Trash, binned);
+        });
+    };
+    // What can't go to the Recycle Bin is always asked about on its way out.
+    const bool local = std::any_of(urls.cbegin(), urls.cend(), [](const QUrl &url) { return url.isLocalFile(); });
+    if (!local || !Settings::instance()->confirmDelete()) {
+        go();
+        return;
+    }
+    QVariantMap prompt;
+    prompt[QStringLiteral("kind")] = QStringLiteral("confirm");
+    prompt[QStringLiteral("title")] = urls.size() == 1
+        ? QCoreApplication::translate("FileOps", "Delete %1?").arg(urls.first().adjusted(QUrl::StripTrailingSlash).fileName())
+        : QCoreApplication::translate("FileOps", "Delete %1 items?").arg(urls.size());
+    prompt[QStringLiteral("text")] = QCoreApplication::translate("FileOps", "You can get it back from the Recycle Bin.");
+    prompt[QStringLiteral("primary")] = QCoreApplication::translate("FileOps", "Delete");
+    ask(prompt, [go](const QString &choice, bool) {
+        if (choice == QStringLiteral("primary")) {
+            go();
+        }
     });
 }
 

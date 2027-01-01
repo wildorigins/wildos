@@ -1,0 +1,105 @@
+#!/usr/bin/python3
+# How much power the processor is using, for the performance overlay. Only
+# root may read the processor's energy counter, because read quickly and
+# exactly it gives away what other programs are doing. This hands out the
+# average of each second in whole watts, and runs only while a game asks.
+#
+# systemd starts it at the first connection. Everyone connected gets a line
+# a second, and it goes when the last of them has gone.
+
+import glob
+import select
+import socket
+import sys
+import time
+
+INTERVAL = 1.0
+
+
+def counters(base="/sys/class/powercap"):
+    """Each processor package's counter, and the value at which it starts again from 0."""
+    found = []
+    for zone in sorted(glob.glob(base + "/intel-rapl:*")):
+        try:
+            with open(zone + "/name") as f:
+                if not f.read().startswith("package-"):
+                    continue
+            with open(zone + "/max_energy_range_uj") as f:
+                limit = int(f.read())
+            found.append((zone + "/energy_uj", limit))
+        except (OSError, ValueError):
+            pass
+    return found
+
+
+def read(zones):
+    values = []
+    for path, _ in zones:
+        with open(path) as f:
+            values.append(int(f.read()))
+    return values, time.monotonic()
+
+
+def watts(zones, before, after):
+    """A counter that went back to 0 in between has used what was left of it as well."""
+    used = sum((new - old) % (limit + 1) for (_, limit), old, new in zip(zones, before[0], after[0]))
+    return round(used / 1e6 / max(after[1] - before[1], 0.001))
+
+
+def serve(listener, zones):
+    listener.setblocking(False)
+    people = []
+    last = read(zones)
+    due = last[1] + INTERVAL
+    idle = 0
+    while idle < 3:
+        ready, _, _ = select.select([listener] + people, [], [], max(0, due - time.monotonic()))
+        if listener in ready:
+            try:
+                person, _ = listener.accept()
+                person.setblocking(False)
+                people.append(person)
+            except OSError:
+                pass
+        for person in [p for p in people if p in ready]:
+            try:
+                gone = not person.recv(64)
+            except BlockingIOError:
+                gone = False
+            except OSError:
+                gone = True
+            if gone:
+                person.close()
+                people.remove(person)
+        if time.monotonic() < due:
+            continue
+        now = read(zones)
+        line = b"%d\n" % watts(zones, last, now)
+        last, due = now, now[1] + INTERVAL
+        for person in list(people):
+            try:
+                person.send(line)
+            except OSError:
+                # Gone, or a paused game that has stopped listening.
+                person.close()
+                people.remove(person)
+        idle = 0 if people else idle + 1
+
+
+def main():
+    zones = counters()
+    listener = socket.socket(fileno=3)
+    if not zones:
+        # Nothing to say on this PC. Whoever is waiting is told by the closed line.
+        listener.setblocking(False)
+        try:
+            while True:
+                listener.accept()[0].close()
+        except OSError:
+            return 0
+    serve(listener, zones)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

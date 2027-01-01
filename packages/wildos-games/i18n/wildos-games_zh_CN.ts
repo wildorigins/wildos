@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>无法读取此游戏的 Steam 设置。请打开一次 Steam 并登录，然后重试。</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>由 Steam 决定</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>自动</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>已保存</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>无法保存游戏设置</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Proton 版本</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton 用于运行 Windows 游戏。如果游戏无法启动或运行不佳，请尝试其他版本。</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>启动选项</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>与 Steam 中的相同。%command% 代表游戏。</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>显卡</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam 正在运行，更改将在你关闭它后生效。</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>关闭</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>卸载</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>游戏设置</translation>
         </message>
     </context>
     <context>

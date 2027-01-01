@@ -1,0 +1,10 @@
+[Unit]
+Description=Processor power for the performance overlay
+ConditionPathExists=/sys/class/powercap/intel-rapl:0/energy_uj
+
+[Socket]
+# Without a place in the file system, so games in Steam's container reach it.
+ListenStream=@wildos-cpu-power
+
+[Install]
+WantedBy=sockets.target

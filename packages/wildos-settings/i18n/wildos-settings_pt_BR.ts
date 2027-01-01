@@ -15452,6 +15452,14 @@
             <source>App windows</source>
             <translation>Janelas dos aplicativos</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>Mostrar o ícone de um app enquanto ele abre</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>No meio da tela, para qualquer app que demore um pouco. Alguns apps do Wild OS sempre mostram.</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

@@ -15460,6 +15460,14 @@
             <source>App windows</source>
             <translation>Прозори апликација</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>Прикажи икону апликације док се отвара</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>На средини екрана, за сваку апликацију којој треба тренутак. Неке апликације Wild OS-а је увек приказују.</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

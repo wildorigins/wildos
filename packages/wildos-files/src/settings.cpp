@@ -135,6 +135,24 @@ void Settings::setItemCheckBoxes(bool on)
     }
 }
 
+// Read each time: the desktop's own question can turn it off.
+bool Settings::confirmDelete() const
+{
+    const KConfig config(QStringLiteral("kiorc"), KConfig::NoGlobals);
+    return KConfigGroup(&config, QStringLiteral("Confirmations")).readEntry("ConfirmTrash", false);
+}
+
+void Settings::setConfirmDelete(bool on)
+{
+    if (on == confirmDelete()) {
+        return;
+    }
+    KConfig config(QStringLiteral("kiorc"), KConfig::NoGlobals);
+    KConfigGroup(&config, QStringLiteral("Confirmations")).writeEntry("ConfirmTrash", on, KConfig::Notify);
+    config.sync();
+    Q_EMIT confirmDeleteChanged();
+}
+
 void Settings::setRestoreTabs(bool on)
 {
     if (on == m_restoreTabs) {

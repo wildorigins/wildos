@@ -33,6 +33,7 @@ public:
     int exec();
 
 private:
+    static bool desktopUp();
     void begin();
     void backUpFiles();
     void backUpWindows();
@@ -70,6 +71,8 @@ private:
     QString m_warning;
     QString m_windows;
     int m_errors = 0;
+    int m_desktopTries = 0;
+    bool m_waiting = false;
     bool m_stopping = false;
     bool m_failed = false;
     bool m_finished = false;

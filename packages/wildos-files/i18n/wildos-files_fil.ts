@@ -1440,6 +1440,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>Larawan</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Burahin ang %1?</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>Burahin ang %1 item?</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>Maibabalik mo ito mula sa Recycle Bin.</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Burahin</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2210,6 +2226,10 @@
         <message>
             <source>Later</source>
             <translation>Mamaya</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>Magtanong bago magbura</translation>
         </message>
     </context>
     <context>

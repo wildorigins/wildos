@@ -31,6 +31,8 @@ class Settings : public QObject
     // Where new windows and tabs open: Home, This computer or a folder.
     Q_PROPERTY(QUrl startPlace READ startPlace NOTIFY startPlaceChanged)
     Q_PROPERTY(QString startPlaceName READ startPlaceName NOTIFY startPlaceChanged)
+    // Ask before something goes to the Recycle Bin. Off unless chosen.
+    Q_PROPERTY(bool confirmDelete READ confirmDelete WRITE setConfirmDelete NOTIFY confirmDeleteChanged)
     Q_PROPERTY(bool itemCheckBoxes READ itemCheckBoxes WRITE setItemCheckBoxes NOTIFY itemCheckBoxesChanged)
     // The Cloud drives row and section, offered until one is added.
     // Whether to say that a Google Drive needs a key of its own; Later puts
@@ -86,6 +88,10 @@ public:
     // Where to open now: This computer when the chosen folder has gone, such as one
     // on a drive that isn't plugged in.
     Q_INVOKABLE QUrl startUrl() const;
+    // KDE's own switch (kiorc [Confirmations] ConfirmTrash), so the desktop
+    // and KDE apps ask as well.
+    bool confirmDelete() const;
+    void setConfirmDelete(bool on);
     // Show > Item check boxes: a box on each item to tick it, as on Windows.
     bool itemCheckBoxes() const { return m_itemCheckBoxes; }
     void setItemCheckBoxes(bool on);
@@ -175,6 +181,7 @@ Q_SIGNALS:
     void columnWidthsChanged();
     void sidebarWidthChanged();
     void restoreTabsChanged();
+    void confirmDeleteChanged();
     void startPlaceChanged();
     void itemCheckBoxesChanged();
     void hideCloudDrivesChanged();

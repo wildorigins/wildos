@@ -1,0 +1,19 @@
+Description: Let go of a destroyed surface before making the next one
+ On NVIDIA a window hidden and shown again could get a surface with the handle
+ of the old one, still current, and never drew again (#931).
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: no
+
+--- a/src/plugins/platforms/wayland/plugins/hardwareintegration/wayland-egl/qwaylandglcontext.cpp
++++ b/src/plugins/platforms/wayland/plugins/hardwareintegration/wayland-egl/qwaylandglcontext.cpp
+@@ -437,6 +437,10 @@
+     QSize size = m_currentWindow->bufferSize();
+ 
+     if (eglSurface == EGL_NO_SURFACE) {
++        // A surface destroyed while still current lives on until it is let go,
++        // and NVIDIA can give the new one the same handle. It then takes the
++        // new one for current already, and every swap fails.
++        eglMakeCurrent(eglDisplay(), EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
+         m_currentWindow->createSurface(size);
+         eglSurface = m_currentWindow->eglSurface();
+     }

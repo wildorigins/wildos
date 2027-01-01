@@ -153,6 +153,9 @@ class Install(Base):
             with open(self.log, 'a', encoding='utf-8') as f:
                 f.write(said)
             return mock.Mock(returncode=code)
+        if command == [ub.HISTORY, 'collect']:
+            self.recorded = not os.path.exists(ub.REBOOT_REQUIRED)
+            return mock.Mock(returncode=0)
         if command == [ub.REPAIR]:
             self.repairs += 1
             return mock.Mock(returncode=self.repair_code)
@@ -173,6 +176,8 @@ class Install(Base):
         self.assertEqual(ub.install(), 0)
         self.assertEqual((self.result()['Result'], self.result()['Changed']), ('installed', '1'))
         self.assertTrue(os.path.exists(ub.REBOOT_REQUIRED))
+        # Settings can say what the restart is for as soon as it is asked for.
+        self.assertTrue(self.recorded)
         self.assertTrue(os.path.exists(self.stamp))
 
     def test_nothing(self):

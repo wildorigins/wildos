@@ -5283,6 +5283,49 @@ send a link to my phone
 who is calling me
 messages from my phone
 
+[apps/games#settings-for-one-game]
+change proton version for one game
+use a different proton for a game
+set launch options for a game
+where do i put launch options
+choose which graphics card a game uses
+game uses the wrong gpu
+run a game on my nvidia card
+use the integrated graphics for a game
+steam game won't start try another proton
+proton experimental for one game
+
+[using/files#ask-before-deleting]
+ask me before deleting a file
+confirm before delete
+i keep deleting files by accident
+turn on the delete confirmation
+warn me before something goes to the recycle bin
+are you sure you want to delete
+stop files deleting without asking
+
+[using/appearance#an-apps-icon-while-it-opens]
+app icon no longer shows when opening a program
+splash screen for every app
+turn on splash screens
+show an icon while an app is loading
+nothing shows when i click an app
+bring back the opening icon
+loading screen for apps
+
+[using/linked-devices#use-ganger-from-your-phone]
+see my agents on my phone
+ganger on my phone
+check on my coding agents from the sofa
+answer an agent from my phone
+what are my agents doing while i'm out
+control claude code from my phone
+ganger doesn't show on my phone
+stop my phone seeing my agents
+follow my agents from another room
+start a job from my phone
+merge from my phone
+
 [using/linked-devices#link-another-pc]
 link two computers
 share clipboard between two pcs

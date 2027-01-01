@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Steamin asetuksia tälle pelille ei voitu lukea. Avaa Steam kerran, kirjaudu sisään ja yritä uudelleen.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Steam päättää</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Automaattinen</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Tallennettu</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Pelin asetuksia ei voitu tallentaa</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Proton-versio</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton pyörittää Windows-pelejä. Jos peli ei käynnisty tai toimii huonosti, kokeile toista versiota.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Käynnistysvalinnat</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Samat kuin Steamissa. %command% tarkoittaa peliä.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Näytönohjain</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam on auki, joten muutos tulee voimaan, kun olet sulkenut sen.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Peruuta</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Sulje</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Tallenna</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Poista asennus</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Pelin asetukset</translation>
         </message>
     </context>
     <context>

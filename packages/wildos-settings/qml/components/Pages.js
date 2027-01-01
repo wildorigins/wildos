@@ -175,7 +175,7 @@ const all = {
 
     "personalisation": { title: QT_TR_NOOP("Personalisation"), icon: "palette", component: "PersonalisationPage",
         children: ["themes", "background", "colours", "lockscreen", "screensaver", "taskbar", "topbar", "edgewidgets", "fonts"],
-        keywords: "personalize personalise customise customize theme look appearance light dark dark mode light mode dark theme light theme custom mode dark taskbar light taskbar light apps dark apps night mode wallpaper background slideshow accent colour color transparency transparent glass blur taskbar layout taskbar style centred left aligned floating docked top bar topbar menu bar font fonts text size bigger widget widgets desktop widgets gadgets" },
+        keywords: "personalize personalise customise customize theme look appearance light dark dark mode light mode dark theme light theme custom mode dark taskbar light taskbar light apps dark apps night mode wallpaper background slideshow accent colour color transparency transparent glass blur taskbar layout taskbar style centred left aligned floating docked top bar topbar menu bar font fonts text size bigger widget widgets desktop widgets gadgets splash screen app opening icon loading screen launch feedback starting app" },
     "themes": { title: QT_TR_NOOP("Themes"), parent: "personalisation", icon: "brush", component: "ThemesPage",
         description: QT_TR_NOOP("Wallpaper, light or dark, accent and glass in one go"),
         keywords: "theme themes look style appearance dawn orchard graphite overclock ember estuary gaming neon glass tint rgb lighting underglow glow keyboard lighting mouse lighting openrgb accent custom colour" },

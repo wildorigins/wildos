@@ -1,0 +1,110 @@
+Description: The processor's power shows without the right to read its counter
+ Linux lets only root read the energy counter of Intel's processors, and of
+ AMD's where their own sensor is missing, so the overlay said 0 W. Wild OS
+ has a small service that reads it and sends whole watts once a second to
+ whoever asks (wildos-proton, wildos-cpu-power.socket).
+Author: Wild OS Developers <dev@wildos.io>
+---
+--- a/src/cpu.cpp
++++ b/src/cpu.cpp
+@@ -5,6 +5,10 @@
+ #include <fstream>
+ #include <sstream>
+ #include <dirent.h>
++#include <stddef.h>
++#include <stdlib.h>
++#include <sys/socket.h>
++#include <sys/un.h>
+ #include <string.h>
+ #include <algorithm>
+ #include <regex>
+@@ -407,11 +411,51 @@
+     return true;
+ }
+ 
++static int open_power_service() {
++    int fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC | SOCK_NONBLOCK, 0);
++    if (fd < 0)
++        return -1;
++    static const char name[] = "wildos-cpu-power";
++    sockaddr_un address {};
++    address.sun_family = AF_UNIX;
++    memcpy(address.sun_path + 1, name, sizeof(name) - 1);
++    socklen_t length = offsetof(sockaddr_un, sun_path) + sizeof(name);
++    if (connect(fd, (sockaddr*)&address, length) != 0) {
++        close(fd);
++        return -1;
++    }
++    return fd;
++}
++
++static bool get_cpu_power_service(CPUPowerData_rapl* data, float& power) {
++    if (data->service < 0 && (data->service = open_power_service()) < 0)
++        return false;
++
++    char text[256];
++    ssize_t got;
++    while ((got = recv(data->service, text, sizeof(text) - 1, 0)) > 0) {
++        // Only the newest whole line counts.
++        text[got] = 0;
++        char* end = strrchr(text, '\n');
++        if (!end)
++            continue;
++        *end = 0;
++        char* line = strrchr(text, '\n');
++        data->serviceWatts = strtof(line ? line + 1 : text, nullptr);
++    }
++    if (got == 0) {
++        close(data->service);
++        data->service = -1;
++    }
++    power = data->serviceWatts;
++    return true;
++}
++
+ static bool get_cpu_power_rapl(CPUPowerData* cpuPowerData, float& power) {
+     CPUPowerData_rapl* powerData_rapl = (CPUPowerData_rapl*)cpuPowerData;
+ 
+     if (!powerData_rapl->energyCounterFile)
+-        return false;
++        return get_cpu_power_service(powerData_rapl, power);
+ 
+     rewind(powerData_rapl->energyCounterFile);
+     fflush(powerData_rapl->energyCounterFile);
+@@ -711,7 +755,9 @@
+     if (!powerData->energyCounterFile) {
+         SPDLOG_DEBUG("Rapl: energy_uj is not accessible");
+         powerData->energyCounterFile = nullptr;
+-        return nullptr;
++        powerData->service = open_power_service();
++        if (powerData->service < 0)
++            return nullptr;
+     }
+ 
+     return powerData.release();
+--- a/src/cpu.h
++++ b/src/cpu.h
+@@ -2,6 +2,7 @@
+ #ifndef MANGOHUD_CPU_H
+ #define MANGOHUD_CPU_H
+ 
++#include <unistd.h>
+ #include <vector>
+ #include <cstdint>
+ #include <cstdio>
+@@ -135,9 +136,15 @@
+    ~CPUPowerData_rapl() {
+       if(this->energyCounterFile)
+          fclose(this->energyCounterFile);
++      if(this->service >= 0)
++         close(this->service);
+    };
+ 
+    FILE* energyCounterFile {nullptr};
++   // Without the right to read the counter: Wild OS's service, which sends
++   // the watts once a second.
++   int service {-1};
++   float serviceWatts {0};
+    uint64_t lastCounterValue;
+    Clock::time_point lastCounterValueTime;
+ };

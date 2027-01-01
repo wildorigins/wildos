@@ -1442,6 +1442,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>Attēls</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Vai dzēst %1?</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>Vai dzēst vienumus (%1)?</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>To var atgūt no Atkritnes.</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Dzēst</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2212,6 +2228,10 @@
         <message>
             <source>Later</source>
             <translation>Vēlāk</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>Jautāt pirms dzēšanas</translation>
         </message>
     </context>
     <context>

@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>이 게임의 Steam 설정을 읽지 못했습니다. Steam을 한 번 열어 로그인한 다음 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Steam이 결정</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>자동</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>저장됨</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>게임 설정을 저장하지 못했습니다</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Proton 버전</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton은 Windows 게임을 실행합니다. 게임이 시작되지 않거나 잘 실행되지 않으면 다른 버전을 사용해 보세요.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>시작 옵션</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Steam과 같습니다. %command%는 게임을 뜻합니다.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>그래픽 카드</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam이 열려 있어 닫은 후에 변경 사항이 적용됩니다.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>취소</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>닫기</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>제거</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>게임 설정</translation>
         </message>
     </context>
     <context>

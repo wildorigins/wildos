@@ -15452,6 +15452,14 @@
             <source>App windows</source>
             <translation>యాప్ విండోలు</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>యాప్ తెరుచుకునేటప్పుడు దాని చిహ్నాన్ని చూపండి</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>తెరవడానికి కొంత సమయం పట్టే ఏ యాప్‌కైనా, స్క్రీన్ మధ్యలో. కొన్ని Wild OS యాప్‌లు దీన్ని ఎల్లప్పుడూ చూపుతాయి.</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

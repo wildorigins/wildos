@@ -1,3 +1,9 @@
+wildos-recovery (0.1.29) trixie; urgency=medium
+
+  * Next in Chinese is the next step, not the next song (#916).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 10:22:39 +0000
+
 wildos-recovery (0.1.28) trixie; urgency=medium
 
   * Measuring restore points waits while updates install, runs once after

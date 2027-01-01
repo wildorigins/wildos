@@ -1442,6 +1442,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>Paveikslėlis</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Ištrinti %1?</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>Ištrinti elementus (%1)?</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>Galite tai susigrąžinti iš Šiukšlinės.</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Ištrinti</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2212,6 +2228,10 @@
         <message>
             <source>Later</source>
             <translation>Vėliau</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>Klausti prieš ištrinant</translation>
         </message>
     </context>
     <context>

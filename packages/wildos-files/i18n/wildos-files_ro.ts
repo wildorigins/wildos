@@ -1442,6 +1442,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>Imagine</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>Ștergeți %1?</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>Ștergeți %1 elemente?</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>Îl puteți recupera din Coșul de reciclare.</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>Șterge</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2212,6 +2228,10 @@
         <message>
             <source>Later</source>
             <translation>Mai târziu</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>Întreabă înainte de ștergere</translation>
         </message>
     </context>
     <context>

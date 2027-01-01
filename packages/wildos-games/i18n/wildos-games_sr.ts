@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>Steam подешавања за ову игру нису могла да се прочитају. Отворите Steam једном, пријавите се и покушајте поново.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Steam одлучује</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>Аутоматски</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Сачувано</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>Подешавања игре нису могла да се сачувају</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Верзија Proton-а</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton покреће игре за Windows. Ако се игра не покрене или лоше ради, пробајте другу верзију.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>Опције покретања</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Исте као у Steam-у. %command% означава игру.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>Графичка картица</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam је отворен, па промена важи када га затворите.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Откажи</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Затвори</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сачувај</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>Деинсталирај</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>Подешавања игре</translation>
         </message>
     </context>
     <context>

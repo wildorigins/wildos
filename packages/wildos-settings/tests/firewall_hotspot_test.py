@@ -131,6 +131,7 @@ def main():
     link("router", "lan", "lan", "192.168.77.20/24", "192.168.77.1/24")
     link("vpn", "wg0", "wg0", "10.99.0.2/24", "10.99.0.1/24")
     link("box", "docker0", "eth0", "172.17.0.1/16", "172.17.0.2/16")
+    link("android", "waydroid0", "eth0", "192.168.240.1/24", "192.168.240.112/24")
     # Only the hotspot's own route back to it, as on a router that has
     # never heard of it.
     for ns in ("router", "vpn"):
@@ -154,6 +155,9 @@ def main():
               "--clear-on-reload", "--strict-order", "--listen-address=10.42.0.1", "--dhcp-range=10.42.0.10,10.42.0.254,60m",
               "--dhcp-lease-max=50", "--pid-file=", "--resolv-file=" + resolv.name, "--dhcp-leasefile=/run/leases")
         sh("nft -f - <<'E'\n%s\nE" % NM_SHARED)
+        # Waydroid's own, on its bridge.
+        start("", "dnsmasq", "--user=root", "--group=", "--conf-file=/dev/null", "--no-hosts", "--keep-in-foreground", "--bind-interfaces", "--except-interface=lo",
+              "--listen-address=192.168.240.1", "--pid-file=", "--resolv-file=" + resolv.name)
         rules(fw, [HOME, NET])
         time.sleep(1)
         tries(fw, kill_switch)
@@ -185,6 +189,11 @@ def tries(fw, kill_switch):
     expect("while a device at home does", tcp("router", "192.168.77.20", 9000), "192.168.77.1")
     sh("ip -n router route add 10.42.0.0/24 via 192.168.77.20")
     expect("is not reached from the home network", tcp("router", "10.42.0.77", 443), "")
+
+    print("In Waydroid")
+    expect("looks up a name through the PC", python("android", QUERY, "192.168.240.1").returncode, 0)
+    for port, what in ((22, "SSH"), (445, "shared files"), (3389, "Remote Desktop")):
+        expect("does not reach %s on the PC" % what, tcp("android", "192.168.240.1", port), "")
 
     if shutil.which("iptables"):
         print("With Docker, which refuses to pass anything on")

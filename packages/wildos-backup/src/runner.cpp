@@ -98,6 +98,14 @@ int Runner::exec()
     return QCoreApplication::exec();
 }
 
+// Whether the desktop is up, or there is no telling.
+bool Runner::desktopUp()
+{
+    QProcess ask;
+    ask.start(QStringLiteral("systemctl"), {QStringLiteral("--user"), QStringLiteral("is-active"), QStringLiteral("--quiet"), QStringLiteral("graphical-session.target")});
+    return !ask.waitForFinished(5000) || ask.error() == QProcess::FailedToStart || ask.exitCode() == 0;
+}
+
 void Runner::begin()
 {
     Settings *settings = Settings::instance();
@@ -106,6 +114,16 @@ void Runner::begin()
         QCoreApplication::exit(0);
         return;
     }
+    // A backup missed while the PC was off starts as the person signs in, a
+    // second before their saved passwords are unlocked, and then said it
+    // couldn't finish (#928). It waits for the desktop, which is up after that.
+    if (m_kind != QLatin1String("manual") && m_desktopTries < 300 && !desktopUp()) {
+        ++m_desktopTries;
+        m_waiting = true;
+        QTimer::singleShot(2000, this, &Runner::begin);
+        return;
+    }
+    m_waiting = false;
 
     const QDateTime pending = History::pendingSince();
     const QDateTime previous = settings->previousRun(m_started);
@@ -443,6 +461,11 @@ void Runner::stop()
         return;
     }
     m_stopping = true;
+    if (m_waiting) {
+        // Nothing has begun: the next sign-in catches up.
+        QCoreApplication::exit(0);
+        return;
+    }
     if (m_restic && m_restic->running()) {
         m_restic->interrupt();
     } else if (m_phase.isEmpty() || m_phase == QLatin1String("preparing")) {

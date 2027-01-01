@@ -15460,6 +15460,14 @@
             <source>App windows</source>
             <translation>Okná aplikácií</translation>
         </message>
+        <message>
+            <source>Show an app's icon while it opens</source>
+            <translation>Zobraziť ikonu aplikácie pri otváraní</translation>
+        </message>
+        <message>
+            <source>In the middle of the screen, for any app that takes a moment. Some of Wild OS's own apps always show it.</source>
+            <translation>V strede obrazovky pri každej aplikácii, ktorej to chvíľu trvá. Niektoré aplikácie Wild OS ju zobrazujú vždy.</translation>
+        </message>
     </context>
     <context>
         <name>PhoneLink</name>

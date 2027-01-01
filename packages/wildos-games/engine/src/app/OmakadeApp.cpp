@@ -73,6 +73,7 @@
 #include "logoart.h"
 #include "openingplan.h"
 #include "launcherquiet.h"
+#include "gameoptions.h"
 #include "gameshelves.h"
 #include "storetext.h"
 #include "sources/steam/SteamScanner.h"
@@ -1640,7 +1641,9 @@ int runOmakade(int argc, char* argv[], AppHarness* harness) {
   ArtColour artColour;
   LogoArt logoArt(QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) +
                   QStringLiteral("/wildos-games/logos"));
+  GameOptions gameOptions;
   engine.rootContext()->setContextProperty(QStringLiteral("Shelves"), &shelves);
+  engine.rootContext()->setContextProperty(QStringLiteral("GameOptions"), &gameOptions);
   engine.rootContext()->setContextProperty(QStringLiteral("ArtColour"), &artColour);
   engine.rootContext()->setContextProperty(QStringLiteral("LogoArt"), &logoArt);
   engine.rootContext()->setContextProperty(QStringLiteral("Controller"), &controller);

@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>এই গেমের Steam সেটিংস পড়া যায়নি। একবার Steam খুলে সাইন ইন করুন, তারপর আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>Steam ঠিক করে</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>স্বয়ংক্রিয়</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>সংরক্ষিত</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>গেমের সেটিংস সংরক্ষণ করা যায়নি</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>Proton সংস্করণ</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>Proton Windows গেম চালায়। কোনো গেম শুরু না হলে বা খারাপ চললে অন্য সংস্করণ চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>চালু করার বিকল্প</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>Steam-এর মতোই। %command% মানে গেমটি।</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>গ্রাফিক্স কার্ড</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam খোলা আছে, তাই এটি বন্ধ করার পর পরিবর্তন কার্যকর হবে।</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>বাতিল</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>বন্ধ করুন</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>সংরক্ষণ করুন</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>আনইনস্টল করুন</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>গেমের সেটিংস</translation>
         </message>
     </context>
     <context>

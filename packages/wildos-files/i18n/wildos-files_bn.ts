@@ -1440,6 +1440,22 @@
             <extracomment>The name of the file made by pasting a copied picture into a folder.</extracomment>
             <translation>ছবি</translation>
         </message>
+        <message>
+            <source>Delete %1?</source>
+            <translation>%1 মুছবেন?</translation>
+        </message>
+        <message>
+            <source>Delete %1 items?</source>
+            <translation>%1টি আইটেম মুছবেন?</translation>
+        </message>
+        <message>
+            <source>You can get it back from the Recycle Bin.</source>
+            <translation>রিসাইকেল বিন থেকে এটি ফিরিয়ে আনতে পারবেন।</translation>
+        </message>
+        <message>
+            <source>Delete</source>
+            <translation>মুছুন</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -2210,6 +2226,10 @@
         <message>
             <source>Later</source>
             <translation>পরে</translation>
+        </message>
+        <message>
+            <source>Ask before deleting</source>
+            <translation>মোছার আগে জিজ্ঞাসা করুন</translation>
         </message>
     </context>
     <context>

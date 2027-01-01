@@ -246,6 +246,65 @@
         </message>
     </context>
     <context>
+        <name>GameDialog</name>
+        <message>
+            <source>Steam's settings for this game couldn't be read. Open Steam once and sign in, then try again.</source>
+            <translation>تعذرت قراءة إعدادات Steam لهذه اللعبة. افتح Steam مرة واحدة وسجّل الدخول، ثم حاول مجددًا.</translation>
+        </message>
+        <message>
+            <source>Steam decides</source>
+            <translation>يقرر Steam</translation>
+        </message>
+        <message>
+            <source>Automatic</source>
+            <translation>تلقائي</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>تم الحفظ</translation>
+        </message>
+        <message>
+            <source>The game's settings couldn't be saved</source>
+            <translation>تعذر حفظ إعدادات اللعبة</translation>
+        </message>
+        <message>
+            <source>Proton version</source>
+            <translation>إصدار Proton</translation>
+        </message>
+        <message>
+            <source>Proton runs Windows games. If a game doesn't start or runs badly, try another version.</source>
+            <translation>يشغّل Proton ألعاب Windows. إذا لم تبدأ لعبة أو عملت بشكل سيئ، فجرّب إصدارًا آخر.</translation>
+        </message>
+        <message>
+            <source>Launch options</source>
+            <translation>خيارات التشغيل</translation>
+        </message>
+        <message>
+            <source>The same as in Steam. %command% stands for the game.</source>
+            <translation>كما في Steam. يمثل %command% اللعبة.</translation>
+        </message>
+        <message>
+            <source>Graphics card</source>
+            <translation>بطاقة الرسومات</translation>
+        </message>
+        <message>
+            <source>Steam is open, so a change counts once you've closed it.</source>
+            <translation>Steam مفتوح، لذا يسري التغيير بعد إغلاقه.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>إلغاء الأمر</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>إغلاق</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>حفظ</translation>
+        </message>
+    </context>
+    <context>
         <name>GameMenu</name>
         <message>
             <source>Stop</source>
@@ -294,6 +353,10 @@
         <message>
             <source>Uninstall</source>
             <translation>إلغاء التثبيت</translation>
+        </message>
+        <message>
+            <source>Game settings</source>
+            <translation>إعدادات اللعبة</translation>
         </message>
     </context>
     <context>

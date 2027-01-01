@@ -1,3 +1,10 @@
+wildos-games (0.1.13) trixie; urgency=medium
+
+  * Game settings, on an installed Steam game's menu: its Proton version,
+    launch options and graphics card.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 12:17:20 +0000
+
 wildos-games (0.1.12) trixie; urgency=medium
 
   * Steam's window no longer comes back up by itself while a game starts. It
