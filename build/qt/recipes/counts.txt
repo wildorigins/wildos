@@ -19,7 +19,7 @@ kscreenlocker 2
 ktexteditor 2
 kvantum 5
 kwallet 1
-kwin 4
+kwin 6
 kxmlgui 2
 libfprint 11
 libinput 2

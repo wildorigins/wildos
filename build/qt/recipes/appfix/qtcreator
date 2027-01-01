@@ -44,3 +44,5 @@ open(p,'w').write(s.replace(a,'setSpeedModifier(0.2)'))
 P
 # QFile::copy has a second form now, so its address can't be picked by a cast of this shape.
 sed -i -E 's/static_cast<bool\(\*\)\(const QString &, const QString &\)>\(&QFile::(link|copy)\)/+[](const QString \&from, const QString \&to) { return bool(QFile::\1(from, to)); }/' src/plugins/texteditor/highlightersettingspage.cpp
+# QList can take one entry or a list of them, and a bare {...} now fits both.
+sed -i -E 's/items\.append\(\{(.*)\}\);/items.append(StyleWidgetEntry{\1});/' src/plugins/qmldesigner/components/componentcore/changestyleaction.cpp
