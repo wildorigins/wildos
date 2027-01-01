@@ -18591,8 +18591,8 @@
             <translation>Al gedaan. Voorkomt dat iemand een pc leest die hij heeft meegenomen terwijl die uit stond</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Een schijf ter plekke versleutelen is nog niet beschikbaar</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Je kunt versleuteling inschakelen via Geavanceerde beveiliging</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18649,10 +18649,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Kies Gewoon een thuis-pc bij Jouw behoeften om versleuteling uit te schakelen.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Een schijf ter plekke versleutelen is nog niet beschikbaar.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

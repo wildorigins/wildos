@@ -18606,8 +18606,8 @@
             <translation>Уже зроблено. Не дає нікому прочитати ПК, який забрали вимкненим</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Шифрування диска на місці поки недоступне</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Його можна ввімкнути в розділі «Розширений захист»</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18664,10 +18664,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Щоб вимкнути шифрування, виберіть «Просто домашній ПК» у розділі «Ваші потреби».</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Шифрування диска на місці поки недоступне.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

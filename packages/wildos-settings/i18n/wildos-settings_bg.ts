@@ -18591,8 +18591,8 @@
             <translation>Вече е направено. Не позволява на никого да прочете компютър, взет изключен</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Шифроването на диск на място все още не е налично</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Можете да го включите в „Разширена защита“</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18649,10 +18649,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>За да изключите шифроването, изберете Просто домашен компютър в Вашите нужди.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Шифроването на диск на място все още не е налично.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

@@ -258,3 +258,9 @@ RUN apt-get update \
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libcryptsetup-dev \
     && rm -rf /var/lib/apt/lists/*
+
+# The arranged windows plugin (wildos-shell) includes KWin's x11window.h, whose
+# XCB headers kwin-dev doesn't ask for. Last, so no layer above is built again.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libxcb-composite0-dev libxcb-randr0-dev libxcb-sync-dev \
+    && rm -rf /var/lib/apt/lists/*

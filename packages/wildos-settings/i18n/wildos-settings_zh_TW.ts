@@ -18576,8 +18576,8 @@
             <translation>已完成。防止任何人讀取在關機時拿走的電腦</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>尚無法就地加密磁碟</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>您可以在「進階保護」中開啟</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18634,10 +18634,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>若要關閉加密，請在「您的需求」中選擇「僅家用電腦」。</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>尚無法就地加密磁碟。</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

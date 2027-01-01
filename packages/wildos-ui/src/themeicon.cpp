@@ -136,6 +136,40 @@ bool hasInk(const QImage &image)
     return false;
 }
 
+// The middle of what can be seen of a finished picture, in its pixels. An
+// edge that is only partly covered counts for the part it covers.
+QPointF inkCentre(const QImage &image)
+{
+    const QImage argb = image.convertToFormat(QImage::Format_ARGB32);
+    QList<int> columns(argb.width(), 0);
+    QList<int> rows(argb.height(), 0);
+    for (int y = 0; y < argb.height(); ++y) {
+        const QRgb *line = reinterpret_cast<const QRgb *>(argb.constScanLine(y));
+        for (int x = 0; x < argb.width(); ++x) {
+            const int alpha = qAlpha(line[x]);
+            columns[x] = qMax(columns[x], alpha);
+            rows[y] = qMax(rows[y], alpha);
+        }
+    }
+    const auto middle = [](const QList<int> &cover) {
+        // Faint shadows and glows at the edge do not count as the icon.
+        constexpr int threshold = 24;
+        qsizetype first = 0;
+        qsizetype last = cover.size() - 1;
+        while (first < last && cover[first] <= threshold) {
+            ++first;
+        }
+        while (last > first && cover[last] <= threshold) {
+            --last;
+        }
+        if (cover[first] <= threshold) {
+            return cover.size() / 2.0;
+        }
+        return (first + 1 - cover[first] / 255.0 + last + cover[last] / 255.0) / 2.0;
+    };
+    return {middle(columns), middle(rows)};
+}
+
 // What a theme's index.theme says: the themes it falls back to, and its
 // icon folders with the size each holds (0 for scalable ones).
 struct ThemeIndex {
@@ -838,7 +872,10 @@ QImage ThemeIcon::render(qreal dpr, bool *blank)
     // and softened every edge in it.
     const int side = qMax(1, qRound(full * dpr));
     const QImage image = renderSquare(icon, side, 1.0, !m_direct.isNull());
-    const QPointF centre = bounds.center() * side;
+    // Measured on this picture, not taken from the bounds: a small icon often
+    // comes from another file than the large one those were measured on, with
+    // its drawing in another place (#912).
+    const QPointF centre = inkCentre(image);
     painter.drawImage(QPoint(qRound(width() * dpr / 2 - centre.x()), qRound(height() * dpr / 2 - centre.y())), image);
     *blank = blankBounds || !hasInk(image);
     return frame;

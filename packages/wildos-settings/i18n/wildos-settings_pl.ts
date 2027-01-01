@@ -18606,8 +18606,8 @@
             <translation>Już zrobione. Nikt nie przeczyta komputera zabranego w stanie wyłączonym</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Szyfrowanie dysku na miejscu nie jest jeszcze dostępne</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Szyfrowanie możesz włączyć w sekcji Zaawansowana ochrona</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18664,10 +18664,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Aby wyłączyć szyfrowanie, wybierz Zwykły komputer domowy w Twoich potrzebach.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Szyfrowanie dysku na miejscu nie jest jeszcze dostępne.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

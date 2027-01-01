@@ -18606,8 +18606,8 @@
             <translation>Už hotové. Zabráni komukoľvek čítať počítač, ktorý vzal vypnutý</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Šifrovanie disku na mieste zatiaľ nie je k dispozícii</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Šifrovanie môžete zapnúť v časti Rozšírená ochrana</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18664,10 +18664,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Ak chcete vypnúť šifrovanie, vyberte Iba domáci počítač v kroku Vaše potreby.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Šifrovanie disku na mieste zatiaľ nie je k dispozícii.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

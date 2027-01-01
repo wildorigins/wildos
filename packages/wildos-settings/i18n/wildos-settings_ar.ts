@@ -18651,8 +18651,8 @@
             <translation>تم بالفعل. يمنع أي شخص من قراءة كمبيوتر أخذه وهو مطفأ</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>تشفير القرص في مكانه غير متاح بعد</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>يمكنك تشغيله من «الحماية المتقدمة»</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18709,10 +18709,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>لإيقاف التشفير، اختر مجرد كمبيوتر منزلي في احتياجاتك.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>تشفير القرص في مكانه غير متاح بعد.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

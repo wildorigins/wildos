@@ -18621,8 +18621,8 @@
             <translation>Že urejeno. Prepreči, da bi kdor koli bral računalnik, ki ga je vzel izklopljenega</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Šifriranje obstoječega diska še ni na voljo</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Šifriranje lahko vklopite v razdelku Napredna zaščita</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18679,10 +18679,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Za izklop šifriranja izberite Samo domači računalnik v razdelku Vaše potrebe.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Šifriranje obstoječega diska še ni na voljo.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

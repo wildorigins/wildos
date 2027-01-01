@@ -18591,8 +18591,8 @@
             <translation>Ya hecho. Impide que alguien lea un PC que se llevó apagado</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Todavía no se puede cifrar un disco sin borrarlo</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Puedes activarlo en «Protección avanzada»</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18649,10 +18649,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Para desactivar el cifrado, elige Solo un PC de casa en Tus necesidades.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Todavía no se puede cifrar un disco sin borrarlo.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

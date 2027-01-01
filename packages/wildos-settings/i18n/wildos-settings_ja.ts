@@ -18576,8 +18576,8 @@
             <translation>完了済み。電源オフ中に持ち去られた PC を読み取られるのを防ぎます</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>ディスクをそのまま暗号化する機能はまだ利用できません</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>[高度な保護] でオンにできます</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18634,10 +18634,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>暗号化をオフにするには、[ニーズ] で [家庭用 PC のみ] を選んでください。</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>ディスクをそのまま暗号化する機能はまだ利用できません。</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

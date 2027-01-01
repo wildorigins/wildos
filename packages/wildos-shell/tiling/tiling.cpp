@@ -19,6 +19,7 @@
 #include <virtualdesktops.h>
 #include <window.h>
 #include <workspace.h>
+#include <x11window.h>
 
 #include <KConfigGroup>
 #include <KGlobalAccel>
@@ -30,6 +31,7 @@
 #include <QDBusMessage>
 #include <QDBusPendingCall>
 #include <QLocale>
+#include <QScopeGuard>
 #include <QTranslator>
 #include <QUuid>
 
@@ -366,6 +368,17 @@ void Tiling::watch(KWin::Window *window)
     // moving the window, and the window jumps to KWin's snap slot first.
     c << connect(window, &KWin::Window::requestedTileChanged, this, [this, window] {
         quickTiled(window);
+    });
+    // X11 windows apply a geometry change to the X server at once. KWin's
+    // quick tile request snaps the window before requestedTileChanged lets
+    // us move it in the layout instead; hold that snap back so an X11 window
+    // does not flash to the snap slot and back on every press.
+    c << connect(window, &KWin::Window::frameGeometryAboutToChange, this, [this, window] {
+        if (m_applying || window->isInteractiveMove() || !takesPart(window)
+            || window->requestedQuickTileMode() == KWin::QuickTileMode(KWin::QuickTileFlag::None)) {
+            return;
+        }
+        holdGeometry(window);
     });
     // Whether it is a move or a resize is read as it starts: by the time it
     // finishes, KWin has already ended it.
@@ -1203,10 +1216,46 @@ void Tiling::resizeFinished(KWin::Window *window)
     relayout(t.area);
 }
 
+void Tiling::holdGeometry(KWin::Window *window)
+{
+    auto *x11 = qobject_cast<KWin::X11Window *>(window);
+    if (!x11) {
+        return;
+    }
+    auto it = m_tracked.find(window);
+    if (it == m_tracked.end() || it->geometryHeld) {
+        return;
+    }
+    x11->blockGeometryUpdates(true);
+    it->geometryHeld = true;
+    // A change that isn't a new snap request never reaches quickTiled(), and
+    // a hold left behind would freeze the window where it is.
+    QTimer::singleShot(0, this, [this, held = QPointer<KWin::Window>(window)] {
+        if (held) {
+            releaseGeometry(held);
+        }
+    });
+}
+
+void Tiling::releaseGeometry(KWin::Window *window)
+{
+    auto it = m_tracked.find(window);
+    if (it == m_tracked.end() || !it->geometryHeld) {
+        return;
+    }
+    it->geometryHeld = false;
+    if (auto *x11 = qobject_cast<KWin::X11Window *>(window)) {
+        x11->blockGeometryUpdates(false);
+    }
+}
+
 // Windows key with Left or Right, or a drag to a screen edge, asks KWin to
 // snap the window. In a layout that moves it one place that way instead.
 void Tiling::quickTiled(KWin::Window *window)
 {
+    const auto release = qScopeGuard([this, window] {
+        releaseGeometry(window);
+    });
     if (m_applying || window->isInteractiveMove() || !takesPart(window)) {
         return;
     }
@@ -1250,11 +1299,30 @@ void Tiling::swapWith(KWin::Window *window, int direction)
     // stacked in it, as in niri.
     if (a.kind == Kind::Emerge) {
         const int c = a.strip.columns.value(a.order.indexOf(window), -1);
-        const int target = c + direction;
+        if (c < 0) {
+            return;
+        }
+        // Only columns with windows in the layout are shown: a column whose
+        // windows are all minimised (or otherwise out) collapses out of the
+        // visible strip. Step past such columns to the next column that is
+        // shown, otherwise the window only swaps with a hidden column and
+        // seemingly does not move at all.
+        int target = c + direction;
+        while (target >= 0 && target < a.strip.widths.size()) {
+            bool shown = false;
+            for (int i = 0; i < a.order.size() && !shown; ++i) {
+                KWin::Window *w = a.order[i];
+                shown = w && takesPart(w) && a.strip.columns.value(i, -1) == target;
+            }
+            if (shown) {
+                break;
+            }
+            target += direction;
+        }
         // At the end of the strip there is nowhere to move: requestTile(nullptr)
         // in quickTiled() already put the window back in its own slot, so
         // leave it there without relaying out (no jump at the edge).
-        if (c < 0 || target < 0 || target >= a.strip.widths.size()) {
+        if (target < 0 || target >= a.strip.widths.size()) {
             return;
         }
         // A swap that also slides the view is animated in two layers by

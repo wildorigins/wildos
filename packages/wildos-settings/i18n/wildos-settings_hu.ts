@@ -18576,8 +18576,8 @@
             <translation>Már kész. Megakadályozza, hogy bárki elolvassa a kikapcsolt állapotban elvitt számítógépet</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Egy lemez helyben titkosítása még nem érhető el</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>A Fokozott védelem alatt kapcsolhatja be</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18634,10 +18634,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>A titkosítás kikapcsolásához válassza a Csak otthoni számítógép lehetőséget Az Ön igényei lépésben.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Egy lemez helyben titkosítása még nem érhető el.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

@@ -18606,8 +18606,8 @@
             <translation>Уже сделано. Не даёт прочитать компьютер, украденный выключенным</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Шифрование диска на месте пока недоступно</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Шифрование можно включить в разделе «Расширенная защита»</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18664,10 +18664,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Чтобы отключить шифрование, выберите «Просто домашний компьютер» в разделе «Ваши потребности».</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Шифрование диска на месте пока недоступно.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

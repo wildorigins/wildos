@@ -91,7 +91,8 @@ private:
     void normalise();
     void lineUp();
     void switchOn(const KScreen::OutputPtr &output);
-    void mirror(const KScreen::OutputPtr &replica, const KScreen::OutputPtr &source);
+    void mirror(const KScreen::OutputPtr &replica, const KScreen::OutputPtr &source, bool keepMode = false);
+    void followDuplicate(const KScreen::OutputPtr &changed, bool scaled);
     QPoint snapped(const KScreen::OutputPtr &moving, const QPoint &dest, int threshold) const;
     void stopCountdown();
 

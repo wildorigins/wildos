@@ -1,3 +1,10 @@
+wildos-settings (0.1.417) trixie; urgency=medium
+
+  * Duplicated screens stay in step when one of them is changed (#962).
+  * Protect this PC says where disk encryption is turned on.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 23:23:11 +0000
+
 wildos-settings (0.1.416) trixie; urgency=medium
 
   * wildos-access show on-screen-keyboard brings the keyboard up.

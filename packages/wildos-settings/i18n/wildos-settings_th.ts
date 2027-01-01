@@ -18576,8 +18576,8 @@
             <translation>ทำแล้ว ป้องกันไม่ให้ใครอ่านพีซีที่เอาไปขณะปิดเครื่องอยู่</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>ยังเข้ารหัสดิสก์ในที่เดิมไม่ได้</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>คุณเปิดได้ที่ “การป้องกันขั้นสูง”</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18634,10 +18634,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>หากต้องการปิดการเข้ารหัส ให้เลือกแค่พีซีในบ้านในความต้องการของคุณ</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>ยังเข้ารหัสดิสก์ในที่เดิมไม่ได้</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

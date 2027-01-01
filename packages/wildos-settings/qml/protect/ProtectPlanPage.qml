@@ -63,7 +63,7 @@ ProtectPage {
     function subtitle(step) {
         switch (step) {
         case "encryption": return wizard.encrypted ? qsTr("Already done. Stops anyone reading a PC they took switched off")
-                                                   : qsTr("Encrypting a disk in place isn't available yet");
+                                                   : qsTr("You can turn it on under Advanced protection");
         case "secure-boot": return qsTr("Stops start-up files being swapped while you're away");
         case "yubikey": return qsTr("Needs the key and your memory together, not just one");
         case "tpm-pin": return wizard.has("yubikey") ? qsTr("TPM plus PIN as your second way in, if the key is lost")
@@ -89,7 +89,7 @@ ProtectPage {
     }
 
     function time(r) {
-        if (r.step === "encryption") return wizard.encrypted ? qsTr("Nothing to do") : qsTr("Not available");
+        if (r.step === "encryption") return wizard.encrypted ? qsTr("Nothing to do") : "";
         if (r.blocked === "no-tpm") return qsTr("No TPM chip");
         if (r.blocked === "no-uefi") return qsTr("Not available");
         if (r.done) return qsTr("Already done");
@@ -99,7 +99,7 @@ ProtectPage {
 
     function blockedReason(r) {
         if (r.step === "encryption") return wizard.encrypted ? qsTr("To turn encryption off, choose Just a home PC in Your needs.")
-                                                             : qsTr("Encrypting a disk in place isn't available yet.");
+                                                             : qsTr("You can turn it on under Advanced protection");
         if (r.blocked === "no-tpm") return qsTr("This PC has no TPM chip.");
         if (r.blocked === "no-uefi") return qsTr("This PC started the old way (legacy BIOS), which has no Secure Boot.");
         return "";

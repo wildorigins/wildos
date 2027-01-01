@@ -493,7 +493,7 @@ void Displays::switchOn(const OutputPtr &output)
 // kcm_kscreen's setReplicationSourceIndex: the copy takes the mode nearest
 // the source's shape and is scaled and placed so it shows exactly the
 // source's part of the desktop.
-void Displays::mirror(const OutputPtr &replica, const OutputPtr &source)
+void Displays::mirror(const OutputPtr &replica, const OutputPtr &source, bool keepMode)
 {
     const ModePtr sourceMode = source->currentMode();
     if (!sourceMode) {
@@ -516,7 +516,7 @@ void Displays::mirror(const OutputPtr &replica, const OutputPtr &source)
         }
     }
     ModePtr best = replica->currentMode();
-    if (!fitting.isEmpty()) {
+    if (!fitting.isEmpty() && !(keepMode && best)) {
         std::sort(fitting.begin(), fitting.end(), [](const ModePtr &a, const ModePtr &b) {
             return a->size().width() < b->size().width();
         });
@@ -545,6 +545,38 @@ void Displays::mirror(const OutputPtr &replica, const OutputPtr &source)
     replica->setExplicitLogicalSize(QSizeF(m_config->logicalSizeForOutputInt(*replica)));
     replica->setReplicationSource(source->id());
     replica->setPos(source->pos() + offset);
+}
+
+// Duplicated screens have to go on showing the same part of the desktop when
+// one of them changes. Left alone, the others can end up covering more than
+// the main screen, and the desktop then drops the main one as a copy and
+// puts the taskbar where only the other screens have room for it.
+void Displays::followDuplicate(const OutputPtr &changed, bool scaled)
+{
+    const auto on = enabledOutputs();
+    OutputPtr source = changed;
+    for (const OutputPtr &output : on) {
+        if (output->priority() == 1) {
+            source = output;
+        }
+    }
+    if (scaled && source->id() != changed->id() && source->currentMode()) {
+        // A scale picked on a copy is meant for the picture they share.
+        const QSize mode = source->currentMode()->size();
+        const int width = source->isHorizontal() ? mode.width() : mode.height();
+        const int shared = m_config->logicalSizeForOutputInt(*changed).width();
+        if (shared > 0) {
+            source->setScale(std::clamp(std::round(width * 120.0 / shared) / 120.0, 0.5, 3.0));
+            source->setExplicitLogicalSize(QSizeF(m_config->logicalSizeForOutputInt(*source)));
+        }
+    }
+    source->setReplicationSource(0);
+    for (const OutputPtr &output : on) {
+        if (output->id() != source->id()) {
+            mirror(output, source, true);
+        }
+    }
+    normalise();
 }
 
 QPoint Displays::snapped(const OutputPtr &moving, const QPoint &dest, int threshold) const
@@ -665,10 +697,15 @@ void Displays::setResolution(int id, const QString &size)
         return;
     }
     const ConfigPtr before = m_config->clone();
+    const bool duplicated = m_arrangement == QLatin1String("duplicate");
     const QSize oldSize = target->explicitLogicalSizeInt();
     target->setCurrentModeId(mode->id());
     target->setSize(mode->size());
-    resize(target, oldSize);
+    if (duplicated) {
+        followDuplicate(target, false);
+    } else {
+        resize(target, oldSize);
+    }
     refresh();
     preview(before);
     apply();
@@ -706,9 +743,14 @@ void Displays::setScale(int id, double scale)
     if (qFuzzyCompare(target->scale(), scale)) {
         return;
     }
+    const bool duplicated = m_arrangement == QLatin1String("duplicate");
     const QSize oldSize = target->explicitLogicalSizeInt();
     target->setScale(scale);
-    resize(target, oldSize);
+    if (duplicated) {
+        followDuplicate(target, true);
+    } else {
+        resize(target, oldSize);
+    }
     refresh();
     apply();
 }
@@ -722,9 +764,14 @@ void Displays::setRotation(int id, int rotation)
         || target->rotation() == value) {
         return;
     }
+    const bool duplicated = m_arrangement == QLatin1String("duplicate");
     const QSize oldSize = target->explicitLogicalSizeInt();
     target->setRotation(value);
-    resize(target, oldSize);
+    if (duplicated) {
+        followDuplicate(target, false);
+    } else {
+        resize(target, oldSize);
+    }
     refresh();
     apply();
 }

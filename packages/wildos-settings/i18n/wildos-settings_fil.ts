@@ -18591,8 +18591,8 @@
             <translation>Tapos na. Pinipigilan ang sinuman na basahin ang PC na kinuha nila habang nakapatay</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Hindi pa available ang pag-encrypt ng disk nang hindi binubura</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Mai-on mo ito sa Advanced protection</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18649,10 +18649,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Para i-off ang encryption, piliin ang Home PC lang sa Mga pangangailangan mo.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Hindi pa available ang pag-encrypt ng disk nang hindi binubura.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

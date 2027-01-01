@@ -18591,8 +18591,8 @@
             <translation>Già fatto. Impedisce a chiunque di leggere un PC preso mentre era spento</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>La crittografia di un disco già in uso non è ancora disponibile</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Puoi attivarla in Protezione avanzata</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18649,10 +18649,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Per disattivare la crittografia, scegli Solo un PC di casa in Le tue esigenze.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>La crittografia di un disco già in uso non è ancora disponibile.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

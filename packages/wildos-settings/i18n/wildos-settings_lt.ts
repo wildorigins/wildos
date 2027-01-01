@@ -18606,8 +18606,8 @@
             <translation>Jau atlikta. Neleidžia niekam perskaityti išjungto paimto kompiuterio</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Disko šifravimas vietoje kol kas negalimas</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Galite jį įjungti skiltyje Išplėstinė apsauga</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18664,10 +18664,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Norėdami išjungti šifravimą, skiltyje Jūsų poreikiai pasirinkite Tiesiog namų kompiuteris.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Disko šifravimas vietoje kol kas negalimas.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

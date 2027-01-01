@@ -108,6 +108,9 @@ private:
         // Off the view of a scrolling strip: past its screen's edge, or
         // parked below every screen where another screen would show it.
         bool parked = false;
+        // X11 geometry updates are held while a quick tile request is turned
+        // into a layout move.
+        bool geometryHeld = false;
         QList<QMetaObject::Connection> connections;
     };
 
@@ -140,6 +143,8 @@ private:
     void moveFinished(KWin::Window *window);
     void resizeFinished(KWin::Window *window);
     void quickTiled(KWin::Window *window);
+    void holdGeometry(KWin::Window *window);
+    void releaseGeometry(KWin::Window *window);
     void swapWith(KWin::Window *window, int direction);
     void focusNeighbour(int direction);
     void makeMain();

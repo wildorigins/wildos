@@ -18576,8 +18576,8 @@
             <translation>이미 완료됨. 꺼진 상태로 가져간 PC를 아무도 읽지 못하게 합니다</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>디스크를 그대로 암호화하는 기능은 아직 제공되지 않습니다</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>고급 보호에서 켤 수 있습니다</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18634,10 +18634,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>암호화를 끄려면 내 요구 사항에서 그냥 가정용 PC를 선택하세요.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>디스크를 그대로 암호화하는 기능은 아직 제공되지 않습니다.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

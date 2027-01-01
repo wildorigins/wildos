@@ -18576,8 +18576,8 @@
             <translation>Đã xong. Ngăn bất kỳ ai đọc PC mà họ lấy khi đang tắt</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Chưa hỗ trợ mã hóa ổ đĩa tại chỗ</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Bạn có thể bật trong "Bảo vệ nâng cao"</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18634,10 +18634,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Để tắt mã hóa, hãy chọn Chỉ là PC ở nhà trong Nhu cầu của bạn.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Chưa hỗ trợ mã hóa ổ đĩa tại chỗ.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

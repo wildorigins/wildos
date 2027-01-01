@@ -18606,8 +18606,8 @@
             <translation>Deja făcut. Împiedică pe oricine să citească un PC luat cât era oprit</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Criptarea unui disc pe loc nu este încă disponibilă</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Puteți activa criptarea în Protecție avansată</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18664,10 +18664,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Pentru a dezactiva criptarea, alegeți Doar un PC de acasă în Nevoile dvs.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Criptarea unui disc pe loc nu este încă disponibilă.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

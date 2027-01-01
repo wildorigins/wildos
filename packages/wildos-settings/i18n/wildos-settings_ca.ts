@@ -18591,8 +18591,8 @@
             <translation>Ja fet. Impedeix que algú llegeixi un PC que s'ha endut apagat</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Encara no es pot xifrar un disc sense reinstal·lar</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Pots activar-lo a «Protecció avançada»</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18649,10 +18649,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Per desactivar el xifratge, tria Només un PC de casa a Les teves necessitats.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Encara no es pot xifrar un disc sense reinstal·lar.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

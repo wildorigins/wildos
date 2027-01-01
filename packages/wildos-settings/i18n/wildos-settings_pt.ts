@@ -18591,8 +18591,8 @@
             <translation>Já feito. Impede que alguém leia um PC que levou desligado</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Ainda não é possível encriptar um disco no próprio local</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Pode ativar a encriptação em Proteção avançada</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18649,10 +18649,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Para desativar a encriptação, escolha Só um PC de casa em As suas necessidades.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Ainda não é possível encriptar um disco no próprio local.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

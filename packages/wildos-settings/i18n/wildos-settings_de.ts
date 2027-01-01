@@ -18591,8 +18591,8 @@
             <translation>Bereits erledigt. Verhindert, dass jemand einen ausgeschaltet mitgenommenen PC ausliest</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Eine Festplatte direkt zu verschlüsseln ist noch nicht möglich</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Sie können sie unter „Erweiterter Schutz“ einschalten</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18649,10 +18649,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Um die Verschlüsselung auszuschalten, wählen Sie unter Ihr Bedarf „Nur ein PC für zu Hause“.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Eine Festplatte direkt zu verschlüsseln ist noch nicht möglich.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

@@ -1,3 +1,11 @@
+wildos-shell (0.1.168) trixie; urgency=medium
+
+  * Arranged windows skip minimised ones when they swap places (#960, 6y6oH).
+  * Older apps are told once about a move instead of at every step (#961,
+    6y6oH).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 23:23:11 +0000
+
 wildos-shell (0.1.167) trixie; urgency=medium
 
   * Enter follows a sign-in code that was typed for you, unless the page goes on

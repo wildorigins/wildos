@@ -18591,8 +18591,8 @@
             <translation>ஏற்கெனவே முடிந்தது. அணைந்த நிலையில் எடுத்த கணினியை யாரும் படிக்க முடியாது</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>வட்டை அதே இடத்தில் குறியாக்குவது இன்னும் கிடைக்கவில்லை</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>“மேம்பட்ட பாதுகாப்பு” என்பதில் இதை இயக்கலாம்</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18649,10 +18649,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>குறியாக்கத்தை அணைக்க, உங்கள் தேவைகள் இல் வீட்டுக் கணினி மட்டும் என்பதைத் தேர்வுசெய்யவும்.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>வட்டை அதே இடத்தில் குறியாக்குவது இன்னும் கிடைக்கவில்லை.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

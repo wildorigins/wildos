@@ -18576,8 +18576,8 @@
             <translation>Sudah selesai. Mencegah siapa pun membaca PC yang diambil dalam keadaan mati</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Mengenkripsi disk di tempat belum tersedia</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Anda dapat mengaktifkannya di Perlindungan lanjutan</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18634,10 +18634,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Untuk menonaktifkan enkripsi, pilih Hanya PC rumah di Kebutuhan Anda.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Mengenkripsi disk di tempat belum tersedia.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

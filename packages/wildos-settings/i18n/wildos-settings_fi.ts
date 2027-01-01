@@ -18591,8 +18591,8 @@
             <translation>Jo tehty. Estää ketään lukemasta tietokonetta, jonka hän vei sammutettuna</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Levyn salaaminen paikallaan ei ole vielä saatavilla</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Voit ottaa sen käyttöön kohdassa ”Lisäsuojaus”</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18649,10 +18649,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Jos haluat poistaa salauksen käytöstä, valitse Tarpeesi-kohdassa Vain kotikone.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Levyn salaaminen paikallaan ei ole vielä saatavilla.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

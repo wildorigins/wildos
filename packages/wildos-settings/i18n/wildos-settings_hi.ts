@@ -18591,8 +18591,8 @@
             <translation>पहले से हो चुका है। बंद हालत में ले जाए गए PC को कोई नहीं पढ़ सकता</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>डिस्क को उसी जगह एन्क्रिप्ट करना अभी उपलब्ध नहीं है</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>आप इसे उन्नत सुरक्षा में चालू कर सकते हैं</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18649,10 +18649,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>एन्क्रिप्शन बंद करने के लिए, आपकी ज़रूरतें में बस एक घरेलू PC चुनें।</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>डिस्क को उसी जगह एन्क्रिप्ट करना अभी उपलब्ध नहीं है।</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

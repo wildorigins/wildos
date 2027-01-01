@@ -18591,8 +18591,8 @@
             <translation>Allerede gjort. Forhindrer, at nogen læser en pc, de tog, mens den var slukket</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Kryptering af en disk på stedet er ikke tilgængelig endnu</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Du kan slå det til under »Avanceret beskyttelse«</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18649,10 +18649,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Vælg Bare en hjemme-pc under Dine behov for at slå kryptering fra.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Kryptering af en disk på stedet er ikke tilgængelig endnu.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

@@ -18606,8 +18606,8 @@
             <translation>Već gotovo. Sprječava da itko čita računalo koje je uzeo isključeno</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Šifriranje diska na mjestu još nije dostupno</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Možete ga uključiti u odjeljku Napredna zaštita</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18664,10 +18664,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Za isključivanje šifriranja odaberite Samo kućno računalo u Vašim potrebama.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Šifriranje diska na mjestu još nije dostupno.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

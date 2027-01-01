@@ -18606,8 +18606,8 @@
             <translation>Jau izdarīts. Neļauj nevienam izlasīt datoru, kas paņemts izslēgts</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Diska šifrēšana uz vietas vēl nav pieejama</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Varat to ieslēgt sadaļā Papildu aizsardzība</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18664,10 +18664,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Lai izslēgtu šifrēšanu, sadaļā Jūsu vajadzības izvēlieties Tikai mājas dators.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Diska šifrēšana uz vietas vēl nav pieejama.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

@@ -18576,8 +18576,8 @@
             <translation>Sudah selesai. Menghalang sesiapa daripada membaca PC yang diambil semasa dimatikan</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Menyulitkan cakera di tempatnya belum tersedia</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Anda boleh menghidupkan penyulitan dalam Perlindungan lanjutan</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18634,10 +18634,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Untuk mematikan penyulitan, pilih PC rumah sahaja dalam Keperluan anda.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Menyulitkan cakera di tempatnya belum tersedia.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

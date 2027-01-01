@@ -18591,8 +18591,8 @@
             <translation>ఇప్పటికే పూర్తయింది. ఆఫ్‌లో ఉన్నప్పుడు తీసుకెళ్లిన PCని ఎవరూ చదవకుండా ఆపుతుంది</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>ఉన్న డిస్క్‌ను అక్కడికక్కడే ఎన్‌క్రిప్ట్ చేయడం ఇంకా అందుబాటులో లేదు</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>మీరు దీన్ని “అధునాతన రక్షణ”లో ఆన్ చేయవచ్చు</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18649,10 +18649,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>ఎన్‌క్రిప్షన్‌ను ఆఫ్ చేయడానికి, మీ అవసరాలు దశలో కేవలం ఇంటి PC ఎంచుకోండి.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>ఉన్న డిస్క్‌ను అక్కడికక్కడే ఎన్‌క్రిప్ట్ చేయడం ఇంకా అందుబాటులో లేదు.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

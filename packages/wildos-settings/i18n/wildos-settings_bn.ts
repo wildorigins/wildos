@@ -18591,8 +18591,8 @@
             <translation>ইতিমধ্যে হয়ে গেছে। বন্ধ অবস্থায় নিয়ে যাওয়া পিসি কাউকে পড়তে দেয় না</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>যেখানে আছে সেখানেই ডিস্ক এনক্রিপ্ট করা এখনও উপলভ্য নয়</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>আপনি "উন্নত সুরক্ষা" থেকে এটি চালু করতে পারেন</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18649,10 +18649,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>এনক্রিপশন বন্ধ করতে আপনার প্রয়োজনে শুধু একটি বাড়ির পিসি বেছে নিন।</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>যেখানে আছে সেখানেই ডিস্ক এনক্রিপ্ট করা এখনও উপলভ্য নয়।</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>

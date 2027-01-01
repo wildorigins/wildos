@@ -18591,8 +18591,8 @@
             <translation>Έχει ήδη γίνει. Εμποδίζει οποιονδήποτε να διαβάσει έναν υπολογιστή που πήρε απενεργοποιημένο</translation>
         </message>
         <message>
-            <source>Encrypting a disk in place isn't available yet</source>
-            <translation>Η κρυπτογράφηση ενός δίσκου επιτόπου δεν είναι ακόμη διαθέσιμη</translation>
+            <source>You can turn it on under Advanced protection</source>
+            <translation>Μπορείτε να την ενεργοποιήσετε στη «Σύνθετη προστασία»</translation>
         </message>
         <message>
             <source>Stops start-up files being swapped while you're away</source>
@@ -18649,10 +18649,6 @@
         <message>
             <source>To turn encryption off, choose Just a home PC in Your needs.</source>
             <translation>Για να απενεργοποιήσετε την κρυπτογράφηση, επιλέξτε Απλώς οικιακός υπολογιστής στις Ανάγκες σας.</translation>
-        </message>
-        <message>
-            <source>Encrypting a disk in place isn't available yet.</source>
-            <translation>Η κρυπτογράφηση ενός δίσκου επιτόπου δεν είναι ακόμη διαθέσιμη.</translation>
         </message>
         <message>
             <source>This PC has no TPM chip.</source>
