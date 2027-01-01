@@ -1,0 +1,23 @@
+. /q/deb/appfix/elapsed.inc
+# The 3D view's render nodes no longer carry their place in the scene; the nodes themselves do.
+e=src/tools/qmlpuppet/qmlpuppet/editor3d
+sed -i -e 's/cameraNode->getDirection()/QSSGRenderNode::getDirection(m_view3D->camera()->sceneTransform())/' -e 's/static_cast<QSSGRenderCamera \*>(renderCamera)->getDirection()/QSSGRenderNode::getDirection(m_view3D->camera()->sceneTransform())/' $e/mousearea3d.cpp
+sed -i 's/renderModel->globalTransform\.map/model->sceneTransform().map/' $e/generalhelper.cpp
+sed -i 's/data_ptr->d_ptr()->ref_/data_ptr.d_ptr()->ref_/' src/libs/utils/stringtable.cpp
+python3 - <<'P'
+p='src/tools/qmlpuppet/qmlpuppet/editor3d/selectionboxgeometry.cpp'; s=open(p).read()
+a='''            if (targetRN->parent) {
+                targetRN->parent->calculateGlobalVariables();
+                m = targetRN->parent->globalTransform;
+            }
+'''
+b='''            if (auto parent = m_targetNode->parentNode())
+                m = parent->sceneTransform();
+'''
+c='            rootRN->calculateGlobalVariables();\n'
+assert a in s and c in s
+open(p,'w').write(s.replace(a,b).replace(c,''))
+P
+sed -i 's/camera->calculateGlobalVariables(rect);/camera->calculateProjection(rect);/' $e/camerageometry.cpp
+# The list of a folder comes from beginEntryList alone now.
+sed -i '/QStringList entryList(QDir::Filters filters, const QStringList &filterNames) const final;/s/ final;/;/' src/libs/utils/fsengine/fsenginehandler.cpp

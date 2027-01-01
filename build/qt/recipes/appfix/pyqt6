@@ -1,0 +1,1 @@
+sed -i '/^ *\(Enter\|Leave\)EditFocus,$/d' sip/QtCore/qcoreevent.sip

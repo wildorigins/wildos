@@ -1,0 +1,24 @@
+python3 - <<'P'
+p='core/metaobjectregistry.cpp'; s=open(p).read()
+def sub(a,b):
+    global s
+    assert a in s, a
+    s=s.replace(a,b,1)
+# The helpers are plain structs of functions now, not classes with virtual ones.
+sub('struct MetaTypeCoreHelper final : public QMetaTypeModuleHelper','struct MetaTypeCoreHelper final')
+sub('const QtPrivate::QMetaTypeInterface *interfaceForType(int type) const override','static const QtPrivate::QMetaTypeInterface *interfaceForType(int type)')
+sub('Q_GLOBAL_STATIC(MetaTypeCoreHelper, qMetaTypeCoreHelper)\n\nstatic const QMetaTypeModuleHelper *qModuleHelperForType(int type)','static const QtPrivate::QMetaTypeInterface *interfaceForType(int type)')
+sub('return qMetaTypeCoreHelper;','return MetaTypeCoreHelper::interfaceForType(type);')
+sub('return qMetaTypeGuiHelper;','return qMetaTypeGuiHelper.interfaceForType(type);')
+sub('return qMetaTypeWidgetsHelper;','return qMetaTypeWidgetsHelper.interfaceForType(type);')
+sub('''    if (auto moduleHelper = qModuleHelperForType(type))
+        return moduleHelper->interfaceForType(type) != nullptr;
+    return false;''','    return interfaceForType(type) != nullptr;')
+open(p,'w').write(s)
+P
+python3 - <<'P'
+p='core/remoteviewserver.cpp'; s=open(p).read()
+a='    auto *mut = QMutableTouchEvent::from(&event);\n    mut->setTarget(m_eventReceiver);\n'
+assert a in s
+open(p,'w').write(s.replace(a,'    QMutableTouchEvent::setTarget(&event, m_eventReceiver);\n'))
+P

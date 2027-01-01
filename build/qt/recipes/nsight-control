@@ -1,0 +1,11 @@
+Package: wildos-nsight-qt
+Version: 1.0
+Architecture: amd64
+Maintainer: Wild OS Developers <dev@wildos.io>
+Depends: libqt6wlshellintegration6
+Provides: qt6-waylandclient-private-abi (= 6.8.2)
+Section: libs
+Priority: optional
+Description: Lets NVIDIA's Nsight tools stay installed
+ Debian's packages of Nsight Compute and Nsight Systems ask for the Qt 6.8 that
+ Debian has, but the tools bring a Qt of their own and use that.

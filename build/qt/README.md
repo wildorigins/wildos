@@ -19,7 +19,9 @@ To change the Qt or rebuild a part of it, for example for a security fix:
    LibreOffice with `office.sh`. Mount the work folder at `/q`, this repository
    at `/src`, and an empty folder for the package at `/w`. Every finished
    package goes into `deb/repo`, where the next one finds it.
-5. `tools/qt-set.sh make WORK/deb/repo`, and commit `set` and `packages`.
+5. Build Qt for Python with `pyside.sh`, as it has to be Qt's own version, and
+   `nsight-control` into an empty package, which lets NVIDIA's Nsight stay.
+6. `tools/qt-set.sh make WORK/deb/repo`, and commit `set` and `packages`.
 
 A rebuilt package needs a higher version than the published one. `one.sh` takes
 it in `R`.
