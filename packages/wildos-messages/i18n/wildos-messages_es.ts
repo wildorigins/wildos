@@ -1273,8 +1273,8 @@
             <translation>Rellenar códigos de inicio de sesión</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>El código que llega va directo a la casilla vacía en la que estás. Hay que cerrar y abrir Brave una vez después de activarlo</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>El código que llega va directo a la casilla vacía en la que estás. Después se pulsa Intro por ti. Hay que cerrar y abrir Brave una vez después de activarlo</translation>
         </message>
     </context>
     <context>

@@ -1277,8 +1277,8 @@
             <translation>Completează codurile de conectare</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Un cod primit ajunge direct în caseta goală în care vă aflați. Brave trebuie închis și deschis o dată după activare</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Un cod primit ajunge direct în caseta goală în care vă aflați. Apoi se apasă Enter în locul dvs. Brave trebuie închis și deschis o dată după activare</translation>
         </message>
     </context>
     <context>

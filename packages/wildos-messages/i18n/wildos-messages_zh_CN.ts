@@ -1269,8 +1269,8 @@
             <translation>自动填写登录验证码</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>收到的验证码会直接填入你所在的空白框。开启后需要关闭并重新打开一次 Brave</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>收到的验证码会直接填入你所在的空白框。随后会替你按下 Enter 键。开启后需要关闭并重新打开一次 Brave</translation>
         </message>
     </context>
     <context>

@@ -2,6 +2,8 @@ wildos-messages (0.1.16) trixie; urgency=medium
 
   * Fill in sign-in codes can't be turned on until the update is running. It
     says to sign out and back in first.
+  * Fill in sign-in codes says that it presses Enter too.
+  * A sign-in code is typed before its pop-up is shown.
 
  -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 22:12:42 +0000
 

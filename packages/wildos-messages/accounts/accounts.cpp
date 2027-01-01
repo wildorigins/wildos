@@ -315,11 +315,12 @@ void Accounts::onEvent(Messenger *messenger, const QJsonObject &event)
         Q_EMIT Received(conversation, text(message, "id"));
         const qint64 age = QDateTime::currentMSecsSinceEpoch() - qint64(message.value("time"_L1).toDouble());
         const bool open = std::any_of(m_open.cbegin(), m_open.cend(), [&conversation](const QString &one) { return one == conversation; });
-        if (!event.value("quiet"_L1).toBool() && !text(message, "kind").startsWith("note-"_L1) && m_show != "none"_L1 && !open && age < Recent) {
-            popUp(conversation, message);
-        }
+        // Before the pop-up, which waits for the desktop to draw it.
         if (m_fill && age < Recent && !text(message, "code").isEmpty()) {
             fillIn(conversation, text(message, "code"));
+        }
+        if (!event.value("quiet"_L1).toBool() && !text(message, "kind").startsWith("note-"_L1) && m_show != "none"_L1 && !open && age < Recent) {
+            popUp(conversation, message);
         }
     } else if (type == "failed"_L1) {
         const bool open = std::any_of(m_open.cbegin(), m_open.cend(), [&conversation](const QString &one) { return one == conversation; });

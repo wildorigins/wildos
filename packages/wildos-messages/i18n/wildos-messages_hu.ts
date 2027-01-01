@@ -1269,8 +1269,8 @@
             <translation>Bejelentkezési kódok beírása</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Az érkező kód egyenesen abba az üres mezőbe kerül, amelyben éppen van. Bekapcsolás után a Brave-et egyszer be kell zárni és újra megnyitni</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Az érkező kód egyenesen abba az üres mezőbe kerül, amelyben éppen van. Ezután az Enter lenyomása is megtörténik Ön helyett. Bekapcsolás után a Brave-et egyszer be kell zárni és újra megnyitni</translation>
         </message>
     </context>
     <context>

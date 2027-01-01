@@ -1273,8 +1273,8 @@
             <translation>సైన్-ఇన్ కోడ్‌లను నింపు</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>వచ్చిన కోడ్ మీరు ఉన్న ఖాళీ పెట్టెలోకి నేరుగా వెళ్తుంది. దీన్ని ఆన్ చేసిన తర్వాత Brave ను ఒకసారి మూసి తెరవాలి</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>వచ్చిన కోడ్ మీరు ఉన్న ఖాళీ పెట్టెలోకి నేరుగా వెళ్తుంది. తర్వాత మీ కోసం Enter నొక్కబడుతుంది. దీన్ని ఆన్ చేసిన తర్వాత Brave ను ఒకసారి మూసి తెరవాలి</translation>
         </message>
     </context>
     <context>

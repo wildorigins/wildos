@@ -1273,8 +1273,8 @@
             <translation>সাইন-ইন কোড বসিয়ে দিন</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>কোনো কোড এলে তা সরাসরি আপনি যে খালি ঘরে আছেন সেখানে বসে যায়। এটি চালু করার পর Brave একবার বন্ধ করে খুলতে হবে</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>কোনো কোড এলে তা সরাসরি আপনি যে খালি ঘরে আছেন সেখানে বসে যায়। তারপর আপনার হয়ে Enter চাপা হয়। এটি চালু করার পর Brave একবার বন্ধ করে খুলতে হবে</translation>
         </message>
     </context>
     <context>

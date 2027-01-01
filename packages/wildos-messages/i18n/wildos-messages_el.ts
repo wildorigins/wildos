@@ -1273,8 +1273,8 @@
             <translation>Συμπλήρωση κωδικών σύνδεσης</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Ο κωδικός που έρχεται μπαίνει κατευθείαν στο κενό πεδίο όπου βρίσκεστε. Το Brave πρέπει να κλείσει και να ανοίξει μία φορά αφού το ενεργοποιήσετε</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Ο κωδικός που έρχεται μπαίνει κατευθείαν στο κενό πεδίο όπου βρίσκεστε. Μετά πατιέται το Enter για εσάς. Το Brave πρέπει να κλείσει και να ανοίξει μία φορά αφού το ενεργοποιήσετε</translation>
         </message>
     </context>
     <context>

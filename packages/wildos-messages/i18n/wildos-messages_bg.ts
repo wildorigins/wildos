@@ -1273,8 +1273,8 @@
             <translation>Попълване на кодовете за вход</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Полученият код отива направо в празното поле, в което сте. След включване затворете и отворете Brave веднъж</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Полученият код отива направо в празното поле, в което сте. След това Enter се натиска вместо вас. След включване затворете и отворете Brave веднъж</translation>
         </message>
     </context>
     <context>

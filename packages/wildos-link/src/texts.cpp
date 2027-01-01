@@ -440,11 +440,13 @@ void Texts::onMessages(const QString &deviceId, const QJsonObject &body)
         }
         recount(c);
         Q_EMIT Received(c.id, id);
+        // Before the pop-up, which waits for the desktop to draw it.
+        if (m_fill && !text(merged, "code").isEmpty()) {
+            qInfo("wildos-link: a sign-in code came %.1f s after it was sent, %s", double(now() - date) / 1000, live ? "as it arrived" : "from the phone's list");
+            fillIn(c.id, text(merged, "code"));
+        }
         if (!c.muted && m_show != "none"_L1 && !m_open.values().contains(c.id)) {
             popUp(c, merged);
-        }
-        if (m_fill && !text(merged, "code").isEmpty()) {
-            fillIn(c.id, text(merged, "code"));
         }
     }
     // The end of what was asked for, said by the phone or told by it having
@@ -1659,8 +1661,11 @@ void Texts::fillIn(const QString &conversation, const QString &code)
     call.setAutoStartService(false);
     // It waits a while for the page that asks for the code.
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call, 90 * 1000), this);
-    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, conversation](QDBusPendingCallWatcher *done) {
-        if (const QDBusPendingReply<bool> reply = *done; reply.isValid() && reply.value()) {
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, conversation, asked = now()](QDBusPendingCallWatcher *done) {
+        const QDBusPendingReply<bool> reply = *done;
+        const bool typed = reply.isValid() && reply.value();
+        qInfo("wildos-link: the sign-in code was %s after %.1f s", typed ? "typed" : "not typed", double(now() - asked) / 1000);
+        if (typed) {
             MarkRead(conversation, true);
         }
         done->deleteLater();

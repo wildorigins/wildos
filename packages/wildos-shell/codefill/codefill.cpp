@@ -19,6 +19,10 @@
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
 
+#include <linux/input-event-codes.h>
+
+#include <utility>
+
 using namespace std::chrono_literals;
 
 namespace WildOS
@@ -29,11 +33,14 @@ namespace
 const QString service = QStringLiteral("org.wildos.CodeFill");
 const QString path = QStringLiteral("/org/wildos/CodeFill");
 constexpr auto patience = 60s;
-constexpr auto between = 300ms;
+constexpr auto between = 100ms;
 // A page moves the cursor on to its next box after each character, and says
 // so a moment later.
 constexpr auto perCharacter = 70ms;
 constexpr qint64 nextBoxMs = 800;
+// Many pages go on by themselves once the last character is in. Enter on top
+// of that would be a second answer.
+constexpr auto beforeEnter = 500ms;
 // The same text reaches each of a person's PCs. Only the one in use fills in.
 constexpr qint64 inUseMs = 2 * 60 * 1000;
 
@@ -70,6 +77,9 @@ CodeFill::CodeFill()
     connect(&m_look, &QTimer::timeout, this, &CodeFill::look);
     m_type.setInterval(perCharacter);
     connect(&m_type, &QTimer::timeout, this, &CodeFill::type);
+    m_enter.setSingleShot(true);
+    m_enter.setInterval(beforeEnter);
+    connect(&m_enter, &QTimer::timeout, this, &CodeFill::enter);
     KWin::input()->installInputEventSpy(this);
     QDBusConnection bus = QDBusConnection::sessionBus();
     bus.registerObject(path, this, QDBusConnection::ExportScriptableSlots);
@@ -91,16 +101,19 @@ void CodeFill::pointerMotion(KWin::PointerMotionEvent *)
 void CodeFill::pointerButton(KWin::PointerButtonEvent *)
 {
     m_lastUsed.start();
+    m_clicked = true;
 }
 
 void CodeFill::touchDown(qint32, const QPointF &, std::chrono::microseconds)
 {
     m_lastUsed.start();
+    m_clicked = true;
 }
 
 void CodeFill::keyboardKey(KWin::KeyboardKeyEvent *)
 {
     m_lastUsed.start();
+    m_enter.stop();
     // The person is typing it after all, or something else.
     if (m_type.isActive()) {
         end(false);
@@ -130,6 +143,7 @@ bool CodeFill::Fill(const QString &code)
     if (!m_code.isEmpty()) {
         end(false);
     }
+    m_enter.stop();
     setDelayedReply(true);
     m_call = message();
     m_code = code;
@@ -161,6 +175,7 @@ void CodeFill::look()
     m_look.stop();
     m_window = KWin::workspace()->activeWindow();
     m_boxless.invalidate();
+    m_clicked = false;
     m_type.start();
 }
 
@@ -183,8 +198,28 @@ void CodeFill::type()
     input->commitString(m_code.mid(m_typed, 1));
     input->done();
     if (++m_typed == m_code.size()) {
+        m_typedCode = m_code;
         end(true);
+        m_enter.start();
     }
+}
+
+void CodeFill::enter()
+{
+    const QString code = std::exchange(m_typedCode, {});
+    const KWin::TextInputV3Interface *input = box();
+    if (m_clicked || !input || !m_window || KWin::workspace()->activeWindow() != m_window || KWin::waylandServer()->isScreenLocked()
+        || KWin::input()->keyboardModifiers() != Qt::NoModifier) {
+        return;
+    }
+    const bool manyLines = input->contentHints().testFlag(KWin::TextInputContentHint::MultiLine);
+    if (!Box::takesEnter(kindOf(input), manyLines, input->surroundingText(), code, m_window->captionNormal())) {
+        return;
+    }
+    KWin::SeatInterface *seat = KWin::waylandServer()->seat();
+    seat->setTimestamp(std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch()));
+    seat->notifyKeyboardKey(KEY_ENTER, KWin::KeyboardKeyState::Pressed);
+    seat->notifyKeyboardKey(KEY_ENTER, KWin::KeyboardKeyState::Released);
 }
 
 void CodeFill::end(bool typed)

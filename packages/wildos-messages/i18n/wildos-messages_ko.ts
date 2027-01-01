@@ -1269,8 +1269,8 @@
             <translation>로그인 코드 자동 입력</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>도착한 코드가 커서가 있는 빈 칸에 바로 들어갑니다. 켠 뒤에 Brave를 한 번 닫았다가 열어야 합니다</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>도착한 코드가 커서가 있는 빈 칸에 바로 들어갑니다. 그런 다음 Enter 키도 대신 눌러 줍니다. 켠 뒤에 Brave를 한 번 닫았다가 열어야 합니다</translation>
         </message>
     </context>
     <context>

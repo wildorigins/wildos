@@ -1289,8 +1289,8 @@
             <translation>ملء رموز تسجيل الدخول</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>الرمز الذي يصل يُكتب مباشرة في الخانة الفارغة التي تقف عندها. يجب إغلاق Brave وفتحه مرة واحدة بعد تشغيل هذا الخيار</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>الرمز الذي يصل يُكتب مباشرة في الخانة الفارغة التي تقف عندها. ثم يُضغط Enter نيابةً عنك. يجب إغلاق Brave وفتحه مرة واحدة بعد تشغيل هذا الخيار</translation>
         </message>
     </context>
     <context>

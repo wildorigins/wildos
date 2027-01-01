@@ -40,6 +40,24 @@ private Q_SLOTS:
         QVERIFY(!Box::takesCode(Box::Words, {}, QStringLiteral("org.wildos.messages"), 0));
         QVERIFY(!Box::takesCode(Box::Figures, {}, QStringLiteral("Signal"), 0));
     }
+
+    void enter()
+    {
+        const QString code = QStringLiteral("482913");
+        const QString bank = QStringLiteral("Confirm your payment - Brave");
+        QVERIFY(Box::takesEnter(Box::Words, false, code, code, bank));
+        // A box for each character.
+        QVERIFY(Box::takesEnter(Box::Figures, false, QStringLiteral("3"), code, bank));
+        // The page emptied the box or went on to another.
+        QVERIFY(!Box::takesEnter(Box::Figures, false, {}, code, bank));
+        QVERIFY(!Box::takesEnter(Box::Words, false, QStringLiteral("Dear 482913"), code, bank));
+        QVERIFY(!Box::takesEnter(Box::Words, true, code, code, bank));
+        QVERIFY(!Box::takesEnter(Box::Other, false, code, code, bank));
+        QVERIFY(!Box::takesEnter(Box::Words, false, code, code, QStringLiteral("(2) WhatsApp - Brave")));
+        QVERIFY(!Box::takesEnter(Box::Words, false, code, code, QStringLiteral("Support chat - Brave")));
+        QVERIFY(Box::takesEnter(Box::Words, false, QStringLiteral("3"), code, QStringLiteral("Log in | Discord - Brave")));
+        QVERIFY(Box::takesEnter(Box::Words, false, code, code, QStringLiteral("Verify your email - Brave")));
+    }
 };
 
 QTEST_GUILESS_MAIN(CodeFillTest)

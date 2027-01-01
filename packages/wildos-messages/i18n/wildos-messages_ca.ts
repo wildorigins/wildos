@@ -1273,8 +1273,8 @@
             <translation>Omple els codis d'inici de sessió</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Un codi que arriba va directament al quadre buit on ets. Cal tancar i obrir Brave una vegada després d'activar-ho</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Un codi que arriba va directament al quadre buit on ets. Després es prem Retorn per tu. Cal tancar i obrir Brave una vegada després d'activar-ho</translation>
         </message>
     </context>
     <context>

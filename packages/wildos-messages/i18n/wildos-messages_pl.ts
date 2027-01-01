@@ -1277,8 +1277,8 @@
             <translation>Wpisuj kody logowania</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Kod, który nadejdzie, trafia od razu w puste pole, w którym jesteś. Po włączeniu trzeba raz zamknąć i otworzyć Brave</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Kod, który nadejdzie, trafia od razu w puste pole, w którym jesteś. Potem Enter jest naciskany za Ciebie. Po włączeniu trzeba raz zamknąć i otworzyć Brave</translation>
         </message>
     </context>
     <context>

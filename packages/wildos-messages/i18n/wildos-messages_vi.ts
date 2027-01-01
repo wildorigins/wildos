@@ -1269,8 +1269,8 @@
             <translation>Điền mã đăng nhập</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Mã gửi đến sẽ vào thẳng ô trống bạn đang ở. Cần đóng và mở lại Brave một lần sau khi bật</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Mã gửi đến sẽ vào thẳng ô trống bạn đang ở. Sau đó Enter được nhấn giúp bạn. Cần đóng và mở lại Brave một lần sau khi bật</translation>
         </message>
     </context>
     <context>

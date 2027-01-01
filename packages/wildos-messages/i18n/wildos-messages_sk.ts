@@ -1277,8 +1277,8 @@
             <translation>Vypĺňať prihlasovacie kódy</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Kód, ktorý príde, sa zapíše rovno do prázdneho poľa, v ktorom ste. Po zapnutí treba Brave raz zavrieť a otvoriť</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Kód, ktorý príde, sa zapíše rovno do prázdneho poľa, v ktorom ste. Potom sa za vás stlačí Enter. Po zapnutí treba Brave raz zavrieť a otvoriť</translation>
         </message>
     </context>
     <context>

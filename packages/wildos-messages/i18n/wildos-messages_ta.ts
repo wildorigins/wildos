@@ -1273,8 +1273,8 @@
             <translation>உள்நுழைவுக் குறியீடுகளை நிரப்பு</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>வரும் குறியீடு நீங்கள் இருக்கும் காலிப் பெட்டியில் நேரடியாகச் சேரும். இதை இயக்கிய பின் Brave ஐ ஒருமுறை மூடித் திறக்க வேண்டும்</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>வரும் குறியீடு நீங்கள் இருக்கும் காலிப் பெட்டியில் நேரடியாகச் சேரும். பிறகு உங்களுக்காக Enter அழுத்தப்படும். இதை இயக்கிய பின் Brave ஐ ஒருமுறை மூடித் திறக்க வேண்டும்</translation>
         </message>
     </context>
     <context>

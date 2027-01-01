@@ -1273,8 +1273,8 @@
             <translation>Fyll inn påloggingskoder</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>En kode som kommer, går rett inn i det tomme feltet du står i. Brave må lukkes og åpnes én gang etter at du slår på dette</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>En kode som kommer, går rett inn i det tomme feltet du står i. Deretter trykkes Enter for deg. Brave må lukkes og åpnes én gang etter at du slår på dette</translation>
         </message>
     </context>
     <context>

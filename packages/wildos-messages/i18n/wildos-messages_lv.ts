@@ -1277,8 +1277,8 @@
             <translation>Ierakstīt pierakstīšanās kodus</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Saņemtais kods nonāk tieši tukšajā lodziņā, kurā esat. Pēc ieslēgšanas Brave vienreiz jāaizver un jāatver</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Saņemtais kods nonāk tieši tukšajā lodziņā, kurā esat. Pēc tam jūsu vietā tiek nospiests Enter. Pēc ieslēgšanas Brave vienreiz jāaizver un jāatver</translation>
         </message>
     </context>
     <context>

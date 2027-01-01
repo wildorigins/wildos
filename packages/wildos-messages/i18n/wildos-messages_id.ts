@@ -1269,8 +1269,8 @@
             <translation>Isi kode masuk</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Kode yang tiba langsung masuk ke kotak kosong tempat Anda berada. Brave perlu ditutup dan dibuka sekali setelah ini diaktifkan</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Kode yang tiba langsung masuk ke kotak kosong tempat Anda berada. Setelah itu Enter ditekan untuk Anda. Brave perlu ditutup dan dibuka sekali setelah ini diaktifkan</translation>
         </message>
     </context>
     <context>

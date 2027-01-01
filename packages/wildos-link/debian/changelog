@@ -1,3 +1,10 @@
+wildos-link (0.1.15) trixie; urgency=medium
+
+  * A sign-in code is typed before its pop-up is shown.
+  * The log says how long a sign-in code took to come and to be typed.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 23:20:00 +0000
+
 wildos-link (0.1.14) trixie; urgency=medium
 
   * The texts of a phone linked to one PC can be on another linked PC too.

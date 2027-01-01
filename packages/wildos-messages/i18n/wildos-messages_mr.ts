@@ -1273,8 +1273,8 @@
             <translation>साइन-इन कोड भरा</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>येणारा कोड तुम्ही असलेल्या रिकाम्या चौकटीत थेट जातो. हे सुरू केल्यावर Brave एकदा बंद करून उघडावे लागेल</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>येणारा कोड तुम्ही असलेल्या रिकाम्या चौकटीत थेट जातो. त्यानंतर तुमच्यासाठी Enter दाबले जाते. हे सुरू केल्यावर Brave एकदा बंद करून उघडावे लागेल</translation>
         </message>
     </context>
     <context>

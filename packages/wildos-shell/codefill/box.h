@@ -64,4 +64,28 @@ inline bool takesCode(Kind kind, const QString &inIt, const QString &app, qint64
     return late == 0 || kind == Figures || (isBrowser(app) && late <= plainBoxMs);
 }
 
+// Chats on a web page, by the title of its window. Browsers say nothing that
+// tells a chat's box from one for a code.
+inline bool isChat(const QString &title)
+{
+    static const QRegularExpression known(
+        QStringLiteral("\\b(chats?|messages?|messaging|inbox|dms?)\\b|whatsapp|messenger|facebook|instagram|discord|telegram|slack|microsoft teams|skype|zoom|signal"
+                       "|element|matrix|mattermost|zulip|rocket\\.chat|linkedin|snapchat|viber|wechat|kakaotalk|twitch|gmail|outlook|chatgpt|claude|gemini|copilot"
+                       "|perplexity|deepseek|grok|mistral"),
+        QRegularExpression::CaseInsensitiveOption);
+    return known.match(title).hasMatch();
+}
+
+// Whether Enter may follow the code. inIt is what the box holds now: all of
+// the code, or its last character where each has a box of its own, which only
+// a page that asks for a code does. Anything else and the page has moved on by
+// itself. In a chat Enter would send the code to somebody.
+inline bool takesEnter(Kind kind, bool manyLines, const QString &inIt, const QString &code, const QString &title)
+{
+    if (code.isEmpty() || manyLines || kind == Terminal || kind == Other) {
+        return false;
+    }
+    return inIt == code.right(1) || (inIt == code && (kind == Figures || !isChat(title)));
+}
+
 }

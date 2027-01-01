@@ -8461,6 +8461,8 @@ put the code from my phone into the website
 stop copying codes from messages
 one time code autofill
 the sign-in code doesn't fill in
+press enter after the code is filled in
+continue by itself once the code is in
 turn off filling in codes
 
 [apps/messages#your-texts-on-another-pc]

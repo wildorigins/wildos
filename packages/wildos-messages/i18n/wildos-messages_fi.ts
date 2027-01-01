@@ -1273,8 +1273,8 @@
             <translation>Täytä kirjautumiskoodit</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Saapuva koodi menee suoraan tyhjään kenttään, jossa olet. Brave on suljettava ja avattava kerran tämän käyttöönoton jälkeen</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Saapuva koodi menee suoraan tyhjään kenttään, jossa olet. Sen jälkeen Enter painetaan puolestasi. Brave on suljettava ja avattava kerran tämän käyttöönoton jälkeen</translation>
         </message>
     </context>
     <context>

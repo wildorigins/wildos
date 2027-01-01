@@ -1273,8 +1273,8 @@
             <translation>Preencher códigos de login</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Um código que chega vai direto para a caixa vazia em que você está. É preciso fechar e abrir o Brave uma vez depois de ativar</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Um código que chega vai direto para a caixa vazia em que você está. Depois, a tecla Enter é pressionada para você. É preciso fechar e abrir o Brave uma vez depois de ativar</translation>
         </message>
     </context>
     <context>

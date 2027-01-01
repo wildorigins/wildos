@@ -1273,8 +1273,8 @@
             <translation>Aanmeldcodes invullen</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Een code die binnenkomt, gaat meteen in het lege vak waar je in staat. Brave moet na het inschakelen één keer worden gesloten en geopend</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Een code die binnenkomt, gaat meteen in het lege vak waar je in staat. Daarna wordt er voor je op Enter gedrukt. Brave moet na het inschakelen één keer worden gesloten en geopend</translation>
         </message>
     </context>
     <context>

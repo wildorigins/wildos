@@ -1277,8 +1277,8 @@
             <translation>Упиши кодове за пријаву</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Код који стигне иде право у празно поље у којем сте. Brave треба једном затворити и отворити након укључивања</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Код који стигне иде право у празно поље у којем сте. Затим се Enter притиска уместо вас. Brave треба једном затворити и отворити након укључивања</translation>
         </message>
     </context>
     <context>

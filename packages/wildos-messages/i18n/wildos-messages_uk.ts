@@ -1277,8 +1277,8 @@
             <translation>Вводити коди входу</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Код, що надійшов, одразу потрапляє в порожнє поле, де ви перебуваєте. Після ввімкнення Brave треба один раз закрити й відкрити</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Код, що надійшов, одразу потрапляє в порожнє поле, де ви перебуваєте. Потім Enter натискається за вас. Після ввімкнення Brave треба один раз закрити й відкрити</translation>
         </message>
     </context>
     <context>

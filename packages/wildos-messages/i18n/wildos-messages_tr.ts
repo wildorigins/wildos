@@ -1269,8 +1269,8 @@
             <translation>Oturum açma kodlarını doldur</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Gelen kod doğrudan bulunduğunuz boş kutuya yazılır. Bunu açtıktan sonra Brave'i bir kez kapatıp açmanız gerekir</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Gelen kod doğrudan bulunduğunuz boş kutuya yazılır. Ardından sizin için Enter'a basılır. Bunu açtıktan sonra Brave'i bir kez kapatıp açmanız gerekir</translation>
         </message>
     </context>
     <context>

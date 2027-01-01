@@ -1273,8 +1273,8 @@
             <translation>Inserisci i codici di accesso</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Un codice in arrivo va direttamente nella casella vuota in cui ti trovi. Brave va chiuso e riaperto una volta dopo l'attivazione</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Un codice in arrivo va direttamente nella casella vuota in cui ti trovi. Poi viene premuto Invio per te. Brave va chiuso e riaperto una volta dopo l'attivazione</translation>
         </message>
     </context>
     <context>

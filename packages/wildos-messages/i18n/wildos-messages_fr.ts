@@ -1273,8 +1273,8 @@
             <translation>Saisir les codes de connexion</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Un code reçu va directement dans la case vide où vous êtes. Il faut fermer et rouvrir Brave une fois après l'activation</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Un code reçu va directement dans la case vide où vous êtes. La touche Entrée est ensuite pressée pour vous. Il faut fermer et rouvrir Brave une fois après l'activation</translation>
         </message>
     </context>
     <context>

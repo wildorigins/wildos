@@ -1273,8 +1273,8 @@
             <translation>Ilagay ang mga sign-in code</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Ang dumating na code ay diretso sa walang lamang kahon kung nasaan ka. Kailangang isara at buksan nang isang beses ang Brave pagka-on nito</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Ang dumating na code ay diretso sa walang lamang kahon kung nasaan ka. Pagkatapos ay pinipindot ang Enter para sa iyo. Kailangang isara at buksan nang isang beses ang Brave pagka-on nito</translation>
         </message>
     </context>
     <context>

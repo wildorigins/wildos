@@ -1269,8 +1269,8 @@
             <translation>サインイン コードを入力する</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>届いたコードは、今カーソルがある空欄にそのまま入ります。オンにした後、Brave を一度閉じて開き直す必要があります</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>届いたコードは、今カーソルがある空欄にそのまま入ります。続けて Enter キーも自動で押されます。オンにした後、Brave を一度閉じて開き直す必要があります</translation>
         </message>
     </context>
     <context>

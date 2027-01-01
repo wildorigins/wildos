@@ -29,7 +29,8 @@ namespace WildOS
 // app see into another, and KWin is the one that is told which box has the
 // cursor, whether it is empty and what it is for. The code goes in the way a
 // typing method writes, one character after another, as many sites have a box
-// for each.
+// for each. Enter follows, unless the page has gone on by itself or the
+// person has touched the mouse or a key since.
 //
 // org.wildos.CodeFill at /org/wildos/CodeFill: Fill(code) answers whether it
 // was typed, which can take as long as patience: the page that asks for the
@@ -56,18 +57,23 @@ private:
     bool boxFits() const;
     void look();
     void type();
+    void enter();
     void end(bool typed);
 
     QString m_code;
+    QString m_typedCode;
     QDBusMessage m_call;
     QTimer m_look;
     QTimer m_type;
+    QTimer m_enter;
     QElapsedTimer m_since;
     QElapsedTimer m_lastUsed;
     QElapsedTimer m_boxless;
     QPointer<KWin::Window> m_window;
     qsizetype m_typed = 0;
     bool m_waited = false;
+    // Clicked since the typing began: no Enter.
+    bool m_clicked = false;
 };
 
 }

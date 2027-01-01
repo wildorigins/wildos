@@ -1273,8 +1273,8 @@
             <translation>Anmeldecodes eintragen</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Ein eintreffender Code kommt direkt in das leere Feld, in dem Sie gerade sind. Brave muss nach dem Einschalten einmal geschlossen und geöffnet werden</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Ein eintreffender Code kommt direkt in das leere Feld, in dem Sie gerade sind. Danach wird die Eingabetaste für Sie gedrückt. Brave muss nach dem Einschalten einmal geschlossen und geöffnet werden</translation>
         </message>
     </context>
     <context>

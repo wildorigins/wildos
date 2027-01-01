@@ -1269,8 +1269,8 @@
             <translation>กรอกรหัสลงชื่อเข้าใช้</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>รหัสที่เข้ามาจะลงในช่องว่างที่คุณอยู่ทันที ต้องปิดแล้วเปิด Brave หนึ่งครั้งหลังเปิดใช้</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>รหัสที่เข้ามาจะลงในช่องว่างที่คุณอยู่ทันที จากนั้นระบบจะกด Enter ให้คุณ ต้องปิดแล้วเปิด Brave หนึ่งครั้งหลังเปิดใช้</translation>
         </message>
     </context>
     <context>

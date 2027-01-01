@@ -1281,8 +1281,8 @@
             <translation>Vpiši kode za prijavo</translation>
         </message>
         <message>
-            <source>A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on</source>
-            <translation>Koda, ki prispe, gre naravnost v prazno polje, v katerem ste. Po vklopu je treba Brave enkrat zapreti in odpreti</translation>
+            <source>A code that arrives goes straight into the empty box you're in, and Enter is pressed for you. Brave needs closing and opening once after you turn this on</source>
+            <translation>Koda, ki prispe, gre naravnost v prazno polje, v katerem ste. Nato se namesto vas pritisne Enter. Po vklopu je treba Brave enkrat zapreti in odpreti</translation>
         </message>
     </context>
     <context>

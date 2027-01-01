@@ -1,3 +1,11 @@
+wildos-shell (0.1.167) trixie; urgency=medium
+
+  * Enter follows a sign-in code that was typed for you, unless the page goes on
+    by itself, it is a chat, or you touched a key or the mouse.
+  * A box that gets the cursor after the code came is noticed sooner.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 23:20:00 +0000
+
 wildos-shell (0.1.166) trixie; urgency=medium
 
   * Sign-in codes from Messages can be typed into the box waiting for one.
