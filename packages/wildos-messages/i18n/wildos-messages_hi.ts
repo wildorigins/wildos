@@ -1177,6 +1177,10 @@
             <translation>आप उन्हें फिर भी कॉपी कर सकते हैं</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>अपडेट पूरा करने के लिए साइन आउट करके फिर से साइन इन करें, फिर इसे चालू करें</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>संदेश</translation>
         </message>

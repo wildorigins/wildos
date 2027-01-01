@@ -1,3 +1,10 @@
+wildos-messages (0.1.16) trixie; urgency=medium
+
+  * Fill in sign-in codes can't be turned on until the update is running. It
+    says to sign out and back in first.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 22:12:42 +0000
+
 wildos-messages (0.1.15) trixie; urgency=medium
 
   * Settings has your other PCs, to show and answer your texts there.

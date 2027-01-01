@@ -1181,6 +1181,10 @@
             <translation>Le puteți copia în continuare</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Deconectați-vă și conectați-vă din nou pentru a finaliza actualizarea, apoi activați această opțiune</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Mesaje</translation>
         </message>

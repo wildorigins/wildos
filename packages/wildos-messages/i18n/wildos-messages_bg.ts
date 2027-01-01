@@ -1177,6 +1177,10 @@
             <translation>Пак можете да ги копирате</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Излезте и влезте отново, за да завърши актуализацията, след което включете това</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Съобщения</translation>
         </message>

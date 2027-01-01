@@ -1181,6 +1181,10 @@
             <translation>Tos joprojām varat nokopēt</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Izrakstieties un pierakstieties vēlreiz, lai pabeigtu atjaunināšanu, un pēc tam ieslēdziet šo</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Ziņojumi</translation>
         </message>

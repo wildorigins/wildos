@@ -1173,6 +1173,10 @@
             <translation>Vẫn có thể sao chép mã</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Đăng xuất rồi đăng nhập lại để hoàn tất bản cập nhật, sau đó bật mục này</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Tin nhắn</translation>
         </message>

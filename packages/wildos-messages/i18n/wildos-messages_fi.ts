@@ -1177,6 +1177,10 @@
             <translation>Voit silti kopioida ne</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Viimeistele päivitys kirjautumalla ulos ja takaisin sisään ja ota tämä sitten käyttöön</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Viestit</translation>
         </message>

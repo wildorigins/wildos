@@ -1181,6 +1181,10 @@
             <translation>Їх усе одно можна скопіювати</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Вийдіть із системи й увійдіть знову, щоб завершити оновлення, а потім увімкніть це</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Повідомлення</translation>
         </message>

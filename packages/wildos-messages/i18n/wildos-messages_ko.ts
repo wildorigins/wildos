@@ -1173,6 +1173,10 @@
             <translation>복사는 계속할 수 있습니다</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>로그아웃했다가 다시 로그인해 업데이트를 마친 다음 이 기능을 켜세요</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>메시지</translation>
         </message>

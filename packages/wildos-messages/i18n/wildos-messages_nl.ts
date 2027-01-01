@@ -1177,6 +1177,10 @@
             <translation>Je kunt ze nog steeds kopiëren</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Meld je af en weer aan om de update te voltooien en zet dit daarna aan</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Berichten</translation>
         </message>

@@ -1177,6 +1177,10 @@
             <translation>তবু সেগুলো কপি করতে পারবেন</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>আপডেট শেষ করতে সাইন আউট করে আবার সাইন ইন করুন, তারপর এটি চালু করুন</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>বার্তা</translation>
         </message>

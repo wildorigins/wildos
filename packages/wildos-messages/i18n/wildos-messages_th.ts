@@ -1173,6 +1173,10 @@
             <translation>คุณยังคัดลอกได้</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>ออกจากระบบแล้วลงชื่อเข้าใช้อีกครั้งเพื่อให้การอัปเดตเสร็จสมบูรณ์ จากนั้นเปิดตัวเลือกนี้</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>ข้อความ</translation>
         </message>

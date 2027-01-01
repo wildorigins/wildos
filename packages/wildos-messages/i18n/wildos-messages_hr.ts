@@ -1181,6 +1181,10 @@
             <translation>I dalje ih možete kopirati</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Odjavite se i ponovno prijavite kako biste dovršili ažuriranje, a zatim uključite ovo</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Poruke</translation>
         </message>

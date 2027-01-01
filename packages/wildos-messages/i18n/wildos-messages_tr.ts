@@ -1173,6 +1173,10 @@
             <translation>Yine de kopyalayabilirsiniz</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Güncellemeyi tamamlamak için oturumu kapatıp yeniden açın, ardından bunu etkinleştirin</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Mesajlar</translation>
         </message>

@@ -61,6 +61,9 @@ class Phone : public QObject
     Q_PROPERTY(QString show READ show NOTIFY settingsChanged)
     Q_PROPERTY(bool hideCodes READ hideCodes NOTIFY settingsChanged)
     Q_PROPERTY(bool fillCodes READ fillCodes NOTIFY settingsChanged)
+    // An update was installed but the session still runs what came before it,
+    // which neither keeps the choice nor fills anything in.
+    Q_PROPERTY(bool fillWaits READ fillWaits NOTIFY settingsChanged)
     Q_PROPERTY(bool keep READ keep NOTIFY settingsChanged)
     // "slide", "window" or "last".
     Q_PROPERTY(QString opens READ opens WRITE setOpens NOTIFY opensChanged)
@@ -94,6 +97,7 @@ public:
     QVariantList contacts() const { return m_contacts; }
     QString show() const { return m_settings.value(QStringLiteral("show"), QStringLiteral("all")).toString(); }
     bool hideCodes() const { return m_settings.value(QStringLiteral("hide"), true).toBool(); }
+    bool fillWaits() const { return m_fillWaits; }
     bool fillCodes() const { return m_settings.value(QStringLiteral("fill"), false).toBool(); }
     bool keep() const { return m_settings.value(QStringLiteral("keep"), true).toBool(); }
     QString opens() const { return m_opens; }
@@ -235,6 +239,7 @@ private:
     QVariantList m_contacts;
     int m_contactsAsked = 0;
     QVariantMap m_settings;
+    bool m_fillWaits = false;
     QString m_opens;
     bool m_looking = false;
     // The conversation whose messages are on their way.

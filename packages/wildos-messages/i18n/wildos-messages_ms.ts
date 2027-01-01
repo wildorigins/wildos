@@ -1173,6 +1173,10 @@
             <translation>Anda masih boleh menyalinnya</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Log keluar dan log masuk semula untuk menyelesaikan kemas kini, kemudian hidupkan ini</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Mesej</translation>
         </message>

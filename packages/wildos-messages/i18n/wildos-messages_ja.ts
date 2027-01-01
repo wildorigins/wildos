@@ -1173,6 +1173,10 @@
             <translation>コピーは引き続きできます</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>サインアウトしてもう一度サインインし、更新を完了してからオンにしてください</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>メッセージ</translation>
         </message>

@@ -1193,6 +1193,10 @@
             <translation>لا يزال بإمكانك نسخها</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>سجّل الخروج ثم سجّل الدخول مجددًا لإكمال التحديث، ثم شغّل هذا الخيار</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>الرسائل</translation>
         </message>

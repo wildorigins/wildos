@@ -1177,6 +1177,10 @@
             <translation>Vous pouvez toujours les copier</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Déconnectez-vous puis reconnectez-vous pour terminer la mise à jour, puis activez cette option</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Messages</translation>
         </message>

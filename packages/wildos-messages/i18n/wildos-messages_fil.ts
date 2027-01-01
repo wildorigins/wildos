@@ -1177,6 +1177,10 @@
             <translation>Makokopya mo pa rin ang mga ito</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Mag-sign out at mag-sign in ulit para matapos ang update, saka ito i-on</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Mga Mensahe</translation>
         </message>

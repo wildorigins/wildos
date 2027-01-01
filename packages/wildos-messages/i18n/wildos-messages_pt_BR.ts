@@ -1177,6 +1177,10 @@
             <translation>Ainda é possível copiá-los</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Saia e entre de novo para concluir a atualização e depois ative esta opção</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Mensagens</translation>
         </message>

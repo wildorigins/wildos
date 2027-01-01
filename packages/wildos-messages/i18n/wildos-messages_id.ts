@@ -1173,6 +1173,10 @@
             <translation>Anda tetap bisa menyalinnya</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Keluar lalu masuk lagi untuk menyelesaikan pembaruan, kemudian aktifkan ini</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Pesan</translation>
         </message>

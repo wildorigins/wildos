@@ -1181,6 +1181,10 @@
             <translation>Их всё равно можно скопировать</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Выйдите из системы и войдите снова, чтобы завершить обновление, а затем включите этот параметр</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Сообщения</translation>
         </message>

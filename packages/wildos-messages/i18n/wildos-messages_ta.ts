@@ -1177,6 +1177,10 @@
             <translation>அவற்றை இன்னும் நகலெடுக்கலாம்</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>புதுப்பிப்பை முடிக்க வெளியேறி மீண்டும் உள்நுழைந்து, பிறகு இதை இயக்கவும்</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>செய்திகள்</translation>
         </message>

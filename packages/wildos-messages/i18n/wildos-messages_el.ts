@@ -1177,6 +1177,10 @@
             <translation>Μπορείτε και πάλι να τους αντιγράψετε</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Αποσυνδεθείτε και συνδεθείτε ξανά για να ολοκληρωθεί η ενημέρωση και μετά ενεργοποιήστε το</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Μηνύματα</translation>
         </message>

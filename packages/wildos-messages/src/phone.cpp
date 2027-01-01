@@ -9,6 +9,7 @@
 
 #include <QClipboard>
 #include <QDBusConnection>
+#include <QDBusConnectionInterface>
 #include <QDBusError>
 #include <QDBusMessage>
 #include <QDBusPendingCallWatcher>
@@ -847,6 +848,8 @@ void Phone::loadSettings()
         const QDBusPendingReply<QVariantMap> reply = *call;
         if (reply.isValid()) {
             m_settings = reply.value();
+            const QDBusConnectionInterface *names = QDBusConnection::sessionBus().interface();
+            m_fillWaits = !m_settings.contains(u"fill"_s) || !names || !names->isServiceRegistered(u"org.wildos.CodeFill"_s);
             Q_EMIT settingsChanged();
         }
     });

@@ -227,10 +227,12 @@ Item {
 
             Card {
                 title: qsTr("Fill in sign-in codes")
-                detail: qsTr("A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on")
+                detail: Phone.fillWaits ? qsTr("Sign out and back in to finish the update, then turn this on") : qsTr("A code that arrives goes straight into the empty box you're in. Brave needs closing and opening once after you turn this on")
                 UI.Toggle {
                     accessibleName: qsTr("Fill in sign-in codes")
                     checked: Phone.fillCodes
+                    locked: Phone.fillWaits
+                    lockedReason: qsTr("Sign out and back in to finish the update, then turn this on")
                     onToggled: Phone.setSetting("fill", checked ? "true" : "false")
                 }
             }

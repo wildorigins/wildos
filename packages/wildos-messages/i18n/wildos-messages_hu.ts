@@ -1173,6 +1173,10 @@
             <translation>Így is kimásolhatja őket</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>A frissítés befejezéséhez jelentkezzen ki, majd be újra, és utána kapcsolja be ezt</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Üzenetek</translation>
         </message>

@@ -1173,6 +1173,10 @@
             <translation>仍然可以複製</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>登出後再重新登入以完成更新，然後再開啟此選項</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>訊息</translation>
         </message>

@@ -1177,6 +1177,10 @@
             <translation>Saad neid siiski kopeerida</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Logi välja ja uuesti sisse, et uuendus lõpule viia, ja lülita see siis sisse</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Sõnumid</translation>
         </message>

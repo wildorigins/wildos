@@ -1181,6 +1181,10 @@
             <translation>Nadal możesz je skopiować</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Wyloguj się i zaloguj ponownie, aby dokończyć aktualizację, a potem włącz tę opcję</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Wiadomości</translation>
         </message>

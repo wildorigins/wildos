@@ -1177,6 +1177,10 @@
             <translation>Du kan fortsatt kopiere dem</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Logg av og på igjen for å fullføre oppdateringen, og slå deretter på dette</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Meldinger</translation>
         </message>

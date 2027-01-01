@@ -1181,6 +1181,10 @@
             <translation>Aj tak ich môžete skopírovať</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Odhláste sa a znova sa prihláste, aby sa dokončila aktualizácia, a potom toto zapnite</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Správy</translation>
         </message>

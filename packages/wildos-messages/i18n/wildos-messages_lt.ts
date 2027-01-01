@@ -1181,6 +1181,10 @@
             <translation>Juos vis tiek galite nukopijuoti</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Atsijunkite ir vėl prisijunkite, kad užbaigtumėte naujinimą, tada tai įjunkite</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Žinutės</translation>
         </message>

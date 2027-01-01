@@ -1181,6 +1181,10 @@
             <translation>I tak je můžete zkopírovat</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Odhlaste se a znovu se přihlaste, aby se dokončila aktualizace, a pak toto zapněte</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Zprávy</translation>
         </message>

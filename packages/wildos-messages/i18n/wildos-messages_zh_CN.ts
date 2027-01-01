@@ -1173,6 +1173,10 @@
             <translation>仍然可以复制</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>注销后重新登录以完成更新，然后再打开此选项</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>信息</translation>
         </message>

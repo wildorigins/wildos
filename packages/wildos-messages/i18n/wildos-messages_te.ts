@@ -1177,6 +1177,10 @@
             <translation>మీరు వాటిని ఇప్పటికీ కాపీ చేయవచ్చు</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>అప్‌డేట్ పూర్తి చేయడానికి సైన్ అవుట్ చేసి మళ్లీ సైన్ ఇన్ చేయండి, తర్వాత దీన్ని ఆన్ చేయండి</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>సందేశాలు</translation>
         </message>

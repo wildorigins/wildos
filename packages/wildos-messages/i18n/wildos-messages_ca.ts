@@ -1177,6 +1177,10 @@
             <translation>Encara els pots copiar</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Tanqueu la sessió i torneu a iniciar-la per acabar l'actualització i després activeu això</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Missatges</translation>
         </message>

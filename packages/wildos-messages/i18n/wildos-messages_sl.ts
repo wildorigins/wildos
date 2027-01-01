@@ -1185,6 +1185,10 @@
             <translation>Še vedno jih lahko kopirate</translation>
         </message>
         <message>
+            <source>Sign out and back in to finish the update, then turn this on</source>
+            <translation>Odjavite se in znova prijavite, da dokončate posodobitev, nato vklopite to</translation>
+        </message>
+        <message>
             <source>Messages</source>
             <translation>Sporočila</translation>
         </message>
