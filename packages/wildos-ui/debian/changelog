@@ -1,3 +1,9 @@
+wildos-ui (0.1.147) trixie; urgency=medium
+
+  * A bug icon, for the malware check.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 17:14:07 +0000
+
 wildos-ui (0.1.146) trixie; urgency=medium
 
   * WindowFrame can hold glass that is smaller than its window, so a card

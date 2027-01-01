@@ -24,6 +24,8 @@ struct MarkdownLine {
     int level = 0;
     bool checked = false;
     QString image;
+    // The width it was given, 0 for its own.
+    int imageWidth = 0;
     // What a line under a list item hides in front of its text.
     int reserve = 0;
 };
@@ -32,6 +34,9 @@ struct MarkdownLine {
 // a list item (its kind and depth), so the next line knows what it is.
 namespace MarkdownState
 {
+// The width kept at the end of a picture's name, as Obsidian writes it:
+// ![Garden|300](garden.png). 0 without one.
+int pictureWidth(const QString &alt);
 MarkdownLine analyse(const QString &text, int previousState, int *nextState);
 int listReserve(int depth, MarkdownLine::Kind kind);
 // Sets each line's height: text at one and a half times, a blank line
@@ -137,6 +142,8 @@ public:
     int editingBlock = -1;
     int editingOffset = -1;
     int maxImageWidth = 480;
+    // As wide as the text, for a picture given a width.
+    int imageRoom = 480;
     QString findText;
     int findCurrent = -1;
 
@@ -145,7 +152,7 @@ public:
         int width = 0;
         int height = 0;
     };
-    ImageInfo imageFor(const QString &destination) const;
+    ImageInfo imageFor(const QString &destination, int width) const;
     qreal px(qreal size) const
     {
         return size * scale;
@@ -174,6 +181,7 @@ class MarkdownEditor : public QObject
     Q_PROPERTY(QString fontFamily MEMBER m_fontFamily WRITE setFontFamily NOTIFY styleChanged)
     Q_PROPERTY(qreal scale MEMBER m_scale WRITE setScale NOTIFY styleChanged)
     Q_PROPERTY(int maxImageWidth MEMBER m_maxImageWidth WRITE setMaxImageWidth NOTIFY styleChanged)
+    Q_PROPERTY(int imageRoom MEMBER m_imageRoom WRITE setImageRoom NOTIFY styleChanged)
     Q_PROPERTY(QColor highlightFill MEMBER m_highlightFill WRITE setHighlightFill NOTIFY styleChanged)
     Q_PROPERTY(QColor findFill MEMBER m_findFill WRITE setFindFill NOTIFY styleChanged)
     Q_PROPERTY(QColor findCurrentFill MEMBER m_findCurrentFill WRITE setFindCurrentFill NOTIFY styleChanged)
@@ -200,6 +208,7 @@ public:
     void setFontFamily(const QString &family);
     void setScale(qreal scale);
     void setMaxImageWidth(int width);
+    void setImageRoom(int width);
     void setHighlightFill(const QColor &c);
     void setFindFill(const QColor &c);
     void setFindCurrentFill(const QColor &c);
@@ -236,6 +245,9 @@ public:
     // Copies the picture next to the note and links it on a line of its
     // own. Returns where the cursor goes, or -1.
     Q_INVOKABLE int insertImage(int position, const QUrl &file);
+    // Keeps a width with the picture on this line; 0 gives it its own back.
+    // One edit, so one undo takes it back.
+    Q_INVOKABLE void resizeImage(int block, int width);
     // Pastes over the selection: formatted text as Markdown, a picture
     // into the note's folder and onto a line of its own, else the text.
     // With plain, only the text. Returns where the cursor goes, or -1.
@@ -286,6 +298,7 @@ private:
     QString m_fontFamily;
     qreal m_scale = 1;
     int m_maxImageWidth = 480;
+    int m_imageRoom = 480;
     QColor m_highlightFill;
     QColor m_findFill;
     QColor m_findCurrentFill;

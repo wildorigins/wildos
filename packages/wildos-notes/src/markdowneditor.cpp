@@ -68,9 +68,13 @@ constexpr const char *kRulePattern = R"(^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$)";
 constexpr const char *kBulletPattern = R"(^([ \t]*)([-*+])[ \t]+)";
 constexpr const char *kOrderedPattern = R"(^([ \t]*)(\d{1,9})([.)])[ \t]+)";
 constexpr const char *kHeadingPattern = R"(^(#{1,6})[ \t]+)";
-constexpr const char *kImagePattern = R"(^[ \t]*!\[[^\]]*\]\(<?([^)>]+?)>?(?:[ \t]+"[^"]*")?\)[ \t]*$)";
+constexpr const char *kImagePattern = R"(^[ \t]*!\[([^\]]*)\]\(<?([^)>]+?)>?(?:[ \t]+"[^"]*")?\)[ \t]*$)";
+constexpr const char *kPictureWidthPattern = R"(\|(\d{1,5})(?:x\d{1,5})?[ \t]*$)";
 constexpr const char *kTablePattern = R"(^[ \t]*\|)";
 constexpr const char *kQuotePattern = R"(^[ \t]*>[ \t]?)";
+
+// Any smaller and its corners can't be picked up again.
+constexpr int kLeastPicture = 40;
 
 int columns(QStringView ws)
 {
@@ -155,6 +159,11 @@ bool applySpacing(QTextDocument *doc, qreal scale, bool join, const QTextBlock &
     return started;
 }
 
+int pictureWidth(const QString &alt)
+{
+    return re(kPictureWidthPattern).match(alt).captured(1).toInt();
+}
+
 MarkdownLine analyse(const QString &text, int previousState, int *nextState)
 {
     MarkdownLine line;
@@ -201,7 +210,8 @@ MarkdownLine analyse(const QString &text, int previousState, int *nextState)
         line.contentStart = m.capturedEnd(0);
     } else if ((m = re(kImagePattern).match(text)).hasMatch()) {
         line.kind = MarkdownLine::Image;
-        line.image = m.captured(1).trimmed();
+        line.image = m.captured(2).trimmed();
+        line.imageWidth = pictureWidth(m.captured(1));
     } else if (re(kTablePattern).match(text).hasMatch()) {
         line.kind = MarkdownLine::Table;
     } else if (previousState >= kListBase && line.indent > 0) {
@@ -225,7 +235,7 @@ MarkdownHighlighter::MarkdownHighlighter(QTextDocument *document)
 {
 }
 
-MarkdownHighlighter::ImageInfo MarkdownHighlighter::imageFor(const QString &destination) const
+MarkdownHighlighter::ImageInfo MarkdownHighlighter::imageFor(const QString &destination, int width) const
 {
     if (destination.contains(QStringLiteral("://")) || baseDir.isEmpty()) {
         return {};
@@ -235,7 +245,8 @@ MarkdownHighlighter::ImageInfo MarkdownHighlighter::imageFor(const QString &dest
     if (!info.isFile()) {
         return {};
     }
-    const QString key = path + u'@' + QString::number(info.lastModified().toMSecsSinceEpoch()) + u'@' + QString::number(maxImageWidth);
+    const QString key = path + u'@' + QString::number(info.lastModified().toMSecsSinceEpoch()) + u'@' + QString::number(maxImageWidth) + u'@'
+        + (width > 0 ? QString::number(std::min(width, imageRoom)) : QString());
     auto it = m_images.constFind(key);
     if (it != m_images.constEnd()) {
         return *it;
@@ -245,7 +256,12 @@ MarkdownHighlighter::ImageInfo MarkdownHighlighter::imageFor(const QString &dest
     QSize size = reader.size();
     ImageInfo image;
     if (size.isValid() && !size.isEmpty()) {
-        size = size.scaled(QSize(std::min(size.width(), maxImageWidth), std::min(size.height(), 360)), Qt::KeepAspectRatio);
+        if (width > 0) {
+            const int wide = std::clamp(width, kLeastPicture, std::max(kLeastPicture, imageRoom));
+            size = QSize(wide, std::max(1, int(std::lround(double(wide) * size.height() / size.width()))));
+        } else {
+            size = size.scaled(QSize(std::min(size.width(), maxImageWidth), std::min(size.height(), 360)), Qt::KeepAspectRatio);
+        }
         image = {path, size.width(), size.height()};
     }
     m_images.insert(key, image);
@@ -391,7 +407,7 @@ void MarkdownHighlighter::highlightBlock(const QString &text)
         break;
     }
     case MarkdownLine::Image: {
-        const ImageInfo image = imageFor(line.image);
+        const ImageInfo image = imageFor(line.image, line.imageWidth);
         if (image.height <= 0) {
             merge(0, n, colour(inkMuted));
             inline_ = false;
@@ -960,6 +976,16 @@ void MarkdownEditor::setMaxImageWidth(int value)
     m_styleTimer.start();
 }
 
+void MarkdownEditor::setImageRoom(int value)
+{
+    if (m_imageRoom == value) {
+        return;
+    }
+    m_imageRoom = value;
+    Q_EMIT styleChanged();
+    m_styleTimer.start();
+}
+
 void MarkdownEditor::setHighlightFill(const QColor &value)
 {
     if (m_highlightFill == value) {
@@ -1052,6 +1078,7 @@ void MarkdownEditor::applyStyle()
     m_highlighter->scale = m_scale;
     m_highlighter->baseDir = m_baseDir;
     m_highlighter->maxImageWidth = m_maxImageWidth;
+    m_highlighter->imageRoom = m_imageRoom;
     m_highlighter->highlightFill = m_highlightFill;
     m_highlighter->findFill = m_findFill;
     m_highlighter->findCurrentFill = m_findCurrentFill;
@@ -1559,6 +1586,27 @@ int MarkdownEditor::insertImageLine(int position, const QString &target, const Q
         cursor.insertText(u'\n' + line + u'\n');
     }
     return cursor.position();
+}
+
+void MarkdownEditor::resizeImage(int number, int width)
+{
+    QTextDocument *doc = textDocument();
+    const QTextBlock block = doc ? doc->findBlockByNumber(number) : QTextBlock();
+    const QRegularExpressionMatch link = re(kImagePattern).match(block.text());
+    if (!link.hasMatch()) {
+        return;
+    }
+    const QString alt = link.captured(1);
+    const QRegularExpressionMatch kept = re(kPictureWidthPattern).match(alt);
+    const QString wanted = width > 0 ? u'|' + QString::number(std::max(kLeastPicture, width)) : QString();
+    if (kept.captured(0) == wanted) {
+        return;
+    }
+    const qsizetype from = link.capturedStart(1) + (kept.hasMatch() ? kept.capturedStart(0) : alt.size());
+    QTextCursor cursor(doc);
+    cursor.setPosition(block.position() + int(from));
+    cursor.setPosition(block.position() + int(link.capturedEnd(1)), QTextCursor::KeepAnchor);
+    cursor.insertText(wanted);
 }
 
 int MarkdownEditor::insertImage(int position, const QUrl &file)

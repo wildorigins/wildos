@@ -8544,6 +8544,9 @@ does it autosave notes
 print a note
 write a shopping list
 add a picture or table to a note
+make a picture smaller in a note
+resize an image in notes
+picture in my note is too big
 organise ideas and study notes
 notepad with headings
 

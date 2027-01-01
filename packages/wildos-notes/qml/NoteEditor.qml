@@ -121,6 +121,7 @@ Item {
         fontFamily: UI.Style.fontFamily
         scale: UI.Style.textScale
         maxImageWidth: Math.max(120, Math.min(480, Math.round(edit.width)))
+        imageRoom: Math.max(120, Math.round(edit.width) - 8)
         // A highlighter pen's yellow, softer on dark.
         highlightFill: UI.Style.dark ? Qt.rgba(0.98, 0.82, 0.25, 0.32) : Qt.rgba(1, 0.86, 0.1, 0.5)
         findFill: Qt.rgba(UI.Style.warning.r, UI.Style.warning.g, UI.Style.warning.b, UI.Style.dark ? 0.2 : 0.16)
@@ -356,16 +357,27 @@ Item {
                 id: picture
 
                 Item {
+                    id: shown
+                    // While a corner is dragged; the note makes room for the
+                    // new size once it is let go.
+                    property real dragged: 0
+                    readonly property real shape: marker.imageHeight / Math.max(1, marker.imageWidth)
+
                     x: marker.at.x
                     y: marker.at.y + 4
-                    width: marker.imageWidth
-                    height: marker.imageHeight
+                    z: dragged > 0 ? 1 : 0
+                    width: dragged > 0 ? dragged : marker.imageWidth
+                    height: dragged > 0 ? dragged * shape : marker.imageHeight
+
+                    HoverHandler {
+                        id: over
+                    }
 
                     Image {
                         anchors.fill: parent
                         source: marker.source
-                        sourceSize.width: width * 2
-                        sourceSize.height: height * 2
+                        sourceSize.width: marker.imageWidth * 2
+                        sourceSize.height: marker.imageHeight * 2
                         fillMode: Image.PreserveAspectFit
                         asynchronous: true
                         smooth: true
@@ -376,7 +388,7 @@ Item {
                     // as a picture picked in Word is, and its link shows in
                     // a small tag on it rather than in place of it.
                     Rectangle {
-                        visible: marker.caretHere
+                        visible: marker.caretHere || shown.dragged > 0
                         anchors.fill: parent
                         anchors.margins: -3
                         radius: UI.Style.radiusSm
@@ -405,6 +417,68 @@ Item {
                             size: 11.5
                             color: UI.Style.inkMuted
                             elide: Text.ElideMiddle
+                        }
+                    }
+
+                    // The corners away from the margin: drag one to resize,
+                    // double-click it for the picture's own size.
+                    Repeater {
+                        model: root.readOnly ? [] : ["top", "bottom"]
+
+                        delegate: MouseArea {
+                            id: corner
+                            required property string modelData
+                            readonly property bool upper: modelData === "top"
+                            property real startX: 0
+                            property real startY: 0
+                            property real startWidth: 0
+
+                            x: shown.width - width / 2
+                            y: (upper ? 0 : shown.height) - height / 2
+                            width: 24
+                            height: 24
+                            hoverEnabled: true
+                            preventStealing: true
+                            cursorShape: upper ? Qt.SizeBDiagCursor : Qt.SizeFDiagCursor
+                            onPressed: event => {
+                                const at = mapToItem(edit, event.x, event.y);
+                                startX = at.x;
+                                startY = at.y;
+                                startWidth = shown.width;
+                            }
+                            onPositionChanged: event => {
+                                if (!pressed) {
+                                    return;
+                                }
+                                const at = mapToItem(edit, event.x, event.y);
+                                const across = at.x - startX;
+                                // The top stays where it is, so only the foot
+                                // can be pulled down.
+                                const down = upper ? across : (at.y - startY) / Math.max(0.01, shown.shape);
+                                const by = Math.abs(down) > Math.abs(across) ? down : across;
+                                if (shown.dragged > 0 || Math.abs(by) > 3) {
+                                    shown.dragged = Math.max(40, Math.min(editor.imageRoom, startWidth + by));
+                                }
+                            }
+                            onReleased: {
+                                if (shown.dragged > 0) {
+                                    editor.resizeImage(marker.block, Math.round(shown.dragged));
+                                    shown.dragged = 0;
+                                }
+                            }
+                            onCanceled: shown.dragged = 0
+                            onDoubleClicked: editor.resizeImage(marker.block, 0)
+
+                            Rectangle {
+                                anchors.centerIn: parent
+                                visible: over.hovered || corner.containsMouse || corner.pressed || marker.caretHere
+                                width: 12
+                                height: 12
+                                radius: 6
+                                color: UI.Style.accent
+                                border.width: 2
+                                border.color: UI.Style.windowOpaque
+                            }
                         }
                     }
                 }

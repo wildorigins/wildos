@@ -1,3 +1,9 @@
+wildos-settings (0.1.412) trixie; urgency=medium
+
+  * The malware check has a bug for its icon instead of a plain document.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 17:14:07 +0000
+
 wildos-settings (0.1.411) trixie; urgency=medium
 
   * Each window can have its own button on the taskbar, with its name beside

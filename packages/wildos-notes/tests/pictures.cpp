@@ -8,7 +8,10 @@
 #include <QApplication>
 #include <QDir>
 #include <QFile>
+#include <QImage>
 #include <QTemporaryDir>
+#include <QTextBlock>
+#include <QTextDocument>
 
 #include <cstdio>
 
@@ -73,6 +76,30 @@ int main(int argc, char **argv)
     document.setBody(QStringLiteral("![](Images/kept.png)\n"));
     document.close();
     check(QFile::exists(picture("kept.png")), "one taken out and put back stays");
+
+    // A picture given a width keeps it on paper.
+    QImage red(400, 200, QImage::Format_RGB32);
+    red.fill(Qt::red);
+    red.save(picture("red.png"));
+    const auto printed = [&](const QString &link) {
+        document.setBody(link);
+        QTextDocument out;
+        document.fillForPrint(out);
+        for (QTextBlock block = out.begin(); block.isValid(); block = block.next()) {
+            for (QTextBlock::iterator it = block.begin(); !it.atEnd(); ++it) {
+                if (it.fragment().charFormat().isImageFormat()) {
+                    const QTextImageFormat format = it.fragment().charFormat().toImageFormat();
+                    return QSizeF(format.width(), format.height());
+                }
+            }
+        }
+        return QSizeF();
+    };
+    document.load(note);
+    check(printed(QStringLiteral("![Red|100](Images/red.png)\n")) == QSizeF(100, 50), "a width given in the note is kept on paper");
+    check(printed(QStringLiteral("![Red|900](Images/red.png)\n")) == QSizeF(480, 240), "but never wider than the page");
+    check(printed(QStringLiteral("![Red](Images/red.png)\n")).width() <= 0, "and its own size is left alone");
+    document.close();
 
     std::printf("%d failed\n", failures);
     return failures ? 1 : 0;

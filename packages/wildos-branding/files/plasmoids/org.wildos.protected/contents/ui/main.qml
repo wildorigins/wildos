@@ -139,14 +139,14 @@ PlasmoidItem {
         // Off is a choice made in Settings, so it is never a warning. Rules
         // that don't load are: the check is on and finds nothing.
         if (s.malware === "broken") {
-            problem("malware", "document", qsTr("Malware check"), off, qsTr("The rules did not load"),
+            problem("malware", "bug", qsTr("Malware check"), off, qsTr("The rules did not load"),
                 qsTr("Known malware won't be recognised until they do."), qsTr("Check updates"), "updates");
         } else if (s.malware === "off") {
-            row("malware", "document", qsTr("Malware check"), off, qsTr("Programs from outside the Store aren't checked"),
+            row("malware", "bug", qsTr("Malware check"), off, qsTr("Programs from outside the Store aren't checked"),
                 "quiet", "settings:malwarecheck");
         } else if (s.malware === "on") {
             const matches = number(s.malware_today);
-            row("malware", "document", qsTr("Malware check"),
+            row("malware", "bug", qsTr("Malware check"),
                 matches > 0 ? plural(matches, qsTr("1 match today"), qsTr("%1 matches today")) : on,
                 qsTr("Programs from outside the Store are checked"),
                 matches > 0 ? "quiet" : "ok", "settings:malwarecheck");

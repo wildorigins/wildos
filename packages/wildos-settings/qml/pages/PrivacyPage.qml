@@ -160,7 +160,7 @@ PageScroll {
 
             UI.SettingRow {
                 width: parent.width
-                iconName: "document"
+                iconName: "bug"
                 title: qsTr("Malware check")
                 description: qsTr("Compares programs from outside the Store with known malware")
                 status: FileCheckSetting.on ? qsTr("On") : qsTr("Off")

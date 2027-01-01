@@ -1,3 +1,16 @@
+wildos-branding (0.1.399) trixie; urgency=medium
+
+  * The malware check has a bug for its icon in the security panel.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 17:14:07 +0000
+
+wildos-branding (0.1.398) trixie; urgency=medium
+
+  * The Logi Dock plays at the volume it is set to, instead of almost
+    silently (#943).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 17:09:51 +0000
+
 wildos-branding (0.1.397) trixie; urgency=medium
 
   * The notifications list closes up smoothly after Clear all, and when one

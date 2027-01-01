@@ -11,6 +11,7 @@
 #include <QUrl>
 
 class MarkdownEditor;
+class QTextDocument;
 
 // The note open in a window. The editor shows the text under the title;
 // the title, pin and colour have controls of their own. Everything is
@@ -74,6 +75,8 @@ public:
     Q_INVOKABLE QString markdown();
     // On paper the note is laid out from its Markdown: headings, lists,
     // tables and pictures, black on white. False when Print was cancelled.
+    // The note laid out as it is printed.
+    void fillForPrint(QTextDocument &out);
     Q_INVOKABLE bool print();
     Q_INVOKABLE bool exportPdf(const QUrl &url);
     // Where Export as PDF starts: Documents, under the note's title.

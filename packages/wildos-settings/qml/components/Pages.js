@@ -323,7 +323,7 @@ const all = {
     "appsonline": { title: QT_TR_NOOP("Apps online"), parent: "privacy", icon: "globe", component: "AppsOnlinePage",
         description: QT_TR_NOOP("See which apps go online, and block the ones that shouldn't"),
         keywords: "apps online internet network traffic connections outgoing connections application firewall block app block internet access block website block address block site block domain monitor what is connecting phone home tracking telemetry opensnitch little snitch glasswire netlimiter" },
-    "malwarecheck": { title: QT_TR_NOOP("Malware check"), parent: "privacy", icon: "document", component: "MalwareCheckPage",
+    "malwarecheck": { title: QT_TR_NOOP("Malware check"), parent: "privacy", icon: "bug", component: "MalwareCheckPage",
         description: QT_TR_NOOP("Compares programs from outside the Store with known malware"),
         keywords: "malware virus viruses antivirus anti-virus trojan ransomware scan scan a file check a file check files allowed files exclusions recent matches threats windows defender gatekeeper xprotect yara" },
     "advancedprotection": { title: QT_TR_NOOP("Advanced protection"), parent: "privacy", icon: "shield", component: "AdvancedProtectionPage",

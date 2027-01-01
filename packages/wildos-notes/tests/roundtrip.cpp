@@ -170,6 +170,16 @@ int main(int argc, char *argv[])
         parts.body = QStringLiteral("- [ ] eggs\n");
         check(NoteFile::serialize(parts) == QByteArray("# Shopping\n\n- [ ] eggs\n"), QStringLiteral("new note"), QStringLiteral("title and a checklist"));
     }
+    // The width kept with a picture.
+    {
+        const QString name = QStringLiteral("picture width");
+        check(MarkdownState::pictureWidth(QStringLiteral("Garden|300")) == 300, name, QStringLiteral("read"));
+        check(MarkdownState::pictureWidth(QStringLiteral("|300x200")) == 300, name, QStringLiteral("read with a height"));
+        check(MarkdownState::pictureWidth(QStringLiteral("Me | my dog 2")) == 0, name, QStringLiteral("not taken from words"));
+        int next = 0;
+        const MarkdownLine line = MarkdownState::analyse(QStringLiteral("![Garden|300](Images/a%20b.png)"), 0, &next);
+        check(line.kind == MarkdownLine::Image && line.image == u"Images/a%20b.png" && line.imageWidth == 300, name, QStringLiteral("line read whole"));
+    }
     // Tags and the title from the file name.
     {
         const NoteParts parts = NoteFile::parse(samples[0].bytes);

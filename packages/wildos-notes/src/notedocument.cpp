@@ -48,7 +48,7 @@ void fillPrintable(QTextDocument &out, const QString &markdown, const QString &d
         int length;
         QTextImageFormat format;
     };
-    QList<Picture> large;
+    QList<Picture> resized;
     for (QTextBlock block = out.begin(); block.isValid(); block = block.next()) {
         for (QTextBlock::iterator it = block.begin(); !it.atEnd(); ++it) {
             const QTextFragment fragment = it.fragment();
@@ -57,14 +57,16 @@ void fillPrintable(QTextDocument &out, const QString &markdown, const QString &d
             }
             QTextImageFormat format = fragment.charFormat().toImageFormat();
             const QSize size = QImageReader(out.baseUrl().resolved(QUrl(format.name())).toLocalFile()).size();
-            if (size.width() > maxPictureWidth && size.height() > 0) {
-                format.setWidth(maxPictureWidth);
-                format.setHeight(double(maxPictureWidth) * size.height() / size.width());
-                large.append({fragment.position(), fragment.length(), format});
+            const int given = MarkdownState::pictureWidth(format.stringProperty(QTextFormat::ImageAltText));
+            const int width = std::min(given > 0 ? given : size.width(), maxPictureWidth);
+            if (size.height() > 0 && width != size.width()) {
+                format.setWidth(width);
+                format.setHeight(double(width) * size.height() / size.width());
+                resized.append({fragment.position(), fragment.length(), format});
             }
         }
     }
-    for (const Picture &picture : std::as_const(large)) {
+    for (const Picture &picture : std::as_const(resized)) {
         QTextCursor cursor(&out);
         cursor.setPosition(picture.position);
         cursor.setPosition(picture.position + picture.length, QTextCursor::KeepAnchor);
@@ -468,6 +470,11 @@ QString NoteDocument::printable()
     return text;
 }
 
+void NoteDocument::fillForPrint(QTextDocument &out)
+{
+    fillPrintable(out, printable(), noteDir());
+}
+
 bool NoteDocument::print()
 {
     if (m_path.isEmpty()) {
@@ -509,7 +516,7 @@ bool NoteDocument::exportPdf(const QUrl &url)
         // The paper chosen in Settings > Language and region.
         writer.setPageSize(QPageSize(RegionLocale::letterPaper() ? QPageSize::Letter : QPageSize::A4));
         QTextDocument out;
-        fillPrintable(out, printable(), noteDir());
+        fillForPrint(out);
         out.print(&writer);
     }
     return file.commit();
