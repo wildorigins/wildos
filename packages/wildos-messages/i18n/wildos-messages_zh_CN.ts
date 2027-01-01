@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>仅在你的手机上。点击获取。</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>回复</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>仅为我删除</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>跳到最新消息</translation>
         </message>
     </context>
     <context>

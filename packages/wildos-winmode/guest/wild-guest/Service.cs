@@ -67,6 +67,7 @@ namespace WildOS.Guest
             {
             }
             LinkConnections();
+            startMenu = new StartWatch(delegate(string mark) { host.Send(Message("apps-changed", "apps", mark)); });
             new Thread(PortLoop) { IsBackground = true, Name = "port" }.Start();
             new Thread(PipeLoop) { IsBackground = true, Name = "pipe" }.Start();
             new Thread(SessionWatch) { IsBackground = true, Name = "sessions" }.Start();
@@ -100,6 +101,7 @@ namespace WildOS.Guest
         // after Windows is restored from disk: the channel's other end is a
         // new one, which a read already waiting would never hear from.
         public const int ReopenPort = 128;
+        StartWatch startMenu;
         volatile Port current;
 
         protected override void OnCustomCommand(int command)
@@ -209,7 +211,7 @@ namespace WildOS.Guest
             catch (Exception)
             {
             }
-            return Message("hello", "id", id, "version", Version, "account", account, "sessions", list, "edition", edition,
+            return Message("hello", "id", id, "version", Version, "account", account, "sessions", list, "edition", edition, "apps", startMenu.Mark,
                 "boot", DateTime.UtcNow.AddMilliseconds(-Environment.TickCount).ToString("s") + "Z");
         }
 
@@ -498,6 +500,7 @@ namespace WildOS.Guest
                         EnsureHelper((uint)(long)s["session"], false);
                     }
                 }
+                startMenu.Ensure(account);
                 Thread.Sleep(5000);
             }
         }
@@ -649,7 +652,7 @@ namespace WildOS.Guest
 
         // The account's SID, from the profile Windows keeps for it; its
         // registry is loaded while it is signed in, as it is here.
-        static string AccountSid(string name)
+        internal static string AccountSid(string name)
         {
             using (var profiles = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList"))
             {

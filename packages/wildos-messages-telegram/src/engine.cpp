@@ -521,6 +521,9 @@ void Engine::update(const QJsonObject &u)
         c.insert("positions"_L1, positions);
         m_chats.insert(chat, c);
         chatChanged(chat);
+        if (m_early.contains(chat) && listed(chat)) {
+            tellReceived(m_early.take(chat));
+        }
     } else if (what == "updateChatTitle"_L1 || what == "updateChatReadInbox"_L1 || what == "updateChatNotificationSettings"_L1
                || what == "updateChatPermissions"_L1 || what == "updateChatIsMarkedAsUnread"_L1 || what == "updateChatPhoto"_L1) {
         QJsonObject c = m_chats.value(chat);
@@ -537,7 +540,9 @@ void Engine::update(const QJsonObject &u)
         m_chats.insert(chat, c);
         m_out({{"type"_L1, u"changed"_s}, {"chat"_L1, QString::number(chat)}});
     } else if (what == "updateScopeNotificationSettings"_L1) {
-        m_scopeMute.insert(type(u.value("scope"_L1).toObject()), u.value("notification_settings"_L1).toObject().value("mute_for"_L1).toInt());
+        const QJsonObject settings = u.value("notification_settings"_L1).toObject();
+        m_scopeMute.insert(type(u.value("scope"_L1).toObject()), settings.value("mute_for"_L1).toInt());
+        m_scopeMentionsOff.insert(type(u.value("scope"_L1).toObject()), settings.value("disable_mention_notifications"_L1).toBool());
         for (qint64 id : m_chats.keys()) {
             chatChanged(id);
         }
@@ -644,13 +649,32 @@ void Engine::newMessage(const QJsonObject &message)
     }
     const QString id = QString::number(chat);
     m_out({{"type"_L1, u"changed"_s}, {"chat"_L1, id}});
+    if (message.value("is_outgoing"_L1).toBool()) {
+        return;
+    }
+    if (listed(chat)) {
+        tellReceived(message);
+    } else {
+        // The first from someone new: TDLib puts the chat in the list after
+        // the message, never before.
+        m_early.insert(chat, message);
+    }
+}
+
+void Engine::tellReceived(const QJsonObject &message)
+{
+    const qint64 chat = number(message.value("chat_id"_L1));
+    const QString id = QString::number(chat);
     const QJsonObject c = m_chats.value(chat);
     const bool read = idOf(message) <= number(c.value("last_read_inbox_message_id"_L1));
-    if (!message.value("is_outgoing"_L1).toBool() && !read && listed(chat)) {
+    if (!read) {
+        // Someone answering you, or naming you, comes through a muted group,
+        // as in Telegram's own apps.
+        const bool toYou = message.value("contains_unread_mention"_L1).toBool() && !mentionsOff(chat);
         // The list first, so whoever hears of it knows the conversation.
         m_changedChats.insert(chat);
         sendChats();
-        m_out({{"type"_L1, u"received"_s}, {"chat"_L1, id}, {"message"_L1, shown(message)}, {"quiet"_L1, muted(chat)}});
+        m_out({{"type"_L1, u"received"_s}, {"chat"_L1, id}, {"message"_L1, shown(message)}, {"quiet"_L1, muted(chat) && !toYou}});
     }
 }
 
@@ -1077,10 +1101,22 @@ bool Engine::muted(qint64 id) const
     if (!settings.value("use_default_mute_for"_L1).toBool()) {
         return settings.value("mute_for"_L1).toInt() > 0;
     }
+    return m_scopeMute.value(scopeOf(id)) > 0;
+}
+
+QString Engine::scopeOf(qint64 id) const
+{
     const QString kind = kindOf(id);
-    return m_scopeMute.value(kind == "channel"_L1 ? u"notificationSettingsScopeChannelChats"_s
-                             : kind == "group"_L1 ? u"notificationSettingsScopeGroupChats"_s
-                                                  : u"notificationSettingsScopePrivateChats"_s) > 0;
+    return kind == "channel"_L1 ? u"notificationSettingsScopeChannelChats"_s
+        : kind == "group"_L1    ? u"notificationSettingsScopeGroupChats"_s
+                                : u"notificationSettingsScopePrivateChats"_s;
+}
+
+bool Engine::mentionsOff(qint64 id) const
+{
+    const QJsonObject settings = m_chats.value(id).value("notification_settings"_L1).toObject();
+    return settings.value("use_default_disable_mention_notifications"_L1).toBool(true) ? m_scopeMentionsOff.value(scopeOf(id))
+                                                                                        : settings.value("disable_mention_notifications"_L1).toBool();
 }
 
 bool Engine::canWrite(qint64 id) const

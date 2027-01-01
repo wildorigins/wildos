@@ -3,6 +3,7 @@
 #include "crypt.h"
 
 #include "htmlview.h"
+#include "logincode.h"
 #include "quoted.h"
 #include "mailnetwork.h"
 #include "formats.h"
@@ -1469,6 +1470,19 @@ void MessageView::answerReceipt(bool send)
             camel_folder_synchronize_sync(folder, FALSE, nullptr, nullptr);
         }
     });
+}
+
+QString MessageView::loginCode() const
+{
+    if (!m_date.isValid() || m_date < QDateTime::currentDateTime().addDays(-1)) {
+        return {};
+    }
+    return LoginCode::find(m_subject + QLatin1Char('\n') + m_plain);
+}
+
+void MessageView::copyLoginCode() const
+{
+    LoginCode::copy(loginCode());
 }
 
 void MessageView::copyText() const

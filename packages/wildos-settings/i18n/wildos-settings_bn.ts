@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>ডিস্ক এনক্রিপশন</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>এনক্রিপ্ট করা, এবং প্রতিটি অ্যাপে বেশিরভাগ বিজ্ঞাপন ও ট্র্যাকার ব্লক করা হয়</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>ওয়েব ব্রাউজারে বিজ্ঞাপন ব্লক করুন</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Firefox, Chrome ও Chromium পরের বার খুললে uBlock Origin যোগ করে। Brave আগে থেকেই বিজ্ঞাপন ব্লক করে।</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13457,6 +13469,14 @@
             <source>Show the saved keys</source>
             <translation>সংরক্ষিত কীগুলো দেখান</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>এনক্রিপ্ট করা, এবং প্রতিটি অ্যাপে বেশিরভাগ বিজ্ঞাপন ও ট্র্যাকার ব্লক করা হয়</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard এনক্রিপ্টেড</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23829,6 +23849,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>সরাসরি ডেস্কটপের ওপর শুধু আইকন আর ঘড়ি দেখতে এটি বন্ধ করুন</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>প্রতিটি উইন্ডো আলাদা দেখান</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>প্রতিটি খোলা উইন্ডোর নিজস্ব বোতাম থাকে। বন্ধ থাকলে একটি অ্যাপের সব উইন্ডো একটি বোতামে থাকে</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>উইন্ডোর নাম দেখান</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>বাঁয়ে বা ডানে থাকা টাস্কবারে শুধু আইকনের জায়গা থাকে</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>প্রতিটি উইন্ডো আলাদা দেখানো চালু থাকতে হবে</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>প্রতিটি উইন্ডোর আইকনের পাশে। টাস্কবার ভরে গেলে নাম ছোট হয়</translation>
         </message>
     </context>
     <context>

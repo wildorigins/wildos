@@ -4608,6 +4608,10 @@ perskaitytas %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>Jūsų atsakymas neišsiųstas</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopijuoti kodą</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5738,6 +5742,14 @@ perskaitytas %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Pridėti prie kontaktų</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Patvirtinimo kodas</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopijuoti kodą</translation>
         </message>
     </context>
     <context>

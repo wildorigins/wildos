@@ -4608,6 +4608,10 @@ bola prečítaná %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>Vaša odpoveď nebola odoslaná</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopírovať kód</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5738,6 +5742,14 @@ bola prečítaná %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Pridať do kontaktov</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Overovací kód</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopírovať kód</translation>
         </message>
     </context>
     <context>

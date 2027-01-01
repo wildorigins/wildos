@@ -1,3 +1,12 @@
+wildos-link (0.1.13) trixie; urgency=medium
+
+  * A linked phone's screen can be shown on this PC, asked for on the phone
+    every time.
+  * The phone can be used from here with the mouse and keyboard, over
+    Bluetooth, paired once with the same code on both.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 15:00:00 +0000
+
 wildos-link (0.1.12) trixie; urgency=medium
 
   * Linked devices also find each other away from home, over your own

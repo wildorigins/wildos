@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>磁盘加密</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>已加密，并在所有应用中拦截大多数广告和跟踪器</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>在网页浏览器中拦截广告</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>在 Firefox、Chrome 和 Chromium 下次打开时为其添加 uBlock Origin。Brave 本身已拦截广告。</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13449,6 +13461,14 @@
             <source>Show the saved keys</source>
             <translation>显示已保存的密钥</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>已加密，并在所有应用中拦截大多数广告和跟踪器</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard 加密</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23814,6 +23834,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>关闭后，只会在桌面上直接显示图标和时钟</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>分别显示每个窗口</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>每个打开的窗口都有自己的按钮。关闭后，同一应用的窗口共用一个按钮</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>显示窗口名称</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>位于左侧或右侧的任务栏只放得下图标</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>需要先分别显示每个窗口</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>显示在每个窗口的图标旁边。任务栏变满时会缩短</translation>
         </message>
     </context>
     <context>

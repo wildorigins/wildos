@@ -818,7 +818,9 @@ PageScroll {
                 OptionRow {
                     glyph: "globe-lock"
                     title: qsTr("Encrypted DNS")
-                    description: qsTr("Your internet provider cannot see which sites you look up.")
+                    description: page.values.dns !== "off" && page.values.dns_provider === "adguard"
+                        ? qsTr("Encrypted, and most ads and trackers are blocked in every app")
+                        : qsTr("Your internet provider cannot see which sites you look up.")
                     on: page.values.dns !== "off"
                     onSwitched: on => Advanced.set("dns", on)
 
@@ -828,11 +830,23 @@ PageScroll {
                         Accessible.name: qsTr("Encrypted DNS provider")
                         model: [
                             { value: "quad9", text: "Quad9" },
-                            { value: "cloudflare", text: "Cloudflare" }
+                            { value: "cloudflare", text: "Cloudflare" },
+                            { value: "adguard", text: "AdGuard" }
                         ]
                         currentIndex: Math.max(0, model.findIndex(o => o.value === page.values.dns_provider))
                         onActivated: Advanced.set("dns_provider", currentValue)
                     }
+                }
+
+                // uBlock Origin through each browser's policy (the ad_block
+                // hook). It catches what DNS can't: ads that come from the
+                // same address as the page.
+                OptionRow {
+                    glyph: "hand"
+                    title: qsTr("Block ads in web browsers")
+                    description: qsTr("Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.")
+                    on: page.values.ad_block === "on"
+                    onSwitched: on => Advanced.set("ad_block", on)
                 }
 
                 // The kill switch of Advanced network settings itself.

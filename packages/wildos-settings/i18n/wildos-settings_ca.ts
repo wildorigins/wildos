@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>Xifratge del disc</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Xifrat, i es bloquegen la majoria d'anuncis i rastrejadors a totes les aplicacions</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>Bloca els anuncis als navegadors web</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Afegeix uBlock Origin al Firefox, al Chrome i al Chromium la pròxima vegada que s'obrin. El Brave ja bloca els anuncis.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13457,6 +13469,14 @@
             <source>Show the saved keys</source>
             <translation>Mostra les claus desades</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Xifrat, i es bloquegen la majoria d'anuncis i rastrejadors a totes les aplicacions</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard xifrat</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23829,6 +23849,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>Desactiveu-lo per veure només les icones i el rellotge, directament sobre l'escriptori</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>Mostra cada finestra per separat</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>Cada finestra oberta té el seu botó. Si està desactivat, les finestres d'una aplicació en comparteixen un</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>Mostra els noms de les finestres</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>Una barra de tasques a l'esquerra o a la dreta només té lloc per a icones</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>Cal mostrar cada finestra per separat</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>Al costat de la icona de cada finestra. S'escurcen quan la barra s'omple</translation>
         </message>
     </context>
     <context>

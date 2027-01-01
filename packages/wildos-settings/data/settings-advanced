@@ -27,14 +27,14 @@ LEVEL_FILE=/etc/wildos/protection-level
 APPLY=/usr/libexec/wildos/advanced-protection-apply
 LOCK=/run/wildos/advanced-protection.lock
 
-KEYS="usb_locked quiet_lock fingerprint_hours restart_locked_hours restart_locked_force radios_idle_off dns dns_strict dns_provider vpn_only clipboard_forget presenting scrub_files usb_encrypt guest safebox panic_key fault_restart"
+KEYS="usb_locked quiet_lock fingerprint_hours restart_locked_hours restart_locked_force radios_idle_off dns dns_strict dns_provider vpn_only clipboard_forget presenting scrub_files usb_encrypt guest safebox panic_key fault_restart ad_block"
 
 # What each value may be.
 allowed() {
     case "$1" in
         fingerprint_hours) echo "0 4 8 12 24 48 72" ;;
         restart_locked_hours) echo "0 4 8 12 18 24 48" ;;
-        dns_provider) echo "quad9 cloudflare" ;;
+        dns_provider) echo "quad9 cloudflare adguard" ;;
         *) echo "on off" ;;
     esac
 }
@@ -42,7 +42,7 @@ allowed() {
 # The board defaults (Standard), then what Strict and Maximum tighten. A
 # level only ever switches something on or shortens a time; the VPN switch
 # needs a VPN set up, the guest session and panic key change how the PC is
-# used, and closing open apps anyway and restarting at a fault can lose
+# used, the ad blocker adds to other apps, and closing open apps anyway and restarting at a fault can lose
 # work, so no level touches those. dns_strict has no row of its own: Maximum makes the Encrypted DNS
 # switch's encryption strict, unless the person switched it off.
 level_value() {

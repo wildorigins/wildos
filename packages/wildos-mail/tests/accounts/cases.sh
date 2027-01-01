@@ -75,6 +75,19 @@ for part in "$@"; do
         ;;
     firstday) run firstday ;;
     dayevents) run dayevents ;;
+    code)
+        mkdir -p /tmp/post
+        post() { printf 'From: %s\r\nTo: me@good.test\r\nSubject: %s\r\nDate: %s\r\nMessage-ID: <%s@good.test>\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\n\r\n%s\r\n' "$2" "$3" "$(date -R)" "$1" "$4" >"/tmp/post/$1"; }
+        post short 'Shop <no-reply@shop.test>' '482 913 is your sign-in code' '<p>Hello.</p>'
+        post deep 'Bank <no-reply@bank.test>' 'Finish signing in' "<p>Here is your code.</p><p>$(printf 'Words and more words. %.0s' $(seq 30))</p><p>Enter this code:</p><h1>90417362</h1>"
+        post lunch 'Ann <ann@good.test>' 'Lunch' '<p>Table for 4 at 1230, order 48291377.</p>'
+        python3 $here/desktop.py 2>/out/desktop.log &
+        courier code
+        run code
+        check "a code can be copied, and an ordinary message answered" \
+            "482 913 is your sign-in code: default copy read archive,Finish signing in: default copy read archive,Lunch: default inline-reply read archive" "$(paste -sd, /tmp/notes)"
+        check "both reach the clipboard as secrets, and the one copied from the message" "482913 True,90417362 True,90417362 True" "$(paste -sd, /tmp/copied)"
+        ;;
     sender)
         for f in Bills Bills/2026 Clients; do doveadm -c "$WORK/dovecot.conf" mailbox create -u me@good.test -s "$f"; done
         run sender

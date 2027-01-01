@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>Hanya pada telefon anda. Klik untuk mendapatkannya.</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>Balas</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>Padam untuk saya</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>Lompat ke yang terbaharu</translation>
         </message>
     </context>
     <context>

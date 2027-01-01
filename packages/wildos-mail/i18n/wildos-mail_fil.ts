@@ -4602,6 +4602,10 @@ ay nabasa noong %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>Hindi naipadala ang sagot mo</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopyahin ang code</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5730,6 +5734,14 @@ ay nabasa noong %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Idagdag sa mga contact</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Verification code</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopyahin ang code</translation>
         </message>
     </context>
     <context>

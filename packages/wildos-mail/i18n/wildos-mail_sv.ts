@@ -4602,6 +4602,10 @@ lästes %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>Ditt svar skickades inte</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopiera kod</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5730,6 +5734,14 @@ lästes %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Lägg till i kontakter</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Verifieringskod</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopiera kod</translation>
         </message>
     </context>
     <context>

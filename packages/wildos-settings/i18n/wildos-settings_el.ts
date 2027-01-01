@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>Κρυπτογράφηση δίσκου</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Κρυπτογραφημένο, και οι περισσότερες διαφημίσεις και ιχνηλάτες αποκλείονται σε όλες τις εφαρμογές</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>Αποκλεισμός διαφημίσεων στα προγράμματα περιήγησης</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Προσθέτει το uBlock Origin στα Firefox, Chrome και Chromium την επόμενη φορά που θα ανοίξουν. Το Brave αποκλείει ήδη τις διαφημίσεις.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13457,6 +13469,14 @@
             <source>Show the saved keys</source>
             <translation>Εμφάνιση των αποθηκευμένων κλειδιών</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Κρυπτογραφημένο, και οι περισσότερες διαφημίσεις και ιχνηλάτες αποκλείονται σε όλες τις εφαρμογές</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>Κρυπτογραφημένο AdGuard</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23829,6 +23849,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>Απενεργοποιήστε το για να βλέπετε μόνο τα εικονίδια και το ρολόι, απευθείας στην επιφάνεια εργασίας</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>Εμφάνιση κάθε παραθύρου ξεχωριστά</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>Κάθε ανοιχτό παράθυρο έχει δικό του κουμπί. Όταν είναι ανενεργό, τα παράθυρα μιας εφαρμογής μοιράζονται ένα</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>Εμφάνιση ονομάτων παραθύρων</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>Μια γραμμή εργασιών αριστερά ή δεξιά χωρά μόνο εικονίδια</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>Απαιτεί την εμφάνιση κάθε παραθύρου ξεχωριστά</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>Δίπλα στο εικονίδιο κάθε παραθύρου. Συντομεύονται όταν γεμίζει η γραμμή εργασιών</translation>
         </message>
     </context>
     <context>

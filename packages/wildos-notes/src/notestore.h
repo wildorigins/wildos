@@ -87,6 +87,9 @@ public:
     Q_INVOKABLE bool trashNote(const QString &path);
     // Returns the note's new path, with any pictures it shows copied along.
     Q_INVOKABLE QString moveNote(const QString &path, const QString &notebook);
+    // Moves pictures in the folder's Images to the bin, leaving any that a
+    // note there still shows or that is on the clipboard to be pasted.
+    void dropPictures(const QString &dir, const QStringList &names);
     // Returns the name used, or an empty string (lastError says why).
     Q_INVOKABLE QString createNotebook(const QString &name);
     Q_INVOKABLE QString renameNotebook(const QString &from, const QString &to);

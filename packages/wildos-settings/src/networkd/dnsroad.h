@@ -52,9 +52,13 @@ private:
     int m_tries = 0;
     int m_round = 0;
     QTimer m_soon;
+    QTimer m_changed;
     QTimer m_again;
     // Notices lookups that hang, long before m_again comes round.
     QTimer m_listen;
     int m_hanging = 0;
+    bool m_refused = false;
+    quint64 m_asked = 0;
+    quint64 m_cached = 0;
     QElapsedTimer m_looked;
 };

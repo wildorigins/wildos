@@ -4602,6 +4602,10 @@ was read on %4.</source>
             <source>Your reply wasn't sent</source>
             <translation>आपका जवाब नहीं भेजा गया</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>कोड कॉपी करें</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5730,6 +5734,14 @@ was read on %4.</source>
         <message>
             <source>Add to contacts</source>
             <translation>संपर्कों में जोड़ें</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>सत्यापन कोड</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>कोड कॉपी करें</translation>
         </message>
     </context>
     <context>

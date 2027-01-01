@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>디스크 암호화</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>암호화되며, 모든 앱에서 대부분의 광고와 추적기가 차단됩니다</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>웹 브라우저에서 광고 차단</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Firefox, Chrome, Chromium을 다음에 열 때 uBlock Origin을 추가합니다. Brave는 이미 광고를 차단합니다.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13449,6 +13461,14 @@
             <source>Show the saved keys</source>
             <translation>저장된 키 표시</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>암호화되며, 모든 앱에서 대부분의 광고와 추적기가 차단됩니다</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard 암호화</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23814,6 +23834,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>끄면 아이콘과 시계만 바탕 화면 위에 바로 표시됩니다</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>창을 각각 표시</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>열린 창마다 단추가 생깁니다. 끄면 한 앱의 창들이 단추 하나를 함께 씁니다</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>창 이름 표시</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>왼쪽이나 오른쪽 작업 표시줄에는 아이콘만 들어갑니다</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>창을 각각 표시해야 사용할 수 있습니다</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>각 창의 아이콘 옆에 표시됩니다. 작업 표시줄이 차면 짧아집니다</translation>
         </message>
     </context>
     <context>

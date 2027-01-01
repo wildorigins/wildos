@@ -1,3 +1,30 @@
+wildos-shell (0.1.163) trixie; urgency=medium
+
+  * Each window can have its own button on the taskbar, with its name beside
+    the icon. Off unless turned on in Settings.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 16:08:17 +0000
+
+wildos-shell (0.1.162) trixie; urgency=medium
+
+  * The phone drawer offers a phone's screen only for phones that can show
+    it, which Wild OS Mobile can't yet.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 15:30:00 +0000
+
+wildos-shell (0.1.161) trixie; urgency=medium
+
+  * Linked phones' screens, and the mouse and keyboard for them, for the
+    phone drawer.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 15:00:00 +0000
+
+wildos-shell (0.1.160) trixie; urgency=medium
+
+  * No thin gap under the title bar of a maximised window at 125% (#905)
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 14:53:47 +0000
+
 wildos-shell (0.1.159) trixie; urgency=medium
 
   * The taskbar can go without its background.

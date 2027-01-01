@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>อยู่ในโทรศัพท์ของคุณเท่านั้น คลิกเพื่อดึงมา</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>ตอบกลับ</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>ลบสำหรับฉัน</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>ไปที่ข้อความล่าสุด</translation>
         </message>
     </context>
     <context>

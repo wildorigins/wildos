@@ -51,6 +51,8 @@ void setColour(NoteParts &parts, const QString &colour);
 
 // #word tags in the text, lower case, outside code.
 QStringList tags(const QString &text);
+// File names of the pictures the text shows from the Images folder beside it.
+QStringList pictures(const QString &text);
 // The first words of the note for the list, Markdown marks taken out.
 QString preview(const QString &body);
 // A title made safe as a file name: no slashes, no leading dot, no control

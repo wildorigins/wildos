@@ -4602,6 +4602,10 @@ was read on %4.</source>
             <source>Your reply wasn't sent</source>
             <translation>உங்கள் பதில் அனுப்பப்படவில்லை</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>குறியீட்டை நகலெடு</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5730,6 +5734,14 @@ was read on %4.</source>
         <message>
             <source>Add to contacts</source>
             <translation>தொடர்புகளில் சேர்</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>சரிபார்ப்புக் குறியீடு</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>குறியீட்டை நகலெடு</translation>
         </message>
     </context>
     <context>

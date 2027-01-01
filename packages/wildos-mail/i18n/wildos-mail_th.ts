@@ -4596,6 +4596,10 @@ was read on %4.</source>
             <source>Your reply wasn't sent</source>
             <translation>ไม่ได้ส่งคำตอบของคุณ</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>คัดลอกรหัส</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5722,6 +5726,14 @@ was read on %4.</source>
         <message>
             <source>Add to contacts</source>
             <translation>เพิ่มในรายชื่อติดต่อ</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>รหัสยืนยัน</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>คัดลอกรหัส</translation>
         </message>
     </context>
     <context>

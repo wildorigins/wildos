@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>Tylko w telefonie. Kliknij, aby pobrać.</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>Odpowiedz</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>Usuń dla mnie</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>Przejdź do najnowszej</translation>
         </message>
     </context>
     <context>

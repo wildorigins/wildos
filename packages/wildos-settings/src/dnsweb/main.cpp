@@ -100,7 +100,7 @@ int main(int argc, char *argv[])
     QCoreApplication app(argc, argv);
     const NetShared::DnsProvider *provider = NetShared::provider(app.arguments().value(1));
     if (!provider) {
-        qCritical("usage: wildos-dns quad9|cloudflare");
+        qCritical("usage: wildos-dns quad9|cloudflare|adguard");
         return 2;
     }
     Web web(NetShared::serverAddress(QString::fromLatin1(provider->ipv4).section(QLatin1Char(','), 0, 0)));

@@ -235,6 +235,18 @@ namespace WildOS.Guest
         [DllImport("mpr.dll", CharSet = CharSet.Unicode)]
         public static extern int WNetGetConnection(string localName, StringBuilder remoteName, ref int length);
 
+        // The program behind a Windows Installer shortcut (Apps).
+        public const int MSIINSTALLCONTEXT_USERMANAGED = 1;
+        public const int MSIINSTALLCONTEXT_USERUNMANAGED = 2;
+        public const int MSIINSTALLCONTEXT_MACHINE = 4;
+        public const int INSTALLSTATE_LOCAL = 3;
+
+        [DllImport("msi.dll", CharSet = CharSet.Unicode)]
+        public static extern int MsiGetShortcutTarget(string shortcut, StringBuilder product, StringBuilder feature, StringBuilder component);
+
+        [DllImport("msi.dll", CharSet = CharSet.Unicode)]
+        public static extern int MsiGetComponentPathEx(string product, string component, string userSid, int context, StringBuilder path, ref int length);
+
         // WTSSessionInfo's WTSINFOW: ConnectTime, a FILETIME, sits at byte 176.
         public const int WTSSessionInfo = 24;
         public const int WTSINFO_ConnectTime = 176;

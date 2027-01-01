@@ -1420,6 +1420,98 @@
             <comment>a protection</comment>
             <translation>Vypnuté</translation>
         </message>
+        <message>
+            <source>Your phone locked</source>
+            <translation>Telefón sa uzamkol</translation>
+        </message>
+        <message>
+            <source>Unlock it to carry on</source>
+            <translation>Ak chcete pokračovať, odomknite ho</translation>
+        </message>
+        <message>
+            <source>Show again</source>
+            <translation>Zobraziť znova</translation>
+        </message>
+        <message>
+            <source>Your phone said not now</source>
+            <translation>Telefón odpovedal teraz nie</translation>
+        </message>
+        <message>
+            <source>Ask again</source>
+            <translation>Opýtať sa znova</translation>
+        </message>
+        <message>
+            <source>No answer on your phone</source>
+            <translation>Na telefóne nikto neodpovedal</translation>
+        </message>
+        <message>
+            <source>Stopped after 5 minutes</source>
+            <translation>Zastavené po 5 minútach</translation>
+        </message>
+        <message>
+            <source>Nobody was using it</source>
+            <translation>Nikto ho nepoužíval</translation>
+        </message>
+        <message>
+            <source>Already showing on another PC</source>
+            <translation>Už sa zobrazuje na inom počítači</translation>
+        </message>
+        <message>
+            <source>Your phone can't ask you</source>
+            <translation>Telefón sa vás nemôže opýtať</translation>
+        </message>
+        <message>
+            <source>Allow notifications for Wild OS Link on it</source>
+            <translation>Povoľte na ňom oznámenia pre Wild OS Link</translation>
+        </message>
+        <message>
+            <source>That didn't work</source>
+            <translation>Nepodarilo sa to</translation>
+        </message>
+        <message>
+            <source>In its own window</source>
+            <translation>Vo vlastnom okne</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>Používajte telefón odtiaľto</translation>
+        </message>
+        <message>
+            <source>Show screen</source>
+            <translation>Zobraziť obrazovku</translation>
+        </message>
+        <message>
+            <source>Tap Show on your phone</source>
+            <translation>Ťuknite na Show na telefóne</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Zrušiť</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Obrázky</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>Súbory</translation>
+        </message>
+        <message>
+            <source>Own window</source>
+            <translation>Vlastné okno</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Uložené</translation>
+        </message>
+        <message>
+            <source>Screenshot</source>
+            <translation>Snímka obrazovky</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Zastaviť</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1762,6 +1854,17 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>História kamery a mikrofónu</translation>
+        </message>
+    </context>
+    <context>
+        <name>LiveScreen</name>
+        <message>
+            <source>This app hides its screen</source>
+            <translation>Táto aplikácia skrýva svoju obrazovku</translation>
+        </message>
+        <message>
+            <source>It's still open on your phone. Carry on there, or go back home.</source>
+            <translation>Na telefóne je stále otvorená. Pokračujte tam alebo sa vráťte na plochu.</translation>
         </message>
     </context>
     <context>
@@ -2269,6 +2372,21 @@
         </message>
     </context>
     <context>
+        <name>NavRow</name>
+        <message>
+            <source>Back</source>
+            <translation>Späť</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Plocha</translation>
+        </message>
+        <message>
+            <source>Recent apps</source>
+            <translation>Nedávne aplikácie</translation>
+        </message>
+    </context>
+    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2734,6 +2852,17 @@
         </message>
     </context>
     <context>
+        <name>ScreenWindow</name>
+        <message>
+            <source>Keep on top</source>
+            <translation>Ponechať navrchu</translation>
+        </message>
+        <message>
+            <source>Put back in the drawer</source>
+            <translation>Vrátiť do panela</translation>
+        </message>
+    </context>
+    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -2959,6 +3088,77 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Skúste to povedať inak alebo použiť menej slov.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SetupCard</name>
+        <message>
+            <source>Your phone didn't pair</source>
+            <translation>Telefón sa nespároval</translation>
+        </message>
+        <message>
+            <source>Type this code on your phone</source>
+            <translation>Zadajte tento kód na telefóne</translation>
+        </message>
+        <message>
+            <source>Is this code on your phone?</source>
+            <translation>Je tento kód na vašom telefóne?</translation>
+        </message>
+        <message>
+            <source>Connecting</source>
+            <translation>Pripája sa</translation>
+        </message>
+        <message>
+            <source>Now on your phone</source>
+            <translation>Teraz na telefóne</translation>
+        </message>
+        <message>
+            <source>Getting Bluetooth ready</source>
+            <translation>Pripravuje sa Bluetooth</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>Používajte telefón odtiaľto</translation>
+        </message>
+        <message>
+            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
+            <translation>Ak tento počítač už je v nastaveniach Bluetooth telefónu, odstráňte ho tam a skúste to znova.</translation>
+        </message>
+        <message>
+            <source>Your phone is asking to pair over Bluetooth.</source>
+            <translation>Telefón žiada o spárovanie cez Bluetooth.</translation>
+        </message>
+        <message>
+            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
+            <translation>Ťuknite na správu, ktorá sa na ňom práve zobrazila, vyberte Spárovať nové zariadenie a potom tento počítač. Žiadna správa? Otvorte na ňom nastavenia Bluetooth sami.</translation>
+        </message>
+        <message>
+            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
+            <translation>Sledujte obrazovku telefónu v tomto paneli a ovládajte ho myšou a klávesnicou. Bluetooth musí byť na oboch zariadeniach a párujete iba raz.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Teraz nie</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Nie</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Zrušiť</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Nastaviť</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Skúsiť znova</translation>
+        </message>
+        <message>
+            <source>Yes, pair</source>
+            <translation>Áno, spárovať</translation>
         </message>
     </context>
     <context>
@@ -3647,6 +3847,45 @@
         </message>
     </context>
     <context>
+        <name>WatchNote</name>
+        <message>
+            <source>Bluetooth is off, so you can only watch.</source>
+            <translation>Bluetooth je vypnutý, takže sa môžete iba pozerať.</translation>
+        </message>
+        <message>
+            <source>This PC has no Bluetooth, so you can only watch.</source>
+            <translation>Tento počítač nemá Bluetooth, takže sa môžete iba pozerať.</translation>
+        </message>
+        <message>
+            <source>Pair over Bluetooth to use it from here.</source>
+            <translation>Ak ho chcete ovládať odtiaľto, spárujte ho cez Bluetooth.</translation>
+        </message>
+        <message>
+            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
+            <translation>Telefón neodpovedá cez Bluetooth, takže sa môžete iba pozerať.</translation>
+        </message>
+        <message>
+            <source>Bluetooth didn't start, so you can only watch.</source>
+            <translation>Bluetooth sa nespustil, takže sa môžete iba pozerať.</translation>
+        </message>
+        <message>
+            <source>Connecting your mouse and keyboard</source>
+            <translation>Pripája sa myš a klávesnica</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Zapnúť</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Nastaviť</translation>
+        </message>
+        <message>
+            <source>Pair again</source>
+            <translation>Spárovať znova</translation>
+        </message>
+    </context>
+    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -3995,14 +4234,6 @@
         <message>
             <source>Text editor</source>
             <translation>Textový editor</translation>
-        </message>
-        <message>
-            <source>Documents</source>
-            <translation>Dokumenty</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Obrázky</translation>
         </message>
         <message>
             <source>Password manager</source>

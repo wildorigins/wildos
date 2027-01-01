@@ -5313,6 +5313,28 @@ nothing shows when i click an app
 bring back the opening icon
 loading screen for apps
 
+[using/linked-devices#use-your-phone-from-your-pc]
+see my phone's screen on my pc
+mirror my phone to the computer
+control my phone with my mouse
+use android apps on my pc from my phone
+type on my phone with my pc keyboard
+screen mirroring android
+cast my phone to the pc
+show my phone on the desktop
+phone screen in the taskbar
+like scrcpy
+open my phone on the computer
+pair my phone over bluetooth to control it
+phone screen is black on the pc
+this app hides its screen
+my banking app doesn't show on the pc
+phone screen stopped showing
+can only watch my phone not click
+take a screenshot of my phone from the pc
+keep my phone window on top
+mouse doesn't work on my phone screen
+
 [using/linked-devices#use-ganger-from-your-phone]
 see my agents on my phone
 ganger on my phone
@@ -5683,6 +5705,28 @@ notify me of new messages
 disable new mail sounds and popups
 open the message from the alert
 mail running secretly
+
+[using/mail#sign-in-codes]
+copy the code from an email
+2fa code from email
+copy 2fa code
+two factor code in my email
+verification code from my email
+get the login code out of an email
+one time code emailed to me
+otp in email
+button to copy the code
+copy code button in the notification
+paste a code that was emailed to me
+confirmation code came by email
+security code in my inbox
+sign in code email shortcut
+copy the six digit code
+does mail pick out codes like my phone does
+copy code from notification
+code i copied has gone from the clipboard
+why did my copied code disappear
+no reply button on a code email
 
 [using/mail#mail-on-the-taskbar]
 envelope icon by the clock
@@ -8404,6 +8448,16 @@ which common apps are in the store
 essentials after installing
 get zoom for a meeting
 favourite apps people add
+
+[apps/messages#answer-a-message]
+reply to a message from the pop-up
+quote a message when I answer
+new line in a message without sending
+jump to the latest message
+go back to the newest message in a chat
+answer a text from my pc
+type a reply in the notification
+scroll down to the last message
 
 [apps/messages]
 messages app
@@ -11899,6 +11953,35 @@ hardware id tracking
 find my mac address is it real
 captive portal asks me to sign in again each time
 physical address changes
+
+[security/network-privacy#block-ads-in-every-app]
+block ads everywhere
+ad blocker for the whole pc
+system wide adblock
+adguard dns
+use adguard
+block trackers in every app
+stop adverts in apps
+block ads with a hosts file
+pihole without a pihole
+is there a built in ad blocker
+turn on ad blocking in settings
+a website broke after turning on adguard
+some ads still show with adguard
+
+[security/network-privacy#block-ads-in-web-browsers]
+block ads in firefox
+block ads in chrome
+block ads in chromium
+ublock origin
+install ublock origin
+add an ad blocker to my browser
+stop youtube ads
+firefox says managed by your organisation
+chrome says managed by your organisation
+turn off the ad blocker in firefox
+remove ublock origin that wild os added
+does brave block ads
 
 [security/network-privacy#encrypted-dns]
 encrypted dns

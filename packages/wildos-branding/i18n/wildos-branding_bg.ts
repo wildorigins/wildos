@@ -1420,6 +1420,98 @@
             <comment>a protection</comment>
             <translation>Изкл.</translation>
         </message>
+        <message>
+            <source>Your phone locked</source>
+            <translation>Телефонът ви се заключи</translation>
+        </message>
+        <message>
+            <source>Unlock it to carry on</source>
+            <translation>Отключете го, за да продължите</translation>
+        </message>
+        <message>
+            <source>Show again</source>
+            <translation>Показване отново</translation>
+        </message>
+        <message>
+            <source>Your phone said not now</source>
+            <translation>Телефонът ви отказа засега</translation>
+        </message>
+        <message>
+            <source>Ask again</source>
+            <translation>Нова заявка</translation>
+        </message>
+        <message>
+            <source>No answer on your phone</source>
+            <translation>Няма отговор на телефона ви</translation>
+        </message>
+        <message>
+            <source>Stopped after 5 minutes</source>
+            <translation>Спряно след 5 минути</translation>
+        </message>
+        <message>
+            <source>Nobody was using it</source>
+            <translation>Никой не го използваше</translation>
+        </message>
+        <message>
+            <source>Already showing on another PC</source>
+            <translation>Вече се показва на друг компютър</translation>
+        </message>
+        <message>
+            <source>Your phone can't ask you</source>
+            <translation>Телефонът ви не може да ви попита</translation>
+        </message>
+        <message>
+            <source>Allow notifications for Wild OS Link on it</source>
+            <translation>Разрешете известията за Wild OS Link на него</translation>
+        </message>
+        <message>
+            <source>That didn't work</source>
+            <translation>Това не се получи</translation>
+        </message>
+        <message>
+            <source>In its own window</source>
+            <translation>В собствен прозорец</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>Използвайте телефона си оттук</translation>
+        </message>
+        <message>
+            <source>Show screen</source>
+            <translation>Показване на екрана</translation>
+        </message>
+        <message>
+            <source>Tap Show on your phone</source>
+            <translation>Докоснете Show на телефона си</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отказ</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Картини</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>Файлове</translation>
+        </message>
+        <message>
+            <source>Own window</source>
+            <translation>Отделен прозорец</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Запазено</translation>
+        </message>
+        <message>
+            <source>Screenshot</source>
+            <translation>Екранна снимка</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Спиране</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1760,6 +1852,17 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>История на камерата и микрофона</translation>
+        </message>
+    </context>
+    <context>
+        <name>LiveScreen</name>
+        <message>
+            <source>This app hides its screen</source>
+            <translation>Това приложение скрива екрана си</translation>
+        </message>
+        <message>
+            <source>It's still open on your phone. Carry on there, or go back home.</source>
+            <translation>То все още е отворено на телефона ви. Продължете там или се върнете на началния екран.</translation>
         </message>
     </context>
     <context>
@@ -2267,6 +2370,21 @@
         </message>
     </context>
     <context>
+        <name>NavRow</name>
+        <message>
+            <source>Back</source>
+            <translation>Назад</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Начало</translation>
+        </message>
+        <message>
+            <source>Recent apps</source>
+            <translation>Скорошни приложения</translation>
+        </message>
+    </context>
+    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2732,6 +2850,17 @@
         </message>
     </context>
     <context>
+        <name>ScreenWindow</name>
+        <message>
+            <source>Keep on top</source>
+            <translation>Винаги отгоре</translation>
+        </message>
+        <message>
+            <source>Put back in the drawer</source>
+            <translation>Връщане в панела</translation>
+        </message>
+    </context>
+    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -2957,6 +3086,77 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Опитайте да го кажете по друг начин или с по-малко думи.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SetupCard</name>
+        <message>
+            <source>Your phone didn't pair</source>
+            <translation>Телефонът ви не се сдвои</translation>
+        </message>
+        <message>
+            <source>Type this code on your phone</source>
+            <translation>Въведете този код на телефона си</translation>
+        </message>
+        <message>
+            <source>Is this code on your phone?</source>
+            <translation>Този код ли е на телефона ви?</translation>
+        </message>
+        <message>
+            <source>Connecting</source>
+            <translation>Свързване</translation>
+        </message>
+        <message>
+            <source>Now on your phone</source>
+            <translation>Сега на телефона ви</translation>
+        </message>
+        <message>
+            <source>Getting Bluetooth ready</source>
+            <translation>Подготовка на Bluetooth</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>Използвайте телефона си оттук</translation>
+        </message>
+        <message>
+            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
+            <translation>Ако този компютър вече е в настройките на Bluetooth на телефона ви, премахнете го оттам и опитайте отново.</translation>
+        </message>
+        <message>
+            <source>Your phone is asking to pair over Bluetooth.</source>
+            <translation>Телефонът ви иска сдвояване през Bluetooth.</translation>
+        </message>
+        <message>
+            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
+            <translation>Докоснете съобщението, което току-що се появи на него, изберете „Сдвояване на ново устройство“, а след това този компютър. Няма съобщение? Отворете сами настройките на Bluetooth там.</translation>
+        </message>
+        <message>
+            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
+            <translation>Вижте екрана на телефона си в този панел и го използвайте с мишката и клавиатурата си. Bluetooth трябва да е включен и на двете устройства, а сдвояването е само веднъж.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Не сега</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Не</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отказ</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Настройване</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Опитайте отново</translation>
+        </message>
+        <message>
+            <source>Yes, pair</source>
+            <translation>Да, сдвояване</translation>
         </message>
     </context>
     <context>
@@ -3644,6 +3844,45 @@
         </message>
     </context>
     <context>
+        <name>WatchNote</name>
+        <message>
+            <source>Bluetooth is off, so you can only watch.</source>
+            <translation>Bluetooth е изключен, затова можете само да гледате.</translation>
+        </message>
+        <message>
+            <source>This PC has no Bluetooth, so you can only watch.</source>
+            <translation>Този компютър няма Bluetooth, затова можете само да гледате.</translation>
+        </message>
+        <message>
+            <source>Pair over Bluetooth to use it from here.</source>
+            <translation>Сдвоете през Bluetooth, за да го използвате оттук.</translation>
+        </message>
+        <message>
+            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
+            <translation>Телефонът ви не отговаря през Bluetooth, затова можете само да гледате.</translation>
+        </message>
+        <message>
+            <source>Bluetooth didn't start, so you can only watch.</source>
+            <translation>Bluetooth не се стартира, затова можете само да гледате.</translation>
+        </message>
+        <message>
+            <source>Connecting your mouse and keyboard</source>
+            <translation>Свързване на мишката и клавиатурата ви</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Включване</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Настройване</translation>
+        </message>
+        <message>
+            <source>Pair again</source>
+            <translation>Сдвояване отново</translation>
+        </message>
+    </context>
+    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -3992,14 +4231,6 @@
         <message>
             <source>Text editor</source>
             <translation>Текстов редактор</translation>
-        </message>
-        <message>
-            <source>Documents</source>
-            <translation>Документи</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Картини</translation>
         </message>
         <message>
             <source>Password manager</source>

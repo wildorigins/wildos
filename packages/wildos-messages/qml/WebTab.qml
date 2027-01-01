@@ -17,6 +17,38 @@ FocusScope {
 
     onShownChanged: if (shown) wanted = true
 
+    readonly property bool inView: shown && Window.active
+    // WhatsApp's page decides for itself whether to announce a message, and
+    // on some accounts never does, permission or not. Until it has once, a
+    // rising count in its title is announced in its place.
+    property bool announces: false
+    property int counted: 0
+    // What was unread before the page came up is not news.
+    property bool caughtUp: false
+    Timer {
+        running: !tab.caughtUp && loader.status === Loader.Ready
+        interval: 20000
+        onTriggered: tab.caughtUp = true
+    }
+    onUnreadChanged: {
+        if (unread > counted && caughtUp && !announces && !inView) {
+            unannounced.restart();
+        } else if (unread === 0) {
+            unannounced.stop();
+        }
+        counted = unread;
+    }
+    Timer {
+        id: unannounced
+        // Time for its own to come first, which says who it is from.
+        interval: 2500
+        onTriggered: {
+            if (!tab.announces && !tab.inView && tab.unread > 0) {
+                WhatsApp.popUp("WhatsApp", "", Phone.show === "none" ? "none" : "name", qsTr("New message"));
+            }
+        }
+    }
+
     function back(): void {
         web?.back();
     }
@@ -107,7 +139,9 @@ FocusScope {
             }
         }
         function onPopUp(title, body) {
-            if (!(tab.shown && tab.Window.active)) {
+            tab.announces = true;
+            unannounced.stop();
+            if (!tab.inView) {
                 WhatsApp.popUp(title, body, Phone.show, qsTr("New message"));
             }
         }

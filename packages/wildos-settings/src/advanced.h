@@ -24,7 +24,7 @@ class Advanced : public QObject
 
     Q_PROPERTY(bool available READ available CONSTANT)
     // Every key, with its value now: "on"/"off", hours as a number, or
-    // dns_provider "quad9", "cloudflare".
+    // dns_provider "quad9", "cloudflare", "adguard".
     Q_PROPERTY(QVariantMap values READ values NOTIFY changed)
     // Keys set by hand, which no protection level changes.
     Q_PROPERTY(QStringList chosen READ chosen NOTIFY changed)

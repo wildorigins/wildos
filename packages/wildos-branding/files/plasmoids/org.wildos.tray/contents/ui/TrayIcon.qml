@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Window
 import WildOS.UI as UI
-import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
 import org.wildos.shell as WildOS
 
@@ -22,7 +21,7 @@ MouseArea {
     // In the overflow popup rather than on the bar, which changes where its
     // hover label goes.
     property bool inOverflow: false
-    readonly property var tokens: inOverflow ? UI.Style : UI.BarStyle
+    readonly property QtObject tokens: inOverflow ? UI.Style : UI.BarStyle
     readonly property bool showFocus: activeFocus && Nav.keyboard
     readonly property string title: model.Title || model.ToolTipTitle || ""
     // Where an app is told its icon is when it opens something without a
@@ -152,12 +151,12 @@ MouseArea {
         }
     }
 
-    Kirigami.Icon {
+    // Drawn on whole screen pixels: resampled, every edge in so small a
+    // picture goes soft (#901).
+    UI.BarIcon {
         id: appIcon
-        anchors.centerIn: parent
-        width: icon.iconSize
-        height: icon.iconSize
-        roundToIconSize: false
+        iconSize: icon.iconSize
+        fallback: ""
         source: {
             if (icon.model.status === PlasmaCore.Types.NeedsAttentionStatus) {
                 if (icon.model.AttentionIcon) {
@@ -173,11 +172,8 @@ MouseArea {
 
     // Some apps send an empty picture alongside an icon name; try the name,
     // then a plain app icon, rather than leave a blank space.
-    Kirigami.Icon {
-        anchors.centerIn: parent
-        width: icon.iconSize
-        height: icon.iconSize
-        roundToIconSize: false
+    UI.BarIcon {
+        iconSize: icon.iconSize
         visible: !appIcon.valid
         source: icon.model.IconName || ""
         fallback: "application-x-executable"

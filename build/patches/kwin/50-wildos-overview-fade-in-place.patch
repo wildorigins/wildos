@@ -1,0 +1,52 @@
+Description: Fade windows the switcher leaves out where they are
+ The overview lays out every window that can be switched to. The rest (the
+ taskbar underglow, widgets, the recording bar) have no place to go to, and
+ shrank into the top corner over everything else on the way. They fade where
+ they are instead, as panels do.
+Bug: https://github.com/wildorigins/wildos/issues/908
+Forwarded: no
+--- a/src/plugins/private/qml/WindowHeapDelegate.qml
++++ b/src/plugins/private/qml/WindowHeapDelegate.qml
+@@ -46,6 +46,10 @@
+         }
+     }
+ 
++    // A window the switcher leaves out has no cell to go to. It fades where
++    // it is, as panels do.
++    readonly property bool fadesInPlace: window.skipSwitcher
++
+     // Show a close button on this thumbnail
+     property bool closeButtonVisible: true
+     // Show a text label under this thumbnail
+@@ -112,7 +116,7 @@
+         id: mainContent
+         parent: contentItemParent
+         visible: opacity > 0 && (!activeHidden || !initialHidden)
+-        opacity: (1 - downGestureProgress) * (initialHidden ? partialActivationFactor : 1)
++        opacity: (1 - downGestureProgress) * (initialHidden ? partialActivationFactor : 1) * (thumb.fadesInPlace ? 1 - partialActivationFactor : 1)
+         z: (activeDragHandler.active || returnAnimation.running) ? 1000
+             : thumb.window.stackingOrder * (presentOnCurrentDesktop ? 1 : 0.001)
+ 
+@@ -123,12 +127,20 @@
+             width: mainContent.width
+             height: mainContent.height
+ 
++            Binding on x {
++                value: thumb.naturalX + thumb.offsetX - mainContent.x
++                when: thumb.fadesInPlace
++            }
++            Binding on y {
++                value: thumb.naturalY + thumb.offsetY - mainContent.y
++                when: thumb.fadesInPlace
++            }
+             Binding on width {
+-                value: mainContent.width
++                value: thumb.fadesInPlace ? thumb.naturalWidth : mainContent.width
+                 when: !returnAnimation.active
+             }
+             Binding on height {
+-                value: mainContent.height
++                value: thumb.fadesInPlace ? thumb.naturalHeight : mainContent.height
+                 when: !returnAnimation.active
+             }
+ 

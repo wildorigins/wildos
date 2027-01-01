@@ -1420,6 +1420,98 @@
             <comment>a protection</comment>
             <translation>ปิด</translation>
         </message>
+        <message>
+            <source>Your phone locked</source>
+            <translation>โทรศัพท์ของคุณล็อกแล้ว</translation>
+        </message>
+        <message>
+            <source>Unlock it to carry on</source>
+            <translation>ปลดล็อกเพื่อใช้งานต่อ</translation>
+        </message>
+        <message>
+            <source>Show again</source>
+            <translation>แสดงอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Your phone said not now</source>
+            <translation>โทรศัพท์ของคุณตอบว่าไม่ใช่ตอนนี้</translation>
+        </message>
+        <message>
+            <source>Ask again</source>
+            <translation>ถามอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>No answer on your phone</source>
+            <translation>ไม่มีการตอบรับบนโทรศัพท์</translation>
+        </message>
+        <message>
+            <source>Stopped after 5 minutes</source>
+            <translation>หยุดหลังจาก 5 นาที</translation>
+        </message>
+        <message>
+            <source>Nobody was using it</source>
+            <translation>ไม่มีใครใช้งานอยู่</translation>
+        </message>
+        <message>
+            <source>Already showing on another PC</source>
+            <translation>กำลังแสดงบนพีซีเครื่องอื่นอยู่แล้ว</translation>
+        </message>
+        <message>
+            <source>Your phone can't ask you</source>
+            <translation>โทรศัพท์ของคุณถามคุณไม่ได้</translation>
+        </message>
+        <message>
+            <source>Allow notifications for Wild OS Link on it</source>
+            <translation>อนุญาตการแจ้งเตือนของ Wild OS Link บนโทรศัพท์</translation>
+        </message>
+        <message>
+            <source>That didn't work</source>
+            <translation>ไม่สำเร็จ</translation>
+        </message>
+        <message>
+            <source>In its own window</source>
+            <translation>ในหน้าต่างแยก</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>ใช้โทรศัพท์ของคุณจากที่นี่</translation>
+        </message>
+        <message>
+            <source>Show screen</source>
+            <translation>แสดงหน้าจอ</translation>
+        </message>
+        <message>
+            <source>Tap Show on your phone</source>
+            <translation>แตะ Show บนโทรศัพท์ของคุณ</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ยกเลิก</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>รูปภาพ</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>ไฟล์</translation>
+        </message>
+        <message>
+            <source>Own window</source>
+            <translation>หน้าต่างแยก</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>บันทึกแล้ว</translation>
+        </message>
+        <message>
+            <source>Screenshot</source>
+            <translation>ภาพหน้าจอ</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>หยุด</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1758,6 +1850,17 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>ประวัติกล้องและไมโครโฟน</translation>
+        </message>
+    </context>
+    <context>
+        <name>LiveScreen</name>
+        <message>
+            <source>This app hides its screen</source>
+            <translation>แอปนี้ซ่อนหน้าจอของตัวเอง</translation>
+        </message>
+        <message>
+            <source>It's still open on your phone. Carry on there, or go back home.</source>
+            <translation>แอปยังเปิดอยู่บนโทรศัพท์ของคุณ ใช้งานต่อบนนั้นหรือกลับไปที่หน้าแรก</translation>
         </message>
     </context>
     <context>
@@ -2265,6 +2368,21 @@
         </message>
     </context>
     <context>
+        <name>NavRow</name>
+        <message>
+            <source>Back</source>
+            <translation>กลับ</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>หน้าแรก</translation>
+        </message>
+        <message>
+            <source>Recent apps</source>
+            <translation>แอปล่าสุด</translation>
+        </message>
+    </context>
+    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2730,6 +2848,17 @@
         </message>
     </context>
     <context>
+        <name>ScreenWindow</name>
+        <message>
+            <source>Keep on top</source>
+            <translation>คงไว้ด้านบนสุด</translation>
+        </message>
+        <message>
+            <source>Put back in the drawer</source>
+            <translation>นำกลับไปไว้ในแผง</translation>
+        </message>
+    </context>
+    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -2955,6 +3084,77 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>ลองใช้คำอื่น หรือใช้คำให้น้อยลง</translation>
+        </message>
+    </context>
+    <context>
+        <name>SetupCard</name>
+        <message>
+            <source>Your phone didn't pair</source>
+            <translation>จับคู่กับโทรศัพท์ไม่สำเร็จ</translation>
+        </message>
+        <message>
+            <source>Type this code on your phone</source>
+            <translation>พิมพ์รหัสนี้บนโทรศัพท์ของคุณ</translation>
+        </message>
+        <message>
+            <source>Is this code on your phone?</source>
+            <translation>รหัสนี้แสดงบนโทรศัพท์ของคุณหรือไม่</translation>
+        </message>
+        <message>
+            <source>Connecting</source>
+            <translation>กำลังเชื่อมต่อ</translation>
+        </message>
+        <message>
+            <source>Now on your phone</source>
+            <translation>ต่อไปที่โทรศัพท์ของคุณ</translation>
+        </message>
+        <message>
+            <source>Getting Bluetooth ready</source>
+            <translation>กำลังเตรียม Bluetooth</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>ใช้โทรศัพท์ของคุณจากที่นี่</translation>
+        </message>
+        <message>
+            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
+            <translation>หากพีซีเครื่องนี้อยู่ในการตั้งค่า Bluetooth ของโทรศัพท์อยู่แล้ว ให้ลบออกจากที่นั่นแล้วลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Your phone is asking to pair over Bluetooth.</source>
+            <translation>โทรศัพท์ของคุณกำลังขอจับคู่ผ่าน Bluetooth</translation>
+        </message>
+        <message>
+            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
+            <translation>แตะข้อความที่เพิ่งแสดงบนโทรศัพท์ เลือก “จับคู่อุปกรณ์ใหม่” แล้วเลือกพีซีเครื่องนี้ ไม่มีข้อความใช่ไหม เปิดการตั้งค่า Bluetooth บนโทรศัพท์ด้วยตัวเอง</translation>
+        </message>
+        <message>
+            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
+            <translation>ดูหน้าจอโทรศัพท์ของคุณในแผงนี้ และใช้งานด้วยเมาส์และคีย์บอร์ด ต้องมี Bluetooth ทั้งสองเครื่อง และจับคู่เพียงครั้งเดียว</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>ไม่ใช่ตอนนี้</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>ไม่</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ยกเลิก</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>ตั้งค่า</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>ลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Yes, pair</source>
+            <translation>ใช่ จับคู่</translation>
         </message>
     </context>
     <context>
@@ -3641,6 +3841,45 @@
         </message>
     </context>
     <context>
+        <name>WatchNote</name>
+        <message>
+            <source>Bluetooth is off, so you can only watch.</source>
+            <translation>Bluetooth ปิดอยู่ คุณจึงดูได้อย่างเดียว</translation>
+        </message>
+        <message>
+            <source>This PC has no Bluetooth, so you can only watch.</source>
+            <translation>พีซีเครื่องนี้ไม่มี Bluetooth คุณจึงดูได้อย่างเดียว</translation>
+        </message>
+        <message>
+            <source>Pair over Bluetooth to use it from here.</source>
+            <translation>จับคู่ผ่าน Bluetooth เพื่อใช้งานจากที่นี่</translation>
+        </message>
+        <message>
+            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
+            <translation>โทรศัพท์ของคุณไม่ตอบสนองผ่าน Bluetooth คุณจึงดูได้อย่างเดียว</translation>
+        </message>
+        <message>
+            <source>Bluetooth didn't start, so you can only watch.</source>
+            <translation>Bluetooth ไม่เริ่มทำงาน คุณจึงดูได้อย่างเดียว</translation>
+        </message>
+        <message>
+            <source>Connecting your mouse and keyboard</source>
+            <translation>กำลังเชื่อมต่อเมาส์และคีย์บอร์ดของคุณ</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>เปิด</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>ตั้งค่า</translation>
+        </message>
+        <message>
+            <source>Pair again</source>
+            <translation>จับคู่อีกครั้ง</translation>
+        </message>
+    </context>
+    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -3989,14 +4228,6 @@
         <message>
             <source>Text editor</source>
             <translation>ตัวแก้ไขข้อความ</translation>
-        </message>
-        <message>
-            <source>Documents</source>
-            <translation>เอกสาร</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>รูปภาพ</translation>
         </message>
         <message>
             <source>Password manager</source>

@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>Disko šifravimas</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Šifruojama, o dauguma reklamų ir sekimo priemonių blokuojama visose programose</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>Blokuoti reklamas naršyklėse</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Prideda „uBlock Origin“ į „Firefox“, „Chrome“ ir „Chromium“, kai jos bus atidarytos kitą kartą. „Brave“ reklamas jau blokuoja.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13465,6 +13477,14 @@
             <source>Show the saved keys</source>
             <translation>Rodyti įrašytus raktus</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Šifruojama, o dauguma reklamų ir sekimo priemonių blokuojama visose programose</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard šifruotas</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23844,6 +23864,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>Išjunkite, kad matytumėte tik piktogramas ir laikrodį tiesiai ant darbalaukio</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>Rodyti kiekvieną langą atskirai</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>Kiekvienas atidarytas langas turi savo mygtuką. Išjungus vienos programos langai dalijasi vienu</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>Rodyti langų pavadinimus</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>Kairėje ar dešinėje esančioje užduočių juostoje telpa tik piktogramos</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>Reikia, kad kiekvienas langas būtų rodomas atskirai</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>Šalia kiekvieno lango piktogramos. Jie trumpėja, kai užduočių juosta prisipildo</translation>
         </message>
     </context>
     <context>

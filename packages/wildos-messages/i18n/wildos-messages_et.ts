@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>Ainult su telefonis. Toomiseks klõpsa.</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>Vasta</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>Kustuta minu jaoks</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>Mine uusima juurde</translation>
         </message>
     </context>
     <context>

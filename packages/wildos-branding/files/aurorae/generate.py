@@ -174,7 +174,7 @@ def decoration_svg():
     # Title bar plus the 1px side column, rounded at the top only: the client
     # covers the lower corners, so they stay square.
     tl_fill = "M%s,%s V%s A%s,%s 0 0 1 %s,%s H%s V%s H%s V%s Z" % (
-        n(L), n(CTH), n(T + r), n(r), n(r), n(L + r), n(T), n(CW), n(T + TITLE_H), n(L + BAND), n(CTH))
+        n(L), n(CTH), n(T + r), n(r), n(r), n(L + r), n(T), n(CW), n(T + TITLE_H + BAND), n(L + BAND), n(CTH))
     tl_edge = "M%s,%s V%s A%s,%s 0 0 1 %s,%s H%s V%s H%s A%s,%s 0 0 0 %s,%s V%s Z" % (
         n(L), n(CTH), n(T + r), n(r), n(r), n(L + r), n(T), n(CW), n(T + 1),
         n(L + r), n(r - 1), n(r - 1), n(L + 1), n(T + r), n(CTH))
@@ -183,7 +183,7 @@ def decoration_svg():
     pieces["topleft"] = (0, 0, CW, CTH, path(tl_fill, V["title"]) + path(tl_edge, V["edge"], V["edge_opacity"]))
     pieces["topright"] = (TW - CW, 0, CW, CTH, path(mirror_x(tl_fill), V["title"]) + path(mirror_x(tl_edge), V["edge"], V["edge_opacity"]))
     mid_w = TW - 2 * CW
-    pieces["top"] = (CW, 0, mid_w, CTH, rect(CW, T, mid_w, TITLE_H, V["title"]) + rect(CW, T, mid_w, 1, V["edge"], V["edge_opacity"]))
+    pieces["top"] = (CW, 0, mid_w, CTH, rect(CW, T, mid_w, TITLE_H + BAND, V["title"]) + rect(CW, T, mid_w, 1, V["edge"], V["edge_opacity"]))
     mid_h = TH - CTH - CBH
 
     def column(edge_x, band_x, y, h):

@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>Doar pe telefonul dvs. Faceți clic pentru a prelua.</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>Răspuns</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>Ștergere pentru mine</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>Salt la cel mai nou</translation>
         </message>
     </context>
     <context>

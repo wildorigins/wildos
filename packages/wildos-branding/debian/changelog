@@ -1,3 +1,38 @@
+wildos-branding (0.1.395) trixie; urgency=medium
+
+  * Each window can have its own button on the taskbar, with its name beside
+    the icon. Off unless turned on in Settings.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 16:08:17 +0000
+
+wildos-branding (0.1.394) trixie; urgency=medium
+
+  * The reply box in a message pop-up grows with what you write.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 15:51:10 +0000
+
+wildos-branding (0.1.393) trixie; urgency=medium
+
+  * The phone drawer shows the phone's screen, to use from there or in a
+    window of its own, and the last pictures it sent.
+  * A quote mark in the name of a file from the phone can no longer end up
+    in a command when the file is opened.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 15:00:00 +0000
+
+wildos-branding (0.1.392) trixie; urgency=medium
+
+  * Tray icons are drawn on whole screen pixels (#901); the title bar
+    reaches past its own edge, so no gap shows under it at 125% (#905)
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 14:53:47 +0000
+
+wildos-branding (0.1.391) trixie; urgency=medium
+
+  * Taskbar: icons sit exactly in the middle of their buttons (#912)
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 14:43:52 +0000
+
 wildos-branding (0.1.390) trixie; urgency=medium
 
   * Brave's maximise button shows the snap layouts, like every other

@@ -1420,6 +1420,98 @@
             <comment>a protection</comment>
             <translation>Ανενεργό</translation>
         </message>
+        <message>
+            <source>Your phone locked</source>
+            <translation>Το τηλέφωνό σας κλειδώθηκε</translation>
+        </message>
+        <message>
+            <source>Unlock it to carry on</source>
+            <translation>Ξεκλειδώστε το για να συνεχίσετε</translation>
+        </message>
+        <message>
+            <source>Show again</source>
+            <translation>Εμφάνιση ξανά</translation>
+        </message>
+        <message>
+            <source>Your phone said not now</source>
+            <translation>Το τηλέφωνό σας είπε όχι τώρα</translation>
+        </message>
+        <message>
+            <source>Ask again</source>
+            <translation>Νέο αίτημα</translation>
+        </message>
+        <message>
+            <source>No answer on your phone</source>
+            <translation>Καμία απάντηση στο τηλέφωνό σας</translation>
+        </message>
+        <message>
+            <source>Stopped after 5 minutes</source>
+            <translation>Διακόπηκε μετά από 5 λεπτά</translation>
+        </message>
+        <message>
+            <source>Nobody was using it</source>
+            <translation>Δεν το χρησιμοποιούσε κανείς</translation>
+        </message>
+        <message>
+            <source>Already showing on another PC</source>
+            <translation>Εμφανίζεται ήδη σε άλλον υπολογιστή</translation>
+        </message>
+        <message>
+            <source>Your phone can't ask you</source>
+            <translation>Το τηλέφωνό σας δεν μπορεί να σας ρωτήσει</translation>
+        </message>
+        <message>
+            <source>Allow notifications for Wild OS Link on it</source>
+            <translation>Επιτρέψτε σε αυτό τις ειδοποιήσεις για το Wild OS Link</translation>
+        </message>
+        <message>
+            <source>That didn't work</source>
+            <translation>Αυτό δεν πέτυχε</translation>
+        </message>
+        <message>
+            <source>In its own window</source>
+            <translation>Σε δικό του παράθυρο</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>Χρησιμοποιήστε το τηλέφωνό σας από εδώ</translation>
+        </message>
+        <message>
+            <source>Show screen</source>
+            <translation>Εμφάνιση οθόνης</translation>
+        </message>
+        <message>
+            <source>Tap Show on your phone</source>
+            <translation>Πατήστε Show στο τηλέφωνό σας</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Άκυρο</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Εικόνες</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>Αρχεία</translation>
+        </message>
+        <message>
+            <source>Own window</source>
+            <translation>Δικό του παράθυρο</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Αποθηκεύτηκε</translation>
+        </message>
+        <message>
+            <source>Screenshot</source>
+            <translation>Στιγμιότυπο οθόνης</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Διακοπή</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1760,6 +1852,17 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>Ιστορικό κάμερας και μικροφώνου</translation>
+        </message>
+    </context>
+    <context>
+        <name>LiveScreen</name>
+        <message>
+            <source>This app hides its screen</source>
+            <translation>Αυτή η εφαρμογή κρύβει την οθόνη της</translation>
+        </message>
+        <message>
+            <source>It's still open on your phone. Carry on there, or go back home.</source>
+            <translation>Είναι ακόμη ανοιχτή στο τηλέφωνό σας. Συνεχίστε εκεί ή επιστρέψτε στην αρχική οθόνη.</translation>
         </message>
     </context>
     <context>
@@ -2267,6 +2370,21 @@
         </message>
     </context>
     <context>
+        <name>NavRow</name>
+        <message>
+            <source>Back</source>
+            <translation>Πίσω</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Αρχική οθόνη</translation>
+        </message>
+        <message>
+            <source>Recent apps</source>
+            <translation>Πρόσφατες εφαρμογές</translation>
+        </message>
+    </context>
+    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2732,6 +2850,17 @@
         </message>
     </context>
     <context>
+        <name>ScreenWindow</name>
+        <message>
+            <source>Keep on top</source>
+            <translation>Πάντα σε πρώτο πλάνο</translation>
+        </message>
+        <message>
+            <source>Put back in the drawer</source>
+            <translation>Επιστροφή στο συρτάρι</translation>
+        </message>
+    </context>
+    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -2957,6 +3086,77 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Δοκιμάστε να το πείτε αλλιώς ή με λιγότερες λέξεις.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SetupCard</name>
+        <message>
+            <source>Your phone didn't pair</source>
+            <translation>Η αντιστοίχιση του τηλεφώνου σας απέτυχε</translation>
+        </message>
+        <message>
+            <source>Type this code on your phone</source>
+            <translation>Πληκτρολογήστε αυτόν τον κωδικό στο τηλέφωνό σας</translation>
+        </message>
+        <message>
+            <source>Is this code on your phone?</source>
+            <translation>Βλέπετε αυτόν τον κωδικό στο τηλέφωνό σας;</translation>
+        </message>
+        <message>
+            <source>Connecting</source>
+            <translation>Σύνδεση</translation>
+        </message>
+        <message>
+            <source>Now on your phone</source>
+            <translation>Τώρα στο τηλέφωνό σας</translation>
+        </message>
+        <message>
+            <source>Getting Bluetooth ready</source>
+            <translation>Προετοιμασία του Bluetooth</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>Χρησιμοποιήστε το τηλέφωνό σας από εδώ</translation>
+        </message>
+        <message>
+            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
+            <translation>Αν αυτός ο υπολογιστής υπάρχει ήδη στις ρυθμίσεις Bluetooth του τηλεφώνου σας, καταργήστε τον από εκεί και δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Your phone is asking to pair over Bluetooth.</source>
+            <translation>Το τηλέφωνό σας ζητά αντιστοίχιση μέσω Bluetooth.</translation>
+        </message>
+        <message>
+            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
+            <translation>Πατήστε το μήνυμα που μόλις εμφανίστηκε σε αυτό, επιλέξτε «Σύζευξη νέας συσκευής» και μετά αυτόν τον υπολογιστή. Δεν υπάρχει μήνυμα; Ανοίξτε εκεί μόνοι σας τις ρυθμίσεις Bluetooth.</translation>
+        </message>
+        <message>
+            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
+            <translation>Δείτε την οθόνη του τηλεφώνου σας σε αυτό το συρτάρι και χρησιμοποιήστε το με το ποντίκι και το πληκτρολόγιό σας. Το Bluetooth πρέπει να είναι ενεργό και στα δύο, και η αντιστοίχιση γίνεται μόνο μία φορά.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Όχι τώρα</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Όχι</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Άκυρο</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Ρύθμιση</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Δοκιμάστε ξανά</translation>
+        </message>
+        <message>
+            <source>Yes, pair</source>
+            <translation>Ναι, αντιστοίχιση</translation>
         </message>
     </context>
     <context>
@@ -3644,6 +3844,45 @@
         </message>
     </context>
     <context>
+        <name>WatchNote</name>
+        <message>
+            <source>Bluetooth is off, so you can only watch.</source>
+            <translation>Το Bluetooth είναι απενεργοποιημένο, οπότε μπορείτε μόνο να βλέπετε.</translation>
+        </message>
+        <message>
+            <source>This PC has no Bluetooth, so you can only watch.</source>
+            <translation>Αυτός ο υπολογιστής δεν έχει Bluetooth, οπότε μπορείτε μόνο να βλέπετε.</translation>
+        </message>
+        <message>
+            <source>Pair over Bluetooth to use it from here.</source>
+            <translation>Κάντε αντιστοίχιση μέσω Bluetooth για να το χρησιμοποιήσετε από εδώ.</translation>
+        </message>
+        <message>
+            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
+            <translation>Το τηλέφωνό σας δεν απαντά μέσω Bluetooth, οπότε μπορείτε μόνο να βλέπετε.</translation>
+        </message>
+        <message>
+            <source>Bluetooth didn't start, so you can only watch.</source>
+            <translation>Το Bluetooth δεν ξεκίνησε, οπότε μπορείτε μόνο να βλέπετε.</translation>
+        </message>
+        <message>
+            <source>Connecting your mouse and keyboard</source>
+            <translation>Σύνδεση του ποντικιού και του πληκτρολογίου σας</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Ενεργοποίηση</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Ρύθμιση</translation>
+        </message>
+        <message>
+            <source>Pair again</source>
+            <translation>Νέα αντιστοίχιση</translation>
+        </message>
+    </context>
+    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -3992,14 +4231,6 @@
         <message>
             <source>Text editor</source>
             <translation>Επεξεργαστής κειμένου</translation>
-        </message>
-        <message>
-            <source>Documents</source>
-            <translation>Έγγραφα</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Εικόνες</translation>
         </message>
         <message>
             <source>Password manager</source>

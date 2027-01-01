@@ -62,6 +62,7 @@ qt_add_qml_module(wildos-mail
         src/officepreview.cpp src/officepreview.h
         src/htmlview.cpp src/htmlview.h
         src/links.cpp src/links.h
+        src/logincode.cpp src/logincode.h
         src/sendercheck.cpp src/sendercheck.h
         src/printdialog.cpp src/printdialog.h
         src/composer.cpp src/composer.h
@@ -112,6 +113,11 @@ if(WILDOS_MAIL_TESTS)
     target_include_directories(mailmarkup-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(mailmarkup-test PRIVATE Qt6::Core Qt6::Test)
     add_test(NAME mailmarkup COMMAND mailmarkup-test)
+    add_executable(logincode-test tests/logincode/logincode_test.cpp src/logincode.cpp)
+    set_target_properties(logincode-test PROPERTIES AUTOMOC ON)
+    target_include_directories(logincode-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(logincode-test PRIVATE Qt6::Core Qt6::DBus Qt6::Gui Qt6::Test)
+    add_test(NAME logincode COMMAND logincode-test)
 endif()
 
 target_include_directories(wildos-mail PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)

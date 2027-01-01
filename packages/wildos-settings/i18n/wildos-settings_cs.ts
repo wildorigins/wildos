@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>Šifrování disku</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Šifrováno a většina reklam a sledovacích prvků je blokována ve všech aplikacích</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>Blokovat reklamy ve webových prohlížečích</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Přidá uBlock Origin do prohlížečů Firefox, Chrome a Chromium při jejich příštím otevření. Brave už reklamy blokuje.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13465,6 +13477,14 @@
             <source>Show the saved keys</source>
             <translation>Zobrazit uložené klíče</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Šifrováno a většina reklam a sledovacích prvků je blokována ve všech aplikacích</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard šifrovaně</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23844,6 +23864,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>Po vypnutí uvidíte jen ikony a hodiny přímo na ploše</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>Zobrazit každé okno zvlášť</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>Každé otevřené okno má vlastní tlačítko. Když je volba vypnutá, okna jedné aplikace sdílejí jedno</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>Zobrazit názvy oken</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>Na hlavní panel vlevo nebo vpravo se vejdou jen ikony</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>Vyžaduje zobrazení každého okna zvlášť</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>Vedle ikony každého okna. Když se panel zaplní, zkrátí se</translation>
         </message>
     </context>
     <context>

@@ -87,11 +87,27 @@ PageScroll {
                         below: Repeater {
                             model: controller.modelData.buttons.length
 
-                            UI.Chip {
+                            // Filled while it is held: the chip's own tint
+                            // was too faint to see against one at rest.
+                            Rectangle {
+                                id: buttonChip
                                 required property int index
                                 readonly property var button: controller.modelData.buttons[index] || ({ name: "", pressed: false })
-                                text: button.name
-                                granted: button.pressed
+                                implicitWidth: Math.max(implicitHeight, buttonName.implicitWidth + 20)
+                                implicitHeight: Math.max(28, buttonName.implicitHeight + 10)
+                                radius: height / 2
+                                color: button.pressed ? UI.Style.accent : UI.Style.tone(0.07)
+                                Accessible.role: Accessible.Indicator
+                                Accessible.name: button.name
+
+                                UI.Label {
+                                    id: buttonName
+                                    anchors.centerIn: parent
+                                    text: buttonChip.button.name
+                                    size: 12
+                                    font.weight: UI.Style.weightMedium
+                                    color: buttonChip.button.pressed ? UI.Style.accentDot : UI.Style.inkStatus
+                                }
                             }
                         }
                     }

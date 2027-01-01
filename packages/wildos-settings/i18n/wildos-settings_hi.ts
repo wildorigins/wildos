@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>डिस्क एन्क्रिप्शन</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>एन्क्रिप्ट किया गया, और हर ऐप में ज़्यादातर विज्ञापन और ट्रैकर ब्लॉक होते हैं</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>वेब ब्राउज़र में विज्ञापन ब्लॉक करें</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Firefox, Chrome और Chromium के अगली बार खुलने पर उनमें uBlock Origin जोड़ता है। Brave पहले से ही विज्ञापन ब्लॉक करता है।</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13457,6 +13469,14 @@
             <source>Show the saved keys</source>
             <translation>सहेजी गई कुंजियाँ दिखाएँ</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>एन्क्रिप्ट किया गया, और हर ऐप में ज़्यादातर विज्ञापन और ट्रैकर ब्लॉक होते हैं</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard एन्क्रिप्टेड</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23829,6 +23849,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>इसे बंद करें ताकि सीधे डेस्कटॉप पर सिर्फ़ आइकन और घड़ी दिखें</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>हर विंडो अलग दिखाएँ</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>हर खुली विंडो को अपना बटन मिलता है। बंद होने पर एक ऐप की विंडो एक ही बटन साझा करती हैं</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>विंडो के नाम दिखाएँ</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>बाएँ या दाएँ टास्कबार में केवल आइकन की जगह होती है</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>इसके लिए हर विंडो अलग दिखाना ज़रूरी है</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>हर विंडो के आइकन के पास। टास्कबार भरने पर नाम छोटे हो जाते हैं</translation>
         </message>
     </context>
     <context>

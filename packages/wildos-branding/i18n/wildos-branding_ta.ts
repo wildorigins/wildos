@@ -1420,6 +1420,98 @@
             <comment>a protection</comment>
             <translation>முடக்கத்தில்</translation>
         </message>
+        <message>
+            <source>Your phone locked</source>
+            <translation>உங்கள் ஃபோன் பூட்டப்பட்டது</translation>
+        </message>
+        <message>
+            <source>Unlock it to carry on</source>
+            <translation>தொடர, அதைத் திறக்கவும்</translation>
+        </message>
+        <message>
+            <source>Show again</source>
+            <translation>மீண்டும் காட்டு</translation>
+        </message>
+        <message>
+            <source>Your phone said not now</source>
+            <translation>உங்கள் ஃபோன் இப்போது வேண்டாம் என்றது</translation>
+        </message>
+        <message>
+            <source>Ask again</source>
+            <translation>மீண்டும் கேள்</translation>
+        </message>
+        <message>
+            <source>No answer on your phone</source>
+            <translation>உங்கள் ஃபோனில் பதில் இல்லை</translation>
+        </message>
+        <message>
+            <source>Stopped after 5 minutes</source>
+            <translation>5 நிமிடங்களுக்குப் பிறகு நிறுத்தப்பட்டது</translation>
+        </message>
+        <message>
+            <source>Nobody was using it</source>
+            <translation>யாரும் அதைப் பயன்படுத்தவில்லை</translation>
+        </message>
+        <message>
+            <source>Already showing on another PC</source>
+            <translation>ஏற்கனவே வேறொரு கணினியில் காட்டப்படுகிறது</translation>
+        </message>
+        <message>
+            <source>Your phone can't ask you</source>
+            <translation>உங்கள் ஃபோனால் உங்களிடம் கேட்க முடியவில்லை</translation>
+        </message>
+        <message>
+            <source>Allow notifications for Wild OS Link on it</source>
+            <translation>அதில் Wild OS Link க்கான அறிவிப்புகளை அனுமதிக்கவும்</translation>
+        </message>
+        <message>
+            <source>That didn't work</source>
+            <translation>அது வேலை செய்யவில்லை</translation>
+        </message>
+        <message>
+            <source>In its own window</source>
+            <translation>தனிச் சாளரத்தில்</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>உங்கள் ஃபோனை இங்கிருந்து பயன்படுத்தவும்</translation>
+        </message>
+        <message>
+            <source>Show screen</source>
+            <translation>திரையைக் காட்டு</translation>
+        </message>
+        <message>
+            <source>Tap Show on your phone</source>
+            <translation>உங்கள் ஃபோனில் Show என்பதைத் தட்டவும்</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ரத்துசெய்</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>படங்கள்</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>கோப்புகள்</translation>
+        </message>
+        <message>
+            <source>Own window</source>
+            <translation>தனிச் சாளரம்</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>சேமிக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>Screenshot</source>
+            <translation>திரைப்பிடிப்பு</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>நிறுத்து</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1760,6 +1852,17 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>கேமரா மற்றும் மைக்ரோஃபோன் வரலாறு</translation>
+        </message>
+    </context>
+    <context>
+        <name>LiveScreen</name>
+        <message>
+            <source>This app hides its screen</source>
+            <translation>இந்தப் பயன்பாடு தன் திரையை மறைக்கிறது</translation>
+        </message>
+        <message>
+            <source>It's still open on your phone. Carry on there, or go back home.</source>
+            <translation>அது உங்கள் ஃபோனில் இன்னும் திறந்துள்ளது. அங்கே தொடரவும் அல்லது முகப்புக்குத் திரும்பவும்.</translation>
         </message>
     </context>
     <context>
@@ -2267,6 +2370,21 @@
         </message>
     </context>
     <context>
+        <name>NavRow</name>
+        <message>
+            <source>Back</source>
+            <translation>பின்செல்</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>முகப்பு</translation>
+        </message>
+        <message>
+            <source>Recent apps</source>
+            <translation>சமீபத்திய பயன்பாடுகள்</translation>
+        </message>
+    </context>
+    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2732,6 +2850,17 @@
         </message>
     </context>
     <context>
+        <name>ScreenWindow</name>
+        <message>
+            <source>Keep on top</source>
+            <translation>மேலே வைத்திரு</translation>
+        </message>
+        <message>
+            <source>Put back in the drawer</source>
+            <translation>பலகத்தில் திரும்ப வை</translation>
+        </message>
+    </context>
+    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -2957,6 +3086,77 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>வேறு விதமாக அல்லது குறைந்த சொற்களில் கேட்டுப் பாருங்கள்.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SetupCard</name>
+        <message>
+            <source>Your phone didn't pair</source>
+            <translation>உங்கள் ஃபோன் இணையவில்லை</translation>
+        </message>
+        <message>
+            <source>Type this code on your phone</source>
+            <translation>இந்தக் குறியீட்டை உங்கள் ஃபோனில் உள்ளிடவும்</translation>
+        </message>
+        <message>
+            <source>Is this code on your phone?</source>
+            <translation>இந்தக் குறியீடு உங்கள் ஃபோனில் உள்ளதா?</translation>
+        </message>
+        <message>
+            <source>Connecting</source>
+            <translation>இணைக்கிறது</translation>
+        </message>
+        <message>
+            <source>Now on your phone</source>
+            <translation>இப்போது உங்கள் ஃபோனில்</translation>
+        </message>
+        <message>
+            <source>Getting Bluetooth ready</source>
+            <translation>புளூடூத்தைத் தயார் செய்கிறது</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>உங்கள் ஃபோனை இங்கிருந்து பயன்படுத்தவும்</translation>
+        </message>
+        <message>
+            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
+            <translation>இந்தக் கணினி ஏற்கனவே உங்கள் ஃபோனின் புளூடூத் அமைப்புகளில் இருந்தால், அங்கே அதை அகற்றிவிட்டு மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Your phone is asking to pair over Bluetooth.</source>
+            <translation>உங்கள் ஃபோன் புளூடூத் மூலம் இணைக்கக் கேட்கிறது.</translation>
+        </message>
+        <message>
+            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
+            <translation>அதில் இப்போது தோன்றிய செய்தியைத் தட்டி, “புதிய சாதனத்தை இணை” என்பதையும், பிறகு இந்தக் கணினியையும் தேர்ந்தெடுக்கவும். செய்தி இல்லையா? அங்கே புளூடூத் அமைப்புகளை நீங்களே திறக்கவும்.</translation>
+        </message>
+        <message>
+            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
+            <translation>உங்கள் ஃபோனின் திரையை இந்தப் பலகத்தில் பார்த்து, உங்கள் மவுஸ் மற்றும் விசைப்பலகையால் பயன்படுத்தவும். இரண்டிலும் புளூடூத் தேவை, ஒருமுறை மட்டுமே இணைத்தால் போதும்.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>இப்போது வேண்டாம்</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>இல்லை</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ரத்துசெய்</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>அமை</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>மீண்டும் முயல்</translation>
+        </message>
+        <message>
+            <source>Yes, pair</source>
+            <translation>ஆம், இணை</translation>
         </message>
     </context>
     <context>
@@ -3644,6 +3844,45 @@
         </message>
     </context>
     <context>
+        <name>WatchNote</name>
+        <message>
+            <source>Bluetooth is off, so you can only watch.</source>
+            <translation>புளூடூத் முடக்கத்தில் உள்ளது, எனவே பார்க்க மட்டுமே முடியும்.</translation>
+        </message>
+        <message>
+            <source>This PC has no Bluetooth, so you can only watch.</source>
+            <translation>இந்தக் கணினியில் புளூடூத் இல்லை, எனவே பார்க்க மட்டுமே முடியும்.</translation>
+        </message>
+        <message>
+            <source>Pair over Bluetooth to use it from here.</source>
+            <translation>இங்கிருந்து பயன்படுத்த, புளூடூத் மூலம் இணைக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
+            <translation>உங்கள் ஃபோன் புளூடூத்தில் பதிலளிக்கவில்லை, எனவே பார்க்க மட்டுமே முடியும்.</translation>
+        </message>
+        <message>
+            <source>Bluetooth didn't start, so you can only watch.</source>
+            <translation>புளூடூத் தொடங்கவில்லை, எனவே பார்க்க மட்டுமே முடியும்.</translation>
+        </message>
+        <message>
+            <source>Connecting your mouse and keyboard</source>
+            <translation>உங்கள் மவுஸ் மற்றும் விசைப்பலகையை இணைக்கிறது</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>இயக்கு</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>அமை</translation>
+        </message>
+        <message>
+            <source>Pair again</source>
+            <translation>மீண்டும் இணை</translation>
+        </message>
+    </context>
+    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -3992,14 +4231,6 @@
         <message>
             <source>Text editor</source>
             <translation>உரை திருத்தி</translation>
-        </message>
-        <message>
-            <source>Documents</source>
-            <translation>ஆவணங்கள்</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>படங்கள்</translation>
         </message>
         <message>
             <source>Password manager</source>

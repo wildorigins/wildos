@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>फक्त तुमच्या फोनवर. आणण्यासाठी क्लिक करा.</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>उत्तर द्या</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>माझ्यासाठी हटवा</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>सर्वात नवीनकडे जा</translation>
         </message>
     </context>
     <context>

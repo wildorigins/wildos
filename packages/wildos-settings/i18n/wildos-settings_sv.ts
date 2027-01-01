@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>Diskkryptering</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Krypterat, och de flesta annonser och spårare blockeras i alla appar</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>Blockera annonser i webbläsare</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Lägger till uBlock Origin i Firefox, Chrome och Chromium nästa gång de öppnas. Brave blockerar redan annonser.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13457,6 +13469,14 @@
             <source>Show the saved keys</source>
             <translation>Visa de sparade nycklarna</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Krypterat, och de flesta annonser och spårare blockeras i alla appar</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard krypterad</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23829,6 +23849,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>Stäng av den för att bara se ikonerna och klockan, direkt på skrivbordet</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>Visa varje fönster för sig</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>Varje öppet fönster får en egen knapp. När det är av delar en apps fönster på en</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>Visa fönsternamn</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>Ett aktivitetsfält till vänster eller höger har bara plats för ikoner</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>Kräver att varje fönster visas för sig</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>Bredvid varje fönsters ikon. De förkortas när aktivitetsfältet fylls</translation>
         </message>
     </context>
     <context>

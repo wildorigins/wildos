@@ -33,7 +33,8 @@ constexpr int backAfter = 10 * 60 * 1000;
 constexpr int lookAfter = 60 * 1000;
 // Lookups that hang say so sooner. Asking systemd-resolved how many are
 // under way costs nothing on the network, and a healthy one is over in far
-// less than the time between two looks.
+// less than the time between two looks. Lookups that are refused are over at
+// once instead, and leave nothing in its cache.
 constexpr int listenEvery = 3000;
 constexpr int hangingFor = 2;
 // A slow line has lookups under way all the time and nothing wrong with it.
@@ -99,6 +100,17 @@ DnsRoad::DnsRoad(QObject *parent)
     connect(&m_listen, &QTimer::timeout, this, &DnsRoad::listen);
     QDBusConnection::systemBus().connect(NetShared::nmService, managerPath, QStringLiteral("org.freedesktop.DBus.Properties"),
                                          QStringLiteral("PropertiesChanged"), this, SLOT(managerChanged(QString, QVariantMap, QStringList)));
+    // A network given other servers while it is up. They are passed on a
+    // moment after the profile changes.
+    m_changed.setSingleShot(true);
+    m_changed.setInterval(2000);
+    connect(&m_changed, &QTimer::timeout, this, [this] {
+        if (m_provider.isEmpty() || choice(networkProfile(m_network)) != m_provider) {
+            look();
+        }
+    });
+    QDBusConnection::systemBus().connect(NetShared::nmService, QString(), QStringLiteral("org.freedesktop.NetworkManager.Settings.Connection"),
+                                         QStringLiteral("Updated"), &m_changed, SLOT(start()));
     m_soon.start();
 }
 
@@ -153,8 +165,8 @@ void DnsRoad::look()
     }
     // Left behind by this service before it was started again.
     if (asksHere(m_device)) {
-        for (const QString &one : {QStringLiteral("quad9"), QStringLiteral("cloudflare")}) {
-            if (running(one)) {
+        for (const auto &known : NetShared::dnsProviders) {
+            if (const QString one = QString::fromLatin1(known.id); running(one)) {
                 m_web = one;
             }
         }
@@ -168,23 +180,32 @@ void DnsRoad::look()
 void DnsRoad::listen()
 {
     QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.resolve1"), QStringLiteral("/org/freedesktop/resolve1"),
-                                                       QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Get"));
-    call << QStringLiteral("org.freedesktop.resolve1.Manager") << QStringLiteral("TransactionStatistics");
+                                                       QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("GetAll"));
+    call << QStringLiteral("org.freedesktop.resolve1.Manager");
     auto watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(call, listenEvery), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
         watcher->deleteLater();
-        const QDBusPendingReply<QDBusVariant> reply = *watcher;
+        const QDBusPendingReply<QVariantMap> reply = *watcher;
         if (!m_listen.isActive() || reply.isError()) {
             return;
         }
         quint64 now = 0;
         quint64 ever = 0;
-        const QDBusArgument counts = reply.value().variant().value<QDBusArgument>();
+        const QDBusArgument counts = reply.value().value(QStringLiteral("TransactionStatistics")).value<QDBusArgument>();
         counts.beginStructure();
         counts >> now >> ever;
         counts.endStructure();
+        quint64 cached = 0;
+        const QDBusArgument cache = reply.value().value(QStringLiteral("CacheStatistics")).value<QDBusArgument>();
+        cache.beginStructure();
+        cache >> cached;
+        cache.endStructure();
         m_hanging = now > 0 ? m_hanging + 1 : 0;
-        if (m_hanging >= hangingFor && m_looked.elapsed() >= lookAtMost) {
+        // Some answers aren't kept either, which costs one look too many.
+        m_refused = m_refused || (m_asked > 0 && ever > m_asked && now == 0 && cached <= m_cached);
+        m_asked = ever;
+        m_cached = cached;
+        if ((m_hanging >= hangingFor || m_refused) && m_looked.elapsed() >= lookAtMost) {
             m_again.stop();
             tryDirect();
         }
@@ -195,6 +216,8 @@ void DnsRoad::tryDirect()
 {
     m_listen.stop();
     m_hanging = 0;
+    m_refused = false;
+    m_asked = 0;
     m_looked.start();
     if (m_provider.isEmpty() || m_device.isEmpty()) {
         return;

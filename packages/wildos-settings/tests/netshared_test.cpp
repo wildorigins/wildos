@@ -70,6 +70,7 @@ private Q_SLOTS:
         row("already right", "on", "default:quad9", "quad9", 2, true, "", "default:quad9");
         row("provider changed in Settings", "on", "default:cloudflare", "cloudflare", 2, true, "quad9", "default:quad9");
         row("picked by the person", "on", "", "cloudflare", 2, true, "", "");
+        row("AdGuard picked by the person", "on", "", "adguard", 2, true, "", "");
         row("picked by the person since", "on", "default:quad9", "cloudflare", 2, true, "", "");
         row("typed in since", "on", "default:quad9", "custom", 0, true, "", "");
         row("set to Automatic by the person", "on", "", "automatic", -1, false, "", "");
@@ -111,10 +112,28 @@ private Q_SLOTS:
         QCOMPARE(args.value(args.indexOf(QStringLiteral("ipv4.ignore-auto-dns")) + 1), QStringLiteral("yes"));
         QCOMPARE(args.value(args.indexOf(QStringLiteral("ipv6.ignore-auto-dns")) + 1), QStringLiteral("yes"));
     }
+    void lostNotes()
+    {
+        const auto lost = [](const char *mode, const char *wanted, const char *now, int tls, bool ignoreAuto) {
+            return NetShared::lostNote(QString::fromLatin1(mode), QString::fromLatin1(wanted), QString::fromLatin1(now), tls, ignoreAuto);
+        };
+        QCOMPARE(lost("on", "quad9", "quad9", 2, true), QStringLiteral("default:quad9"));
+        // Another provider was chosen after the note was lost, and did nothing.
+        QCOMPARE(lost("on", "adguard", "quad9", 2, true), QStringLiteral("default:quad9"));
+        QCOMPARE(NetShared::dnsPlan(QStringLiteral("on"), QStringLiteral("adguard"), lost("on", "adguard", "quad9", 2, true), QStringLiteral("quad9"), 2, true).target,
+                 QStringLiteral("adguard"));
+        // The person's own choices stay theirs.
+        QCOMPARE(lost("on", "quad9", "cloudflare", 2, true), QString());
+        QCOMPARE(lost("on", "quad9", "custom", 2, true), QString());
+        QCOMPARE(lost("on", "quad9", "automatic", -1, false), QString());
+        QCOMPARE(lost("off", "quad9", "quad9", 2, true), QString());
+    }
+
     void mullvadIsNoLongerOffered()
     {
         QVERIFY(!NetShared::provider(QStringLiteral("mullvad")));
         QVERIFY(NetShared::provider(QStringLiteral("quad9")));
+        QVERIFY(NetShared::provider(QStringLiteral("adguard")));
     }
 };
 

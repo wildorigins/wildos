@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>Enkripsi disk</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Terenkripsi, dan sebagian besar iklan serta pelacak diblokir di semua aplikasi</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>Blokir iklan di peramban web</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Menambahkan uBlock Origin ke Firefox, Chrome, dan Chromium saat dibuka berikutnya. Brave sudah memblokir iklan.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13449,6 +13461,14 @@
             <source>Show the saved keys</source>
             <translation>Tampilkan kunci tersimpan</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Terenkripsi, dan sebagian besar iklan serta pelacak diblokir di semua aplikasi</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard terenkripsi</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23814,6 +23834,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>Matikan untuk melihat hanya ikon dan jam, langsung di atas desktop</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>Tampilkan setiap jendela secara terpisah</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>Setiap jendela yang terbuka punya tombol sendiri. Jika nonaktif, jendela satu aplikasi berbagi satu tombol</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>Tampilkan nama jendela</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>Bilah tugas di kiri atau kanan hanya cukup untuk ikon</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>Perlu setiap jendela ditampilkan secara terpisah</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>Di samping ikon setiap jendela. Nama memendek saat bilah tugas penuh</translation>
         </message>
     </context>
     <context>

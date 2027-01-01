@@ -50,6 +50,7 @@ QtObject {
         "music": "M9 18V5l11-2v13" + c(6.5, 18, 2.5) + c(17.5, 16, 2.5),
         "videos": r(3, 6, 13, 12, 2) + "M16 10.5l5-3v9l-5-3z",
         "video": r(3, 6, 13, 12, 2) + "M16 10.5l5-3v9l-5-3z",
+        "photo-camera": "M5 7.5h2.6l1.5-2.3h5.8l1.5 2.3H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9.5a2 2 0 0 1 2-2z" + c(12, 13, 3.2),
         "camera": r(3, 7, 13, 11, 2) + "M16 11l5-3v9l-5-3z",
         "usb": r(7, 8, 10, 13, 2) + "M9 8V3h6v5",
         "drive": r(3, 7, 18, 10, 2) + "M7 12h5" + c(17, 12, 0.4),
@@ -61,6 +62,8 @@ QtObject {
         "folder": "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
         // Start's own: "Open file location", pin and unpin, "Sign out".
         "open-folder": "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 11v5M9.5 13.5L12 16l2.5-2.5",
+        "recent-apps": r(5, 5, 14, 14, 1.5),
+        "put-back": r(4, 4, 16, 16, 1.5) + r(12.5, 12.5, 4, 4, 0.5),
         "pin": "M12 17v5M8 3h8l-1 7 3 3v2H6v-2l3-3z",
         "unpin": "M12 17v5M8 3h8l-1 7 3 3v2H6v-2l3-3zM3 3l18 18",
         "sign-out": "M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10",

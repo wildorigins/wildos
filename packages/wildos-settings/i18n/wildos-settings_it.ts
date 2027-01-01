@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>Crittografia del disco</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Crittografato, e la maggior parte degli annunci e dei tracker è bloccata in tutte le app</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>Blocca gli annunci nei browser web</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Aggiunge uBlock Origin a Firefox, Chrome e Chromium alla loro prossima apertura. Brave blocca già gli annunci.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13457,6 +13469,14 @@
             <source>Show the saved keys</source>
             <translation>Mostra le chiavi salvate</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Crittografato, e la maggior parte degli annunci e dei tracker è bloccata in tutte le app</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard crittografato</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23829,6 +23849,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>Disattivalo per vedere solo le icone e l'orologio, direttamente sul desktop</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>Mostra ogni finestra separatamente</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>Ogni finestra aperta ha il suo pulsante. Se disattivato, le finestre di un'app ne condividono uno</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>Mostra i nomi delle finestre</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>Una barra delle applicazioni a sinistra o a destra ha spazio solo per le icone</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>Richiede che ogni finestra sia mostrata separatamente</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>Accanto all'icona di ogni finestra. Si accorciano quando la barra si riempie</translation>
         </message>
     </context>
     <context>

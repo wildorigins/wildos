@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>Шифрование диска</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Шифруется, а большая часть рекламы и трекеров блокируется во всех приложениях</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>Блокировать рекламу в браузерах</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Добавляет uBlock Origin в Firefox, Chrome и Chromium при следующем открытии. Brave уже блокирует рекламу.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13465,6 +13477,14 @@
             <source>Show the saved keys</source>
             <translation>Показать сохранённые ключи</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Шифруется, а большая часть рекламы и трекеров блокируется во всех приложениях</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard, шифрованный</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23844,6 +23864,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>Выключите, чтобы видеть только значки и часы прямо на рабочем столе</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>Показывать каждое окно отдельно</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>У каждого открытого окна своя кнопка. Если выключено, у окон одного приложения она общая</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>Показывать названия окон</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>На панели задач слева или справа хватает места только для значков</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>Нужно, чтобы каждое окно показывалось отдельно</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>Рядом со значком каждого окна. Сокращаются, когда панель задач заполняется</translation>
         </message>
     </context>
     <context>

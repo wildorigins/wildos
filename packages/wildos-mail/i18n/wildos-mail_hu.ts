@@ -4596,6 +4596,10 @@ elolvasva: %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>A válasza nem lett elküldve</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kód másolása</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5722,6 +5726,14 @@ elolvasva: %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Hozzáadás a névjegyekhez</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Ellenőrző kód</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kód másolása</translation>
         </message>
     </context>
     <context>

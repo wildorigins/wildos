@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>Csak a telefonján. Kattintson a lekéréshez.</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>Válasz</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>Törlés nálam</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>Ugrás a legújabbra</translation>
         </message>
     </context>
     <context>

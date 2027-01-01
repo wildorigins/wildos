@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>Лише на вашому телефоні. Натисніть, щоб отримати.</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>Відповісти</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>Видалити для мене</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>До найновішого</translation>
         </message>
     </context>
     <context>

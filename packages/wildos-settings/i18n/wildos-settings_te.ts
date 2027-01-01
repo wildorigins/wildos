@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>డిస్క్ ఎన్‌క్రిప్షన్</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>ఎన్‌క్రిప్ట్ చేయబడింది, ప్రతి యాప్‌లో చాలా ప్రకటనలు, ట్రాకర్లు బ్లాక్ చేయబడతాయి</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>వెబ్ బ్రౌజర్‌లలో ప్రకటనలను బ్లాక్ చేయండి</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Firefox, Chrome, Chromium తదుపరిసారి తెరిచినప్పుడు uBlock Origin ను జోడిస్తుంది. Brave ఇప్పటికే ప్రకటనలను బ్లాక్ చేస్తుంది.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13457,6 +13469,14 @@
             <source>Show the saved keys</source>
             <translation>సేవ్ చేసిన కీలను చూపించు</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>ఎన్‌క్రిప్ట్ చేయబడింది, ప్రతి యాప్‌లో చాలా ప్రకటనలు, ట్రాకర్లు బ్లాక్ చేయబడతాయి</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard ఎన్‌క్రిప్ట్ చేయబడింది</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23829,6 +23849,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>డెస్క్‌టాప్‌పై నేరుగా ఐకాన్‌లు, గడియారం మాత్రమే కనిపించాలంటే దీన్ని ఆఫ్ చేయండి</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>ప్రతి విండోను విడిగా చూపించు</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>తెరిచిన ప్రతి విండోకు సొంత బటన్ ఉంటుంది. ఆఫ్‌లో ఉంటే ఒక యాప్ విండోలు ఒకే బటన్‌ను పంచుకుంటాయి</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>విండో పేర్లను చూపించు</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>ఎడమ లేదా కుడి టాస్క్‌బార్‌లో చిహ్నాలకే చోటు ఉంటుంది</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>ప్రతి విండోను విడిగా చూపించాలి</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>ప్రతి విండో చిహ్నం పక్కన. టాస్క్‌బార్ నిండినప్పుడు పేర్లు చిన్నవవుతాయి</translation>
         </message>
     </context>
     <context>

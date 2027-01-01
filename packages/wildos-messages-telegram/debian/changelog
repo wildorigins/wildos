@@ -1,3 +1,10 @@
+wildos-messages-telegram (0.1.3) trixie; urgency=medium
+
+  * Replies to you and mentions pop up from muted groups too, as in
+    Telegram, and so does the first message from someone new.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 15:51:10 +0000
+
 wildos-messages-telegram (0.1.2) trixie; urgency=medium
 
   * Shows your archived chats, and every chat of a very long list.

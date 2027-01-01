@@ -186,6 +186,10 @@ Item {
         } else if (event.matches(StandardKey.New)) {
             view.openPane("new");
             event.accepted = true;
+        } else if (view.readingChat && /^[^\s\x00-\x1f\x7f]/.test(event.text) && !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))) {
+            // Typing goes to the field from anywhere beside it.
+            chat.type(event.text);
+            event.accepted = true;
         }
     }
 

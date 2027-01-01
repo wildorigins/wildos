@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>Criptare disc</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Criptat, iar majoritatea reclamelor și a elementelor de urmărire sunt blocate în toate aplicațiile</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>Blochează reclamele în browserele web</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Adaugă uBlock Origin în Firefox, Chrome și Chromium la următoarea deschidere. Brave blochează deja reclamele.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13465,6 +13477,14 @@
             <source>Show the saved keys</source>
             <translation>Afișare chei salvate</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Criptat, iar majoritatea reclamelor și a elementelor de urmărire sunt blocate în toate aplicațiile</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard criptat</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23844,6 +23864,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>Dezactivați-l pentru a vedea doar pictogramele și ceasul, direct pe desktop</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>Afișează fiecare fereastră separat</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>Fiecare fereastră deschisă are propriul buton. Când este oprit, ferestrele unei aplicații împart unul</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>Afișează numele ferestrelor</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>O bară de activități la stânga sau la dreapta are loc doar pentru pictograme</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>Necesită afișarea separată a fiecărei ferestre</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>Lângă pictograma fiecărei ferestre. Se scurtează când bara se umple</translation>
         </message>
     </context>
     <context>

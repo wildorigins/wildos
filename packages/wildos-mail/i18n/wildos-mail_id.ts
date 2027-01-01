@@ -4596,6 +4596,10 @@ telah dibaca pada %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>Balasan Anda tidak terkirim</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Salin kode</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5722,6 +5726,14 @@ telah dibaca pada %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Tambahkan ke kontak</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Kode verifikasi</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Salin kode</translation>
         </message>
     </context>
     <context>

@@ -31,6 +31,9 @@ Item {
 
     signal pictureWanted(var part)
     signal menuWanted(real x, real y)
+    signal replyWanted()
+    // Whether the chat's service can answer one message in particular.
+    property bool answerable: false
 
     implicitHeight: column.height
 
@@ -62,7 +65,20 @@ Item {
         id: over
     }
     UI.IconButton {
-        visible: (over.hovered || activeFocus) && bubble.note.length === 0
+        id: answer
+        visible: bubble.answerable && (over.hovered || activeFocus || more.activeFocus) && bubble.note.length === 0
+        x: bubble.mine ? more.x - width - 2 : more.x + more.width + 2
+        y: more.y
+        compact: true
+        iconName: "back"
+        iconSize: 16
+        iconColor: UI.Style.inkMuted
+        tip: qsTr("Reply")
+        onClicked: bubble.replyWanted()
+    }
+    UI.IconButton {
+        id: more
+        visible: (over.hovered || activeFocus || answer.activeFocus) && bubble.note.length === 0
         x: bubble.mine ? body.x - width - 6 : body.x + body.width + 6
         y: Math.max(body.y, body.y + pieces.height / 2 - height / 2)
         compact: true

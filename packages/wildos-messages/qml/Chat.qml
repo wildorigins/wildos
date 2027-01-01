@@ -25,6 +25,32 @@ Item {
     function closeEmoji(): void {
         composer.closeEmoji();
     }
+    function type(letters: string): void {
+        if (composer.visible) {
+            composer.type(letters);
+        }
+    }
+    function reply(message: var): void {
+        Phone.can(message.id, may => {
+            if (may.reply && conversation.locked !== true) {
+                composer.answer(message);
+            }
+        });
+    }
+    // The newest of one's own, when it can still be changed.
+    function amendLast(): void {
+        for (let row = 0; row < Math.min(list.count, 30); ++row) {
+            const message = list.itemAtIndex(row)?.entry;
+            if (message?.out) {
+                Phone.can(message.id, may => {
+                    if (may.edit && composer.empty) {
+                        composer.amend(message);
+                    }
+                });
+                return;
+            }
+        }
+    }
     // What Escape puts away first. False when there was nothing.
     function cancel(): bool {
         return visible && composer.cancel();
@@ -125,11 +151,15 @@ Item {
         // At the newest message, a new one is shown as it comes. Further
         // up, reading, nothing moves.
         property bool atNewest: true
-        onMovementEnded: atNewest = atYEnd
+        // Judged once everything has settled, so that a message coming in does
+        // not count as scrolling away. The wheel and the scroll bar do not
+        // show in moving or flicking.
+        function judge(): void {
+            atNewest = contentY + height >= originY + contentHeight - 8;
+        }
+        onMovementEnded: judge()
         onContentYChanged: {
-            if (moving || flicking) {
-                atNewest = atYEnd;
-            }
+            Qt.callLater(judge);
             if (Phone.more && contentY - originY < 400 && count > 0) {
                 Phone.loadMore();
             }
@@ -145,8 +175,59 @@ Item {
             group: chat.conversation.group === true
             onPictureWanted: part => chat.pictureWanted(entry, part)
             onMenuWanted: (x, y) => menu.show(bubble, entry, x, y)
+            answerable: messenger.length > 0 && chat.conversation.locked !== true
+            onReplyWanted: chat.reply(entry)
             required property int index
             ListView.onAdd: if (chat.settled && index < 4 && list.atNewest) rise()
+        }
+    }
+
+    // Back to the newest from further up, with how many came meanwhile.
+    UI.IconButton {
+        id: down
+        readonly property bool wanted: !list.atNewest && list.contentHeight > list.height * 1.5
+        property int missed: 0
+        onWantedChanged: if (!wanted) missed = 0
+        anchors.right: list.right
+        anchors.bottom: list.bottom
+        anchors.bottomMargin: 10
+        z: 1
+        enabled: wanted
+        opacity: wanted ? 1 : 0
+        visible: opacity > 0
+        Behavior on opacity { NumberAnimation { duration: UI.Style.motionFast } }
+        iconName: "chevron-down"
+        iconSize: 18
+        tip: qsTr("Jump to the newest")
+        onClicked: {
+            list.atNewest = true;
+            list.positionViewAtBeginning();
+            composer.focusField();
+        }
+        background: Rectangle {
+            radius: height / 2
+            // Solid, as the messages pass behind it.
+            color: UI.Style.windowOpaque
+            border.width: 1
+            border.color: UI.Style.borderGlass
+            Rectangle {
+                anchors.fill: parent
+                radius: parent.radius
+                color: down.hovered ? UI.Style.surfaceSubtleHover : UI.Style.surfaceRaised
+            }
+        }
+        Badge {
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.verticalCenter: parent.top
+            count: down.missed
+        }
+        Connections {
+            target: Phone
+            function onArrived() {
+                if (down.wanted) {
+                    ++down.missed;
+                }
+            }
         }
     }
 
@@ -156,6 +237,17 @@ Item {
         property string message
         property var reactions: []
         property var chosen: []
+        // Closing gives the keyboard back to what opened the menu, which is
+        // the button by the message. Once something is picked it is the
+        // field's, whatever had it before.
+        property bool picked: false
+        onAboutToShow: picked = false
+        onRunningChanged: picked = true
+        onClosed: {
+            if (picked && composer.visible) {
+                Qt.callLater(composer.focusField);
+            }
+        }
 
         // The ones Telegram and Signal offer first, in a row over the rest.
         Item {
@@ -196,6 +288,7 @@ Item {
                             anchors.fill: parent
                             hoverEnabled: true
                             onClicked: {
+                                menu.picked = true;
                                 Phone.react(menu.message, reaction.modelData, !reaction.on);
                                 menu.dismiss();
                             }
@@ -270,6 +363,7 @@ Item {
                 Phone.typing(composer.text.trim().length > 0 ? "text" : "");
             }
         }
+        onLastWanted: chat.amendLast()
         onSent: {
             chat.drafted = "";
             draftSoon.stop();

@@ -520,6 +520,46 @@ PageScroll {
             }
         }
 
+        UI.Card {
+            Layout.fillWidth: true
+
+            Column {
+                width: parent.width
+
+                UI.SettingRow {
+                    title: qsTr("Show each window separately")
+                    description: qsTr("Every open window gets its own button. When off, an app's windows share one")
+                    status: page.taskbarOption("SeparateWindows") ? qsTr("On") : qsTr("Off")
+
+                    UI.Toggle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        checked: page.taskbarOption("SeparateWindows")
+                        Accessible.name: qsTr("Show each window separately")
+                        onToggled: page.setTaskbarOption("SeparateWindows", checked)
+                    }
+                }
+
+                UI.SettingRow {
+                    id: namesRow
+                    readonly property bool usable: page.taskbarOption("SeparateWindows") && !page.upright
+                    readonly property bool on: usable && page.taskbarOption("WindowNames")
+                    title: qsTr("Show window names")
+                    description: page.upright ? qsTr("A taskbar on the left or right only has room for icons")
+                        : !usable ? qsTr("Needs each window shown separately")
+                        : qsTr("Beside each window's icon. They shorten when the taskbar fills up")
+                    status: on ? qsTr("On") : qsTr("Off")
+
+                    UI.Toggle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        enabled: namesRow.usable
+                        checked: namesRow.on
+                        Accessible.name: qsTr("Show window names")
+                        onToggled: page.setTaskbarOption("WindowNames", checked)
+                    }
+                }
+            }
+        }
+
         // Off by default, as on Windows 11: Close window lets an app ask
         // about unsaved work, End task does not.
         UI.Card {

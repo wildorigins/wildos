@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>Datenträgerverschlüsselung</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Verschlüsselt, und die meiste Werbung und die meisten Tracker werden in allen Apps blockiert</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>Werbung in Webbrowsern blockieren</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Fügt Firefox, Chrome und Chromium beim nächsten Öffnen uBlock Origin hinzu. Brave blockiert Werbung bereits.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13457,6 +13469,14 @@
             <source>Show the saved keys</source>
             <translation>Gespeicherte Schlüssel anzeigen</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Verschlüsselt, und die meiste Werbung und die meisten Tracker werden in allen Apps blockiert</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard verschlüsselt</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23829,6 +23849,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>Schalten Sie ihn aus, um nur die Symbole und die Uhr direkt auf dem Desktop zu sehen</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>Jedes Fenster einzeln anzeigen</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>Jedes offene Fenster bekommt eine eigene Schaltfläche. Wenn aus, teilen sich die Fenster einer App eine</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>Fensternamen anzeigen</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>Eine Taskleiste links oder rechts hat nur Platz für Symbole</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>Dafür muss jedes Fenster einzeln angezeigt werden</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>Neben dem Symbol jedes Fensters. Sie werden kürzer, wenn die Taskleiste voll wird</translation>
         </message>
     </context>
     <context>

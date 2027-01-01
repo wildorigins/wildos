@@ -524,6 +524,7 @@ class Service:
         # Graphics devices change hands one at a time (hand_over_early beside
         # a cold start).
         self.graphics_lock = threading.Lock()
+        self.apps_mark = None
         self.link = guestlink.GuestLink(self.guest_event, self.guest_state)
         self.usb = usb.UsbManager(self)
         self.internet = reach.InternetAccess(self, log)
@@ -1416,6 +1417,7 @@ class Service:
             if isinstance(edition, str) and edition != self.state.get("edition"):
                 self.state["edition"] = edition[:40]
                 self.save_state()
+            self.note_apps((self.link.hello or {}).get("apps"))
             theme = self.state.get("theme")
             if theme:
                 self.link.send(dict(theme, type="theme"))
@@ -1585,10 +1587,20 @@ class Service:
                 self.set_windows(windows)
                 if WINDOW_LIST_HOLD in self.life.busy_reasons:
                     self.await_window_list(False)
+        elif t == "apps-changed":
+            self.note_apps(msg.get("apps"))
         elif t == "session" and msg.get("state") == "down":
             windows = dict(self.windows)
             windows.pop(msg.get("session"), None)
             self.set_windows(windows)
+
+    def note_apps(self, mark):
+        """What Windows' Start menu is at (StartWatch.cs). Kept in the status,
+        so an agent that wasn't listening still sees it moved on."""
+        mark = mark[:60] if isinstance(mark, str) else None
+        if mark and mark != self.apps_mark:
+            self.apps_mark = mark
+            self.changed()
 
     def all_windows(self):
         return [w for ws in self.windows.values() for w in app_windows(ws)]
@@ -2280,6 +2292,7 @@ class Service:
             "on_battery": self.power.on_battery,
             "guest": {"connected": self.link.connected, "version": (self.link.hello or {}).get("version"),
                       "sessions": (self.link.hello or {}).get("sessions")},
+            "apps_mark": self.apps_mark,
             "edition": self.state.get("edition"),
             "last": self.state.get("last"),
             # {state, at}: since when Windows has been as it is (note_since).

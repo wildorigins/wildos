@@ -1420,6 +1420,98 @@
             <comment>a protection</comment>
             <translation>Ki</translation>
         </message>
+        <message>
+            <source>Your phone locked</source>
+            <translation>A telefon zárolva lett</translation>
+        </message>
+        <message>
+            <source>Unlock it to carry on</source>
+            <translation>A folytatáshoz oldja fel</translation>
+        </message>
+        <message>
+            <source>Show again</source>
+            <translation>Megjelenítés újra</translation>
+        </message>
+        <message>
+            <source>Your phone said not now</source>
+            <translation>A telefonon a „most nem” választ adták</translation>
+        </message>
+        <message>
+            <source>Ask again</source>
+            <translation>Kérdés újra</translation>
+        </message>
+        <message>
+            <source>No answer on your phone</source>
+            <translation>Nincs válasz a telefonon</translation>
+        </message>
+        <message>
+            <source>Stopped after 5 minutes</source>
+            <translation>5 perc után leállt</translation>
+        </message>
+        <message>
+            <source>Nobody was using it</source>
+            <translation>Senki sem használta</translation>
+        </message>
+        <message>
+            <source>Already showing on another PC</source>
+            <translation>Már egy másik számítógépen látható</translation>
+        </message>
+        <message>
+            <source>Your phone can't ask you</source>
+            <translation>A telefon nem tud kérdezni</translation>
+        </message>
+        <message>
+            <source>Allow notifications for Wild OS Link on it</source>
+            <translation>Engedélyezze rajta a Wild OS Link értesítéseit</translation>
+        </message>
+        <message>
+            <source>That didn't work</source>
+            <translation>Ez nem sikerült</translation>
+        </message>
+        <message>
+            <source>In its own window</source>
+            <translation>Saját ablakban</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>A telefon használata innen</translation>
+        </message>
+        <message>
+            <source>Show screen</source>
+            <translation>Képernyő megjelenítése</translation>
+        </message>
+        <message>
+            <source>Tap Show on your phone</source>
+            <translation>Koppintson a Show gombra a telefonon</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Képek</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>Fájlok</translation>
+        </message>
+        <message>
+            <source>Own window</source>
+            <translation>Saját ablak</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Mentve</translation>
+        </message>
+        <message>
+            <source>Screenshot</source>
+            <translation>Képernyőkép</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Leállítás</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1758,6 +1850,17 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>Kamera- és mikrofonelőzmények</translation>
+        </message>
+    </context>
+    <context>
+        <name>LiveScreen</name>
+        <message>
+            <source>This app hides its screen</source>
+            <translation>Ez az alkalmazás elrejti a képernyőjét</translation>
+        </message>
+        <message>
+            <source>It's still open on your phone. Carry on there, or go back home.</source>
+            <translation>A telefonon továbbra is nyitva van. Folytassa ott, vagy térjen vissza a kezdőképernyőre.</translation>
         </message>
     </context>
     <context>
@@ -2265,6 +2368,21 @@
         </message>
     </context>
     <context>
+        <name>NavRow</name>
+        <message>
+            <source>Back</source>
+            <translation>Vissza</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Főoldal</translation>
+        </message>
+        <message>
+            <source>Recent apps</source>
+            <translation>Legutóbbi alkalmazások</translation>
+        </message>
+    </context>
+    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2730,6 +2848,17 @@
         </message>
     </context>
     <context>
+        <name>ScreenWindow</name>
+        <message>
+            <source>Keep on top</source>
+            <translation>Mindig felül</translation>
+        </message>
+        <message>
+            <source>Put back in the drawer</source>
+            <translation>Vissza a panelre</translation>
+        </message>
+    </context>
+    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -2955,6 +3084,77 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Próbálja meg másképp vagy kevesebb szóval.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SetupCard</name>
+        <message>
+            <source>Your phone didn't pair</source>
+            <translation>A telefon párosítása nem sikerült</translation>
+        </message>
+        <message>
+            <source>Type this code on your phone</source>
+            <translation>Írja be ezt a kódot a telefonon</translation>
+        </message>
+        <message>
+            <source>Is this code on your phone?</source>
+            <translation>Ez a kód látható a telefonon?</translation>
+        </message>
+        <message>
+            <source>Connecting</source>
+            <translation>Csatlakozás</translation>
+        </message>
+        <message>
+            <source>Now on your phone</source>
+            <translation>Most a telefonon</translation>
+        </message>
+        <message>
+            <source>Getting Bluetooth ready</source>
+            <translation>A Bluetooth előkészítése</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>A telefon használata innen</translation>
+        </message>
+        <message>
+            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
+            <translation>Ha ez a számítógép már szerepel a telefon Bluetooth-beállításaiban, felejtesse el ott, majd próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Your phone is asking to pair over Bluetooth.</source>
+            <translation>A telefon Bluetooth-párosítást kér.</translation>
+        </message>
+        <message>
+            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
+            <translation>Koppintson a telefonon most megjelent üzenetre, válassza az Új eszköz párosítása lehetőséget, majd ezt a számítógépet. Nincs üzenet? Nyissa meg ott a Bluetooth-beállításokat.</translation>
+        </message>
+        <message>
+            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
+            <translation>A telefon képernyője ezen a panelen látható, és egérrel és billentyűzettel használható. Mindkét eszközön Bluetooth szükséges, és csak egyszer kell párosítani.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Most nem</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Nem</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Beállítás</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Próbálja újra</translation>
+        </message>
+        <message>
+            <source>Yes, pair</source>
+            <translation>Igen, párosítás</translation>
         </message>
     </context>
     <context>
@@ -3641,6 +3841,45 @@
         </message>
     </context>
     <context>
+        <name>WatchNote</name>
+        <message>
+            <source>Bluetooth is off, so you can only watch.</source>
+            <translation>A Bluetooth ki van kapcsolva, ezért a képernyő csak nézhető.</translation>
+        </message>
+        <message>
+            <source>This PC has no Bluetooth, so you can only watch.</source>
+            <translation>Ezen a számítógépen nincs Bluetooth, ezért a képernyő csak nézhető.</translation>
+        </message>
+        <message>
+            <source>Pair over Bluetooth to use it from here.</source>
+            <translation>Párosítsa Bluetoothon, hogy innen használhassa.</translation>
+        </message>
+        <message>
+            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
+            <translation>A telefon nem válaszol Bluetoothon, ezért a képernyő csak nézhető.</translation>
+        </message>
+        <message>
+            <source>Bluetooth didn't start, so you can only watch.</source>
+            <translation>A Bluetooth nem indult el, ezért a képernyő csak nézhető.</translation>
+        </message>
+        <message>
+            <source>Connecting your mouse and keyboard</source>
+            <translation>Az egér és a billentyűzet csatlakoztatása</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Bekapcsolás</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Beállítás</translation>
+        </message>
+        <message>
+            <source>Pair again</source>
+            <translation>Párosítás újra</translation>
+        </message>
+    </context>
+    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -3989,14 +4228,6 @@
         <message>
             <source>Text editor</source>
             <translation>Szövegszerkesztő</translation>
-        </message>
-        <message>
-            <source>Documents</source>
-            <translation>Dokumentumok</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Képek</translation>
         </message>
         <message>
             <source>Password manager</source>

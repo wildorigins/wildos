@@ -486,6 +486,8 @@ Item {
                 continue;
             }
             const preferred = (verticalPanel ? child.Layout?.preferredHeight : child.Layout?.preferredWidth) ?? -1;
+            // Window names give way before the bar needs to be smaller.
+            want -= barItem(child)?.barNames ?? 0;
             want += (preferred > 0 ? preferred : verticalPanel ? child.height : child.width) + 4;
         }
         WildOS.TaskbarStyle.reportCrowding(root, want / WildOS.TaskbarStyle.scale / length);

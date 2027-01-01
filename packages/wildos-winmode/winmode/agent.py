@@ -138,6 +138,9 @@ LAUNCH_GONE_POLLS = 3
 INSTALLER_POLL_S = 20
 INSTALLER_KEEP_S = 60
 INSTALLER_WATCH_S = 3600
+# Windows said its Start menu changed but couldn't list it: asked again
+# after this long.
+APPS_AGAIN_S = 30
 # While a launch waits for its app's window the service is told so this
 # often, each time for a minute: Windows was paused under a launch still
 # signing in, a minute after Windows had woken for it (#391).
@@ -458,6 +461,9 @@ class Agent:
         # Installers handed over by RunInstaller, by program name: once their
         # windows have all closed, Windows' Start menu is read again so the
         # new app gets its Start entry.
+        # The mark of Windows' Start menu as last read (follow_apps).
+        self.apps_seen = None
+        self.apps_reading = False
         self.installers = {}
         # An installer was run since the Start menu was last read. Some hand
         # over to a second program and close, so their own windows never
@@ -741,6 +747,7 @@ class Agent:
                     self.setup_finished()
                 if isinstance(st.get("windows"), list):
                     self.set_windows(st["windows"])
+                self.follow_apps(st)
                 self.offer_desktop(st)
                 self.end_connection_if_gone(st)
                 self.send_windows_state()
@@ -756,6 +763,26 @@ class Agent:
             if then:
                 then()
         self.call_json("Status", done=got, timeout=10)
+
+    def follow_apps(self, st):
+        """Reads the Start menu again when Windows says it changed, so an app
+        shows up however it was installed. One read at a time: a change part
+        way through one is read after it."""
+        mark = st.get("apps_mark")
+        if (not mark or mark == self.apps_seen or self.apps_reading or self.removing
+                or (st.get("setup") or {}).get("running") or not (st.get("guest") or {}).get("connected")):
+            return
+        self.apps_reading = True
+
+        def read(message):
+            self.apps_reading = False
+            if message:
+                log("Windows' apps changed but couldn't be listed; asking again")
+                GLib.timeout_add_seconds(APPS_AGAIN_S, lambda: (self.refresh_host(), False)[1])
+                return
+            self.apps_seen = mark
+            self.refresh_host()
+        self.m_refresh(None, Answer(read))
 
     def offer_desktop(self, st):
         """"Open the Windows desktop" on Windows mode's Start entry, while
@@ -2442,6 +2469,7 @@ class Agent:
         self.installers = {}
         self.installed_since_refresh = False
         self.refreshed = False
+        self.apps_seen = None
         for name in ("history.json", "wake-times.json", "launches.jsonl", "certificate-for.json"):
             try:
                 os.remove(os.path.join(config.user_data_dir(), name))

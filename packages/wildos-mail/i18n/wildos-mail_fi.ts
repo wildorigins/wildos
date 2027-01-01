@@ -4602,6 +4602,10 @@ on luettu %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>Vastaustasi ei lähetetty</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopioi koodi</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5730,6 +5734,14 @@ on luettu %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Lisää yhteystietoihin</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Vahvistuskoodi</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopioi koodi</translation>
         </message>
     </context>
     <context>

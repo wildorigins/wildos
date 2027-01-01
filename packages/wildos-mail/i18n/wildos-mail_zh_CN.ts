@@ -4596,6 +4596,10 @@ was read on %4.</source>
             <source>Your reply wasn't sent</source>
             <translation>你的答复未发送</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>复制验证码</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5722,6 +5726,14 @@ was read on %4.</source>
         <message>
             <source>Add to contacts</source>
             <translation>添加到联系人</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>验证码</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>复制验证码</translation>
         </message>
     </context>
     <context>

@@ -63,6 +63,9 @@ inline constexpr DnsProvider dnsProviders[] = {
     {"quad9", "9.9.9.9#dns.quad9.net,149.112.112.112#dns.quad9.net", "2620:fe::fe#dns.quad9.net,2620:fe::9#dns.quad9.net"},
     {"cloudflare", "1.1.1.1#cloudflare-dns.com,1.0.0.1#cloudflare-dns.com",
      "2606:4700:4700::1111#cloudflare-dns.com,2606:4700:4700::1001#cloudflare-dns.com"},
+    // Answers for ad and tracker addresses with nowhere, so they never load.
+    {"adguard", "94.140.14.14#dns.adguard-dns.com,94.140.15.15#dns.adguard-dns.com",
+     "2a10:50c0::ad1:ff#dns.adguard-dns.com,2a10:50c0::ad2:ff#dns.adguard-dns.com"},
 };
 
 inline const DnsProvider *provider(const QString &id)
@@ -222,6 +225,17 @@ inline DnsPlan dnsPlan(const QString &mode, const QString &wanted, const QString
         return {automatic ? QString() : QStringLiteral("automatic"), QStringLiteral("off:") + wanted};
     }
     return {only && now == wanted ? QString() : wanted, dflt};
+}
+
+// Until January 2027 the notes of every network were lost whenever
+// wildos-network started before NetworkManager, and the Encrypted DNS switch
+// and its provider then did nothing. A network still on exactly what Wild OS
+// gives gets its note back. With Encrypted DNS off nothing is taken over:
+// that would send its lookups unencrypted.
+inline QString lostNote(const QString &mode, const QString &wanted, const QString &now, int tls, bool ignoreAuto)
+{
+    const bool given = tls == 2 && ignoreAuto && (now == QLatin1String("quad9") || now == wanted);
+    return given && provider(now) && mode != QLatin1String("off") ? QStringLiteral("default:") + now : QString();
 }
 
 inline bool ipv4TakesDns(const QString &method)

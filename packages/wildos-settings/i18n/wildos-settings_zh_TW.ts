@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>磁碟加密</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>已加密，並在所有應用程式中封鎖大多數廣告和追蹤器</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>在網頁瀏覽器中封鎖廣告</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>在 Firefox、Chrome 和 Chromium 下次開啟時為其加入 uBlock Origin。Brave 本身已封鎖廣告。</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13449,6 +13461,14 @@
             <source>Show the saved keys</source>
             <translation>顯示已儲存的金鑰</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>已加密，並在所有應用程式中封鎖大多數廣告和追蹤器</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard 加密</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23814,6 +23834,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>關閉後，只會在桌面上直接顯示圖示和時鐘</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>分別顯示每個視窗</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>每個開啟的視窗都有自己的按鈕。關閉後，同一應用程式的視窗共用一個按鈕</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>顯示視窗名稱</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>位於左側或右側的工作列只放得下圖示</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>需要先分別顯示每個視窗</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>顯示在每個視窗的圖示旁邊。工作列變滿時會縮短</translation>
         </message>
     </context>
     <context>

@@ -28,7 +28,7 @@ qt_add_qml_module(wildosshell
             src/topbarsettings.cpp src/topbarsettings.h src/barshadow.cpp src/barshadow.h
             src/nvidiagpu.cpp src/nvidiagpu.h src/popuprelease.cpp src/popuprelease.h
             src/drmgpu.cpp src/drmgpu.h src/diskstats.cpp src/diskstats.h
-            src/linkedphone.cpp src/linkedphone.h
+            src/linkedphone.cpp src/linkedphone.h src/phoneinput.cpp src/phoneinput.h
             src/applauncher.cpp src/applauncher.h src/keyboardname.cpp src/keyboardname.h
             src/dockedtrail.cpp src/dockedtrail.h src/pixelratio.cpp src/pixelratio.h
             src/arrangedwindows.cpp src/arrangedwindows.h
@@ -78,6 +78,7 @@ add_subdirectory(effects/edges)
 add_subdirectory(effects/opening)
 add_subdirectory(effects/springs)
 add_subdirectory(windowmenu)
+add_subdirectory(phonescreen)
 add_subdirectory(remoteprivacy)
 add_subdirectory(slowkeys)
 add_subdirectory(keyboardlight)

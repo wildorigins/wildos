@@ -88,16 +88,21 @@ PlasmoidItem {
     // Pins whose app was uninstalled stay in the model but are not drawn
     // (Task.qml); they take no room, so they are not counted.
     property int modelRevision: 0
-    readonly property int buttonCount: {
+    readonly property int buttonCount: shownButtons.all + orphanLaunches.length
+    readonly property var shownButtons: {
         modelRevision;
         let shown = 0;
+        let running = 0;
         for (let i = 0; i < tasksModel.count; ++i) {
             const index = tasksModel.makeModelIndex(i);
-            if (tasksModel.data(index, atm.IsLauncher) !== true || String(tasksModel.data(index, atm.AppId) || "") !== "") {
+            if (tasksModel.data(index, atm.IsLauncher) !== true) {
+                shown++;
+                running++;
+            } else if (String(tasksModel.data(index, atm.AppId) || "") !== "") {
                 shown++;
             }
         }
-        return shown + orphanLaunches.length;
+        return { all: shown, running: running };
     }
 
     Connections {
@@ -128,6 +133,25 @@ PlasmoidItem {
         return Math.max(Style.buttonNarrow, Math.min(Style.button, fit));
     }
 
+    // With a button for every window, its name can stand beside the icon, as
+    // on Windows. Pins keep to their icon, and a rail has no room for names.
+    // On a full bar the names shorten first and then go, before any button
+    // narrows.
+    readonly property int namedButtons: WildOS.TaskbarStyle.windowNames && !Style.vertical ? shownButtons.running : 0
+    readonly property real barNames: namedButtons * (Style.named - Style.button)
+    readonly property int namedWidth: {
+        const room = width - Style.lead;
+        if (namedButtons === 0 || room <= 0) {
+            return buttonWidth;
+        }
+        if (room >= rowWidth(Style.button) + barNames - 2) {
+            return Style.named;
+        }
+        const fit = Style.button + Math.floor((room - rowWidth(Style.button)) / namedButtons);
+        return fit >= Style.namedNarrow ? Math.min(Style.named, fit) : buttonWidth;
+    }
+    readonly property bool namesShown: namedWidth > buttonWidth
+
     // For the panel, which ends the pill a set gap from the outer buttons and
     // says when the only one has the pill to itself.
     readonly property real barBefore: Style.lead
@@ -141,7 +165,7 @@ PlasmoidItem {
     Layout.fillWidth: Style.vertical
     Layout.fillHeight: !Style.vertical
     Layout.minimumWidth: Style.vertical ? Style.across : shouldShrinkToZero ? 1 : Style.lead + rowWidth(Style.buttonNarrow)
-    Layout.preferredWidth: Style.vertical ? -1 : shouldShrinkToZero ? 1 : Style.lead + rowWidth(Style.button)
+    Layout.preferredWidth: Style.vertical ? -1 : shouldShrinkToZero ? 1 : Style.lead + rowWidth(Style.button) + barNames
     Layout.maximumWidth: Style.vertical ? Infinity : Layout.preferredWidth
     Layout.minimumHeight: Style.vertical ? (shouldShrinkToZero ? 1 : Style.lead + rowWidth(Style.buttonNarrow)) : Style.across
     Layout.preferredHeight: Style.vertical ? (shouldShrinkToZero ? 1 : Style.lead + rowWidth(Style.button)) : -1
@@ -177,6 +201,7 @@ PlasmoidItem {
     // recent launch for one still on its way and pulse.
     function windowOpened(keys: var): void {
         const ids = keys.filter(key => key);
+        ids.forEach(key => appShowedWindow(key));
         launchSucceeded(ids.map(key => desktopIdOf(key)));
         if (ids.some(key => launches[key] !== undefined)) {
             const next = Object.assign({}, launches);
@@ -221,6 +246,7 @@ PlasmoidItem {
     // whatever button it went to, or the app gave up. The button's own wait
     // ends with it.
     signal launchFinished(key: string)
+    signal appShowedWindow(key: string)
     property var followed: ({})
     onAllDaemonLaunchesChanged: {
         const listed = {};
@@ -592,12 +618,12 @@ PlasmoidItem {
 
         // As the stock icons-only task manager: a pinned app's button turns
         // into its window's button in the same place, and windows of one app
-        // share a button.
+        // share a button, unless Settings gives each window its own.
         hideActivatedLaunchers: true
         sortMode: TaskManager.TasksModel.SortManual
         launchInPlace: true
         separateLaunchers: true
-        groupMode: TaskManager.TasksModel.GroupApplications
+        groupMode: WildOS.TaskbarStyle.separateWindows ? TaskManager.TasksModel.GroupDisabled : TaskManager.TasksModel.GroupApplications
         groupInline: false
         groupingWindowTasksThreshold: -1
 
@@ -943,7 +969,7 @@ PlasmoidItem {
                 const copy = leavingIcon.createObject(taskRow.parent, {
                     x: at.x,
                     y: at.y,
-                    width: task.width,
+                    width: task.iconWidth,
                     height: task.height,
                     source: task.lastIcon
                 });
@@ -1051,7 +1077,7 @@ PlasmoidItem {
         if (typeof index !== "number" || index < 0) {
             return;
         }
-        let shown = 0;
+        const apps = [];
         for (let i = 0; i < taskRepeater.count; ++i) {
             const task = taskRepeater.itemAt(i) as Task;
             // Pins of uninstalled apps stay in the model but are hidden
@@ -1059,11 +1085,27 @@ PlasmoidItem {
             if (!task || !task.visible) {
                 continue;
             }
-            if (shown === index) {
-                task.activate(0);
-                return;
+            // The number is the app's, however many buttons its windows have.
+            const app = WildOS.TaskbarStyle.separateWindows && task.desktopKey
+                ? apps.find(other => other[0].desktopKey === task.desktopKey) : undefined;
+            if (app) {
+                app.push(task);
+            } else {
+                apps.push([task]);
             }
-            ++shown;
+        }
+        const windows = apps[index];
+        if (!windows) {
+            return;
+        }
+        // Several windows take turns, from the one used last.
+        const front = windows.findIndex(task => task.isActive);
+        if (windows.length === 1) {
+            windows[0].activate(0);
+        } else if (front >= 0) {
+            windows[(front + 1) % windows.length].activate(0);
+        } else {
+            windows.reduce((last, task) => (task.model.StackingOrder ?? -1) > (last.model.StackingOrder ?? -1) ? task : last).activate(0);
         }
     }
 

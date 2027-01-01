@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>تشفير القرص</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>مشفّر، ويُحظر معظم الإعلانات وأدوات التتبع في كل التطبيقات</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>حظر الإعلانات في متصفحات الويب</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>يضيف uBlock Origin إلى Firefox وChrome وChromium عند فتحها في المرة القادمة. يحظر Brave الإعلانات بالفعل.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13489,6 +13501,14 @@
             <source>Show the saved keys</source>
             <translation>إظهار المفاتيح المحفوظة</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>مشفّر، ويُحظر معظم الإعلانات وأدوات التتبع في كل التطبيقات</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard مشفّر</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23889,6 +23909,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>أوقفها لترى الأيقونات والساعة فقط، مباشرة على سطح المكتب</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>إظهار كل نافذة على حدة</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>تحصل كل نافذة مفتوحة على زر خاص بها. عند الإيقاف تتشارك نوافذ التطبيق زرًا واحدًا</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>إظهار أسماء النوافذ</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>شريط المهام على اليسار أو اليمين لا يتسع إلا للأيقونات</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>يتطلب إظهار كل نافذة على حدة</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>بجانب أيقونة كل نافذة. تُختصر عندما يمتلئ شريط المهام</translation>
         </message>
     </context>
     <context>

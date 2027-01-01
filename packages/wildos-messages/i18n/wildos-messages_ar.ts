@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>على هاتفك فقط. انقر لجلبه.</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>رد</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>حذف لدي</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>الانتقال إلى أحدث رسالة</translation>
         </message>
     </context>
     <context>

@@ -6,6 +6,7 @@
 #include <QObject>
 #include <QPointer>
 #include <QQmlEngine>
+#include <QSet>
 #include <QTimer>
 #include <QUrl>
 
@@ -93,11 +94,14 @@ private:
     void pullBody();
     void reloadFromDisk(const QString &path);
     void updateTags();
+    void rememberPictures();
     QString printable();
 
     QString m_path;
     NoteParts m_parts;
     QByteArray m_written;
+    // Every picture this note has shown since it was opened.
+    QSet<QString> m_pictures;
     QDateTime m_modified;
     QStringList m_tags;
     bool m_dirty = false;

@@ -4602,6 +4602,10 @@ se leyó el %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>Tu respuesta no se ha enviado</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Copiar código</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5730,6 +5734,14 @@ se leyó el %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Añadir a contactos</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Código de verificación</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Copiar código</translation>
         </message>
     </context>
     <context>

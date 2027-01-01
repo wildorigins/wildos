@@ -1,5 +1,7 @@
 #pragma once
 
+#include <functional>
+
 #include <QDBusMessage>
 #include <QHash>
 #include <QObject>
@@ -37,9 +39,13 @@ private Q_SLOTS:
 
 private:
     // Sends the notification and keeps which message it is for.
-    void remember(const QDBusMessage &call, const QString &key);
+    void remember(const QDBusMessage &call, const QString &key, const QString &code = {});
     // Says a reply typed in a notification didn't go, and why.
     void notSent(const QString &key, const QString &why, const QString &text);
+    void showMail(const QString &key, const QString &from, const QString &subject, const QString &preview, const QString &code);
+    // Reads the message for the sign-in code in it; empty when there is none
+    // or it takes too long.
+    void readCode(const QString &key, const std::function<void(const QString &)> &then);
     void quickReply(const QString &key, const QString &text);
     QString keyFor(uint id) const;
     static QHash<uint, QString> readKeys();
@@ -47,6 +53,8 @@ private:
 
     QHash<uint, QString> m_keys;
     QHash<uint, QString> m_tokens;
+    // Never written down, unlike the keys: read again when it isn't here.
+    QHash<uint, QString> m_codes;
     bool m_enabled = true;
     bool m_background = true;
 };

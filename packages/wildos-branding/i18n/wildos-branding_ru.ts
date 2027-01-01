@@ -1420,6 +1420,98 @@
             <comment>a protection</comment>
             <translation>Откл.</translation>
         </message>
+        <message>
+            <source>Your phone locked</source>
+            <translation>Телефон заблокирован</translation>
+        </message>
+        <message>
+            <source>Unlock it to carry on</source>
+            <translation>Разблокируйте его, чтобы продолжить</translation>
+        </message>
+        <message>
+            <source>Show again</source>
+            <translation>Показать снова</translation>
+        </message>
+        <message>
+            <source>Your phone said not now</source>
+            <translation>Телефон ответил «не сейчас»</translation>
+        </message>
+        <message>
+            <source>Ask again</source>
+            <translation>Спросить снова</translation>
+        </message>
+        <message>
+            <source>No answer on your phone</source>
+            <translation>Нет ответа на телефоне</translation>
+        </message>
+        <message>
+            <source>Stopped after 5 minutes</source>
+            <translation>Остановлено через 5 минут</translation>
+        </message>
+        <message>
+            <source>Nobody was using it</source>
+            <translation>Им никто не пользовался</translation>
+        </message>
+        <message>
+            <source>Already showing on another PC</source>
+            <translation>Уже показывается на другом компьютере</translation>
+        </message>
+        <message>
+            <source>Your phone can't ask you</source>
+            <translation>Телефон не может показать вам запрос</translation>
+        </message>
+        <message>
+            <source>Allow notifications for Wild OS Link on it</source>
+            <translation>Разрешите на нём уведомления от Wild OS Link</translation>
+        </message>
+        <message>
+            <source>That didn't work</source>
+            <translation>Не получилось</translation>
+        </message>
+        <message>
+            <source>In its own window</source>
+            <translation>В отдельном окне</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>Используйте телефон отсюда</translation>
+        </message>
+        <message>
+            <source>Show screen</source>
+            <translation>Показать экран</translation>
+        </message>
+        <message>
+            <source>Tap Show on your phone</source>
+            <translation>Нажмите Show на телефоне</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Изображения</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>Файлы</translation>
+        </message>
+        <message>
+            <source>Own window</source>
+            <translation>Отдельное окно</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Сохранено</translation>
+        </message>
+        <message>
+            <source>Screenshot</source>
+            <translation>Снимок экрана</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Остановить</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1762,6 +1854,17 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>Журнал использования камеры и микрофона</translation>
+        </message>
+    </context>
+    <context>
+        <name>LiveScreen</name>
+        <message>
+            <source>This app hides its screen</source>
+            <translation>Это приложение скрывает свой экран</translation>
+        </message>
+        <message>
+            <source>It's still open on your phone. Carry on there, or go back home.</source>
+            <translation>Оно по-прежнему открыто на телефоне. Продолжите там или вернитесь на главный экран.</translation>
         </message>
     </context>
     <context>
@@ -2269,6 +2372,21 @@
         </message>
     </context>
     <context>
+        <name>NavRow</name>
+        <message>
+            <source>Back</source>
+            <translation>Назад</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Главный экран</translation>
+        </message>
+        <message>
+            <source>Recent apps</source>
+            <translation>Недавние приложения</translation>
+        </message>
+    </context>
+    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2734,6 +2852,17 @@
         </message>
     </context>
     <context>
+        <name>ScreenWindow</name>
+        <message>
+            <source>Keep on top</source>
+            <translation>Поверх всех окон</translation>
+        </message>
+        <message>
+            <source>Put back in the drawer</source>
+            <translation>Вернуть на панель</translation>
+        </message>
+    </context>
+    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -2959,6 +3088,77 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Попробуйте сказать иначе или короче.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SetupCard</name>
+        <message>
+            <source>Your phone didn't pair</source>
+            <translation>Не удалось выполнить сопряжение с телефоном</translation>
+        </message>
+        <message>
+            <source>Type this code on your phone</source>
+            <translation>Введите этот код на телефоне</translation>
+        </message>
+        <message>
+            <source>Is this code on your phone?</source>
+            <translation>Этот код показан на телефоне?</translation>
+        </message>
+        <message>
+            <source>Connecting</source>
+            <translation>Подключение</translation>
+        </message>
+        <message>
+            <source>Now on your phone</source>
+            <translation>Теперь на телефоне</translation>
+        </message>
+        <message>
+            <source>Getting Bluetooth ready</source>
+            <translation>Подготовка Bluetooth</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>Используйте телефон отсюда</translation>
+        </message>
+        <message>
+            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
+            <translation>Если этот компьютер уже есть в настройках Bluetooth на телефоне, удалите его там и повторите попытку.</translation>
+        </message>
+        <message>
+            <source>Your phone is asking to pair over Bluetooth.</source>
+            <translation>Телефон запрашивает сопряжение по Bluetooth.</translation>
+        </message>
+        <message>
+            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
+            <translation>Нажмите на сообщение, которое только что появилось на телефоне, выберите «Добавить устройство», затем этот компьютер. Нет сообщения? Откройте настройки Bluetooth на телефоне сами.</translation>
+        </message>
+        <message>
+            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
+            <translation>Смотрите на экран телефона на этой панели и управляйте им с помощью мыши и клавиатуры. Bluetooth нужен на обоих устройствах, а сопряжение выполняется только один раз.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Не сейчас</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Нет</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Настроить</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Повторить</translation>
+        </message>
+        <message>
+            <source>Yes, pair</source>
+            <translation>Да, связать</translation>
         </message>
     </context>
     <context>
@@ -3647,6 +3847,45 @@
         </message>
     </context>
     <context>
+        <name>WatchNote</name>
+        <message>
+            <source>Bluetooth is off, so you can only watch.</source>
+            <translation>Bluetooth отключён, поэтому можно только смотреть.</translation>
+        </message>
+        <message>
+            <source>This PC has no Bluetooth, so you can only watch.</source>
+            <translation>На этом компьютере нет Bluetooth, поэтому можно только смотреть.</translation>
+        </message>
+        <message>
+            <source>Pair over Bluetooth to use it from here.</source>
+            <translation>Выполните сопряжение по Bluetooth, чтобы управлять телефоном отсюда.</translation>
+        </message>
+        <message>
+            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
+            <translation>Телефон не отвечает по Bluetooth, поэтому можно только смотреть.</translation>
+        </message>
+        <message>
+            <source>Bluetooth didn't start, so you can only watch.</source>
+            <translation>Bluetooth не запустился, поэтому можно только смотреть.</translation>
+        </message>
+        <message>
+            <source>Connecting your mouse and keyboard</source>
+            <translation>Подключение мыши и клавиатуры</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Включить</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Настроить</translation>
+        </message>
+        <message>
+            <source>Pair again</source>
+            <translation>Связать снова</translation>
+        </message>
+    </context>
+    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -3995,14 +4234,6 @@
         <message>
             <source>Text editor</source>
             <translation>Текстовый редактор</translation>
-        </message>
-        <message>
-            <source>Documents</source>
-            <translation>Документы</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Изображения</translation>
         </message>
         <message>
             <source>Password manager</source>

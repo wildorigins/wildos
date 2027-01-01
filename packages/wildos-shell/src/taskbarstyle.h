@@ -58,6 +58,8 @@ class TaskbarStyle : public QObject
     Q_PROPERTY(bool updatesIcon READ updatesIcon NOTIFY itemsChanged)
     Q_PROPERTY(bool phoneIcon READ phoneIcon NOTIFY itemsChanged)
     Q_PROPERTY(bool arrangeIcon READ arrangeIcon NOTIFY itemsChanged)
+    Q_PROPERTY(bool separateWindows READ separateWindows NOTIFY itemsChanged)
+    Q_PROPERTY(bool windowNames READ windowNames NOTIFY itemsChanged)
     Q_PROPERTY(bool endTask READ endTask NOTIFY endTaskChanged)
     Q_PROPERTY(int size READ size NOTIFY sizeChanged)
     Q_PROPERTY(int shownSize READ shownSize NOTIFY sizeChanged)
@@ -114,6 +116,10 @@ public:
     bool updatesIcon() const { return m_updatesIcon; }
     bool phoneIcon() const { return m_phoneIcon; }
     bool arrangeIcon() const { return m_arrangeIcon; }
+    // A button for every window, instead of one for each app.
+    bool separateWindows() const { return m_separateWindows; }
+    // The window's name beside its icon, with a button for every window.
+    bool windowNames() const { return m_separateWindows && m_windowNames; }
     bool endTask() const { return m_endTask; }
     int size() const { return m_size; }
     int shownSize() const { return m_shown; }
@@ -199,6 +205,8 @@ private:
     bool m_updatesIcon = true;
     bool m_phoneIcon = true;
     bool m_arrangeIcon = true;
+    bool m_separateWindows = false;
+    bool m_windowNames = false;
     bool m_endTask = false;
     int m_size = Standard;
     int m_shown = Standard;

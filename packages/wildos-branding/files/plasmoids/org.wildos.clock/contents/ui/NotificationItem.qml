@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
 import org.kde.notificationmanager as NotificationManager
 import WildOS.UI as UI
@@ -637,23 +638,60 @@ CardButton {
             visible: item.replying
             spacing: 8
 
-            UI.TextField {
-                id: replyField
+            // Grows with what is written, up to five lines, then scrolls.
+            Rectangle {
                 Layout.fillWidth: true
-                placeholderText: item.n?.replyPlaceholderText
-                    || i18ndc("plasma_applet_org.kde.plasma.notifications", "Text field placeholder", "Type a reply…")
-                escapeClears: false
-                onAccepted: item.sendReply()
-                Keys.onEscapePressed: item.replyCancelled()
-                // Left without a word typed, it is not being answered.
-                onActiveFocusChanged: {
-                    if (!activeFocus && !textMenuOpen && text.length === 0) {
-                        item.replying = false;
+                implicitHeight: Math.max(UI.Style.controlHeight, Math.min(replyField.contentHeight, replyMetrics.height * 5) + replyField.topPadding * 2)
+                radius: UI.Style.radiusSm
+                color: UI.Style.surfaceSunken
+                border.width: 1
+                border.color: UI.Style.borderField
+
+                UI.FieldFocusBar {
+                    shown: replyField.activeFocus
+                    radius: parent.radius
+                }
+                Flickable {
+                    anchors.fill: parent
+                    clip: true
+                    contentWidth: width
+                    boundsBehavior: Flickable.StopAtBounds
+                    T.ScrollBar.vertical: UI.ScrollBar {}
+                    T.TextArea.flickable: UI.TextArea {
+                        id: replyField
+                        background: null
+                        topPadding: Math.max(4, (UI.Style.controlHeight - replyMetrics.height) / 2)
+                        bottomPadding: topPadding
+                        implicitHeight: contentHeight + topPadding + bottomPadding
+                        textFormat: TextEdit.PlainText
+                        placeholderText: item.n?.replyPlaceholderText
+                            || i18ndc("plasma_applet_org.kde.plasma.notifications", "Text field placeholder", "Type a reply…")
+                        FontMetrics {
+                            id: replyMetrics
+                            font: replyField.font
+                        }
+                        Keys.priority: Keys.BeforeItem
+                        Keys.onPressed: event => {
+                            if ((event.key === Qt.Key_Return || event.key === Qt.Key_Enter) && !(event.modifiers & Qt.ShiftModifier) && preeditText.length === 0) {
+                                item.sendReply();
+                                event.accepted = true;
+                            } else if (event.key === Qt.Key_Escape) {
+                                item.replyCancelled();
+                                event.accepted = true;
+                            }
+                        }
+                        // Left without a word typed, it is not being answered.
+                        onActiveFocusChanged: {
+                            if (!activeFocus && !textMenuOpen && text.length === 0) {
+                                item.replying = false;
+                            }
+                        }
                     }
                 }
             }
 
             CardAction {
+                Layout.alignment: Qt.AlignBottom
                 Layout.preferredWidth: Math.max(64, implicitTextWidth + 24)
                 Layout.topMargin: -4
                 Layout.bottomMargin: -4

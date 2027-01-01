@@ -214,7 +214,10 @@ Decoration {
         }
         imagePath: backgroundSvg.imagePath
         prefix: "decoration-maximized"
-        height: parent.maximizedBorders.top
+        // Wild OS: a little past the title bar, as the theme draws it on other
+        // windows. At 125% the bar ends half way down a row of the screen, and
+        // what is behind the window showed through that row (#905).
+        height: parent.maximizedBorders.top + 2
         opacity: shown ? 1 : 0
         enabledBorders: KSvg.FrameSvg.NoBorder
         Behavior on opacity {
@@ -236,7 +239,7 @@ Decoration {
         }
         imagePath: backgroundSvg.imagePath
         prefix: "decoration-maximized-inactive"
-        height: parent.maximizedBorders.top
+        height: parent.maximizedBorders.top + 2
         opacity: (!decoration.client.active && decoration.client.maximized && backgroundSvg.supportsMaximizedInactive) ? 1 : 0
         enabledBorders: KSvg.FrameSvg.NoBorder
         Behavior on opacity {

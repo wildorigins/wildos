@@ -1420,6 +1420,98 @@
             <comment>a protection</comment>
             <translation>Izslēgts</translation>
         </message>
+        <message>
+            <source>Your phone locked</source>
+            <translation>Tālrunis ir bloķēts</translation>
+        </message>
+        <message>
+            <source>Unlock it to carry on</source>
+            <translation>Atbloķējiet to, lai turpinātu</translation>
+        </message>
+        <message>
+            <source>Show again</source>
+            <translation>Rādīt vēlreiz</translation>
+        </message>
+        <message>
+            <source>Your phone said not now</source>
+            <translation>Tālrunī izvēlēts „Ne tagad“</translation>
+        </message>
+        <message>
+            <source>Ask again</source>
+            <translation>Jautāt vēlreiz</translation>
+        </message>
+        <message>
+            <source>No answer on your phone</source>
+            <translation>Tālrunī nav atbildes</translation>
+        </message>
+        <message>
+            <source>Stopped after 5 minutes</source>
+            <translation>Apturēts pēc 5 minūtēm</translation>
+        </message>
+        <message>
+            <source>Nobody was using it</source>
+            <translation>Neviens to neizmantoja</translation>
+        </message>
+        <message>
+            <source>Already showing on another PC</source>
+            <translation>Jau tiek rādīts citā datorā</translation>
+        </message>
+        <message>
+            <source>Your phone can't ask you</source>
+            <translation>Tālrunis nevar jums pajautāt</translation>
+        </message>
+        <message>
+            <source>Allow notifications for Wild OS Link on it</source>
+            <translation>Atļaujiet tajā Wild OS Link paziņojumus</translation>
+        </message>
+        <message>
+            <source>That didn't work</source>
+            <translation>Tas neizdevās</translation>
+        </message>
+        <message>
+            <source>In its own window</source>
+            <translation>Atsevišķā logā</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>Izmantojiet tālruni no šejienes</translation>
+        </message>
+        <message>
+            <source>Show screen</source>
+            <translation>Rādīt ekrānu</translation>
+        </message>
+        <message>
+            <source>Tap Show on your phone</source>
+            <translation>Tālrunī pieskarieties Show</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atcelt</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Attēli</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>Faili</translation>
+        </message>
+        <message>
+            <source>Own window</source>
+            <translation>Atsevišķs logs</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Saglabāts</translation>
+        </message>
+        <message>
+            <source>Screenshot</source>
+            <translation>Ekrānuzņēmums</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Apturēt</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1762,6 +1854,17 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>Kameras un mikrofona vēsture</translation>
+        </message>
+    </context>
+    <context>
+        <name>LiveScreen</name>
+        <message>
+            <source>This app hides its screen</source>
+            <translation>Šī lietotne slēpj savu ekrānu</translation>
+        </message>
+        <message>
+            <source>It's still open on your phone. Carry on there, or go back home.</source>
+            <translation>Tā joprojām ir atvērta tālrunī. Turpiniet tur vai atgriezieties sākuma ekrānā.</translation>
         </message>
     </context>
     <context>
@@ -2269,6 +2372,21 @@
         </message>
     </context>
     <context>
+        <name>NavRow</name>
+        <message>
+            <source>Back</source>
+            <translation>Atpakaļ</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Sākums</translation>
+        </message>
+        <message>
+            <source>Recent apps</source>
+            <translation>Nesenās lietotnes</translation>
+        </message>
+    </context>
+    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2734,6 +2852,17 @@
         </message>
     </context>
     <context>
+        <name>ScreenWindow</name>
+        <message>
+            <source>Keep on top</source>
+            <translation>Paturēt virspusē</translation>
+        </message>
+        <message>
+            <source>Put back in the drawer</source>
+            <translation>Atlikt atpakaļ panelī</translation>
+        </message>
+    </context>
+    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -2959,6 +3088,77 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Mēģiniet pateikt to citādi vai īsāk.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SetupCard</name>
+        <message>
+            <source>Your phone didn't pair</source>
+            <translation>Tālruni neizdevās savienot pārī</translation>
+        </message>
+        <message>
+            <source>Type this code on your phone</source>
+            <translation>Ievadiet šo kodu tālrunī</translation>
+        </message>
+        <message>
+            <source>Is this code on your phone?</source>
+            <translation>Vai tālrunī redzams šis kods?</translation>
+        </message>
+        <message>
+            <source>Connecting</source>
+            <translation>Notiek savienošana</translation>
+        </message>
+        <message>
+            <source>Now on your phone</source>
+            <translation>Tagad tālrunī</translation>
+        </message>
+        <message>
+            <source>Getting Bluetooth ready</source>
+            <translation>Notiek Bluetooth sagatavošana</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>Izmantojiet tālruni no šejienes</translation>
+        </message>
+        <message>
+            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
+            <translation>Ja šis dators jau ir tālruņa Bluetooth iestatījumos, aizmirstiet to tur un mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Your phone is asking to pair over Bluetooth.</source>
+            <translation>Tālrunis lūdz savienot pārī, izmantojot Bluetooth.</translation>
+        </message>
+        <message>
+            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
+            <translation>Pieskarieties ziņojumam, kas tikko parādījās tālrunī, izvēlieties „Savienošana pārī ar jaunu ierīci“ un pēc tam šo datoru. Nav ziņojuma? Atveriet tur Bluetooth iestatījumus.</translation>
+        </message>
+        <message>
+            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
+            <translation>Skatiet tālruņa ekrānu šajā panelī un lietojiet to ar peli un tastatūru. Abās ierīcēs ir vajadzīgs Bluetooth, un pārī jāsavieno tikai vienreiz.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Ne tagad</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Nē</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atcelt</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Iestatīt</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Mēģināt vēlreiz</translation>
+        </message>
+        <message>
+            <source>Yes, pair</source>
+            <translation>Jā, savienot</translation>
         </message>
     </context>
     <context>
@@ -3647,6 +3847,45 @@
         </message>
     </context>
     <context>
+        <name>WatchNote</name>
+        <message>
+            <source>Bluetooth is off, so you can only watch.</source>
+            <translation>Bluetooth ir izslēgts, tāpēc varat tikai skatīties.</translation>
+        </message>
+        <message>
+            <source>This PC has no Bluetooth, so you can only watch.</source>
+            <translation>Šajā datorā nav Bluetooth, tāpēc varat tikai skatīties.</translation>
+        </message>
+        <message>
+            <source>Pair over Bluetooth to use it from here.</source>
+            <translation>Savienojiet pārī, izmantojot Bluetooth, lai to lietotu no šejienes.</translation>
+        </message>
+        <message>
+            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
+            <translation>Tālrunis neatbild, izmantojot Bluetooth, tāpēc varat tikai skatīties.</translation>
+        </message>
+        <message>
+            <source>Bluetooth didn't start, so you can only watch.</source>
+            <translation>Bluetooth netika palaists, tāpēc varat tikai skatīties.</translation>
+        </message>
+        <message>
+            <source>Connecting your mouse and keyboard</source>
+            <translation>Notiek peles un tastatūras savienošana</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Ieslēgt</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Iestatīt</translation>
+        </message>
+        <message>
+            <source>Pair again</source>
+            <translation>Savienot pārī vēlreiz</translation>
+        </message>
+    </context>
+    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -3995,14 +4234,6 @@
         <message>
             <source>Text editor</source>
             <translation>Teksta redaktors</translation>
-        </message>
-        <message>
-            <source>Documents</source>
-            <translation>Dokumenti</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Attēli</translation>
         </message>
         <message>
             <source>Password manager</source>

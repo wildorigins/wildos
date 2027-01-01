@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>Chỉ có trên điện thoại của bạn. Nhấp để lấy.</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>Trả lời</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>Xóa cho tôi</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>Đến tin mới nhất</translation>
         </message>
     </context>
     <context>

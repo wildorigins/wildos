@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>வட்டுக் குறியாக்கம்</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>குறியாக்கப்பட்டது, மேலும் எல்லா செயலிகளிலும் பெரும்பாலான விளம்பரங்களும் டிராக்கர்களும் தடுக்கப்படுகின்றன</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>இணைய உலாவிகளில் விளம்பரங்களைத் தடு</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Firefox, Chrome, Chromium ஆகியவை அடுத்த முறை திறக்கும்போது uBlock Origin-ஐச் சேர்க்கும். Brave ஏற்கனவே விளம்பரங்களைத் தடுக்கிறது.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13457,6 +13469,14 @@
             <source>Show the saved keys</source>
             <translation>சேமித்த விசைகளைக் காட்டு</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>குறியாக்கப்பட்டது, மேலும் எல்லா செயலிகளிலும் பெரும்பாலான விளம்பரங்களும் டிராக்கர்களும் தடுக்கப்படுகின்றன</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard குறியாக்கப்பட்டது</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23829,6 +23849,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>டெஸ்க்டாப்பின் மீது நேரடியாக ஐகான்களையும் கடிகாரத்தையும் மட்டும் பார்க்க இதை அணைக்கவும்</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>ஒவ்வொரு சாளரத்தையும் தனியாகக் காட்டு</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>திறந்திருக்கும் ஒவ்வொரு சாளரத்திற்கும் தனிப் பொத்தான் கிடைக்கும். முடக்கினால், ஒரு பயன்பாட்டின் சாளரங்கள் ஒன்றைப் பகிரும்</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>சாளரப் பெயர்களைக் காட்டு</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>இடது அல்லது வலது பணிப்பட்டியில் ஐகான்களுக்கு மட்டுமே இடம் உண்டு</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>ஒவ்வொரு சாளரமும் தனியாகக் காட்டப்பட வேண்டும்</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>ஒவ்வொரு சாளரத்தின் ஐகானுக்கு அருகில். பணிப்பட்டி நிரம்பும்போது சுருங்கும்</translation>
         </message>
     </context>
     <context>

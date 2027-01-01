@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>Шифрування диска</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Шифрується, а більшість реклами й трекерів блокується в усіх програмах</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>Блокувати рекламу у веббраузерах</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Додає uBlock Origin до Firefox, Chrome і Chromium під час наступного відкриття. Brave уже блокує рекламу.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13465,6 +13477,14 @@
             <source>Show the saved keys</source>
             <translation>Показати збережені ключі</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Шифрується, а більшість реклами й трекерів блокується в усіх програмах</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard із шифруванням</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23844,6 +23864,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>Вимкніть, щоб бачити лише значки й годинник просто на робочому столі</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>Показувати кожне вікно окремо</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>Кожне відкрите вікно має власну кнопку. Якщо вимкнено, вікна однієї програми мають спільну</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>Показувати назви вікон</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>На панелі завдань ліворуч або праворуч є місце лише для значків</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>Потрібно, щоб кожне вікно показувалося окремо</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>Поруч зі значком кожного вікна. Скорочуються, коли панель завдань заповнюється</translation>
         </message>
     </context>
     <context>

@@ -1295,6 +1295,50 @@ Rectangle {
             }
         }
 
+        // A sign-in code, ready to copy.
+        Rectangle {
+            visible: details.mail.loginCode.length > 0
+            Layout.fillWidth: true
+            Layout.leftMargin: 14
+            Layout.rightMargin: 14
+            Layout.topMargin: 10
+            implicitHeight: codeNotice.implicitHeight + 16
+            radius: UI.Style.radiusXs
+            color: UI.Style.accentSoft
+            border.width: 1
+            border.color: Qt.alpha(UI.Style.accent, 0.3)
+
+            RowLayout {
+                id: codeNotice
+                anchors.fill: parent
+                anchors.leftMargin: 12
+                anchors.rightMargin: 12
+                spacing: 10
+
+                MailIcon {
+                    name: "key"
+                    size: 15
+                    color: UI.Style.accentText
+                }
+                UI.Label {
+                    size: 12.5
+                    text: qsTr("Verification code")
+                }
+                UI.Label {
+                    Layout.fillWidth: true
+                    size: 13
+                    font.weight: UI.Style.weightSemiBold
+                    text: details.mail.loginCode
+                    textFormat: Text.PlainText
+                }
+                UI.LinkButton {
+                    text: qsTr("Copy code")
+                    size: 13
+                    onClicked: details.mail.copyLoginCode()
+                }
+            }
+        }
+
         // A read receipt the sender asked for, answered as Outlook asks:
         // send one or don't. Never sent without the person saying so.
         Rectangle {

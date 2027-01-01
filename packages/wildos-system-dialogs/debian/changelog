@@ -1,3 +1,10 @@
+wildos-system-dialogs (0.1.77) trixie; urgency=medium
+
+  * The box that asks for your password before a change takes a pasted one,
+    with Ctrl+V or from the right-click menu.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 14:04:25 +0000
+
 wildos-system-dialogs (0.1.76) trixie; urgency=medium
 
   * Shut down, Restart and Sleep on the Ctrl+Alt+Del screen let Ganger ask

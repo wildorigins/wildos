@@ -4596,6 +4596,10 @@ Gönderilme: %3
             <source>Your reply wasn't sent</source>
             <translation>Yanıtınız gönderilmedi</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kodu kopyala</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5722,6 +5726,14 @@ Gönderilme: %3
         <message>
             <source>Add to contacts</source>
             <translation>Kişilere ekle</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Doğrulama kodu</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kodu kopyala</translation>
         </message>
     </context>
     <context>

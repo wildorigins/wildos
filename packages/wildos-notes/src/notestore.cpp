@@ -749,6 +749,37 @@ QString NoteStore::moveNote(const QString &path, const QString &notebook)
     return target;
 }
 
+void NoteStore::dropPictures(const QString &dir, const QStringList &names)
+{
+    if (names.isEmpty()) {
+        return;
+    }
+    const QDir folder(dir);
+    const QFileInfoList notes = folder.entryInfoList({QStringLiteral("*.md"), QStringLiteral("*.markdown")}, QDir::Files | QDir::Hidden);
+    QStringList texts{QGuiApplication::clipboard()->text()};
+    for (const QFileInfo &note : notes) {
+        QFile file(note.absoluteFilePath());
+        if (!file.open(QIODevice::ReadOnly)) {
+            // It may show any of them.
+            return;
+        }
+        texts.append(QString::fromUtf8(file.readAll()));
+    }
+    for (const QString &name : names) {
+        // The name however it is written: a link, HTML, or by hand.
+        const QString encoded = QString::fromUtf8(QUrl::toPercentEncoding(name));
+        const QString spaced = QString(name).replace(u' ', QStringLiteral("%20"));
+        const bool shown = std::ranges::any_of(texts, [&](const QString &text) {
+            return text.contains(name, Qt::CaseInsensitive) || text.contains(encoded, Qt::CaseInsensitive)
+                || text.contains(spaced, Qt::CaseInsensitive);
+        });
+        const QFileInfo picture(folder.filePath(QStringLiteral("Images/") + name));
+        if (!shown && picture.isFile()) {
+            QFile::moveToTrash(picture.absoluteFilePath());
+        }
+    }
+}
+
 QString NoteStore::createNotebook(const QString &name)
 {
     const QString clean = cleanName(name);

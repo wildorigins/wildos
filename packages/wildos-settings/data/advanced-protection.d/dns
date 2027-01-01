@@ -5,7 +5,7 @@
 set -eu
 
 case "${1:-}" in
-    on | off | quad9 | cloudflare) ;;
+    on | off | quad9 | cloudflare | adguard) ;;
     *) exit 2 ;;
 esac
 systemctl start wildos-network.service >/dev/null 2>&1 || true

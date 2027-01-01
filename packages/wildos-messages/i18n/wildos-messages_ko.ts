@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>휴대폰에만 있습니다. 가져오려면 클릭하세요.</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>답장</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>나에게서만 삭제</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>최신 메시지로 이동</translation>
         </message>
     </context>
     <context>

@@ -4602,6 +4602,10 @@ is gelezen op %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>Je antwoord is niet verzonden</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Code kopiëren</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5730,6 +5734,14 @@ is gelezen op %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Toevoegen aan contactpersonen</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Verificatiecode</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Code kopiëren</translation>
         </message>
     </context>
     <context>

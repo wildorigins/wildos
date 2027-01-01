@@ -1,0 +1,37 @@
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<!--
+  org.wildos.Link.Live, version 1: a linked phone's screen, live, on the
+  session bus under wildos-link's own name (org.wildos.Link) at
+  /org/wildos/Link/Live. The phone drawer is drawn from it. What goes over
+  the stream is described in src/livescreen.h. Errors are
+  org.wildos.Link.Error.<Name>: NotReachable or Busy.
+-->
+<node>
+  <interface name="org.wildos.Link.Live">
+    <!-- Shows the question on the phone. The answer comes as StateChanged. -->
+    <method name="Ask">
+      <arg name="id" type="s" direction="in"/>
+    </method>
+    <!-- Takes the question back, or ends the showing. -->
+    <method name="Stop">
+      <arg name="id" type="s" direction="in"/>
+    </method>
+    <!--
+      The stream, once the state is "ready" and for 15 seconds after that.
+      It can be taken once. Closing it ends the showing.
+    -->
+    <method name="Open">
+      <arg name="id" type="s" direction="in"/>
+      <arg name="stream" type="h" direction="out"/>
+    </method>
+    <!--
+      asking, ready, or why there is no picture: declined, unanswered, busy,
+      no-notifications, locked, idle, stopped, closed, failed.
+    -->
+    <signal name="StateChanged">
+      <arg name="id" type="s"/>
+      <arg name="state" type="s"/>
+    </signal>
+  </interface>
+</node>

@@ -1,3 +1,18 @@
+wildos-winmode (0.3.100) trixie; urgency=medium
+
+  * Apps installed in Windows appear in Start a moment later, however they
+    were installed: on the Windows desktop, by another app or from the
+    Microsoft Store (#944)
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 15:12:04 +0000
+
+wildos-winmode (0.3.99) trixie; urgency=medium
+
+  * Windows apps whose installer makes its own kind of shortcut stay in
+    Start once they're closed, and open the app itself (#944).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 14:17:52 +0000
+
 wildos-winmode (0.3.98) trixie; urgency=medium
 
   * Installers made with Windows Installer no longer stop with "Could not

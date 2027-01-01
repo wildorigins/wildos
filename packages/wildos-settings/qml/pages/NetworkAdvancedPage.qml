@@ -156,6 +156,9 @@ PageScroll {
         if (dnsShown === "custom" && !current.dnsEncrypted) {
             return qsTr("Not encrypted unless each server has its name after #");
         }
+        if (dnsShown === "adguard") {
+            return qsTr("Encrypted, and most ads and trackers are blocked in every app");
+        }
         return qsTr("Encrypted, so your provider can't see the sites you visit");
     }
 
@@ -443,6 +446,7 @@ PageScroll {
                                     { value: "automatic", text: qsTr("Automatic") },
                                     { value: "quad9", text: qsTr("Quad9 encrypted") },
                                     { value: "cloudflare", text: qsTr("Cloudflare encrypted") },
+                                    { value: "adguard", text: qsTr("AdGuard encrypted") },
                                     { value: "custom", text: qsTr("Custom") }
                                 ]
                                 currentIndex: model.findIndex(o => o.value === page.dnsShown)
@@ -1209,7 +1213,6 @@ PageScroll {
                     Layout.fillWidth: true
                     revealable: true
                     placeholderText: addVpnDialog.editing && !addVpnDialog.revealed ? qsTr("Saved. Leave this empty to keep it") : ""
-                    UI.NoPaste {}
                 }
             }
 
@@ -1224,7 +1227,6 @@ PageScroll {
                     Layout.fillWidth: true
                     revealable: true
                     placeholderText: addVpnDialog.hasPresharedKey && !addVpnDialog.revealed ? qsTr("Saved. Leave this empty to keep it") : ""
-                    UI.NoPaste {}
                 }
             }
 
@@ -1238,7 +1240,6 @@ PageScroll {
                     Layout.fillWidth: true
                     revealable: true
                     placeholderText: addVpnDialog.revealed ? "" : qsTr("Leave this empty to keep the saved one")
-                    UI.NoPaste {}
                 }
             }
 

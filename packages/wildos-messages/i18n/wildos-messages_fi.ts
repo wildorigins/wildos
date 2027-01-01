@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>Vain puhelimessasi. Hae napsauttamalla.</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>Vastaa</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>Poista minulta</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>Siirry uusimpaan</translation>
         </message>
     </context>
     <context>

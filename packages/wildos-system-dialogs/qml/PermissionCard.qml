@@ -264,7 +264,6 @@ Item {
 
                 UI.TextField {
                     id: password
-                    UI.NoPaste {}
                     Layout.fillWidth: true
                     visible: !Agent.withoutPassword
                     implicitHeight: 40

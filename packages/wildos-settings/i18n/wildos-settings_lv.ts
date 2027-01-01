@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>Diska šifrēšana</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Šifrēts, un lielākā daļa reklāmu un izsekotāju tiek bloķēta visās lietotnēs</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>Bloķēt reklāmas tīmekļa pārlūkos</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Pievieno uBlock Origin pārlūkiem Firefox, Chrome un Chromium, kad tos nākamreiz atvērs. Brave jau bloķē reklāmas.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13465,6 +13477,14 @@
             <source>Show the saved keys</source>
             <translation>Rādīt saglabātās atslēgas</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Šifrēts, un lielākā daļa reklāmu un izsekotāju tiek bloķēta visās lietotnēs</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard šifrēts</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23844,6 +23864,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>Izslēdziet to, lai redzētu tikai ikonas un pulksteni tieši uz darbvirsmas</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>Rādīt katru logu atsevišķi</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>Katram atvērtajam logam ir sava poga. Ja izslēgts, vienas lietotnes logiem ir kopīga poga</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>Rādīt logu nosaukumus</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>Uzdevumjoslā pa kreisi vai pa labi ir vieta tikai ikonām</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>Nepieciešams, lai katrs logs tiktu rādīts atsevišķi</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>Blakus katra loga ikonai. Tie saīsinās, kad uzdevumjosla piepildās</translation>
         </message>
     </context>
     <context>

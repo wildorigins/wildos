@@ -50,6 +50,7 @@ private:
     void sendChats();
     void chatChanged(qint64 id);
     void newMessage(const QJsonObject &message);
+    void tellReceived(const QJsonObject &message);
     void withHistory(qint64 chat, int count, std::function<void()> then);
     void answerHistory(const QJsonObject &request);
     void answerFile(const QJsonObject &request);
@@ -84,6 +85,8 @@ private:
     bool listed(qint64 id) const;
     bool archived(qint64 id) const;
     bool muted(qint64 id) const;
+    bool mentionsOff(qint64 id) const;
+    QString scopeOf(qint64 id) const;
     bool canWrite(qint64 id) const;
     void reply(const QJsonObject &request, QJsonObject answer = {});
 
@@ -104,11 +107,14 @@ private:
     qint64 m_open = 0;
     bool m_chatsSoon = false;
     QSet<qint64> m_changedChats;
+    // Came before its chat had a place in the list.
+    QHash<qint64, QJsonObject> m_early;
     QHash<qint64, QJsonObject> m_chats;
     QHash<qint64, QJsonObject> m_users;
     QHash<qint64, QJsonObject> m_supergroups;
     QHash<qint64, QJsonObject> m_basicGroups;
     QHash<QString, int> m_scopeMute;
+    QHash<QString, bool> m_scopeMentionsOff;
     QHash<qint64, History> m_history;
     QList<qint64> m_recent;
     QHash<qint64, QJsonObject> m_sponsored;

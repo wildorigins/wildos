@@ -13,8 +13,10 @@
 #include <QSet>
 #include <QSettings>
 #include <QStandardPaths>
+#include <QTimer>
 
 #include "composer.h"
+#include "logincode.h"
 #include "mailengine.h"
 #include "messageview.h"
 
@@ -25,6 +27,9 @@ const QString path = QStringLiteral("/org/freedesktop/Notifications");
 // NotificationClosed's reason for a pop-up that timed out. It is still in
 // the notification list, where it can be clicked later.
 constexpr uint closedExpired = 1;
+// How long a message about a code is given to open, so the notification can
+// offer the code, before it is shown without.
+constexpr int codeWait = 5000;
 
 // Which message each notification is about, shared by the window and the
 // background notifier: a notification the background sent is still clicked
@@ -106,11 +111,28 @@ void Notifier::onNewMail(const QString &key, const QString &from, const QString 
     if (!m_enabled) {
         return;
     }
+    const QString words = subject + QLatin1Char('\n') + preview;
+    const QString code = LoginCode::find(words);
+    if (!code.isEmpty() || !LoginCode::isAbout(words)) {
+        showMail(key, from, subject, preview, code);
+        return;
+    }
+    readCode(key, [this, key, from, subject, preview](const QString &found) {
+        showMail(key, from, subject, preview, found);
+    });
+}
+
+void Notifier::showMail(const QString &key, const QString &from, const QString &subject, const QString &preview, const QString &code)
+{
     QDBusMessage call = QDBusMessage::createMethodCall(service, path, service, QStringLiteral("Notify"));
-    const QStringList actions = {QStringLiteral("default"), tr("Open"),
-                                 QStringLiteral("inline-reply"), tr("Reply"),
-                                 QStringLiteral("read"), tr("Mark as read"),
-                                 QStringLiteral("archive"), tr("Archive")};
+    QStringList actions = {QStringLiteral("default"), tr("Open")};
+    // Nobody answers the machine that sent a code.
+    if (code.isEmpty()) {
+        actions << QStringLiteral("inline-reply") << tr("Reply");
+    } else {
+        actions << QStringLiteral("copy") << tr("Copy code");
+    }
+    actions << QStringLiteral("read") << tr("Mark as read") << QStringLiteral("archive") << tr("Archive");
     const QVariantMap hints = {
         {QStringLiteral("desktop-entry"), QStringLiteral("org.wildos.mail")},
         {QStringLiteral("category"), QStringLiteral("email.arrived")},
@@ -122,7 +144,7 @@ void Notifier::onNewMail(const QString &key, const QString &from, const QString 
         body += QStringLiteral("\n") + preview.left(160).toHtmlEscaped();
     }
     call << QStringLiteral("Mail") << uint(0) << QStringLiteral("org.wildos.mail") << from << body << actions << hints << int(-1);
-    remember(call, key);
+    remember(call, key, code);
 }
 
 // Opening it opens the newest; Reply, Mark as read and Archive would only
@@ -143,13 +165,38 @@ void Notifier::onNewMailGroup(const QString &key, int count, const QString &send
     remember(call, key);
 }
 
-void Notifier::remember(const QDBusMessage &call, const QString &key)
+void Notifier::readCode(const QString &key, const std::function<void(const QString &)> &then)
+{
+    auto *view = new MessageView(this);
+    view->setUnattended();
+    auto done = std::make_shared<bool>(false);
+    const auto finish = [view, then, done]() {
+        if (*done) {
+            return;
+        }
+        *done = true;
+        then(view->loading() ? QString() : view->loginCode());
+        view->deleteLater();
+    };
+    connect(view, &MessageView::loaded, this, [view, finish]() {
+        if (!view->loading()) {
+            finish();
+        }
+    });
+    QTimer::singleShot(codeWait, view, finish);
+    view->setKey(key);
+}
+
+void Notifier::remember(const QDBusMessage &call, const QString &key, const QString &code)
 {
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call), this);
-    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, key]() {
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, key, code]() {
         QDBusPendingReply<uint> reply = *watcher;
         if (!reply.isError()) {
             m_keys.insert(reply.value(), key);
+            if (!code.isEmpty()) {
+                m_codes.insert(reply.value(), code);
+            }
             QHash<uint, QString> shared = readKeys();
             shared.insert(reply.value(), key);
             writeKeys(shared);
@@ -172,6 +219,12 @@ void Notifier::onAction(uint id, const QString &action)
             qputenv("XDG_ACTIVATION_TOKEN", token.toUtf8());
         }
         Q_EMIT openRequested(key);
+    } else if (action == QLatin1String("copy")) {
+        if (const QString code = m_codes.take(id); !code.isEmpty()) {
+            LoginCode::copy(code);
+        } else {
+            readCode(key, &LoginCode::copy);
+        }
     } else if (action == QLatin1String("read")) {
         MailEngine::instance()->setRead(key, true);
     } else if (action == QLatin1String("archive")) {
@@ -201,6 +254,7 @@ void Notifier::onClosed(uint id, uint reason)
     }
     m_keys.remove(id);
     m_tokens.remove(id);
+    m_codes.remove(id);
     QHash<uint, QString> shared = readKeys();
     if (shared.remove(id)) {
         writeKeys(shared);

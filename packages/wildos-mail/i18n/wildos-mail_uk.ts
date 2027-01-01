@@ -4608,6 +4608,10 @@ was read on %4.</source>
             <source>Your reply wasn't sent</source>
             <translation>Вашу відповідь не надіслано</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Копіювати код</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5738,6 +5742,14 @@ was read on %4.</source>
         <message>
             <source>Add to contacts</source>
             <translation>Додати до контактів</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Код підтвердження</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Копіювати код</translation>
         </message>
     </context>
     <context>

@@ -4602,6 +4602,10 @@ was read on %4.</source>
             <source>Your reply wasn't sent</source>
             <translation>మీ సమాధానం పంపబడలేదు</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>కోడ్‌ను కాపీ చేయి</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5730,6 +5734,14 @@ was read on %4.</source>
         <message>
             <source>Add to contacts</source>
             <translation>పరిచయాలకు జోడించు</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>ధృవీకరణ కోడ్</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>కోడ్‌ను కాపీ చేయి</translation>
         </message>
     </context>
     <context>

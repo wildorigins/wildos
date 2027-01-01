@@ -188,6 +188,17 @@ int main(int argc, char **argv)
     update(R"({"@type":"updateScopeNotificationSettings","scope":{"@type":"notificationSettingsScopeGroupChats"},"notification_settings":{"mute_for":999}})");
     update(R"({"@type":"updateNewMessage","message":)" + message(10, -31, "Anyone?") + "}");
     ok("a muted group's is quiet and has a name", last("received").value("quiet"_L1).toBool() && last("received").value("message"_L1).toObject().value("by"_L1) == "Jo Carter"_L1);
+    update(R"({"@type":"updateNewMessage","message":)" + message(11, -31, "You?", false, R"(,"contains_unread_mention":true)") + "}");
+    ok("one to you comes through a muted group", !last("received").value("quiet"_L1).toBool());
+    update(R"({"@type":"updateScopeNotificationSettings","scope":{"@type":"notificationSettingsScopeGroupChats"},"notification_settings":{"mute_for":999,"disable_mention_notifications":true}})");
+    update(R"({"@type":"updateNewMessage","message":)" + message(12, -31, "You?", false, R"(,"contains_unread_mention":true)") + "}");
+    ok("unless those are off too", last("received").value("quiet"_L1).toBool());
+    said.clear();
+    update(chat(61, "Nia Cole", R"({"@type":"chatTypePrivate","user_id":61})").replace(R"([{"list":{"@type":"chatListMain"},"order":"9"}])", "[]"));
+    update(R"({"@type":"updateNewMessage","message":)" + message(30, 61, "Hello, new here") + "}");
+    const bool early = last("received").isEmpty();
+    update(R"({"@type":"updateChatLastMessage","chat_id":61,"last_message":)" + message(30, 61, "Hello, new here") + R"(,"positions":[{"list":{"@type":"chatListMain"},"order":"12"}]})");
+    ok("the first from someone new waits for its chat, then comes", early && last("received").value("chat"_L1) == "61"_L1 && !last("received").value("quiet"_L1).toBool());
     update(chat(777000, "Telegram", R"({"@type":"chatTypePrivate","user_id":777000})"));
     update(R"({"@type":"updateNewMessage","message":)" + message(20, 777000, "Login code: 48213. Do not share it.") + "}");
     ok("a sign-in code", last("received").value("message"_L1).toObject().value("code"_L1) == "48213"_L1);

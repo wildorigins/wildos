@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>Lemeztitkosítás</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Titkosított, és a legtöbb hirdetés és nyomkövető minden alkalmazásban le van tiltva</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>Hirdetések blokkolása a webböngészőkben</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Hozzáadja a uBlock Origint a Firefoxhoz, a Chrome-hoz és a Chromiumhoz a következő megnyitásukkor. A Brave már blokkolja a hirdetéseket.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13449,6 +13461,14 @@
             <source>Show the saved keys</source>
             <translation>Mentett kulcsok megjelenítése</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Titkosított, és a legtöbb hirdetés és nyomkövető minden alkalmazásban le van tiltva</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard (titkosított)</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23814,6 +23834,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>Kapcsolja ki, ha csak az ikonokat és az órát szeretné látni, közvetlenül az asztalon</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>Minden ablak külön megjelenítése</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>Minden nyitott ablak saját gombot kap. Kikapcsolva egy alkalmazás ablakai egy gombon osztoznak</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>Ablaknevek megjelenítése</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>A bal vagy jobb oldali tálcán csak ikonoknak van hely</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>Ehhez minden ablaknak külön kell megjelennie</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>Az ablakok ikonja mellett. Rövidülnek, ha a tálca megtelik</translation>
         </message>
     </context>
     <context>

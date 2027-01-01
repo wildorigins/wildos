@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>Disk encryption</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Naka-encrypt, at naka-block ang karamihan ng mga ad at tracker sa lahat ng app</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>I-block ang mga ad sa mga web browser</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Idinaragdag ang uBlock Origin sa Firefox, Chrome at Chromium sa susunod na buksan ang mga ito. Nagba-block na ng mga ad ang Brave.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13457,6 +13469,14 @@
             <source>Show the saved keys</source>
             <translation>Ipakita ang mga naka-save na key</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Naka-encrypt, at naka-block ang karamihan ng mga ad at tracker sa lahat ng app</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard na naka-encrypt</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23829,6 +23849,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>I-off ito para mga icon at orasan lang ang makita, diretso sa desktop</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>Ipakita nang hiwalay ang bawat window</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>May sariling button ang bawat bukas na window. Kapag naka-off, iisa ang button ng mga window ng isang app</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>Ipakita ang mga pangalan ng window</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>Mga icon lang ang kasya sa taskbar na nasa kaliwa o kanan</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>Kailangang hiwalay na ipinapakita ang bawat window</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>Sa tabi ng icon ng bawat window. Umiikli ang mga ito kapag napuno ang taskbar</translation>
         </message>
     </context>
     <context>

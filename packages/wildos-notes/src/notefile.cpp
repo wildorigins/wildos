@@ -2,6 +2,7 @@
 
 #include <QRegularExpression>
 #include <QStringDecoder>
+#include <QUrl>
 
 namespace
 {
@@ -290,6 +291,21 @@ void setPinned(NoteParts &parts, bool pinned)
 void setColour(NoteParts &parts, const QString &colour)
 {
     parts.frontMatter = setFrontMatterValue(parts.frontMatter, QStringLiteral("colour"), colour);
+}
+
+QStringList pictures(const QString &text)
+{
+    static const QRegularExpression link(QStringLiteral(R"(!\[[^\]\n]*\]\(<?(?:\./)?Images/([^)>\s/]+)>?(?:\s+"[^"\n]*")?\))"));
+    QStringList found;
+    auto it = link.globalMatch(text);
+    while (it.hasNext()) {
+        const QString name = QUrl::fromPercentEncoding(it.next().captured(1).toUtf8());
+        // A name that climbs out of the folder is not one Notes wrote.
+        if (!name.contains(u'/') && name != QStringLiteral("..") && !found.contains(name)) {
+            found.append(name);
+        }
+    }
+    return found;
 }
 
 QStringList tags(const QString &text)

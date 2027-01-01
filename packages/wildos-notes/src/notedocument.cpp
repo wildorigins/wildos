@@ -252,6 +252,8 @@ bool NoteDocument::load(const QString &path)
     m_createdHere = false;
     m_dirty = false;
     m_renamePending = false;
+    m_pictures.clear();
+    rememberPictures();
     updateTags();
     Q_EMIT pathChanged();
     Q_EMIT titleChanged();
@@ -343,6 +345,13 @@ void NoteDocument::updateTags()
     }
 }
 
+// Pictures Notes keeps beside the note, by file name.
+void NoteDocument::rememberPictures()
+{
+    const QStringList pictures = NoteFile::pictures(QString::fromUtf8(m_written));
+    m_pictures.unite(QSet<QString>(pictures.cbegin(), pictures.cend()));
+}
+
 void NoteDocument::save()
 {
     m_timer.stop();
@@ -369,6 +378,7 @@ void NoteDocument::save()
         return;
     }
     m_written = bytes;
+    rememberPictures();
     m_dirty = false;
     m_slowTimer.stop();
     m_slow = false;
@@ -407,6 +417,11 @@ void NoteDocument::close()
     }
     save();
     const QString path = m_path;
+    // A picture taken out of the note goes to the bin once the note is left:
+    // until then Undo can still bring it back.
+    const QStringList kept = NoteFile::pictures(QString::fromUtf8(m_written));
+    const QStringList gone = (m_dirty ? QSet<QString>() : m_pictures - QSet<QString>(kept.cbegin(), kept.cend())).values();
+    m_pictures.clear();
     const bool empty = m_createdHere && m_written.isEmpty() && m_parts.body.isEmpty() && m_parts.titleLine.isEmpty();
     m_path.clear();
     m_parts = NoteParts();
@@ -418,6 +433,9 @@ void NoteDocument::close()
     m_slow = false;
     m_slowTimer.stop();
     m_tags.clear();
+    if (!gone.isEmpty() && QFileInfo::exists(path)) {
+        NoteStore::instance()->dropPictures(QFileInfo(path).absolutePath(), gone);
+    }
     if (empty && QFileInfo(path).size() == 0) {
         // Only a note made here a moment ago and never typed in.
         QFile::remove(path);

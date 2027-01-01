@@ -159,7 +159,7 @@ void Connection::readLines()
             Q_EMIT payloadRequested(packet.body.value(QStringLiteral("packetId")).toInteger());
             return;
         }
-        if (!m_ready && (packet.type == PacketType::CallAudio || packet.type == PacketType::GangerStream)) {
+        if (!m_ready && (packet.type == PacketType::CallAudio || packet.type == PacketType::GangerStream || packet.type == PacketType::LiveStream)) {
             m_payload = true;
             m_keepAlive->stop();
             Q_EMIT streamRequested(packet);

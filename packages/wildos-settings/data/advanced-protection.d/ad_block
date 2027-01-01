@@ -1,0 +1,8 @@
+#!/bin/sh
+# Advanced protection's "Block ads in web browsers".
+set -eu
+
+case "${1:-}" in
+    on | off) exec /usr/libexec/wildos/settings-ad-block "$1" ;;
+    *) exit 2 ;;
+esac

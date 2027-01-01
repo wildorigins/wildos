@@ -1420,6 +1420,98 @@
             <comment>a protection</comment>
             <translation>Tắt</translation>
         </message>
+        <message>
+            <source>Your phone locked</source>
+            <translation>Điện thoại đã khóa</translation>
+        </message>
+        <message>
+            <source>Unlock it to carry on</source>
+            <translation>Mở khóa để tiếp tục</translation>
+        </message>
+        <message>
+            <source>Show again</source>
+            <translation>Hiện lại</translation>
+        </message>
+        <message>
+            <source>Your phone said not now</source>
+            <translation>Điện thoại trả lời không phải bây giờ</translation>
+        </message>
+        <message>
+            <source>Ask again</source>
+            <translation>Hỏi lại</translation>
+        </message>
+        <message>
+            <source>No answer on your phone</source>
+            <translation>Không có phản hồi trên điện thoại</translation>
+        </message>
+        <message>
+            <source>Stopped after 5 minutes</source>
+            <translation>Đã dừng sau 5 phút</translation>
+        </message>
+        <message>
+            <source>Nobody was using it</source>
+            <translation>Không có ai sử dụng</translation>
+        </message>
+        <message>
+            <source>Already showing on another PC</source>
+            <translation>Đang hiện trên một PC khác</translation>
+        </message>
+        <message>
+            <source>Your phone can't ask you</source>
+            <translation>Điện thoại không thể hỏi bạn</translation>
+        </message>
+        <message>
+            <source>Allow notifications for Wild OS Link on it</source>
+            <translation>Hãy cho phép thông báo của Wild OS Link trên điện thoại</translation>
+        </message>
+        <message>
+            <source>That didn't work</source>
+            <translation>Không thành công</translation>
+        </message>
+        <message>
+            <source>In its own window</source>
+            <translation>Trong cửa sổ riêng</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>Dùng điện thoại ngay từ đây</translation>
+        </message>
+        <message>
+            <source>Show screen</source>
+            <translation>Hiện màn hình</translation>
+        </message>
+        <message>
+            <source>Tap Show on your phone</source>
+            <translation>Nhấn Show trên điện thoại</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Hủy</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Ảnh</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>Tệp</translation>
+        </message>
+        <message>
+            <source>Own window</source>
+            <translation>Cửa sổ riêng</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Đã lưu</translation>
+        </message>
+        <message>
+            <source>Screenshot</source>
+            <translation>Ảnh chụp màn hình</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Dừng</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1758,6 +1850,17 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>Lịch sử camera và micrô</translation>
+        </message>
+    </context>
+    <context>
+        <name>LiveScreen</name>
+        <message>
+            <source>This app hides its screen</source>
+            <translation>Ứng dụng này ẩn màn hình của nó</translation>
+        </message>
+        <message>
+            <source>It's still open on your phone. Carry on there, or go back home.</source>
+            <translation>Ứng dụng vẫn đang mở trên điện thoại. Hãy tiếp tục ở đó hoặc quay về màn hình chính.</translation>
         </message>
     </context>
     <context>
@@ -2265,6 +2368,21 @@
         </message>
     </context>
     <context>
+        <name>NavRow</name>
+        <message>
+            <source>Back</source>
+            <translation>Quay lại</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Màn hình chính</translation>
+        </message>
+        <message>
+            <source>Recent apps</source>
+            <translation>Ứng dụng gần đây</translation>
+        </message>
+    </context>
+    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2730,6 +2848,17 @@
         </message>
     </context>
     <context>
+        <name>ScreenWindow</name>
+        <message>
+            <source>Keep on top</source>
+            <translation>Luôn ở trên cùng</translation>
+        </message>
+        <message>
+            <source>Put back in the drawer</source>
+            <translation>Đưa lại vào ngăn</translation>
+        </message>
+    </context>
+    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -2955,6 +3084,77 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Hãy thử diễn đạt cách khác hoặc dùng ít từ hơn.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SetupCard</name>
+        <message>
+            <source>Your phone didn't pair</source>
+            <translation>Điện thoại chưa ghép nối được</translation>
+        </message>
+        <message>
+            <source>Type this code on your phone</source>
+            <translation>Nhập mã này trên điện thoại</translation>
+        </message>
+        <message>
+            <source>Is this code on your phone?</source>
+            <translation>Mã này có trên điện thoại không?</translation>
+        </message>
+        <message>
+            <source>Connecting</source>
+            <translation>Đang kết nối</translation>
+        </message>
+        <message>
+            <source>Now on your phone</source>
+            <translation>Giờ đến điện thoại</translation>
+        </message>
+        <message>
+            <source>Getting Bluetooth ready</source>
+            <translation>Đang chuẩn bị Bluetooth</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>Dùng điện thoại ngay từ đây</translation>
+        </message>
+        <message>
+            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
+            <translation>Nếu PC này đã có trong cài đặt Bluetooth của điện thoại, hãy quên PC ở đó rồi thử lại.</translation>
+        </message>
+        <message>
+            <source>Your phone is asking to pair over Bluetooth.</source>
+            <translation>Điện thoại đang yêu cầu ghép nối qua Bluetooth.</translation>
+        </message>
+        <message>
+            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
+            <translation>Nhấn vào thông báo vừa hiện trên điện thoại, chọn Ghép nối thiết bị mới, rồi chọn PC này. Không có thông báo? Hãy tự mở cài đặt Bluetooth trên điện thoại.</translation>
+        </message>
+        <message>
+            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
+            <translation>Xem màn hình điện thoại trong ngăn này và dùng điện thoại bằng chuột và bàn phím. Cả hai cần có Bluetooth, và chỉ phải ghép nối một lần.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Không phải bây giờ</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Không</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Hủy</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Thiết lập</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Thử lại</translation>
+        </message>
+        <message>
+            <source>Yes, pair</source>
+            <translation>Có, ghép nối</translation>
         </message>
     </context>
     <context>
@@ -3641,6 +3841,45 @@
         </message>
     </context>
     <context>
+        <name>WatchNote</name>
+        <message>
+            <source>Bluetooth is off, so you can only watch.</source>
+            <translation>Bluetooth đang tắt nên chỉ có thể xem.</translation>
+        </message>
+        <message>
+            <source>This PC has no Bluetooth, so you can only watch.</source>
+            <translation>PC này không có Bluetooth nên chỉ có thể xem.</translation>
+        </message>
+        <message>
+            <source>Pair over Bluetooth to use it from here.</source>
+            <translation>Ghép nối qua Bluetooth để dùng điện thoại từ đây.</translation>
+        </message>
+        <message>
+            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
+            <translation>Điện thoại không phản hồi qua Bluetooth nên chỉ có thể xem.</translation>
+        </message>
+        <message>
+            <source>Bluetooth didn't start, so you can only watch.</source>
+            <translation>Bluetooth không khởi động được nên chỉ có thể xem.</translation>
+        </message>
+        <message>
+            <source>Connecting your mouse and keyboard</source>
+            <translation>Đang kết nối chuột và bàn phím</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Bật</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Thiết lập</translation>
+        </message>
+        <message>
+            <source>Pair again</source>
+            <translation>Ghép nối lại</translation>
+        </message>
+    </context>
+    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -3989,14 +4228,6 @@
         <message>
             <source>Text editor</source>
             <translation>Trình soạn thảo văn bản</translation>
-        </message>
-        <message>
-            <source>Documents</source>
-            <translation>Tài liệu</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Ảnh</translation>
         </message>
         <message>
             <source>Password manager</source>

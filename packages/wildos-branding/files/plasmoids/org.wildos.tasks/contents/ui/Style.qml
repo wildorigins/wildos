@@ -72,6 +72,10 @@ QtObject {
     // narrow to this before anything is pushed off the bar: the 21 px icon
     // with a little shading either side.
     readonly property int buttonNarrow: Math.round(32 * s)
+    // With the window's name beside the icon, and the least that still
+    // leaves a few letters of it.
+    readonly property int named: Math.round(160 * s)
+    readonly property int namedNarrow: button + Math.round(40 * s)
     readonly property int buttonRadius: Math.round(12 * s)
     // The shading behind an active, hovered or pressed button sits 4 px in
     // from the button, a 40 px square with 8 px corners, so it keeps clear

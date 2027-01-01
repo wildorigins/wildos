@@ -4608,6 +4608,10 @@ je pročitana %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>Vaš odgovor nije poslan</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopiraj kod</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5738,6 +5742,14 @@ je pročitana %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Dodaj u kontakte</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Kôd za potvrdu</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopiraj kod</translation>
         </message>
     </context>
     <context>

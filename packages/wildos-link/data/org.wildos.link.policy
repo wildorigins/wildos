@@ -29,4 +29,17 @@
     </defaults>
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/wildos/wildos-link-approvers-remove</annotate>
   </action>
+
+  <!-- Connection timings and an advert, for using the phone from this PC.
+       It undoes them when it ends. -->
+  <action id="org.wildos.link.radio">
+    <description>Use your phone from this PC over Bluetooth</description>
+    <message>This PC will offer itself to your phone as a touchscreen and keyboard.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/wildos/wildos-link-radio</annotate>
+  </action>
 </policyconfig>

@@ -4608,6 +4608,10 @@ byla přečtena %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>Vaše odpověď nebyla odeslána</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopírovat kód</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5738,6 +5742,14 @@ byla přečtena %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Přidat do kontaktů</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Ověřovací kód</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopírovat kód</translation>
         </message>
     </context>
     <context>

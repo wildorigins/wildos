@@ -1420,6 +1420,98 @@
             <comment>a protection</comment>
             <translation>Dezactivat</translation>
         </message>
+        <message>
+            <source>Your phone locked</source>
+            <translation>Telefonul s-a blocat</translation>
+        </message>
+        <message>
+            <source>Unlock it to carry on</source>
+            <translation>Deblocați-l pentru a continua</translation>
+        </message>
+        <message>
+            <source>Show again</source>
+            <translation>Afișare din nou</translation>
+        </message>
+        <message>
+            <source>Your phone said not now</source>
+            <translation>Telefonul a răspuns nu acum</translation>
+        </message>
+        <message>
+            <source>Ask again</source>
+            <translation>Întrebare din nou</translation>
+        </message>
+        <message>
+            <source>No answer on your phone</source>
+            <translation>Niciun răspuns pe telefon</translation>
+        </message>
+        <message>
+            <source>Stopped after 5 minutes</source>
+            <translation>Oprit după 5 minute</translation>
+        </message>
+        <message>
+            <source>Nobody was using it</source>
+            <translation>Nu îl folosea nimeni</translation>
+        </message>
+        <message>
+            <source>Already showing on another PC</source>
+            <translation>Se afișează deja pe alt PC</translation>
+        </message>
+        <message>
+            <source>Your phone can't ask you</source>
+            <translation>Telefonul nu vă poate întreba</translation>
+        </message>
+        <message>
+            <source>Allow notifications for Wild OS Link on it</source>
+            <translation>Permiteți notificările pentru Wild OS Link pe telefon</translation>
+        </message>
+        <message>
+            <source>That didn't work</source>
+            <translation>Nu a funcționat</translation>
+        </message>
+        <message>
+            <source>In its own window</source>
+            <translation>În propria fereastră</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>Folosiți telefonul de aici</translation>
+        </message>
+        <message>
+            <source>Show screen</source>
+            <translation>Afișare ecran</translation>
+        </message>
+        <message>
+            <source>Tap Show on your phone</source>
+            <translation>Atingeți Show pe telefon</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anulare</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Imagini</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>Fișiere</translation>
+        </message>
+        <message>
+            <source>Own window</source>
+            <translation>Fereastră proprie</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Salvată</translation>
+        </message>
+        <message>
+            <source>Screenshot</source>
+            <translation>Captură de ecran</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Oprire</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1762,6 +1854,17 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>Istoricul camerei și al microfonului</translation>
+        </message>
+    </context>
+    <context>
+        <name>LiveScreen</name>
+        <message>
+            <source>This app hides its screen</source>
+            <translation>Această aplicație își ascunde ecranul</translation>
+        </message>
+        <message>
+            <source>It's still open on your phone. Carry on there, or go back home.</source>
+            <translation>Este încă deschisă pe telefon. Continuați acolo sau reveniți la ecranul de pornire.</translation>
         </message>
     </context>
     <context>
@@ -2269,6 +2372,21 @@
         </message>
     </context>
     <context>
+        <name>NavRow</name>
+        <message>
+            <source>Back</source>
+            <translation>Înapoi</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Ecran de pornire</translation>
+        </message>
+        <message>
+            <source>Recent apps</source>
+            <translation>Aplicații recente</translation>
+        </message>
+    </context>
+    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2734,6 +2852,17 @@
         </message>
     </context>
     <context>
+        <name>ScreenWindow</name>
+        <message>
+            <source>Keep on top</source>
+            <translation>Păstrare deasupra</translation>
+        </message>
+        <message>
+            <source>Put back in the drawer</source>
+            <translation>Readucere în panou</translation>
+        </message>
+    </context>
+    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -2959,6 +3088,77 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Încercați să spuneți altfel sau în mai puține cuvinte.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SetupCard</name>
+        <message>
+            <source>Your phone didn't pair</source>
+            <translation>Telefonul nu s-a asociat</translation>
+        </message>
+        <message>
+            <source>Type this code on your phone</source>
+            <translation>Introduceți acest cod pe telefon</translation>
+        </message>
+        <message>
+            <source>Is this code on your phone?</source>
+            <translation>Apare acest cod pe telefon?</translation>
+        </message>
+        <message>
+            <source>Connecting</source>
+            <translation>Se conectează</translation>
+        </message>
+        <message>
+            <source>Now on your phone</source>
+            <translation>Acum, pe telefon</translation>
+        </message>
+        <message>
+            <source>Getting Bluetooth ready</source>
+            <translation>Se pregătește Bluetooth</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>Folosiți telefonul de aici</translation>
+        </message>
+        <message>
+            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
+            <translation>Dacă acest PC se află deja în setările Bluetooth ale telefonului, eliminați-l de acolo și încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Your phone is asking to pair over Bluetooth.</source>
+            <translation>Telefonul cere asocierea prin Bluetooth.</translation>
+        </message>
+        <message>
+            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
+            <translation>Atingeți mesajul care tocmai a apărut pe el, alegeți Asociază un nou dispozitiv, apoi acest PC. Niciun mesaj? Deschideți chiar dvs. setările Bluetooth de pe telefon.</translation>
+        </message>
+        <message>
+            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
+            <translation>Vedeți ecranul telefonului în acest panou și folosiți-l cu mouse-ul și tastatura. Este nevoie de Bluetooth pe ambele, iar asocierea se face o singură dată.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Nu acum</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>Nu</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anulare</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Configurare</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Încercați din nou</translation>
+        </message>
+        <message>
+            <source>Yes, pair</source>
+            <translation>Da, asociază</translation>
         </message>
     </context>
     <context>
@@ -3647,6 +3847,45 @@
         </message>
     </context>
     <context>
+        <name>WatchNote</name>
+        <message>
+            <source>Bluetooth is off, so you can only watch.</source>
+            <translation>Bluetooth este dezactivat, așa că puteți doar să priviți.</translation>
+        </message>
+        <message>
+            <source>This PC has no Bluetooth, so you can only watch.</source>
+            <translation>Acest PC nu are Bluetooth, așa că puteți doar să priviți.</translation>
+        </message>
+        <message>
+            <source>Pair over Bluetooth to use it from here.</source>
+            <translation>Asociați prin Bluetooth pentru a-l folosi de aici.</translation>
+        </message>
+        <message>
+            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
+            <translation>Telefonul nu răspunde prin Bluetooth, așa că puteți doar să priviți.</translation>
+        </message>
+        <message>
+            <source>Bluetooth didn't start, so you can only watch.</source>
+            <translation>Bluetooth nu a pornit, așa că puteți doar să priviți.</translation>
+        </message>
+        <message>
+            <source>Connecting your mouse and keyboard</source>
+            <translation>Se conectează mouse-ul și tastatura</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Activare</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Configurare</translation>
+        </message>
+        <message>
+            <source>Pair again</source>
+            <translation>Asociere din nou</translation>
+        </message>
+    </context>
+    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -3995,14 +4234,6 @@
         <message>
             <source>Text editor</source>
             <translation>Editor de text</translation>
-        </message>
-        <message>
-            <source>Documents</source>
-            <translation>Documente</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Imagini</translation>
         </message>
         <message>
             <source>Password manager</source>

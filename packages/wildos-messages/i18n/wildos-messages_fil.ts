@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>Nasa telepono mo lang. Mag-click para kunin.</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>Sumagot</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>Tanggalin para sa akin</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>Pumunta sa pinakabago</translation>
         </message>
     </context>
     <context>

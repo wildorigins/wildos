@@ -4602,6 +4602,10 @@ on loetud %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>Sinu vastust ei saadetud</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopeeri kood</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5730,6 +5734,14 @@ on loetud %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Lisa kontaktidesse</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Kinnituskood</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopeeri kood</translation>
         </message>
     </context>
     <context>

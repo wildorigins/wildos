@@ -113,7 +113,7 @@ public:
     // with a name and password; .ovpn files never hold those.
     Q_INVOKABLE void setVpnOptions(const QString &uuid, const QVariantMap &options);
 
-    // choice: automatic, quad9, cloudflare or custom (servers
+    // choice: automatic, quad9, cloudflare, adguard or custom (servers
     // separated by commas or spaces, each optionally "address#tls-name").
     Q_INVOKABLE void setDns(const QString &choice, const QString &custom = QString());
     Q_INVOKABLE QString checkCustomDns(const QString &custom) const;

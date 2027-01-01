@@ -4608,6 +4608,10 @@ was read on %4.</source>
             <source>Your reply wasn't sent</source>
             <translation>Ваш одговор није послат</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Копирај код</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5738,6 +5742,14 @@ was read on %4.</source>
         <message>
             <source>Add to contacts</source>
             <translation>Додај у контакте</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Верификациони код</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Копирај код</translation>
         </message>
     </context>
     <context>

@@ -1420,6 +1420,98 @@
             <comment>a protection</comment>
             <translation>Desactivat</translation>
         </message>
+        <message>
+            <source>Your phone locked</source>
+            <translation>El telèfon s'ha bloquejat</translation>
+        </message>
+        <message>
+            <source>Unlock it to carry on</source>
+            <translation>Desbloqueja'l per continuar</translation>
+        </message>
+        <message>
+            <source>Show again</source>
+            <translation>Torna a mostrar</translation>
+        </message>
+        <message>
+            <source>Your phone said not now</source>
+            <translation>El telèfon ha dit que ara no</translation>
+        </message>
+        <message>
+            <source>Ask again</source>
+            <translation>Torna a demanar-ho</translation>
+        </message>
+        <message>
+            <source>No answer on your phone</source>
+            <translation>Sense resposta al telèfon</translation>
+        </message>
+        <message>
+            <source>Stopped after 5 minutes</source>
+            <translation>Aturat després de 5 minuts</translation>
+        </message>
+        <message>
+            <source>Nobody was using it</source>
+            <translation>Ningú no el feia servir</translation>
+        </message>
+        <message>
+            <source>Already showing on another PC</source>
+            <translation>Ja es mostra en un altre PC</translation>
+        </message>
+        <message>
+            <source>Your phone can't ask you</source>
+            <translation>El telèfon no et pot preguntar</translation>
+        </message>
+        <message>
+            <source>Allow notifications for Wild OS Link on it</source>
+            <translation>Permet-hi les notificacions de Wild OS Link</translation>
+        </message>
+        <message>
+            <source>That didn't work</source>
+            <translation>No ha funcionat</translation>
+        </message>
+        <message>
+            <source>In its own window</source>
+            <translation>En una finestra pròpia</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>Fes servir el telèfon des d'aquí</translation>
+        </message>
+        <message>
+            <source>Show screen</source>
+            <translation>Mostra la pantalla</translation>
+        </message>
+        <message>
+            <source>Tap Show on your phone</source>
+            <translation>Toca Show al telèfon</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancel·la</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Imatges</translation>
+        </message>
+        <message>
+            <source>Files</source>
+            <translation>Fitxers</translation>
+        </message>
+        <message>
+            <source>Own window</source>
+            <translation>Finestra pròpia</translation>
+        </message>
+        <message>
+            <source>Saved</source>
+            <translation>Desada</translation>
+        </message>
+        <message>
+            <source>Screenshot</source>
+            <translation>Captura de pantalla</translation>
+        </message>
+        <message>
+            <source>Stop</source>
+            <translation>Atura</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -1760,6 +1852,17 @@
         <message>
             <source>Camera and microphone history</source>
             <translation>Historial de càmera i micròfon</translation>
+        </message>
+    </context>
+    <context>
+        <name>LiveScreen</name>
+        <message>
+            <source>This app hides its screen</source>
+            <translation>Aquesta aplicació amaga la pantalla</translation>
+        </message>
+        <message>
+            <source>It's still open on your phone. Carry on there, or go back home.</source>
+            <translation>Encara és oberta al telèfon. Continua allà o torna a l'inici.</translation>
         </message>
     </context>
     <context>
@@ -2267,6 +2370,21 @@
         </message>
     </context>
     <context>
+        <name>NavRow</name>
+        <message>
+            <source>Back</source>
+            <translation>Enrere</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Inici</translation>
+        </message>
+        <message>
+            <source>Recent apps</source>
+            <translation>Aplicacions recents</translation>
+        </message>
+    </context>
+    <context>
         <name>NetworkItem</name>
         <message>
             <source>Network speed, download %1, upload %2</source>
@@ -2732,6 +2850,17 @@
         </message>
     </context>
     <context>
+        <name>ScreenWindow</name>
+        <message>
+            <source>Keep on top</source>
+            <translation>Mantén a sobre</translation>
+        </message>
+        <message>
+            <source>Put back in the drawer</source>
+            <translation>Torna al calaix</translation>
+        </message>
+    </context>
+    <context>
         <name>Scripts</name>
         <message>
             <source>Turn back on</source>
@@ -2957,6 +3086,77 @@
         <message>
             <source>Try saying it another way, or in fewer words.</source>
             <translation>Prova de dir-ho d'una altra manera o amb menys paraules.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SetupCard</name>
+        <message>
+            <source>Your phone didn't pair</source>
+            <translation>El telèfon no s'ha vinculat</translation>
+        </message>
+        <message>
+            <source>Type this code on your phone</source>
+            <translation>Escriu aquest codi al telèfon</translation>
+        </message>
+        <message>
+            <source>Is this code on your phone?</source>
+            <translation>Surt aquest codi al telèfon?</translation>
+        </message>
+        <message>
+            <source>Connecting</source>
+            <translation>S'està connectant</translation>
+        </message>
+        <message>
+            <source>Now on your phone</source>
+            <translation>Ara, al telèfon</translation>
+        </message>
+        <message>
+            <source>Getting Bluetooth ready</source>
+            <translation>S'està preparant el Bluetooth</translation>
+        </message>
+        <message>
+            <source>Use your phone from here</source>
+            <translation>Fes servir el telèfon des d'aquí</translation>
+        </message>
+        <message>
+            <source>If this PC is already in your phone's Bluetooth settings, forget it there and try again.</source>
+            <translation>Si aquest PC ja és a la configuració del Bluetooth del telèfon, oblida'l allà i torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Your phone is asking to pair over Bluetooth.</source>
+            <translation>El telèfon demana vincular-se per Bluetooth.</translation>
+        </message>
+        <message>
+            <source>Tap the message that has just come up on it, choose Pair new device, then this PC. No message? Open Bluetooth settings there yourself.</source>
+            <translation>Toca el missatge que hi acaba d'aparèixer, tria «Vincula un dispositiu nou» i després aquest PC. No hi ha cap missatge? Obre-hi tu la configuració del Bluetooth.</translation>
+        </message>
+        <message>
+            <source>See your phone's screen in this drawer, and use it with your mouse and keyboard. It needs Bluetooth on both, and you only pair once.</source>
+            <translation>Mira la pantalla del telèfon en aquest calaix i fes-lo servir amb el ratolí i el teclat. Cal tenir el Bluetooth activat a tots dos, i només s'han de vincular una vegada.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Ara no</translation>
+        </message>
+        <message>
+            <source>No</source>
+            <translation>No</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancel·la</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Configura</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Torna-ho a provar</translation>
+        </message>
+        <message>
+            <source>Yes, pair</source>
+            <translation>Sí, vincula</translation>
         </message>
     </context>
     <context>
@@ -3644,6 +3844,45 @@
         </message>
     </context>
     <context>
+        <name>WatchNote</name>
+        <message>
+            <source>Bluetooth is off, so you can only watch.</source>
+            <translation>El Bluetooth està desactivat, així que només pots mirar.</translation>
+        </message>
+        <message>
+            <source>This PC has no Bluetooth, so you can only watch.</source>
+            <translation>Aquest PC no té Bluetooth, així que només pots mirar.</translation>
+        </message>
+        <message>
+            <source>Pair over Bluetooth to use it from here.</source>
+            <translation>Vincula'l per Bluetooth per fer-lo servir des d'aquí.</translation>
+        </message>
+        <message>
+            <source>Your phone isn't answering over Bluetooth, so you can only watch.</source>
+            <translation>El telèfon no respon per Bluetooth, així que només pots mirar.</translation>
+        </message>
+        <message>
+            <source>Bluetooth didn't start, so you can only watch.</source>
+            <translation>El Bluetooth no s'ha iniciat, així que només pots mirar.</translation>
+        </message>
+        <message>
+            <source>Connecting your mouse and keyboard</source>
+            <translation>S'estan connectant el ratolí i el teclat</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Activa</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Configura</translation>
+        </message>
+        <message>
+            <source>Pair again</source>
+            <translation>Torna a vincular</translation>
+        </message>
+    </context>
+    <context>
         <name>WeatherItem</name>
         <message>
             <source>London</source>
@@ -3992,14 +4231,6 @@
         <message>
             <source>Text editor</source>
             <translation>Editor de text</translation>
-        </message>
-        <message>
-            <source>Documents</source>
-            <translation>Documents</translation>
-        </message>
-        <message>
-            <source>Pictures</source>
-            <translation>Imatges</translation>
         </message>
         <message>
             <source>Password manager</source>

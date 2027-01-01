@@ -102,9 +102,12 @@ void TaskbarStyle::read()
     const bool updatesIcon = taskbar.readEntry("UpdatesIcon", true);
     const bool phoneIcon = taskbar.readEntry("PhoneIcon", true);
     const bool arrangeIcon = taskbar.readEntry("ArrangeIcon", true);
+    const bool separateWindows = taskbar.readEntry("SeparateWindows", false);
+    const bool windowNames = taskbar.readEntry("WindowNames", false);
     if (seconds != m_clockSeconds || longDate != m_clockLongDate || battery != m_batteryPercent || input != m_inputIndicator
         || taskView != m_taskView || search != m_search || appsDivider != m_appsDivider || securityIcon != m_securityIcon
-        || updatesIcon != m_updatesIcon || phoneIcon != m_phoneIcon || arrangeIcon != m_arrangeIcon) {
+        || updatesIcon != m_updatesIcon || phoneIcon != m_phoneIcon || arrangeIcon != m_arrangeIcon
+        || separateWindows != m_separateWindows || windowNames != m_windowNames) {
         m_clockSeconds = seconds;
         m_clockLongDate = longDate;
         m_batteryPercent = battery;
@@ -116,6 +119,8 @@ void TaskbarStyle::read()
         m_updatesIcon = updatesIcon;
         m_phoneIcon = phoneIcon;
         m_arrangeIcon = arrangeIcon;
+        m_separateWindows = separateWindows;
+        m_windowNames = windowNames;
         Q_EMIT itemsChanged();
     }
     const bool endTask = taskbar.readEntry("EndTask", false);

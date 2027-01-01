@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>Μόνο στο τηλέφωνό σας. Κάντε κλικ για λήψη.</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>Απάντηση</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>Διαγραφή για εμένα</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>Μετάβαση στο πιο πρόσφατο</translation>
         </message>
     </context>
     <context>

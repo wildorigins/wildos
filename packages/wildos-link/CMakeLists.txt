@@ -19,13 +19,16 @@ add_library(linkcore STATIC
     src/callaudio.cpp src/callaudio.h
     src/clipboard.cpp src/clipboard.h
     src/connection.cpp src/connection.h
+    src/control.cpp src/control.h
     src/crypto.cpp src/crypto.h
     src/dialler.cpp src/dialler.h
     src/discovery.cpp src/discovery.h
     src/findme.cpp src/findme.h
     src/forward.cpp src/forward.h
     src/ganger.cpp src/ganger.h
+    src/hid.cpp src/hid.h
     src/hotspot.cpp src/hotspot.h
+    src/livescreen.cpp src/livescreen.h
     src/media.cpp src/media.h
     src/mirror.cpp src/mirror.h
     src/notifications.cpp src/notifications.h
@@ -58,6 +61,11 @@ target_link_libraries(wildos-link-approve PRIVATE linkcore)
 add_executable(wildos-link-approvers tools/approvers.cpp)
 target_link_libraries(wildos-link-approvers PRIVATE linkcore)
 
+# What only root may set on the Bluetooth adapter while a phone is used from
+# this PC. Run through pkexec by the daemon (src/control.h).
+add_executable(wildos-link-radio tools/radio.cpp)
+target_link_libraries(wildos-link-radio PRIVATE Qt6::Core)
+
 # "Send to your phone" in Share menus, on the desktop only.
 find_package(Qt6 COMPONENTS Gui QUIET)
 find_package(KF6Purpose QUIET)
@@ -80,11 +88,12 @@ endif()
 
 install(TARGETS wildos-link DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/wildos)
 install(TARGETS wildos-link-peer DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(TARGETS wildos-link-radio DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/wildos)
 install(TARGETS wildos-link-approve DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/wildos)
 install(PROGRAMS $<TARGET_FILE:wildos-link-approvers> DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/wildos RENAME wildos-link-approvers-add)
 install(PROGRAMS $<TARGET_FILE:wildos-link-approvers> DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/wildos RENAME wildos-link-approvers-remove)
 install(FILES data/org.wildos.link.policy DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/actions)
-install(FILES data/org.wildos.Link.xml data/org.wildos.Link.Mirror.xml data/org.wildos.Link.Messages.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/interfaces)
+install(FILES data/org.wildos.Link.xml data/org.wildos.Link.Live.xml data/org.wildos.Link.Control.xml data/org.wildos.Link.Mirror.xml data/org.wildos.Link.Messages.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/interfaces)
 install(FILES data/wildos-link.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
 install(FILES data/org.wildos.Link.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
 # NetworkManager ignores a profile anyone but root can read.

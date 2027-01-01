@@ -4608,6 +4608,10 @@ a fost citit la %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>Răspunsul dvs. nu a fost trimis</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Copiere cod</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5738,6 +5742,14 @@ a fost citit la %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Adăugare la contacte</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Cod de verificare</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Copiere cod</translation>
         </message>
     </context>
     <context>

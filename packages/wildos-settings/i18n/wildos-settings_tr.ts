@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>Disk şifreleme</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Şifreli, ayrıca reklamların ve izleyicilerin çoğu tüm uygulamalarda engellenir</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>Web tarayıcılarında reklamları engelle</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Firefox, Chrome ve Chromium bir sonraki açılışında uBlock Origin eklentisini alır. Brave reklamları zaten engeller.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13449,6 +13461,14 @@
             <source>Show the saved keys</source>
             <translation>Kayıtlı anahtarları göster</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Şifreli, ayrıca reklamların ve izleyicilerin çoğu tüm uygulamalarda engellenir</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard şifreli</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23814,6 +23834,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>Yalnızca simgeleri ve saati doğrudan masaüstünün üzerinde görmek için kapatın</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>Her pencereyi ayrı göster</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>Açık her pencerenin kendi düğmesi olur. Kapalıyken bir uygulamanın pencereleri tek düğmeyi paylaşır</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>Pencere adlarını göster</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>Soldaki veya sağdaki görev çubuğunda yalnızca simgelere yer vardır</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>Her pencerenin ayrı gösterilmesi gerekir</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>Her pencerenin simgesinin yanında. Görev çubuğu dolunca kısalırlar</translation>
         </message>
     </context>
     <context>

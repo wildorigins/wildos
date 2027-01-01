@@ -4602,6 +4602,10 @@ foi lida em %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>A sua resposta não foi enviada</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Copiar código</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5730,6 +5734,14 @@ foi lida em %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Adicionar aos contactos</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Código de verificação</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Copiar código</translation>
         </message>
     </context>
     <context>

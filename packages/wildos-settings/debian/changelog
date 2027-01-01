@@ -1,3 +1,40 @@
+wildos-settings (0.1.411) trixie; urgency=medium
+
+  * Each window can have its own button on the taskbar, with its name beside
+    the icon. Off unless turned on in Settings.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 16:08:17 +0000
+
+wildos-settings (0.1.410) trixie; urgency=medium
+
+  * Game controllers fills in each button while it is pressed (#932).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 15:51:10 +0000
+
+wildos-settings (0.1.409) trixie; urgency=medium
+
+  * Advanced protection: Block ads in web browsers adds uBlock Origin to
+    Firefox, and uBlock Origin Lite to Chrome and Chromium. Off until it is
+    turned on
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 15:19:33 +0000
+
+wildos-settings (0.1.408) trixie; urgency=medium
+
+  * Encrypted DNS: AdGuard, which blocks most ads and trackers in every app;
+    the switch and its list work again after wildos-network started before
+    NetworkManager; a changed provider and a refused port are noticed in
+    seconds. Home keeps its cards a sensible height in a tall window (#907)
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 14:43:53 +0000
+
+wildos-settings (0.1.407) trixie; urgency=medium
+
+  * A VPN's private key, preshared key and password can be pasted when
+    adding or changing a VPN.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 13:52:21 +0000
+
 wildos-settings (0.1.406) trixie; urgency=medium
 
   * When a provider's encrypted DNS stops answering, lookups move to

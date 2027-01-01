@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>การเข้ารหัสดิสก์</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>เข้ารหัส และบล็อกโฆษณากับตัวติดตามส่วนใหญ่ในทุกแอป</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>บล็อกโฆษณาในเว็บเบราว์เซอร์</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>เพิ่ม uBlock Origin ให้ Firefox, Chrome และ Chromium เมื่อเปิดครั้งถัดไป Brave บล็อกโฆษณาอยู่แล้ว</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13449,6 +13461,14 @@
             <source>Show the saved keys</source>
             <translation>แสดงคีย์ที่บันทึกไว้</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>เข้ารหัส และบล็อกโฆษณากับตัวติดตามส่วนใหญ่ในทุกแอป</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard แบบเข้ารหัส</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23814,6 +23834,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>ปิดเพื่อให้เห็นเฉพาะไอคอนและนาฬิกาบนเดสก์ท็อปโดยตรง</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>แสดงแต่ละหน้าต่างแยกกัน</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>ทุกหน้าต่างที่เปิดอยู่จะมีปุ่มของตัวเอง เมื่อปิด หน้าต่างของแอปเดียวกันจะใช้ปุ่มร่วมกัน</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>แสดงชื่อหน้าต่าง</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>แถบงานทางซ้ายหรือขวามีที่พอสำหรับไอคอนเท่านั้น</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>ต้องแสดงแต่ละหน้าต่างแยกกันก่อน</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>ข้างไอคอนของแต่ละหน้าต่าง ชื่อจะสั้นลงเมื่อแถบงานเต็ม</translation>
         </message>
     </context>
     <context>

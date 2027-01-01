@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>మీ ఫోన్‌లో మాత్రమే. పొందడానికి క్లిక్ చేయండి.</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>ప్రత్యుత్తరం</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>నాకు మాత్రమే తొలగించు</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>సరికొత్త దానికి వెళ్లు</translation>
         </message>
     </context>
     <context>

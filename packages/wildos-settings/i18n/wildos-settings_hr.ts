@@ -1306,6 +1306,18 @@
             <source>Disk encryption</source>
             <translation>Šifriranje diska</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Šifrirano, a većina oglasa i alata za praćenje blokirana je u svim aplikacijama</translation>
+        </message>
+        <message>
+            <source>Block ads in web browsers</source>
+            <translation>Blokiraj oglase u web-preglednicima</translation>
+        </message>
+        <message>
+            <source>Adds uBlock Origin to Firefox, Chrome and Chromium the next time they open. Brave already blocks ads.</source>
+            <translation>Dodaje uBlock Origin u Firefox, Chrome i Chromium kad se sljedeći put otvore. Brave već blokira oglase.</translation>
+        </message>
     </context>
     <context>
         <name>AntiCheat</name>
@@ -13465,6 +13477,14 @@
             <source>Show the saved keys</source>
             <translation>Prikaži spremljene ključeve</translation>
         </message>
+        <message>
+            <source>Encrypted, and most ads and trackers are blocked in every app</source>
+            <translation>Šifrirano, a većina oglasa i alata za praćenje blokirana je u svim aplikacijama</translation>
+        </message>
+        <message>
+            <source>AdGuard encrypted</source>
+            <translation>AdGuard šifrirano</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -23844,6 +23864,30 @@
         <message>
             <source>Turn it off to see only the icons and the clock, straight on the desktop</source>
             <translation>Isključite je da biste vidjeli samo ikone i sat, izravno na radnoj površini</translation>
+        </message>
+        <message>
+            <source>Show each window separately</source>
+            <translation>Prikaži svaki prozor zasebno</translation>
+        </message>
+        <message>
+            <source>Every open window gets its own button. When off, an app's windows share one</source>
+            <translation>Svaki otvoreni prozor dobiva svoj gumb. Kad je isključeno, prozori jedne aplikacije dijele jedan</translation>
+        </message>
+        <message>
+            <source>Show window names</source>
+            <translation>Prikaži nazive prozora</translation>
+        </message>
+        <message>
+            <source>A taskbar on the left or right only has room for icons</source>
+            <translation>Programska traka lijevo ili desno ima mjesta samo za ikone</translation>
+        </message>
+        <message>
+            <source>Needs each window shown separately</source>
+            <translation>Potrebno je da se svaki prozor prikazuje zasebno</translation>
+        </message>
+        <message>
+            <source>Beside each window's icon. They shorten when the taskbar fills up</source>
+            <translation>Pokraj ikone svakog prozora. Skraćuju se kad se traka popuni</translation>
         </message>
     </context>
     <context>

@@ -4602,6 +4602,10 @@ was read on %4.</source>
             <source>Your reply wasn't sent</source>
             <translation>Η απάντησή σας δεν στάλθηκε</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Αντιγραφή κωδικού</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5730,6 +5734,14 @@ was read on %4.</source>
         <message>
             <source>Add to contacts</source>
             <translation>Προσθήκη στις επαφές</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Κωδικός επαλήθευσης</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Αντιγραφή κωδικού</translation>
         </message>
     </context>
     <context>

@@ -230,6 +230,10 @@
             <source>Only on your phone. Click to get it.</source>
             <translation>Només al telèfon. Fes clic per obtenir-ho.</translation>
         </message>
+        <message>
+            <source>Reply</source>
+            <translation>Respon</translation>
+        </message>
     </context>
     <context>
         <name>Chat</name>
@@ -280,6 +284,10 @@
         <message>
             <source>Delete for me</source>
             <translation>Suprimeix per a mi</translation>
+        </message>
+        <message>
+            <source>Jump to the newest</source>
+            <translation>Ves al més recent</translation>
         </message>
     </context>
     <context>

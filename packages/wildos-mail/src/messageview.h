@@ -76,6 +76,9 @@ class MessageView : public QObject
     // are made after the message is up.
     Q_PROPERTY(QVariantMap thumbnails READ thumbnails NOTIFY thumbnailsChanged)
     Q_PROPERTY(QString plainText READ plainText NOTIFY loaded)
+    // The sign-in code in it (logincode.h), for as long as one could still
+    // be good.
+    Q_PROPERTY(QString loginCode READ loginCode NOTIFY loaded)
     // The event in an invitation, as iCalendar text; empty for other mail.
     Q_PROPERTY(QString calendarData READ calendarData NOTIFY loaded)
     // The sender asked for a read receipt and hasn't been answered yet.
@@ -189,6 +192,8 @@ public:
     {
         return m_attachments;
     }
+    QString loginCode() const;
+    Q_INVOKABLE void copyLoginCode() const;
     QString plainText() const
     {
         return m_plain;

@@ -25,9 +25,13 @@ class LinkedPhone : public QObject
     Q_PROPERTY(bool charging READ charging NOTIFY changed)
     // Whether the phone can ring from here (connected, switched on both ends).
     Q_PROPERTY(bool canRing READ canRing NOTIFY changed)
+    // Its id for the link, and whether its screen can be shown here.
+    Q_PROPERTY(QString device READ device NOTIFY changed)
+    Q_PROPERTY(bool canShow READ canShow NOTIFY changed)
     // Whether its hotspot can be asked for from here.
     Q_PROPERTY(bool canHotspot READ canHotspot NOTIFY changed)
-    // Newest first: {name, path, when (ms)}, files that are still there.
+    // Newest first, four at most: {name, path, when (ms), picture}, files
+    // that are still there.
     Q_PROPERTY(QVariantList recentFiles READ recentFiles NOTIFY recentChanged)
 
 public:
@@ -39,6 +43,8 @@ public:
     int battery() const { return m_battery; }
     bool charging() const { return m_charging; }
     bool canRing() const { return m_canRing; }
+    QString device() const { return m_id; }
+    bool canShow() const { return m_canShow; }
     bool canHotspot() const { return m_canHotspot; }
     QVariantList recentFiles() const { return m_recent; }
 
@@ -71,5 +77,6 @@ private:
     bool m_charging = false;
     bool m_canRing = false;
     bool m_canHotspot = false;
+    bool m_canShow = false;
     QVariantList m_recent;
 };

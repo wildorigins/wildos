@@ -1,3 +1,14 @@
+wildos-messages (0.1.13) trixie; urgency=medium
+
+  * A chat keeps its place while you read further up, however you scroll,
+    and a button takes you back to the newest with a count of what came in.
+    Typing anywhere in a chat goes into the message, every message has a
+    Reply button, and the box grows further before it scrolls.
+  * WhatsApp messages pop up even when WhatsApp's page does not announce
+    them itself.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 15:51:10 +0000
+
 wildos-messages (0.1.12) trixie; urgency=medium
 
   * WhatsApp messages pop up with Messages closed. It keeps running from the

@@ -1,0 +1,155 @@
+#!/usr/bin/python3
+"""Advanced protection's "Block ads in web browsers": has Firefox bring uBlock
+Origin, and Chrome and Chromium uBlock Origin Lite, through each browser's own
+policy file. Brave has a blocker of its own.
+
+  settings-ad-block on|off    as root, from the ad_block hook
+  settings-ad-block tidy      as one person: see tidy()
+
+A policy file somebody else wrote is kept, with this added to it. A browser
+installed later picks the files up by itself.
+"""
+
+import glob
+import json
+import os
+import pwd
+import subprocess
+import sys
+
+UBLOCK = "uBlock0@raymondhill.net"
+LITE = "ddkjiahejlhfcafbddmgiahcphecmpfh"
+# The person can still turn either off in the browser.
+FIREFOX_ENTRY = {
+    "installation_mode": "normal_installed",
+    "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi",
+    "private_browsing": True,
+}
+CHROME_ENTRY = {
+    "installation_mode": "normal_installed",
+    "update_url": "https://clients2.google.com/service/update2/crx",
+}
+FIREFOX = ["/etc/firefox/policies/policies.json",
+           # Firefox from Flathub can't see /etc.
+           "/var/lib/flatpak/extension/org.mozilla.firefox.systemconfig/x86_64/stable/policies/policies.json"]
+# These read every file in the folder, so this one is ours alone.
+CHROME = ["/etc/opt/chrome/policies/managed/wildos-ad-block.json",
+          "/etc/chromium/policies/managed/wildos-ad-block.json"]
+PROFILES = [".mozilla/firefox", ".config/mozilla/firefox",
+            ".var/app/org.mozilla.firefox/.mozilla/firefox",
+            ".var/app/org.mozilla.firefox/config/mozilla/firefox"]
+
+
+def write(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".new", "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+        f.write("\n")
+    os.chmod(path + ".new", 0o644)
+    os.replace(path + ".new", path)
+
+
+def remove(path):
+    try:
+        os.remove(path)
+    except FileNotFoundError:
+        return
+    # The folders go too when nothing else is in them, or Chrome says it is
+    # managed for no reason.
+    folder = os.path.dirname(path)
+    while os.path.basename(folder) in ("managed", "policies", "stable", "x86_64", "org.mozilla.firefox.systemconfig", "chrome", "firefox", "chromium"):
+        try:
+            os.rmdir(folder)
+        except OSError:
+            return
+        folder = os.path.dirname(folder)
+
+
+def firefox(path, on):
+    """Adds or takes out our entry. False when the file there can't be read,
+    which is then left exactly as it is."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except FileNotFoundError:
+        data = {}
+    except (OSError, ValueError):
+        return False
+    policies = data.setdefault("policies", {}) if isinstance(data, dict) else None
+    settings = policies.setdefault("ExtensionSettings", {}) if isinstance(policies, dict) else None
+    if not isinstance(settings, dict):
+        return False
+    if on:
+        # An administrator's own choice for uBlock Origin stands.
+        if UBLOCK not in settings:
+            settings[UBLOCK] = FIREFOX_ENTRY
+            write(path, data)
+        return True
+    if settings.get(UBLOCK) != FIREFOX_ENTRY:
+        return True
+    del settings[UBLOCK]
+    if not settings:
+        del policies["ExtensionSettings"]
+    if data == {"policies": {}}:
+        remove(path)
+    else:
+        write(path, data)
+    return True
+
+
+def tidy(home):
+    """Firefox keeps an add-on after the policy that brought it is gone. The
+    copies it says came from a policy are removed; one the person added
+    stays. An open Firefox lets go of it the next time it starts."""
+    for base in PROFILES:
+        for listing in glob.glob(os.path.join(glob.escape(os.path.join(home, base)), "*", "extensions.json")):
+            try:
+                with open(listing, encoding="utf-8") as f:
+                    addons = json.load(f)["addons"]
+                ours = any(a.get("id") == UBLOCK and a.get("location") == "app-profile"
+                           and (a.get("installTelemetryInfo") or {}).get("source") == "enterprise-policy" for a in addons)
+                if ours:
+                    os.remove(os.path.join(os.path.dirname(listing), "extensions", UBLOCK + ".xpi"))
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                continue
+
+
+def tidy_everyone():
+    for person in pwd.getpwall():
+        if 1000 <= person.pw_uid < 60000 and os.path.isdir(person.pw_dir):
+            # As that person: what is in their profile can't point root
+            # anywhere.
+            try:
+                subprocess.run(["runuser", "-u", person.pw_name, "--", os.path.abspath(__file__), "tidy"],
+                               cwd="/", timeout=20, stdin=subprocess.DEVNULL)
+            except (OSError, subprocess.TimeoutExpired) as e:
+                print("settings-ad-block: %s: %s" % (person.pw_name, e), file=sys.stderr)
+
+
+def main():
+    action = sys.argv[1] if len(sys.argv) == 2 else ""
+    if action == "tidy" and os.getuid() != 0:
+        tidy(pwd.getpwuid(os.getuid()).pw_dir)
+        return 0
+    if action not in ("on", "off"):
+        print("usage: settings-ad-block on|off|tidy", file=sys.stderr)
+        return 2
+    on = action == "on"
+    status = 0
+    had = any(os.path.exists(p) for p in FIREFOX + CHROME)
+    for path in FIREFOX:
+        if not firefox(path, on):
+            print("settings-ad-block: %s isn't readable, so it was left alone" % path, file=sys.stderr)
+            status = 1
+    for path in CHROME:
+        if on:
+            write(path, {"ExtensionSettings": {LITE: CHROME_ENTRY}})
+        else:
+            remove(path)
+    if not on and had:
+        tidy_everyone()
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main())

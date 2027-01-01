@@ -21,15 +21,26 @@ Item {
     property string kept
     // What stays with the chat, which an edit is not.
     readonly property string draft: editing ? kept : field.text
+    // As far as the field grows before it scrolls.
+    readonly property real tallest: Math.max(114, Math.min(260, (parent?.height ?? 0) * 0.35))
     readonly property bool recording: tape.status === Loader.Ready
     readonly property bool empty: field.text.trim().length === 0 && files.length === 0
 
     signal sent()
+    // Up in an empty field, for the message last sent.
+    signal lastWanted()
 
     implicitHeight: box.height + (tray.visible ? tray.height + 8 : 0) + (above.visible ? above.height + 8 : 0) + 20
 
     function focusField(): void {
         field.forceActiveFocus();
+    }
+    // A letter typed with the keyboard elsewhere in the chat.
+    function type(letters: string): void {
+        if (!recording) {
+            focusField();
+            field.insert(field.cursorPosition, letters);
+        }
     }
     function answer(message: var): void {
         stopEditing();
@@ -283,7 +294,7 @@ Item {
             anchors.right: smile.left
             anchors.rightMargin: 2
             y: 4
-            height: Math.max(34, Math.min(114, field.contentHeight + field.topPadding + field.bottomPadding))
+            height: Math.max(34, Math.min(composer.tallest, field.contentHeight + field.topPadding + field.bottomPadding))
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             contentWidth: width
@@ -295,6 +306,7 @@ Item {
                 rightPadding: 4
                 topPadding: Math.max(4, (34 - metrics.height) / 2)
                 bottomPadding: topPadding
+                implicitHeight: contentHeight + topPadding + bottomPadding
                 font.pixelSize: UI.Style.px(14)
                 font.letterSpacing: UI.Style.tracking(UI.Style.px(14))
                 textFormat: TextEdit.PlainText
@@ -308,6 +320,9 @@ Item {
                 Keys.onPressed: event => {
                     if ((event.key === Qt.Key_Return || event.key === Qt.Key_Enter) && !(event.modifiers & Qt.ShiftModifier) && preeditText.length === 0) {
                         composer.send();
+                        event.accepted = true;
+                    } else if (event.key === Qt.Key_Up && !(event.modifiers & ~Qt.KeypadModifier) && composer.empty && !composer.editing && preeditText.length === 0) {
+                        composer.lastWanted();
                         event.accepted = true;
                     } else if (event.matches(StandardKey.Paste)) {
                         const picture = Phone.pastedPicture();

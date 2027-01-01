@@ -4602,6 +4602,10 @@ ble lest %4.</translation>
             <source>Your reply wasn't sent</source>
             <translation>Svaret ditt ble ikke sendt</translation>
         </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopier kode</translation>
+        </message>
     </context>
     <context>
         <name>OptionCard</name>
@@ -5730,6 +5734,14 @@ ble lest %4.</translation>
         <message>
             <source>Add to contacts</source>
             <translation>Legg til i kontakter</translation>
+        </message>
+        <message>
+            <source>Verification code</source>
+            <translation>Bekreftelseskode</translation>
+        </message>
+        <message>
+            <source>Copy code</source>
+            <translation>Kopier kode</translation>
         </message>
     </context>
     <context>

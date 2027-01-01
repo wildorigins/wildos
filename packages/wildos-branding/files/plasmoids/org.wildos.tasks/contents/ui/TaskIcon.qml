@@ -16,14 +16,22 @@ import WildOS.UI as UI
 // and the icon takes Style.icon of it, the same size as before.
 //
 // The box is also a whole number of screen pixels at 125% and 150%, so
-// BarIcon has nothing to round and the icon keeps its exact size.
+// BarIcon has nothing to round and the icon keeps its exact size. Box and
+// icon both leave an even number of pixels of the button over, half for each
+// side: a 21 px icon on a 48 px button always sat to the right (#912).
 UI.BarIcon {
     // The button the icon sits in the middle of.
     required property Item button
 
+    readonly property int room: Math.round(Style.button * dpr)
+    readonly property real drawn: {
+        const side = Math.round(Style.icon * dpr);
+        return (side + (room - side) % 2) / dpr;
+    }
     readonly property int box: {
-        let side = Math.ceil(Style.icon * 1.25);
-        for (let tries = 0; tries < 8 && Math.abs(side * dpr - Math.round(side * dpr)) > 0.01; ++tries) {
+        let side = Math.ceil(drawn * 1.25);
+        for (let tries = 0; tries < 16 && (Math.abs(side * dpr - Math.round(side * dpr)) > 0.01
+                                           || (room - Math.round(side * dpr)) % 2 !== 0); ++tries) {
             ++side;
         }
         return side;
@@ -31,5 +39,5 @@ UI.BarIcon {
     within: button
     iconSize: box
     trim: true
-    contentScale: Style.icon / box
+    contentScale: drawn / box
 }

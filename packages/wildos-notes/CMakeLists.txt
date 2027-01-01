@@ -48,6 +48,13 @@ if(WILDOS_NOTES_TESTS)
     qt_add_executable(notes-roundtrip tests/roundtrip.cpp src/notefile.cpp src/markdowneditor.cpp src/markdowneditor.h)
     target_include_directories(notes-roundtrip PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(notes-roundtrip PRIVATE Qt6::Gui Qt6::Quick)
+    qt_add_executable(notes-pictures tests/pictures.cpp
+        src/notestore.cpp src/notestore.h src/notedocument.cpp src/notedocument.h src/printdialog.cpp src/printdialog.h
+        src/markdowneditor.cpp src/markdowneditor.h src/notefile.cpp src/notefile.h)
+    target_include_directories(notes-pictures PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(notes-pictures PRIVATE
+        Qt6::Widgets Qt6::Gui Qt6::DBus Qt6::PrintSupport Qt6::Qml Qt6::Quick Qt6::QuickControls2
+        KF6::DBusAddons KF6::WindowSystem)
 endif()
 
 install(TARGETS wildos-notes RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

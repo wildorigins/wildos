@@ -34,6 +34,7 @@ const QList<QPair<QString, QString>> defaults{
     {QStringLiteral("safebox"), QStringLiteral("on")},
     {QStringLiteral("panic_key"), QStringLiteral("off")},
     {QStringLiteral("fault_restart"), QStringLiteral("off")},
+    {QStringLiteral("ad_block"), QStringLiteral("off")},
 };
 
 QStringList readLines(const QString &path)

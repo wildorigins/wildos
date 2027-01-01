@@ -7,7 +7,9 @@ import WildOS.UI as UI
 // Home, after Windows 11's: the PC and its name at the top with network and
 // update status beside it, then six cards in two equal columns and three
 // rows (SettingsHome.dc). The grid fills the height that is left, so Home
-// fits in one view at the window's size; the first row is a little taller.
+// fits in one view at the window's size, up to a third more than the cards
+// need: in a tall window they would be mostly empty. The first row is a
+// little taller.
 // Every card in a row has the same height. In a window too short for what
 // the cards need, the page scrolls as a whole and the cards keep that
 // height rather than shrinking or scrolling inside.
@@ -61,7 +63,7 @@ PageScroll {
         const need = Math.max(securityCard.minimumHeight / 1.25, personaliseCard.minimumHeight / 1.25,
                               storageCard.minimumHeight, bluetoothCard.minimumHeight,
                               windowsCard.minimumHeight, powerCard.minimumHeight);
-        return Math.floor(Math.max(need, (page.gridRoom - 2 * grid.rowSpacing) / 3.25));
+        return Math.floor(Math.max(need, Math.min(need * 1.3, (page.gridRoom - 2 * grid.rowSpacing) / 3.25)));
     }
 
     function create(name) {
