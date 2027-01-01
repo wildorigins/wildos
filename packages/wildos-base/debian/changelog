@@ -1,7 +1,7 @@
 wildos-base (0.1.70) trixie; urgency=medium
 
-  * The web engine comes with Wild OS's own Qt, no longer from Debian's
-    backports.
+  * Wild OS and its apps now run on Qt 6.12. The web engine comes with it, no
+    longer from Debian's backports.
 
  -- Wild OS Developers <dev@wildos.io>  Fri, 01 Jan 2027 16:30:00 +0000
 
