@@ -376,8 +376,10 @@ void TerminalView::applyConfig()
 
 QString TerminalView::displayTitle() const
 {
+    // With a prompt that sets no title, the terminal widget gives its own
+    // class name (#1016).
     const QString t = title().trimmed();
-    return t.isEmpty() ? m_profileName : t;
+    return t.isEmpty() || t == QLatin1String("QTermWidget") ? m_profileName : t;
 }
 
 QString TerminalView::currentDirectory()
